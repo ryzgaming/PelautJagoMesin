@@ -12,7 +12,8 @@
     "check:repo": "node scripts/check-repository.mjs",
     "test:publisher-dom": "node tests/browser/publisher-dom.cjs",
     "test:alur-navigation-dom": "node tests/browser/alur-navigation-dom.cjs",
-    "test:machine-library-dom": "node tests/browser/machine-model-dom.cjs && node tests/browser/machine-actions-dom.cjs"
+    "test:machine-library-dom": "node tests/browser/machine-model-dom.cjs && node tests/browser/machine-actions-dom.cjs",
+    "test:hatlapa-import": "node produksi/hatlapa-v150-r01/agensi/qa/import-v1/check.cjs && node produksi/hatlapa-v150-r01/agensi/qa/import-v1/geometry-equivalence.cjs && node produksi/hatlapa-v150-r01/agensi/qa/import-v1/integrity.cjs --allow-lfs-pointers"
   },
   "devDependencies": {
     "@electric-sql/pglite": "0.3.14",

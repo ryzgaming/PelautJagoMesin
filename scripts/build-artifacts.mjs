@@ -3,7 +3,7 @@ import {readFile,writeFile,mkdir,rm} from 'node:fs/promises';
 import {resolve,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {buildCatalogSources} from './catalog-sources.mjs';
-import {MAX_ASSET_BYTES,digest,lfsPointer,verifyBytes,safePath,safeId,githubFile,publicationPath} from './artifact-package.mjs';
+import {MAX_ASSET_BYTES,digest,lfsPointer,verifyBytes,safePath,safeId,githubFile,publicationPath,verifyInlinePackage} from './artifact-package.mjs';
 
 const root=resolve(fileURLToPath(new URL('../',import.meta.url)));
 const git=(...args)=>execFileSync('git',args,{cwd:root,maxBuffer:30*1024*1024});
@@ -82,9 +82,11 @@ for(const definition of definitions.artifacts){
    await mkdir(dirname(target),{recursive:true});await writeFile(target,data);
    integrity[relative]={sha256:digest(data),size:data.length};
   }
+  verifyInlinePackage(manifest,new Set(Object.keys(integrity)));
   const prefix=`/alur/artifacts/${id}/${version.id}/package/`;
   const links={package:githubFile(definitions.repository,commit,pkg,'tree'),model:githubFile(definitions.repository,commit,`${pkg}/model`,'tree'),master:githubFile(definitions.repository,commit,`${pkg}/model/masters`,'tree'),production:githubFile(definitions.repository,commit,`${pkg}/agensi/produksi`,'tree'),runtime:githubFile(definitions.repository,commit,`${pkg}/runtime`,'tree'),ui:githubFile(definitions.repository,commit,`${pkg}/ui-workspace`,'tree'),references:githubFile(definitions.repository,commit,`${pkg}/agensi/referensi`,'tree'),qa:githubFile(definitions.repository,commit,`${pkg}/agensi/qa`,'tree'),handoff:githubFile(definitions.repository,commit,'agensi/ADOPSI-AI.md')};
-  const release={...version,package:pkg,commit,sourceVerified:!(working&&dirty),modelRevision:manifest.revision,componentCount:manifest.componentCount,modelIntegrity:manifest.integrity,previewUrl:prefix+'ui-workspace/index.html',previewMinimalUrl:prefix+'ui-workspace/minimal.html',links,integrityUrl:`/alur/artifacts/${id}/${version.id}/integrity.json`};
+  if(manifest.masterSourceAvailable===false)delete links.master;
+  const release={...version,package:pkg,commit,sourceVerified:!(working&&dirty),modelRevision:manifest.revision,componentCount:manifest.componentCount,componentCountUnit:manifest.componentCountUnit,modelIntegrity:manifest.integrity,previewUrl:prefix+'ui-workspace/index.html',previewMinimalUrl:prefix+'ui-workspace/minimal.html',links,integrityUrl:`/alur/artifacts/${id}/${version.id}/integrity.json`};
   await mkdir(resolve(destination,id,version.id),{recursive:true});
   await writeFile(resolve(destination,id,version.id,'integrity.json'),JSON.stringify({schemaVersion:1,artifactId:id,versionId:version.id,sourceCommit:commit,sourceVerified:release.sourceVerified,files:integrity},null,2)+'\n');
   artifact.versions.push(release);

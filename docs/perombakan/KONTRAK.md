@@ -33,6 +33,8 @@ Ketentuan di bawah adalah arah pengembangan dan gerbang penerimaan. Field/provid
 
 ## Artefak bersama GitHub
 
+**Aturan mutlak pemilik:** model yang ditambahkan harus tampil interaktif langsung dalam panel **Alur → Mesin → Model & versi → Preview**. Menambahkan tautan ke workspace eksternal saja bukan penyelesaian integrasi. Sumber/aset diimpor melalui akses yang sah, dihubungkan ke versi dan manifest, kemudian dimuat melalui preview Alur yang mengikuti pemeriksaan akses. Status menunggu review dan izin katalog tetap terpisah. Model prosedural dapat digunakan dengan data dan runtime nyata; master Blender/GLB tidak boleh diklaim jika tidak tersedia.
+
 Identitas minimum: `artifactId`, `machineId`, versi, parent version, jenis artefak, run/node/attempt asal jika ada, repo, commit, path manifest, daftar aset SHA-256/ukuran, runtime/template compatibility, bukti QA, pembuat dan catatan serah terima. Impor model historis boleh tidak memiliki run asal; tandai `imported-baseline`, jangan membuat riwayat eksekusi rekaan.
 
 Commit yang menunjuk manifest dicatat oleh indeks luar/hasil run setelah commit tercipta. Jangan membuat lingkaran hash dengan menulis SHA commit ke berkas yang menjadi bagian dari commit itu sendiri. Model, runtime dan template mempunyai versi terpisah; pemolesan runtime tidak harus mengganti ID geometri.

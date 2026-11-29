@@ -31,6 +31,8 @@ jobs:
         run: npm run test:alur-navigation-dom
       - name: Machine preview and library actions
         run: npm run test:machine-library-dom
+      - name: Hatlapa import geometry and controls
+        run: npm run test:hatlapa-import
       - name: Alur workflow tests
         run: npm run test --workspace alur-workflow
       - name: Alur runner tests

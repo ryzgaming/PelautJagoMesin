@@ -1,0 +1,483 @@
+{
+  "schemaVersion": 1,
+  "sourceSite": "https://hatlapa-v150-workspace.violetblackbird16.chatgpt.site/workspace",
+  "sourceCommit": "afd950e00b0cb16c1e802148e02860bb53372bf6",
+  "sourceRevisionLabel": "Site v5",
+  "importScope": "Existing viewer source and data; no geometry redesign, no new OEM accuracy claim. Original Site unchanged.",
+  "files": [
+    {
+      "sourcePath": ".agents/skills/find-skills/LICENSE",
+      "sourceSha256": "661142e53c313d2bb5e1b055f5c0a39001450ff1b5e27b89dc4bc7de9a6352ca",
+      "archivePath": "agensi/produksi/original/.agents/skills/find-skills/LICENSE",
+      "archiveSha256": "661142e53c313d2bb5e1b055f5c0a39001450ff1b5e27b89dc4bc7de9a6352ca"
+    },
+    {
+      "sourcePath": ".agents/skills/find-skills/SKILL.md",
+      "sourceSha256": "c00eeea0e13e74fe4a9d84ba0a8542205a1b736d65f13134fe1a6647eb14976f",
+      "archivePath": "agensi/produksi/original/.agents/skills/find-skills/SKILL.md",
+      "archiveSha256": "c00eeea0e13e74fe4a9d84ba0a8542205a1b736d65f13134fe1a6647eb14976f"
+    },
+    {
+      "sourcePath": ".agents/skills/orang-mesin-3d-presisi/SKILL.md",
+      "sourceSha256": "8bd998b5543f5a45a01784b314edf985daca0eae1de800f77a9acf7e415a64ee",
+      "archivePath": "agensi/produksi/original/.agents/skills/orang-mesin-3d-presisi/SKILL.md",
+      "archiveSha256": "8bd998b5543f5a45a01784b314edf985daca0eae1de800f77a9acf7e415a64ee"
+    },
+    {
+      "sourcePath": ".agents/skills/threejs-geometry/LICENSE",
+      "sourceSha256": "d26f12fa1a0e03fd5aa4d3cbf05262a9f1c684672d0864abac78b3bbb12b268c",
+      "archivePath": "agensi/produksi/original/.agents/skills/threejs-geometry/LICENSE",
+      "archiveSha256": "d26f12fa1a0e03fd5aa4d3cbf05262a9f1c684672d0864abac78b3bbb12b268c"
+    },
+    {
+      "sourcePath": ".agents/skills/threejs-geometry/SKILL.md",
+      "sourceSha256": "c29c1568cb56e902999b6a50316cd5079c53ee620138148897d269e9716e8da7",
+      "archivePath": "agensi/produksi/original/.agents/skills/threejs-geometry/SKILL.md",
+      "archiveSha256": "c29c1568cb56e902999b6a50316cd5079c53ee620138148897d269e9716e8da7"
+    },
+    {
+      "sourcePath": ".openai/hosting.json",
+      "sourceSha256": "0b000babb13a0298249facfbfbf5be046b841cdce1a3355b0265d379bdb1d05d",
+      "archivePath": null,
+      "archiveSha256": null,
+      "excludedReason": "Original Site hosting identity is not applied to this repository."
+    },
+    {
+      "sourcePath": "AGENTS.md",
+      "sourceSha256": "bc70f3886905dc991234a1c2a7563650de0a7e7bd88675858445bcda7534797e",
+      "archivePath": "agensi/produksi/original/AGENTS.md",
+      "archiveSha256": "bc70f3886905dc991234a1c2a7563650de0a7e7bd88675858445bcda7534797e"
+    },
+    {
+      "sourcePath": "REVIEW.md",
+      "sourceSha256": "ac64cafcabb0f5693f063decaa7350b3c0c69b8fc4148286648435cddca57582",
+      "archivePath": "agensi/produksi/original/REVIEW.md",
+      "archiveSha256": "ac64cafcabb0f5693f063decaa7350b3c0c69b8fc4148286648435cddca57582"
+    },
+    {
+      "sourcePath": "dist/assets/OrbitControls.js",
+      "sourceSha256": "02bb4ade710f3e607329e37a21f098bc3ac70eb6e33daf8a65e79f4db785e7b2",
+      "archivePath": "agensi/produksi/original/dist/assets/OrbitControls.js",
+      "archiveSha256": "02bb4ade710f3e607329e37a21f098bc3ac70eb6e33daf8a65e79f4db785e7b2"
+    },
+    {
+      "sourcePath": "dist/assets/THREE-LICENSE.txt",
+      "sourceSha256": "7dddf7c5b8fd10ee654db8857d75d104b5557889aa5a91fc4ca545ea7c07062f",
+      "archivePath": "agensi/produksi/original/dist/assets/THREE-LICENSE.txt",
+      "archiveSha256": "7dddf7c5b8fd10ee654db8857d75d104b5557889aa5a91fc4ca545ea7c07062f"
+    },
+    {
+      "sourcePath": "dist/assets/catalog-dictionary.js",
+      "sourceSha256": "0723fb0bd796b9e9befffe6a9e62997d35eb8449cf127fa8ab39848152ec3111",
+      "archivePath": "agensi/produksi/original/dist/assets/catalog-dictionary.js",
+      "archiveSha256": "0723fb0bd796b9e9befffe6a9e62997d35eb8449cf127fa8ab39848152ec3111"
+    },
+    {
+      "sourcePath": "dist/assets/catalog.js",
+      "sourceSha256": "ccd3abf0d8ceccae673fa4071caec7d1173b08d06af0a122c3553ed8f1085891",
+      "archivePath": "agensi/produksi/original/dist/assets/catalog.js",
+      "archiveSha256": "ccd3abf0d8ceccae673fa4071caec7d1173b08d06af0a122c3553ed8f1085891"
+    },
+    {
+      "sourcePath": "dist/assets/hatlapa-casting.js",
+      "sourceSha256": "b715c20aeeaa83dd5b43c094a60c15800a3925c952be91072dd660326243a49b",
+      "archivePath": "agensi/produksi/original/dist/assets/hatlapa-casting.js",
+      "archiveSha256": "b715c20aeeaa83dd5b43c094a60c15800a3925c952be91072dd660326243a49b"
+    },
+    {
+      "sourcePath": "dist/assets/hatlapa-preview.png",
+      "sourceSha256": "2b318a57ad1d3ad677e7ca38d5106dff635ceccaafebe6a9ab37367560dab160",
+      "archivePath": "agensi/produksi/original/dist/assets/hatlapa-preview.png",
+      "archiveSha256": "2b318a57ad1d3ad677e7ca38d5106dff635ceccaafebe6a9ab37367560dab160"
+    },
+    {
+      "sourcePath": "dist/assets/hatlapa-workspace.js",
+      "sourceSha256": "97e07dda59b8aab290153de15a171788f4bf24600d4c63155ca1716c7f4cc108",
+      "archivePath": "agensi/produksi/original/dist/assets/hatlapa-workspace.js",
+      "archiveSha256": "97e07dda59b8aab290153de15a171788f4bf24600d4c63155ca1716c7f4cc108"
+    },
+    {
+      "sourcePath": "dist/assets/hatlapa.css",
+      "sourceSha256": "6551f96295d84f1855874c52ae1cf901a7623f16e475948b33985f69aac15d2a",
+      "archivePath": "agensi/produksi/original/dist/assets/hatlapa.css",
+      "archiveSha256": "6551f96295d84f1855874c52ae1cf901a7623f16e475948b33985f69aac15d2a"
+    },
+    {
+      "sourcePath": "dist/assets/hatlapa.js",
+      "sourceSha256": "cb365f256aaed2c22fa99b61b3a56a70cda5e4655b79e7d4937a57417a32bbe2",
+      "archivePath": "agensi/produksi/original/dist/assets/hatlapa.js",
+      "archiveSha256": "cb365f256aaed2c22fa99b61b3a56a70cda5e4655b79e7d4937a57417a32bbe2"
+    },
+    {
+      "sourcePath": "dist/assets/simulator-theme.css",
+      "sourceSha256": "881fa4bf15fc0381ea44989062b8d779a0a894e9f07b0668d9683a6f833f9cbd",
+      "archivePath": "agensi/produksi/original/dist/assets/simulator-theme.css",
+      "archiveSha256": "881fa4bf15fc0381ea44989062b8d779a0a894e9f07b0668d9683a6f833f9cbd"
+    },
+    {
+      "sourcePath": "dist/assets/site.css",
+      "sourceSha256": "92ed34bbe359b2f4c73a0ce525a8c1ce9032bfbf3ad378332f6ae0e5801334bc",
+      "archivePath": "agensi/produksi/original/dist/assets/site.css",
+      "archiveSha256": "92ed34bbe359b2f4c73a0ce525a8c1ce9032bfbf3ad378332f6ae0e5801334bc"
+    },
+    {
+      "sourcePath": "dist/assets/three.min.js",
+      "sourceSha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
+      "archivePath": "agensi/produksi/original/dist/assets/three.min.js",
+      "archiveSha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2"
+    },
+    {
+      "sourcePath": "dist/assets/viewer-shell.js",
+      "sourceSha256": "9902d25afad50280a97f41bc4ce6141e2ece4ed9471484b7d24e7c955d1bba2d",
+      "archivePath": "agensi/produksi/original/dist/assets/viewer-shell.js",
+      "archiveSha256": "9902d25afad50280a97f41bc4ce6141e2ece4ed9471484b7d24e7c955d1bba2d"
+    },
+    {
+      "sourcePath": "dist/assets/viewer.css",
+      "sourceSha256": "beb4769c087f7979b6ac62309069725f91a29eef5201eef15ae333fd8d3316cd",
+      "archivePath": "agensi/produksi/original/dist/assets/viewer.css",
+      "archiveSha256": "beb4769c087f7979b6ac62309069725f91a29eef5201eef15ae333fd8d3316cd"
+    },
+    {
+      "sourcePath": "dist/hatlapa.html",
+      "sourceSha256": "0792fcc571c9bca4310708c071f17cbf9ef9414a4f3843be18ff0b6726048961",
+      "archivePath": "agensi/produksi/original/dist/hatlapa.html",
+      "archiveSha256": "0792fcc571c9bca4310708c071f17cbf9ef9414a4f3843be18ff0b6726048961"
+    },
+    {
+      "sourcePath": "dist/index.html",
+      "sourceSha256": "d51c523337ddfbe6eefa972069992de4a196e141063eddef02b8bb9b1a57efd6",
+      "archivePath": "agensi/produksi/original/dist/index.html",
+      "archiveSha256": "d51c523337ddfbe6eefa972069992de4a196e141063eddef02b8bb9b1a57efd6"
+    },
+    {
+      "sourcePath": "dist/referensi.html",
+      "sourceSha256": "ca6162bb4abcfe89f9ab94a27aac2b1f2d532690ebcba696d6cc64c1bb8d12f3",
+      "archivePath": "agensi/produksi/original/dist/referensi.html",
+      "archiveSha256": "ca6162bb4abcfe89f9ab94a27aac2b1f2d532690ebcba696d6cc64c1bb8d12f3"
+    },
+    {
+      "sourcePath": "dist/workspace.html",
+      "sourceSha256": "4652805f42e41331fb065cfd1aa18cfedb0bb948fed2afb69250f97d11a48402",
+      "archivePath": "agensi/produksi/original/dist/workspace.html",
+      "archiveSha256": "4652805f42e41331fb065cfd1aa18cfedb0bb948fed2afb69250f97d11a48402"
+    },
+    {
+      "sourcePath": "docs/PROJECT_MEMORY.md",
+      "sourceSha256": "c2562ff5897faad22921b0d5b37ea8f4fd6a87f66b75c8ac596c80f22b0a07bf",
+      "archivePath": "agensi/qa/history-sites-v5/docs/PROJECT_MEMORY.md",
+      "archiveSha256": "c2562ff5897faad22921b0d5b37ea8f4fd6a87f66b75c8ac596c80f22b0a07bf"
+    },
+    {
+      "sourcePath": "docs/audit/REVISI.md",
+      "sourceSha256": "a95ed323f237c6488bd114f51184e6c3c067e4f28f045fba8579eb7a3402b8de",
+      "archivePath": "agensi/qa/history-sites-v5/docs/audit/REVISI.md",
+      "archiveSha256": "a95ed323f237c6488bd114f51184e6c3c067e4f28f045fba8579eb7a3402b8de"
+    },
+    {
+      "sourcePath": "docs/audit/evidence/4962af2/RESULTS.md",
+      "sourceSha256": "95e39d1ba06b6aaf8e0b027faf993110d155435e16f3ab69e6acf1e182b3b02f",
+      "archivePath": "agensi/qa/history-sites-v5/docs/audit/evidence/4962af2/RESULTS.md",
+      "archiveSha256": "95e39d1ba06b6aaf8e0b027faf993110d155435e16f3ab69e6acf1e182b3b02f"
+    },
+    {
+      "sourcePath": "docs/audit/evidence/4962af2/catalog.cjs",
+      "sourceSha256": "2c0066f0b587b8cf6186e8d334ad3eafaed2c9df074dcc075e2586ad78612efe",
+      "archivePath": "agensi/qa/history-sites-v5/docs/audit/evidence/4962af2/catalog.cjs",
+      "archiveSha256": "2c0066f0b587b8cf6186e8d334ad3eafaed2c9df074dcc075e2586ad78612efe"
+    },
+    {
+      "sourcePath": "docs/audit/evidence/4962af2/check.cjs",
+      "sourceSha256": "16b8a8ac2c9de747faa8af65db1af43fad0319715cd7291b9fe2505ca240d303",
+      "archivePath": "agensi/qa/history-sites-v5/docs/audit/evidence/4962af2/check.cjs",
+      "archiveSha256": "16b8a8ac2c9de747faa8af65db1af43fad0319715cd7291b9fe2505ca240d303"
+    },
+    {
+      "sourcePath": "docs/audit/evidence/4962af2/cutaway-neutral.png",
+      "sourceSha256": "7ac6c47cd58d9e97830b453ed088070bf7c65f58b82f317b15dc70c1d2b436c9",
+      "archivePath": "agensi/qa/history-sites-v5/docs/audit/evidence/4962af2/cutaway-neutral.png",
+      "archiveSha256": "7ac6c47cd58d9e97830b453ed088070bf7c65f58b82f317b15dc70c1d2b436c9"
+    },
+    {
+      "sourcePath": "docs/audit/evidence/4962af2/exploded-neutral.png",
+      "sourceSha256": "f52318eaa415ebb17e13ab1d654f13b5290668314811ea25118b997ace3b19c8",
+      "archivePath": "agensi/qa/history-sites-v5/docs/audit/evidence/4962af2/exploded-neutral.png",
+      "archiveSha256": "f52318eaa415ebb17e13ab1d654f13b5290668314811ea25118b997ace3b19c8"
+    },
+    {
+      "sourcePath": "docs/audit/evidence/4962af2/fallback.cjs",
+      "sourceSha256": "be768a467edcac2e420c49abd2baf520e91a8f5031460220aa69acb62ffb7287",
+      "archivePath": "agensi/qa/history-sites-v5/docs/audit/evidence/4962af2/fallback.cjs",
+      "archiveSha256": "be768a467edcac2e420c49abd2baf520e91a8f5031460220aa69acb62ffb7287"
+    },
+    {
+      "sourcePath": "docs/audit/evidence/4962af2/front.png",
+      "sourceSha256": "f91ab45662cb8702a93a0d9796f6d26bd5692e6a414f6f787f72b3c333e39903",
+      "archivePath": "agensi/qa/history-sites-v5/docs/audit/evidence/4962af2/front.png",
+      "archiveSha256": "f91ab45662cb8702a93a0d9796f6d26bd5692e6a414f6f787f72b3c333e39903"
+    },
+    {
+      "sourcePath": "docs/audit/evidence/4962af2/perspective.png",
+      "sourceSha256": "48083fc6fd940a4f065ddfd611f090d84f329e8669d2a9939a44063ce4a0f6b8",
+      "archivePath": "agensi/qa/history-sites-v5/docs/audit/evidence/4962af2/perspective.png",
+      "archiveSha256": "48083fc6fd940a4f065ddfd611f090d84f329e8669d2a9939a44063ce4a0f6b8"
+    },
+    {
+      "sourcePath": "docs/audit/evidence/4962af2/side.png",
+      "sourceSha256": "f9863f75b262cce281ed48a8f7d34fa75683a98c929f3039c6c1d0a691e308a0",
+      "archivePath": "agensi/qa/history-sites-v5/docs/audit/evidence/4962af2/side.png",
+      "archiveSha256": "f9863f75b262cce281ed48a8f7d34fa75683a98c929f3039c6c1d0a691e308a0"
+    },
+    {
+      "sourcePath": "docs/audit/evidence/presisi-body/REPORT.md",
+      "sourceSha256": "57ceab4b5203cf38eba8b0ac6efd260ea3c55266bbb83c37827681b8fbe225d1",
+      "archivePath": "agensi/qa/history-sites-v5/docs/audit/evidence/presisi-body/REPORT.md",
+      "archiveSha256": "57ceab4b5203cf38eba8b0ac6efd260ea3c55266bbb83c37827681b8fbe225d1"
+    },
+    {
+      "sourcePath": "docs/audit/evidence/presisi-body/after/body-neutral.png",
+      "sourceSha256": "58f3c603548146aa069dd40eb1162d664ca45df74d50b13a3af72b0fc62d53fc",
+      "archivePath": "agensi/qa/history-sites-v5/docs/audit/evidence/presisi-body/after/body-neutral.png",
+      "archiveSha256": "58f3c603548146aa069dd40eb1162d664ca45df74d50b13a3af72b0fc62d53fc"
+    },
+    {
+      "sourcePath": "docs/audit/evidence/presisi-body/after/cutaway-neutral.png",
+      "sourceSha256": "138047e6f5700b509f01fa5e94af5f9f0cfef884fe650b732eb6b66aefc71541",
+      "archivePath": "agensi/qa/history-sites-v5/docs/audit/evidence/presisi-body/after/cutaway-neutral.png",
+      "archiveSha256": "138047e6f5700b509f01fa5e94af5f9f0cfef884fe650b732eb6b66aefc71541"
+    },
+    {
+      "sourcePath": "docs/audit/evidence/presisi-body/after/exploded-neutral.png",
+      "sourceSha256": "378643d3729d674096f504ca0f6f9f4bfdc592ea26f1c7abcc729ce71b89a6ef",
+      "archivePath": "agensi/qa/history-sites-v5/docs/audit/evidence/presisi-body/after/exploded-neutral.png",
+      "archiveSha256": "378643d3729d674096f504ca0f6f9f4bfdc592ea26f1c7abcc729ce71b89a6ef"
+    },
+    {
+      "sourcePath": "docs/audit/evidence/presisi-body/after/front.png",
+      "sourceSha256": "a38819db17b95edb56d771c737b4365eaa445bfe11d032e68ca2e2e6ff35d929",
+      "archivePath": "agensi/qa/history-sites-v5/docs/audit/evidence/presisi-body/after/front.png",
+      "archiveSha256": "a38819db17b95edb56d771c737b4365eaa445bfe11d032e68ca2e2e6ff35d929"
+    },
+    {
+      "sourcePath": "docs/audit/evidence/presisi-body/after/left-neutral.png",
+      "sourceSha256": "eb2d41a1cad86f4e358156f2436e4b8216650a46c0a729422da661d390332286",
+      "archivePath": "agensi/qa/history-sites-v5/docs/audit/evidence/presisi-body/after/left-neutral.png",
+      "archiveSha256": "eb2d41a1cad86f4e358156f2436e4b8216650a46c0a729422da661d390332286"
+    },
+    {
+      "sourcePath": "docs/audit/evidence/presisi-body/after/neutral.png",
+      "sourceSha256": "1496a03a7a5b27c28e017a00f6de806a850d2636ac5a3683ad0a516351d70f0b",
+      "archivePath": "agensi/qa/history-sites-v5/docs/audit/evidence/presisi-body/after/neutral.png",
+      "archiveSha256": "1496a03a7a5b27c28e017a00f6de806a850d2636ac5a3683ad0a516351d70f0b"
+    },
+    {
+      "sourcePath": "docs/audit/evidence/presisi-body/after/perspective.png",
+      "sourceSha256": "2b318a57ad1d3ad677e7ca38d5106dff635ceccaafebe6a9ab37367560dab160",
+      "archivePath": "agensi/qa/history-sites-v5/docs/audit/evidence/presisi-body/after/perspective.png",
+      "archiveSha256": "2b318a57ad1d3ad677e7ca38d5106dff635ceccaafebe6a9ab37367560dab160"
+    },
+    {
+      "sourcePath": "docs/audit/evidence/presisi-body/after/side.png",
+      "sourceSha256": "80f0674dec02a1b57bf06b60aa461448f1f9e47350983c6695bc6d08a3ce1e02",
+      "archivePath": "agensi/qa/history-sites-v5/docs/audit/evidence/presisi-body/after/side.png",
+      "archiveSha256": "80f0674dec02a1b57bf06b60aa461448f1f9e47350983c6695bc6d08a3ce1e02"
+    },
+    {
+      "sourcePath": "docs/audit/evidence/presisi-body/after/tests.txt",
+      "sourceSha256": "db345613b06ac8d9110daf8a656765898cec1866d4b8493c2b349b4519ac17b3",
+      "archivePath": "agensi/qa/history-sites-v5/docs/audit/evidence/presisi-body/after/tests.txt",
+      "archiveSha256": "db345613b06ac8d9110daf8a656765898cec1866d4b8493c2b349b4519ac17b3"
+    },
+    {
+      "sourcePath": "docs/audit/evidence/presisi-body/before/body-neutral.png",
+      "sourceSha256": "51b67905d707ac94d6f667dfd17dc653aed24ac1afa05814963f80a8c84c27e1",
+      "archivePath": "agensi/qa/history-sites-v5/docs/audit/evidence/presisi-body/before/body-neutral.png",
+      "archiveSha256": "51b67905d707ac94d6f667dfd17dc653aed24ac1afa05814963f80a8c84c27e1"
+    },
+    {
+      "sourcePath": "docs/audit/evidence/presisi-body/before/front.png",
+      "sourceSha256": "1a4bdf10a8427773f9f1d641e31b996659301ccce4757fa3744a2c57cc38f6f3",
+      "archivePath": "agensi/qa/history-sites-v5/docs/audit/evidence/presisi-body/before/front.png",
+      "archiveSha256": "1a4bdf10a8427773f9f1d641e31b996659301ccce4757fa3744a2c57cc38f6f3"
+    },
+    {
+      "sourcePath": "docs/audit/evidence/presisi-body/before/left-neutral.png",
+      "sourceSha256": "b6049b34c87f4e8b89c80775bc4f1c0c86a3c5be51c61dcc6ea990b141596be1",
+      "archivePath": "agensi/qa/history-sites-v5/docs/audit/evidence/presisi-body/before/left-neutral.png",
+      "archiveSha256": "b6049b34c87f4e8b89c80775bc4f1c0c86a3c5be51c61dcc6ea990b141596be1"
+    },
+    {
+      "sourcePath": "docs/audit/evidence/presisi-body/before/neutral.png",
+      "sourceSha256": "4b35837f222bb69e2606a620773fb0c3bccd5754a32fc4f023f20af8adb065a9",
+      "archivePath": "agensi/qa/history-sites-v5/docs/audit/evidence/presisi-body/before/neutral.png",
+      "archiveSha256": "4b35837f222bb69e2606a620773fb0c3bccd5754a32fc4f023f20af8adb065a9"
+    },
+    {
+      "sourcePath": "docs/audit/evidence/presisi-body/before/perspective.png",
+      "sourceSha256": "6a04a7cd8b4ea491186de92f9cbcc8d9337a88c6bd9770d9660b94265caed9d0",
+      "archivePath": "agensi/qa/history-sites-v5/docs/audit/evidence/presisi-body/before/perspective.png",
+      "archiveSha256": "6a04a7cd8b4ea491186de92f9cbcc8d9337a88c6bd9770d9660b94265caed9d0"
+    },
+    {
+      "sourcePath": "docs/audit/evidence/presisi-body/before/side.png",
+      "sourceSha256": "a4201c89135c82845150c4383b012f1f5f327217b0ef1c711b9a642bcacb6dd7",
+      "archivePath": "agensi/qa/history-sites-v5/docs/audit/evidence/presisi-body/before/side.png",
+      "archiveSha256": "a4201c89135c82845150c4383b012f1f5f327217b0ef1c711b9a642bcacb6dd7"
+    },
+    {
+      "sourcePath": "docs/audit/evidence/presisi-body/before/tests.txt",
+      "sourceSha256": "bfb32da2323644a98173ef4beadabef3bbadeb0d2da00ff1cb6a32f9ecc33598",
+      "archivePath": "agensi/qa/history-sites-v5/docs/audit/evidence/presisi-body/before/tests.txt",
+      "archiveSha256": "bfb32da2323644a98173ef4beadabef3bbadeb0d2da00ff1cb6a32f9ecc33598"
+    },
+    {
+      "sourcePath": "docs/audit/evidence/presisi-body/casting-topology.json",
+      "sourceSha256": "30e4189e9d45a9be07667e54413ee7f4c94c336ee6f352f450ef96ccd6438dae",
+      "archivePath": "agensi/qa/history-sites-v5/docs/audit/evidence/presisi-body/casting-topology.json",
+      "archiveSha256": "30e4189e9d45a9be07667e54413ee7f4c94c336ee6f352f450ef96ccd6438dae"
+    },
+    {
+      "sourcePath": "docs/audit/evidence/presisi-body/clearance-draft-failed.json",
+      "sourceSha256": "036e7ef62db0b886881bdd9996276533dfd9180f9627bb9eb664afd0425d8989",
+      "archivePath": "agensi/qa/history-sites-v5/docs/audit/evidence/presisi-body/clearance-draft-failed.json",
+      "archiveSha256": "036e7ef62db0b886881bdd9996276533dfd9180f9627bb9eb664afd0425d8989"
+    },
+    {
+      "sourcePath": "docs/audit/evidence/presisi-body/clearance.json",
+      "sourceSha256": "712977784ae2f1bbfe511bf65e19ec82a516b6165c3f2eeace9374ac11f30dc8",
+      "archivePath": "agensi/qa/history-sites-v5/docs/audit/evidence/presisi-body/clearance.json",
+      "archiveSha256": "712977784ae2f1bbfe511bf65e19ec82a516b6165c3f2eeace9374ac11f30dc8"
+    },
+    {
+      "sourcePath": "docs/audit/evidence/presisi-body/measurements.json",
+      "sourceSha256": "24a0713b97603d8e45157a80d64b18463305a32d04243e3fd66707822bef5eb6",
+      "archivePath": "agensi/qa/history-sites-v5/docs/audit/evidence/presisi-body/measurements.json",
+      "archiveSha256": "24a0713b97603d8e45157a80d64b18463305a32d04243e3fd66707822bef5eb6"
+    },
+    {
+      "sourcePath": "docs/audit/evidence/presisi-body/skill-installation.json",
+      "sourceSha256": "e80be3fcfa1a4688529014803835d97d464d3e54c786a174e932b1cdeee017ee",
+      "archivePath": "agensi/qa/history-sites-v5/docs/audit/evidence/presisi-body/skill-installation.json",
+      "archiveSha256": "e80be3fcfa1a4688529014803835d97d464d3e54c786a174e932b1cdeee017ee"
+    },
+    {
+      "sourcePath": "docs/audit/evidence/workspace-man/REPORT.md",
+      "sourceSha256": "cfec45ea1203fd434e3ded2743b4416dc7c1fa4f8d254c3e14ccbe56cc9997b1",
+      "archivePath": "agensi/qa/history-sites-v5/docs/audit/evidence/workspace-man/REPORT.md",
+      "archiveSha256": "cfec45ea1203fd434e3ded2743b4416dc7c1fa4f8d254c3e14ccbe56cc9997b1"
+    },
+    {
+      "sourcePath": "docs/audit/evidence/workspace-man/source-comparison.json",
+      "sourceSha256": "bb03a150346b64c498aaa9af51c212bb721aadb2d2efbceac7807d66af09e93f",
+      "archivePath": "agensi/qa/history-sites-v5/docs/audit/evidence/workspace-man/source-comparison.json",
+      "archiveSha256": "bb03a150346b64c498aaa9af51c212bb721aadb2d2efbceac7807d66af09e93f"
+    },
+    {
+      "sourcePath": "scripts/build-crankcase.py",
+      "sourceSha256": "a1428aa1926caf8a20ef978152c88296c3fc1ee8e6786ec774c2485bf5a103c7",
+      "archivePath": "agensi/produksi/original/scripts/build-crankcase.py",
+      "archiveSha256": "a1428aa1926caf8a20ef978152c88296c3fc1ee8e6786ec774c2485bf5a103c7"
+    },
+    {
+      "sourcePath": "scripts/check-casting-clearance.py",
+      "sourceSha256": "d6e94a16a3c9be9ae49b9ae0d9283d28d77bbaaa177cdb11818a8e8ba910dab7",
+      "archivePath": "agensi/produksi/original/scripts/check-casting-clearance.py",
+      "archiveSha256": "d6e94a16a3c9be9ae49b9ae0d9283d28d77bbaaa177cdb11818a8e8ba910dab7"
+    },
+    {
+      "sourcePath": "scripts/qa/catalog.cjs",
+      "sourceSha256": "cee0868165ecfcba8f6f0d2f92645604db0a12fa66f95892fcd0110936be68b2",
+      "archivePath": "agensi/produksi/original/scripts/qa/catalog.cjs",
+      "archiveSha256": "cee0868165ecfcba8f6f0d2f92645604db0a12fa66f95892fcd0110936be68b2"
+    },
+    {
+      "sourcePath": "scripts/qa/check.cjs",
+      "sourceSha256": "fc537c7cdd20fdde43034f492fab497234b16cb0c3e7bc5d685307c58a661565",
+      "archivePath": "agensi/produksi/original/scripts/qa/check.cjs",
+      "archiveSha256": "fc537c7cdd20fdde43034f492fab497234b16cb0c3e7bc5d685307c58a661565"
+    },
+    {
+      "sourcePath": "scripts/qa/export-views.cjs",
+      "sourceSha256": "3c6cca4aa027258d6a57026b3b0c5d10ec8dfeb5202bf2fc6476a92ddefd2233",
+      "archivePath": "agensi/produksi/original/scripts/qa/export-views.cjs",
+      "archiveSha256": "3c6cca4aa027258d6a57026b3b0c5d10ec8dfeb5202bf2fc6476a92ddefd2233"
+    },
+    {
+      "sourcePath": "scripts/qa/fallback.cjs",
+      "sourceSha256": "6844a9db67c448be97a09b8de6d7f71e531aa7b45c32fbbd1fb31fa64b8b9a0f",
+      "archivePath": "agensi/produksi/original/scripts/qa/fallback.cjs",
+      "archiveSha256": "6844a9db67c448be97a09b8de6d7f71e531aa7b45c32fbbd1fb31fa64b8b9a0f"
+    },
+    {
+      "sourcePath": "scripts/render-body-audit.py",
+      "sourceSha256": "1a98ac16a8013c43ae345d080797e88c2f2e21bc95e17c3d52c2d3e627699dfc",
+      "archivePath": "agensi/produksi/original/scripts/render-body-audit.py",
+      "archiveSha256": "1a98ac16a8013c43ae345d080797e88c2f2e21bc95e17c3d52c2d3e627699dfc"
+    },
+    {
+      "sourcePath": "skills-lock.json",
+      "sourceSha256": "dea8d7371fd38a9b72bc42c42ace9b424ce886fdcca9e4ac549e5eef0d64abac",
+      "archivePath": "agensi/produksi/original/skills-lock.json",
+      "archiveSha256": "dea8d7371fd38a9b72bc42c42ace9b424ce886fdcca9e4ac549e5eef0d64abac"
+    }
+  ],
+  "activeFilesSha256": {
+    "model/manifest.json": "6a77809f9289f48147a3a3b2519d1aecf54eefef7d03dae53ec47f9f39a596b6",
+    "model/assets/casting.json": "fa692ab41a622f5fdb12888be3f7ce71001fe056720354471a73a0d88aba65e5",
+    "model/assets/preview.png": "2b318a57ad1d3ad677e7ca38d5106dff635ceccaafebe6a9ab37367560dab160",
+    "model/assets/inventory.json": "a31aeb5061ea1e07b81cea990979e59b0694be0c32de13547c8fa63eeeb53662",
+    "runtime/simulation.js": "3dd5be053b2def0eb6933a4c2766c3a5c44143ce039926097a3683b0ed7ed9d3",
+    "runtime/geometry.js": "ff251172a277db000f2519be8aac11304e435655841abb560acae0b706f152f1",
+    "runtime/vendor/three.min.js": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
+    "runtime/vendor/THREE-LICENSE.txt": "7dddf7c5b8fd10ee654db8857d75d104b5557889aa5a91fc4ca545ea7c07062f",
+    "runtime/vendor/OrbitControls.js": "02bb4ade710f3e607329e37a21f098bc3ac70eb6e33daf8a65e79f4db785e7b2",
+    "ui-workspace/index.html": "150d1f9980e95672bcf41132e926832e00fa528970ddf434761018aeec3b2700",
+    "ui-workspace/minimal.html": "150d1f9980e95672bcf41132e926832e00fa528970ddf434761018aeec3b2700",
+    "ui-workspace/workspace.js": "14595feff3a23fe22ce59b3932f65a1a8dd5728764fc5ecb90e56bcc3b94f0c9",
+    "ui-workspace/boot.js": "fda47d410b1a59687bf4e9d10939cc7c67750d5110ae61ab77a9ab4685f7517a",
+    "ui-workspace/assets/hatlapa.css": "6551f96295d84f1855874c52ae1cf901a7623f16e475948b33985f69aac15d2a",
+    "ui-workspace/assets/viewer.css": "beb4769c087f7979b6ac62309069725f91a29eef5201eef15ae333fd8d3316cd",
+    "ui-workspace/assets/simulator-theme.css": "881fa4bf15fc0381ea44989062b8d779a0a894e9f07b0668d9683a6f833f9cbd",
+    "ui-workspace/assets/viewer-shell.js": "9902d25afad50280a97f41bc4ce6141e2ece4ed9471484b7d24e7c955d1bba2d",
+    "agensi/referensi/viewer/index.html": "a85f5dcef5b7e70916dcc9e12d79d88139f6f1462e9d64d43ac50b1f02f8eee9",
+    "agensi/referensi/viewer/assets/site.css": "92ed34bbe359b2f4c73a0ce525a8c1ce9032bfbf3ad378332f6ae0e5801334bc"
+  },
+  "transformations": [
+    {
+      "source": "dist/assets/hatlapa-casting.js",
+      "target": "model/assets/casting.json",
+      "change": "Remove assignment wrapper only; numeric position/index arrays unchanged."
+    },
+    {
+      "source": "dist/assets/hatlapa.js",
+      "targets": [
+        "runtime/geometry.js",
+        "runtime/simulation.js",
+        "ui-workspace/workspace.js"
+      ],
+      "change": "Extract geometry and simulation factories. Component DOM creation and readouts supplied by UI callbacks; geometry/animation calculations unchanged. URLs remapped to local package."
+    },
+    {
+      "source": "dist/hatlapa.html",
+      "targets": [
+        "ui-workspace/index.html",
+        "ui-workspace/minimal.html"
+      ],
+      "change": "Vendored runtime paths and ES module boot; same functional viewer, minimal is compatibility entry not a different model."
+    },
+    {
+      "source": "dist/workspace.html",
+      "target": "agensi/produksi/original/dist/workspace.html",
+      "change": "Original outer catalog/iframe page archived; Alur embeds actual viewer directly."
+    },
+    {
+      "target": "model/assets/inventory.json",
+      "change": "Derived by evaluating actual imported runtime with mocked rendering;24 assemblies,67 named subparts,464 meshes; IDs are model positions, not OEM part numbers."
+    }
+  ],
+  "qa": {
+    "historical": "agensi/qa/history-sites-v5",
+    "currentImport": "agensi/qa/import-v1",
+    "browserVisual": "UNVERIFIED"
+  }
+}

@@ -1,0 +1,3301 @@
+{
+  "schemaVersion": 1,
+  "id": "hatlapa-v150-r01",
+  "source": "Measured from imported procedural runtime; model positions are not OEM part numbers.",
+  "assemblyCount": 24,
+  "meshCount": 464,
+  "assemblies": [
+    {
+      "id": "base",
+      "name": "Bingkai & dudukan",
+      "description": "Bedplate menopang motor dan kompresor pada satu rakitan. Kaki, baut fondasi, dan bantalan menjaga kedudukan serta membantu mengendalikan getaran.",
+      "subparts": [
+        {
+          "name": "Kaki depan dan mounting tiga titik",
+          "meshCount": 8
+        },
+        {
+          "name": "Bedplate motor dan mounting belakang",
+          "meshCount": 4
+        }
+      ],
+      "meshCount": 12,
+      "meshes": [
+        {
+          "id": "base-mesh-001",
+          "label": "Kaki depan dan mounting tiga titik",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "base-mesh-002",
+          "label": "Kaki depan dan mounting tiga titik",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "base-mesh-003",
+          "label": "Kaki depan dan mounting tiga titik",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "base-mesh-004",
+          "label": "Kaki depan dan mounting tiga titik",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "base-mesh-005",
+          "label": "Kaki depan dan mounting tiga titik",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "base-mesh-006",
+          "label": "Kaki depan dan mounting tiga titik",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "base-mesh-007",
+          "label": "Kaki depan dan mounting tiga titik",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "base-mesh-008",
+          "label": "Kaki depan dan mounting tiga titik",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "base-mesh-009",
+          "label": "Bedplate motor dan mounting belakang",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "base-mesh-010",
+          "label": "Bedplate motor dan mounting belakang",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "base-mesh-011",
+          "label": "Bedplate motor dan mounting belakang",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "base-mesh-012",
+          "label": "Bedplate motor dan mounting belakang",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        }
+      ]
+    },
+    {
+      "id": "housing",
+      "name": "Crankcase & tutup inspeksi",
+      "description": "Casing cor berongga menampung poros, bantalan utama, dan bak oli. Kontur membulat, kaki melengkung, dan leher silinder mengikuti ciri foto V150; dimensi detail masih estimasi. Tutup inspeksi dapat dilihat terpisah dengan penggeser Bongkar. Potongan membuka bagian depan rumah untuk melihat mekanisme.",
+      "subparts": [
+        {
+          "name": "Casing cor berongga dan leher silinder",
+          "meshCount": 1
+        },
+        {
+          "name": "Flange depan rumah engkol",
+          "meshCount": 1
+        },
+        {
+          "name": "Kaki cor melengkung dan rusuk depan",
+          "meshCount": 4
+        },
+        {
+          "name": "Tutup inspeksi, gasket, dan baut",
+          "meshCount": 12
+        },
+        {
+          "name": "Sight glass level oli",
+          "meshCount": 1
+        },
+        {
+          "name": "Oil filler, dipstick, dan drain plug",
+          "meshCount": 4
+        },
+        {
+          "name": "Breather crankcase",
+          "meshCount": 2
+        }
+      ],
+      "meshCount": 25,
+      "meshes": [
+        {
+          "id": "housing-mesh-001",
+          "label": "Casing cor berongga dan leher silinder",
+          "geometryType": "BufferGeometry",
+          "vertexCount": 5292
+        },
+        {
+          "id": "housing-mesh-002",
+          "label": "Flange depan rumah engkol",
+          "geometryType": "LatheGeometry",
+          "vertexCount": 245
+        },
+        {
+          "id": "housing-mesh-003",
+          "label": "Kaki cor melengkung dan rusuk depan",
+          "geometryType": "ExtrudeGeometry",
+          "vertexCount": 1668
+        },
+        {
+          "id": "housing-mesh-004",
+          "label": "Kaki cor melengkung dan rusuk depan",
+          "geometryType": "ExtrudeGeometry",
+          "vertexCount": 180
+        },
+        {
+          "id": "housing-mesh-005",
+          "label": "Kaki cor melengkung dan rusuk depan",
+          "geometryType": "ExtrudeGeometry",
+          "vertexCount": 1668
+        },
+        {
+          "id": "housing-mesh-006",
+          "label": "Kaki cor melengkung dan rusuk depan",
+          "geometryType": "ExtrudeGeometry",
+          "vertexCount": 180
+        },
+        {
+          "id": "housing-mesh-007",
+          "label": "Tutup inspeksi, gasket, dan baut",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "housing-mesh-008",
+          "label": "Tutup inspeksi, gasket, dan baut",
+          "geometryType": "LatheGeometry",
+          "vertexCount": 245
+        },
+        {
+          "id": "housing-mesh-009",
+          "label": "Tutup inspeksi, gasket, dan baut",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "housing-mesh-010",
+          "label": "Tutup inspeksi, gasket, dan baut",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "housing-mesh-011",
+          "label": "Tutup inspeksi, gasket, dan baut",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "housing-mesh-012",
+          "label": "Tutup inspeksi, gasket, dan baut",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "housing-mesh-013",
+          "label": "Tutup inspeksi, gasket, dan baut",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "housing-mesh-014",
+          "label": "Tutup inspeksi, gasket, dan baut",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "housing-mesh-015",
+          "label": "Tutup inspeksi, gasket, dan baut",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "housing-mesh-016",
+          "label": "Tutup inspeksi, gasket, dan baut",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "housing-mesh-017",
+          "label": "Tutup inspeksi, gasket, dan baut",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "housing-mesh-018",
+          "label": "Tutup inspeksi, gasket, dan baut",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "housing-mesh-019",
+          "label": "Sight glass level oli",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "housing-mesh-020",
+          "label": "Oil filler, dipstick, dan drain plug",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "housing-mesh-021",
+          "label": "Oil filler, dipstick, dan drain plug",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 52
+        },
+        {
+          "id": "housing-mesh-022",
+          "label": "Oil filler, dipstick, dan drain plug",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "housing-mesh-023",
+          "label": "Oil filler, dipstick, dan drain plug",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "housing-mesh-024",
+          "label": "Breather crankcase",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "housing-mesh-025",
+          "label": "Breather crankcase",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        }
+      ]
+    },
+    {
+      "id": "crank",
+      "name": "Poros engkol & bantalan",
+      "description": "Satu crank throw menggerakkan dua batang penghubung yang berdampingan. Jurnal utama berputar di bantalan. Pada V150, brosur menyebut taper roller main bearings dan cylindrical roller big-end bearings.",
+      "subparts": [
+        {
+          "name": "Poros engkol & bantalan",
+          "meshCount": 7
+        },
+        {
+          "name": "Taper roller main bearing",
+          "meshCount": 26
+        },
+        {
+          "name": "Pemercik oli — dimensi ilustratif",
+          "meshCount": 1
+        }
+      ],
+      "meshCount": 34,
+      "meshes": [
+        {
+          "id": "crank-mesh-001",
+          "label": "Poros engkol & bantalan",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "crank-mesh-002",
+          "label": "Poros engkol & bantalan",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "crank-mesh-003",
+          "label": "Poros engkol & bantalan",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "crank-mesh-004",
+          "label": "Poros engkol & bantalan",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "crank-mesh-005",
+          "label": "Poros engkol & bantalan",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "crank-mesh-006",
+          "label": "Poros engkol & bantalan",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "crank-mesh-007",
+          "label": "Poros engkol & bantalan",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "crank-mesh-008",
+          "label": "Taper roller main bearing",
+          "geometryType": "LatheGeometry",
+          "vertexCount": 245
+        },
+        {
+          "id": "crank-mesh-009",
+          "label": "Taper roller main bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 76
+        },
+        {
+          "id": "crank-mesh-010",
+          "label": "Taper roller main bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 76
+        },
+        {
+          "id": "crank-mesh-011",
+          "label": "Taper roller main bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 76
+        },
+        {
+          "id": "crank-mesh-012",
+          "label": "Taper roller main bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 76
+        },
+        {
+          "id": "crank-mesh-013",
+          "label": "Taper roller main bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 76
+        },
+        {
+          "id": "crank-mesh-014",
+          "label": "Taper roller main bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 76
+        },
+        {
+          "id": "crank-mesh-015",
+          "label": "Taper roller main bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 76
+        },
+        {
+          "id": "crank-mesh-016",
+          "label": "Taper roller main bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 76
+        },
+        {
+          "id": "crank-mesh-017",
+          "label": "Taper roller main bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 76
+        },
+        {
+          "id": "crank-mesh-018",
+          "label": "Taper roller main bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 76
+        },
+        {
+          "id": "crank-mesh-019",
+          "label": "Taper roller main bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 76
+        },
+        {
+          "id": "crank-mesh-020",
+          "label": "Taper roller main bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 76
+        },
+        {
+          "id": "crank-mesh-021",
+          "label": "Taper roller main bearing",
+          "geometryType": "LatheGeometry",
+          "vertexCount": 245
+        },
+        {
+          "id": "crank-mesh-022",
+          "label": "Taper roller main bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 76
+        },
+        {
+          "id": "crank-mesh-023",
+          "label": "Taper roller main bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 76
+        },
+        {
+          "id": "crank-mesh-024",
+          "label": "Taper roller main bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 76
+        },
+        {
+          "id": "crank-mesh-025",
+          "label": "Taper roller main bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 76
+        },
+        {
+          "id": "crank-mesh-026",
+          "label": "Taper roller main bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 76
+        },
+        {
+          "id": "crank-mesh-027",
+          "label": "Taper roller main bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 76
+        },
+        {
+          "id": "crank-mesh-028",
+          "label": "Taper roller main bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 76
+        },
+        {
+          "id": "crank-mesh-029",
+          "label": "Taper roller main bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 76
+        },
+        {
+          "id": "crank-mesh-030",
+          "label": "Taper roller main bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 76
+        },
+        {
+          "id": "crank-mesh-031",
+          "label": "Taper roller main bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 76
+        },
+        {
+          "id": "crank-mesh-032",
+          "label": "Taper roller main bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 76
+        },
+        {
+          "id": "crank-mesh-033",
+          "label": "Taper roller main bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 76
+        },
+        {
+          "id": "crank-mesh-034",
+          "label": "Pemercik oli — dimensi ilustratif",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        }
+      ]
+    },
+    {
+      "id": "lp-cylinder",
+      "name": "Silinder LP · tingkat pertama",
+      "description": "Jaket air mengelilingi liner. Diameter tingkat pertama lebih besar karena menerima udara atmosfer. Tingkat kedua menerima udara yang telah dimampatkan dan didinginkan di intercooler.",
+      "subparts": [
+        {
+          "name": "Jaket air dan liner",
+          "meshCount": 21
+        }
+      ],
+      "meshCount": 21,
+      "meshes": [
+        {
+          "id": "lp-cylinder-mesh-001",
+          "label": "Jaket air dan liner",
+          "geometryType": "LatheGeometry",
+          "vertexCount": 245
+        },
+        {
+          "id": "lp-cylinder-mesh-002",
+          "label": "Jaket air dan liner",
+          "geometryType": "LatheGeometry",
+          "vertexCount": 245
+        },
+        {
+          "id": "lp-cylinder-mesh-003",
+          "label": "Jaket air dan liner",
+          "geometryType": "LatheGeometry",
+          "vertexCount": 245
+        },
+        {
+          "id": "lp-cylinder-mesh-004",
+          "label": "Jaket air dan liner",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "lp-cylinder-mesh-005",
+          "label": "Jaket air dan liner",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "lp-cylinder-mesh-006",
+          "label": "Jaket air dan liner",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "lp-cylinder-mesh-007",
+          "label": "Jaket air dan liner",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "lp-cylinder-mesh-008",
+          "label": "Jaket air dan liner",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "lp-cylinder-mesh-009",
+          "label": "Jaket air dan liner",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "lp-cylinder-mesh-010",
+          "label": "Jaket air dan liner",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "lp-cylinder-mesh-011",
+          "label": "Jaket air dan liner",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "lp-cylinder-mesh-012",
+          "label": "Jaket air dan liner",
+          "geometryType": "LatheGeometry",
+          "vertexCount": 245
+        },
+        {
+          "id": "lp-cylinder-mesh-013",
+          "label": "Jaket air dan liner",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "lp-cylinder-mesh-014",
+          "label": "Jaket air dan liner",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "lp-cylinder-mesh-015",
+          "label": "Jaket air dan liner",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "lp-cylinder-mesh-016",
+          "label": "Jaket air dan liner",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "lp-cylinder-mesh-017",
+          "label": "Jaket air dan liner",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "lp-cylinder-mesh-018",
+          "label": "Jaket air dan liner",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "lp-cylinder-mesh-019",
+          "label": "Jaket air dan liner",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "lp-cylinder-mesh-020",
+          "label": "Jaket air dan liner",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "lp-cylinder-mesh-021",
+          "label": "Jaket air dan liner",
+          "geometryType": "LatheGeometry",
+          "vertexCount": 245
+        }
+      ]
+    },
+    {
+      "id": "lp-head",
+      "name": "Kepala & katup LP",
+      "description": "Katup konsentris bekerja otomatis karena selisih tekanan. Pelat hisap terangkat saat ruang membesar. Pelat tekan terbuka di akhir kompresi. Gerakan pelat diperbesar untuk pembelajaran.",
+      "subparts": [
+        {
+          "name": "Cylinder head casting",
+          "meshCount": 11
+        },
+        {
+          "name": "Katup hisap konsentris",
+          "meshCount": 1
+        },
+        {
+          "name": "Katup tekan konsentris",
+          "meshCount": 3
+        },
+        {
+          "name": "Pegas katup dan dudukan",
+          "meshCount": 6
+        },
+        {
+          "name": "Baut pengikat kepala",
+          "meshCount": 4
+        }
+      ],
+      "meshCount": 25,
+      "meshes": [
+        {
+          "id": "lp-head-mesh-001",
+          "label": "Cylinder head casting",
+          "geometryType": "ExtrudeGeometry",
+          "vertexCount": 180
+        },
+        {
+          "id": "lp-head-mesh-002",
+          "label": "Cylinder head casting",
+          "geometryType": "LatheGeometry",
+          "vertexCount": 245
+        },
+        {
+          "id": "lp-head-mesh-003",
+          "label": "Cylinder head casting",
+          "geometryType": "LatheGeometry",
+          "vertexCount": 245
+        },
+        {
+          "id": "lp-head-mesh-004",
+          "label": "Cylinder head casting",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "lp-head-mesh-005",
+          "label": "Cylinder head casting",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "lp-head-mesh-006",
+          "label": "Cylinder head casting",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "lp-head-mesh-007",
+          "label": "Cylinder head casting",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "lp-head-mesh-008",
+          "label": "Cylinder head casting",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "lp-head-mesh-009",
+          "label": "Cylinder head casting",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "lp-head-mesh-010",
+          "label": "Cylinder head casting",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "lp-head-mesh-011",
+          "label": "Cylinder head casting",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "lp-head-mesh-012",
+          "label": "Katup hisap konsentris",
+          "geometryType": "LatheGeometry",
+          "vertexCount": 245
+        },
+        {
+          "id": "lp-head-mesh-013",
+          "label": "Katup tekan konsentris",
+          "geometryType": "LatheGeometry",
+          "vertexCount": 245
+        },
+        {
+          "id": "lp-head-mesh-014",
+          "label": "Katup tekan konsentris",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "lp-head-mesh-015",
+          "label": "Katup tekan konsentris",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "lp-head-mesh-016",
+          "label": "Pegas katup dan dudukan",
+          "geometryType": "TubeGeometry",
+          "vertexCount": 294
+        },
+        {
+          "id": "lp-head-mesh-017",
+          "label": "Pegas katup dan dudukan",
+          "geometryType": "TubeGeometry",
+          "vertexCount": 294
+        },
+        {
+          "id": "lp-head-mesh-018",
+          "label": "Pegas katup dan dudukan",
+          "geometryType": "TubeGeometry",
+          "vertexCount": 294
+        },
+        {
+          "id": "lp-head-mesh-019",
+          "label": "Pegas katup dan dudukan",
+          "geometryType": "TubeGeometry",
+          "vertexCount": 294
+        },
+        {
+          "id": "lp-head-mesh-020",
+          "label": "Pegas katup dan dudukan",
+          "geometryType": "TubeGeometry",
+          "vertexCount": 294
+        },
+        {
+          "id": "lp-head-mesh-021",
+          "label": "Pegas katup dan dudukan",
+          "geometryType": "TubeGeometry",
+          "vertexCount": 294
+        },
+        {
+          "id": "lp-head-mesh-022",
+          "label": "Baut pengikat kepala",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "lp-head-mesh-023",
+          "label": "Baut pengikat kepala",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "lp-head-mesh-024",
+          "label": "Baut pengikat kepala",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "lp-head-mesh-025",
+          "label": "Baut pengikat kepala",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        }
+      ]
+    },
+    {
+      "id": "lp-piston",
+      "name": "Piston, ring & pin LP",
+      "description": "Piston bergerak sepanjang liner. Ring kompresi mengurangi kebocoran gas, ring pengikis mengendalikan oli, dan pin piston menghubungkan piston dengan small end batang penghubung.",
+      "subparts": [
+        {
+          "name": "Piston skirt dan crown",
+          "meshCount": 2
+        },
+        {
+          "name": "Ring kompresi",
+          "meshCount": 2
+        },
+        {
+          "name": "Ring pengikis oli",
+          "meshCount": 1
+        },
+        {
+          "name": "Gudgeon pin dan circlip",
+          "meshCount": 1
+        }
+      ],
+      "meshCount": 6,
+      "meshes": [
+        {
+          "id": "lp-piston-mesh-001",
+          "label": "Piston skirt dan crown",
+          "geometryType": "LatheGeometry",
+          "vertexCount": 245
+        },
+        {
+          "id": "lp-piston-mesh-002",
+          "label": "Piston skirt dan crown",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "lp-piston-mesh-003",
+          "label": "Ring kompresi",
+          "geometryType": "LatheGeometry",
+          "vertexCount": 245
+        },
+        {
+          "id": "lp-piston-mesh-004",
+          "label": "Ring kompresi",
+          "geometryType": "LatheGeometry",
+          "vertexCount": 245
+        },
+        {
+          "id": "lp-piston-mesh-005",
+          "label": "Ring pengikis oli",
+          "geometryType": "LatheGeometry",
+          "vertexCount": 245
+        },
+        {
+          "id": "lp-piston-mesh-006",
+          "label": "Gudgeon pin dan circlip",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        }
+      ]
+    },
+    {
+      "id": "lp-rod",
+      "name": "Batang penghubung LP",
+      "description": "Batang penghubung mengubah putaran crank throw menjadi gerak bolak-balik piston. Dua big end dipasang berdampingan pada crankpin yang sama. Small end memakai needle bearing sesuai brosur.",
+      "subparts": [
+        {
+          "name": "Batang penghubung LP",
+          "meshCount": 1
+        },
+        {
+          "name": "Big end dan cylindrical roller bearing",
+          "meshCount": 15
+        },
+        {
+          "name": "Small end dan needle bearing",
+          "meshCount": 17
+        },
+        {
+          "name": "Baut batang penghubung",
+          "meshCount": 4
+        }
+      ],
+      "meshCount": 37,
+      "meshes": [
+        {
+          "id": "lp-rod-mesh-001",
+          "label": "Batang penghubung LP",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "lp-rod-mesh-002",
+          "label": "Big end dan cylindrical roller bearing",
+          "geometryType": "LatheGeometry",
+          "vertexCount": 245
+        },
+        {
+          "id": "lp-rod-mesh-003",
+          "label": "Big end dan cylindrical roller bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 64
+        },
+        {
+          "id": "lp-rod-mesh-004",
+          "label": "Big end dan cylindrical roller bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 64
+        },
+        {
+          "id": "lp-rod-mesh-005",
+          "label": "Big end dan cylindrical roller bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 64
+        },
+        {
+          "id": "lp-rod-mesh-006",
+          "label": "Big end dan cylindrical roller bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 64
+        },
+        {
+          "id": "lp-rod-mesh-007",
+          "label": "Big end dan cylindrical roller bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 64
+        },
+        {
+          "id": "lp-rod-mesh-008",
+          "label": "Big end dan cylindrical roller bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 64
+        },
+        {
+          "id": "lp-rod-mesh-009",
+          "label": "Big end dan cylindrical roller bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 64
+        },
+        {
+          "id": "lp-rod-mesh-010",
+          "label": "Big end dan cylindrical roller bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 64
+        },
+        {
+          "id": "lp-rod-mesh-011",
+          "label": "Big end dan cylindrical roller bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 64
+        },
+        {
+          "id": "lp-rod-mesh-012",
+          "label": "Big end dan cylindrical roller bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 64
+        },
+        {
+          "id": "lp-rod-mesh-013",
+          "label": "Big end dan cylindrical roller bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 64
+        },
+        {
+          "id": "lp-rod-mesh-014",
+          "label": "Big end dan cylindrical roller bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 64
+        },
+        {
+          "id": "lp-rod-mesh-015",
+          "label": "Big end dan cylindrical roller bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 64
+        },
+        {
+          "id": "lp-rod-mesh-016",
+          "label": "Big end dan cylindrical roller bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 64
+        },
+        {
+          "id": "lp-rod-mesh-017",
+          "label": "Small end dan needle bearing",
+          "geometryType": "LatheGeometry",
+          "vertexCount": 245
+        },
+        {
+          "id": "lp-rod-mesh-018",
+          "label": "Small end dan needle bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "lp-rod-mesh-019",
+          "label": "Small end dan needle bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "lp-rod-mesh-020",
+          "label": "Small end dan needle bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "lp-rod-mesh-021",
+          "label": "Small end dan needle bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "lp-rod-mesh-022",
+          "label": "Small end dan needle bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "lp-rod-mesh-023",
+          "label": "Small end dan needle bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "lp-rod-mesh-024",
+          "label": "Small end dan needle bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "lp-rod-mesh-025",
+          "label": "Small end dan needle bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "lp-rod-mesh-026",
+          "label": "Small end dan needle bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "lp-rod-mesh-027",
+          "label": "Small end dan needle bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "lp-rod-mesh-028",
+          "label": "Small end dan needle bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "lp-rod-mesh-029",
+          "label": "Small end dan needle bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "lp-rod-mesh-030",
+          "label": "Small end dan needle bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "lp-rod-mesh-031",
+          "label": "Small end dan needle bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "lp-rod-mesh-032",
+          "label": "Small end dan needle bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "lp-rod-mesh-033",
+          "label": "Small end dan needle bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "lp-rod-mesh-034",
+          "label": "Baut batang penghubung",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "lp-rod-mesh-035",
+          "label": "Baut batang penghubung",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "lp-rod-mesh-036",
+          "label": "Baut batang penghubung",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "lp-rod-mesh-037",
+          "label": "Baut batang penghubung",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        }
+      ]
+    },
+    {
+      "id": "hp-cylinder",
+      "name": "Silinder HP · tingkat kedua",
+      "description": "Jaket air mengelilingi liner. Diameter tingkat pertama lebih besar karena menerima udara atmosfer. Tingkat kedua menerima udara yang telah dimampatkan dan didinginkan di intercooler.",
+      "subparts": [
+        {
+          "name": "Jaket air dan liner",
+          "meshCount": 21
+        }
+      ],
+      "meshCount": 21,
+      "meshes": [
+        {
+          "id": "hp-cylinder-mesh-001",
+          "label": "Jaket air dan liner",
+          "geometryType": "LatheGeometry",
+          "vertexCount": 245
+        },
+        {
+          "id": "hp-cylinder-mesh-002",
+          "label": "Jaket air dan liner",
+          "geometryType": "LatheGeometry",
+          "vertexCount": 245
+        },
+        {
+          "id": "hp-cylinder-mesh-003",
+          "label": "Jaket air dan liner",
+          "geometryType": "LatheGeometry",
+          "vertexCount": 245
+        },
+        {
+          "id": "hp-cylinder-mesh-004",
+          "label": "Jaket air dan liner",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "hp-cylinder-mesh-005",
+          "label": "Jaket air dan liner",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "hp-cylinder-mesh-006",
+          "label": "Jaket air dan liner",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "hp-cylinder-mesh-007",
+          "label": "Jaket air dan liner",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "hp-cylinder-mesh-008",
+          "label": "Jaket air dan liner",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "hp-cylinder-mesh-009",
+          "label": "Jaket air dan liner",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "hp-cylinder-mesh-010",
+          "label": "Jaket air dan liner",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "hp-cylinder-mesh-011",
+          "label": "Jaket air dan liner",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "hp-cylinder-mesh-012",
+          "label": "Jaket air dan liner",
+          "geometryType": "LatheGeometry",
+          "vertexCount": 245
+        },
+        {
+          "id": "hp-cylinder-mesh-013",
+          "label": "Jaket air dan liner",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "hp-cylinder-mesh-014",
+          "label": "Jaket air dan liner",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "hp-cylinder-mesh-015",
+          "label": "Jaket air dan liner",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "hp-cylinder-mesh-016",
+          "label": "Jaket air dan liner",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "hp-cylinder-mesh-017",
+          "label": "Jaket air dan liner",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "hp-cylinder-mesh-018",
+          "label": "Jaket air dan liner",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "hp-cylinder-mesh-019",
+          "label": "Jaket air dan liner",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "hp-cylinder-mesh-020",
+          "label": "Jaket air dan liner",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "hp-cylinder-mesh-021",
+          "label": "Jaket air dan liner",
+          "geometryType": "LatheGeometry",
+          "vertexCount": 245
+        }
+      ]
+    },
+    {
+      "id": "hp-head",
+      "name": "Kepala & katup HP",
+      "description": "Katup konsentris bekerja otomatis karena selisih tekanan. Pelat hisap terangkat saat ruang membesar. Pelat tekan terbuka di akhir kompresi. Gerakan pelat diperbesar untuk pembelajaran.",
+      "subparts": [
+        {
+          "name": "Cylinder head casting",
+          "meshCount": 11
+        },
+        {
+          "name": "Katup hisap konsentris",
+          "meshCount": 1
+        },
+        {
+          "name": "Katup tekan konsentris",
+          "meshCount": 3
+        },
+        {
+          "name": "Pegas katup dan dudukan",
+          "meshCount": 6
+        },
+        {
+          "name": "Baut pengikat kepala",
+          "meshCount": 4
+        }
+      ],
+      "meshCount": 25,
+      "meshes": [
+        {
+          "id": "hp-head-mesh-001",
+          "label": "Cylinder head casting",
+          "geometryType": "ExtrudeGeometry",
+          "vertexCount": 180
+        },
+        {
+          "id": "hp-head-mesh-002",
+          "label": "Cylinder head casting",
+          "geometryType": "LatheGeometry",
+          "vertexCount": 245
+        },
+        {
+          "id": "hp-head-mesh-003",
+          "label": "Cylinder head casting",
+          "geometryType": "LatheGeometry",
+          "vertexCount": 245
+        },
+        {
+          "id": "hp-head-mesh-004",
+          "label": "Cylinder head casting",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "hp-head-mesh-005",
+          "label": "Cylinder head casting",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "hp-head-mesh-006",
+          "label": "Cylinder head casting",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "hp-head-mesh-007",
+          "label": "Cylinder head casting",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "hp-head-mesh-008",
+          "label": "Cylinder head casting",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "hp-head-mesh-009",
+          "label": "Cylinder head casting",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "hp-head-mesh-010",
+          "label": "Cylinder head casting",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "hp-head-mesh-011",
+          "label": "Cylinder head casting",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "hp-head-mesh-012",
+          "label": "Katup hisap konsentris",
+          "geometryType": "LatheGeometry",
+          "vertexCount": 245
+        },
+        {
+          "id": "hp-head-mesh-013",
+          "label": "Katup tekan konsentris",
+          "geometryType": "LatheGeometry",
+          "vertexCount": 245
+        },
+        {
+          "id": "hp-head-mesh-014",
+          "label": "Katup tekan konsentris",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "hp-head-mesh-015",
+          "label": "Katup tekan konsentris",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "hp-head-mesh-016",
+          "label": "Pegas katup dan dudukan",
+          "geometryType": "TubeGeometry",
+          "vertexCount": 294
+        },
+        {
+          "id": "hp-head-mesh-017",
+          "label": "Pegas katup dan dudukan",
+          "geometryType": "TubeGeometry",
+          "vertexCount": 294
+        },
+        {
+          "id": "hp-head-mesh-018",
+          "label": "Pegas katup dan dudukan",
+          "geometryType": "TubeGeometry",
+          "vertexCount": 294
+        },
+        {
+          "id": "hp-head-mesh-019",
+          "label": "Pegas katup dan dudukan",
+          "geometryType": "TubeGeometry",
+          "vertexCount": 294
+        },
+        {
+          "id": "hp-head-mesh-020",
+          "label": "Pegas katup dan dudukan",
+          "geometryType": "TubeGeometry",
+          "vertexCount": 294
+        },
+        {
+          "id": "hp-head-mesh-021",
+          "label": "Pegas katup dan dudukan",
+          "geometryType": "TubeGeometry",
+          "vertexCount": 294
+        },
+        {
+          "id": "hp-head-mesh-022",
+          "label": "Baut pengikat kepala",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "hp-head-mesh-023",
+          "label": "Baut pengikat kepala",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "hp-head-mesh-024",
+          "label": "Baut pengikat kepala",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "hp-head-mesh-025",
+          "label": "Baut pengikat kepala",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        }
+      ]
+    },
+    {
+      "id": "hp-piston",
+      "name": "Piston, ring & pin HP",
+      "description": "Piston bergerak sepanjang liner. Ring kompresi mengurangi kebocoran gas, ring pengikis mengendalikan oli, dan pin piston menghubungkan piston dengan small end batang penghubung.",
+      "subparts": [
+        {
+          "name": "Piston skirt dan crown",
+          "meshCount": 2
+        },
+        {
+          "name": "Ring kompresi",
+          "meshCount": 2
+        },
+        {
+          "name": "Ring pengikis oli",
+          "meshCount": 1
+        },
+        {
+          "name": "Gudgeon pin dan circlip",
+          "meshCount": 1
+        }
+      ],
+      "meshCount": 6,
+      "meshes": [
+        {
+          "id": "hp-piston-mesh-001",
+          "label": "Piston skirt dan crown",
+          "geometryType": "LatheGeometry",
+          "vertexCount": 245
+        },
+        {
+          "id": "hp-piston-mesh-002",
+          "label": "Piston skirt dan crown",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "hp-piston-mesh-003",
+          "label": "Ring kompresi",
+          "geometryType": "LatheGeometry",
+          "vertexCount": 245
+        },
+        {
+          "id": "hp-piston-mesh-004",
+          "label": "Ring kompresi",
+          "geometryType": "LatheGeometry",
+          "vertexCount": 245
+        },
+        {
+          "id": "hp-piston-mesh-005",
+          "label": "Ring pengikis oli",
+          "geometryType": "LatheGeometry",
+          "vertexCount": 245
+        },
+        {
+          "id": "hp-piston-mesh-006",
+          "label": "Gudgeon pin dan circlip",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        }
+      ]
+    },
+    {
+      "id": "hp-rod",
+      "name": "Batang penghubung HP",
+      "description": "Batang penghubung mengubah putaran crank throw menjadi gerak bolak-balik piston. Dua big end dipasang berdampingan pada crankpin yang sama. Small end memakai needle bearing sesuai brosur.",
+      "subparts": [
+        {
+          "name": "Batang penghubung HP",
+          "meshCount": 1
+        },
+        {
+          "name": "Big end dan cylindrical roller bearing",
+          "meshCount": 15
+        },
+        {
+          "name": "Small end dan needle bearing",
+          "meshCount": 17
+        },
+        {
+          "name": "Baut batang penghubung",
+          "meshCount": 4
+        }
+      ],
+      "meshCount": 37,
+      "meshes": [
+        {
+          "id": "hp-rod-mesh-001",
+          "label": "Batang penghubung HP",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "hp-rod-mesh-002",
+          "label": "Big end dan cylindrical roller bearing",
+          "geometryType": "LatheGeometry",
+          "vertexCount": 245
+        },
+        {
+          "id": "hp-rod-mesh-003",
+          "label": "Big end dan cylindrical roller bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 64
+        },
+        {
+          "id": "hp-rod-mesh-004",
+          "label": "Big end dan cylindrical roller bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 64
+        },
+        {
+          "id": "hp-rod-mesh-005",
+          "label": "Big end dan cylindrical roller bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 64
+        },
+        {
+          "id": "hp-rod-mesh-006",
+          "label": "Big end dan cylindrical roller bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 64
+        },
+        {
+          "id": "hp-rod-mesh-007",
+          "label": "Big end dan cylindrical roller bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 64
+        },
+        {
+          "id": "hp-rod-mesh-008",
+          "label": "Big end dan cylindrical roller bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 64
+        },
+        {
+          "id": "hp-rod-mesh-009",
+          "label": "Big end dan cylindrical roller bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 64
+        },
+        {
+          "id": "hp-rod-mesh-010",
+          "label": "Big end dan cylindrical roller bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 64
+        },
+        {
+          "id": "hp-rod-mesh-011",
+          "label": "Big end dan cylindrical roller bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 64
+        },
+        {
+          "id": "hp-rod-mesh-012",
+          "label": "Big end dan cylindrical roller bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 64
+        },
+        {
+          "id": "hp-rod-mesh-013",
+          "label": "Big end dan cylindrical roller bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 64
+        },
+        {
+          "id": "hp-rod-mesh-014",
+          "label": "Big end dan cylindrical roller bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 64
+        },
+        {
+          "id": "hp-rod-mesh-015",
+          "label": "Big end dan cylindrical roller bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 64
+        },
+        {
+          "id": "hp-rod-mesh-016",
+          "label": "Big end dan cylindrical roller bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 64
+        },
+        {
+          "id": "hp-rod-mesh-017",
+          "label": "Small end dan needle bearing",
+          "geometryType": "LatheGeometry",
+          "vertexCount": 245
+        },
+        {
+          "id": "hp-rod-mesh-018",
+          "label": "Small end dan needle bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "hp-rod-mesh-019",
+          "label": "Small end dan needle bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "hp-rod-mesh-020",
+          "label": "Small end dan needle bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "hp-rod-mesh-021",
+          "label": "Small end dan needle bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "hp-rod-mesh-022",
+          "label": "Small end dan needle bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "hp-rod-mesh-023",
+          "label": "Small end dan needle bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "hp-rod-mesh-024",
+          "label": "Small end dan needle bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "hp-rod-mesh-025",
+          "label": "Small end dan needle bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "hp-rod-mesh-026",
+          "label": "Small end dan needle bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "hp-rod-mesh-027",
+          "label": "Small end dan needle bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "hp-rod-mesh-028",
+          "label": "Small end dan needle bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "hp-rod-mesh-029",
+          "label": "Small end dan needle bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "hp-rod-mesh-030",
+          "label": "Small end dan needle bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "hp-rod-mesh-031",
+          "label": "Small end dan needle bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "hp-rod-mesh-032",
+          "label": "Small end dan needle bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "hp-rod-mesh-033",
+          "label": "Small end dan needle bearing",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "hp-rod-mesh-034",
+          "label": "Baut batang penghubung",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "hp-rod-mesh-035",
+          "label": "Baut batang penghubung",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "hp-rod-mesh-036",
+          "label": "Baut batang penghubung",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "hp-rod-mesh-037",
+          "label": "Baut batang penghubung",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        }
+      ]
+    },
+    {
+      "id": "motor",
+      "name": "Motor & kopling",
+      "description": "Motor menggerakkan poros engkol melalui kopling langsung. Rumah motor bersirip membantu melepaskan panas. Pelindung kopling menutup bagian berputar.",
+      "subparts": [
+        {
+          "name": "Rumah motor dan sirip pendingin",
+          "meshCount": 35
+        },
+        {
+          "name": "Stator dan kumparan motor",
+          "meshCount": 18
+        },
+        {
+          "name": "Rotor dan poros motor",
+          "meshCount": 2
+        },
+        {
+          "name": "Kipas dan pelindung kipas",
+          "meshCount": 20
+        },
+        {
+          "name": "Kaki motor dan baut penyetel",
+          "meshCount": 8
+        },
+        {
+          "name": "Kotak terminal, tutup dan gland kabel",
+          "meshCount": 7
+        }
+      ],
+      "meshCount": 90,
+      "meshes": [
+        {
+          "id": "motor-mesh-001",
+          "label": "Rumah motor dan sirip pendingin",
+          "geometryType": "LatheGeometry",
+          "vertexCount": 245
+        },
+        {
+          "id": "motor-mesh-002",
+          "label": "Rumah motor dan sirip pendingin",
+          "geometryType": "ExtrudeGeometry",
+          "vertexCount": 180
+        },
+        {
+          "id": "motor-mesh-003",
+          "label": "Rumah motor dan sirip pendingin",
+          "geometryType": "ExtrudeGeometry",
+          "vertexCount": 180
+        },
+        {
+          "id": "motor-mesh-004",
+          "label": "Rumah motor dan sirip pendingin",
+          "geometryType": "ExtrudeGeometry",
+          "vertexCount": 180
+        },
+        {
+          "id": "motor-mesh-005",
+          "label": "Rumah motor dan sirip pendingin",
+          "geometryType": "ExtrudeGeometry",
+          "vertexCount": 180
+        },
+        {
+          "id": "motor-mesh-006",
+          "label": "Rumah motor dan sirip pendingin",
+          "geometryType": "ExtrudeGeometry",
+          "vertexCount": 180
+        },
+        {
+          "id": "motor-mesh-007",
+          "label": "Rumah motor dan sirip pendingin",
+          "geometryType": "ExtrudeGeometry",
+          "vertexCount": 180
+        },
+        {
+          "id": "motor-mesh-008",
+          "label": "Rumah motor dan sirip pendingin",
+          "geometryType": "ExtrudeGeometry",
+          "vertexCount": 180
+        },
+        {
+          "id": "motor-mesh-009",
+          "label": "Rumah motor dan sirip pendingin",
+          "geometryType": "ExtrudeGeometry",
+          "vertexCount": 180
+        },
+        {
+          "id": "motor-mesh-010",
+          "label": "Rumah motor dan sirip pendingin",
+          "geometryType": "ExtrudeGeometry",
+          "vertexCount": 180
+        },
+        {
+          "id": "motor-mesh-011",
+          "label": "Rumah motor dan sirip pendingin",
+          "geometryType": "ExtrudeGeometry",
+          "vertexCount": 180
+        },
+        {
+          "id": "motor-mesh-012",
+          "label": "Rumah motor dan sirip pendingin",
+          "geometryType": "ExtrudeGeometry",
+          "vertexCount": 180
+        },
+        {
+          "id": "motor-mesh-013",
+          "label": "Rumah motor dan sirip pendingin",
+          "geometryType": "ExtrudeGeometry",
+          "vertexCount": 180
+        },
+        {
+          "id": "motor-mesh-014",
+          "label": "Rumah motor dan sirip pendingin",
+          "geometryType": "ExtrudeGeometry",
+          "vertexCount": 180
+        },
+        {
+          "id": "motor-mesh-015",
+          "label": "Rumah motor dan sirip pendingin",
+          "geometryType": "ExtrudeGeometry",
+          "vertexCount": 180
+        },
+        {
+          "id": "motor-mesh-016",
+          "label": "Rumah motor dan sirip pendingin",
+          "geometryType": "ExtrudeGeometry",
+          "vertexCount": 180
+        },
+        {
+          "id": "motor-mesh-017",
+          "label": "Rumah motor dan sirip pendingin",
+          "geometryType": "ExtrudeGeometry",
+          "vertexCount": 180
+        },
+        {
+          "id": "motor-mesh-018",
+          "label": "Rumah motor dan sirip pendingin",
+          "geometryType": "ExtrudeGeometry",
+          "vertexCount": 180
+        },
+        {
+          "id": "motor-mesh-019",
+          "label": "Rumah motor dan sirip pendingin",
+          "geometryType": "ExtrudeGeometry",
+          "vertexCount": 180
+        },
+        {
+          "id": "motor-mesh-020",
+          "label": "Rumah motor dan sirip pendingin",
+          "geometryType": "ExtrudeGeometry",
+          "vertexCount": 180
+        },
+        {
+          "id": "motor-mesh-021",
+          "label": "Rumah motor dan sirip pendingin",
+          "geometryType": "ExtrudeGeometry",
+          "vertexCount": 180
+        },
+        {
+          "id": "motor-mesh-022",
+          "label": "Rumah motor dan sirip pendingin",
+          "geometryType": "ExtrudeGeometry",
+          "vertexCount": 180
+        },
+        {
+          "id": "motor-mesh-023",
+          "label": "Rumah motor dan sirip pendingin",
+          "geometryType": "ExtrudeGeometry",
+          "vertexCount": 180
+        },
+        {
+          "id": "motor-mesh-024",
+          "label": "Rumah motor dan sirip pendingin",
+          "geometryType": "ExtrudeGeometry",
+          "vertexCount": 180
+        },
+        {
+          "id": "motor-mesh-025",
+          "label": "Rumah motor dan sirip pendingin",
+          "geometryType": "ExtrudeGeometry",
+          "vertexCount": 180
+        },
+        {
+          "id": "motor-mesh-026",
+          "label": "Rumah motor dan sirip pendingin",
+          "geometryType": "ExtrudeGeometry",
+          "vertexCount": 180
+        },
+        {
+          "id": "motor-mesh-027",
+          "label": "Rumah motor dan sirip pendingin",
+          "geometryType": "ExtrudeGeometry",
+          "vertexCount": 180
+        },
+        {
+          "id": "motor-mesh-028",
+          "label": "Rumah motor dan sirip pendingin",
+          "geometryType": "ExtrudeGeometry",
+          "vertexCount": 180
+        },
+        {
+          "id": "motor-mesh-029",
+          "label": "Rumah motor dan sirip pendingin",
+          "geometryType": "ExtrudeGeometry",
+          "vertexCount": 180
+        },
+        {
+          "id": "motor-mesh-030",
+          "label": "Rumah motor dan sirip pendingin",
+          "geometryType": "ExtrudeGeometry",
+          "vertexCount": 180
+        },
+        {
+          "id": "motor-mesh-031",
+          "label": "Rumah motor dan sirip pendingin",
+          "geometryType": "ExtrudeGeometry",
+          "vertexCount": 180
+        },
+        {
+          "id": "motor-mesh-032",
+          "label": "Rumah motor dan sirip pendingin",
+          "geometryType": "ExtrudeGeometry",
+          "vertexCount": 180
+        },
+        {
+          "id": "motor-mesh-033",
+          "label": "Rumah motor dan sirip pendingin",
+          "geometryType": "ExtrudeGeometry",
+          "vertexCount": 180
+        },
+        {
+          "id": "motor-mesh-034",
+          "label": "Rumah motor dan sirip pendingin",
+          "geometryType": "LatheGeometry",
+          "vertexCount": 245
+        },
+        {
+          "id": "motor-mesh-035",
+          "label": "Rumah motor dan sirip pendingin",
+          "geometryType": "LatheGeometry",
+          "vertexCount": 245
+        },
+        {
+          "id": "motor-mesh-036",
+          "label": "Stator dan kumparan motor",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "motor-mesh-037",
+          "label": "Stator dan kumparan motor",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "motor-mesh-038",
+          "label": "Stator dan kumparan motor",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "motor-mesh-039",
+          "label": "Stator dan kumparan motor",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "motor-mesh-040",
+          "label": "Stator dan kumparan motor",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "motor-mesh-041",
+          "label": "Stator dan kumparan motor",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "motor-mesh-042",
+          "label": "Stator dan kumparan motor",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "motor-mesh-043",
+          "label": "Stator dan kumparan motor",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "motor-mesh-044",
+          "label": "Stator dan kumparan motor",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "motor-mesh-045",
+          "label": "Stator dan kumparan motor",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "motor-mesh-046",
+          "label": "Stator dan kumparan motor",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "motor-mesh-047",
+          "label": "Stator dan kumparan motor",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "motor-mesh-048",
+          "label": "Stator dan kumparan motor",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "motor-mesh-049",
+          "label": "Stator dan kumparan motor",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "motor-mesh-050",
+          "label": "Stator dan kumparan motor",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "motor-mesh-051",
+          "label": "Stator dan kumparan motor",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "motor-mesh-052",
+          "label": "Stator dan kumparan motor",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "motor-mesh-053",
+          "label": "Stator dan kumparan motor",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "motor-mesh-054",
+          "label": "Rotor dan poros motor",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "motor-mesh-055",
+          "label": "Rotor dan poros motor",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "motor-mesh-056",
+          "label": "Kipas dan pelindung kipas",
+          "geometryType": "LatheGeometry",
+          "vertexCount": 245
+        },
+        {
+          "id": "motor-mesh-057",
+          "label": "Kipas dan pelindung kipas",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "motor-mesh-058",
+          "label": "Kipas dan pelindung kipas",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "motor-mesh-059",
+          "label": "Kipas dan pelindung kipas",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "motor-mesh-060",
+          "label": "Kipas dan pelindung kipas",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "motor-mesh-061",
+          "label": "Kipas dan pelindung kipas",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "motor-mesh-062",
+          "label": "Kipas dan pelindung kipas",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "motor-mesh-063",
+          "label": "Kipas dan pelindung kipas",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "motor-mesh-064",
+          "label": "Kipas dan pelindung kipas",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "motor-mesh-065",
+          "label": "Kipas dan pelindung kipas",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "motor-mesh-066",
+          "label": "Kipas dan pelindung kipas",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "motor-mesh-067",
+          "label": "Kipas dan pelindung kipas",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "motor-mesh-068",
+          "label": "Kipas dan pelindung kipas",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "motor-mesh-069",
+          "label": "Kipas dan pelindung kipas",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "motor-mesh-070",
+          "label": "Kipas dan pelindung kipas",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "motor-mesh-071",
+          "label": "Kipas dan pelindung kipas",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "motor-mesh-072",
+          "label": "Kipas dan pelindung kipas",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "motor-mesh-073",
+          "label": "Kipas dan pelindung kipas",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "motor-mesh-074",
+          "label": "Kipas dan pelindung kipas",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "motor-mesh-075",
+          "label": "Kipas dan pelindung kipas",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "motor-mesh-076",
+          "label": "Kaki motor dan baut penyetel",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "motor-mesh-077",
+          "label": "Kaki motor dan baut penyetel",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "motor-mesh-078",
+          "label": "Kaki motor dan baut penyetel",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "motor-mesh-079",
+          "label": "Kaki motor dan baut penyetel",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "motor-mesh-080",
+          "label": "Kaki motor dan baut penyetel",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "motor-mesh-081",
+          "label": "Kaki motor dan baut penyetel",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "motor-mesh-082",
+          "label": "Kaki motor dan baut penyetel",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "motor-mesh-083",
+          "label": "Kaki motor dan baut penyetel",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "motor-mesh-084",
+          "label": "Kotak terminal, tutup dan gland kabel",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "motor-mesh-085",
+          "label": "Kotak terminal, tutup dan gland kabel",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "motor-mesh-086",
+          "label": "Kotak terminal, tutup dan gland kabel",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "motor-mesh-087",
+          "label": "Kotak terminal, tutup dan gland kabel",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "motor-mesh-088",
+          "label": "Kotak terminal, tutup dan gland kabel",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "motor-mesh-089",
+          "label": "Kotak terminal, tutup dan gland kabel",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "motor-mesh-090",
+          "label": "Kotak terminal, tutup dan gland kabel",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        }
+      ]
+    },
+    {
+      "id": "coupling",
+      "name": "Flywheel, kopling & guard",
+      "description": "Flywheel membantu meratakan putaran. Kopling menyambungkan poros motor dan kompresor. Guard menutup komponen berputar. Alignment diperiksa sesuai manual unit.",
+      "subparts": [
+        {
+          "name": "Bell housing dan pelindung kopling",
+          "meshCount": 1
+        },
+        {
+          "name": "Flywheel dan elemen kopling",
+          "meshCount": 3
+        }
+      ],
+      "meshCount": 4,
+      "meshes": [
+        {
+          "id": "coupling-mesh-001",
+          "label": "Bell housing dan pelindung kopling",
+          "geometryType": "LatheGeometry",
+          "vertexCount": 245
+        },
+        {
+          "id": "coupling-mesh-002",
+          "label": "Flywheel dan elemen kopling",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "coupling-mesh-003",
+          "label": "Flywheel dan elemen kopling",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "coupling-mesh-004",
+          "label": "Flywheel dan elemen kopling",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        }
+      ]
+    },
+    {
+      "id": "cooler",
+      "name": "Intercooler & aftercooler",
+      "description": "Pendingin antartingkat menurunkan suhu udara sebelum masuk HP. Aftercooler menurunkan suhu udara keluaran. Brosur menyebut pendingin tubular dengan separator oli dan air pada kedua tingkat.",
+      "subparts": [
+        {
+          "name": "Rumah pendingin tubular integral",
+          "meshCount": 1
+        }
+      ],
+      "meshCount": 1,
+      "meshes": [
+        {
+          "id": "cooler-mesh-001",
+          "label": "Rumah pendingin tubular integral",
+          "geometryType": "ExtrudeGeometry",
+          "vertexCount": 180
+        }
+      ]
+    },
+    {
+      "id": "tubenest",
+      "name": "Tube bundle & tube plate",
+      "description": "Tube bundle berbentuk U membawa air pendingin melalui rumah pendingin. Dua kelompok mewakili intercooler dan aftercooler. Jumlah serta diameter tube pada model merupakan estimasi visual.",
+      "subparts": [
+        {
+          "name": "U-tube pendingin",
+          "meshCount": 10
+        },
+        {
+          "name": "Tube plate dan gasket",
+          "meshCount": 1
+        }
+      ],
+      "meshCount": 11,
+      "meshes": [
+        {
+          "id": "tubenest-mesh-001",
+          "label": "U-tube pendingin",
+          "geometryType": "TubeGeometry",
+          "vertexCount": 539
+        },
+        {
+          "id": "tubenest-mesh-002",
+          "label": "U-tube pendingin",
+          "geometryType": "TubeGeometry",
+          "vertexCount": 539
+        },
+        {
+          "id": "tubenest-mesh-003",
+          "label": "U-tube pendingin",
+          "geometryType": "TubeGeometry",
+          "vertexCount": 539
+        },
+        {
+          "id": "tubenest-mesh-004",
+          "label": "U-tube pendingin",
+          "geometryType": "TubeGeometry",
+          "vertexCount": 539
+        },
+        {
+          "id": "tubenest-mesh-005",
+          "label": "U-tube pendingin",
+          "geometryType": "TubeGeometry",
+          "vertexCount": 539
+        },
+        {
+          "id": "tubenest-mesh-006",
+          "label": "U-tube pendingin",
+          "geometryType": "TubeGeometry",
+          "vertexCount": 539
+        },
+        {
+          "id": "tubenest-mesh-007",
+          "label": "U-tube pendingin",
+          "geometryType": "TubeGeometry",
+          "vertexCount": 539
+        },
+        {
+          "id": "tubenest-mesh-008",
+          "label": "U-tube pendingin",
+          "geometryType": "TubeGeometry",
+          "vertexCount": 539
+        },
+        {
+          "id": "tubenest-mesh-009",
+          "label": "U-tube pendingin",
+          "geometryType": "TubeGeometry",
+          "vertexCount": 539
+        },
+        {
+          "id": "tubenest-mesh-010",
+          "label": "U-tube pendingin",
+          "geometryType": "TubeGeometry",
+          "vertexCount": 539
+        },
+        {
+          "id": "tubenest-mesh-011",
+          "label": "Tube plate dan gasket",
+          "geometryType": "ExtrudeGeometry",
+          "vertexCount": 7956
+        }
+      ]
+    },
+    {
+      "id": "cooler-cover",
+      "name": "Tutup pendingin & panel manometer",
+      "description": "Tutup depan bersudut dengan rusuk horizontal mengikuti foto V150. Dua manometer berada pada panel atas. Bentuk rusuk dan ketebalan merupakan estimasi visual.",
+      "subparts": [
+        {
+          "name": "Tutup depan bersudut",
+          "meshCount": 1
+        },
+        {
+          "name": "Rusuk penutup dan baut keliling",
+          "meshCount": 25
+        }
+      ],
+      "meshCount": 26,
+      "meshes": [
+        {
+          "id": "cooler-cover-mesh-001",
+          "label": "Tutup depan bersudut",
+          "geometryType": "ExtrudeGeometry",
+          "vertexCount": 276
+        },
+        {
+          "id": "cooler-cover-mesh-002",
+          "label": "Rusuk penutup dan baut keliling",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "cooler-cover-mesh-003",
+          "label": "Rusuk penutup dan baut keliling",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "cooler-cover-mesh-004",
+          "label": "Rusuk penutup dan baut keliling",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "cooler-cover-mesh-005",
+          "label": "Rusuk penutup dan baut keliling",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "cooler-cover-mesh-006",
+          "label": "Rusuk penutup dan baut keliling",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "cooler-cover-mesh-007",
+          "label": "Rusuk penutup dan baut keliling",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "cooler-cover-mesh-008",
+          "label": "Rusuk penutup dan baut keliling",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "cooler-cover-mesh-009",
+          "label": "Rusuk penutup dan baut keliling",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "cooler-cover-mesh-010",
+          "label": "Rusuk penutup dan baut keliling",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "cooler-cover-mesh-011",
+          "label": "Rusuk penutup dan baut keliling",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "cooler-cover-mesh-012",
+          "label": "Rusuk penutup dan baut keliling",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "cooler-cover-mesh-013",
+          "label": "Rusuk penutup dan baut keliling",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "cooler-cover-mesh-014",
+          "label": "Rusuk penutup dan baut keliling",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "cooler-cover-mesh-015",
+          "label": "Rusuk penutup dan baut keliling",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "cooler-cover-mesh-016",
+          "label": "Rusuk penutup dan baut keliling",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "cooler-cover-mesh-017",
+          "label": "Rusuk penutup dan baut keliling",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "cooler-cover-mesh-018",
+          "label": "Rusuk penutup dan baut keliling",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "cooler-cover-mesh-019",
+          "label": "Rusuk penutup dan baut keliling",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "cooler-cover-mesh-020",
+          "label": "Rusuk penutup dan baut keliling",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "cooler-cover-mesh-021",
+          "label": "Rusuk penutup dan baut keliling",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "cooler-cover-mesh-022",
+          "label": "Rusuk penutup dan baut keliling",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "cooler-cover-mesh-023",
+          "label": "Rusuk penutup dan baut keliling",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "cooler-cover-mesh-024",
+          "label": "Rusuk penutup dan baut keliling",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "cooler-cover-mesh-025",
+          "label": "Rusuk penutup dan baut keliling",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "cooler-cover-mesh-026",
+          "label": "Rusuk penutup dan baut keliling",
+          "geometryType": "ExtrudeGeometry",
+          "vertexCount": 36
+        }
+      ]
+    },
+    {
+      "id": "separator",
+      "name": "Separator & drain otomatis",
+      "description": "Separator integral memisahkan kondensat dan oli setelah pendinginan. Dua katup solenoid drain / unloader melayani kedua tingkat. Posisi sambungan mengikuti susunan visual foto unit.",
+      "subparts": [
+        {
+          "name": "Rumah separator integral",
+          "meshCount": 1
+        },
+        {
+          "name": "Ruang separator kondensat",
+          "meshCount": 2
+        },
+        {
+          "name": "Solenoid drain dan katup manual",
+          "meshCount": 6
+        }
+      ],
+      "meshCount": 9,
+      "meshes": [
+        {
+          "id": "separator-mesh-001",
+          "label": "Rumah separator integral",
+          "geometryType": "ExtrudeGeometry",
+          "vertexCount": 180
+        },
+        {
+          "id": "separator-mesh-002",
+          "label": "Ruang separator kondensat",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "separator-mesh-003",
+          "label": "Solenoid drain dan katup manual",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "separator-mesh-004",
+          "label": "Solenoid drain dan katup manual",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "separator-mesh-005",
+          "label": "Solenoid drain dan katup manual",
+          "geometryType": "TubeGeometry",
+          "vertexCount": 539
+        },
+        {
+          "id": "separator-mesh-006",
+          "label": "Ruang separator kondensat",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "separator-mesh-007",
+          "label": "Solenoid drain dan katup manual",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "separator-mesh-008",
+          "label": "Solenoid drain dan katup manual",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "separator-mesh-009",
+          "label": "Solenoid drain dan katup manual",
+          "geometryType": "TubeGeometry",
+          "vertexCount": 539
+        }
+      ]
+    },
+    {
+      "id": "intake",
+      "name": "Filter hisap",
+      "description": "Filter menyaring udara masuk sebelum katup hisap tingkat pertama. Udara bergerak dari LP ke intercooler, HP, lalu aftercooler dan saluran keluar.",
+      "subparts": [
+        {
+          "name": "Filter hisap",
+          "meshCount": 3
+        }
+      ],
+      "meshCount": 3,
+      "meshes": [
+        {
+          "id": "intake-mesh-001",
+          "label": "Filter hisap",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "intake-mesh-002",
+          "label": "Filter hisap",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "intake-mesh-003",
+          "label": "Filter hisap",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        }
+      ]
+    },
+    {
+      "id": "pipes",
+      "name": "Pipa udara & air pendingin",
+      "description": "Oranye menunjukkan udara, biru menunjukkan air pendingin, dan kuning menunjukkan oli. Jalur tersembunyi digambar secara skematis agar urutan sistem dapat diikuti.",
+      "subparts": [
+        {
+          "name": "Pipa udara dan union",
+          "meshCount": 15
+        },
+        {
+          "name": "Pipa air pendingin",
+          "meshCount": 4
+        }
+      ],
+      "meshCount": 19,
+      "meshes": [
+        {
+          "id": "pipes-mesh-001",
+          "label": "Pipa udara dan union",
+          "geometryType": "TubeGeometry",
+          "vertexCount": 539
+        },
+        {
+          "id": "pipes-mesh-002",
+          "label": "Pipa udara dan union",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "pipes-mesh-003",
+          "label": "Pipa udara dan union",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "pipes-mesh-004",
+          "label": "Pipa udara dan union",
+          "geometryType": "TubeGeometry",
+          "vertexCount": 539
+        },
+        {
+          "id": "pipes-mesh-005",
+          "label": "Pipa udara dan union",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "pipes-mesh-006",
+          "label": "Pipa udara dan union",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "pipes-mesh-007",
+          "label": "Pipa udara dan union",
+          "geometryType": "TubeGeometry",
+          "vertexCount": 539
+        },
+        {
+          "id": "pipes-mesh-008",
+          "label": "Pipa udara dan union",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "pipes-mesh-009",
+          "label": "Pipa udara dan union",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "pipes-mesh-010",
+          "label": "Pipa udara dan union",
+          "geometryType": "TubeGeometry",
+          "vertexCount": 539
+        },
+        {
+          "id": "pipes-mesh-011",
+          "label": "Pipa udara dan union",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "pipes-mesh-012",
+          "label": "Pipa udara dan union",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "pipes-mesh-013",
+          "label": "Pipa udara dan union",
+          "geometryType": "TubeGeometry",
+          "vertexCount": 539
+        },
+        {
+          "id": "pipes-mesh-014",
+          "label": "Pipa udara dan union",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "pipes-mesh-015",
+          "label": "Pipa udara dan union",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 40
+        },
+        {
+          "id": "pipes-mesh-016",
+          "label": "Pipa air pendingin",
+          "geometryType": "TubeGeometry",
+          "vertexCount": 539
+        },
+        {
+          "id": "pipes-mesh-017",
+          "label": "Pipa air pendingin",
+          "geometryType": "TubeGeometry",
+          "vertexCount": 539
+        },
+        {
+          "id": "pipes-mesh-018",
+          "label": "Pipa air pendingin",
+          "geometryType": "TubeGeometry",
+          "vertexCount": 539
+        },
+        {
+          "id": "pipes-mesh-019",
+          "label": "Pipa air pendingin",
+          "geometryType": "TubeGeometry",
+          "vertexCount": 539
+        }
+      ]
+    },
+    {
+      "id": "water-pump",
+      "name": "Pompa sirkulasi air (opsional)",
+      "description": "Pompa sirkulasi air pendingin merupakan opsi pada brosur. Impeller mengalirkan air tawar melalui pendingin dan jaket silinder. Posisi dan dimensi pompa ditaksir dari foto.",
+      "subparts": [
+        {
+          "name": "Rumah pompa dan impeller",
+          "meshCount": 7
+        },
+        {
+          "name": "Motor pompa dan kaki",
+          "meshCount": 3
+        }
+      ],
+      "meshCount": 10,
+      "meshes": [
+        {
+          "id": "water-pump-mesh-001",
+          "label": "Rumah pompa dan impeller",
+          "geometryType": "LatheGeometry",
+          "vertexCount": 245
+        },
+        {
+          "id": "water-pump-mesh-002",
+          "label": "Rumah pompa dan impeller",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "water-pump-mesh-003",
+          "label": "Rumah pompa dan impeller",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "water-pump-mesh-004",
+          "label": "Rumah pompa dan impeller",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "water-pump-mesh-005",
+          "label": "Rumah pompa dan impeller",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "water-pump-mesh-006",
+          "label": "Rumah pompa dan impeller",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "water-pump-mesh-007",
+          "label": "Rumah pompa dan impeller",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "water-pump-mesh-008",
+          "label": "Motor pompa dan kaki",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "water-pump-mesh-009",
+          "label": "Motor pompa dan kaki",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "water-pump-mesh-010",
+          "label": "Motor pompa dan kaki",
+          "geometryType": "TubeGeometry",
+          "vertexCount": 539
+        }
+      ]
+    },
+    {
+      "id": "nonreturn",
+      "name": "Non-return valve",
+      "description": "Katup satu arah mencegah udara receiver mengalir kembali ke kompresor saat berhenti. Poppet dan pegas ditampilkan sebagai mekanisme ilustratif di dalam rumah katup.",
+      "subparts": [
+        {
+          "name": "Rumah, flange dan poppet",
+          "meshCount": 4
+        },
+        {
+          "name": "Pegas pengembali",
+          "meshCount": 1
+        }
+      ],
+      "meshCount": 5,
+      "meshes": [
+        {
+          "id": "nonreturn-mesh-001",
+          "label": "Rumah, flange dan poppet",
+          "geometryType": "LatheGeometry",
+          "vertexCount": 245
+        },
+        {
+          "id": "nonreturn-mesh-002",
+          "label": "Rumah, flange dan poppet",
+          "geometryType": "LatheGeometry",
+          "vertexCount": 245
+        },
+        {
+          "id": "nonreturn-mesh-003",
+          "label": "Rumah, flange dan poppet",
+          "geometryType": "LatheGeometry",
+          "vertexCount": 245
+        },
+        {
+          "id": "nonreturn-mesh-004",
+          "label": "Rumah, flange dan poppet",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "nonreturn-mesh-005",
+          "label": "Pegas pengembali",
+          "geometryType": "TubeGeometry",
+          "vertexCount": 390
+        }
+      ]
+    },
+    {
+      "id": "gauges",
+      "name": "Manometer & katup pengaman",
+      "description": "Dua manometer membantu mengamati tekanan antartingkat dan keluaran. Jarum HP mengikuti tekanan receiver simulasi; jarum LP memakai pendekatan rasio tekanan dua tingkat. Rentang jarum merupakan ilustrasi, bukan skala instrumen unit asli.",
+      "subparts": [
+        {
+          "name": "Manometer & katup pengaman",
+          "meshCount": 26
+        }
+      ],
+      "meshCount": 26,
+      "meshes": [
+        {
+          "id": "gauges-mesh-001",
+          "label": "Manometer & katup pengaman",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "gauges-mesh-002",
+          "label": "Manometer & katup pengaman",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "gauges-mesh-003",
+          "label": "Manometer & katup pengaman",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "gauges-mesh-004",
+          "label": "Manometer & katup pengaman",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "gauges-mesh-005",
+          "label": "Manometer & katup pengaman",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "gauges-mesh-006",
+          "label": "Manometer & katup pengaman",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "gauges-mesh-007",
+          "label": "Manometer & katup pengaman",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "gauges-mesh-008",
+          "label": "Manometer & katup pengaman",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "gauges-mesh-009",
+          "label": "Manometer & katup pengaman",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "gauges-mesh-010",
+          "label": "Manometer & katup pengaman",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "gauges-mesh-011",
+          "label": "Manometer & katup pengaman",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "gauges-mesh-012",
+          "label": "Manometer & katup pengaman",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "gauges-mesh-013",
+          "label": "Manometer & katup pengaman",
+          "geometryType": "TubeGeometry",
+          "vertexCount": 539
+        },
+        {
+          "id": "gauges-mesh-014",
+          "label": "Manometer & katup pengaman",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "gauges-mesh-015",
+          "label": "Manometer & katup pengaman",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "gauges-mesh-016",
+          "label": "Manometer & katup pengaman",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "gauges-mesh-017",
+          "label": "Manometer & katup pengaman",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "gauges-mesh-018",
+          "label": "Manometer & katup pengaman",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "gauges-mesh-019",
+          "label": "Manometer & katup pengaman",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "gauges-mesh-020",
+          "label": "Manometer & katup pengaman",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "gauges-mesh-021",
+          "label": "Manometer & katup pengaman",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "gauges-mesh-022",
+          "label": "Manometer & katup pengaman",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "gauges-mesh-023",
+          "label": "Manometer & katup pengaman",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "gauges-mesh-024",
+          "label": "Manometer & katup pengaman",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "gauges-mesh-025",
+          "label": "Manometer & katup pengaman",
+          "geometryType": "BoxGeometry",
+          "vertexCount": 24
+        },
+        {
+          "id": "gauges-mesh-026",
+          "label": "Manometer & katup pengaman",
+          "geometryType": "TubeGeometry",
+          "vertexCount": 539
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "name": "Katup pengaman LP & HP",
+      "description": "Katup pengaman melindungi tiap tingkat terhadap tekanan berlebih. Pegas, stem, dan dudukan ditampilkan secara ilustratif. Setelan aktual harus mengikuti manual serta sertifikat unit.",
+      "subparts": [
+        {
+          "name": "Rumah dan tutup katup",
+          "meshCount": 4
+        },
+        {
+          "name": "Stem, pegas, dan valve seat",
+          "meshCount": 6
+        }
+      ],
+      "meshCount": 10,
+      "meshes": [
+        {
+          "id": "safety-mesh-001",
+          "label": "Rumah dan tutup katup",
+          "geometryType": "LatheGeometry",
+          "vertexCount": 245
+        },
+        {
+          "id": "safety-mesh-002",
+          "label": "Rumah dan tutup katup",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "safety-mesh-003",
+          "label": "Stem, pegas, dan valve seat",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "safety-mesh-004",
+          "label": "Stem, pegas, dan valve seat",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "safety-mesh-005",
+          "label": "Stem, pegas, dan valve seat",
+          "geometryType": "TubeGeometry",
+          "vertexCount": 294
+        },
+        {
+          "id": "safety-mesh-006",
+          "label": "Rumah dan tutup katup",
+          "geometryType": "LatheGeometry",
+          "vertexCount": 245
+        },
+        {
+          "id": "safety-mesh-007",
+          "label": "Rumah dan tutup katup",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "safety-mesh-008",
+          "label": "Stem, pegas, dan valve seat",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "safety-mesh-009",
+          "label": "Stem, pegas, dan valve seat",
+          "geometryType": "CylinderGeometry",
+          "vertexCount": 244
+        },
+        {
+          "id": "safety-mesh-010",
+          "label": "Stem, pegas, dan valve seat",
+          "geometryType": "TubeGeometry",
+          "vertexCount": 294
+        }
+      ]
+    },
+    {
+      "id": "oil",
+      "name": "Bak oli & pelumasan percik",
+      "description": "Pada V150, putaran engkol dan mekanisme percik mendistribusikan oli dari bak ke bearing, pin, serta dinding silinder. Partikel kuning memperjelas arah percikan dan oli yang kembali ke bak.",
+      "subparts": [
+        {
+          "name": "Bak oli & pelumasan percik",
+          "meshCount": 1
+        }
+      ],
+      "meshCount": 1,
+      "meshes": [
+        {
+          "id": "oil-mesh-001",
+          "label": "Bak oli & pelumasan percik",
+          "geometryType": "ExtrudeGeometry",
+          "vertexCount": 576
+        }
+      ]
+    }
+  ]
+}

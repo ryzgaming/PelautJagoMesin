@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "hatlapa-v150-r01",
+  "name": "Hatlapa V150",
+  "revision": "r01-sites-v5-import",
+  "representation": "procedural-threejs",
+  "units": "scene-units",
+  "scaleStatus": "Imported display coordinates; no calibrated metre transform supplied.",
+  "assets": {
+    "casting": "assets/casting.json",
+    "inventory": "assets/inventory.json",
+    "preview": "assets/preview.png"
+  },
+  "integrity": {
+    "assets/casting.json": "fa692ab41a622f5fdb12888be3f7ce71001fe056720354471a73a0d88aba65e5",
+    "assets/inventory.json": "a31aeb5061ea1e07b81cea990979e59b0694be0c32de13547c8fa63eeeb53662",
+    "assets/preview.png": "2b318a57ad1d3ad677e7ca38d5106dff635ceccaafebe6a9ab37367560dab160"
+  },
+  "componentCount": 24,
+  "componentCountUnit": "selectable-assemblies",
+  "meshCount": 464,
+  "subpartCount": 67,
+  "masterSourceAvailable": false,
+  "approval": {
+    "catalogApproved": false,
+    "oemAccuracy": "UNVERIFIED",
+    "physicalPhoneTest": "UNVERIFIED",
+    "importGeometryParity": "PASS - mocked renderer, numerical geometry/material/transform comparison only"
+  },
+  "sourceRevision": "afd950e00b0cb16c1e802148e02860bb53372bf6"
+}

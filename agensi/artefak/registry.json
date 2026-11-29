@@ -41,18 +41,25 @@
     {
       "id": "hatlapa-v150-r01",
       "name": "Hatlapa V150",
-      "description": "Workspace Hatlapa V150 tersedia untuk dibuka lewat tautan pemilik. Paket model di GitHub masih belum lengkap.",
+      "description": "Model prosedural Hatlapa V150 dari Site v5, tersedia langsung di panel Alur. Geometri sumber dipertahankan; ketelitian OEM belum terverifikasi.",
       "package": "produksi/hatlapa-v150-r01",
-      "status": "incomplete",
-      "origin": "imported-baseline",
+      "status": "review-not-catalog",
+      "origin": "imported-sites-v5",
       "qa": "UNVERIFIED",
       "notes": [
-        "GLB, master, inventaris, vendor, generator dan tes yang dirujuk belum tersedia pada commit sumber.",
-        "Workspace eksternal mengikuti izin akses situs asal; tautan ini bukan paket model GitHub yang sudah diverifikasi."
+        "Impor source Site v5 afd950e00b0cb16c1e802148e02860bb53372bf6;24 rakitan dapat dipilih,67 subbagian bernama,464 mesh pada runtime.",
+        "Geometri numerik dan fungsi diuji terhadap sumber; visual browser dan HP fisik belum diverifikasi.",
+        "Model prosedural; tidak ada GLB atau master Blender yang diklaim tersedia.",
+        "Belum disetujui masuk katalog."
       ],
-      "sourceCommit": "c074608f877972dc4fb3ff88803449663461b210",
-      "versions": [],
-      "externalWorkspaceUrl": "https://hatlapa-v150-workspace.violetblackbird16.chatgpt.site/workspace"
+      "versions": [
+        {
+          "id": "r01-sites-v5-workspace",
+          "label": "R01 · impor Site v5",
+          "commit": "1db1e00ac913c46174f7112b867d07b8444ee984",
+          "summary": "Viewer asli diimpor dengan pemisahan data/model, runtime dan UI. Geometri serta perhitungan gerak sumber dipertahankan."
+        }
+      ]
     }
   ]
 }

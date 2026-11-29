@@ -43,7 +43,7 @@ test('reader rejects substituted preview URLs, invented private versions, unpinn
 test('manual handoff distinguishes source snapshot from private live model and requires known version',()=>{
  const registry=sources();
  const privateHandoff=makeCatalogHandoff(registry,registry.products[1],'Gemini / Antigravity','Perbaiki visual');
- assert.match(privateHandoff,/Perbaiki visual/);assert.match(privateHandoff,/commit repo bukan versi runtime privat/);assert.match(privateHandoff,/ekspor sumber model melalui jalur berizin/);assert.match(privateHandoff,/bukan persetujuan atas revisi baru/);
+ assert.match(privateHandoff,/Model interaktif wajib tampil langsung di Alur/);assert.match(privateHandoff,/Tautan eksternal saja bukan hasil selesai/);assert.match(privateHandoff,/Perbaiki visual/);assert.match(privateHandoff,/commit repo bukan versi runtime privat/);assert.match(privateHandoff,/ekspor sumber model melalui jalur berizin/);assert.match(privateHandoff,/bukan persetujuan atas revisi baru/);
  const shinko=makeCatalogHandoff(registry,registry.products[0],'GPT / Codex','');assert.match(shinko,/Snapshot sumber repo/);assert.match(shinko,/preview|Preview/);
  assert.throws(()=>makeCatalogHandoff(registry,registry.products[0],'GPT','', 'r06-baseline'));
  assert.throws(()=>makeCatalogHandoff(registry,{...registry.products[1],name:'Another machine'},'GPT',''));

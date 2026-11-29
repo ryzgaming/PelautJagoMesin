@@ -320,7 +320,9 @@ export default function ArtifactWorkspace({
                       <code>{version.commit.slice(0, 7)}</code>
                       <span>
                         {version.componentCount.toLocaleString("id-ID")}{" "}
-                        komponen
+                        {version.componentCountUnit === "selectable-assemblies"
+                          ? "rakitan dapat dipilih"
+                          : "komponen"}
                       </span>
                     </div>
                   </div>
@@ -333,7 +335,11 @@ export default function ArtifactWorkspace({
                         aria-pressed={compare}
                         onClick={() => setCompare((v) => !v)}
                         disabled={artifact.versions.length < 2}
-                        aria-describedby={artifact.versions.length < 2 ? 'artifact-compare-'+artifact.id : undefined}
+                        aria-describedby={
+                          artifact.versions.length < 2
+                            ? "artifact-compare-" + artifact.id
+                            : undefined
+                        }
                       >
                         <Columns2 size={16} />
                         Bandingkan versi
@@ -355,7 +361,15 @@ export default function ArtifactWorkspace({
                         </label>
                       )}
                     </div>
-                    {artifact.versions.length < 2 && <p id={'artifact-compare-'+artifact.id} className="artifact-inline-note">Perbandingan tersedia setelah ada minimal dua versi model dengan preview sumber yang terdaftar.</p>}
+                    {artifact.versions.length < 2 && (
+                      <p
+                        id={"artifact-compare-" + artifact.id}
+                        className="artifact-inline-note"
+                      >
+                        Perbandingan tersedia setelah ada minimal dua versi
+                        model dengan preview sumber yang terdaftar.
+                      </p>
+                    )}
                     {compare && !comparable && (
                       <p role="status" className="artifact-inline-note">
                         Pilih versi berbeda untuk membandingkan. Versi yang sama

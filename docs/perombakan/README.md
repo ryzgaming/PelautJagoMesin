@@ -74,6 +74,8 @@ Verifikasi integrasi lulus: 140 tes root, 105 tes aplikasi, 9 tes runner, 18 tes
 
 PR #43 telah digabung; CI aplikasi dan Cloudflare Pages lulus pada revisi integrasi. Branch aktif tinggal `cloudflare-store` (produksi), `main` (mirror/default), dan `feat/hatlapa-v150-r01` (pekerjaan model belum lengkap). SHA setelah integrasi disimpan dalam arsip branch; pembaruan dokumentasi dapat memajukan kedua branch utama sesudah snapshot tersebut.
 
-Review: [Kanvas Alur](https://pelautjagomesin.pages.dev/alur/?mode=editor), [Artefak](https://pelautjagomesin.pages.dev/alur/?mode=editor&view=artifacts). Alur membutuhkan akses pemilik. [Pemeriksaan HTTP live](live-http-check.json) tanpa login tetap menolak halaman/aset Artefak, sementara storefront dan Shinko tetap publik. Pengujian UI menggunakan browser fixture; tidak mengklaim login produksi atau perangkat HP fisik.
+Navigasi terbaru: Mesin menyatukan katalog, artefak, dan hasil sesi; Produksi, Tahapan dan Beranda produksi sudah dihapus dari UI. Pengaturan dikelompokkan menurut fungsi. Bukti QA di atas bersifat historis.
+
+Review: [Kanvas Alur](https://pelautjagomesin.pages.dev/alur/?mode=editor), [Mesin](https://pelautjagomesin.pages.dev/alur/?mode=mesin). Alur membutuhkan akses pemilik. [Pemeriksaan HTTP live](live-http-check.json) tanpa login tetap menolak halaman/aset Artefak, sementara storefront dan Shinko tetap publik. Pengujian UI menggunakan browser fixture; tidak mengklaim login produksi atau perangkat HP fisik.
 
 Integrasi lama `Workers Builds: workflow-bysup` terpisah dari Pages dan masih gagal karena tujuan Worker tidak tersedia. Ini tidak dihitung sebagai pemeriksaan lulus; deployment situs yang dipakai adalah Cloudflare Pages. Worker Blender/AI belum diaktifkan sesuai keputusan pemilik; integrasi dan panduan sudah tersedia. Yanmar tetap draf review, bukan model katalog baru.

@@ -43,7 +43,6 @@
     "apps/alur-workflow/src/WorkerQuota.tsx": "apps/alur-workflow/src/features/settings/WorkerQuota.tsx",
     "apps/alur-workflow/src/worker-health.ts": "apps/alur-workflow/src/features/settings/worker-health.ts",
     "apps/alur-workflow/src/settings.css": "apps/alur-workflow/src/features/settings/settings.css",
-    "apps/alur-workflow/src/HomeStudio.tsx": "apps/alur-workflow/src/features/home/HomeStudio.tsx",
     "apps/alur-workflow/src/home.css": "apps/alur-workflow/src/features/home/home.css",
     "apps/alur-workflow/src/ActivityFeed.tsx": "apps/alur-workflow/src/features/home/ActivityFeed.tsx",
     "apps/alur-workflow/src/activity-merge.ts": "apps/alur-workflow/src/features/home/activity-merge.ts",
@@ -82,5 +81,12 @@
     ".claude/skills/",
     "supabase/",
     "apps/alur-workflow/worker/"
-  ]
+  ],
+  "retired": {
+    "apps/alur-workflow/src/HomeStudio.tsx": {
+      "lastPath": "apps/alur-workflow/src/features/home/HomeStudio.tsx",
+      "reason": "Beranda produksi dihapus atas permintaan pemilik; data dan API tetap dipertahankan.",
+      "replacement": "apps/alur-workflow/src/features/publisher/UnifiedMachineLibrary.tsx"
+    }
+  }
 }

@@ -1,0 +1,242 @@
+import { useEffect, useRef, useState } from "react";
+import { Box, Maximize2, Minimize2, Play, RefreshCw } from "lucide-react";
+import { alurBase } from "../../paths";
+import {
+  preparePremiumWorkspace,
+  prepareShinkoWorkspace,
+  studioFiles,
+  shinkoFiles,
+} from "../../../../../dist/assets/premium-workspace.js";
+import { machineTemplates, type MachineTemplate } from "./publisher";
+const channel = "orangmesin:machine-template";
+const legacyProducts = new Set([
+  "shinko-gj-sim",
+  "man-l2330h",
+  "tanabe-h74",
+  "alfa-laval-mab206s",
+]);
+/** Preview uses the owner cookie. Raw model HTML only enters an opaque sandbox. */
+export default function OwnerMachinePreview({
+  productId,
+  title,
+  template,
+  onTemplateChange,
+}: {
+  productId: string;
+  title: string;
+  template: MachineTemplate;
+  onTemplateChange: (template: MachineTemplate) => void;
+}) {
+  const [html, setHtml] = useState(""),
+    [loading, setLoading] = useState(false),
+    [error, setError] = useState(""),
+    [expanded, setExpanded] = useState(false),
+    [nativeFullscreen, setNativeFullscreen] = useState(false);
+  const frame = useRef<HTMLIFrameElement>(null),
+    container = useRef<HTMLDivElement>(null),
+    controller = useRef<AbortController | null>(null),
+    templateRef = useRef(template);
+  templateRef.current = template;
+  useEffect(() => () => controller.current?.abort(), []);
+  useEffect(() => {
+    frame.current?.contentWindow?.postMessage(
+      { channel, version: 1, type: "preference", templateId: template },
+      "*",
+    );
+  }, [template]);
+  useEffect(() => {
+    const message = (event: MessageEvent) => {
+      const data = event.data;
+      if (
+        event.source !== frame.current?.contentWindow ||
+        event.origin !== "null" ||
+        data?.channel !== channel ||
+        data.version !== 1
+      )
+        return;
+      if (data.type === "request")
+        frame.current?.contentWindow?.postMessage(
+          {
+            channel,
+            version: 1,
+            type: "preference",
+            templateId: templateRef.current,
+          },
+          "*",
+        );
+      else if (
+        data.type === "change" &&
+        machineTemplates.some((item) => item.id === data.templateId)
+      )
+        onTemplateChange(data.templateId);
+    };
+    window.addEventListener("message", message);
+    return () => window.removeEventListener("message", message);
+  }, [onTemplateChange]);
+  useEffect(() => {
+    const changed = () =>
+      setNativeFullscreen(document.fullscreenElement === container.current);
+    const key = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setExpanded(false);
+    };
+    document.addEventListener("fullscreenchange", changed);
+    window.addEventListener("keydown", key);
+    return () => {
+      document.removeEventListener("fullscreenchange", changed);
+      window.removeEventListener("keydown", key);
+    };
+  }, []);
+  async function open() {
+    controller.current?.abort();
+    const current = new AbortController();
+    controller.current = current;
+    setLoading(true);
+    setError("");
+    setHtml("");
+    try {
+      if (!legacyProducts.has(productId))
+        throw Error(
+          "Preview model ini menunggu paket versi yang terdaftar di Artefak.",
+        );
+      const response = await fetch(alurBase + "api/product-preview", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ productId }),
+        signal: current.signal,
+      });
+      if (!response.ok)
+        throw Error(
+          response.status === 401
+            ? "Sesi admin berakhir. Masuk kembali lalu muat ulang preview."
+            : response.status === 403
+              ? "Akses pemilik untuk model ini belum tersedia."
+              : response.status === 404
+                ? "Sumber model belum tersedia pada layanan."
+                : "Preview belum dapat dimuat. Coba lagi setelah layanan tersedia.",
+        );
+      const data = (await response.json()) as Record<string, unknown>;
+      if (
+        data?.kind !== "legacy" ||
+        data.productId !== productId ||
+        data.renderer !==
+          (productId === "shinko-gj-sim" ? "shinko" : "premium") ||
+        typeof data.html !== "string" ||
+        !data.html.trim()
+      )
+        throw Error("Respons preview model tidak valid.");
+      const files = data.renderer === "shinko" ? shinkoFiles : studioFiles;
+      const assets = Object.fromEntries(
+        await Promise.all(
+          files.map(async (name) => {
+            const asset = await fetch("/assets/" + name, {
+              credentials: "same-origin",
+              signal: current.signal,
+            });
+            if (!asset.ok)
+              throw Error(
+                "Pustaka workspace belum tersedia. Muat ulang preview.",
+              );
+            return [name, await asset.text()];
+          }),
+        ),
+      );
+      const prepared =
+        data.renderer === "shinko"
+          ? prepareShinkoWorkspace(data.html, assets, templateRef.current)
+          : preparePremiumWorkspace(
+              data.html,
+              productId,
+              assets,
+              templateRef.current,
+            );
+      if (!current.signal.aborted) setHtml(prepared);
+    } catch (e) {
+      if (!current.signal.aborted)
+        setError((e as Error).message || "Preview gagal dimuat.");
+    } finally {
+      if (!current.signal.aborted) setLoading(false);
+    }
+  }
+  async function fullscreen() {
+    if (nativeFullscreen) {
+      await document.exitFullscreen?.();
+      return;
+    }
+    if (expanded) {
+      setExpanded(false);
+      return;
+    }
+    try {
+      if (container.current?.requestFullscreen) {
+        await container.current.requestFullscreen();
+        return;
+      }
+    } catch {}
+    setExpanded(true);
+  }
+  return (
+    <div
+      ref={container}
+      className={
+        "artifact-viewer owner-machine-preview" +
+        (expanded ? " is-expanded" : "")
+      }
+    >
+      <div>
+        <strong>{title} · workspace aktif</strong>
+        {html && (
+          <button
+            onClick={() => void fullscreen()}
+            aria-label={
+              expanded || nativeFullscreen
+                ? "Tutup layar penuh"
+                : "Layar penuh preview"
+            }
+          >
+            {expanded || nativeFullscreen ? (
+              <Minimize2 size={16} />
+            ) : (
+              <Maximize2 size={16} />
+            )}{" "}
+            {expanded || nativeFullscreen ? "Tutup layar penuh" : "Layar penuh"}
+          </button>
+        )}
+      </div>
+      {html ? (
+        <iframe
+          ref={frame}
+          srcDoc={html}
+          sandbox="allow-scripts"
+          title={"Preview " + title}
+          allow="fullscreen; autoplay"
+          allowFullScreen
+        />
+      ) : (
+        <div className="machine-model-empty">
+          <Box size={38} />
+          <h3>
+            {error
+              ? "Preview belum dapat dibuka"
+              : loading
+                ? "Memuat workspace…"
+                : "Preview mesin siap dibuka"}
+          </h3>
+          <p>
+            {error ||
+              "Model dimuat saat Anda membukanya. Akses pemilik diperiksa melalui sesi admin Alur."}
+          </p>
+          {error && (
+            <span className="owner-preview-error" role="alert">
+              {error}
+            </span>
+          )}
+          <button onClick={() => void open()} disabled={loading}>
+            {error ? <RefreshCw size={17} /> : <Play size={17} />}{" "}
+            {loading ? "Memuat…" : error ? "Coba lagi" : "Muat preview"}
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}

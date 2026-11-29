@@ -6,6 +6,9 @@ import {
   Pencil,
   Search,
   RefreshCw,
+  Plus,
+  Trash2,
+  RotateCcw,
 } from "lucide-react";
 import { api } from "../../api";
 import {
@@ -15,6 +18,7 @@ import {
 } from "../machines/MachineStudio";
 import { alurBase } from "../../paths";
 import ArtifactWorkspace from "../artifacts/ArtifactWorkspace";
+import MachineModelWorkspace from "./MachineModelWorkspace";
 import SessionArtifacts from "../artifacts/SessionArtifacts";
 import {
   readArtifactRegistry,
@@ -28,6 +32,7 @@ import {
   type PublisherCandidate,
   type PublisherDocument,
   type PublisherProduct,
+  type PublisherArchivedMachine,
 } from "./publisher";
 
 type MachineEntry = {
@@ -120,6 +125,10 @@ export default function UnifiedMachineLibrary({
   onLogin,
   onEdit,
   onAdd,
+  onAddToPage,
+  onTrash,
+  onRestore,
+  archivedMachines = [],
   onRegister,
   onOpenWorkflow,
   requestedMachine,
@@ -136,7 +145,11 @@ export default function UnifiedMachineLibrary({
   onLogin: () => void;
   onEdit: (card: MachineCard) => void;
   onAdd: (product: PublisherProduct) => void;
-  onRegister: (candidate: PublisherCandidate) => void;
+  onAddToPage: (product: PublisherProduct) => void;
+  onTrash: (machineId:string,title:string) => void;
+  onRestore: (machineId:string,title:string) => void;
+  archivedMachines?: PublisherArchivedMachine[];
+  onRegister: (candidate: PublisherCandidate, addToPage?:boolean) => void;
   onOpenWorkflow?: () => void;
 }) {
   const [registry, setRegistry] = useState<ArtifactRegistry | null>(null),
@@ -146,7 +159,7 @@ export default function UnifiedMachineLibrary({
     [query, setQuery] = useState(""),
     [selected, setSelected] = useState(""),
     [detailTab, setDetailTab] = useState<"publication" | "source" | "sessions">(
-      "publication",
+      "source",
     ),
     [sessions, setSessions] = useState<MachineSession[]>([]),
     [sessionError, setSessionError] = useState("");
@@ -221,12 +234,14 @@ export default function UnifiedMachineLibrary({
       session ? "sessions" : entry.product ? "publication" : "source",
     );
   }, [requestedMachine, entries]);
-  const filtered = entries.filter((entry) =>
+  const [showTrash,setShowTrash] = useState(false);
+  const visibleEntries = entries.filter(entry => !archivedMachines.some(archived => archived.machineId === entry.id || (!!entry.product && archived.productIds.includes(entry.product.id)) || (!!entry.artifact && archived.artifactIds.includes(entry.artifact.id)) || (!!entry.candidate && archived.artifactIds.includes(entry.candidate.artifactId)) || entry.sessions?.some(session => archived.sessionKeys.includes(session.machine_key || session.id))));
+  const filtered = visibleEntries.filter((entry) =>
     (entry.title + " " + entry.id)
       .toLowerCase()
       .includes(query.toLowerCase().trim()),
   );
-  const current = entries.find((entry) => entry.id === selected) || filtered[0];
+  const current = visibleEntries.find((entry) => entry.id === selected) || filtered[0];
   const card = document.items.find(
     (item): item is MachineCard =>
       item.type === "machine" && item.productId === current?.product?.id,
@@ -235,11 +250,7 @@ export default function UnifiedMachineLibrary({
     setSelected(entry.id);
     setFocusedSession(undefined);
     setDetailTab(
-      entry.product
-        ? "publication"
-        : entry.artifact || entry.candidate
-          ? "source"
-          : "sessions",
+      entry.product || entry.artifact || entry.candidate ? "source" : "sessions",
     );
   }
   return (
@@ -257,7 +268,7 @@ export default function UnifiedMachineLibrary({
             }}
           />
         </label>
-        <span className="publisher-badge">{entries.length} mesin</span>
+        <span className="publisher-badge">{visibleEntries.length} mesin</span>
         <button
           className="publisher-button ghost"
           aria-label="Muat ulang daftar mesin"
@@ -301,7 +312,8 @@ export default function UnifiedMachineLibrary({
           </button>
         </p>
       )}
-      <div className="machine-library-layout">
+      <div className="machine-collection-tabs" aria-label="Koleksi mesin"><button className="publisher-button" aria-pressed={!showTrash} onClick={()=>setShowTrash(false)}><Box size={17}/>Semua mesin</button><button className="publisher-button" aria-pressed={showTrash} onClick={()=>setShowTrash(true)}><Trash2 size={17}/>Sampah ({archivedMachines.length})</button></div>
+      {showTrash ? <section className="machine-trash" aria-label="Mesin di Sampah"><h2>Sampah</h2><p className="publisher-note">Mesin di sini dapat dipulihkan. Sumber model dan riwayat pekerjaan tetap tersimpan.</p>{archivedMachines.length ? archivedMachines.map(machine=><article className="machine-trash-row" key={machine.machineId}><div><strong>{machine.title}</strong><small>{new Date(machine.archivedAt).toLocaleDateString("id-ID")}</small></div><button className="publisher-button" disabled={busy} onClick={()=>onRestore(machine.machineId,machine.title)}><RotateCcw size={16}/>Pulihkan</button></article>):<p className="publisher-info">Sampah kosong.</p>}</section> : <div className="machine-library-layout">
         <aside className="machine-library-list" aria-label="Semua mesin">
           {filtered.map((entry) => {
             const entryCard = document.items.find(
@@ -378,6 +390,11 @@ export default function UnifiedMachineLibrary({
                       : statusLabels[current.sessions?.[0]?.status || "queued"]}
               </span>
             </header>
+            <div className="machine-detail-actions">
+              <button className="publisher-button primary" disabled={busy || !!card?.visible || !(current.product?.sourceReady || (!current.product && current.candidate?.sourceReady && !current.candidate.registered))} onClick={()=>current.product ? onAddToPage(current.product) : current.candidate && onRegister(current.candidate,true)}>{card?.visible ? <Box size={17}/> : <Plus size={17}/>} {card?.visible ? "Sudah di draf halaman" : "Tambahkan ke halaman"}</button>
+              <button className="publisher-button danger" disabled={busy} onClick={()=>onTrash(current.id,current.title)}><Trash2 size={17}/>Hapus mesin</button>
+            </div>
+            <p className="publisher-note">{card?.visible ? "Kartu ada di draf. Gunakan Tayangkan perubahan untuk memperbarui halaman publik." : current.product?.sourceReady || current.candidate?.sourceReady ? "Tambahkan mesin ke draf, atur harga dan akses, lalu tayangkan saat siap." : "Penambahan ke halaman menunggu paket sumber yang siap dan review model."}</p>
             <div
               className="publisher-tabs"
               role="tablist"
@@ -504,7 +521,7 @@ export default function UnifiedMachineLibrary({
               </div>
             ) : (
               <>
-                {current.artifact && registry ? (
+                {current.artifact && current.artifact.versions.length > 0 && registry ? (
                   <ArtifactWorkspace
                     key={current.artifact.id}
                     embedded
@@ -515,59 +532,14 @@ export default function UnifiedMachineLibrary({
                     onLogin={onLogin}
                   />
                 ) : (
-                  <div className="publisher-card">
-                    <h3>
-                      {current.product
-                        ? "Workspace mesin terdaftar"
-                        : "Versi sumber belum tersedia"}
-                    </h3>
-                    <p className="publisher-note">
-                      Riwayat versi sumber belum terdaftar pada Artefak untuk
-                      mesin ini.
-                    </p>
-                    {current.candidate && (
-                      <a
-                        className="publisher-button"
-                        href={current.candidate.sourceUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        <ExternalLink size={16} />
-                        Buka sumber kandidat
-                      </a>
-                    )}
-                    {current.product?.sourceReady ? (
-                      <a
-                        className="publisher-button"
-                        href={
-                          "/workspace.html?product=" +
-                          encodeURIComponent(current.product.id) +
-                          "&template=" +
-                          encodeURIComponent(
-                            card?.template ||
-                              current.product.workspace_template ||
-                              "studio-dark",
-                          )
-                        }
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        <ExternalLink size={16} />
-                        Buka workspace
-                      </a>
-                    ) : (
-                      <p className="publisher-info">
-                        Model dapat dibuka setelah paket sumber atau tautan
-                        hasil pekerjaan tersedia.
-                      </p>
-                    )}
-                  </div>
+                  <MachineModelWorkspace key={current.id} id={current.id} title={current.title} product={current.product} candidate={current.candidate} artifact={current.artifact} sessions={current.sessions} template={card?.template||current.product?.workspace_template||'studio-dark'}/>
+
                 )}
               </>
             )}
           </section>
         ) : null}
-      </div>
+      </div>}
     </div>
   );
 }

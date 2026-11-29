@@ -29,6 +29,8 @@ jobs:
         run: npm run test:publisher-dom
       - name: Alur navigation and draft persistence
         run: npm run test:alur-navigation-dom
+      - name: Machine preview and library actions
+        run: npm run test:machine-library-dom
       - name: Alur workflow tests
         run: npm run test --workspace alur-workflow
       - name: Alur runner tests

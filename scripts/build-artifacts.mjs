@@ -2,6 +2,7 @@ import {execFileSync} from 'node:child_process';
 import {readFile,writeFile,mkdir,rm} from 'node:fs/promises';
 import {resolve,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {buildCatalogSources} from './catalog-sources.mjs';
 import {MAX_ASSET_BYTES,digest,lfsPointer,verifyBytes,safePath,safeId,githubFile,publicationPath} from './artifact-package.mjs';
 
 const root=resolve(fileURLToPath(new URL('../',import.meta.url)));
@@ -87,4 +88,5 @@ for(const definition of definitions.artifacts){
  published.artifacts.push(artifact);
 }
 await writeFile(resolve(destination,'registry.json'),JSON.stringify(published,null,2)+'\n');
+await writeFile(resolve(destination,'catalog-sources.json'),JSON.stringify(buildCatalogSources({root,commit:currentCommit,workingTreeDirty:dirty}),null,2)+'\n');
 console.log(`Artifact publication verified: ${published.artifacts.length} entries, ${published.artifacts.reduce((n,a)=>n+a.versions.length,0)} version previews; model hashes verified.`);

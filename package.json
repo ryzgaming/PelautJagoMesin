@@ -11,7 +11,8 @@
     "predeploy:pages": "npm run build",
     "check:repo": "node scripts/check-repository.mjs",
     "test:publisher-dom": "node tests/browser/publisher-dom.cjs",
-    "test:alur-navigation-dom": "node tests/browser/alur-navigation-dom.cjs"
+    "test:alur-navigation-dom": "node tests/browser/alur-navigation-dom.cjs",
+    "test:machine-library-dom": "node tests/browser/machine-model-dom.cjs && node tests/browser/machine-actions-dom.cjs"
   },
   "devDependencies": {
     "@electric-sql/pglite": "0.3.14",

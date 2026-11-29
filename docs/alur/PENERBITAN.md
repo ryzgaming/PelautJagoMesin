@@ -50,3 +50,9 @@ Host worker belum tersedia. Workflow, artefak, dan penerbitan tidak berarti GPT,
 | Gate Cloudflare Pages | `functions/_middleware.ts`, `functions/api/model-session.ts`, `functions/models/` |
 
 Gunakan `npm test`, `npm run test --workspace alur-workflow`, `npm run check:repo`, dan `npm run build`. Tes DOM dan batas pembuktian visual dicatat dalam [QA penerbitan](qa/publisher/README.md).
+
+## Menambah dan menghapus mesin
+
+Di Mesin, tombol **Tambahkan ke halaman** membuka pengaturan kartu untuk draf. Kartu tersembunyi dipakai kembali tanpa menggandakan kartu. Kandidat baru melalui review versi dan pendaftaran tersembunyi terlebih dahulu, lalu pengaturan kartu. Simpan draf dan Tayangkan perubahan tetap merupakan tindakan terpisah. Model tanpa sumber siap tidak dapat ditambahkan.
+
+**Hapus dari halaman** hanya menghapus kartu dari draf. **Hapus mesin** memindahkan model ke Sampah server setelah konfirmasi dan draf tersimpan. Mesin yang masih tayang ditolak: sembunyikan kartunya, simpan/tayangkan perubahan, kemudian hapus. Sampah menyediakan **Pulihkan**; kartu lama kembali tersembunyi. Berkas model, sesi pekerjaan, pesanan dan hak akses pembeli tetap disimpan. Konflik revisi atau kartu saat pulih tidak menghapus data arsip.

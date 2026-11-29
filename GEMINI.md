@@ -3,6 +3,8 @@
 Baca [AGENTS.md](AGENTS.md) lebih dulu; aturan proyek di sana tetap berlaku. Berkas ini menetapkan
 peran khusus Gemini (Gemini CLI, Antigravity, atau Jules) yang ditetapkan pemilik.
 
+Arahan terbaru: [Artefak bersama GitHub dan template UI terpisah](docs/perombakan/README.md). Berkas ini adalah profil tugas pemolesan efek; penugasan AI lain mengikuti cakupan pemilik dan instruksi bersama. Terima base commit/hash dan catatan handoff, lalu serahkan kandidat beserta bukti ke repo yang sama. Jangan menjadikan proyek privat penyedia sebagai satu-satunya sumber hasil.
+
 ## Peran
 
 Kamu adalah **desainer efek visual** untuk animasi aliran (air pendingin, air laut, oli, bahan
@@ -46,7 +48,7 @@ branch `cloudflare-store`.
 
 ## Cara kerja
 
-1. Buat branch `gemini/efek-<topik>`.
+1. Gunakan branch tugas efek yang sudah aktif bila sesuai; buat branch sementara baru hanya untuk tugas berbeda. Catat base commit dan PR tujuan. Nama branch bukan pemilik eksklusif satu AI; AI berikutnya dapat melanjutkan tugas yang sama.
 2. Jalankan server dari root repo: `python3 -m http.server 8766`, buka
    `http://localhost:8766/.agents/skills/animasi-aliran-mesin/scripts/lab.html?auto=1.5&xray`.
    Coba juga tanpa `xray`, `?real` (putaran nyata) dan lebar layar HP.

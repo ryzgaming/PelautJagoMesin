@@ -1,5 +1,7 @@
 # Standar workspace mesin — Studio Gelap
 
+**Pembaruan 29 November 2026:** pemilik meminta pilihan template untuk semua workspace mesin dan Alur. Studio Gelap di bawah menjadi preset kompatibilitas, bukan tampilan tunggal yang wajib selamanya. Model, runtime dan kondisi sesi harus tetap terjaga saat UI berganti; lihat [kontrak target](../perombakan/KONTRAK.md). Dua UI Yanmar saat ini belum membuktikan live swap atau kompatibilitas semua mesin.
+
 Keputusan pemilik, 24 November 2026 (Asia/Jakarta): gunakan **konsep nomor 2 — Studio Gelap** untuk seluruh workspace mesin yang sudah dibuat dan yang dibuat pada sesi mendatang. Dokumen ini menjadi acuan implementasi lintas sesi, dibaca bersama AGENTS.md.
 
 ## Susunan dan tampilan

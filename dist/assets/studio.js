@@ -9,6 +9,7 @@
       document.documentElement.classList.contains('om-hero')) return;
 
   root.classList.add('studio');
+  if (window !== window.top) root.classList.add('studio-framed');
   const model = window.__pp;
   const room = model?.room?.group || model?.scene.getObjectByName('room');
   if (room) room.visible = false;
@@ -335,5 +336,16 @@
   });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && !root.classList.contains('nopanel')) close.click();
+  });
+  if (window.OrangMesinTemplates) window.OrangMesinTemplates.mount({
+    root, toolbar:root.querySelector('.topbar'), kind:'legacy',
+    capabilities:['viewport','selection','operation','xray','exploded'],
+    view:()=>({camera:model.camera,controls:model.controls}),
+    readState:()=>({mode:root.dataset.mode,selection:selectedPart()?.key || null,
+      xray:byId('bXray')?.getAttribute('aria-pressed')==='true',
+      isolated:byId('bIso')?.getAttribute('aria-pressed')==='true',
+      section:byId('bSection')?.getAttribute('aria-pressed')==='true',
+      panelOpen:!root.classList.contains('nopanel'),assembly:Boolean(assemblyView),
+      spread:model.exState?.(),mechanics:model.mechApi?{...model.mechApi.mech}:null})
   });
 })();

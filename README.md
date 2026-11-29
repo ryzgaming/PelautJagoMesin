@@ -1,15 +1,18 @@
 # Pelaut Jago Mesin
 
-Website, aplikasi Alur, alat produksi, agen/skill, serta model mesin disimpan menurut tanggung jawabnya. **Branch produksi website adalah `cloudflare-store`**. Branch `main` menyimpan pratinjau lama. Penataan ini melanjutkan paket Yanmar pada PR #42.
+Website, aplikasi Alur, alat produksi, agen/skill, serta model mesin disimpan menurut tanggung jawabnya. **Branch produksi website adalah `cloudflare-store`**. `main` diselaraskan sebagai mirror lewat fast-forward setelah CI lulus; pengaturan default GitHub belum dapat diubah melalui API. Paket Yanmar PR #42 sudah digabung. Alur sekarang memuat editor React Flow, Artefak GitHub, template UI dan integrasi snapshot/attempt produksi. Host worker belum disediakan: kode integrasi tidak berarti produksi otomatis sudah berjalan.
 
 ## Mulai dari sini
 
 | Yang ingin dikerjakan | Buka |
 |---|---|
+| Perombakan dua bagian: OrangMesin + Alur, Artefak GitHub dan template UI | [Rencana dan status](docs/perombakan/README.md) · [Audit 49 branch](docs/perombakan/AUDIT.md) |
 | Memulai produksi dengan AI berikutnya | [Instruksi adopsi dan prompt siap pakai](agensi/ADOPSI-AI.md) |
 | Model, master Blender, UI dan riwayat pembuatannya | [Produksi mesin](produksi/README.md) · [Daftar model](produksi/REGISTRY.json) |
 | Agen spesialis, skill aktif dan aturan kerja | [Agensi aktif](agensi/README.md) |
 | Prompt dan CLI produksi GPT | [Toolkit produksi](tools/gpt-production/README.md) |
+| Artefak, versi sumber, preview dan serah terima lintas AI | [Panduan Artefak](agensi/artefak/README.md) |
+| Protokol worker dan executor produksi | [Protokol](apps/alur-workflow/worker/README.md) · [Setup host/executor](apps/alur-workflow/worker/SETUP.md) |
 | Editor Alur: mesin, agen, workflow, pengaturan dan beranda | [Sumber aplikasi](apps/alur-workflow/src/README.md) |
 | Tampilan workspace dan bukti desain | [Standar workspace](docs/workspace/README.md) |
 | Deployment, layanan dan cara menjalankan produksi | [Operasional](docs/operations/README.md) |
@@ -48,7 +51,7 @@ npm run build
 npm run dev
 ```
 
-Build menghasilkan `dist/alur/` dan mempertahankan URL `/alur/`. `dist/`, `functions/` serta konfigurasi deployment tetap berada di lokasi yang diperlukan Cloudflare. Model produksi berada di luar keluaran website. Yanmar tetap draf review dan belum masuk katalog.
+Build menghasilkan `dist/alur/` dan mempertahankan URL `/alur/`. `dist/`, `functions/` serta konfigurasi deployment tetap berada di lokasi yang diperlukan Cloudflare. Sumber model, master dan generator tetap di paket produksi. Build menyalin bahan viewer tervalidasi ke `dist/alur/artifacts/` untuk preview admin; master/arsip besar tetap di GitHub. Yanmar tetap draf review dan belum masuk katalog.
 
 ## Batas perubahan
 

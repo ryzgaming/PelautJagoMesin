@@ -3,6 +3,7 @@ import App from "./App";
 import Form from "./features/workflow/Form";
 import {alurForm} from "./paths";
 import "./style.css";
+import "./redesign.css";
 const params=new URLSearchParams(location.search);
 if(params.get("mcp_callback")==="1"){
   const state=params.get("state"),code=params.get("code"),error=params.get("error");

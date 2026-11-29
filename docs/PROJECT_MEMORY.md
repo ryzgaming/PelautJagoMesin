@@ -2,6 +2,10 @@
 
 ## Keputusan aktif
 
+- **ARAH-PRODUK-001 · 29 November 2026 · disetujui pemilik:** hanya dua bagian utama, OrangMesin (website/katalog/workspace 3D) dan Alur (workflow node seperti n8n). Artefak berada di dalam Alur dengan sumber/master/generator/runtime/QA/handoff yang dapat diambil lewat GitHub lintas GPT, Claude dan Gemini. Checkout lokal boleh untuk bekerja; hasil bersama tidak hanya di chat privat. Model direview pemilik sebelum katalog. [Rencana](perombakan/README.md).
+- **TEMPLATE-UI-001 · 29 November 2026 · disetujui pemilik:** pilihan template untuk workspace semua mesin dan untuk Alur, dengan model/runtime/state tetap terjaga. Ini memperbarui kewajiban satu tampilan UI-001: Studio Gelap menjadi preset kompatibilitas. Referensi React Flow untuk Alur, pola Spline untuk Artefak dan Sketchfab untuk viewer; template kode Pro tidak dianggap sudah dibeli. [Kontrak target](perombakan/KONTRAK.md); belum implementasi swap template.
+- **AUDIT-FONDASI-001 · 29 November 2026:** pemilik mengizinkan mulai dari audit dan peta perombakan. Audit kode `6aa1762`, produksi `da0b1e8`, 49 branch remote: 36 kandidat pembersihan, 6 PR terbuka, 5 branch unik dan 2 utama/lama. Default GitHub `main` tertinggal 98 commit dari produksi. PR #42 berkonflik di App karena Preview baru; #43 bertumpu #42. Node agen belum mengeksekusi graf produksi 3D; dua UI Yanmar belum berarti live template swap. [Bukti dan urutan integrasi](perombakan/AUDIT.md). Tidak ada merge/penghapusan branch/perubahan aplikasi produksi dalam audit.
+
 - **FOLDER-BOUNDARY-001 · 29 November 2026 · penegasan pemilik:** model hanya model/data, UI di folder sendiri, kelompok lain juga terpisah. Paket Yanmar layout-v2 memisahkan runtime dari model; generator/tools ke `agensi/produksi`, master ke `model/masters`, data katalog ke model, dan bukti/media ke referensi/QA. Geometri/inventaris/master tetap sama; manifest layout baru tidak mengganti bukti layout-v1 yang diarsipkan. Instruksi AI berikutnya mengikuti batas baru ini.
 
 
@@ -74,3 +78,25 @@ Pemilik meminta prompt dan `toolkit-orang-mesin.tar.gz` diadaptasi untuk GPT. Ko
 Pelajaran dari inspeksi lampiran: build khusus 3512C memakai path Claude tetap; `make_qa2.py` mengandung angka/hash/PASS historis. Jangan menjadikannya pemeriksa generik. Target nominal 1% adalah kriteria edukasi, bukan toleransi OEM; sampling BVH bukan bukti bebas benturan sepanjang lintasan. INFERRED/ILLUSTRATIVE lokal dipetakan UNKNOWN + alasan pada RPC yang lebih sempit.
 
 Uji adaptasi: 9 tes kontrak toolkit dan 14 tes hosted worker lulus, termasuk penolakan hash basi, PASS tanpa bukti, QA oleh pembuat dan peran hilang. Blender 4.3.2 mengimpor GLB balok sintetis dan menghasilkan 12 PNG enam sudut pada 96×72/sampel 1; enam render netral dilihat. OpenImageDenoise tidak tersedia pada build ini; renderer mematikan denoising. Hasil ini tidak memvalidasi geometri Caterpillar/Yanmar, viewer HP, atau kualitas produksi mesin berikutnya. Pekerjaan berikut: jalankan order mesin nyata dengan sumber varian yang memadai, 13 subagen per peran, QA baru dan review pemilik.
+
+## ALUR-UI-001 · 29 November 2026 · Studio Produksi profesional
+
+Pemilik menyetujui konsep sidebar navy, antarmuka terang dan aksen teal untuk Alur. [Panduan, konsep, serta bukti desktop/HP](alur/README.md) tersimpan terpisah dari model. Draf pengguna dipertahankan; HP membuka Tahapan, desktop membuka Kanvas, dan Tim Agen/Aktivitas/Hasil memakai data nyata. Tema ini tidak menggantikan Studio Gelap pada workspace mesin. Model/runtime, katalog dan autentikasi admin tetap pada kontrak sebelumnya. Implementasi tersedia di branch `feat/alur-studio-profesional`, dibangun di atas pemisahan repo PR #42.
+
+
+## ALUR-UI-002 · 29 November 2026 · percobaan opsi A Studio Gelap
+
+Pemilik kurang menyukai preview terang ALUR-UI-001. Setelah melihat tiga alternatif, pemilik meminta mencoba rekomendasi A: graphite gelap, aksen violet, rail ikon dan inspector mengambang. Perubahan dilakukan di PR #43/branch preview yang sama. Ini arah percobaan Alur terbaru; tidak berarti katalog/model atau UI simulator ikut berubah. Konsep dan screenshot terang lama disimpan sebagai sejarah di docs/alur, sementara bukti gelap dipisahkan.
+
+
+## ALUR-UI-003 · 29 November 2026 · produksi disatukan dalam Alur
+
+Pemilik meminta menghapus halaman Produksi dan revisi mesin / Proyek Lokal. Keduanya dihilangkan sebagai halaman/menu tersendiri. Fungsi dan pekerjaan lama tetap tersedia melalui panel Produksi di Alur (Produksi & review / Runner lokal). URL lama dialihkan melalui resolver frontend; preferensi Mesin menjadi Alur. Instance formulir tetap terpasang saat ganti tab atau membuka login, sehingga isian belum terkirim tidak hilang. Perubahan hanya pada preview PR #43, tanpa migrasi database atau perubahan katalog/model.
+
+## ALUR-UI-004 · 29 November 2026 · workflow, Artefak bersama dan template
+
+Pemilik menyetujui perombakan menyeluruh: OrangMesin untuk pengunjung dan workspace mesin; Alur untuk kanvas workflow, eksekusi, Artefak dan pengaturan. Kanvas memakai React Flow dan menjadi tampilan awal desktop/HP. Artefak menghubungkan preview Yanmar, baseline commit, versi workspace, checksum dan handoff GitHub untuk GPT/Claude/Gemini. Handoff penyedia masih manual sampai executor tersedia. Hatlapa tercatat belum lengkap; jangan menyebutnya siap preview.
+
+Template Gelap/Terang/Teknis terpisah dari model/runtime. Pergantian mempertahankan kanvas dan state; bukti emulasi desktop/HP di docs/workspace/qa/templates dan docs/alur/qa. Geometri R06 tetap sama dan belum disetujui masuk katalog. Eksekusi produksi memakai snapshot graf immutable dan attempt per node dengan lease/retry; migration 20261129103845 sudah diterapkan. Uji lokal graf bukan bukti AI/worker berjalan.
+
+Pemilik menjawab belum memiliki server/komputer worker dan meminta integrasi beserta panduan dahulu. Jangan mengaktifkan layanan berbayar atau mengklaim daemon tersedia. Untuk tugas berikutnya baca status terbaru di docs/perombakan/README.md dan panduan worker, bukan catatan audit awal. Branch lama diarsipkan dengan tag archive/pre-refactor-20261129; produksi cloudflare-store dan main sebagai mirror terverifikasi. Hak integrasi GitHub menolak perubahan default branch; jangan membuat branch permanen tambahan untuk setiap AI atau mesin.

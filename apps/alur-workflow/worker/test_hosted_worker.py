@@ -118,6 +118,23 @@ class HostedWorkerTests(unittest.TestCase):
                  for i, c in enumerate(chunks)]
         return info, parts
 
+    def test_v2_snapshot_and_edited_node_instructions_reach_every_role(self):
+        document = json.dumps({"graph": {"id": "flow-1", "revision": 2, "nodes": [{"id": "specialist", "kind": "custom-agent", "message": "Inspect injector internals"}], "edges": []}, "inputs": {"nama": "Yanmar"}})
+        snapshot = {"version": 1, "run_id": uid(), "document": document, "sha256": worker.sha256_text(document)}
+        brief = {"version": 2, "flow_id": "flow-1", "flow_name": "Yanmar", "prompt": "Inspect", "tasks": [{"task": "Inspect injector internals", "agents": ["Fuel"]}], "rules": [], "unmatched": [], "workflow": snapshot}
+        info, parts = self.brief_parts(brief, 16000)
+        info.update(flow_id="flow-1", revision=2, run_id=snapshot["run_id"], snapshot_sha256=snapshot["sha256"])
+        self.claim["flow_brief_info"] = info
+        self.packet["history"]["session"] = dict(self.claim)
+        for part in parts:
+            worker.save_brief_part(self.root, {"owner_id": self.owner, "session_id": self.sid, "result": part})
+        folder = worker.prepare(self.root, self.packet)
+        self.assertEqual(json.loads((folder / "workflow-snapshot.json").read_text()), snapshot)
+        self.assertEqual(json.loads((folder / "workflow-nodes.json").read_text())[0]["message"], "Inspect injector internals")
+        for role in worker.ROLES:
+            context = json.loads((folder / "roles" / role / "context.json").read_text())
+            self.assertEqual(context["workflow_execution"]["run_id"], snapshot["run_id"])
+
     def test_flow_brief_parts_are_verified_and_delivered_to_each_role(self):
         brief = {"version": 1, "flow_id": "bagan-1", "flow_name": "DRCE", "prompt": "MASTER PROMPT — standar ✓",
                  "tasks": [{"task": "Buat model 3D blok silinder", "agents": ["3D Modeling"]}],

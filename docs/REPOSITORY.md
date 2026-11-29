@@ -1,10 +1,12 @@
 # Peta repository
 
+Arahan terbaru: [perombakan dua bagian OrangMesin + Alur](perombakan/README.md), dengan Artefak GitHub dan template UI terpisah. [Audit awal](perombakan/AUDIT.md) adalah catatan historis; [arsip branch](perombakan/branch-archive.json) mempertahankan 44 head sebelum pembersihan. Struktur aktif sudah memuat React Flow, Artefak, template dan integrasi snapshot produksi; status serta batasnya ada di [rencana/status](perombakan/README.md). `cloudflare-store` tetap jalur deployment.
+
 Penataan 28 November 2026 memisahkan sumber aplikasi, alat aktif, hasil model dan bukti historis. [Daftar perpindahan](reorganisasi-path.json) mencatat lokasi lama dan penggantinya. Pemindahan tidak mengubah bentuk model, izin akses, harga, alur pembayaran atau katalog.
 
 ## Aplikasi dan layanan
 
-- `apps/alur-workflow/src/features/`: fitur `machines`, `agents`, `workflow`, `settings`, dan `home`. Entry point, API client, jalur aplikasi, model AI bersama dan worker MCP tetap di akar `src/`.
+- `apps/alur-workflow/src/features/`: fitur `machines`, `agents`, `workflow`, `artifacts`, `settings`, dan `home`. Entry point, API client, jalur aplikasi, model AI bersama dan worker MCP tetap di akar `src/`.
 - `apps/alur-workflow/functions/`: implementasi API Alur; `functions/alur/`: adapter Cloudflare Pages di lokasi yang diwajibkan deployment. Kedua folder memiliki tugas berbeda.
 - `apps/alur-workflow/worker/`: pelaksana produksi server; `apps/alur-workflow/public/runner.py`: runner yang diunduh pengguna. Keduanya bukan duplikat yang boleh dihapus.
 - `server/api.mjs`: API untuk server preview dan pengujian; `server/edge.mjs`: implementasi commerce yang dipanggil Edge Function.
@@ -12,6 +14,8 @@ Penataan 28 November 2026 memisahkan sumber aplikasi, alat aktif, hasil model da
 - `dist/`: halaman dan aset storefront yang memang dikelola langsung pada proyek ini. Hanya `dist/alur/` yang dihasilkan build dan diabaikan Git. `dist` bukan folder sampah yang boleh dihapus seluruhnya. URL publik tetap sama.
 
 ## Model dan agensi
+
+- [Artefak bersama](../agensi/artefak/README.md): registri commit sumber dan versi mesin. `scripts/build-artifacts.mjs` menyiapkan bahan preview terverifikasi pada `dist/alur/artifacts/`; hasil build ini tidak menggantikan master/model kanonis.
 
 - [Daftar model](../produksi/REGISTRY.json) membedakan paket lengkap Yanmar, simulator Shinko, halaman katalog premium, dan pratinjau historis branch main. Tidak semua halaman katalog mempunyai master model di branch ini.
 - `produksi/<mesin-revisi>/model/`: master Blender, GLB, data dan manifest saja.

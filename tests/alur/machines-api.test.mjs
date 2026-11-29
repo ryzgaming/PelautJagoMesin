@@ -2,6 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {build} from 'esbuild';
 import {readFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
 
 const bundled = await build({entryPoints: ['functions/alur/api/machines.ts'], bundle: true,
   format: 'esm', platform: 'browser', write: false, logLevel: 'silent'});
@@ -26,6 +27,42 @@ const req = (method = 'GET', options = {}) => new Request('https://example.com/a
 });
 const call = (request, context = {}) => onRequest({request, ...context});
 const bomb = () => {throw new Error('Unexpected fetch');};
+
+const workflowBrief=()=>{
+ const node=(id,kind)=>({id,kind,name:id,x:0,y:0,field:'catatan',operator:'filled',value:'',message:'Edited instruction'});
+ const graph={id:'workflow-1',name:'Production',revision:2,nodes:[node('start','trigger'),node('agent','custom-agent')],edges:[{from:'start',port:'out',to:'agent'}]};
+ const document=JSON.stringify({graph,inputs:{nama:'Yanmar',email:'',catatan:'6AYM-WET'}});
+ return {version:2,flow_id:graph.id,flow_name:graph.name,prompt:'Build',tasks:[{task:'Edited instruction',agents:['agent']}],rules:[],unmatched:[],workflow:{version:1,run_id:requestId,document,sha256:createHash('sha256').update(document).digest('hex')}};
+};
+
+test('workflow enqueue verifies full snapshot digest and preserves the exact document',async t=>{
+ const brief=workflowBrief();let sent;
+ t.mock.method(globalThis,'fetch',async(_url,options)=>{sent=JSON.parse(options.body);return Response.json(base())});
+ const response=await call(req('POST',{body:{brand:'YANMAR',model:'6AYM-WET',request_id:requestId,flow_brief:brief}}));
+ assert.equal(response.status,202);assert.equal(sent.p_brief.workflow.document,brief.workflow.document);
+ t.mock.method(globalThis,'fetch',bomb);
+ brief.workflow.document=brief.workflow.document.replace('Edited instruction','tampered');
+ assert.equal((await call(req('POST',{body:{brand:'YANMAR',model:'6AYM-WET',request_id:requestId,flow_brief:brief}}))).status,400);
+});
+
+test('execution inspector fetch is bound to requested session and requires authentication',async t=>{
+ const workflow=workflowBrief().workflow;
+ t.mock.method(globalThis,'fetch',async url=>{assert.match(String(url),/alur_get_machine_execution/);return Response.json({session_id:sessionId,workflow,attempts:[]})});
+ const response=await call(req('GET',{query:'?id='+sessionId+'&execution=1'}));assert.equal(response.status,200);assert.equal((await response.json()).workflow.sha256,workflow.sha256);
+ t.mock.method(globalThis,'fetch',async()=>Response.json({session_id:previousId,workflow,attempts:[]}));
+ assert.equal((await call(req('GET',{query:'?id='+sessionId+'&execution=1'}))).status,503);
+});
+
+test('catalog revision transports verified workflow with source product and revision instruction',async t=>{
+ const flow=workflowBrief();let sent;
+ t.mock.method(globalThis,'fetch',async(url,options)=>{assert.match(String(url),/alur_enqueue_machine_revision_flow$/);sent=JSON.parse(options.body);return Response.json(base({source_product:'shinko-gj-sim',revision_brief:'Improve shaft'}))});
+ const body={source_product:'shinko-gj-sim',revision_brief:'Improve shaft',request_id:requestId,flow_brief:flow};
+ assert.equal((await call(req('POST',{body}))).status,202);assert.equal(sent.p_product,body.source_product);assert.equal(sent.p_revision,body.revision_brief);assert.deepEqual(sent.p_flow,flow);
+ t.mock.method(globalThis,'fetch',bomb);
+ assert.equal((await call(req('POST',{body:{...body,source_product:'unknown'}}))).status,400);
+ assert.equal((await call(req('POST',{body:{...body,brand:'override'}}))).status,400);
+ flow.workflow.document+=' ';assert.equal((await call(req('POST',{body}))).status,400);
+});
 
 test('machines authentication, methods and CSRF fail before network', async t => {
   t.mock.method(globalThis, 'fetch', bomb);

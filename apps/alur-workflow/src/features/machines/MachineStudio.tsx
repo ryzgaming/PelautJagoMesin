@@ -23,6 +23,9 @@ import "./machine-studio.css";
 import { roleProgress } from "./production-status";
 import StageProgress from "../home/StageProgress";
 import ActivityFeed from "../home/ActivityFeed";
+import type { Graph } from '../workflow/flow';
+import { freezeWorkflow } from './workflow-execution';
+import { buildBrief, validBrief, type FlowBrief } from './production-brief';
 
 export type SessionStatus =
   "queued" | "running" | "review" | "needs_evidence" | "failed";
@@ -61,7 +64,7 @@ export type MachineSession = {
   result_url: string | null;
   worker?: "codex" | "claude" | null;
   /** Ringkasan brief dari Bagan (prompt, pembagian tugas, aturan) yang dibaca pekerja. */
-  flow_brief_info?: { flow_name: string; tasks: number; rules: number } | null;
+  flow_brief_info?: { flow_name: string; tasks: number; rules: number;flow_id?:string;run_id?:string;revision?:number;snapshot_sha256?:string } | null;
   /** Pilihan Agen Produksi: model AI dan batas biaya order ini. */
   ai_model?: string;
   budget_usd?: number;
@@ -79,7 +82,7 @@ export type Detail = {
   canonical_memory: Memory[];
   previous_memory: Memory[];
 };
-type Pending = Pick<MachineSession, "brand" | "model" | "request_id" | "source_product" | "revision_brief"> & { production?: ProductionOptions | null };
+type Pending = Pick<MachineSession, "brand" | "model" | "request_id" | "source_product" | "revision_brief"> & { production?: ProductionOptions | null; graph_document?: string; flow_brief?: FlowBrief };
 export const statusLabels: Record<SessionStatus, string> = {
   queued: "Dalam antrean",
   running: "Agen sedang bekerja",
@@ -89,7 +92,7 @@ export const statusLabels: Record<SessionStatus, string> = {
 };
 const statusText: Record<SessionStatus, string> = {
   queued:
-    "Pencarian awal dimulai saat dikirim. Pekerja 3D memeriksa antrean setiap 10 menit.",
+    "Menunggu pekerja yang terhubung mengambil antrean. Host pekerja belum ditetapkan.",
   running: "Kemajuan dan catatan agen diperbarui selama proses berjalan.",
   review: "Baca hasil dan catatan agen sebelum menentukan revisi berikutnya.",
   needs_evidence: "Bagian yang belum didukung sumber dicatat pada memori agen.",
@@ -366,7 +369,11 @@ export default function MachineStudio({
   onAuthExpired,
   onLocal,
   focus,
+  embedded = false,
+  graph,
 }: {
+  graph?: Graph;
+  embedded?: boolean;
   focus?: { id: string; key: number } | null;
   prefill?: { brand: string; model: string; production?: ProductionOptions | null; key: number } | null;
   onPrefillUsed?: () => void;
@@ -741,14 +748,16 @@ export default function MachineStudio({
     }
     const account = ownerRef.current,
       generation = epoch.current;
+    if (embedded && !graph) { setSubmitError('Buka alur yang akan mengerjakan produksi ini sebelum mengirim.'); return; }
     const input = { brand: currentBrand.trim(), model: currentModel.trim(), source_product: product?.id, revision_brief: product ? brief.trim() : undefined,
-      production: product ? null : production };
+      production: product ? null : production, graph_document: graph ? JSON.stringify(graph) : undefined };
     if (
       !pending.current ||
       pending.current.brand !== input.brand ||
       pending.current.model !== input.model ||
       pending.current.source_product !== input.source_product ||
       pending.current.revision_brief !== input.revision_brief ||
+      pending.current.graph_document !== input.graph_document ||
       JSON.stringify(pending.current.production ?? null) !== JSON.stringify(input.production)
     )
       pending.current = { ...input, request_id: crypto.randomUUID() };
@@ -763,9 +772,18 @@ export default function MachineStudio({
     setSubmitError("");
     setNotice("");
     try {
+      if (payload.graph_document && !payload.flow_brief) {
+        const frozenGraph = JSON.parse(payload.graph_document) as Graph;
+        const notes = payload.revision_brief || `${payload.brand} ${payload.model}`;
+        const workflow = await freezeWorkflow(frozenGraph, { nama: `${payload.brand} ${payload.model}`, email: '', catatan: notes }, payload.request_id);
+        payload.flow_brief = { ...buildBrief(frozenGraph, {}, notes), version: 2, workflow };
+        if (!validBrief(payload.flow_brief)) throw Error('Alur belum memiliki tugas produksi yang valid atau snapshot terlalu besar. Periksa bagan sebelum mengirim.');
+        pending.current = payload;
+        try { sessionStorage.setItem(pendingKey(account), JSON.stringify(payload)); } catch {}
+      }
       const request = product ? {source_product: payload.source_product, revision_brief: payload.revision_brief, request_id: payload.request_id}
         : {brand: payload.brand, model: payload.model, request_id: payload.request_id, ...(payload.production ? {production: payload.production} : {})};
-      const response = await api("machines", request, true, controller.signal);
+      const response = await api("machines", { ...request, ...(payload.flow_brief ? { flow_brief: payload.flow_brief } : {}) }, true, controller.signal);
       const session = sessionRecord(response.session);
       if (
         !alive.current ||
@@ -952,16 +970,16 @@ export default function MachineStudio({
       className="agent-studio machine-studio"
       aria-labelledby="machine-title"
     >
-      <div className="machine-top">
+      <div className={embedded ? "production-embedded-heading production-embedded-heading-row" : "machine-top"}>
         <div>
-          <p className="agent-eyebrow">ORANG MESIN · PRODUKSI OTOMATIS</p>
-          <h1 id="machine-title">Produksi dan revisi mesin</h1>
+          {!embedded && <p className="agent-eyebrow">ORANG MESIN · PRODUKSI OTOMATIS</p>}
+          {embedded ? <h2 id="machine-title">Produksi &amp; review</h2> : <h1 id="machine-title">Produksi dan revisi mesin</h1>}
           <p>
             Pilih mesin katalog untuk revisi, atau masukkan merek dan model untuk membuat mesin.
           </p>
         </div>
         <button className="machine-local-link" type="button" onClick={onLocal}>
-          Proyek lokal <ArrowRight size={14} />
+          Gunakan runner lokal <ArrowRight size={14} />
         </button>
       </div>
       <form

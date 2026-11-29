@@ -22,6 +22,10 @@ RPC = {
     "heartbeat": ("heartbeat_session", (("session_id", "uuid"), ("claim_token", "uuid"), ("lease_seconds", "integer"))),
     "history": ("read_prior_memory", (("session_id", "uuid"),)),
     "brief": ("read_flow_brief", (("session_id", "uuid"), ("claim_token", "uuid"), ("part", "integer"))),
+    "execution": ("read_execution", (("session_id", "uuid"), ("claim_token", "uuid"))),
+    "node-start": ("start_node", (("session_id", "uuid"), ("claim_token", "uuid"), ("node_id", "text"), ("attempt_id", "uuid"))),
+    "node-finish": ("finish_node", (("session_id", "uuid"), ("claim_token", "uuid"), ("attempt_id", "uuid"),
+                                     ("status", "text"), ("output", "jsonb"), ("error", "text"))),
     "log": ("log_activity", (("session_id", "uuid"), ("claim_token", "uuid"), ("kind", "text"),
                              ("message", "text"), ("url", "text"))),
     "checkpoint": ("write_checkpoint", (("session_id", "uuid"), ("claim_token", "uuid"), ("role", "text"),
@@ -40,6 +44,10 @@ def sql(operation, data):
         data.setdefault("lease_seconds", 900)
     if operation == "finish":
         data.setdefault("result_url", None)
+    if operation == "node-finish":
+        data.setdefault("error", None)
+        if data.get("status") not in ("succeeded", "failed") or not isinstance(data.get("output"), dict):
+            raise ValueError("Node finish requires succeeded/failed and a structured output.")
     if operation == "brief" and (type(data.get("part")) is not int or not 0 <= data["part"] < BRIEF_MAX_PARTS):
         raise ValueError("Bagian brief harus bilangan bulat 0 atau lebih.")
     if operation == "claim_as" and data.get("worker") not in ("codex", "claude"):
@@ -196,7 +204,7 @@ def flow_brief(dest, claim, history_session):
         if folder.exists():
             raise ValueError("Sesi ini tidak memiliki brief bagan.")
         return None, None
-    if (not isinstance(info, dict) or set(info) != INFO_KEYS or type(info["parts"]) is not int
+    if (not isinstance(info, dict) or set(info) not in (INFO_KEYS, INFO_KEYS | {"flow_id", "revision", "run_id", "snapshot_sha256"}) or type(info["parts"]) is not int
             or not 1 <= info["parts"] <= BRIEF_MAX_PARTS):
         raise ValueError("Ringkasan brief bagan tidak dikenal.")
     text = []
@@ -213,7 +221,7 @@ def flow_brief(dest, claim, history_session):
     if sha256_text(text) != info["sha256"]:
         raise ValueError("Brief bagan tidak utuh (digest server berbeda).")
     brief = json.loads(text)
-    if not isinstance(brief, dict) or set(brief) != BRIEF_KEYS or brief.get("version") != 1:
+    if not isinstance(brief, dict) or (brief.get("version") == 1 and set(brief) != BRIEF_KEYS) or (brief.get("version") == 2 and set(brief) != BRIEF_KEYS | {"workflow"}) or brief.get("version") not in (1, 2):
         raise ValueError("Format brief bagan tidak dikenal.")
     tasks, rules = brief["tasks"], brief["rules"]
     if (not isinstance(tasks, list) or not isinstance(rules, list) or not isinstance(brief["prompt"], str)
@@ -221,6 +229,12 @@ def flow_brief(dest, claim, history_session):
             or any(not isinstance(t, dict) or set(t) != {"task", "agents"} or not isinstance(t["task"], str)
                    or not isinstance(t["agents"], list) for t in tasks)):
         raise ValueError("Brief bagan tidak cocok dengan sesi.")
+    if brief["version"] == 2:
+        from workflow_runner import verify_snapshot
+        document = verify_snapshot(brief["workflow"])
+        if (document["graph"]["id"] != brief["flow_id"] or info.get("run_id") != brief["workflow"]["run_id"]
+                or info.get("snapshot_sha256") != brief["workflow"]["sha256"]):
+            raise ValueError("Snapshot workflow tidak cocok dengan ringkasan sesi.")
     return brief, info["sha256"]
 
 
@@ -297,6 +311,16 @@ def prepare(root, packet):
         save(dest / "flow-brief.json", brief)
         shared["flow_brief"] = {"file": "flow-brief.json", "flow_name": brief["flow_name"], "tasks": len(brief["tasks"]),
                                 "rules": len(brief["rules"]), "sha256": digest}
+        if brief.get("version") == 2:
+            from workflow_runner import verify_snapshot
+            document = verify_snapshot(brief["workflow"])
+            save(dest / "workflow-snapshot.json", brief["workflow"])
+            save(dest / "workflow-nodes.json", document["graph"]["nodes"])
+            shared["workflow_execution"] = {
+                "snapshot": "workflow-snapshot.json", "nodes": "workflow-nodes.json",
+                "run_id": brief["workflow"]["run_id"], "sha256": brief["workflow"]["sha256"],
+                "protocol": "Read execution; claim each ready node with sql node-start; execute exact input.node instructions; persist sql node-finish. Never infer node success from role checkpoints. Completed nodes are immutable and reused on resume.",
+                "manual_handoff": "An external provider is not running until it has accepted a node attempt. Retain explicit waiting state when connector or tool is unavailable."}
     shared["previous_sessions"] = [{k: r[k] for k in ("id", "status", "updated_at") if k in r}
                                    for r in history["previous_sessions"]]
     shared.update(sections)
@@ -329,6 +353,8 @@ def prepare(root, packet):
             context["production_guide"] = dict(shared["production_guide"], file="../../production-guide.json")
         if brief:
             context["flow_brief"] = dict(shared["flow_brief"], file="../../flow-brief.json")
+        if "workflow_execution" in shared:
+            context["workflow_execution"] = dict(shared["workflow_execution"], snapshot="../../workflow-snapshot.json", nodes="../../workflow-nodes.json")
         save(dest / "roles" / role / "context.json", context)
     return dest
 

@@ -1,0 +1,62 @@
+{
+  "scope": "Actual built GLB/runtime/UI via isolated request fixture; no live admin session or physical phone",
+  "renderer": "Chromium headless / SwiftShader",
+  "workingTreeProof": true,
+  "visualReview": "Screenshots opened: all models visible; HP retested after panel-close ResizeObserver settlement before template camera capture",
+  "modelIntegrity": {
+    "assets/exterior.glb": "defc58c070a871da2068b2ddd4388ff51b340a1014dfde2226f7e47946a89121",
+    "assets/internal.glb": "526ce37f126203eb288388dbd7922dd85749b19ddf8ef82ee5bfcf9d472ec8f5",
+    "assets/data.json": "329566981da8e0c2ba9d1096cd69c1d29fcce9acc71c1621d20016785fd6adad",
+    "assets/daftar-yanmar.json": "a55d212b4db741fb41575359cf9a081191f6ea34a820c3d72cecc3ecf79a3d01"
+  },
+  "cases": [
+    {
+      "version": "r06-baseline",
+      "width": 1280,
+      "height": 800,
+      "sourceCommit": "7fb39c04b79ff6c5be4651c837a7340ff2ebfeb4",
+      "componentCount": 1184,
+      "loaded": [
+        "data.json",
+        "internal.glb",
+        "exterior.glb"
+      ],
+      "errors": [],
+      "missing": [],
+      "pass": true,
+      "sourceVerified": true
+    },
+    {
+      "version": "r06-workspace",
+      "width": 1280,
+      "height": 800,
+      "sourceCommit": "e54a794aa71497bdc94c0ab9ca1afdec24f09ad1",
+      "componentCount": 1184,
+      "loaded": [
+        "data.json",
+        "internal.glb",
+        "exterior.glb"
+      ],
+      "errors": [],
+      "missing": [],
+      "pass": true,
+      "sourceVerified": false
+    },
+    {
+      "version": "r06-workspace",
+      "width": 390,
+      "height": 844,
+      "sourceCommit": "e54a794aa71497bdc94c0ab9ca1afdec24f09ad1",
+      "componentCount": 1184,
+      "loaded": [
+        "data.json",
+        "internal.glb",
+        "exterior.glb"
+      ],
+      "errors": [],
+      "missing": [],
+      "pass": true,
+      "sourceVerified": false
+    }
+  ]
+}

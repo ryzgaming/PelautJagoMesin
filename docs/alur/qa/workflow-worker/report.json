@@ -1,0 +1,92 @@
+{
+  "fixture": true,
+  "production_job_created": false,
+  "catalog_changed": false,
+  "tested_at": "2026-11-29T10:53:17.105515+00:00",
+  "checkout_head": "7e19fa7259b168b93284214f7931ff6cd15ddc4a",
+  "working_tree": "includes uncommitted integration changes",
+  "build": {
+    "target": "all",
+    "python": "3.12.14",
+    "commands": [
+      {
+        "name": "water",
+        "exit": 0,
+        "elapsed_seconds": 0.07
+      },
+      {
+        "name": "routes",
+        "exit": 0,
+        "elapsed_seconds": 0.06
+      },
+      {
+        "name": "route-coverage",
+        "exit": 0,
+        "elapsed_seconds": 0.05
+      },
+      {
+        "name": "internal",
+        "exit": 0,
+        "elapsed_seconds": 14.12
+      },
+      {
+        "name": "exterior",
+        "exit": 0,
+        "elapsed_seconds": 93.09
+      },
+      {
+        "name": "motion",
+        "exit": 0,
+        "elapsed_seconds": 0.37
+      },
+      {
+        "name": "functions",
+        "exit": 0,
+        "elapsed_seconds": 0.13
+      }
+    ],
+    "layers": {
+      "internal": {
+        "mesh_count": 705,
+        "sha256": "526ce37f126203eb288388dbd7922dd85749b19ddf8ef82ee5bfcf9d472ec8f5",
+        "same_glb_bytes_as_review": true
+      },
+      "exterior": {
+        "mesh_count": 479,
+        "sha256": "45fed1d324f57ccc1c8fb93e06414f375e6922a488c547b2fb83c55bdc090480",
+        "same_glb_bytes_as_review": false
+      }
+    },
+    "blender": "Blender 4.3.2",
+    "routes": 164,
+    "mesh_count": 1184,
+    "assembly_recipes": 78,
+    "status": "passed"
+  },
+  "artifacts": [
+    {
+      "path": "candidate-r06/project/model/exterior/exterior.glb",
+      "sha256": "45fed1d324f57ccc1c8fb93e06414f375e6922a488c547b2fb83c55bdc090480",
+      "bytes": 22506508
+    },
+    {
+      "path": "candidate-r06/project/model/internal/internal.glb",
+      "sha256": "526ce37f126203eb288388dbd7922dd85749b19ddf8ef82ee5bfcf9d472ec8f5",
+      "bytes": 12702176
+    }
+  ],
+  "receipt_replay": {
+    "new_attempt_id": true,
+    "same_frozen_input": true,
+    "reused_receipt": true,
+    "output_and_log_hashes_and_mtimes_unchanged": true,
+    "elapsed_seconds": 0.191,
+    "changed_input_rejected": true
+  },
+  "baseline_manifest_verification": {
+    "exit_code": 0,
+    "output": "{\n  \"status\": \"PASS\",\n  \"checked\": 4,\n  \"changed_or_missing\": []\n}"
+  },
+  "geometry_qa": "UNVERIFIED; build success does not approve geometry or animation",
+  "host": "none configured; isolated local fixture only"
+}

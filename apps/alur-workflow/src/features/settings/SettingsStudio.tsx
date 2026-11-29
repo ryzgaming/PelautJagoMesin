@@ -37,14 +37,14 @@ const pick = (s: Settings): Settings => ({
   codex_enabled: s.codex_enabled,
   takeover_minutes: s.takeover_minutes,
 });
-type StartMode = "beranda" | "agen" | "editor";
-/** Halaman pembuka tersimpan; Beranda bila belum pernah dipilih. */
+type StartMode = "beranda" | "editor";
+/** Halaman pembuka tersimpan; Alur bila belum pernah dipilih. */
 export function readStart(): StartMode {
   try {
     const value = localStorage.getItem(startModeKey);
-    return value === "editor" || value === "agen" ? value : "beranda";
+    return value === "beranda" ? "beranda" : "editor";
   } catch {
-    return "beranda";
+    return "editor";
   }
 }
 
@@ -315,7 +315,7 @@ export default function SettingsStudio({
                 </ul>
               )}
               <button type="button" className="secondary" onClick={() => onOpen("agen")}>
-                Buka Agen mesin
+                Buka panel produksi
               </button>
             </section>
           )}
@@ -330,8 +330,7 @@ export default function SettingsStudio({
             {(
               [
                 ["beranda", "Beranda"],
-                ["agen", "Mesin"],
-                ["editor", "Bagan"],
+                ["editor", "Alur"],
               ] as const
             ).map(([mode, label]) => (
               <button key={mode} type="button" role="radio" aria-checked={start === mode} onClick={() => chooseStart(mode)}>

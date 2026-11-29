@@ -2,7 +2,7 @@ name: Verify storefront and admin access
 on:
   push:
     branches:
-      - chatgpt/admin-owner-access
+      - cloudflare-store
   pull_request:
     branches:
       - cloudflare-store
@@ -35,3 +35,21 @@ jobs:
         run: python3 -m unittest discover -s tools/gpt-production/tests
       - name: Build verification
         run: npm run build
+
+  mirror-default:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/cloudflare-store'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Keep the default branch on the verified production history
+        env:
+          GIT_LFS_SKIP_SMUDGE: '1'
+        run: |
+          git fetch origin main
+          git merge-base --is-ancestor origin/main HEAD
+          git push origin HEAD:main

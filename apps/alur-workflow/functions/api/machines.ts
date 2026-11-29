@@ -4,6 +4,7 @@ import {briefInfo, briefLimits, validBrief} from "../../src/features/machines/pr
 import {aiModelById, productionOptions, type ProductionOptions} from "../../src/ai-models";
 import {cookie} from "./session";
 import {discoverSourceLeads} from "../source-leads";
+import {readSnapshot,verifySnapshot,type ExecutionRecord} from '../../src/features/machines/workflow-execution';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const ROLES = new Set(["evidence", "exterior", "internals", "integrator", "qa", "fuel", "freshwater", "seawater", "lubrication", "intake-exhaust"]);
@@ -40,7 +41,8 @@ function safeSourceUrl(value: unknown): string | null {
 }
 function safeResultUrl(value: unknown): string | null {
   if (typeof value !== "string" || !(/^https:\/\/[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.violetblackbird16\.chatgpt\.site(?:\/[A-Za-z0-9_./~-]*)?$/.test(value) ||
-      /^https:\/\/claude\.ai\/artifact\/[A-Za-z0-9_-]{8,64}$/.test(value))) return null;
+      /^https:\/\/claude\.ai\/artifact\/[A-Za-z0-9_-]{8,64}$/.test(value)||
+      /^https:\/\/(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)?pelautjagomesin\.pages\.dev(?:\/[A-Za-z0-9_./~-]*)?$/.test(value))) return null;
   const safe = safeSourceUrl(value); if (!safe) return null;
   const parsed = new URL(safe);
   return !parsed.port && !parsed.search && !parsed.hash ? parsed.href : null;
@@ -148,13 +150,14 @@ export const onRequest: PagesFunction = async context => {
   }
   const token = cookie(request, "alur_access");
   if (!token) return json({error: "Masuk untuk membuat dan melihat mesin Anda."}, 401);
-  const incoming = new URL(request.url), requestedId = incoming.searchParams.get("id");
+  const incoming = new URL(request.url), requestedId = incoming.searchParams.get("id"),execution=incoming.searchParams.get('execution')==='1';
   if (request.method === "POST" && request.headers.get("origin") !== incoming.origin) return json({error: "Permintaan tidak valid."}, 403);
   try {
     let rpc: string, payload: unknown, deleting: string[] | null = null, options: ProductionOptions | null = null;
     if (request.method === "GET") {
       if (requestedId !== null && !UUID.test(requestedId)) return json({error: "ID sesi tidak valid."}, 400);
-      rpc = requestedId ? "alur_get_machine_session?" + new URLSearchParams({p_session_id: requestedId}) : "alur_list_machine_sessions";
+      if(execution&&!requestedId)return json({error:'ID sesi diperlukan.'},400);
+      rpc = requestedId ? (execution?'alur_get_machine_execution?':"alur_get_machine_session?") + new URLSearchParams({p_session_id: requestedId}) : "alur_list_machine_sessions";
     } else {
       if (request.headers.get("content-type")?.split(";")[0].trim().toLowerCase() !== "application/json") return json({error: "Gunakan isi JSON."}, 415);
       const body = await readBody(request);
@@ -175,6 +178,18 @@ export const onRequest: PagesFunction = async context => {
         deleting = ids.map(value => (value as string).toLowerCase());
         rpc = "alur_delete_machine_sessions"; payload = {p_ids: deleting};
       } else if ("flow_brief" in row) {
+        if (!validBrief(row.flow_brief)) return json({error: "Brief bagan tidak valid. Jalankan Uji alur lagi lalu kirim ulang."}, 400);
+        if(row.flow_brief.version===2&&(!row.flow_brief.workflow||row.flow_brief.workflow.run_id!==row.request_id||!await verifySnapshot(row.flow_brief.workflow)))return json({error:'Hash atau identitas snapshot alur tidak cocok.'},400);
+        if ("source_product" in row || "revision_brief" in row) {
+          const brief = typeof row.revision_brief === "string" ? row.revision_brief.trim() : "";
+          if (Object.keys(row).some(key => !["source_product", "revision_brief", "request_id", "flow_brief"].includes(key)) ||
+              !revisionProducts.some(product => product.id === row.source_product) || !brief || Array.from(brief).length > 1200 ||
+              row.flow_brief.version !== 2 || typeof row.request_id !== "string" || !UUID.test(row.request_id)) {
+            return json({error: "Pilih mesin katalog, tugas revisi dan snapshot alur yang valid."}, 400);
+          }
+          rpc = "alur_enqueue_machine_revision_flow";
+          payload = {p_product: row.source_product, p_revision: brief, p_request_id: row.request_id, p_flow: row.flow_brief};
+        } else {
         const brand = typeof row.brand === "string" ? row.brand.trim().replace(/\s+/g, " ") : "";
         const model = typeof row.model === "string" ? row.model.trim().replace(/\s+/g, " ") : "";
         if (Object.keys(row).some(key => !["brand", "model", "request_id", "flow_brief", "production"].includes(key)) ||
@@ -182,9 +197,9 @@ export const onRequest: PagesFunction = async context => {
             /[\u0000-\u001f\u007f]/.test(brand + model) || typeof row.request_id !== "string" || !UUID.test(row.request_id)) {
           return json({error: "Gunakan merek 1–80 karakter, model 1–120 karakter, dan request_id UUID."}, 400);
         }
-        if (!validBrief(row.flow_brief)) return json({error: "Brief bagan tidak valid. Jalankan Uji alur lagi lalu kirim ulang."}, 400);
         rpc = "alur_enqueue_machine_flow";
         payload = {p_brand: brand, p_model: model, p_request_id: row.request_id, p_brief: row.flow_brief};
+        }
       } else if ("source_product" in row || "revision_brief" in row) {
         const brief = typeof row.revision_brief === "string" ? row.revision_brief.trim() : "";
         if (Object.keys(row).some(key => !["source_product", "revision_brief", "request_id"].includes(key)) ||
@@ -218,7 +233,14 @@ export const onRequest: PagesFunction = async context => {
       return unavailable();
     }
     const data: unknown = await response.json();
-    if (request.method === "GET") return json(envelope(data, requestedId));
+    if (request.method === "GET") {
+      if(execution){
+        const r=data as ExecutionRecord;
+        if(!r||r.session_id!==requestedId||!Array.isArray(r.attempts)||(r.workflow&&!readSnapshot(r.workflow)))return unavailable();
+        return json(r);
+      }
+      return json(envelope(data, requestedId));
+    }
     if (deleting) return json(deletion(data, deleting));
     let created = session(data);
     if (options && created.status === "queued") {

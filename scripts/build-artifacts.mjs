@@ -50,6 +50,10 @@ for(const definition of definitions.artifacts){
  if(definition.status==='incomplete'&&definition.versions.length)throw new Error('Incomplete artifact cannot publish versions');
  if(definition.status!=='incomplete'&&!definition.versions.length)throw new Error('Review artifact needs a source version');
  const versionIds=new Set();
+ if(definition.externalWorkspaceUrl!==undefined){
+  const external=new URL(definition.externalWorkspaceUrl);
+  if(typeof definition.externalWorkspaceUrl!=='string'||definition.externalWorkspaceUrl.length>2048||external.protocol!=='https:'||external.username||external.password)throw new Error('Invalid external workspace URL');
+ }
  const artifact={...definition,versions:[]};
  delete artifact.sourceCommit;
  if(definition.status==='incomplete'){

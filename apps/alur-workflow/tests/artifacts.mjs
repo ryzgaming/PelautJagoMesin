@@ -9,3 +9,12 @@ test('incomplete artifacts never advertise ready previews',()=>{const d=data();d
 test('handoff carries reproducible source, model hashes, scope and no catalog consent',()=>{const d=readArtifactRegistry(data()),a=d.artifacts[0],v=a.versions[0];const text=makeHandoff(d,a,v,'Gemini / Antigravity','Poles efek saja');for(const expected of [sha,'Poles efek saja','f'.repeat(64),'BELUM disetujui masuk katalog','Jangan menimpa baseline','GitHub'])assert.ok(text.includes(expected));assert.throws(()=>makeHandoff(d,a,{...v,sourceVerified:false},'GPT','test'))});
 
 test("candidate handoff can target a new package without overwriting the baseline",()=>{const d=readArtifactRegistry(data()),a=d.artifacts[0],v={...a.versions[0],package:"produksi/yanmar-r07"};const text=makeHandoff(d,a,v,"Claude Code","revisi");assert.ok(text.includes("Paket: produksi/yanmar-r07"));assert.ok(text.includes("Jangan menimpa baseline r06"))});
+
+
+test('external workspace links retain incomplete status and reject unsafe destinations',()=>{
+ const value=data();value.artifacts[0].externalWorkspaceUrl='https://hatlapa-v150-workspace.violetblackbird16.chatgpt.site/workspace';
+ value.artifacts[0].status='incomplete';value.artifacts[0].versions=[];
+ const artifact=readArtifactRegistry(value).artifacts[0];
+ assert.equal(artifact.externalWorkspaceUrl,value.artifacts[0].externalWorkspaceUrl);assert.equal(artifact.status,'incomplete');assert.equal(artifact.versions.length,0);
+ for(const url of ['javascript:alert(1)','http://example.com','https://user:password@example.com']){value.artifacts[0].externalWorkspaceUrl=url;assert.throws(()=>readArtifactRegistry(value));}
+});

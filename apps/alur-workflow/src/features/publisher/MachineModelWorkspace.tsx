@@ -11,7 +11,7 @@ import {
   RefreshCw,
 } from "lucide-react";
 import { alurBase } from "../../paths";
-import { providers, type Artifact } from "../artifacts/artifacts";
+import { providers, externalWorkspaceUrl, type Artifact } from "../artifacts/artifacts";
 import {
   readCatalogSources,
   makeCatalogHandoff,
@@ -66,7 +66,7 @@ function draftHandoff(
   task: string,
 ) {
   const session = sessions[0];
-  const knownSources = [candidate?.sourceUrl, artifact?.sourceUrl].filter(
+  const knownSources = [candidate?.sourceUrl, artifact?.sourceUrl, externalWorkspaceUrl(artifact?.externalWorkspaceUrl)].filter(
     Boolean,
   );
   return `# Serah terima model OrangMesin\n\nAI tujuan: ${provider}\nMesin: ${title}\nIdentitas: ${id}\n${candidate ? `Versi kandidat: ${candidate.versionId}\nCommit kandidat: ${candidate.commit}\n` : ""}${session ? `Sesi pekerjaan: ${session.id}\nStatus sesi: ${session.status}\n` : ""}\n## Tugas\n${task.trim() || "Periksa sumber yang tersedia, catat bagian yang belum lengkap, dan usulkan perbaikan yang dapat diverifikasi."}\n\n## Sumber yang tersedia\n${knownSources.length ? knownSources.map((url) => "- " + url).join("\n") : "Belum ada sumber model yang terikat commit terverifikasi untuk panel ini."}${product ? `\nWorkspace aktif: /workspace.html?product=${encodeURIComponent(product.id)}\nRute workspace memerlukan pemeriksaan akses; rute ini bukan bukti versi model yang dipatok.` : ""}\n\n## Batas data\n${artifact?.notes?.join("\n") || "Hash model, master Blender, jumlah komponen, dan akurasi OEM belum dapat dipastikan dari metadata ini."}\nJangan mengarang geometri, hash, dokumen OEM, atau riwayat versi. Minta/lengkapi sumber yang belum tersedia sebelum menyatakan model siap.\n\n## Batas perubahan dan hasil\nBaca AGENTS.md dan agensi/ADOPSI-AI.md pada repositori PelautJagoMesin. Pisahkan model, runtime, UI, dan bahan agensi. Simpan hasil serta bukti QA di GitHub pada commit yang dapat diambil kembali. Jelaskan perubahan, sumber, ketidakpastian, dan pengujian desktop/HP. Jangan menimpa baseline atau mengubah status publikasi, harga, maupun akses tanpa persetujuan pemilik. Instruksi ini belum mengirim tugas otomatis ke AI.\n`;
@@ -130,7 +130,8 @@ export default function MachineModelWorkspace(props: Props) {
   const sourceVersion =
     source?.versions.find((version) => version.id === selectedVersion) ||
     source?.versions.at(-1);
-  const result = sessionResult(sessions[0]?.result_url);
+  const externalWorkspace = externalWorkspaceUrl(artifact?.externalWorkspaceUrl);
+  const result = externalWorkspace || sessionResult(sessions[0]?.result_url);
   const versionLabel =
     sourceVersion?.label ||
     (candidate
@@ -316,12 +317,12 @@ export default function MachineModelWorkspace(props: Props) {
             <div className="machine-model-empty">
               <Box size={38} />
               <h3>
-                {result
+                {externalWorkspace ? "Workspace tersedia" : result
                   ? "Hasil sesi tersedia"
                   : "Model belum dapat ditampilkan"}
               </h3>
               <p>
-                {result
+                {externalWorkspace ? "Buka workspace di tab baru untuk meninjau model. Akses mengikuti izin situs asal; paket sumber GitHub masih belum lengkap." : result
                   ? "Hasil sesi dapat dibuka di tab baru. Tautan tersebut belum merupakan paket model dengan versi sumber terverifikasi."
                   : product
                     ? "Sumber model belum tersedia pada layanan. Lengkapi sumber sebelum membuka preview."
@@ -330,7 +331,7 @@ export default function MachineModelWorkspace(props: Props) {
               {result && (
                 <a href={result} target="_blank" rel="noreferrer">
                   <ExternalLink size={16} />
-                  Buka hasil sesi
+                  {externalWorkspace ? "Buka workspace" : "Buka hasil sesi"}
                 </a>
               )}
             </div>

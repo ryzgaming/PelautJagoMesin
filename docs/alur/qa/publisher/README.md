@@ -29,3 +29,11 @@ Checkout Midtrans masih nonaktif; tidak dilakukan pembayaran nyata. Migrasi tida
 Security advisor setelah migrasi menampilkan INFO untuk tiga tabel privat dengan RLS tanpa policy langsung; ini disengaja karena akses hanya melalui fungsi pemilik dengan hak tabel dicabut. [Penjelasan advisor RLS](https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy). Peringatan [perlindungan kata sandi bocor](https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection) sudah ada sebelum perubahan ini; pengaturan autentikasi tersebut tidak diubah.
 
 Operasional: [panduan penerbitan](../../PENERBITAN.md) dan [pengiriman artefak](../../../operations/ARTIFACT-DELIVERY.md).
+
+## Perbaikan publikasi — 30 November 2026
+
+Pemilik berhasil menyimpan draf revisi 2, tetapi publikasi mendapat HTTP 400. Draf valid dan seluruh sumber mesin tersedia. Koneksi REST Supabase memuat `safeupdate`; fungsi publikasi sebelumnya menjalankan `UPDATE public.products SET active=false` tanpa WHERE, yang ditolak pengaman tersebut. PGlite dan sesi SQL pemeriksaan sebelumnya tidak memuat pengaman ini sehingga tidak menangkap masalah.
+
+Migrasi `20261129173646_publisher_scoped_updates.sql` membatasi penonaktifan pada produk yang sedang aktif (`WHERE active IS TRUE`). Pengaman database, hak akses, draf, harga, dan entitlements dipertahankan. Pengujian memeriksa klausa WHERE pada fungsi yang terpasang dan menguji publikasi setelah penghapusan kartu serta keberlanjutan akses pembeli. API membedakan penolakan server dari validasi isian, dan status UI membedakan draf tersimpan dari perubahan yang sudah tayang.
+
+Pemeriksaan produksi setelah migrasi: revisi draf 2, publikasi 1, aksen draf `#7868f3` tetap utuh, fungsi memakai filter dan safeupdate tetap aktif. Percobaan SQL publikasi dibatalkan dengan rollback; ini bukan klaim publikasi melalui sesi browser pemilik. Tidak ada draf yang diterbitkan otomatis sebagai bagian perbaikan.

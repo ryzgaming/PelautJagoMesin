@@ -1,5 +1,7 @@
 # Instruksi adopsi untuk AI produksi mesin berikutnya
 
+**Arah terbaru:** baca [rencana perombakan](../docs/perombakan/README.md) dan [kontrak target](../docs/perombakan/KONTRAK.md). Hasil harus dapat dilanjutkan AI lain melalui GitHub: sertakan base commit, sumber yang dapat diedit, hasil berversi/hash, perintah verifikasi dan temuan terbuka. Jangan menjadikan chat privat/localhost sebagai satu-satunya penyerahan. Artefak berada di dalam Alur; pilihan template UI dipisahkan dari model/runtime. Gunakan branch tugas yang tepat setelah memeriksa [audit](../docs/perombakan/AUDIT.md), bukan otomatis membuat proyek/branch baru untuk setiap penyedia AI. Kontrak yang masih dirancang tidak boleh disebut fitur yang sudah berjalan.
+
 Gunakan dokumen ini sebagai pintu masuk lintas penyedia AI. Tujuannya adalah menerapkan disiplin produksi, kelengkapan eksplorasi dan keterlacakan bukti pada mesin yang dipesan. Hasil tetap bergantung pada referensi, alat dan QA yang benar-benar tersedia; mengikuti prompt bukan jaminan ketelitian OEM. Yanmar R06 adalah contoh implementasi yang masih mencatat batas QA, bukan standar dimensi semua mesin.
 
 ## 1. Prompt yang ditempel ke AI baru

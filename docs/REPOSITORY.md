@@ -1,5 +1,7 @@
 # Peta repository
 
+Arahan terbaru: [perombakan dua bagian OrangMesin + Alur](perombakan/README.md), dengan Artefak GitHub dan template UI terpisah. [Audit branch](perombakan/AUDIT.md) membedakan jalur produksi, preview dan sejarah. Struktur di bawah adalah implementasi saat audit; kontrak baru belum berarti migrasi sudah selesai.
+
 Penataan 28 November 2026 memisahkan sumber aplikasi, alat aktif, hasil model dan bukti historis. [Daftar perpindahan](reorganisasi-path.json) mencatat lokasi lama dan penggantinya. Pemindahan tidak mengubah bentuk model, izin akses, harga, alur pembayaran atau katalog.
 
 ## Aplikasi dan layanan

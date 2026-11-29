@@ -1,5 +1,7 @@
 # Alur · Studio Gelap (preview A)
 
+**Arah produk terbaru:** pemilik menyetujui [perombakan Alur berbasis workflow seperti n8n, Artefak GitHub dan pilihan template](../perombakan/README.md). Halaman ini mencatat preview yang sudah diimplementasikan; konsolidasi panel Produksi belum berarti graf mengeksekusi node produksi atau Artefak baru sudah tersedia. Studio Gelap akan menjadi salah satu preset.
+
 Pada 29 November 2026, pemilik kurang menyukai hasil versi terang dan meminta alternatif. Sesudah ditawarkan A Studio Gelap, B Minimal Monokrom dan C Kontrol Produksi, pemilik meminta mencoba rekomendasi A. Preview aktif memakai graphite gelap, aksen violet, rail ikon, kontrol utama di bilah atas, kanvas dominan dan inspector berbentuk kartu mengambang. Panel tetap mendapat ruang layout sendiri agar tidak menutup kanvas. HP memakai daftar Tahapan dan drawer yang dapat digulir.
 
 [Konsep terang awal](design/konsep-disetujui.png) dipertahankan sebagai sejarah, bukan arahan desain aktif. [Screenshot terang sebelumnya](qa/terang-r01/desktop.png) dan [laporan sebelumnya](qa/terang-r01/browser.json) disimpan terpisah. Perubahan ini khusus UI Alur; model dan runtime mesin tidak berubah. Situs utama belum diganti.

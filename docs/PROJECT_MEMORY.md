@@ -2,6 +2,10 @@
 
 ## Keputusan aktif
 
+- **ARAH-PRODUK-001 · 29 November 2026 · disetujui pemilik:** hanya dua bagian utama, OrangMesin (website/katalog/workspace 3D) dan Alur (workflow node seperti n8n). Artefak berada di dalam Alur dengan sumber/master/generator/runtime/QA/handoff yang dapat diambil lewat GitHub lintas GPT, Claude dan Gemini. Checkout lokal boleh untuk bekerja; hasil bersama tidak hanya di chat privat. Model direview pemilik sebelum katalog. [Rencana](perombakan/README.md).
+- **TEMPLATE-UI-001 · 29 November 2026 · disetujui pemilik:** pilihan template untuk workspace semua mesin dan untuk Alur, dengan model/runtime/state tetap terjaga. Ini memperbarui kewajiban satu tampilan UI-001: Studio Gelap menjadi preset kompatibilitas. Referensi React Flow untuk Alur, pola Spline untuk Artefak dan Sketchfab untuk viewer; template kode Pro tidak dianggap sudah dibeli. [Kontrak target](perombakan/KONTRAK.md); belum implementasi swap template.
+- **AUDIT-FONDASI-001 · 29 November 2026:** pemilik mengizinkan mulai dari audit dan peta perombakan. Audit kode `6aa1762`, produksi `da0b1e8`, 49 branch remote: 36 kandidat pembersihan, 6 PR terbuka, 5 branch unik dan 2 utama/lama. Default GitHub `main` tertinggal 98 commit dari produksi. PR #42 berkonflik di App karena Preview baru; #43 bertumpu #42. Node agen belum mengeksekusi graf produksi 3D; dua UI Yanmar belum berarti live template swap. [Bukti dan urutan integrasi](perombakan/AUDIT.md). Tidak ada merge/penghapusan branch/perubahan aplikasi produksi dalam audit.
+
 - **FOLDER-BOUNDARY-001 · 29 November 2026 · penegasan pemilik:** model hanya model/data, UI di folder sendiri, kelompok lain juga terpisah. Paket Yanmar layout-v2 memisahkan runtime dari model; generator/tools ke `agensi/produksi`, master ke `model/masters`, data katalog ke model, dan bukti/media ke referensi/QA. Geometri/inventaris/master tetap sama; manifest layout baru tidak mengganti bukti layout-v1 yang diarsipkan. Instruksi AI berikutnya mengikuti batas baru ini.
 
 

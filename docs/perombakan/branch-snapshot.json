@@ -1,0 +1,914 @@
+{
+  "observedAt": "2026-11-29T10:00:53Z",
+  "repository": "ryzgaming/PelautJagoMesin",
+  "defaultBranch": "main",
+  "productionBranch": "cloudflare-store",
+  "productionCommit": "da0b1e874b7c32a91c9f9e29f2bb8314b34f4146",
+  "workingBranch": "feat/alur-studio-profesional",
+  "workingCommit": "6aa1762fd19506fc670fdb0ec5ca79403cb6e2a8",
+  "branches": [
+    {
+      "branch": "chatgpt/admin-owner-access",
+      "sha": "19d8f451609d8bb2f3d4bf1aabd19d315ed87971",
+      "protected": false,
+      "behindProduction": 96,
+      "aheadProduction": 5,
+      "ancestorOfProduction": false,
+      "prs": [
+        {
+          "baseRefName": "cloudflare-store",
+          "headRefName": "chatgpt/admin-owner-access",
+          "mergedAt": "2026-11-21T17:45:46Z",
+          "number": 2,
+          "state": "MERGED",
+          "title": "Fix: admin pemilik dapat membuka workspace premium tanpa pembayaran"
+        }
+      ],
+      "patchUnique": 5,
+      "patchEquivalent": 0,
+      "classification": "retain-inspect-unique-commits"
+    },
+    {
+      "branch": "chatgpt/alur-integrasi-situs",
+      "sha": "2231e4aa03e08940741b189e06a9b5ad18c71f15",
+      "protected": false,
+      "behindProduction": 94,
+      "aheadProduction": 0,
+      "ancestorOfProduction": true,
+      "prs": [
+        {
+          "baseRefName": "cloudflare-store",
+          "headRefName": "chatgpt/alur-integrasi-situs",
+          "mergedAt": "2026-11-23T16:10:42Z",
+          "number": 5,
+          "state": "MERGED",
+          "title": "Pasang Alur di situs Pelaut Jago Mesin"
+        }
+      ],
+      "classification": "cleanup-candidate-ancestry"
+    },
+    {
+      "branch": "chatgpt/alur-workflow",
+      "sha": "bbfd9c30af10227835a2b9aa7a5021520307348e",
+      "protected": false,
+      "behindProduction": 98,
+      "aheadProduction": 3,
+      "ancestorOfProduction": false,
+      "prs": [
+        {
+          "baseRefName": "main",
+          "headRefName": "chatgpt/alur-workflow",
+          "mergedAt": null,
+          "number": 4,
+          "state": "OPEN",
+          "title": "Tambahkan Alur, editor workflow untuk Cloudflare dan Supabase"
+        }
+      ],
+      "patchUnique": 3,
+      "patchEquivalent": 0,
+      "classification": "open-pr-review"
+    },
+    {
+      "branch": "chatgpt/katalog-robot-alur",
+      "sha": "9c1e9bca6325d6316295db25580932a0ae33777a",
+      "protected": false,
+      "behindProduction": 85,
+      "aheadProduction": 0,
+      "ancestorOfProduction": true,
+      "prs": [
+        {
+          "baseRefName": "cloudflare-store",
+          "headRefName": "chatgpt/katalog-robot-alur",
+          "mergedAt": "2026-11-23T18:07:22Z",
+          "number": 6,
+          "state": "MERGED",
+          "title": "Tambah 101 plugin dan robot ke editor Alur"
+        }
+      ],
+      "classification": "cleanup-candidate-ancestry"
+    },
+    {
+      "branch": "chatgpt/konektor-populer-claude",
+      "sha": "7766432cdfd8ac234905de707f1d5ff3ac079287",
+      "protected": false,
+      "behindProduction": 80,
+      "aheadProduction": 0,
+      "ancestorOfProduction": true,
+      "prs": [
+        {
+          "baseRefName": "cloudflare-store",
+          "headRefName": "chatgpt/konektor-populer-claude",
+          "mergedAt": "2026-11-23T19:07:24Z",
+          "number": 7,
+          "state": "MERGED",
+          "title": "Ganti katalog robot Alur dengan konektor dan plugin populer Claude"
+        }
+      ],
+      "classification": "cleanup-candidate-ancestry"
+    },
+    {
+      "branch": "chatgpt/man-workspace-v4-review",
+      "sha": "9c760f8138bbafb530322453d7b6818c62370272",
+      "protected": false,
+      "behindProduction": 98,
+      "aheadProduction": 0,
+      "ancestorOfProduction": true,
+      "prs": [],
+      "classification": "cleanup-candidate-ancestry"
+    },
+    {
+      "branch": "chatgpt/man-workspace-v4-ui",
+      "sha": "d181410d6ba26868a71636c18324f9d0920822da",
+      "protected": false,
+      "behindProduction": 95,
+      "aheadProduction": 41,
+      "ancestorOfProduction": false,
+      "prs": [
+        {
+          "baseRefName": "cloudflare-store",
+          "headRefName": "chatgpt/man-workspace-v4-ui",
+          "mergedAt": null,
+          "number": 3,
+          "state": "OPEN",
+          "title": "MAN Workspace \u2014 UI Minimalis: 3D Fokus, Rakitan, Sistem & Lainnya"
+        }
+      ],
+      "patchUnique": 41,
+      "patchEquivalent": 0,
+      "classification": "open-pr-review"
+    },
+    {
+      "branch": "chatgpt/orangmesin-v3-frontend",
+      "sha": "bc297b6565bc5196fe476f6c45441503f89941eb",
+      "protected": false,
+      "behindProduction": 98,
+      "aheadProduction": 1,
+      "ancestorOfProduction": false,
+      "prs": [
+        {
+          "baseRefName": "main",
+          "headRefName": "chatgpt/orangmesin-v3-frontend",
+          "mergedAt": null,
+          "number": 1,
+          "state": "OPEN",
+          "title": "Add orangmesin V3 landing page and public workspace shell"
+        }
+      ],
+      "patchUnique": 1,
+      "patchEquivalent": 0,
+      "classification": "open-pr-review"
+    },
+    {
+      "branch": "claude/agent-penghimpun-word",
+      "sha": "0af3f9161ea4c909128dbf0bfe409d946bff540e",
+      "protected": false,
+      "behindProduction": 31,
+      "aheadProduction": 1,
+      "ancestorOfProduction": false,
+      "prs": [],
+      "patchUnique": 1,
+      "patchEquivalent": 0,
+      "classification": "retain-inspect-unique-commits"
+    },
+    {
+      "branch": "claude/template-tim-produksi",
+      "sha": "ddca8fdeddd03b97aa91163597aa437e0e4b7e4a",
+      "protected": false,
+      "behindProduction": 25,
+      "aheadProduction": 0,
+      "ancestorOfProduction": true,
+      "prs": [
+        {
+          "baseRefName": "cloudflare-store",
+          "headRefName": "claude/template-tim-produksi",
+          "mergedAt": "2026-11-27T21:46:57Z",
+          "number": 30,
+          "state": "MERGED",
+          "title": "Bagan: template Tim produksi Claude dan pilihan model AI di Agen Produksi"
+        }
+      ],
+      "classification": "cleanup-candidate-ancestry"
+    },
+    {
+      "branch": "cloudflare-store",
+      "sha": "da0b1e874b7c32a91c9f9e29f2bb8314b34f4146",
+      "protected": false,
+      "behindProduction": 0,
+      "aheadProduction": 0,
+      "ancestorOfProduction": true,
+      "prs": [],
+      "classification": "canonical-role-review"
+    },
+    {
+      "branch": "feat/agen-visual-mesin",
+      "sha": "33b9b709aca0b29228d633fe0df8254fd93a1728",
+      "protected": false,
+      "behindProduction": 19,
+      "aheadProduction": 0,
+      "ancestorOfProduction": true,
+      "prs": [
+        {
+          "baseRefName": "cloudflare-store",
+          "headRefName": "feat/agen-visual-mesin",
+          "mergedAt": "2026-11-28T06:29:56Z",
+          "number": 33,
+          "state": "MERGED",
+          "title": "Periksa kemiripan mesin dengan tiga agen Codex khusus"
+        }
+      ],
+      "classification": "cleanup-candidate-ancestry"
+    },
+    {
+      "branch": "feat/agent-mesin",
+      "sha": "15d5adeca406080c2d8307c00f62269ca1a0ef00",
+      "protected": false,
+      "behindProduction": 28,
+      "aheadProduction": 0,
+      "ancestorOfProduction": true,
+      "prs": [
+        {
+          "baseRefName": "cloudflare-store",
+          "headRefName": "feat/agent-mesin",
+          "mergedAt": "2026-11-27T20:49:25Z",
+          "number": 29,
+          "state": "MERGED",
+          "title": "Alur: Agent Mesin sebagai target mesin untuk prompt dan semua agent"
+        }
+      ],
+      "classification": "cleanup-candidate-ancestry"
+    },
+    {
+      "branch": "feat/agent-produksi",
+      "sha": "ca6c30241dc4a16b4923a50e38fc49e295792332",
+      "protected": false,
+      "behindProduction": 35,
+      "aheadProduction": 1,
+      "ancestorOfProduction": false,
+      "prs": [
+        {
+          "baseRefName": "cloudflare-store",
+          "headRefName": "feat/agent-produksi",
+          "mergedAt": "2026-11-26T17:43:46Z",
+          "number": 26,
+          "state": "MERGED",
+          "title": "Alur: Agent Struktur menyusun agent Pembagi tugas menjadi cabang divisi"
+        }
+      ],
+      "patchUnique": 0,
+      "patchEquivalent": 1,
+      "classification": "cleanup-candidate-patch-equivalence"
+    },
+    {
+      "branch": "feat/agent-prompt-router",
+      "sha": "2e8d2acc1d8ad442a9c4ce926d77671206202068",
+      "protected": false,
+      "behindProduction": 48,
+      "aheadProduction": 0,
+      "ancestorOfProduction": true,
+      "prs": [
+        {
+          "baseRefName": "cloudflare-store",
+          "headRefName": "feat/agent-prompt-router",
+          "mergedAt": "2026-11-26T13:40:15Z",
+          "number": 18,
+          "state": "MERGED",
+          "title": "Tambah Agent prompt, Pembagi tugas, dan Agent HRD di Bagan"
+        }
+      ],
+      "classification": "cleanup-candidate-ancestry"
+    },
+    {
+      "branch": "feat/aktivitas-langsung",
+      "sha": "158506420b0000d566c213972fd3f43c221d17d3",
+      "protected": false,
+      "behindProduction": 52,
+      "aheadProduction": 0,
+      "ancestorOfProduction": true,
+      "prs": [
+        {
+          "baseRefName": "cloudflare-store",
+          "headRefName": "feat/aktivitas-langsung",
+          "mergedAt": "2026-11-26T11:02:51Z",
+          "number": 16,
+          "state": "MERGED",
+          "title": "Alur: Aktivitas langsung dari pekerja"
+        }
+      ],
+      "classification": "cleanup-candidate-ancestry"
+    },
+    {
+      "branch": "feat/alur-gpt-models",
+      "sha": "a0d50e86e54e567697e6b06d623b8c824801a42f",
+      "protected": false,
+      "behindProduction": 23,
+      "aheadProduction": 0,
+      "ancestorOfProduction": true,
+      "prs": [
+        {
+          "baseRefName": "cloudflare-store",
+          "headRefName": "feat/alur-gpt-models",
+          "mergedAt": "2026-11-27T22:04:30Z",
+          "number": 31,
+          "state": "MERGED",
+          "title": "Alur: tambah pilihan GPT untuk Agen Produksi"
+        }
+      ],
+      "classification": "cleanup-candidate-ancestry"
+    },
+    {
+      "branch": "feat/alur-studio-profesional",
+      "sha": "6aa1762fd19506fc670fdb0ec5ca79403cb6e2a8",
+      "protected": false,
+      "behindProduction": 1,
+      "aheadProduction": 8,
+      "ancestorOfProduction": false,
+      "prs": [
+        {
+          "baseRefName": "feat/yanmar-r06-paket-terpisah",
+          "headRefName": "feat/alur-studio-profesional",
+          "mergedAt": null,
+          "number": 43,
+          "state": "OPEN",
+          "title": "Alur Studio Gelap dengan panel produksi terpadu"
+        }
+      ],
+      "patchUnique": 8,
+      "patchEquivalent": 0,
+      "classification": "open-pr-review"
+    },
+    {
+      "branch": "feat/bagan-produksi",
+      "sha": "be73141846d8eda2843830a3736d8160afe6622f",
+      "protected": false,
+      "behindProduction": 37,
+      "aheadProduction": 1,
+      "ancestorOfProduction": false,
+      "prs": [
+        {
+          "baseRefName": "cloudflare-store",
+          "headRefName": "feat/bagan-produksi",
+          "mergedAt": "2026-11-26T15:54:25Z",
+          "number": 24,
+          "state": "MERGED",
+          "title": "Alur: kirim mesin ke produksi langsung dari Bagan"
+        }
+      ],
+      "patchUnique": 0,
+      "patchEquivalent": 1,
+      "classification": "cleanup-candidate-patch-equivalence"
+    },
+    {
+      "branch": "feat/batas-langkah",
+      "sha": "daca2223bbdc0fa72f2d14f3c45ffaa90e4d14d1",
+      "protected": false,
+      "behindProduction": 34,
+      "aheadProduction": 2,
+      "ancestorOfProduction": false,
+      "prs": [
+        {
+          "baseRefName": "cloudflare-store",
+          "headRefName": "feat/batas-langkah",
+          "mergedAt": "2026-11-26T18:23:03Z",
+          "number": 27,
+          "state": "MERGED",
+          "title": "Alur: 300 langkah, 600 sambungan, dan sambungan keluar ganda di semua langkah"
+        }
+      ],
+      "patchUnique": 2,
+      "patchEquivalent": 0,
+      "classification": "retain-inspect-unique-commits"
+    },
+    {
+      "branch": "feat/beranda-dashboard",
+      "sha": "2e3f5ed66db97e7080d257e27ddb4a72184975fc",
+      "protected": false,
+      "behindProduction": 56,
+      "aheadProduction": 0,
+      "ancestorOfProduction": true,
+      "prs": [
+        {
+          "baseRefName": "cloudflare-store",
+          "headRefName": "feat/beranda-dashboard",
+          "mergedAt": "2026-11-26T09:05:48Z",
+          "number": 14,
+          "state": "MERGED",
+          "title": "Alur: Beranda produksi, menu bawah HP, progres 10 tahap"
+        }
+      ],
+      "classification": "cleanup-candidate-ancestry"
+    },
+    {
+      "branch": "feat/claude-utama-codex-cadangan",
+      "sha": "218b53f70843c62f72977a83809a5c07fa46c09e",
+      "protected": false,
+      "behindProduction": 60,
+      "aheadProduction": 0,
+      "ancestorOfProduction": true,
+      "prs": [
+        {
+          "baseRefName": "cloudflare-store",
+          "headRefName": "feat/claude-utama-codex-cadangan",
+          "mergedAt": "2026-11-26T08:44:31Z",
+          "number": 12,
+          "state": "MERGED",
+          "title": "Agen mesin: Claude pekerja utama, Codex cadangan"
+        }
+      ],
+      "classification": "cleanup-candidate-ancestry"
+    },
+    {
+      "branch": "feat/efek-pembakaran-gemini",
+      "sha": "c65f5626c6f68f34bb6802e2804970e088dddc34",
+      "protected": false,
+      "behindProduction": 4,
+      "aheadProduction": 0,
+      "ancestorOfProduction": true,
+      "prs": [
+        {
+          "baseRefName": "cloudflare-store",
+          "headRefName": "feat/efek-pembakaran-gemini",
+          "mergedAt": "2026-11-28T10:30:32Z",
+          "number": 39,
+          "state": "MERGED",
+          "title": "Efek pembakaran, gaya efek bersama, dan GEMINI.md untuk pemoles visual"
+        }
+      ],
+      "classification": "cleanup-candidate-ancestry"
+    },
+    {
+      "branch": "feat/gpt-production-toolkit",
+      "sha": "e7802c2416d573be21200c348b32f41f56fa25f5",
+      "protected": false,
+      "behindProduction": 21,
+      "aheadProduction": 0,
+      "ancestorOfProduction": true,
+      "prs": [
+        {
+          "baseRefName": "cloudflare-store",
+          "headRefName": "feat/gpt-production-toolkit",
+          "mergedAt": "2026-11-28T05:06:28Z",
+          "number": 32,
+          "state": "MERGED",
+          "title": "Adopsi toolkit produksi mesin 3D untuk GPT/Codex"
+        }
+      ],
+      "classification": "cleanup-candidate-ancestry"
+    },
+    {
+      "branch": "feat/hapus-sesi-mesin",
+      "sha": "df56add28bdab914f355e9a5a4d4aaf3fd1e5b97",
+      "protected": false,
+      "behindProduction": 67,
+      "aheadProduction": 0,
+      "ancestorOfProduction": true,
+      "prs": [
+        {
+          "baseRefName": "cloudflare-store",
+          "headRefName": "feat/hapus-sesi-mesin",
+          "mergedAt": "2026-11-26T08:07:25Z",
+          "number": 10,
+          "state": "MERGED",
+          "title": "Agen mesin: hapus sesi mesin"
+        }
+      ],
+      "classification": "cleanup-candidate-ancestry"
+    },
+    {
+      "branch": "feat/hatlapa-v150-r01",
+      "sha": "c074608f877972dc4fb3ff88803449663461b210",
+      "protected": false,
+      "behindProduction": 1,
+      "aheadProduction": 2,
+      "ancestorOfProduction": false,
+      "prs": [],
+      "patchUnique": 2,
+      "patchEquivalent": 0,
+      "classification": "retain-inspect-unique-commits"
+    },
+    {
+      "branch": "feat/hrd-agent-baru",
+      "sha": "5ca8c13e745900839fd0ff002c59ec5039f3b4d0",
+      "protected": false,
+      "behindProduction": 44,
+      "aheadProduction": 0,
+      "ancestorOfProduction": true,
+      "prs": [
+        {
+          "baseRefName": "cloudflare-store",
+          "headRefName": "feat/hrd-agent-baru",
+          "mergedAt": "2026-11-26T14:40:14Z",
+          "number": 20,
+          "state": "MERGED",
+          "title": "Agent HRD membuat Agent baru untuk tugas yang belum punya agent"
+        }
+      ],
+      "classification": "cleanup-candidate-ancestry"
+    },
+    {
+      "branch": "feat/organisasi-57-agen",
+      "sha": "8f32885fbb33a3c2c0b94e26349301e094a7a14f",
+      "protected": false,
+      "behindProduction": 69,
+      "aheadProduction": 0,
+      "ancestorOfProduction": true,
+      "prs": [
+        {
+          "baseRefName": "cloudflare-store",
+          "headRefName": "feat/organisasi-57-agen",
+          "mergedAt": "2026-11-26T07:50:18Z",
+          "number": 8,
+          "state": "MERGED",
+          "title": "Alur: bagan organisasi 57 agent + produksi mesin 3D dari merk & tipe"
+        }
+      ],
+      "classification": "cleanup-candidate-ancestry"
+    },
+    {
+      "branch": "feat/pekerja-claude-codex",
+      "sha": "b941e2a20884449fc9e5cac85ed3794053c6af92",
+      "protected": false,
+      "behindProduction": 62,
+      "aheadProduction": 0,
+      "ancestorOfProduction": true,
+      "prs": [
+        {
+          "baseRefName": "cloudflare-store",
+          "headRefName": "feat/pekerja-claude-codex",
+          "mergedAt": "2026-11-26T08:40:01Z",
+          "number": 11,
+          "state": "MERGED",
+          "title": "Agen mesin: pekerja Codex dan Claude dengan estafet otomatis"
+        }
+      ],
+      "classification": "cleanup-candidate-ancestry"
+    },
+    {
+      "branch": "feat/pengaturan-alur",
+      "sha": "16d486d30bcad7272cda715391097603835d4ceb",
+      "protected": false,
+      "behindProduction": 58,
+      "aheadProduction": 0,
+      "ancestorOfProduction": true,
+      "prs": [
+        {
+          "baseRefName": "cloudflare-store",
+          "headRefName": "feat/pengaturan-alur",
+          "mergedAt": "2026-11-26T08:50:04Z",
+          "number": 13,
+          "state": "MERGED",
+          "title": "Alur: tab Pengaturan untuk pekerja produksi dan antrean"
+        }
+      ],
+      "classification": "cleanup-candidate-ancestry"
+    },
+    {
+      "branch": "feat/penghimpun-agen-produksi",
+      "sha": "ca77d4a0b28a44270c2798c41cb1e840f31f0986",
+      "protected": false,
+      "behindProduction": 30,
+      "aheadProduction": 0,
+      "ancestorOfProduction": true,
+      "prs": [
+        {
+          "baseRefName": "cloudflare-store",
+          "headRefName": "feat/penghimpun-agen-produksi",
+          "mergedAt": "2026-11-27T10:44:39Z",
+          "number": 28,
+          "state": "MERGED",
+          "title": "Alur: Penghimpun otomatis dan Agen Produksi sebagai pemeriksa akhir"
+        }
+      ],
+      "classification": "cleanup-candidate-ancestry"
+    },
+    {
+      "branch": "feat/produksi-ke-agen-mesin",
+      "sha": "808be535660ae9cbae12169a917814d0232fe65e",
+      "protected": false,
+      "behindProduction": 67,
+      "aheadProduction": 0,
+      "ancestorOfProduction": true,
+      "prs": [
+        {
+          "baseRefName": "cloudflare-store",
+          "headRefName": "feat/produksi-ke-agen-mesin",
+          "mergedAt": "2026-11-26T08:11:06Z",
+          "number": 9,
+          "state": "MERGED",
+          "title": "Alur: sambungkan bagan Produksi mesin 3D ke pipeline Agen mesin"
+        }
+      ],
+      "classification": "cleanup-candidate-ancestry"
+    },
+    {
+      "branch": "feat/sisa-token",
+      "sha": "0077c1b6bd22500f937c42c64d3c3e6ac4b250db",
+      "protected": false,
+      "behindProduction": 54,
+      "aheadProduction": 0,
+      "ancestorOfProduction": true,
+      "prs": [
+        {
+          "baseRefName": "cloudflare-store",
+          "headRefName": "feat/sisa-token",
+          "mergedAt": "2026-11-26T10:13:31Z",
+          "number": 15,
+          "state": "MERGED",
+          "title": "Alur: kartu Pekerja & token"
+        }
+      ],
+      "classification": "cleanup-candidate-ancestry"
+    },
+    {
+      "branch": "feat/skill-animasi",
+      "sha": "a97ea452e19584b9b22f77fadead71c16e22d650",
+      "protected": false,
+      "behindProduction": 6,
+      "aheadProduction": 0,
+      "ancestorOfProduction": true,
+      "prs": [
+        {
+          "baseRefName": "cloudflare-store",
+          "headRefName": "feat/skill-animasi",
+          "mergedAt": "2026-11-28T09:01:47Z",
+          "number": 38,
+          "state": "MERGED",
+          "title": "Skill animasi aliran dan Blender MCP untuk Codex"
+        }
+      ],
+      "classification": "cleanup-candidate-ancestry"
+    },
+    {
+      "branch": "feat/spesialis-efek-visual",
+      "sha": "40d2a25bc942aa3cbfecf64fdbba54e3646b6200",
+      "protected": false,
+      "behindProduction": 2,
+      "aheadProduction": 0,
+      "ancestorOfProduction": true,
+      "prs": [
+        {
+          "baseRefName": "cloudflare-store",
+          "headRefName": "feat/spesialis-efek-visual",
+          "mergedAt": "2026-11-28T11:27:34Z",
+          "number": 40,
+          "state": "MERGED",
+          "title": "Tambahkan agen dan skill spesialis efek visual mesin"
+        }
+      ],
+      "classification": "cleanup-candidate-ancestry"
+    },
+    {
+      "branch": "feat/spesialis-jalur-fluida",
+      "sha": "a2411ef8b7a767a8d318c858b88d809b8b8e5cae",
+      "protected": false,
+      "behindProduction": 13,
+      "aheadProduction": 0,
+      "ancestorOfProduction": true,
+      "prs": [
+        {
+          "baseRefName": "cloudflare-store",
+          "headRefName": "feat/spesialis-jalur-fluida",
+          "mergedAt": "2026-11-28T07:59:05Z",
+          "number": 35,
+          "state": "MERGED",
+          "title": "Periksa kontinuitas jalur fluida dan animasi per kondisi operasi"
+        }
+      ],
+      "classification": "cleanup-candidate-ancestry"
+    },
+    {
+      "branch": "feat/spesialis-kinematika",
+      "sha": "244e4adab2f338d340ff9d4be4715841dd274ff9",
+      "protected": false,
+      "behindProduction": 9,
+      "aheadProduction": 0,
+      "ancestorOfProduction": true,
+      "prs": [
+        {
+          "baseRefName": "cloudflare-store",
+          "headRefName": "feat/spesialis-kinematika",
+          "mergedAt": "2026-11-28T08:48:09Z",
+          "number": 37,
+          "state": "MERGED",
+          "title": "Periksa gerak dan volume kontak dengan agen kinematika independen dari QA"
+        }
+      ],
+      "classification": "cleanup-candidate-ancestry"
+    },
+    {
+      "branch": "feat/spesialis-rakitan-mesin",
+      "sha": "e07c6d8a8490facd776215cf84dd8a91636be92f",
+      "protected": false,
+      "behindProduction": 15,
+      "aheadProduction": 0,
+      "ancestorOfProduction": true,
+      "prs": [
+        {
+          "baseRefName": "cloudflare-store",
+          "headRefName": "feat/spesialis-rakitan-mesin",
+          "mergedAt": "2026-11-28T07:03:29Z",
+          "number": 34,
+          "state": "MERGED",
+          "title": "Periksa isi rakitan mesin melalui spesialis dan bukti bagian dalam"
+        }
+      ],
+      "classification": "cleanup-candidate-ancestry"
+    },
+    {
+      "branch": "feat/yanmar-r06-paket-terpisah",
+      "sha": "7fb39c04b79ff6c5be4651c837a7340ff2ebfeb4",
+      "protected": false,
+      "behindProduction": 1,
+      "aheadProduction": 4,
+      "ancestorOfProduction": false,
+      "prs": [
+        {
+          "baseRefName": "cloudflare-store",
+          "headRefName": "feat/yanmar-r06-paket-terpisah",
+          "mergedAt": null,
+          "number": 42,
+          "state": "OPEN",
+          "title": "Rapikan repo dan pisahkan model, runtime, UI, serta agensi"
+        }
+      ],
+      "patchUnique": 4,
+      "patchEquivalent": 0,
+      "classification": "open-pr-review"
+    },
+    {
+      "branch": "fix/bagan-produksi-review",
+      "sha": "6676c66eaf2f3d3ffa21da087fc46322a2ad4045",
+      "protected": false,
+      "behindProduction": 36,
+      "aheadProduction": 2,
+      "ancestorOfProduction": false,
+      "prs": [
+        {
+          "baseRefName": "cloudflare-store",
+          "headRefName": "fix/bagan-produksi-review",
+          "mergedAt": "2026-11-26T17:16:37Z",
+          "number": 25,
+          "state": "MERGED",
+          "title": "Alur: perbaikan review brief produksi dari Bagan"
+        }
+      ],
+      "patchUnique": 2,
+      "patchEquivalent": 0,
+      "classification": "retain-inspect-unique-commits"
+    },
+    {
+      "branch": "fix/bagan-zoom-roda-mouse",
+      "sha": "72534a6ccda4121da34f19f1e7a59765c5d40dae",
+      "protected": false,
+      "behindProduction": 50,
+      "aheadProduction": 0,
+      "ancestorOfProduction": true,
+      "prs": [
+        {
+          "baseRefName": "cloudflare-store",
+          "headRefName": "fix/bagan-zoom-roda-mouse",
+          "mergedAt": "2026-11-26T13:03:01Z",
+          "number": 17,
+          "state": "MERGED",
+          "title": "Aktifkan zoom roda mouse di kanvas Bagan"
+        }
+      ],
+      "classification": "cleanup-candidate-ancestry"
+    },
+    {
+      "branch": "fix/hrd-otomatis",
+      "sha": "28d282d6abb70210b3cbb724bab723ea80eed928",
+      "protected": false,
+      "behindProduction": 42,
+      "aheadProduction": 0,
+      "ancestorOfProduction": true,
+      "prs": [
+        {
+          "baseRefName": "cloudflare-store",
+          "headRefName": "fix/hrd-otomatis",
+          "mergedAt": "2026-11-26T14:57:48Z",
+          "number": 21,
+          "state": "MERGED",
+          "title": "Agent HRD tetap otomatis walau agent sudah ada di atas Pembagi tugas"
+        }
+      ],
+      "classification": "cleanup-candidate-ancestry"
+    },
+    {
+      "branch": "fix/jalur-jaga-rumah",
+      "sha": "d9566707f2833b935fa63a2a1eb9c33ae849b768",
+      "protected": false,
+      "behindProduction": 11,
+      "aheadProduction": 0,
+      "ancestorOfProduction": true,
+      "prs": [
+        {
+          "baseRefName": "cloudflare-store",
+          "headRefName": "fix/jalur-jaga-rumah",
+          "mergedAt": "2026-11-28T08:07:02Z",
+          "number": 36,
+          "state": "MERGED",
+          "title": "Periksa keutuhan coran setelah membuat port perpipaan"
+        }
+      ],
+      "classification": "cleanup-candidate-ancestry"
+    },
+    {
+      "branch": "fix/prompt-besar",
+      "sha": "d3678cd267b2497a84dfad9102a57db4a8966369",
+      "protected": false,
+      "behindProduction": 46,
+      "aheadProduction": 0,
+      "ancestorOfProduction": true,
+      "prs": [
+        {
+          "baseRefName": "cloudflare-store",
+          "headRefName": "fix/prompt-besar",
+          "mergedAt": "2026-11-26T13:53:10Z",
+          "number": 19,
+          "state": "MERGED",
+          "title": "Agent prompt menerima prompt besar dan menandai teks yang terpotong"
+        }
+      ],
+      "classification": "cleanup-candidate-ancestry"
+    },
+    {
+      "branch": "fix/review-uji",
+      "sha": "b5dac9aaccaad588bc2ba15274f03b7604b836ac",
+      "protected": false,
+      "behindProduction": 38,
+      "aheadProduction": 0,
+      "ancestorOfProduction": true,
+      "prs": [
+        {
+          "baseRefName": "cloudflare-store",
+          "headRefName": "fix/review-uji",
+          "mergedAt": "2026-11-26T15:21:25Z",
+          "number": 23,
+          "state": "MERGED",
+          "title": "Alur: laporan uji lengkap per agent dan pemecahan prompt yang lebih pintar"
+        }
+      ],
+      "classification": "cleanup-candidate-ancestry"
+    },
+    {
+      "branch": "fix/tanabe-h74-component-fit",
+      "sha": "9c760f8138bbafb530322453d7b6818c62370272",
+      "protected": false,
+      "behindProduction": 98,
+      "aheadProduction": 0,
+      "ancestorOfProduction": true,
+      "prs": [],
+      "classification": "cleanup-candidate-ancestry"
+    },
+    {
+      "branch": "fix/tugas-tak-terbaca",
+      "sha": "23d0ee456396ef15920000f3351bc817e59725cd",
+      "protected": false,
+      "behindProduction": 40,
+      "aheadProduction": 0,
+      "ancestorOfProduction": true,
+      "prs": [
+        {
+          "baseRefName": "cloudflare-store",
+          "headRefName": "fix/tugas-tak-terbaca",
+          "mergedAt": "2026-11-26T15:06:33Z",
+          "number": 22,
+          "state": "MERGED",
+          "title": "Alur: baca hingga 2.000 tugas per prompt"
+        }
+      ],
+      "classification": "cleanup-candidate-ancestry"
+    },
+    {
+      "branch": "gemini/efek-poles-01",
+      "sha": "a9d6e277a729ee77352e551ac6049a4e69d1ca4f",
+      "protected": false,
+      "behindProduction": 1,
+      "aheadProduction": 2,
+      "ancestorOfProduction": false,
+      "prs": [
+        {
+          "baseRefName": "cloudflare-store",
+          "headRefName": "gemini/efek-poles-01",
+          "mergedAt": null,
+          "number": 41,
+          "state": "OPEN",
+          "title": "Poles aliran fluida dan pembakaran dengan perbandingan desktop/HP"
+        }
+      ],
+      "patchUnique": 2,
+      "patchEquivalent": 0,
+      "classification": "open-pr-review"
+    },
+    {
+      "branch": "main",
+      "sha": "9c760f8138bbafb530322453d7b6818c62370272",
+      "protected": false,
+      "behindProduction": 98,
+      "aheadProduction": 0,
+      "ancestorOfProduction": true,
+      "prs": [],
+      "classification": "canonical-role-review"
+    }
+  ]
+}

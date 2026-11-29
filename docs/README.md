@@ -1,5 +1,6 @@
 # Dokumentasi
 
+- [Perombakan OrangMesin + Alur: audit, artefak dan template UI](perombakan/README.md)
 - [Peta dan batas folder repo](REPOSITORY.md)
 - [Memori proyek dan keputusan](PROJECT_MEMORY.md)
 - [Audit penataan repo, 28 November 2026](audit/repo-organization-2026-11-28.md)

@@ -2,6 +2,14 @@
 
 Untuk memulai mesin baru atau mengadopsi proyek dengan AI lain, baca [instruksi adopsi AI](agensi/ADOPSI-AI.md). Terapkan pemetaan jenis mesin, kelengkapan komponen dan gerbang QA-nya sebelum memakai contoh Yanmar sebagai acuan.
 
+## Arah produk terbaru — 29 November 2026
+
+Keputusan ini memperbarui arahan tampilan tunggal sebelumnya. Baca [rencana perombakan](docs/perombakan/README.md), [audit branch](docs/perombakan/AUDIT.md) dan [kontrak rancangan](docs/perombakan/KONTRAK.md). Dua bagian utama: **OrangMesin** untuk pengunjung/katalog/workspace; **Alur** untuk workflow berbasis node seperti n8n. Produksi mesin adalah workflow di Alur. Artefak (model, versi, preview, QA, handoff) berada di dalam Alur dan menunjuk sumber GitHub yang bisa dilanjutkan GPT, Claude, Gemini atau alat lain sesuai kemampuan/izin aksesnya.
+
+Template UI mesin dan Alur merupakan dua kelompok yang dapat dipilih, terpisah dari model, runtime dan state graf. Studio Gelap menjadi preset kompatibilitas, bukan satu-satunya template. Pergantian UI harus mempertahankan kondisi mesin dan workflow. Dokumentasi kontrak adalah target; jangan mengklaim API, eksekusi agen, fitur Artefak, atau template swap sudah ada sebelum diimplementasikan dan diuji.
+
+Sebelum bekerja, verifikasi branch/commit. `main` saat audit masih versi lama; jalur produksi terdokumentasi `cloudflare-store`, paket/restrukturisasi ada di PR #42 dan preview Alur di #43. Gunakan branch tugas yang sudah ada bila sesuai; jangan membuat branch permanen per AI/mesin. Simpan sumber, hasil dan catatan handoff pada commit/aset GitHub yang dapat diambil kembali, bukan hanya chat privat atau localhost. Pertahankan status review terpisah dari katalog dan aturan akses yang berlaku. Audit tahap pertama tidak menghapus branch, menggabungkan PR, atau mengubah konfigurasi deployment.
+
 ## Batas folder model dan workspace
 
 Keputusan pemilik 29 November 2026: folder model hanya memuat model/data; UI harus terpisah. Paket aktif menggunakan `model/` (GLB/Blend/JSON), `runtime/` (pemuat/render, mekanisme, efek/audio), `ui-workspace/` (HTML/CSS/kontrol), serta `agensi/produksi`, `agensi/referensi`, dan `agensi/qa` sesuai fungsinya. Jangan memasukkan kode UI/runtime/generator ke folder model atau menyimpan model/BOM/laporan QA di UI. Arsip lama tetap utuh; perubahan tata letak aktif harus memiliki peta migrasi, checksum dan pengujian pemuatan.
@@ -20,7 +28,7 @@ Halaman mandiri Proyek Mesin (`mode=agen`) dan Proyek Lokal (`mode=lokal`) dihap
 ## Standar UI workspace mesin lintas sesi
 
 - Sebelum membuat atau mengubah workspace mesin, baca [Standar Workspace Studio Gelap](docs/workspace/README.md) dan [memori proyek](docs/PROJECT_MEMORY.md).
-- Keputusan pemilik: **konsep nomor 2 — Studio Gelap** adalah format wajib untuk semua workspace mesin yang sudah dibuat maupun mesin baru pada sesi berikutnya. Terapkan melalui komponen/aset UI bersama jika memungkinkan.
+- Preset kompatibilitas: **konsep nomor 2 — Studio Gelap** tetap dipertahankan bagi workspace yang sudah menggunakannya. Keputusan terbaru menambah pilihan template untuk semua mesin; jangan merusak runtime/model atau menganggap semua mesin sudah kompatibel hanya karena preset tersedia. Terapkan melalui kontrak adapter bersama.
 - Workspace 3D memenuhi viewport, tema graphite gelap dengan aksen teal, navigasi mengambang di bawah berisi **Eksplor keseluruhan**, **Sistem**, **Pengoperasian**, dan **X-ray** secara berurutan, panel komponen/informasi dapat ditutup dan awalnya tertutup. Workspace dibuka dengan mesin terpasang. Mengetuk Eksplor keseluruhan membuka penggeser Jarak urai (0–100%, awal 50%) yang memisahkan rakitan utama mengikuti sumbu mesin. Gunakan warna cat eksterior berdasarkan foto produk tiap seri dan pertahankan material logam atau karet yang terlihat. Tombol keempat, X-ray, menyalakan atau mematikan transparansi rumah mesin di semua tampilan, termasuk detail rakitan. Pertahankan pilihan X-ray saat berpindah mode. Sesuaikan kontrol untuk HP dan desktop.
 - Pemilik menyetujui **Eksplor rakitan** untuk semua model. Gunakan implementasi bersama di [assembly-diagram.js](dist/assets/assembly-diagram.js) pada PelautSim, dan uji ketuk komponen → diagram bernomor → rapatkan → kembali untuk setiap mesin lama maupun baru.
 - Ketentuan ini mengatur workspace mesin, bukan UI Alur, dashboard, geometri, atau hak akses. Pertahankan batas publik/premium dan penanda ketidakpastian model.

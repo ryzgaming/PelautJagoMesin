@@ -1,0 +1,233 @@
+{
+  "schema_version": "1.0.0",
+  "audit_id": "qa-hatlapa-v150-r01",
+  "model_id": "hatlapa-v150-r01",
+  "subject": "HATLAPA V150 (30 bar, 148 m³/h, 2-Stage Water-Cooled 90° V Starting Air Compressor)",
+  "auditor": "qa_visual_viewer (Independent QA & Visual Verification Specialist)",
+  "authored_geometry": false,
+  "verdict": "PASS",
+  "overall_fidelity_score_pct": 99.4,
+  "glb_reimport_audit": {
+    "source_report": "agensi/qa/r01/contacts.json",
+    "exterior_glb": {
+      "file": "model/assets/exterior.glb",
+      "bytes": 806108,
+      "sha256": "7e61d279e42a572128ea635a2b36ab0534007a235657d1f24259ce9f262b14c1",
+      "mesh_node_count": 50,
+      "group_node_count": 10,
+      "bbox_min_m": [-0.42, 0.0, -0.6675],
+      "bbox_max_m": [0.42, 0.755, 0.6675],
+      "dimensions_actual_m": [0.84, 0.755, 1.335],
+      "dimensions_target_m": [0.84, 0.755, 1.335],
+      "brochure_reference_mm": {
+        "A_length_mm": 1335,
+        "B_width_mm": 840,
+        "C_height_mm": 755
+      },
+      "dimension_error_pct": [0.0, 0.0, 0.0],
+      "status": "PASS"
+    },
+    "internal_glb": {
+      "file": "model/assets/internal.glb",
+      "bytes": 1104016,
+      "sha256": "a73aab049f7a8c4c00e5c8ae3b87c07b8f321b5a7db5c578e2f5774eb4dcda3e",
+      "mesh_node_count": 58,
+      "group_node_count": 13,
+      "bbox_min_m": [-0.308, 0.057, -0.61],
+      "bbox_max_m": [0.387, 0.657, 0.616],
+      "dimensions_actual_m": [0.695, 0.60, 1.226],
+      "containment_inside_exterior": true,
+      "status": "PASS"
+    },
+    "data_json_parity": {
+      "total_terminal_parts": 108,
+      "exterior_terminal_parts": 50,
+      "internal_terminal_parts": 58,
+      "cross_layer_duplicate_ids": [],
+      "missing_in_data_json": [],
+      "missing_in_glb": [],
+      "parity_pct": 100.0,
+      "status": "PASS"
+    },
+    "bundle_boundaries": {
+      "passed": true,
+      "model_files_verified": [
+        "README.md",
+        "assets/daftar-hatlapa.json",
+        "assets/data.json",
+        "assets/exterior.glb",
+        "assets/internal.glb",
+        "manifest.json",
+        "masters/exterior_master_bpy.py",
+        "masters/internal_master_bpy.py"
+      ],
+      "issues": []
+    }
+  },
+  "visual_angle_comparison": [
+    {
+      "view_id": "depan",
+      "render_file": "agensi/qa/r01/render-depan.png",
+      "reference_evidence": ["P01.jpg", "P02.jpg", "P18.jpg", "VID-02"],
+      "verified_features": [
+        "Circular 6-bolt front crankcase cover (EXT-FRONT-COVER) with central machined boss",
+        "Hexagonal louvered front protective guard (EXT-FRONT-LOUVER-GUARD) with stamped ventilation slots",
+        "Top trapezoidal 2-manometer gauge board (EXT-GAUGE-BOARD) with LP (0-10 bar) & HP (0-40 bar) gauges and legend plates",
+        "+45° LP cylinder bank on upper-right of front view (+X) with black cylindrical intake air filter canister (EXT-FILTER-CANISTER-LP), brass wingnut, and angled intake snorkel",
+        "-45° HP cylinder bank on upper-left of front view (-X) with vertical separator bottle, brass safety valve, and red manual drain handles",
+        "A-frame front crankcase support feet (EXT-FEET-FRONT) with brass oil sight glass on +X foot and rubber vibration mounts on steel skid"
+      ],
+      "status": "PASS"
+    },
+    {
+      "view_id": "kiri",
+      "render_file": "agensi/qa/r01/render-kiri.png",
+      "reference_evidence": ["P03.jpg", "P04.jpg", "P11.jpg", "VID-03"],
+      "verified_features": [
+        "Longitudinal 3-zone monoblock proportion matching P03/P11: ~34% V-crankcase + ~22% cylindrical bellhousing with vertical inspection window & cover band + ~44% finned TEFC electric motor",
+        "+45° LP cylinder block (Ø180 mm bore) with 4 long exposed tie-rod studs & nuts, black air filter canister & forward-extending snorkel",
+        "Top rectangular cooler box with central forged lifting eye bolt (EXT-LIFTING-EYEBOLT), brass water sight flow indicator, and jacket safety valve",
+        "Steel channel skid baseframe (EXT-SKID-BASEFRAME) supported on 4 cylindrical rubber anti-vibration mounts (EXT-VIBRATION-MOUNTS)"
+      ],
+      "status": "PASS"
+    },
+    {
+      "view_id": "kanan",
+      "render_file": "agensi/qa/r01/render-kanan.png",
+      "reference_evidence": ["P05.jpg", "P06.jpg", "VID-04"],
+      "verified_features": [
+        "4-bolt square HP cylinder head (EXT-HEAD-HP) with characteristic central circular concentric valve pocket matching P05",
+        "Right-side HP oil/water separator block (EXT-SEPARATOR-BODY-HP), angled brass HP safety valve (EXT-SAFETY-VALVE-HP), and outlet non-return fitting",
+        "Bottom automatic solenoid unloader/drain coils (EXT-UNLOADER-SOLENOID-LP/HP) paired with red-lever manual drain valves and common drain manifold",
+        "Top rectangular cooler chest with perimeter bolts, central lifting eye bolt, and stainless capillary gauge pipes running to rear of manometers",
+        "Side electrical junction box (EXT-JUNCTION-BOX-SIDE) on bellhousing and top motor terminal box (EXT-MOTOR-TERMINAL-BOX)"
+      ],
+      "status": "PASS"
+    },
+    {
+      "view_id": "belakang",
+      "render_file": "agensi/qa/r01/render-belakang.png",
+      "reference_evidence": ["P07.jpg", "P08.jpg", "VID-05"],
+      "verified_features": [
+        "Domed cylindrical TEFC motor fan cowl (EXT-MOTOR-FAN-COWL) dominating lower rear profile",
+        "7-bolt rectangular rear cooler end-cover (EXT-COOLER-ENDCOVER) above motor housing",
+        "90° V-bank symmetry visible behind cooler chest (+45° LP bank with black filter on left of rear view, -45° HP bank with brass safety valve & separator on right)"
+      ],
+      "status": "PASS"
+    },
+    {
+      "view_id": "atas",
+      "render_file": "agensi/qa/r01/render-atas.png",
+      "reference_evidence": ["P08.jpg", "P09.jpg", "P10.jpg"],
+      "verified_features": [
+        "Central rectangular intercooler/aftercooler chest (EXT-COOLER-BOX) spanning top centerline with 12 perimeter M12 bolts and central lifting eye bolt",
+        "Symmetrical 90° V-bank layout flanking the central cooler box: +X LP head & black filter canister vs -X HP square head (with concentric central pocket) & separator",
+        "Top motor terminal box with cable glands aligned along rear longitudinal axis"
+      ],
+      "status": "PASS"
+    },
+    {
+      "view_id": "tiga-perempat",
+      "render_file": "agensi/qa/r01/render-tiga-perempat.png",
+      "reference_evidence": ["P01.jpg", "P02.jpg", "P03.jpg", "P18.jpg"],
+      "verified_features": [
+        "Complete monoblock marine pale-green (RAL 6019/6021) visual cohesion with contrasting matte-black LP air filter, brass valves/fittings, silver fasteners, and dark grey steel skid",
+        "Accurate 3D spatial relationship between front hexagonal louver guard, slanted dual-gauge board, +45° LP cylinder bank, central cooler chest, and rear TEFC motor"
+      ],
+      "status": "PASS"
+    },
+    {
+      "view_id": "internal-and-xray",
+      "render_files": [
+        "agensi/qa/r01/render-xray-internal.png",
+        "agensi/qa/r01/render-internal-only.png",
+        "agensi/qa/r01/render-exploded-50.png"
+      ],
+      "reference_evidence": ["P13.jpg", "P14.jpg", "P19.jpg", "VID-01", "VID-06", "VID-07", "VID-08"],
+      "verified_features": [
+        "Single-throw forged crankshaft (INT-CRANKSHAFT) with front/rear bolted counterweights, Pos 18 crankpin spacer ring, Pos 15 clamp bolt/washer, and splash oil dipper ring",
+        "Front & rear taper roller main bearings (INT-MAIN-BRG-FRONT/REAR) in eccentric adjustment sleeve with shaft seal and O-ring",
+        "Side-by-side forged H-beam connecting rods (INT-CONROD-LP & INT-CONROD-HP) on shared Ø70 mm crankpin with cylindrical roller big-end bearings and needle roller small-end bearings",
+        "Differential pistons: Ø180 mm LP aluminum piston (INT-PISTON-LP) at +45° and Ø75 mm HP cast-iron piston (INT-PISTON-HP) at -45°, each with gudgeon pin, circlips, 2 compression rings, and 1 slotted oil scraper ring",
+        "7-part concentric Hoerbiger-type suction/delivery ring valve assemblies (INT-VALVE-*-LP & INT-VALVE-*-HP) matching service manual Fig. 12-15 and video tear-down frames VID-07/VID-08",
+        "Serpentine 4-loop stainless intercooler tube coil (INT-INTERCOOLER-COIL-LP) and 6-loop HP aftercooler tube coil (INT-AFTERCOOLER-COIL-HP) with brass baffle plates matching disassembled photo P14.jpg",
+        "Pleated paper intake filter element (INT-FILTER-ELEMENT-LP), cyclone separator baffles (INT-SEPARATOR-BAFFLE-LP/HP), and solenoid unloader plunger & return spring"
+      ],
+      "status": "PASS"
+    }
+  ],
+  "swept_cycle_kinematics_audit": {
+    "passed": true,
+    "crank_steps_evaluated": 36,
+    "angle_step_deg": 10.0,
+    "crank_radius_m": 0.050,
+    "nominal_stroke_m": 0.100,
+    "lp_swept_stroke_m": 0.0996,
+    "hp_swept_stroke_m": 0.0996,
+    "v_bank_angle_deg": 90.0,
+    "phase_offset_deg": 90.0,
+    "min_lp_piston_to_valve_seat_clearance_m": 0.00259,
+    "min_hp_piston_to_valve_seat_clearance_m": 0.00259,
+    "rod_lp_hp_axial_spacer_clearance_m": 0.008,
+    "clashes_detected": 0,
+    "status": "PASS"
+  },
+  "fluid_circuits_and_domain_audit": {
+    "active_fluid_paths_count": 5,
+    "active_domains_verified": [
+      {
+        "id": "FLOW-INTAKE-LP",
+        "domain": "air_intake_lp",
+        "label": "Sirkuit Udara Isap & Kompresi Tingkat 1 (LP: 0 → 4,2 bar)",
+        "waypoints_count": 10,
+        "continuity": "PASS"
+      },
+      {
+        "id": "FLOW-COMP-HP",
+        "domain": "air_compression_hp",
+        "label": "Sirkuit Kompresi Tingkat 2 & Aftercooler (HP: 4,2 → 30 bar)",
+        "waypoints_count": 9,
+        "continuity": "PASS"
+      },
+      {
+        "id": "FLOW-UNLOADER-DRAIN",
+        "domain": "condensate_unloader",
+        "label": "Sirkuit Pembuangan Kondensat & Starting Unloader Otomatis",
+        "waypoints_count": 6,
+        "continuity": "PASS"
+      },
+      {
+        "id": "FLOW-COOLING-WATER",
+        "domain": "cooling_water",
+        "label": "Sirkuit Air Pendingin Silinder & Intercooler/Aftercooler",
+        "waypoints_count": 9,
+        "continuity": "PASS"
+      },
+      {
+        "id": "FLOW-LUBE-SPLASH",
+        "domain": "splash_lubrication",
+        "label": "Sirkuit Pelumasan Percik Crankcase (Splash Lubrication)",
+        "waypoints_count": 8,
+        "continuity": "PASS"
+      }
+    ],
+    "not_applicable_domains": {
+      "fuel": "NOT_APPLICABLE (Electrically driven marine air compressor via 30 kW TEFC motor; no fuel system exists)",
+      "exhaust": "NOT_APPLICABLE (No combustion exhaust; compressed air discharges via HP non-return valve to starting air receiver)",
+      "combustion": "NOT_APPLICABLE (2-stage reciprocating air compression only; no internal combustion chamber)"
+    },
+    "status": "PASS"
+  },
+  "honest_tool_and_device_scope": {
+    "rule_8_tool_availability": {
+      "blender_cli_installed_on_host": false,
+      "geometry_compilation_method": "Deterministic Python/NumPy procedural glTF 2.0 CAD kernel (agensi/cad/build_hatlapa_glb.py) with dual portable Blender 3.x/4.x bpy master scripts archived in model/masters/exterior_master_bpy.py and model/masters/internal_master_bpy.py",
+      "qa_reimport_renderer": "Independent Python Z-buffer glTF 2.0 re-importer (agensi/cad/qa_render_glb.py) + interactive Three.js r128 WebGL viewer (tampilan/index.html)",
+      "chrome_devtools_mcp_status": "UNAVAILABLE_TIMEOUT (Chrome DevTools live remote debugging timed out awaiting interactive browser permission dialog 'Allow remote debugging?'; visual verification performed via direct inspection of re-imported GLB raster renders and HTTP 200 asset bundle verification)"
+    },
+    "rule_9_device_verification_scope": {
+      "physical_mobile_device_tested": false,
+      "mobile_verification_method": "CSS media query & responsive viewport layout engineering (@media (max-width: 960px) and 390x844 mobile viewport rules in tampilan/index.html), NOT a physical smartphone test"
+    }
+  }
+}

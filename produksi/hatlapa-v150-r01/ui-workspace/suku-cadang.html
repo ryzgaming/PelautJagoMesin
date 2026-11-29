@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Daftar Pos Suku Cadang OEM — HATLAPA V150</title>
+  <link rel="stylesheet" href="./minimal.css">
+</head>
+<body style="overflow:auto;height:auto;padding:24px;">
+  <header style="max-width:1080px;margin:0 auto 20px;">
+    <a href="./index.html" style="color:#79ead0;">← Kembali ke Studio 3D HATLAPA V150</a>
+    <h1>Daftar Pos Suku Cadang OEM &amp; Pemetaan Mesh 3D — HATLAPA V150</h1>
+    <p>Sumber: Katalog Suku Cadang HATLAPA / Hamworthy V-Series (Pos 1 s.d. Pos 321, Sub-rakitan A, B, C, E, F, G) &amp; Manual Teknis 03.2047-52.</p>
+  </header>
+  <main style="max-width:1080px;margin:0 auto;">
+    <table id="parts-table" style="width:100%;border-collapse:collapse;background:#171c21;">
+      <thead>
+        <tr style="border-bottom:1px solid #28313a;text-align:left;">
+          <th style="padding:10px;">Pos OEM</th>
+          <th style="padding:10px;">ID Mesh 3D</th>
+          <th style="padding:10px;">Nama Komponen</th>
+          <th style="padding:10px;">Rakitan</th>
+          <th style="padding:10px;">Lapisan</th>
+          <th style="padding:10px;">Status Bukti</th>
+        </tr>
+      </thead>
+      <tbody id="parts-tbody"></tbody>
+    </table>
+  </main>
+  <script type="module">
+    const res = await fetch('../model/assets/daftar-hatlapa.json');
+    const data = await res.json();
+    const tbody = document.getElementById('parts-tbody');
+    for (const row of data.items || []) {
+      const tr = document.createElement('tr');
+      tr.style.borderBottom = '1px solid #28313a';
+      tr.innerHTML = `
+        <td style="padding:8px 10px;color:#79ead0;">Pos ${row.pos_oem || '-'}</td>
+        <td style="padding:8px 10px;"><a href="./index.html?part=${encodeURIComponent(row.id)}" style="color:#56d3f9;">${row.id}</a></td>
+        <td style="padding:8px 10px;">${row.name}</td>
+        <td style="padding:8px 10px;">${row.assembly_id}</td>
+        <td style="padding:8px 10px;">${row.layer}</td>
+        <td style="padding:8px 10px;">${row.evidence_status}</td>
+      `;
+      tbody.append(tr);
+    }
+  </script>
+</body>
+</html>

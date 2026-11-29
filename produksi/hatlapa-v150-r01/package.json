@@ -1,0 +1,13 @@
+{
+  "name": "@orang-mesin/hatlapa-v150-r01",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Paket Model 3D Edukasi HATLAPA V150 — Kompresor Udara Start Kapal 2-Tahap 30 bar (Tinjauan Pemilik, Belum Masuk Katalog)",
+  "scripts": {
+    "build": "python agensi/produksi/tools/build.py --target all",
+    "verify": "python tools/verify.py --all",
+    "test": "node tests/model-api.mjs",
+    "serve": "python tools/serve.py --port 8766"
+  }
+}

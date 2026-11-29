@@ -1,0 +1,15 @@
+{
+  "id": "hatlapa-v150-r01-runtime",
+  "name": "HATLAPA V150 3D Runtime & Mechanism Layer",
+  "apiVersion": 1,
+  "modelManifest": "../model/manifest.json",
+  "session": "engine-session.js",
+  "powertrain": "powertrain.js",
+  "vendor": [
+    "vendor/three-bundle.js",
+    "vendor/flow-ribbons.js",
+    "vendor/combustion-glow.js",
+    "vendor/engine-audio.js",
+    "vendor/functional-motion.js"
+  ]
+}

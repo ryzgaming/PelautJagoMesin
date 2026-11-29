@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "hatlapa-v150-r01",
+  "name": "HATLAPA V150",
+  "title": "HATLAPA V150 — Water-Cooled 2-Stage 90° V Marine Starting Air Compressor (30 bar)",
+  "revision": "r01",
+  "units": "meters",
+  "upAxis": "Y",
+  "assets": {
+    "exterior": "assets/exterior.glb",
+    "internal": "assets/internal.glb",
+    "inventory": "assets/data.json",
+    "partsCatalog": "assets/daftar-hatlapa.json"
+  },
+  "masters": {
+    "exteriorScript": "masters/exterior_master_bpy.py",
+    "internalScript": "masters/internal_master_bpy.py"
+  }
+}

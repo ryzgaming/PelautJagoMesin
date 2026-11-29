@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HATLAPA V150 — Kompresor Udara Start 2-Tahap 30 bar · Studio 3D</title>
+  <link rel="stylesheet" href="./assets/studio.css">
+</head>
+<body>
+  <main id="stage" aria-label="Ruang periksa 3D HATLAPA V150">
+    <div id="canvas" role="img" aria-label="Model 3D interaktif kompresor udara start kapal HATLAPA V150"></div>
+    <p id="loading" role="status">Memuat geometri 3D HATLAPA V150...</p>
+
+    <header class="brand">
+      <p class="eyebrow">HATLAPA UETERSEN · V-LINE 30 BAR · 150 M³/JAM</p>
+      <div class="title-row">
+        <h1>HATLAPA V150</h1>
+        <span id="review-status" class="review-pill">Tinjauan Pemilik · r01</span>
+      </div>
+    </header>
+
+    <nav class="tools" aria-label="Perkakas model">
+      <button id="inspect-contents" type="button" hidden>Isi rakitan</button>
+      <button id="parts" type="button" aria-expanded="false">Komponen</button>
+      <button id="sources" type="button">Sumber</button>
+      <button id="reset" type="button">Reset tampilan</button>
+    </nav>
+
+    <aside id="panel" class="drawer" hidden aria-live="polite">
+      <div class="drawer-head">
+        <h2 id="panel-title">Komponen</h2>
+        <button id="close" type="button" aria-label="Tutup panel">Tutup</button>
+      </div>
+      <div id="panel-body" class="drawer-body"></div>
+    </aside>
+
+    <section id="spread-box" class="spread-dock" hidden aria-label="Pengatur urai keseluruhan">
+      <label for="spread">Urai keseluruhan</label>
+      <input id="spread" type="range" min="0" max="100" value="50">
+      <output id="spread-value" for="spread">50%</output>
+    </section>
+
+    <section id="operation-controls" class="operation-dock" hidden aria-label="Kontrol operasi kompresor">
+      <div class="operation-main">
+        <button id="operation-toggle" type="button">Mulai</button>
+        <button id="operation-stop" type="button" disabled>Stop</button>
+        <button id="audio-toggle" type="button" hidden aria-pressed="true">Suara aktif</button>
+        <button id="operation-info" type="button" aria-expanded="false">Rute</button>
+
+        <div id="flow-field" class="operation-select">
+          <label for="flow-select">Sirkuit</label>
+          <select id="flow-select">
+            <option value="intake">Udara Hisap &amp; Tahap 1 (LP 4.5 bar)</option>
+            <option value="start_air">Kompresi Tahap 2 (HP 30 bar) &amp; Unloader</option>
+            <option value="freshwater">Air Tawar Pendingin (Jaket &amp; Cooler)</option>
+            <option value="lubrication">Pelumasan Percik (Splash Lubrication)</option>
+            <option value="none">Sembunyikan garis aliran</option>
+          </select>
+        </div>
+
+        <div id="drive-field" class="operation-select" hidden>
+          <label for="drive-select">Mekanisme</label>
+          <select id="drive-select"></select>
+        </div>
+
+        <div id="tour-controls" class="tour-bar">
+          <button id="operation-tour" type="button">Tur animasi</button>
+          <button id="tour-next" type="button" hidden>Lewati</button>
+          <button id="drive-entry" type="button">Mekanisme</button>
+          <button id="starter-entry" type="button" hidden>Unloader</button>
+        </div>
+
+        <div id="drive-controls" class="tour-bar" hidden>
+          <button id="drive-back" type="button">Kembali ke aliran</button>
+          <button id="drive-focus" type="button">Fokus</button>
+          <button id="drive-starter" type="button" hidden>Unloader</button>
+        </div>
+
+        <details id="operation-options" class="operation-more">
+          <summary>Opsi</summary>
+          <div class="operation-menu">
+            <button id="flow-cut" type="button" aria-pressed="false">Potongan blok</button>
+            <button id="chamber-focus" type="button" hidden aria-pressed="false">Fokus ruang kompresi</button>
+            <button id="operation-reset" type="button">Reset siklus</button>
+            <label id="audio-field" class="volume-field">
+              <span>Volume</span>
+              <input id="audio-volume" type="range" min="0" max="50" value="35">
+            </label>
+          </div>
+        </details>
+      </div>
+      <div class="operation-meta">
+        <span id="operation-status" class="phase-readout">Berhenti (Standby Unloaded 0 bar)</span>
+        <span id="flow-key" class="flow-legend">Udara Hisap &amp; Tahap 1 (LP 4.5 bar)</span>
+      </div>
+    </section>
+
+    <nav class="modes" aria-label="Mode utama">
+      <button type="button" data-mode="overview" aria-pressed="false">Eksplor keseluruhan</button>
+      <button type="button" data-mode="systems" aria-pressed="false">Sistem</button>
+      <button type="button" data-mode="operation" aria-pressed="false">Pengoperasian</button>
+      <button id="xray" type="button" aria-pressed="false">X-ray</button>
+    </nav>
+  </main>
+
+  <script src="../runtime/vendor/three-bundle.js"></script>
+  <script src="../runtime/vendor/flow-ribbons.js"></script>
+  <script src="../runtime/vendor/combustion-glow.js"></script>
+  <script src="../runtime/vendor/engine-audio.js"></script>
+  <script src="../runtime/vendor/functional-motion.js"></script>
+  <script src="./assets/assembly-diagram.js"></script>
+  <script type="module" src="./studio.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HATLAPA V150 — UI Ringkas Pengganti (Verifikasi Pemisahan Runtime)</title>
+  <link rel="stylesheet" href="./minimal.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <strong>HATLAPA V150 · UI Ringkas Pengganti</strong>
+      <span id="status-badge">Memuat...</span>
+    </div>
+    <nav class="bar-actions">
+      <button id="btn-start" type="button">Start</button>
+      <button id="btn-pause" type="button">Pause</button>
+      <button id="btn-stop" type="button">Stop</button>
+      <button id="btn-reset" type="button">Reset</button>
+      <button id="btn-xray" type="button">X-ray</button>
+      <label class="spread-inline">
+        <span>Urai</span>
+        <input id="rng-spread" type="range" min="0" max="100" value="0">
+      </label>
+      <select id="sel-flow" aria-label="Pilih sirkuit fluida">
+        <option value="intake">Udara Tahap 1 (LP 4.5 bar)</option>
+        <option value="start_air">Udara Tahap 2 (HP 30 bar)</option>
+        <option value="freshwater">Air Tawar Pendingin</option>
+        <option value="lubrication">Pelumasan Percik Crankcase</option>
+        <option value="none">Tanpa Aliran</option>
+      </select>
+    </nav>
+  </header>
+  <main class="layout">
+    <div id="viewport" class="viewport"></div>
+    <aside class="sidebar">
+      <h2>Inventaris Komponen (<span id="part-count">0</span>)</h2>
+      <p id="selected-info">Klik bagian pada kanvas 3D atau daftar di bawah.</p>
+      <ul id="part-list" class="part-list"></ul>
+    </aside>
+  </main>
+  <script src="../runtime/vendor/three-bundle.js"></script>
+  <script src="../runtime/vendor/flow-ribbons.js"></script>
+  <script src="../runtime/vendor/combustion-glow.js"></script>
+  <script src="../runtime/vendor/engine-audio.js"></script>
+  <script src="../runtime/vendor/functional-motion.js"></script>
+  <script type="module" src="./minimal.js"></script>
+</body>
+</html>

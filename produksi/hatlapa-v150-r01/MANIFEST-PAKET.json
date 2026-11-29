@@ -1,0 +1,252 @@
+{
+  "schemaVersion": 1,
+  "packageId": "hatlapa-v150-r01",
+  "machine": "HATLAPA V150",
+  "status": "review-not-catalog",
+  "totalComponents": 108,
+  "exteriorComponents": 50,
+  "internalComponents": 58,
+  "dimensionsMeters": {
+    "width_x": 0.84,
+    "height_y": 0.755,
+    "length_z": 1.335
+  },
+  "verificationPassed": true,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 2130,
+      "sha256": "d878c26df5e5264c3352645c12157c98ab6a81a8a37c27185bf4f0466933f441"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 792,
+      "sha256": "b24f6239a0a0a0fd6e6d57ba83eafd1d5f76d09435fe905b401cf6e8df4d2867"
+    },
+    {
+      "path": "ASAL-PAKET.json",
+      "bytes": 777,
+      "sha256": "c6757697cf06e76c5e377f4c49fc08c122bae3cccdfdb9fc15218a04898db257"
+    },
+    {
+      "path": "package.json",
+      "bytes": 472,
+      "sha256": "1c212e0cac73183b7512b959b3bd004241cd5eb7fceb21fbdb3e3390e7f193a3"
+    },
+    {
+      "path": "model/manifest.json",
+      "bytes": 551,
+      "sha256": "b4ebb04f91ea658ea7a1c1c2f8d2e21361dbaa2cbe4d742221e06df8957e4869"
+    },
+    {
+      "path": "model/README.md",
+      "bytes": 1766,
+      "sha256": "033dba3fca438f66e615b72c3836b513cb08d6e6953aa44ee4c3c239201e6f40"
+    },
+    {
+      "path": "model/assets/exterior.glb",
+      "bytes": 806108,
+      "sha256": "7e61d279e42a572128ea635a2b36ab0534007a235657d1f24259ce9f262b14c1"
+    },
+    {
+      "path": "model/assets/internal.glb",
+      "bytes": 1104016,
+      "sha256": "a73aab049f7a8c4c00e5c8ae3b87c07b8f321b5a7db5c578e2f5774eb4dcda3e"
+    },
+    {
+      "path": "model/assets/data.json",
+      "bytes": 277386,
+      "sha256": "b85967ba502ca326e04ff29ca377966241db2bd6aa8eb9b8b085966b32b723cb"
+    },
+    {
+      "path": "model/assets/daftar-hatlapa.json",
+      "bytes": 104426,
+      "sha256": "07c55d73174b57198343b2ecf532fbd899a2165a496a3c0550e44a086b675d87"
+    },
+    {
+      "path": "model/masters/exterior_master_bpy.py",
+      "bytes": 72273,
+      "sha256": "80925acc0512a93e089bceecb1ea1b48e80d2970f94ec0e97e76e12e18777a2a"
+    },
+    {
+      "path": "model/masters/internal_master_bpy.py",
+      "bytes": 64755,
+      "sha256": "521b05328f65f08ef85397beb8ee8422e4a91b0ad80fcf9455c768531495fbb6"
+    },
+    {
+      "path": "runtime/manifest.json",
+      "bytes": 401,
+      "sha256": "58edc36d50b549ed06db9d93b5a1d93cc6428a9904051f5ade0f7c244c4425bd"
+    },
+    {
+      "path": "runtime/README.md",
+      "bytes": 925,
+      "sha256": "9e22a5c903c57c0757c363d8e52e67b51229471cfa7c96b89a4c0abff8a97ac5"
+    },
+    {
+      "path": "runtime/powertrain.js",
+      "bytes": 8100,
+      "sha256": "ce2c8b08375eb7b30a22d916591542df7b4dc95d21422bede46677cfd06ee8eb"
+    },
+    {
+      "path": "runtime/engine-session.js",
+      "bytes": 45227,
+      "sha256": "d0b58da2b1ced5f7f3f3e2771a46cc77e5d248c799943469d6ee437c4c8712ec"
+    },
+    {
+      "path": "runtime/vendor/three-bundle.js",
+      "bytes": 726586,
+      "sha256": "d9be2069a5bf961091653b506635ea8df5d6e6f00933d81c506463b7a388fa1b"
+    },
+    {
+      "path": "runtime/vendor/flow-ribbons.js",
+      "bytes": 17594,
+      "sha256": "34a74b961e2e975be8f10403274f3caa1ec7e0030e98ca36f72439ffad396f6e"
+    },
+    {
+      "path": "runtime/vendor/combustion-glow.js",
+      "bytes": 13737,
+      "sha256": "46df6bfb3200b34d411d825c069f904c37375d6106c53c8ed464b575747fc7fb"
+    },
+    {
+      "path": "runtime/vendor/engine-audio.js",
+      "bytes": 6580,
+      "sha256": "7e479e3c27b91d1b6857f35b2118e9041488d12e2bad07141ab36712a79cf832"
+    },
+    {
+      "path": "runtime/vendor/functional-motion.js",
+      "bytes": 2940,
+      "sha256": "d7fab6baa8bd7796ff6d2567691cfd456067de3ceb77ab15b719bd56424684da"
+    },
+    {
+      "path": "ui-workspace/README.md",
+      "bytes": 1143,
+      "sha256": "c14f80ae966c0fefdc6286bcf0484d52307074c98d7c908a408e313ede7ade5f"
+    },
+    {
+      "path": "ui-workspace/index.html",
+      "bytes": 5396,
+      "sha256": "cd1dc500cd7f8b8eec83a686c6242ebbbec67285f214f77b7638eeaa1f62b176"
+    },
+    {
+      "path": "ui-workspace/studio.js",
+      "bytes": 40454,
+      "sha256": "3cdea0f76f24b5126055699bf2ea104ce64c9e659ebb13b8fd8dabb3613c53d1"
+    },
+    {
+      "path": "ui-workspace/presentation.js",
+      "bytes": 148,
+      "sha256": "1069593ee3c1fdefe0b5db43592c77a10b0d8be106afaa852f8f59d7a6911e53"
+    },
+    {
+      "path": "ui-workspace/minimal.html",
+      "bytes": 2026,
+      "sha256": "5d2ac293e53b039e2079d37ba18390d4f542622f53754ba29cbb97374de887c9"
+    },
+    {
+      "path": "ui-workspace/minimal.css",
+      "bytes": 1746,
+      "sha256": "a051c9ca37c292c0df27eee6dcf9c33eff64eb940fc9147b70bb458d4cd39d9b"
+    },
+    {
+      "path": "ui-workspace/minimal.js",
+      "bytes": 1989,
+      "sha256": "122d5bf63f785b44fb033431adb05e31675de45ee3379067331f27adab4279ad"
+    },
+    {
+      "path": "ui-workspace/suku-cadang.html",
+      "bytes": 2198,
+      "sha256": "6874e62e9ce3991b8b2650dbb66e6b4e8ebe124d027137dd87abbc1e43e523fc"
+    },
+    {
+      "path": "ui-workspace/perbandingan.html",
+      "bytes": 2936,
+      "sha256": "96dfbc75403842d9b89845ca307e3df4af9c6ba7b4c942b408465c22a6018f4e"
+    },
+    {
+      "path": "agensi/produksi/source/model/datum.json",
+      "bytes": 2396,
+      "sha256": "23643740aa1a89a6ddef6b6f2c7f4046664dc0ef2cf1cbdea2b67e678867ed47"
+    },
+    {
+      "path": "agensi/produksi/source/model/dimension-report.json",
+      "bytes": 2614,
+      "sha256": "8aafcb18cac4e65a9a4d34bdd00d71c56dd14569f7b9b6ee22a41ec76955a594"
+    },
+    {
+      "path": "agensi/produksi/source/model/assembly-plan.json",
+      "bytes": 1265,
+      "sha256": "9d69884dc38f87f9ab5937214aa0997a54526778769e24a6f9ed873f8e9583ab"
+    },
+    {
+      "path": "agensi/produksi/source/model/assemblies/index.json",
+      "bytes": 9164,
+      "sha256": "5cd37b5d9b8b067270dc2d6e846ddeb2cb4138e499eea6e8695f04a9936b52fd"
+    },
+    {
+      "path": "agensi/produksi/source/model/flow/scope.json",
+      "bytes": 2708,
+      "sha256": "79ee37bff31e4a9cebd901b709c617d832836ef1570072e3e8bcb37203a5d879"
+    },
+    {
+      "path": "agensi/produksi/source/model/flow/routes.json",
+      "bytes": 4570,
+      "sha256": "047b648052f2e89c65e9f0ba79c09f4560bcc8da407885d8eeeb37ef2f9ed2f9"
+    },
+    {
+      "path": "agensi/produksi/source/model/motion/register.json",
+      "bytes": 10101,
+      "sha256": "38ea4bf38c3ba3458ec0ba8981efbb3323a70c164949033adc0238fd78f7fb81"
+    },
+    {
+      "path": "agensi/produksi/source/model/exterior/inventory.json",
+      "bytes": 50055,
+      "sha256": "c4b714c620280d7752649cc1f91ed3850af3b7f9decdea1937535d690006e4e1"
+    },
+    {
+      "path": "agensi/produksi/source/model/internal/inventory.json",
+      "bytes": 55144,
+      "sha256": "9abe07fa12a8393fd4f5e948c973364617cdbe7b4c8914325cecf7109f9b6917"
+    },
+    {
+      "path": "agensi/referensi/dokumen/sources.json",
+      "bytes": 5067,
+      "sha256": "332f1e2cc58e674b928dc41d6792015150512763039c8ae8b8c4a003db4bcff2"
+    },
+    {
+      "path": "agensi/referensi/dokumen/evidence-doc.json",
+      "bytes": 4511,
+      "sha256": "a191d5587cbc91621f9a80983f94e6f70057fb6aac45d6dfff0c87dd1c266291"
+    },
+    {
+      "path": "agensi/referensi/dokumen/function-specialist-report.json",
+      "bytes": 20856,
+      "sha256": "34aa79444f82567b31e404bcd375c62432cc858d399d58a19c9998f7c6404c6f"
+    },
+    {
+      "path": "agensi/referensi/foto/evidence-foto.json",
+      "bytes": 38943,
+      "sha256": "369ce25a578f57de6f814e14858ab40770f438d73a42dd64f84aad3d3eae9cd0"
+    },
+    {
+      "path": "agensi/referensi/video/evidence-video.json",
+      "bytes": 27080,
+      "sha256": "13440c6e1183e5968ad2f5cc7e66e156d69dc42b2d0044ec9a35def2a38721cc"
+    },
+    {
+      "path": "tools/serve.py",
+      "bytes": 1856,
+      "sha256": "1960e9784fc7a5251e8625c42715e50b0f2b86e06f343fc2cb2c65b3eeb5bae8"
+    },
+    {
+      "path": "tools/verify.py",
+      "bytes": 13193,
+      "sha256": "e613e9b5539d91be9dac00416c91c485671d17b291eb6791dc8cdf624a33f772"
+    },
+    {
+      "path": "tests/model-api.mjs",
+      "bytes": 3651,
+      "sha256": "70f6261d850d0d33fbfccf8cd12dcdc37533492c6232d9d2936bdaa9c5e36386"
+    }
+  ]
+}

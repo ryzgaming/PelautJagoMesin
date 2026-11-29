@@ -8,7 +8,7 @@
 - `r06-workspace` mengambil sumber dari commit deployment saat build (`workspace`). Ini pembaruan UI/runtime atas **geometri R06 yang sama**, bukan klaim model R07 atau QA geometri baru.
 - `build-artifacts.mjs` membuat registry publikasi dengan SHA penuh, sumber GitHub, hash setiap aset, dan URL preview admin pada `/alur/artifacts/`. Build gagal jika binary LFS tidak dapat diambil, hash salah, atau satu aset melebihi 25 MiB. Master dan arsip produksi tetap di GitHub; hanya bahan viewer yang disalin ke output Pages.
 - Build lokal dengan perubahan atau file baru yang belum di-commit diberi `sourceVerified:false`; instruksi handoff untuk versi itu dinonaktifkan. Baseline committed tetap dapat dipilih.
-- Hatlapa dicatat belum lengkap berdasarkan tree yang diaudit; tidak ada preview palsu. Registri ini tidak menyalin sumber premium ke publik.
+- Paket Hatlapa sekarang mengimpor sumber model prosedural dari workspace Sites versi 5, commit `afd950e00b0cb16c1e802148e02860bb53372bf6`. Preview dimuat langsung di Alur. Ini impor sumber yang tersedia, bukan produksi ulang geometri atau persetujuan katalog; detail provenance dan keterbatasan ada pada paketnya.
 
 ## Menambahkan kandidat dari AI lain
 
@@ -44,4 +44,8 @@ Semua detail mesin memakai panel model yang sama: Preview, Versi & sumber, dan L
 
 Hapus mesin menggunakan arsip server yang dapat dipulihkan, terpisah dari Hapus dari halaman. Artefak baru yang belum memiliki produk/sesi harus ditambahkan ke tabel privat `orangmesin_private.library_artifacts` lewat migrasi agar identitasnya dikenali tindakan Sampah. Jangan menerima identitas atau judul artefak sembarang dari browser. Produk dan sesi memakai identitas database serta pemeriksaan pemilik. Sumber model tidak dihapus dari GitHub.
 
-Workspace eksternal Hatlapa V150 yang diberikan pemilik ditautkan pada `externalWorkspaceUrl` di entri yang sama, melalui **Model & versi → Preview → Buka workspace**. Tautan HTTPS dibuka pada tab baru dan mengikuti izin situs asal; tidak diperlakukan sebagai versi paket GitHub, bukti QA, atau persetujuan katalog.
+## Aturan wajib: model langsung di Alur
+
+Pemilik mewajibkan model interaktif tampil di **Mesin → Model & versi → Preview**. Tautan ke workspace luar hanya menjadi referensi sumber, bukan hasil integrasi yang selesai. Kandidat yang modelnya tersedia harus mempunyai paket viewer lokal lengkap dan versi registry yang mengarah ke `/alur/artifacts/…/package/ui-workspace/index.html`.
+
+Model prosedural dapat diimpor bersama data, runtime dan pustakanya tanpa membuat GLB atau master Blender fiktif. Verifikasi checksum, pemuatan semua aset pada URL bertingkat, kontrol viewer, tampilan desktop/HP, dan batas akses. Catat bagian QA yang belum bisa dilakukan. Jika sumber belum diperoleh, tampilkan status belum tersedia dan teruskan pekerjaan; jangan mengganti preview dengan kartu tautan dan menyebutnya selesai.

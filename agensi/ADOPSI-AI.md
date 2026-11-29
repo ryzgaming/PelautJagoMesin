@@ -20,6 +20,8 @@ Mesin: [MEREK DAN TIPE MESIN].
 Varian/nomor seri: belum diketahui; teliti sumber dan catat varian acuan.
 Cakupan: unit lengkap dengan seluruh rakitan serta subkomponen internalnya.
 Tujuan: model interaktif yang siap saya review; belum untuk katalog.
+Tempat review wajib: langsung di Alur → Mesin → Model & versi → Preview.
+Tautan workspace eksternal saja tidak diterima sebagai hasil penambahan mesin.
 Referensi tambahan: cari sendiri bila belum saya berikan.
 
 Adopsi proses dan arsitektur Yanmar R06, bukan bentuk atau parameter Yanmar.
@@ -37,6 +39,7 @@ dengan bentuk rekaan yang dipresentasikan sebagai OEM, jangan meluluskan QA
 sendiri, dan jangan menyebut draf belum terverifikasi sebagai siap review.
 
 Sediakan viewer yang dapat saya buka pada desktop dan HP, bukti perbandingan,
+dan integrasikan model sebenarnya ke panel Mesin Alur dengan seluruh asetnya;
 daftar temuan terbuka dan cara melanjutkan. Gunakan tujuan penyimpanan/hosting
 yang sudah disetujui untuk order ini; jika belum ada, siapkan paket lebih dulu.
 Jangan memasukkan hasil ke katalog atau menganggap publikasi order lama

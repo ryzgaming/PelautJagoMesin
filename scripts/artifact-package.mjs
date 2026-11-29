@@ -27,3 +27,12 @@ export function githubFile(repository,commit,path,kind='blob'){
  return `https://github.com/${repository}/${kind}/${commit}/${safePath(path).split('/').map(encodeURIComponent).join('/')}`;
 }
 export function publicationPath(artifact,version,path){return posix.join(safeId(artifact),safeId(version),'package',safePath(path))}
+
+// A registered version must ship the viewer and its model, not just a source link.
+export function verifyInlinePackage(manifest,files){
+ if(!manifest.assets||!Object.keys(manifest.assets).length)throw new Error('Inline preview needs model assets');
+ for(const entry of ['ui-workspace/index.html','ui-workspace/minimal.html',...Object.values(manifest.assets).map(p=>'model/'+safePath(p))]){
+  if(!files.has(entry))throw new Error(`Inline preview is missing ${entry}`);
+ }
+ if(!Number.isInteger(manifest.componentCount)||manifest.componentCount<1)throw new Error('Inline preview needs an audited component count');
+}

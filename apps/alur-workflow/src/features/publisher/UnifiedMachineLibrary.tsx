@@ -336,7 +336,7 @@ export default function UnifiedMachineLibrary({
                         ? "Kartu tampil pada draf"
                         : "Terdaftar · kartu tersembunyi"
                       : entry.artifact?.status === "incomplete"
-                        ? "Sumber belum lengkap"
+                        ? entry.artifact.externalWorkspaceUrl ? "Workspace tersedia · sumber belum lengkap" : "Sumber belum lengkap"
                         : entry.artifact || entry.candidate
                           ? "Draf · menunggu review"
                           : statusLabels[

@@ -1,9 +1,13 @@
 export type ArtifactVersion={id:string;label:string;commit:string;package?:string;parentVersion?:string;summary:string;sourceVerified:boolean;modelRevision:string;componentCount:number;modelIntegrity:Record<string,string>;previewUrl:string;previewMinimalUrl:string;integrityUrl:string;links:Record<string,string>};
-export type Artifact={id:string;name:string;description:string;package:string;status:'review-not-catalog'|'incomplete';origin:'imported-baseline'|string;qa:string;notes:string[];versions:ArtifactVersion[];sourceUrl?:string};
+export type Artifact={id:string;name:string;description:string;package:string;status:'review-not-catalog'|'incomplete';origin:'imported-baseline'|string;qa:string;notes:string[];versions:ArtifactVersion[];sourceUrl?:string;externalWorkspaceUrl?:string};
 export type ArtifactRegistry={schemaVersion:1;repository:string;buildCommit:string;workingTreeDirty:boolean;artifacts:Artifact[]};
 export const providers=['GPT / Codex','Claude Code','Gemini / Antigravity','AI lainnya'] as const;
 const id=(s:unknown):s is string=>typeof s==='string'&&/^[-a-z0-9]+$/.test(s);
 function preview(path:unknown,artifact:string,version:string){return typeof path==='string'&&path.startsWith(`/alur/artifacts/${artifact}/${version}/`)&&!path.includes('..')&&!path.includes('\\')&&!path.includes('?')&&!path.includes('#')}
+export function externalWorkspaceUrl(value:unknown):string|null{
+ if(typeof value!=="string"||value.length>2048)return null;
+ try{const u=new URL(value);return u.protocol==="https:"&&!u.username&&!u.password?u.href:null}catch{return null}
+}
 export function readArtifactRegistry(value:unknown):ArtifactRegistry{
  const data=value as ArtifactRegistry;
  if(!data||data.schemaVersion!==1||data.repository!=='ryzgaming/PelautJagoMesin'||!/^[a-f0-9]{40}$/.test(data.buildCommit)||!Array.isArray(data.artifacts))throw new Error('Daftar artefak tidak valid.');
@@ -11,6 +15,7 @@ export function readArtifactRegistry(value:unknown):ArtifactRegistry{
  for(const a of data.artifacts){
   if(!id(a.id)||seen.has(a.id)||!Array.isArray(a.versions)||!Array.isArray(a.notes)||!['review-not-catalog','incomplete'].includes(a.status))throw new Error('Identitas artefak tidak valid.');seen.add(a.id);
   if(a.sourceUrl&&!new RegExp('^https://github\\.com/'+data.repository+'/tree/[a-f0-9]{40}/').test(a.sourceUrl))throw new Error('Sumber artefak belum lengkap harus menunjuk commit GitHub.');
+  if(a.externalWorkspaceUrl!==undefined&&!externalWorkspaceUrl(a.externalWorkspaceUrl))throw new Error("Tautan workspace eksternal tidak valid.");
   const versions=new Set<string>();
   for(const v of a.versions){
    if(!id(v.id)||versions.has(v.id)||!/^[a-f0-9]{40}$/.test(v.commit)||!preview(v.previewUrl,a.id,v.id)||!preview(v.integrityUrl,a.id,v.id))throw new Error('Versi artefak tidak valid.');versions.add(v.id);

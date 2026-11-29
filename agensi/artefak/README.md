@@ -43,3 +43,5 @@ Preview keempat mesin selalu membuka `/workspace.html?product=<id>` melalui peme
 Semua detail mesin memakai panel model yang sama: Preview, Versi & sumber, dan Lanjutkan dengan AI. Perbandingan hanya tersedia ketika ada dua versi nyata. Mesin lama memakai preview pemilik lewat `/alur/api/product-preview`; HTML model tetap berada dalam iframe sandbox tanpa origin bersama.
 
 Hapus mesin menggunakan arsip server yang dapat dipulihkan, terpisah dari Hapus dari halaman. Artefak baru yang belum memiliki produk/sesi harus ditambahkan ke tabel privat `orangmesin_private.library_artifacts` lewat migrasi agar identitasnya dikenali tindakan Sampah. Jangan menerima identitas atau judul artefak sembarang dari browser. Produk dan sesi memakai identitas database serta pemeriksaan pemilik. Sumber model tidak dihapus dari GitHub.
+
+Workspace eksternal Hatlapa V150 yang diberikan pemilik ditautkan pada `externalWorkspaceUrl` di entri yang sama, melalui **Model & versi → Preview → Buka workspace**. Tautan HTTPS dibuka pada tab baru dan mengikuti izin situs asal; tidak diperlakukan sebagai versi paket GitHub, bukti QA, atau persetujuan katalog.

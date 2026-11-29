@@ -133,7 +133,9 @@ function safeResult(value: unknown): string | null {
     typeof value !== "string" ||
     !(/^https:\/\/[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.violetblackbird16\.chatgpt\.site(?:\/[^?#]*)?$/i.test(
       value,
-    ) || /^https:\/\/claude\.ai\/artifact\/[A-Za-z0-9_-]{8,64}$/.test(value))
+    ) ||
+      /^https:\/\/claude\.ai\/artifact\/[A-Za-z0-9_-]{8,64}$/.test(value) ||
+      /^https:\/\/(?:[a-z0-9-]+\.)?pelautjagomesin\.pages\.dev(?:\/[^?#]*)?$/i.test(value))
   )
     return null;
   return safeSource(value);

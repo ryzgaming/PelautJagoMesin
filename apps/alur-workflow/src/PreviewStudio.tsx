@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Box, ExternalLink, Eye, LogIn, RefreshCw } from "lucide-react";
 import { api } from "./api";
-import { sessionRecord, statusLabels, type Detail, type MachineSession } from "./MachineStudio";
+import { sessionRecord, statusLabels, type Detail, type MachineSession } from "./features/machines/MachineStudio";
 import "./preview.css";
 
 type Preset = {

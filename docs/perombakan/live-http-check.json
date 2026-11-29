@@ -1,0 +1,59 @@
+{
+  "checkedAt": "2026-11-29T11:02:54.729843+00:00",
+  "deploymentCommit": "79a258110cfa1a92cf35ca88ead88282577d0d5d",
+  "scope": "HTTP unauthenticated access and deployed public asset parity; no live admin UI session",
+  "checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 6189
+    },
+    {
+      "path": "/shinko-gj-sim.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 365224
+    },
+    {
+      "path": "/assets/machine-templates.js",
+      "status": 200,
+      "contentType": "application/javascript",
+      "bytes": 6509,
+      "sha256": "b90879fd9c65cc63a7cd0e1c20f1e6f3a6abd15677ac36fd0d8fe55c9527cc0b",
+      "matchesSource": true
+    },
+    {
+      "path": "/assets/machine-templates.css",
+      "status": 200,
+      "contentType": "text/css; charset=utf-8",
+      "bytes": 11993,
+      "sha256": "6910d6e697faafee20f8365320bf2ef9d87a9ce40edcd7848389cd93c7b8682c",
+      "matchesSource": true
+    },
+    {
+      "path": "/alur/?mode=editor&view=artifacts",
+      "status": 401,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 668
+    },
+    {
+      "path": "/alur/artifacts/registry.json",
+      "status": 401,
+      "contentType": "application/json",
+      "bytes": 44
+    },
+    {
+      "path": "/alur/artifacts/yanmar-6aym-wet-r06/r06-workspace/package/ui-workspace/index.html",
+      "status": 401,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 668
+    },
+    {
+      "path": "/alur/artifacts/yanmar-6aym-wet-r06/r06-workspace/package/model/assets/internal.glb",
+      "status": 401,
+      "contentType": "application/json",
+      "bytes": 44
+    }
+  ]
+}

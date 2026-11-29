@@ -266,6 +266,7 @@
     "feat/agent-prompt-router",
     "feat/aktivitas-langsung",
     "feat/alur-gpt-models",
+    "feat/alur-studio-profesional",
     "feat/bagan-produksi",
     "feat/batas-langkah",
     "feat/beranda-dashboard",
@@ -293,13 +294,12 @@
     "fix/prompt-besar",
     "fix/review-uji",
     "fix/tanabe-h74-component-fit",
-    "fix/tugas-tak-terbaca"
+    "fix/tugas-tak-terbaca",
+    "gemini/efek-poles-01"
   ],
   "retainedBranches": [
     "cloudflare-store",
-    "feat/alur-studio-profesional",
     "feat/hatlapa-v150-r01",
-    "gemini/efek-poles-01",
     "main"
   ],
   "closedHistoricalPRs": [
@@ -312,5 +312,16 @@
   "uniqueArchivedFeatures": {
     "claude/agent-penghimpun-word": "Browser DOCX export and Markdown brief compiler; archived, not ported.",
     "chatgpt/man-workspace-v4-ui": "Legacy three-level setExLvl wizard; archived, current assembly explorer retained."
+  },
+  "completedAt": "2026-11-29T11:01:36.671196+00:00",
+  "integratedPRs": [
+    41,
+    42,
+    43
+  ],
+  "postIntegrationHeads": {
+    "cloudflare-store": "79a258110cfa1a92cf35ca88ead88282577d0d5d",
+    "feat/hatlapa-v150-r01": "c074608f877972dc4fb3ff88803449663461b210",
+    "main": "79a258110cfa1a92cf35ca88ead88282577d0d5d"
   }
 }

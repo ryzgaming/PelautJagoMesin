@@ -2,13 +2,13 @@
 
 Keputusan pemilik, 29 November 2026: website mempunyai dua bagian utama. **OrangMesin** melayani pengunjung, koleksi dan workspace mesin; **Alur** menyusun serta menjalankan workflow berbasis node seperti n8n. Produksi mesin adalah salah satu workflow, bukan aplikasi produksi terpisah. Artefak berada di dalam Alur. Pemilik menyetujui dimulainya pekerjaan dari audit repo dan branch.
 
-**Status implementasi, 29 November 2026:** editor React Flow, Artefak GitHub, pilihan template Alur/mesin dan protokol eksekusi snapshot produksi sudah diimplementasikan dan diuji. Produksi website tetap mengikuti `cloudflare-store`; PR #42 sudah digabung dan perubahan PR #41 sudah diintegrasikan ke jalur PR #43. Integrasi worker dan panduan penyiapan disediakan; pemilik belum menyediakan host worker. Tidak ada klaim bahwa worker selalu aktif atau produksi mesin baru telah berjalan otomatis di server.
+**Status implementasi, 29 November 2026:** editor React Flow, Artefak GitHub, pilihan template Alur/mesin dan protokol eksekusi snapshot produksi sudah diimplementasikan dan diuji. Produksi website tetap mengikuti `cloudflare-store`; PR #41, #42 dan #43 sudah digabung ke produksi. Integrasi worker dan panduan penyiapan disediakan; pemilik belum menyediakan host worker. Tidak ada klaim bahwa worker selalu aktif atau produksi mesin baru telah berjalan otomatis di server.
 
 ## Hasil konsolidasi
 
 - [Audit awal](AUDIT.md) dan [snapshot awal](branch-snapshot.json) tetap sebagai bukti historis 49 branch pada commit `6aa1762`, bukan keadaan remote terkini.
-- Sebanyak 44 head branch lama sudah diberi tag arsip dan branch-nya dibersihkan; pemetaan branch → SHA → tag ada di [arsip branch](branch-archive.json). Riwayat unik tetap dapat diambil. Lima branch tersisa pada tahap sebelum penyelesaian PR #43; target akhir adalah `main`, `cloudflare-store`, dan branch Hatlapa yang belum lengkap.
-- `cloudflare-store` adalah jalur deploy. `main` akan diselaraskan dengan fast-forward setelah CI dan deploy terverifikasi. Pengaturan default branch belum dapat diubah melalui API (HTTP 403), sehingga nama default GitHub bukan petunjuk produksi yang dapat diandalkan.
+- Sebanyak 46 branch pekerjaan selesai sudah dibersihkan setelah pengarsipan/integrasi; semua 49 head awal tetap mempunyai tag arsip; pemetaan branch → SHA → tag ada di [arsip branch](branch-archive.json). Riwayat unik tetap dapat diambil. Branch yang tersisa adalah `main`, `cloudflare-store`, dan branch Hatlapa yang belum lengkap.
+- `cloudflare-store` adalah jalur deploy. `main` sudah diselaraskan dengan produksi; CI berikutnya menjaga mirror dengan fast-forward setelah verifikasi lulus. Pengaturan default branch belum dapat diubah melalui API (HTTP 403), sehingga nama default GitHub bukan petunjuk produksi yang dapat diandalkan.
 - [Kontrak dan status implementasi](KONTRAK.md) membedakan API yang sudah ada dari target lanjutan. [Panduan Artefak](../../agensi/artefak/README.md) menjelaskan registri, commit sumber, preview, dan serah terima lintas AI.
 
 ```mermaid
@@ -65,3 +65,11 @@ Studio Gelap yang sudah ada menjadi preset kompatibilitas, bukan satu-satunya ta
 Verifikasi integrasi lulus: 140 tes root, 105 tes aplikasi, 9 tes runner, 18 tes worker, dan 36 tes toolkit. Build, TypeScript dan pemeriksaan struktur repo lulus pada integrasi yang diperiksa. Migrasi eksekusi node serta perbaikan retryability telah diterapkan; ini bukan bukti worker telah menjalankan produksi baru.
 
 [Bukti browser terkurasi](../alur/qa/refactor/README.md) memuat laporan dan screenshot editor, Artefak serta template. Browser memverifikasi snapshot v2/SHA-256 dan graf yang dikirim melalui API fixture, bukan order produksi nyata. Smoke viewer terpisah memuat kedua GLB Yanmar dari output build asli dan 1.184 komponen; lihat [panduan Artefak](../../agensi/artefak/README.md). QA kode/UI tidak menghapus status ketidakpastian geometri dan persetujuan katalog.
+
+## Peluncuran
+
+PR #43 telah digabung; CI aplikasi dan Cloudflare Pages lulus pada revisi integrasi. Branch aktif tinggal `cloudflare-store` (produksi), `main` (mirror/default), dan `feat/hatlapa-v150-r01` (pekerjaan model belum lengkap). SHA setelah integrasi disimpan dalam arsip branch; pembaruan dokumentasi dapat memajukan kedua branch utama sesudah snapshot tersebut.
+
+Review: [Kanvas Alur](https://pelautjagomesin.pages.dev/alur/?mode=editor), [Artefak](https://pelautjagomesin.pages.dev/alur/?mode=editor&view=artifacts). Alur membutuhkan akses pemilik. [Pemeriksaan HTTP live](live-http-check.json) tanpa login tetap menolak halaman/aset Artefak, sementara storefront dan Shinko tetap publik. Pengujian UI menggunakan browser fixture; tidak mengklaim login produksi atau perangkat HP fisik.
+
+Integrasi lama `Workers Builds: workflow-bysup` terpisah dari Pages dan masih gagal karena tujuan Worker tidak tersedia. Ini tidak dihitung sebagai pemeriksaan lulus; deployment situs yang dipakai adalah Cloudflare Pages. Worker Blender/AI belum diaktifkan sesuai keputusan pemilik; integrasi dan panduan sudah tersedia. Yanmar tetap draf review, bukan model katalog baru.

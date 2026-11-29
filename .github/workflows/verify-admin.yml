@@ -25,6 +25,8 @@ jobs:
         run: npm run check:repo
       - name: Unit tests
         run: npm test
+      - name: Publisher DOM interactions
+        run: npm run test:publisher-dom
       - name: Alur workflow tests
         run: npm run test --workspace alur-workflow
       - name: Alur runner tests

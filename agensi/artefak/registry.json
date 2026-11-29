@@ -10,7 +10,11 @@
       "status": "review-not-catalog",
       "origin": "imported-baseline",
       "qa": "UNVERIFIED",
-      "notes": ["Akurasi OEM menyeluruh belum terverifikasi.", "Uji viewport HP tidak sama dengan uji perangkat fisik.", "Persetujuan katalog belum diberikan."],
+      "notes": [
+        "Akurasi OEM menyeluruh belum terverifikasi.",
+        "Uji viewport HP tidak sama dengan uji perangkat fisik.",
+        "Persetujuan katalog belum diberikan."
+      ],
       "versions": [
         {
           "id": "r06-baseline",
@@ -24,6 +28,13 @@
           "commit": "workspace",
           "parentVersion": "r06-baseline",
           "summary": "UI/runtime dari revisi deployment ini; bentuk dan inventaris tetap R06."
+        },
+        {
+          "id": "r06-review-5d9576f",
+          "label": "R06 · kandidat publikasi tetap",
+          "commit": "5d9576f64e1f3f3aafcc7641a8462f589fbce7d4",
+          "parentVersion": "r06-baseline",
+          "summary": "Paket tetap untuk persiapan katalog; tetap menunggu review dan persetujuan publikasi pemilik. Geometri R06 tidak berubah."
         }
       ]
     },
@@ -35,7 +46,10 @@
       "status": "incomplete",
       "origin": "imported-baseline",
       "qa": "UNVERIFIED",
-      "notes": ["GLB, master, inventaris, vendor, generator dan tes yang dirujuk belum tersedia pada commit sumber.", "Belum dapat dimuat sebagai preview model."],
+      "notes": [
+        "GLB, master, inventaris, vendor, generator dan tes yang dirujuk belum tersedia pada commit sumber.",
+        "Belum dapat dimuat sebagai preview model."
+      ],
       "sourceCommit": "c074608f877972dc4fb3ff88803449663461b210",
       "versions": []
     }

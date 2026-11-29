@@ -20,7 +20,7 @@ test('Public config is accessible without exposing secrets or opening checkout',
 });
 test('Anonymous callers cannot read accounts, administer or download premium',async()=>{
   for(const [path,method,body] of [['me','GET'],['admin','GET'],['access','POST','{"productId":"tanabe-h74"}']]){
-    const r=await handleEdge(request(path,{method,headers:{Origin:SITE_ORIGIN},...(body?{body}:{})}),env,bomb);
+    const r=await handleEdge(request(path,{method,headers:{Origin:SITE_ORIGIN},...(body?{body}:{})}),env,async u=>{assert.match(u,/products\?/);return Response.json([{id:'tanabe-h74',active:true,is_free:false}])});
     assert.equal(r.status,401);assert.equal(r.headers.get('access-control-allow-origin'),SITE_ORIGIN);
   }
 });
@@ -44,7 +44,7 @@ test('Cloudflare and original storefront both receive exact CORS and authenticat
     const preflight=await handleEdge(request('access',{method:'OPTIONS',headers:{Origin:origin}}),env,bomb);
     assert.equal(preflight.status,204);assert.equal(preflight.headers.get('access-control-allow-origin'),origin);
     const access=await handleEdge(request('access',{method:'POST',headers:{Origin:origin},body:'{}'}),env,bomb);
-    assert.equal(access.status,401);assert.equal(access.headers.get('access-control-allow-origin'),origin);
+    assert.equal(access.status,400);assert.equal(access.headers.get('access-control-allow-origin'),origin);
   }
   for(const origin of [PAGES_ORIGIN+'.evil.example','https://preview.pelautjagomesin.pages.dev','null']){
     const r=await handleEdge(request('config',{headers:{Origin:origin}}),env,bomb);

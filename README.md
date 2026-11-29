@@ -1,5 +1,7 @@
 # Pelaut Jago Mesin
 
+Kelola halaman OrangMesin berbasis kartu, akses gratis/berbayar, harga dan template melalui Alur. Baca [panduan penerbitan](docs/alur/PENERBITAN.md).
+
 Website, aplikasi Alur, alat produksi, agen/skill, serta model mesin disimpan menurut tanggung jawabnya. **Branch produksi website adalah `cloudflare-store`**. `main` diselaraskan sebagai mirror lewat fast-forward setelah CI lulus; pengaturan default GitHub belum dapat diubah melalui API. Paket Yanmar PR #42 sudah digabung. Alur sekarang memuat editor React Flow, Artefak GitHub, template UI dan integrasi snapshot/attempt produksi. Host worker belum disediakan: kode integrasi tidak berarti produksi otomatis sudah berjalan.
 
 ## Mulai dari sini

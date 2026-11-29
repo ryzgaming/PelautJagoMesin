@@ -37,14 +37,14 @@ const pick = (s: Settings): Settings => ({
   codex_enabled: s.codex_enabled,
   takeover_minutes: s.takeover_minutes,
 });
-type StartMode = "beranda" | "editor";
-/** Halaman pembuka tersimpan; Alur bila belum pernah dipilih. */
+type StartMode = "beranda" | "editor" | "halaman";
+/** Preferensi lama tetap dipakai; pengunjung admin baru membuka pengelola halaman. */
 export function readStart(): StartMode {
   try {
     const value = localStorage.getItem(startModeKey);
-    return value === "beranda" ? "beranda" : "editor";
+    return value === "beranda" || value === "editor" ? value : "halaman";
   } catch {
-    return "editor";
+    return "halaman";
   }
 }
 
@@ -329,7 +329,8 @@ export default function SettingsStudio({
           <div className="settings-segment" role="radiogroup" aria-label="Halaman pembuka">
             {(
               [
-                ["beranda", "Beranda"],
+                ["halaman", "Halaman publik"],
+                ["beranda", "Ringkasan"],
                 ["editor", "Alur"],
               ] as const
             ).map(([mode, label]) => (

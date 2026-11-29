@@ -18,7 +18,7 @@ function mockServices({admin=false,entitled=false,blocked=false}={}){
     if(route==='/auth/v1/user')return Response.json({id:'user-123',email:'owner@example.test'});
     if(route==='/rest/v1/profiles')return Response.json([{blocked}]);
     if(route==='/rest/v1/products')return Response.json([{
-      id:'man-l2330h',is_free:false,storage_path:'man-l2330h.html'
+      id:'man-l2330h',is_free:false,active:true,storage_path:'man-l2330h.html'
     }]);
     if(route==='/rest/v1/entitlements')return Response.json(entitled?[{product_id:'man-l2330h'}]:[]);
     if(route==='/rest/v1/admins')return Response.json(admin?[{user_id:'user-123'}]:[]);

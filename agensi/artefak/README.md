@@ -1,6 +1,6 @@
 # Artefak bersama GitHub
 
-`registry.json` adalah daftar paket/versi yang diterbitkan pada **Alur → Artefak**. Daftar ini terpisah dari katalog penjualan dan dari manifest geometri. Pembuat lintas GPT/Claude/Gemini menggunakan commit yang sama dan menyerahkan kandidat melalui GitHub.
+`registry.json` adalah daftar paket/versi yang diterbitkan pada **Alur → Mesin → detail versi**. Daftar ini terpisah dari katalog penjualan dan dari manifest geometri. Pembuat lintas GPT/Claude/Gemini menggunakan commit yang sama dan menyerahkan kandidat melalui GitHub.
 
 ## Versi Yanmar
 

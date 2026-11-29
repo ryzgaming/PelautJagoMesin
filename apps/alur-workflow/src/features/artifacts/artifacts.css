@@ -5,3 +5,5 @@
 .artifact-session-results{border:1px solid var(--artifact-border);background:var(--artifact-panel);padding:20px;border-radius:12px}.artifact-session-header{display:flex;justify-content:space-between;gap:12px}.artifact-session-header h3{margin:0;font-size:20px}.artifact-session-header p{font-size:14px;color:var(--artifact-muted)}.artifact-session-detail .artifact-handoff-actions{align-items:center}.artifact-session-detail a{display:inline-flex;align-items:center;gap:8px}.artifact-workspace [hidden]{display:none!important}
 /* The application has a global fixed-height header rule; artifact headings grow with wrapped text. */
 .artifact-workspace .artifact-header{height:auto;min-height:0;max-height:none;padding:0 0 24px;background:transparent;border:0;flex:none;overflow:visible}
+
+.artifact-workspace.artifact-embedded{padding:0;min-height:0;background:transparent}.artifact-embedded .artifact-layout{display:block}.artifact-embedded .artifact-heading{display:none}.artifact-embedded .artifact-tabs{margin-top:0}.artifact-embedded .artifact-viewer iframe{height:520px}

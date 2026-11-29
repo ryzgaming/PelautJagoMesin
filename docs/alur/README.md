@@ -6,28 +6,35 @@ Alur adalah workspace berbasis node untuk menyusun workflow, memeriksa hasil uji
 
 ## Editor dan tampilan
 
-- Editor menggunakan React Flow di `src/features/workflow/canvas.tsx`: drag node, sambungan native, sambungan keyboard, pilihan node dan inspector. Kanvas menjadi tampilan awal **desktop maupun HP**; Tahapan tersedia sebagai alternatif.
-- Tahapan memakai `stage-order.ts` untuk urutan topologis. Cabang ditampilkan sesuai koneksi; daftar bukan klaim seluruh node berjalan serial atau bahwa agen sudah aktif.
+- Editor menggunakan React Flow di `src/features/workflow/canvas.tsx`: drag node, sambungan native, sambungan keyboard, pilihan node dan inspector. Kanvas menjadi tampilan awal **desktop maupun HP**; pemilihan langkah tersedia di Tambah langkah.
 - Tiga template antarmuka Alur — Studio gelap, Studio terang, Teknis — dipilih di Atur. `WorkspaceAppearance.tsx` menyimpan preferensi terpisah; `canvas-viewport.ts` menyimpan pan/zoom per graf. Pergantian template menjaga graf/draf, kanvas yang sama dan viewport.
-- Inspector desktop mendapat ruang sendiri; HP memakai drawer. Tombol Produksi tetap berada di luar tab bergulir. Desain graphite/hijau limau menggantikan preview violet sebelumnya.
+- Inspector desktop mendapat ruang sendiri; HP memakai drawer. Menu Workflow hanya memuat Kanvas, Aktivitas, Hasil dan Riwayat. Desain graphite/hijau limau menggantikan preview violet sebelumnya.
 - `TeamDirectory.tsx` memuat profil organisasi/peran dari alur aktif. Profil dan nama model bukan bukti agen telah menjalankan pekerjaan.
 - Draf lama tetap dimuat. Pengunjung baru membuka template Produksi mesin 3D; pilihan GPT dan anggaran tersedia melalui Agen Produksi pada template yang memuat node tersebut.
 
 ## Uji alur dan produksi
 
-Uji alur menjalankan logika graf dan menghasilkan jejak/pembagian tugas. Itu belum sama dengan AI yang benar-benar memproduksi model. `FlowProduce.tsx` dan formulir panel Produksi (mesin baru maupun revisi katalog) mengirim brief v2: snapshot graf lengkap, instruksi, koneksi, input, run ID dan hash SHA-256. Perubahan graf sesudah kirim tidak mengubah snapshot pekerjaan.
+Uji alur menjalankan logika graf dan menghasilkan jejak/pembagian tugas. Itu belum sama dengan AI yang benar-benar memproduksi model. `FlowProduce.tsx` pada Uji alur mengirim brief v2: snapshot graf lengkap, instruksi, koneksi, input, run ID dan hash SHA-256. Perubahan graf sesudah kirim tidak mengubah snapshot pekerjaan.
 
 Protokol worker menyimpan attempt beserta input/output/error dan memeriksa dependensi, cabang, lease, retry serta resume. Adapter deterministik dan build kandidat Yanmar tersedia; node agen/konektor tetap memerlukan executor yang sesuai. Pemilik belum menyediakan host worker, sehingga integrasi ini tidak diklaim sebagai produksi otomatis yang sudah hidup. Baca [panduan worker](../../apps/alur-workflow/worker/README.md) dan [setup host/executor](../../apps/alur-workflow/worker/SETUP.md) sebelum mengoperasikannya.
 
-Panel **Produksi & review / Runner lokal** mempertahankan fungsi dan data pekerjaan lama. URL `?mode=agen` dan `?mode=lokal` diarahkan ke `?mode=editor&panel=production` / `panel=local`. `ProductionPanel.tsx` menjaga formulir yang belum dikirim saat ganti tab, tutup/buka dan login. Menutup panel tidak membatalkan pekerjaan. Review tidak mempublikasikan katalog.
+Halaman Produksi/panel runner, Tahapan, dan Beranda produksi telah dihapus sesuai arahan pemilik. Data, API dan pekerjaan yang tersimpan tetap ada. URL `mode=agen`, `mode=lokal`, `mode=preview`, `mode=artefak` serta editor dengan `view=artifacts`/panel lama diarahkan ke `mode=mesin`; `view=stages` membuka kanvas; `mode=beranda` membuka Halaman.
 
-## Artefak di Alur
+## Mesin dan pengaturan
 
-Tab **Artefak** dan URL `?mode=editor&view=artifacts` memuat registri GitHub, preview, perbandingan versi, tautan commit penuh, salin/unduh instruksi AI, dan hasil sesi pekerjaan yang sudah ada. URL Preview lama diarahkan ke tab ini.
+Menu **Mesin** (`?mode=mesin`) menyatukan katalog, kandidat artefak GitHub, dan hasil pekerjaan tersimpan. Model tetap mempunyai status review/publikasi masing-masing; berada di daftar Mesin tidak otomatis berarti masuk katalog. Detail memuat harga/akses/template, preview, versi, sumber commit, serah terima AI, serta hasil sesi sesuai data yang tersedia. Halaman publik tetap memakai desain Engineering. Reimagined.
+
+Pengaturan dikelompokkan menjadi Umum, Tampilan, Halaman & akses, AI & pekerja, Integrasi, dan Akun. Pilihan tampilan/halaman awal disimpan di perangkat; aturan pekerja disimpan di server lewat tombol Simpan. Pengaturan publik memakai draf penerbitan dan perlu ditayangkan secara eksplisit. Integrasi yang membutuhkan host/secrets tetap menunjuk panduan konfigurasi, bukan berpura-pura sudah aktif.
 
 Baseline Yanmar dan workspace terkini memakai geometri R06 yang sama; perbedaan UI/runtime tidak boleh dilabeli model baru. Dua versi yang sama tidak ditampilkan sebagai perubahan. Hatlapa ditandai belum lengkap tanpa preview rekaan. Build lokal kotor tidak mengaktifkan handoff versi tersebut; baseline yang terikat commit tetap tersedia. [Panduan Artefak](../../agensi/artefak/README.md) menjelaskan penambahan kandidat dan pemeriksaan hash. Preview mengikuti middleware Alur; sumber GitHub publik sesuai keputusan pemilik.
 
-## Bukti pemeriksaan implementasi
+## Pemeriksaan navigasi terbaru
+
+[Laporan Mesin dan Pengaturan](qa/navigation-settings/README.md) mencatat pengujian fungsi, persistensi draf, URL lama, dan batas verifikasi visual perubahan terbaru.
+
+## Bukti pemeriksaan implementasi sebelumnya
+
+Bukti berikut merekam versi sebelum penyederhanaan navigasi; bukan bukti visual untuk menu Mesin/Pengaturan terbaru.
 
 [Bukti terkurasi](qa/refactor/README.md): editor desktop, HP/mendatar, Artefak dan template terang/teknis, dengan laporan browser. Suite umum lulus lima viewport 1440×1000, 1280×800, 390×844, 360×800 dan 844×390. Sesudah perbaikan tumpang tindih header Artefak, 1280/390/844 diuji ulang. Formulir produksi langsung dan revisi katalog kemudian diuji ulang pada 1280/390 dengan snapshot v2. Tidak ada galat JavaScript pada laporan tersebut.
 

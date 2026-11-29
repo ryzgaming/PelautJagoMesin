@@ -1072,7 +1072,318 @@
 }
 
 /* The draft mirrors the original Engineering. Reimagined. public layout. */
-.publisher-public-preview{--preview-bg:#090b0e;--preview-panel:#11151a;--preview-text:#f3f4f5;--preview-muted:#969ba3;--preview-line:#292e35;padding:0 20px 24px}
-.publisher-public-preview.light{--preview-bg:#f5f6f8;--preview-panel:#fff;--preview-text:#171b22;--preview-muted:#5a626f;--preview-line:#d8dce2}
-.publisher-preview-brand{display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--preview-line);padding:24px 0;min-width:0}.publisher-preview-brand strong{font-size:1.15rem;letter-spacing:-.04em;overflow-wrap:anywhere}.publisher-preview-brand small{margin-left:auto;white-space:nowrap;font-size:.7rem;color:var(--preview-muted)}.publisher-preview-brand .publisher-preview-logo{width:32px;height:32px;flex-shrink:0;border-radius:10px;font-size:1.1rem;margin:0}
-.publisher-preview-hero{padding-top:48px}.publisher-preview-eyebrow{font-size:.65rem!important;letter-spacing:.14em;line-height:1.7;color:var(--page-accent)!important;margin-bottom:24px!important}.publisher-studio .publisher-preview-hero h2{font-size:clamp(2rem,3vw,2.65rem);letter-spacing:-.06em;line-height:1.05;color:var(--preview-text)!important}.publisher-preview-hero h2 span{color:var(--page-accent)}.publisher-preview-bio{font-size:1rem!important;line-height:1.8!important;margin:26px 0!important;color:var(--preview-muted);white-space:pre-line;overflow-wrap:anywhere}.publisher-preview-actions{display:flex;align-items:flex-start;flex-direction:column;gap:20px;font-size:.875rem}.publisher-preview-actions .publisher-preview-button{padding:16px 22px;font-size:.875rem;margin:0}.publisher-preview-audience{font-size:.75rem!important;color:var(--preview-muted);margin:36px 0!important}.publisher-preview-feature>div{display:flex;justify-content:space-between;gap:12px;font-size:.7rem;letter-spacing:.1em;color:var(--preview-muted)}.publisher-preview-feature img{width:100%;height:200px;object-fit:contain}.publisher-preview-feature>svg{width:100%;height:120px;padding:40px;color:var(--preview-muted)}.publisher-preview-social{justify-content:flex-start}.publisher-preview-experience,.publisher-preview-collection{padding:36px 0 16px;border-top:1px solid var(--preview-line);margin-top:32px}.publisher-public-preview h3{font-size:1.65rem;line-height:1.15;letter-spacing:-.04em;color:var(--preview-text)}.publisher-preview-experience>p:last-child{font-size:.875rem;line-height:1.7;color:var(--preview-muted);margin-top:20px}.publisher-preview-cards{margin-top:24px;gap:20px}.publisher-preview-card.machine{display:block;padding:0;overflow:hidden}.publisher-preview-card.machine>img{width:100%;height:170px;object-fit:cover}.publisher-preview-card.machine>div{padding:18px}.publisher-preview-card strong{font-size:1rem}.publisher-preview-card p{font-size:.875rem}.publisher-public-preview [hidden]{display:none!important}
+.publisher-public-preview {
+  --preview-bg: #090b0e;
+  --preview-panel: #11151a;
+  --preview-text: #f3f4f5;
+  --preview-muted: #969ba3;
+  --preview-line: #292e35;
+  padding: 0 20px 24px;
+}
+.publisher-public-preview.light {
+  --preview-bg: #f5f6f8;
+  --preview-panel: #fff;
+  --preview-text: #171b22;
+  --preview-muted: #5a626f;
+  --preview-line: #d8dce2;
+}
+.publisher-preview-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border-bottom: 1px solid var(--preview-line);
+  padding: 24px 0;
+  min-width: 0;
+}
+.publisher-preview-brand strong {
+  font-size: 1.15rem;
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+}
+.publisher-preview-brand small {
+  margin-left: auto;
+  white-space: nowrap;
+  font-size: 0.7rem;
+  color: var(--preview-muted);
+}
+.publisher-preview-brand .publisher-preview-logo {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  margin: 0;
+}
+.publisher-preview-hero {
+  padding-top: 48px;
+}
+.publisher-preview-eyebrow {
+  font-size: 0.65rem !important;
+  letter-spacing: 0.14em;
+  line-height: 1.7;
+  color: var(--page-accent) !important;
+  margin-bottom: 24px !important;
+}
+.publisher-studio .publisher-preview-hero h2 {
+  font-size: clamp(2rem, 3vw, 2.65rem);
+  letter-spacing: -0.06em;
+  line-height: 1.05;
+  color: var(--preview-text) !important;
+}
+.publisher-preview-hero h2 span {
+  color: var(--page-accent);
+}
+.publisher-preview-bio {
+  font-size: 1rem !important;
+  line-height: 1.8 !important;
+  margin: 26px 0 !important;
+  color: var(--preview-muted);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.publisher-preview-actions {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 20px;
+  font-size: 0.875rem;
+}
+.publisher-preview-actions .publisher-preview-button {
+  padding: 16px 22px;
+  font-size: 0.875rem;
+  margin: 0;
+}
+.publisher-preview-audience {
+  font-size: 0.75rem !important;
+  color: var(--preview-muted);
+  margin: 36px 0 !important;
+}
+.publisher-preview-feature > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--preview-muted);
+}
+.publisher-preview-feature img {
+  width: 100%;
+  height: 200px;
+  object-fit: contain;
+}
+.publisher-preview-feature > svg {
+  width: 100%;
+  height: 120px;
+  padding: 40px;
+  color: var(--preview-muted);
+}
+.publisher-preview-social {
+  justify-content: flex-start;
+}
+.publisher-preview-experience,
+.publisher-preview-collection {
+  padding: 36px 0 16px;
+  border-top: 1px solid var(--preview-line);
+  margin-top: 32px;
+}
+.publisher-public-preview h3 {
+  font-size: 1.65rem;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  color: var(--preview-text);
+}
+.publisher-preview-experience > p:last-child {
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--preview-muted);
+  margin-top: 20px;
+}
+.publisher-preview-cards {
+  margin-top: 24px;
+  gap: 20px;
+}
+.publisher-preview-card.machine {
+  display: block;
+  padding: 0;
+  overflow: hidden;
+}
+.publisher-preview-card.machine > img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+}
+.publisher-preview-card.machine > div {
+  padding: 18px;
+}
+.publisher-preview-card strong {
+  font-size: 1rem;
+}
+.publisher-preview-card p {
+  font-size: 0.875rem;
+}
+.publisher-public-preview [hidden] {
+  display: none !important;
+}
+
+/* A single library combines registered catalog models, source versions and jobs. */
+.publisher-studio .publisher-layout.sales {
+  grid-template-columns: 1fr;
+}
+.publisher-studio .machine-library-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.publisher-studio .machine-library-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 230px;
+  padding: 12px 15px;
+  border: 1px solid var(--pub-border);
+  border-radius: 12px;
+  background: var(--pub-panel);
+}
+.publisher-studio .machine-library-search input {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--pub-text);
+  outline: none;
+  padding: 0;
+}
+.publisher-studio .machine-library-layout {
+  display: grid;
+  grid-template-columns: minmax(230px, 290px) minmax(0, 1fr);
+  gap: 26px;
+}
+.publisher-studio .machine-library-list {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  min-width: 0;
+}
+.publisher-studio .machine-library-item {
+  display: flex;
+  gap: 13px;
+  align-items: flex-start;
+  padding: 16px;
+  border: 1px solid var(--pub-border);
+  border-radius: 12px;
+  background: var(--pub-panel);
+  color: var(--pub-text);
+  text-align: left;
+  min-width: 0;
+}
+.publisher-studio .machine-library-item[aria-pressed="true"] {
+  border-color: var(--pub-accent);
+  background: color-mix(in srgb, var(--pub-accent) 8%, var(--pub-panel));
+}
+.publisher-studio .machine-library-item svg {
+  flex: none;
+  margin-top: 2px;
+}
+.publisher-studio .machine-library-item span {
+  min-width: 0;
+}
+.publisher-studio .machine-library-item strong {
+  display: block;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.publisher-studio .machine-library-item small {
+  display: block;
+  color: var(--pub-muted);
+  font-size: 14px;
+  line-height: 1.5;
+  margin-top: 6px;
+}
+.publisher-studio .machine-library-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+  height: auto;
+  max-height: none;
+  padding: 0;
+  background: none;
+  border: 0;
+  overflow: visible;
+}
+.publisher-studio .machine-library-heading h2 {
+  font-size: 24px;
+}
+.publisher-studio .machine-library-heading p:last-child {
+  font-size: 16px;
+  color: var(--pub-muted);
+  margin-top: 10px;
+}
+.publisher-studio .machine-library-detail {
+  min-width: 0;
+}
+.publisher-studio .machine-library-detail .publisher-tabs {
+  gap: 20px;
+}
+.publisher-studio .machine-library-detail .publisher-card > .publisher-button {
+  margin-top: 18px;
+}
+.publisher-studio .machine-library-detail .artifact-tabs {
+  flex-wrap: wrap;
+}
+.publisher-studio .machine-library-detail .artifact-session-results {
+  margin-top: 12px;
+}
+@media (max-width: 1000px) {
+  .publisher-studio .machine-library-layout {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 18px;
+  }
+  .publisher-studio .machine-library-heading {
+    flex-direction: column;
+  }
+  .publisher-studio .machine-library-detail .artifact-link-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 720px) {
+  .publisher-studio .machine-library-layout {
+    grid-template-columns: 1fr;
+  }
+  .publisher-studio .machine-library-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-height: 320px;
+    overflow: auto;
+  }
+  .publisher-studio .machine-library-item {
+    padding: 12px;
+    gap: 9px;
+  }
+  .publisher-studio .machine-library-item svg {
+    display: none;
+  }
+  .publisher-studio .machine-library-detail .publisher-tabs {
+    gap: 15px;
+  }
+  .publisher-studio .machine-library-toolbar {
+    gap: 10px;
+  }
+  .publisher-studio .machine-library-toolbar .publisher-button {
+    font-size: 14px;
+  }
+}
+
+.publisher-studio .machine-library-detail .artifact-workspace {
+  font-size: 16px;
+}
+.publisher-studio .machine-library-detail .artifact-workspace p,
+.publisher-studio .machine-library-detail .publisher-note {
+  font-size: 16px;
+}
+.publisher-studio .machine-library-detail .artifact-workspace button,
+.publisher-studio .machine-library-detail .artifact-workspace label,
+.publisher-studio .machine-library-detail .artifact-inline-note {
+  font-size: 14px;
+}

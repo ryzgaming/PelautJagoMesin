@@ -33,6 +33,7 @@ import {
 } from "lucide-react";
 import { api, ApiError } from "../../api";
 import PublisherPreview from "./PublisherPreview";
+import UnifiedMachineLibrary from "./UnifiedMachineLibrary";
 import {
   cloneDocument,
   documentError,
@@ -52,7 +53,7 @@ import {
 } from "./publisher";
 import "./publisher.css";
 
-type Tab = "content" | "appearance" | "profile" | "machines";
+type Tab = "content" | "appearance" | "profile";
 type Modal =
   | { kind: "add" }
   | { kind: "choose-machine" }
@@ -66,7 +67,11 @@ type Props = {
   signed: boolean;
   authReady?: boolean;
   active?: boolean;
-  section?: "halaman" | "penjualan";
+  section?: "halaman" | "penjualan" | "mesin";
+  onOpenMachines?: (productId?: string) => void;
+  requestedMachine?: { id: string; key: number };
+  onOpenWorkflow?: () => void;
+  requestedTab?: { tab: "profile" | "appearance"; key: number };
   onLogin: () => void;
   onAuthExpired: () => void;
   onOpenArtifacts?: () => void;
@@ -75,13 +80,11 @@ const labels: Record<Tab, string> = {
   content: "Konten",
   appearance: "Tampilan",
   profile: "Profil",
-  machines: "Mesin",
 };
 const tabIcons = {
   content: LayoutGrid,
   appearance: Palette,
   profile: UserRound,
-  machines: Box,
 };
 const statusLabel: Record<string, string> = {
   paid: "Dibayar",
@@ -519,6 +522,10 @@ export default function PublisherStudio({
   onLogin,
   onAuthExpired,
   onOpenArtifacts,
+  onOpenMachines,
+  onOpenWorkflow,
+  requestedTab,
+  requestedMachine,
 }: Props) {
   const [view, setView] = useState<PublisherEnvelope | null>(null),
     [document, setDocument] = useState<PublisherDocument | null>(null),
@@ -530,6 +537,13 @@ export default function PublisherStudio({
     [tab, setTab] = useState<Tab>("content"),
     [modal, setModal] = useState<Modal | null>(null),
     [dragged, setDragged] = useState<string | null>(null);
+  useEffect(() => {
+    if (requestedTab) setTab(requestedTab.tab);
+  }, [requestedTab?.key]);
+  const [machineVisited, setMachineVisited] = useState(section === "mesin");
+  useEffect(() => {
+    if (section === "mesin") setMachineVisited(true);
+  }, [section]);
   const epoch = useRef(0),
     readController = useRef<AbortController | null>(null),
     lock = useRef(false),
@@ -724,7 +738,7 @@ export default function PublisherStudio({
       setView(result);
       setDocument(cloneDocument(result.draft));
       setModal(null);
-      setTab("machines");
+
       setConflict(false);
       setNotice(
         "Model terdaftar sebagai kartu draf tersembunyi. Atur kartu sebelum menayangkannya.",
@@ -877,7 +891,11 @@ export default function PublisherStudio({
           <button
             type="button"
             className="publisher-row-copy"
-            onClick={() => edit(card)}
+            onClick={() =>
+              card.type === "machine" && onOpenMachines
+                ? onOpenMachines(card.productId)
+                : edit(card)
+            }
             disabled={busy}
           >
             <strong>{card.title}</strong>
@@ -892,22 +910,34 @@ export default function PublisherStudio({
               · {card.visible ? "Ditampilkan pada draf" : "Disembunyikan"}
             </small>
           </button>
-          <button
-            type="button"
-            className="publisher-switch"
-            role="switch"
-            aria-checked={card.visible}
-            aria-label={"Tampilkan " + card.title}
-            onClick={() => toggle(card)}
-            disabled={busy}
-          >
-            <span />
-          </button>
+          {card.type === "machine" && onOpenMachines ? (
+            <span className="publisher-badge">
+              {card.visible ? "Tampil" : "Tersembunyi"}
+            </span>
+          ) : (
+            <>
+              <button
+                type="button"
+                className="publisher-switch"
+                role="switch"
+                aria-checked={card.visible}
+                aria-label={"Tampilkan " + card.title}
+                onClick={() => toggle(card)}
+                disabled={busy}
+              >
+                <span />
+              </button>
+            </>
+          )}
           <button
             type="button"
             className="publisher-icon-button"
             aria-label={"Atur " + card.title}
-            onClick={() => edit(card)}
+            onClick={() =>
+              card.type === "machine" && onOpenMachines
+                ? onOpenMachines(card.productId)
+                : edit(card)
+            }
             disabled={busy}
           >
             <Pencil size={17} />
@@ -952,7 +982,11 @@ export default function PublisherStudio({
         <div>
           <p className="publisher-eyebrow">ALUR / ORANGMESIN</p>
           <h2>
-            {section === "penjualan" ? "Penjualan" : "Kelola halaman publik"}
+            {section === "penjualan"
+              ? "Penjualan"
+              : section === "mesin"
+                ? "Semua mesin"
+                : "Kelola halaman publik"}
           </h2>
           <p>
             {dirty
@@ -1046,7 +1080,7 @@ export default function PublisherStudio({
       ) : document && view ? (
         <div
           className={
-            "publisher-layout" + (section === "penjualan" ? " sales" : "")
+            "publisher-layout" + (section !== "halaman" ? " sales" : "")
           }
         >
           <main className="publisher-main">
@@ -1054,20 +1088,47 @@ export default function PublisherStudio({
               <p className="publisher-eyebrow">
                 {section === "penjualan"
                   ? "AKSES & TRANSAKSI"
-                  : "RUANG MILIK ANDA"}
+                  : section === "mesin"
+                    ? "KOLEKSI & PRODUKSI"
+                    : "RUANG MILIK ANDA"}
               </p>
               <h1>
                 {section === "penjualan"
                   ? "Penjualan dalam satu tempat."
-                  : "Satu halaman. Semua mesin."}
+                  : section === "mesin"
+                    ? "Semua mesin. Satu tempat."
+                    : "Satu halaman. Semua mesin."}
               </h1>
               <p>
                 {section === "penjualan"
                   ? "Riwayat pembayaran yang tercatat pada layanan. Akses pembeli mengikuti status pembayaran yang terverifikasi."
-                  : "Susun koleksi, atur akses, dan tentukan apa yang dilihat pengunjung."}
+                  : section === "mesin"
+                    ? "Kelola mesin terdaftar, model dalam pengerjaan, versi sumber, dan akses publik dari daftar yang sama."
+                    : "Susun koleksi, atur akses, dan tentukan apa yang dilihat pengunjung."}
               </p>
             </div>
-            {section === "penjualan" ? (
+            <div hidden={section !== "mesin"}>
+              {section === "mesin" || machineVisited ? (
+                <UnifiedMachineLibrary
+                  active={active && section === "mesin"}
+                  document={document}
+                  products={products}
+                  candidates={view.candidates || []}
+                  busy={busy}
+                  signed={signed}
+                  authReady={authReady}
+                  onLogin={onLogin}
+                  onEdit={(card) => edit(card)}
+                  onAdd={newMachine}
+                  onRegister={(candidate) =>
+                    setModal({ kind: "register", candidate })
+                  }
+                  onOpenWorkflow={onOpenWorkflow}
+                  requestedMachine={requestedMachine}
+                />
+              ) : null}
+            </div>
+            {section === "mesin" ? null : section === "penjualan" ? (
               <>
                 <section className="publisher-card">
                   <div className="publisher-section-head">
@@ -1171,15 +1232,11 @@ export default function PublisherStudio({
                     );
                   })}
                 </div>
-                {(tab === "content" || tab === "machines") && (
+                {tab === "content" && (
                   <>
                     <div className="publisher-section-head">
                       <div>
-                        <h2>
-                          {tab === "machines"
-                            ? "Koleksi mesin"
-                            : "Konten halaman"}
-                        </h2>
+                        <h2>Konten halaman</h2>
                         <p>
                           {document.items.filter((item) => item.visible).length}{" "}
                           kartu ditampilkan ·{" "}
@@ -1197,116 +1254,36 @@ export default function PublisherStudio({
                         <Eye size={16} />
                         Pratinjau
                       </button>
-                      <span className="publisher-badge publisher-status-secondary">
-                        DRAF
-                      </span>
                     </div>
-                    {renderedRows(
-                      document.items.filter(
-                        (item) => tab === "content" || item.type === "machine",
-                      ),
-                    )}
-                    {!document.items.filter(
-                      (item) => tab === "content" || item.type === "machine",
-                    ).length && (
-                      <div className="publisher-empty">
-                        <Box size={32} />
-                        <p>
-                          Belum ada{" "}
-                          {tab === "machines" ? "kartu mesin" : "konten"}.
-                          Tambahkan dari tombol di bawah.
-                        </p>
-                      </div>
+                    {renderedRows(document.items)}
+                    {!document.items.length && (
+                      <p className="publisher-note">
+                        Belum ada konten. Tambahkan tautan atau kartu mesin.
+                      </p>
                     )}
                     <button
-                      type="button"
                       className="publisher-add"
                       disabled={busy || document.items.length >= 100}
-                      onClick={() =>
-                        setModal({
-                          kind: tab === "machines" ? "choose-machine" : "add",
-                        })
-                      }
+                      onClick={() => setModal({ kind: "add" })}
                     >
                       <Plus size={18} />
-                      {tab === "machines"
-                        ? "Tambahkan mesin terdaftar"
-                        : "Tambah konten"}
+                      Tambah konten
                     </button>
                     <p className="publisher-note">
                       <GripVertical size={17} />
                       Geser kartu atau gunakan tombol naik/turun untuk mengubah
                       urutan.
                     </p>
-                    {tab === "machines" && (
-                      <p className="publisher-note">
-                        <Info size={17} />
-                        <span>
-                          Kartu hanya memakai model yang sudah terdaftar dan
-                          memiliki sumber.{" "}
-                          {onOpenArtifacts && (
-                            <button
-                              className="publisher-button ghost"
-                              onClick={onOpenArtifacts}
-                              style={{ marginTop: 10 }}
-                            >
-                              Buka Artefak untuk review
-                            </button>
-                          )}
-                        </span>
-                      </p>
+                    {(onOpenMachines || onOpenArtifacts) && (
+                      <button
+                        className="publisher-button ghost"
+                        onClick={() => (onOpenMachines || onOpenArtifacts)?.()}
+                      >
+                        <Box size={17} />
+                        Kelola semua mesin dan versi
+                      </button>
                     )}
                   </>
-                )}
-                {tab === "machines" && !!view.candidates?.length && (
-                  <section className="publisher-card publisher-candidates">
-                    <div className="publisher-section-head">
-                      <div>
-                        <h2>Model dari Artefak</h2>
-                        <p>
-                          Versi terkunci yang memerlukan persetujuan pemilik.
-                        </p>
-                      </div>
-                    </div>
-                    <div className="publisher-stack">
-                      {view.candidates.map((candidate) => (
-                        <article
-                          className="publisher-candidate"
-                          key={candidate.id}
-                        >
-                          <div>
-                            <strong>{candidate.title}</strong>
-                            <small>
-                              {candidate.versionId} ·{" "}
-                              {candidate.commit.slice(0, 7)}
-                            </small>
-                            <a
-                              href={candidate.sourceUrl}
-                              target="_blank"
-                              rel="noreferrer"
-                            >
-                              Lihat sumber <ExternalLink size={13} />
-                            </a>
-                          </div>
-                          <button
-                            className="publisher-button"
-                            disabled={busy || candidate.registered}
-                            onClick={() =>
-                              setModal({ kind: "register", candidate })
-                            }
-                          >
-                            {candidate.registered
-                              ? "Sudah terdaftar"
-                              : "Review & daftarkan"}
-                          </button>
-                        </article>
-                      ))}
-                    </div>
-                    <p className="publisher-info">
-                      Model tidak terdaftar atau ditayangkan otomatis.
-                      Pendaftaran mengikuti versi yang Anda setujui.
-                    </p>
-                  </section>
                 )}
                 {tab === "appearance" && (
                   <div className="publisher-stack">
@@ -1488,7 +1465,7 @@ export default function PublisherStudio({
               </>
             )}
           </main>
-          {section !== "penjualan" && (
+          {section === "halaman" && (
             <aside className="publisher-preview-rail">
               <div className="publisher-preview-sticky">
                 <div className="publisher-preview-label">
@@ -1548,7 +1525,12 @@ export default function PublisherStudio({
             <div className="publisher-modal-body publisher-type-list">
               <button
                 className="publisher-type-option"
-                onClick={() => setModal({ kind: "choose-machine" })}
+                onClick={() => {
+                  if (onOpenMachines) {
+                    close();
+                    onOpenMachines();
+                  } else setModal({ kind: "choose-machine" });
+                }}
               >
                 <Box size={25} />
                 <span>
@@ -1606,15 +1588,15 @@ export default function PublisherStudio({
                     Semua mesin terdaftar sudah memiliki kartu. Model berikutnya
                     dimulai dari Artefak dan proses review.
                   </p>
-                  {onOpenArtifacts && (
+                  {(onOpenMachines || onOpenArtifacts) && (
                     <button
                       className="publisher-button"
                       onClick={() => {
                         close();
-                        onOpenArtifacts();
+                        (onOpenMachines || onOpenArtifacts)?.();
                       }}
                     >
-                      Buka Artefak
+                      Buka semua mesin
                     </button>
                   )}
                 </div>

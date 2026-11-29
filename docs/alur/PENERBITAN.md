@@ -22,7 +22,7 @@ Jika dua sesi menyunting bersamaan, server menolak revisi yang sudah kedaluwarsa
 
 ## Dari artefak ke halaman publik
 
-1. Produksi/revisi dan review berlangsung melalui Workflow dan Artefak. Sumber, versi, bahan model dan QA tersimpan di GitHub.
+1. Produksi/revisi dan review berlangsung melalui Workflow dan halaman Mesin. Sumber, versi, bahan model dan QA tersimpan di GitHub.
 2. Kandidat yang dapat didaftarkan harus menunjuk commit penuh yang tetap, model/runtime/UI yang dapat dimuat, serta manifest integritas hasil build. Nama branch bergerak bukan versi katalog yang tetap.
 3. Di tab **Mesin**, pemilik memeriksa versi tersebut lalu menyatakan sudah mereview. **Daftarkan sebagai draf** hanya membuat produk nonaktif dan kartu tersembunyi.
 4. Pemilik mengatur akses, harga, template, dan visibilitas, lalu menayangkan draf secara terpisah.

@@ -10,7 +10,8 @@
     "deploy:pages": "wrangler pages deploy dist --project-name pelautjagomesin",
     "predeploy:pages": "npm run build",
     "check:repo": "node scripts/check-repository.mjs",
-    "test:publisher-dom": "node tests/browser/publisher-dom.cjs"
+    "test:publisher-dom": "node tests/browser/publisher-dom.cjs",
+    "test:alur-navigation-dom": "node tests/browser/alur-navigation-dom.cjs"
   },
   "devDependencies": {
     "@electric-sql/pglite": "0.3.14",

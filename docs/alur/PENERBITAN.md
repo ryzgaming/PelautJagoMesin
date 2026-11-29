@@ -1,6 +1,6 @@
 # Mengelola halaman OrangMesin
 
-OrangMesin adalah halaman publik berisi profil dan kartu, dengan konsep seperti Linktree. Alur adalah ruang admin: mengatur halaman, penjualan, workflow, tim, dan artefak. Model, runtime, template workspace, serta bahan produksinya tetap terpisah di repo.
+Halaman publik OrangMesin kembali memakai desain awal “Engineering. Reimagined.” (30 November 2026). Pengelolaan profil, urutan koleksi, kartu dan akses tetap memakai konsep seperti Linktree. Pratinjau draf mengikuti desain halaman tersebut; model 3D ditampilkan sebagai gambar di pratinjau agar editor tetap ringan. Hero publik hanya memuat Shinko 3D jika mesin itu sedang terlihat dan gratis; mesin berbayar memakai pratinjau gambar serta tombol akses. Alur adalah ruang admin: mengatur halaman, penjualan, workflow, tim, dan artefak. Model, runtime, template workspace, serta bahan produksinya tetap terpisah di repo.
 
 ## Mengubah halaman
 

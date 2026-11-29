@@ -34,7 +34,7 @@ test('Each machine opens its own product and template; accent uses contrasting i
 });
 test('Homepage consumes published data without rendering the legacy fallback catalog',async()=>{
  const html=await readFile('dist/index.html','utf8'),source=await readFile('dist/assets/publisher-public.js','utf8');
- assert(html.includes('id="published-items"'));assert(!html.includes('id="products"'));assert(!html.includes('hero-model'));
+ assert(html.includes('id="published-items"'));assert(!html.includes('id="products"'));assert(html.includes('Engineering.'));assert(html.includes('Reimagined.'));assert(!/<iframe[^>]+src=/.test(html));
  assert(source.includes("API_BASE+'site'"));assert(!source.includes('fallbackProducts'));assert(source.includes('readPublishedSite'));
  assert(html.includes('id="account-dialog"')&&html.includes('id="purchase-dialog"'));
 });

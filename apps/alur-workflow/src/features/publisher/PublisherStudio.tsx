@@ -958,7 +958,9 @@ export default function PublisherStudio({
             {dirty
               ? "Perubahan belum disimpan"
               : view
-                ? "Draf tersimpan di server"
+                ? view.publishedRevision < view.revision
+                  ? "Draf tersimpan · belum ditayangkan"
+                  : "Perubahan sudah ditayangkan"
                 : "Memuat pengaturan…"}
             {view && (
               <span className="publisher-status-secondary">

@@ -23,6 +23,7 @@ export const uuid=(v:unknown)=>typeof v==='string'&&/^[a-f\d]{8}-[a-f\d]{4}-[a-f
 export function validMutation(v:unknown):v is Record<string,unknown>{
  if(!object(v)||!Number.isSafeInteger(v.expectedRevision)||(v.expectedRevision as number)<1||!uuid(v.requestId))return false;
  if(v.action==='save')return keys(v,['action','expectedRevision','requestId','document'])&&validDocument(v.document);
+ if(v.action==='trash'||v.action==='restore')return keys(v,['action','expectedRevision','requestId','machineId'])&&typeof v.machineId==='string'&&v.machineId.length>=1&&v.machineId.length<=1000&&!/[\u0000-\u001f\u007f]/.test(v.machineId);
  if(v.action==='publish')return keys(v,['action','expectedRevision','requestId']);
  return v.action==='register'&&keys(v,['action','expectedRevision','requestId','candidateId','versionId','reviewed'])&&v.reviewed===true&&typeof v.candidateId==='string'&&typeof v.versionId==='string';
 }

@@ -63,6 +63,14 @@ export type PublisherCandidate = {
   sourceReady: boolean;
   sourceUrl: string;
 };
+export type PublisherArchivedMachine = {
+  machineId: string;
+  title: string;
+  archivedAt: string;
+  productIds: string[];
+  artifactIds: string[];
+  sessionKeys: string[];
+};
 export type PublisherEnvelope = {
   revision: number;
   publishedRevision: number;
@@ -72,6 +80,7 @@ export type PublisherEnvelope = {
   products: PublisherProduct[];
   orders: PublisherOrder[];
   candidates?: PublisherCandidate[];
+  archivedMachines?: PublisherArchivedMachine[];
   checkoutEnabled?: boolean;
 };
 export const pageThemes = [
@@ -294,5 +303,12 @@ export function readPublisherEnvelope(value: unknown): PublisherEnvelope {
       )
         return fail();
   }
-  return v;
+  if (v.archivedMachines !== undefined) {
+    if (!Array.isArray(v.archivedMachines)) return fail();
+    for (const archive of v.archivedMachines) {
+      if (!obj(archive) || !strings(archive, ["machineId", "title", "archivedAt"]) || !archive.machineId || archive.machineId.length > 1000 ||
+          ![archive.productIds, archive.artifactIds, archive.sessionKeys].every(list => Array.isArray(list) && list.every(id => typeof id === "string"))) return fail();
+    }
+  }
+  return {...v, archivedMachines: v.archivedMachines || []};
 }

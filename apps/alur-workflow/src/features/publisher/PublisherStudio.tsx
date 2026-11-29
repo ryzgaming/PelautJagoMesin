@@ -62,7 +62,8 @@ type Modal =
   | { kind: "publish" }
   | { kind: "reload" }
   | { kind: "preview" }
-  | { kind: "register"; candidate: PublisherCandidate };
+  | { kind: "register"; candidate: PublisherCandidate; addToPage?: boolean }
+  | { kind: "trash" | "restore"; machineId: string; title: string };
 type Props = {
   signed: boolean;
   authReady?: boolean;
@@ -389,7 +390,7 @@ function CardEditor({
             disabled={busy}
           >
             <Trash2 size={16} />
-            Hapus kartu
+            Hapus dari halaman
           </button>
         ) : (
           <span />
@@ -708,7 +709,7 @@ export default function PublisherStudio({
       if (alive.current) setBusy(false);
     }
   }
-  async function registerCandidate(candidate: PublisherCandidate) {
+  async function registerCandidate(candidate: PublisherCandidate, addToPage = false) {
     if (lock.current || !view || dirty || !candidate.sourceReady) return;
     lock.current = true;
     setBusy(true);
@@ -737,12 +738,34 @@ export default function PublisherStudio({
       pending.current = null;
       setView(result);
       setDocument(cloneDocument(result.draft));
-      setModal(null);
+      const addedCard = result.draft.items.find((item): item is MachineCard => item.type === "machine" && item.productId === candidate.productId);
+      setModal(addToPage && addedCard ? {kind:"edit",card:{...addedCard,visible:true},fresh:false} : null);
 
       setConflict(false);
       setNotice(
         "Model terdaftar sebagai kartu draf tersembunyi. Atur kartu sebelum menayangkannya.",
       );
+    } catch (e) {
+      if (alive.current && generation === epoch.current) setError(fail(e));
+    } finally {
+      lock.current = false;
+      if (alive.current) setBusy(false);
+    }
+  }
+  async function archiveMachine(action: "trash" | "restore", machineId: string) {
+    if (lock.current || !view || dirty) return;
+    lock.current = true;
+    setBusy(true); setError(""); setNotice("");
+    const generation = epoch.current;
+    try {
+      const result = readPublisherEnvelope(await api("publisher", {
+        action, machineId, expectedRevision: view.revision,
+        requestId: requestId(action + ":" + view.revision + ":" + machineId),
+      }));
+      if (!alive.current || generation !== epoch.current) return;
+      pending.current = null;
+      setView(result); setDocument(cloneDocument(result.draft)); setModal(null); setConflict(false);
+      setNotice(action === "trash" ? "Mesin dipindahkan ke Sampah. Sumber dan data pekerjaan tetap tersimpan." : "Mesin dipulihkan. Kartu halaman tetap tersembunyi sampai Anda menambahkannya kembali.");
     } catch (e) {
       if (alive.current && generation === epoch.current) setError(fail(e));
     } finally {
@@ -815,14 +838,16 @@ export default function PublisherStudio({
       true,
     );
   }
-  function newMachine(product: PublisherProduct) {
+  function newMachine(product: PublisherProduct, addToPage = false) {
+    const existing = document?.items.find((item): item is MachineCard => item.type === "machine" && item.productId === product.id);
+    if (existing) { edit({...existing,visible:addToPage && product.sourceReady ? true : existing.visible}); return; }
     edit(
       {
         id: crypto.randomUUID(),
         type: "machine",
         title: product.title,
         description: product.description || "",
-        visible: false,
+        visible: addToPage && product.sourceReady,
         productId: product.id,
         access: product.is_free ? "free" : "paid",
         priceIdr: product.is_free ? 0 : product.price_idr || 1,
@@ -833,6 +858,7 @@ export default function PublisherStudio({
   }
   const unusedProducts = products.filter(
     (p) =>
+      !view?.archivedMachines?.some(machine => machine.productIds.includes(p.id)) &&
       !document?.items.some(
         (item) => item.type === "machine" && item.productId === p.id,
       ),
@@ -1120,8 +1146,12 @@ export default function PublisherStudio({
                   onLogin={onLogin}
                   onEdit={(card) => edit(card)}
                   onAdd={newMachine}
-                  onRegister={(candidate) =>
-                    setModal({ kind: "register", candidate })
+                  onAddToPage={(product) => newMachine(product, true)}
+                  archivedMachines={view.archivedMachines || []}
+                  onTrash={(machineId,title) => setModal({kind:"trash",machineId,title})}
+                  onRestore={(machineId,title) => setModal({kind:"restore",machineId,title})}
+                  onRegister={(candidate,addToPage) =>
+                    setModal({ kind: "register", candidate, addToPage })
                   }
                   onOpenWorkflow={onOpenWorkflow}
                   requestedMachine={requestedMachine}
@@ -1490,7 +1520,7 @@ export default function PublisherStudio({
       {modal && document && view && (
         <ModalFrame
           title={
-            modal.kind === "edit"
+            modal.kind === "trash" ? "Hapus mesin?" : modal.kind === "restore" ? "Pulihkan mesin?" : modal.kind === "edit"
               ? "Pengaturan konten"
               : modal.kind === "add"
                 ? "Tambahkan ke halaman"
@@ -1509,6 +1539,16 @@ export default function PublisherStudio({
           onClose={close}
           busy={busy}
         >
+          {(modal.kind === "trash" || modal.kind === "restore") && <>
+            <div className="publisher-modal-body">
+              <p><strong>{modal.title}</strong></p>
+              <p>{modal.kind === "trash" ? "Pindahkan mesin ke Sampah dan hapus kartunya dari draf halaman. Berkas model, sumber GitHub, pekerjaan, dan akses pembeli tetap tersimpan. Mesin dapat dipulihkan." : "Kembalikan mesin ke daftar Mesin. Kartu halaman dipulihkan dalam keadaan tersembunyi; tidak otomatis ditayangkan."}</p>
+              {modal.kind === "trash" && <p className="publisher-info">Mesin yang masih tayang perlu disembunyikan melalui Publikasi & akses, lalu Tayangkan perubahan terlebih dahulu.</p>}
+              {dirty && <p className="publisher-note">Tutup dialog dan simpan draf terlebih dahulu agar perubahan Anda tidak tertimpa.</p>}
+              {error && <p className="publisher-note" role="alert">{error}</p>}
+            </div>
+            <footer className="publisher-modal-footer"><span/><div><button className="publisher-button ghost" onClick={close} disabled={busy}>Batal</button><button className={"publisher-button " + (modal.kind === "trash" ? "danger" : "primary")} disabled={busy || dirty} onClick={()=>void archiveMachine(modal.kind as "trash" | "restore",modal.machineId)}>{busy ? "Memproses…" : modal.kind === "trash" ? "Pindahkan ke Sampah" : "Pulihkan mesin"}</button></div></footer>
+          </>}
           {modal.kind === "edit" && (
             <CardEditor
               key={modal.card.id}
@@ -1630,7 +1670,7 @@ export default function PublisherStudio({
                       close();
                     }}
                   >
-                    Hapus kartu
+                    Hapus dari halaman
                   </button>
                 </div>
               </footer>
@@ -1752,7 +1792,7 @@ export default function PublisherStudio({
               busy={busy}
               dirty={dirty}
               error={error}
-              onRegister={() => void registerCandidate(modal.candidate)}
+              onRegister={() => void registerCandidate(modal.candidate,modal.addToPage)}
               onClose={close}
             />
           )}

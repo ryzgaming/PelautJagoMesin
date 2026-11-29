@@ -13,7 +13,7 @@ Baca [peta repo](docs/REPOSITORY.md), [agensi aktif](agensi/README.md) dan [daft
 
 ## Standar UI Alur
 
-Pemilik menyetujui desain Studio Produksi pada 29 November 2026: sidebar navy, permukaan terang, aksen teal, kanvas desktop dan Tahapan sebagai tampilan awal HP. Baca [panduan Alur](docs/alur/README.md) sebelum mengubah aplikasinya. Tema ini terpisah dari Studio Gelap pada workspace mesin; model dan runtime tidak boleh ikut diubah untuk pekerjaan UI Alur.
+Arah preview Alur terbaru (29 November 2026): pemilik kurang menyukai versi terang lalu meminta mencoba rekomendasi opsi A — Studio Gelap. Gunakan graphite gelap, aksen violet, navigasi ikon ringkas, kanvas dominan dan panel pengaturan mengambang; HP tetap membuka Tahapan. Ini percobaan desain di preview, belum mengganti situs utama. Baca [panduan Alur](docs/alur/README.md) sebelum mengubah aplikasinya. Tema ini terpisah dari Studio Gelap pada workspace mesin; model dan runtime tidak boleh ikut diubah untuk pekerjaan UI Alur.
 
 ## Standar UI workspace mesin lintas sesi
 

@@ -1,6 +1,8 @@
-# Alur · Studio Produksi
+# Alur · Studio Gelap (preview A)
 
-Pemilik menyetujui [konsep desktop dan HP](design/konsep-disetujui.png) pada 29 November 2026. Alur memakai sidebar navy, permukaan terang, aksen teal, kanvas bertitik dan pengaturan di kanan. Standar ini khusus aplikasi Alur; workspace model tetap memakai Studio Gelap.
+Pada 29 November 2026, pemilik kurang menyukai hasil versi terang dan meminta alternatif. Sesudah ditawarkan A Studio Gelap, B Minimal Monokrom dan C Kontrol Produksi, pemilik meminta mencoba rekomendasi A. Preview aktif memakai graphite gelap, aksen violet, rail ikon, kontrol utama di bilah atas, kanvas dominan dan inspector berbentuk kartu mengambang. Panel tetap mendapat ruang layout sendiri agar tidak menutup kanvas. HP memakai daftar Tahapan dan drawer yang dapat digulir.
+
+[Konsep terang awal](design/konsep-disetujui.png) dipertahankan sebagai sejarah, bukan arahan desain aktif. [Screenshot terang sebelumnya](qa/terang-r01/desktop.png) dan [laporan sebelumnya](qa/terang-r01/browser.json) disimpan terpisah. Perubahan ini khusus UI Alur; model dan runtime mesin tidak berubah. Situs utama belum diganti.
 
 ## Sumber dan perilaku
 
@@ -15,13 +17,13 @@ Pemilik menyetujui [konsep desktop dan HP](design/konsep-disetujui.png) pada 29 
 
 ## Bukti pemeriksaan
 
-[Desktop](qa/desktop.png) · [HP](qa/hp.png) · [HP mendatar](qa/landscape.png) · [Pilihan GPT](qa/gpt.png) · [Beranda HP](qa/beranda.png) · [Hasil otomatis](qa/browser.json).
+[Desktop](qa/gelap-a/desktop.png) · [HP](qa/gelap-a/hp.png) · [HP mendatar](qa/gelap-a/landscape.png) · [Pilihan GPT](qa/gelap-a/gpt.png) · [Beranda HP](qa/gelap-a/beranda.png) · [Hasil otomatis](qa/gelap-a/browser.json).
 
 - 126 tes root dan 95 tes aplikasi lulus, termasuk 4 tes baru urutan tahapan/paralel/siklus/draf terputus.
 - TypeScript, `npm run build`, `npm run check:repo` dan `git diff --check` lulus.
 - Chromium headless melalui Playwright 1.62.1: 1440×1000, 1280×800, 390×844, 360×800 dan 844×390. Kelima kasus lulus tanpa error JavaScript.
 - Pengujian browser memuat aset hasil build melalui fixture request terisolasi, menggunakan sesi tidak masuk. Memeriksa pemilihan/edit langkah, persistensi sesudah reload, Tahapan→Kanvas, zoom/paskan, eksekusi uji lokal, Aktivitas/Hasil, pencarian agen, pilihan GPT dan anggaran, navigasi empat mode lain, dan overflow horizontal.
-- Pemeriksa visual terpisah menilai screenshot dan meminta perbaikan Beranda HP serta lebar tombol. Keduanya diperbaiki dan screenshot akhir diperiksa lagi.
+- Pemeriksaan browser juga memeriksa tombol header tetap di viewport, inspector tidak menindih kanvas, serta toolbar dan kontrol zoom tidak bertumpuk. Screenshot versi gelap diperiksa setelah build.
 - Ini emulasi viewport, bukan pengujian HP fisik. Login admin langsung, simpan cloud, dan order produksi nyata tidak dijalankan. Preview interaktif lingkungan gagal menyiapkan relay/browser; bukti screenshot berasal dari runner regresi aset, bukan sesi admin produksi.
 
 Untuk mengulang (Playwright dan Chromium harus tersedia):

@@ -78,3 +78,8 @@ Uji adaptasi: 9 tes kontrak toolkit dan 14 tes hosted worker lulus, termasuk pen
 ## ALUR-UI-001 · 29 November 2026 · Studio Produksi profesional
 
 Pemilik menyetujui konsep sidebar navy, antarmuka terang dan aksen teal untuk Alur. [Panduan, konsep, serta bukti desktop/HP](alur/README.md) tersimpan terpisah dari model. Draf pengguna dipertahankan; HP membuka Tahapan, desktop membuka Kanvas, dan Tim Agen/Aktivitas/Hasil memakai data nyata. Tema ini tidak menggantikan Studio Gelap pada workspace mesin. Model/runtime, katalog dan autentikasi admin tetap pada kontrak sebelumnya. Implementasi tersedia di branch `feat/alur-studio-profesional`, dibangun di atas pemisahan repo PR #42.
+
+
+## ALUR-UI-002 · 29 November 2026 · percobaan opsi A Studio Gelap
+
+Pemilik kurang menyukai preview terang ALUR-UI-001. Setelah melihat tiga alternatif, pemilik meminta mencoba rekomendasi A: graphite gelap, aksen violet, rail ikon dan inspector mengambang. Perubahan dilakukan di PR #43/branch preview yang sama. Ini arah percobaan Alur terbaru; tidak berarti katalog/model atau UI simulator ikut berubah. Konsep dan screenshot terang lama disimpan sebagai sejarah di docs/alur, sementara bukti gelap dipisahkan.

@@ -18,13 +18,36 @@ function render(site) {
   document.documentElement.dataset.pageTheme=d.theme;
   document.documentElement.style.setProperty('--public-accent',d.accent);
   document.documentElement.style.setProperty('--public-accent-ink',accentInk(d.accent));
-  document.querySelector('meta[name="theme-color"]').content={dark:'#101510',light:'#f3f6ed',technical:'#101c23'}[d.theme];
-  document.title=d.profile.name+' — OrangMesin';
+  document.querySelector('meta[name="theme-color"]').content={dark:'#090b0e',light:'#f5f6f8',technical:'#101c23'}[d.theme];
+  document.title=d.profile.name+' — Engineering. Reimagined.';
   document.querySelector('#profile-name').textContent=d.profile.name;
   document.querySelector('#profile-bio').textContent=d.profile.bio;
   document.querySelector('#profile-logo').textContent=d.profile.logoText;
   document.querySelector('#profile-logo').style.fontSize=d.profile.logoText.length>3?'1.375rem':'';
   document.querySelector('#profile-social').innerHTML=[['youtube','video','YouTube'],['instagram','instagram','Instagram']].filter(([key])=>d.profile[key]).map(([key,i,label])=>`<a href="${escapeHtml(d.profile[key])}" target="_blank" rel="noopener noreferrer" aria-label="${label}">${icon(i)}${label}</a>`).join('');
+  const featured=d.items.find(item=>item.type==='machine');
+  const visual=document.querySelector('#hero-feature'), frame=document.querySelector('#hero-model');
+  const explore=document.querySelector('#hero-explore'), paid=document.querySelector('#hero-paid');
+  const thumbnail=document.querySelector('#hero-thumbnail');
+  visual.hidden=!featured;explore.hidden=!featured||featured.access==='paid';paid.hidden=!featured||featured.access!=='paid';
+  frame.hidden=true;frame.removeAttribute('src');thumbnail.hidden=true;thumbnail.removeAttribute('src');
+  document.querySelector('.hero').classList.toggle('hero-without-model',!featured);
+  if(featured){
+    const live=featured.productId==='shinko-gj-sim'&&featured.access==='free';
+    const href=workspaceUrl(featured);
+    document.querySelector('#hero-feature-title').textContent=featured.title;
+    explore.href=href;document.querySelector('#hero-full').href=href;
+    document.querySelector('#hero-full').hidden=featured.access==='paid';
+    paid.onclick=async()=>{paid.disabled=true;try{await openProduct(featured.productId)}finally{paid.disabled=false}};
+    frame.hidden=!live;document.querySelector('.hero-controls').hidden=!live;
+    document.querySelector('.outline-label').textContent=live?'LIVE 3D':'PREVIEW';
+    const caption=document.querySelector('.visual-bottom .eyebrow'),hint=document.querySelector('.visual-bottom p:not(.eyebrow)');
+    caption.removeAttribute('data-i18n');caption.textContent=live?'POMPA SENTRIFUGAL':'WORKSPACE MESIN';
+    if(!live){hint.removeAttribute('data-i18n');hint.textContent='Buka akses untuk menjelajahi mesin.';}
+
+    if(live){frame.src='/shinko-gj-sim?hero=1';frame.title='Model 3D '+featured.title;}
+    else if(previews.has(featured.productId)){thumbnail.src='/foto/'+encodeURIComponent(featured.productId)+'-desktop.png';thumbnail.alt=featured.title;thumbnail.hidden=false;thumbnail.onerror=()=>{thumbnail.hidden=true};}
+  }
   document.querySelector('#collection-count').textContent=d.items.length+' konten';
   document.querySelector('#empty-published').hidden=d.items.length>0;
   list.innerHTML=d.items.map(i=>i.type==='machine'?machineCard(i):linkCard(i)).join('');

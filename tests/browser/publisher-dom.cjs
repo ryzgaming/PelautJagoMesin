@@ -36,6 +36,22 @@ function set(w,node,value){assert(node,'input exists');const prototype=node.tagN
  b.w.HTMLDialogElement.prototype.showModal=function(){this.open=true};b.w.HTMLDialogElement.prototype.close=function(){this.open=false};
  b.w.fetch=async(url)=>{const endpoint=String(url).split('/').at(-1);let data;if(endpoint==='site'){if(siteFail)return new Response('offline',{status:503});data={revision:1,publishedAt:published.publishedAt,document:published.draft}}else if(endpoint==='products')data=published.products;else if(endpoint==='config')data={checkoutEnabled:false};else throw Error('Unexpected request '+url);return new Response(JSON.stringify(data),{headers:{'content-type':'application/json'}})};
  b.w.eval(code);await until(()=>!b.d.querySelector('#published-page').hidden,'public render');assert.deepEqual([...b.d.querySelectorAll('[data-published-item]')].map(x=>x.dataset.publishedItem),['shinko','man']);assert.equal(b.d.querySelector('#profile-name').textContent,published.draft.profile.name);assert.equal(b.d.querySelector('#profile-name img'),null);assert.equal(b.d.querySelector('svg[onload]'),null);assert.equal(b.d.querySelector('a.public-open').getAttribute('href'),'/workspace.html?product=shinko-gj-sim&template=studio-dark');assert.equal(b.d.querySelector('a[href="https://example.com/manual"]'),null);
+ assert.equal(b.d.querySelector('#hero-model').getAttribute('src'),'/shinko-gj-sim?hero=1');assert.match(b.d.querySelector('.hero h1').textContent,/Engineering.*Reimagined/);
  b.d.querySelector('[data-publisher-product="man-l2330h"]').click();await until(()=>b.d.querySelector('#purchase-dialog').open,'purchase dialog');assert(b.d.querySelector('#buy').disabled,'checkout disabled without provider');assert.match(b.d.querySelector('#purchase-content').textContent,/120/);assert.deepEqual(b.errors,[]);b.dom.window.close();console.log('PASS public: published order, hidden exclusion, XSS escaping, explicit machine identity, disabled checkout');
+ // The restored hero must follow publication, including a paid or hidden Shinko.
+ for(const mode of ['paid','hidden','empty']){
+  const x=env(fs.readFileSync(path.join(root,'dist/index.html'),'utf8')),f=fixture();
+  if(mode==='paid'){f.draft.items[0].access='paid';f.draft.items[0].priceIdr=25000;}
+  if(mode==='hidden')f.draft.items[0].visible=false;
+  if(mode==='empty')f.draft.items=[];
+  x.w.fetch=async url=>new Response(JSON.stringify(String(url).endsWith('/site')?{document:f.draft}:String(url).endsWith('/config')?{checkoutEnabled:false}:[]),{headers:{'content-type':'application/json'}});
+  x.w.eval(code);await until(()=>!x.d.querySelector('#published-page').hidden,'hero '+mode);
+  assert(!x.d.querySelector('#hero-model').hasAttribute('src'),'no free model fetch for '+mode);
+  assert(x.d.querySelector('#hero-explore').hidden);
+  assert.equal(x.d.querySelector('#hero-feature').hidden,mode==='empty');
+  if(mode==='hidden')assert.equal(x.d.querySelector('#hero-feature-title').textContent,'MAN');
+  assert.deepEqual(x.errors,[]);x.dom.window.close();
+ }
+ console.log('PASS restored hero: paid/hidden/empty publication never loads free 3D');
  const c=env(fs.readFileSync(path.join(root,'dist/index.html'),'utf8'));c.w.fetch=async url=>new Response(JSON.stringify(String(url).endsWith('/config')?{checkoutEnabled:false}:[]),{status:String(url).endsWith('/site')?503:200,headers:{'content-type':'application/json'}});c.w.eval(code);await until(()=>c.d.querySelector('#reload-published'),'public API failure');assert(c.d.querySelector('#published-page').hidden);assert.equal(c.d.querySelectorAll('[data-published-item]').length,0);assert.deepEqual(c.errors,[]);c.dom.window.close();console.log('PASS public: API outage fails closed without invented fallback collection');
 })().catch(e=>{console.error(e);process.exitCode=1});

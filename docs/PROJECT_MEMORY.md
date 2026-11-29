@@ -83,3 +83,8 @@ Pemilik menyetujui konsep sidebar navy, antarmuka terang dan aksen teal untuk Al
 ## ALUR-UI-002 · 29 November 2026 · percobaan opsi A Studio Gelap
 
 Pemilik kurang menyukai preview terang ALUR-UI-001. Setelah melihat tiga alternatif, pemilik meminta mencoba rekomendasi A: graphite gelap, aksen violet, rail ikon dan inspector mengambang. Perubahan dilakukan di PR #43/branch preview yang sama. Ini arah percobaan Alur terbaru; tidak berarti katalog/model atau UI simulator ikut berubah. Konsep dan screenshot terang lama disimpan sebagai sejarah di docs/alur, sementara bukti gelap dipisahkan.
+
+
+## ALUR-UI-003 · 29 November 2026 · produksi disatukan dalam Alur
+
+Pemilik meminta menghapus halaman Produksi dan revisi mesin / Proyek Lokal. Keduanya dihilangkan sebagai halaman/menu tersendiri. Fungsi dan pekerjaan lama tetap tersedia melalui panel Produksi di Alur (Produksi & review / Runner lokal). URL lama dialihkan melalui resolver frontend; preferensi Mesin menjadi Alur. Instance formulir tetap terpasang saat ganti tab atau membuka login, sehingga isian belum terkirim tidak hilang. Perubahan hanya pada preview PR #43, tanpa migrasi database atau perubahan katalog/model.

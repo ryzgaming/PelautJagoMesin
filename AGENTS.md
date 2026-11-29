@@ -15,6 +15,8 @@ Baca [peta repo](docs/REPOSITORY.md), [agensi aktif](agensi/README.md) dan [daft
 
 Arah preview Alur terbaru (29 November 2026): pemilik kurang menyukai versi terang lalu meminta mencoba rekomendasi opsi A — Studio Gelap. Gunakan graphite gelap, aksen violet, navigasi ikon ringkas, kanvas dominan dan panel pengaturan mengambang; HP tetap membuka Tahapan. Ini percobaan desain di preview, belum mengganti situs utama. Baca [panduan Alur](docs/alur/README.md) sebelum mengubah aplikasinya. Tema ini terpisah dari Studio Gelap pada workspace mesin; model dan runtime tidak boleh ikut diubah untuk pekerjaan UI Alur.
 
+Halaman mandiri Proyek Mesin (`mode=agen`) dan Proyek Lokal (`mode=lokal`) dihapus dari navigasi atas permintaan pemilik. Fungsi produksi/review dan runner tersedia melalui panel **Produksi** di Alur. URL lama diarahkan ke `mode=editor&panel=production` atau `panel=local`; jangan menghapus data pekerjaan, API, atau kemampuan review ketika menyederhanakan halaman.
+
 ## Standar UI workspace mesin lintas sesi
 
 - Sebelum membuat atau mengubah workspace mesin, baca [Standar Workspace Studio Gelap](docs/workspace/README.md) dan [memori proyek](docs/PROJECT_MEMORY.md).

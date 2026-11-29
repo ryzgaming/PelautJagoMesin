@@ -10,12 +10,22 @@ Pada 29 November 2026, pemilik kurang menyukai hasil versi terang dan meminta al
 - Editor/koneksi: `src/features/workflow/canvas.tsx`. Bagan besar pertama kali fokus pada langkah terpilih; tombol Fokus langkah, Paskan kanvas, zoom dan geser tetap tersedia.
 - HP awalnya membuka Tahapan. `WorkflowStages.tsx` memakai `stage-order.ts` untuk urutan topologis yang stabil. Cabang ditampilkan dengan asal sambungan/kondisinya; daftar bukan klaim urutan serial atau bukti pelaksanaan.
 - Tim Agen: `src/features/agents/TeamDirectory.tsx`; sumbernya registri organisasi dan peran khusus dari alur aktif. Profil bukan agen yang sedang berjalan.
-- Tab Aktivitas/Hasil menunjukkan jejak uji sesi ini; Riwayat tetap memakai penyimpanan lokal/cloud yang sudah ada. Hasil produksi dan review berada di Proyek Mesin.
+- Tab Aktivitas/Hasil menunjukkan jejak uji sesi ini; Riwayat tetap memakai penyimpanan lokal/cloud yang sudah ada. Hasil produksi dan review berada di panel **Produksi** pada Alur.
 - Draf lama tetap dimuat. Pengunjung baru mendapat template Produksi mesin 3D; alur ini mengikuti model bawaan pekerja. Pilihan GPT tetap tersedia pada Agen Produksi di template yang memuatnya, termasuk Tim produksi Claude.
 - Tidak ada angka estimasi/status palsu dari mockup. Jumlah agen/langkah, pilihan model dan status penyimpanan berasal dari data aktif. Uji alur tidak otomatis mengantrekan produksi atau menerbitkan katalog.
 - Model/data/runtime Yanmar, autentikasi admin, API produksi dan aturan katalog tidak diubah.
 
-## Bukti pemeriksaan
+## Produksi dalam satu workspace
+
+Halaman mandiri Proyek Mesin dan Proyek Lokal dihapus dari sidebar, navigasi HP, dan pilihan halaman pembuka. Tombol **Produksi** selalu terlihat di toolbar Alur, di luar tab yang dapat digulir pada HP. Panel tersebut menyediakan **Produksi & review** dan **Runner lokal**, memakai komponen/API yang sudah ada.
+
+`workspace-route.ts` mengarahkan URL lama `?mode=agen` ke `?mode=editor&panel=production` dan `?mode=lokal` ke `?mode=editor&panel=local`. Preferensi halaman pembuka lama untuk Mesin dipetakan ke Alur. Kembali/maju browser dan menutup panel menyelaraskan URL. Beranda, hasil uji dan pengaturan meneruskan tautan produksi ke panel yang sama.
+
+`features/workflow/ProductionPanel.tsx` mempertahankan instance formulir yang sudah dibuka saat berganti tab, menutup/membuka panel dan membuka login. Tujuannya menjaga isian yang belum dikirim. Panel login tetap menjadi dialog teratas dengan panel produksi inert di bawahnya. Menutup panel tidak membatalkan atau menghapus pekerjaan. Backend, katalog, model dan data pekerjaan tetap memakai kontrak sebelumnya.
+
+Bukti konsolidasi: [editor HP](qa/produksi-terpadu/editor-hp.png), [panel produksi](qa/produksi-terpadu/produksi-hp.png), [runner](qa/produksi-terpadu/runner-hp.png), dan [laporan browser](qa/produksi-terpadu/browser.json). Pengujian mencakup handoff merk/model dari uji alur, formulir tetap terisi sesudah ganti tab/login/tutup-buka, URL lama, preferensi lama, serta tautan hasil review pekerjaan yang sudah ada melalui fixture bertanda signed-in. Tidak ada order nyata atau penghapusan pekerjaan dilakukan.
+
+## Bukti pemeriksaan Studio Gelap sebelumnya
 
 [Desktop](qa/gelap-a/desktop.png) · [HP](qa/gelap-a/hp.png) · [HP mendatar](qa/gelap-a/landscape.png) · [Pilihan GPT](qa/gelap-a/gpt.png) · [Beranda HP](qa/gelap-a/beranda.png) · [Hasil otomatis](qa/gelap-a/browser.json).
 

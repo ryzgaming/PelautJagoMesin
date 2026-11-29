@@ -165,11 +165,13 @@ export default function AgentStudio({
   authReady,
   onLogin,
   onAuthExpired,
+  embedded = false,
 }: {
   signed: boolean;
   authReady: boolean;
   onLogin: () => void;
   onAuthExpired: () => void;
+  embedded?: boolean;
 }) {
   const [project, projectSet] = useState(rememberedKey),
     [jobs, jobsSet] = useState<Job[]>([]),
@@ -376,7 +378,10 @@ export default function AgentStudio({
 
   return (
     <section className="agent-studio" aria-labelledby="agent-title">
-      <div className="agent-intro">
+      {embedded ? <div className="production-embedded-heading">
+        <h2 id="agent-title">Runner lokal</h2>
+        <p>Hubungkan komputer runner dan pantau pekerjaan yang memakai sumber mesin Anda.</p>
+      </div> : <div className="agent-intro">
         <div>
           <p className="agent-eyebrow">ORANG MESIN · RUANG PRODUKSI</p>
           <h1 id="agent-title">Proyek lokal</h1>
@@ -388,7 +393,7 @@ export default function AgentStudio({
           <Workflow size={16} />
           Review pribadi
         </span>
-      </div>
+      </div>}
       <div className="agent-layout">
         <aside className="agent-sidebar" aria-label="Pengaturan produksi">
           <section className="agent-card">

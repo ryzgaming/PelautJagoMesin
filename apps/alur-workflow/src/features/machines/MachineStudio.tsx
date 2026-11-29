@@ -364,7 +364,9 @@ export default function MachineStudio({
   onAuthExpired,
   onLocal,
   focus,
+  embedded = false,
 }: {
+  embedded?: boolean;
   focus?: { id: string; key: number } | null;
   prefill?: { brand: string; model: string; production?: ProductionOptions | null; key: number } | null;
   onPrefillUsed?: () => void;
@@ -950,16 +952,16 @@ export default function MachineStudio({
       className="agent-studio machine-studio"
       aria-labelledby="machine-title"
     >
-      <div className="machine-top">
+      <div className={embedded ? "production-embedded-heading production-embedded-heading-row" : "machine-top"}>
         <div>
-          <p className="agent-eyebrow">ORANG MESIN · PRODUKSI OTOMATIS</p>
-          <h1 id="machine-title">Produksi dan revisi mesin</h1>
+          {!embedded && <p className="agent-eyebrow">ORANG MESIN · PRODUKSI OTOMATIS</p>}
+          {embedded ? <h2 id="machine-title">Produksi &amp; review</h2> : <h1 id="machine-title">Produksi dan revisi mesin</h1>}
           <p>
             Pilih mesin katalog untuk revisi, atau masukkan merek dan model untuk membuat mesin.
           </p>
         </div>
         <button className="machine-local-link" type="button" onClick={onLocal}>
-          Proyek lokal <ArrowRight size={14} />
+          Gunakan runner lokal <ArrowRight size={14} />
         </button>
       </div>
       <form

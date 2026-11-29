@@ -3,7 +3,9 @@ import {optionsLabel,type ProductionOptions} from "../../ai-models";
 import {Activity,ArrowRight} from "lucide-react";
 import {api} from "../../api";
 import {detailRecord,sessionRecord,statusLabels,type MachineSession} from "./MachineStudio";
-import {productionBadges,splitMachine,type Badge} from "./production-status";
+import {splitMachine,type Badge} from "./production-status";
+import type {Graph} from '../workflow/flow';
+import {executionBadges,type ExecutionRecord} from './workflow-execution';
 
 /** Ditampilkan setelah Uji alur bagan produksi: meneruskan merk dan tipe ke pipeline Agen mesin. */
 export function ProduceForm({text,onSend,production=null}:{text:string,onSend:(m:{brand:string,model:string,production:ProductionOptions|null})=>void,production?:ProductionOptions|null}) {
@@ -23,28 +25,33 @@ export function ProduceForm({text,onSend,production=null}:{text:string,onSend:(m
 }
 
 /** Memuat sesi produksi pemilik dan mengubah memori tiap peran menjadi status kotak di bagan. */
-export function useProductionMonitor(enabled:boolean) {
+export function useProductionMonitor(enabled:boolean,graph?:Graph) {
   const [sessions,setSessions]=useState<MachineSession[]>([]);
   const [selected,setSelected]=useState<string|null>(null);
   const [badges,setBadges]=useState<Record<string,Badge>|undefined>();
   const [error,setError]=useState("");
+  const [execution,setExecution]=useState<ExecutionRecord|null>(null);
   useEffect(()=>{
-    if(!enabled){setBadges(undefined);return}
+    if(!enabled){setBadges(undefined);setExecution(null);return}
     let alive=true;
     const controller=new AbortController();
     async function load() {
       try {
         const list=await api("machines",undefined,true,controller.signal);
         const rows=(Array.isArray(list.sessions)?list.sessions:[]).map(sessionRecord)
-          .filter((s:MachineSession)=>!s.source_product)
+          .filter((s:MachineSession)=>!s.source_product&&(!graph||s.flow_brief_info?.flow_id===graph.id))
           .sort((a:MachineSession,b:MachineSession)=>b.created_at.localeCompare(a.created_at));
         if(!alive) return;
         setSessions(rows);
         const id=selected&&rows.some((r:MachineSession)=>r.id===selected)?selected:rows[0]?.id??null;
-        if(!id){setBadges(undefined);setError("");return}
+        if(!id){setBadges(undefined);setExecution(null);setError("");return}
         const detail=detailRecord(await api("machines?id="+encodeURIComponent(id),undefined,true,controller.signal));
         if(!alive) return;
-        setBadges(productionBadges(detail.session,detail.memory));
+        if(graph){
+          const run=await api('machines?id='+encodeURIComponent(id)+'&execution=1',undefined,true,controller.signal) as ExecutionRecord;
+          if(!alive)return;
+          setExecution(run);setBadges(executionBadges(run,graph));
+        }else{setExecution(null);setBadges(undefined)}
         setError("");
       } catch(e) {
         if(alive&&!controller.signal.aborted){setBadges(undefined);setError((e as Error).message)}
@@ -53,8 +60,8 @@ export function useProductionMonitor(enabled:boolean) {
     void load();
     const timer=setInterval(()=>{if(!document.hidden) void load()},60000);
     return ()=>{alive=false;controller.abort();clearInterval(timer)};
-  },[enabled,selected]);
-  return {sessions,selected,setSelected,badges,error,enabled};
+  },[enabled,selected,graph]);
+  return {sessions,selected,setSelected,badges,error,enabled,execution};
 }
 
 export function Monitor({sessions,selected,setSelected,error,enabled}:ReturnType<typeof useProductionMonitor>) {

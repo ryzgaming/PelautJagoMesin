@@ -1,6 +1,6 @@
 // These assets are also loaded by the public Shinko document.
 export const studioFiles = [
-  'three.min.js', 'OrbitControls.js', 'machine-catalog.js', 'simulator-theme.css', 'studio.css', 'assembly-diagram.js', 'studio.js'
+  'three.min.js', 'OrbitControls.js', 'machine-catalog.js', 'simulator-theme.css', 'studio.css', 'assembly-diagram.js', 'machine-templates.css', 'machine-templates.js', 'studio.js'
 ];
 
 function inlineScript(source) {
@@ -46,8 +46,8 @@ export function preparePremiumWorkspace(html, id, assets) {
   if (id === 'man-l2330h') {
     html = html.replaceAll('0x5cb84c', '0x369568').replaceAll('0x4fa443', '0x33825d');
   }
-  const styles = '<style>' + assets['simulator-theme.css'] + '\n' + assets['studio.css'] + '</style>';
-  const scripts = inlineScript(assets['assembly-diagram.js']) + inlineScript(assets['studio.js']);
+  const styles = '<style>' + assets['simulator-theme.css'] + '\n' + assets['studio.css'] + '\n' + assets['machine-templates.css'] + '</style>';
+  const scripts = inlineScript(assets['assembly-diagram.js']) + inlineScript(assets['machine-templates.js']) + inlineScript(assets['studio.js']);
   const catalog = inlineScript(assets['machine-catalog.js']);
   const head = html.search(/<\/head\s*>/i);
   html = head < 0 ? styles + catalog + html : html.slice(0, head) + styles + catalog + html.slice(head);

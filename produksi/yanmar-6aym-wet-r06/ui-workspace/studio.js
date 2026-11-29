@@ -1030,3 +1030,14 @@ window.addEventListener('keydown',event => {
   else if (!panel.hidden) { closePanel(); updateOperationDock(); }
 });
 start();
+
+// UI-only template adapter: never recreate the model session when the layout changes.
+if (window.OrangMesinTemplates) window.OrangMesinTemplates.mount({
+  root:document.body,toolbar:document.querySelector('header'),kind:'yanmar',
+  capabilities:['viewport','selection','operation','xray','exploded','flows'],
+  view:()=>engine.workspace.context,
+  readState:()=>({...engine.snapshot(),overviewSpread:engine.workspace.state.overviewSpread,
+    isolated:engine.workspace.state.isolated,assembly:engine.workspace.state.assemblyGroup || null,
+    flowCut:engine.workspace.state.flowCut,cutaway:engine.workspace.state.cutaway,
+    combustionFocus:engine.workspace.state.combustionFocus,tourIndex:engine.workspace.state.tour?.index ?? null})
+});

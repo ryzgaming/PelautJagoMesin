@@ -18,7 +18,16 @@ test('canonical production panels are accepted only in editor',()=>{
 test('unknown modes and old start preferences cannot restore removed pages',()=>{
  assert.deepEqual(resolveWorkspaceRoute('?mode=unknown'),{mode:'editor',panel:null});
  for(const oldStart of ['agen','lokal'])assert.deepEqual(resolveWorkspaceRoute('',oldStart),{mode:'editor',panel:null});
- assert.deepEqual(resolveWorkspaceRoute(''),{mode:'beranda',panel:null});
+ assert.deepEqual(resolveWorkspaceRoute(''),{mode:'editor',panel:null});
  assert.deepEqual(resolveWorkspaceRoute('','editor'),{mode:'editor',panel:null});
  assert.deepEqual(resolveWorkspaceRoute('?mode=tim','agen'),{mode:'tim',panel:null});
+});
+
+
+test('old Preview URLs and artifact deep links stay within Alur',()=>{
+ for(const mode of ['preview','artefak'])assert.deepEqual(resolveWorkspaceRoute('?mode='+mode),{mode:'editor',panel:null,view:'artifacts'});
+ assert.deepEqual(resolveWorkspaceRoute('?mode=editor&view=artifacts'),{mode:'editor',panel:null,view:'artifacts'});
+ assert.deepEqual(resolveWorkspaceRoute('?mode=editor&view=unknown'),{mode:'editor',panel:null});
+ assert.deepEqual(resolveWorkspaceRoute('?mode=atur&view=artifacts'),{mode:'atur',panel:null});
+ assert.deepEqual(resolveWorkspaceRoute('?mode=editor&view=artifacts&panel=production'),{mode:'editor',panel:'production',view:'artifacts'});
 });

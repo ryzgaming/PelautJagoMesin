@@ -12,7 +12,7 @@ export const onRequest: PagesFunction = async ({request, next}) => {
   const target = new URL(request.url);
   const path = target.pathname.replace(/\/+$/,"");
   if (path === "/alur/api/session") return next(); // This handler checks membership before issuing cookies.
-  const document = ["/alur","/alur/index","/alur/index.html","/alur/form","/alur/form/index","/alur/form/index.html"].includes(path);
+  const document = ["/alur","/alur/index","/alur/index.html","/alur/form","/alur/form/index","/alur/form/index.html"].includes(path) || /^\/alur\/artifacts\/[a-z0-9-]+\/[a-z0-9-]+\/package\/ui-workspace(?:\/(?:index|minimal)(?:\.html)?)?$/.test(path);
   const refresh = document && request.method === "GET" && cookie(request,"alur_refresh");
   const posting = document && request.method === "POST";
   let status = await adminStatus(cookie(request,"alur_access"));

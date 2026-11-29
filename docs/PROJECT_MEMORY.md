@@ -92,3 +92,11 @@ Pemilik kurang menyukai preview terang ALUR-UI-001. Setelah melihat tiga alterna
 ## ALUR-UI-003 · 29 November 2026 · produksi disatukan dalam Alur
 
 Pemilik meminta menghapus halaman Produksi dan revisi mesin / Proyek Lokal. Keduanya dihilangkan sebagai halaman/menu tersendiri. Fungsi dan pekerjaan lama tetap tersedia melalui panel Produksi di Alur (Produksi & review / Runner lokal). URL lama dialihkan melalui resolver frontend; preferensi Mesin menjadi Alur. Instance formulir tetap terpasang saat ganti tab atau membuka login, sehingga isian belum terkirim tidak hilang. Perubahan hanya pada preview PR #43, tanpa migrasi database atau perubahan katalog/model.
+
+## ALUR-UI-004 · 29 November 2026 · workflow, Artefak bersama dan template
+
+Pemilik menyetujui perombakan menyeluruh: OrangMesin untuk pengunjung dan workspace mesin; Alur untuk kanvas workflow, eksekusi, Artefak dan pengaturan. Kanvas memakai React Flow dan menjadi tampilan awal desktop/HP. Artefak menghubungkan preview Yanmar, baseline commit, versi workspace, checksum dan handoff GitHub untuk GPT/Claude/Gemini. Handoff penyedia masih manual sampai executor tersedia. Hatlapa tercatat belum lengkap; jangan menyebutnya siap preview.
+
+Template Gelap/Terang/Teknis terpisah dari model/runtime. Pergantian mempertahankan kanvas dan state; bukti emulasi desktop/HP di docs/workspace/qa/templates dan docs/alur/qa. Geometri R06 tetap sama dan belum disetujui masuk katalog. Eksekusi produksi memakai snapshot graf immutable dan attempt per node dengan lease/retry; migration 20261129103845 sudah diterapkan. Uji lokal graf bukan bukti AI/worker berjalan.
+
+Pemilik menjawab belum memiliki server/komputer worker dan meminta integrasi beserta panduan dahulu. Jangan mengaktifkan layanan berbayar atau mengklaim daemon tersedia. Untuk tugas berikutnya baca status terbaru di docs/perombakan/README.md dan panduan worker, bukan catatan audit awal. Branch lama diarsipkan dengan tag archive/pre-refactor-20261129; produksi cloudflare-store dan main sebagai mirror terverifikasi. Hak integrasi GitHub menolak perubahan default branch; jangan membuat branch permanen tambahan untuk setiap AI atau mesin.

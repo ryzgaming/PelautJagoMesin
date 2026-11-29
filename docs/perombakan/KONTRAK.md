@@ -1,6 +1,24 @@
-# Kontrak perombakan — rancangan, belum API aktif
+# Kontrak perombakan — implementasi dan target lanjutan
 
-Nama field dan metode di sini adalah target implementasi. Jangan mengimpor atau memanggilnya seolah sudah tersedia. API Yanmar aktif tetap didokumentasikan di [runtime R06](../../produksi/yanmar-6aym-wet-r06/runtime/README.md).
+Bagian berikut membedakan kontrak kode yang sudah tersedia dengan rancangan umum. Nama konseptual seperti `WorkflowDefinition`, `Run`, dan lifecycle template umum di bawah bukan API ekspor yang boleh diasumsikan ada. API mesin aktif tetap mengikuti [runtime R06](../../produksi/yanmar-6aym-wet-r06/runtime/README.md).
+
+## Kontrak yang sudah diimplementasikan
+
+| Area | Sumber dan kontrak aktual |
+|---|---|
+| Graf/UI | `features/workflow/flow.ts` menyimpan `Graph`; `canvas.tsx` memakai React Flow. Preferensi tampilan dan viewport disimpan terpisah dari graf. |
+| Pengiriman produksi | `FlowProduce.tsx` dan formulir panel `MachineStudio.tsx` (mesin baru maupun revisi katalog) mengirim `flow_brief.version:2` dengan `workflow:{version:1,run_id,document,sha256}`. `document` berisi graf lengkap dan input; hash dihitung atas dokumen UTF-8 persis, bukan hasil serialisasi ulang JSONB. |
+| Attempt persisten | `hosted_worker.py` menyediakan operasi `execution`, `node-start`, `node-finish`; RPC menyimpan input/output/error dan status `running/succeeded/failed/skipped`, memeriksa dependensi, attempt dan lease. Detail signature ada di [panduan worker](../../apps/alur-workflow/worker/README.md). |
+| Executor | `workflow_runner.py ready` memilih node siap; `builtin` menjalankan trigger/kondisi/gather; `yanmar-build` menghasilkan kandidat baru dengan receipt/hash. Node agen/konektor memerlukan executor nyata. Ini bukan daemon atau scheduler paralel otomatis. |
+| Artefak | `agensi/artefak/registry.json`, `scripts/artifact-package.mjs` dan `scripts/build-artifacts.mjs` menerbitkan versi sumber/preview terverifikasi. UI `features/artifacts/` memuat versi, handoff manual dan riwayat sesi. [Panduan lengkap](../../agensi/artefak/README.md). |
+| Template mesin | `OrangMesinTemplates.mount` pada `dist/assets/machine-templates.js` menerima adapter/capabilities; pergantian preset menjaga kanvas/sesi. Jangan menggantinya dengan signature lifecycle rancangan di bawah. |
+| Template Alur | `WorkspaceAppearance.tsx` menyediakan `dark/light/technical`; `canvas-viewport.ts` menyimpan pan/zoom per graf. Pergantian tema tidak mengantrekan job. |
+
+Migrasi [eksekusi node](../../supabase/migrations/20261129103845_alur_workflow_execution.sql) dan [snapshot revisi katalog](../../supabase/migrations/20261129105548_alur_revision_workflow_snapshot.sql) telah diterapkan; retryability dan batas akses RPC diperiksa. Host worker belum disediakan pemilik; integrasi dan panduan setup tidak berarti worker aktif 24 jam atau model baru selesai diproduksi. Sesi v1 tetap didukung. QA browser menggunakan layanan fixture, sedangkan QA runtime model memiliki cakupan terpisah.
+
+## Target kontrak umum
+
+Ketentuan di bawah adalah arah pengembangan dan gerbang penerimaan. Field/provider/status tambahan hanya boleh diklaim aktif apabila ada implementasi dan pengujiannya; khususnya belum ada executor otomatis universal atau status `waiting_review` per node pada kontrak attempt sekarang.
 
 ## Graf dan eksekusi
 

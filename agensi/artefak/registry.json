@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "repository": "ryzgaming/PelautJagoMesin",
+  "artifacts": [
+    {
+      "id": "yanmar-6aym-wet-r06",
+      "name": "Yanmar 6AYM-WET",
+      "description": "Baseline mesin R06 dan workspace yang dapat dilanjutkan lintas AI. Geometri R06 tetap sama pada dua tampilan ini.",
+      "package": "produksi/yanmar-6aym-wet-r06",
+      "status": "review-not-catalog",
+      "origin": "imported-baseline",
+      "qa": "UNVERIFIED",
+      "notes": ["Akurasi OEM menyeluruh belum terverifikasi.", "Uji viewport HP tidak sama dengan uji perangkat fisik.", "Persetujuan katalog belum diberikan."],
+      "versions": [
+        {
+          "id": "r06-baseline",
+          "label": "R06 · workspace awal",
+          "commit": "7fb39c04b79ff6c5be4651c837a7340ff2ebfeb4",
+          "summary": "Paket terpisah R06 sebagai pembanding tetap."
+        },
+        {
+          "id": "r06-workspace",
+          "label": "R06 · workspace terkini",
+          "commit": "workspace",
+          "parentVersion": "r06-baseline",
+          "summary": "UI/runtime dari revisi deployment ini; bentuk dan inventaris tetap R06."
+        }
+      ]
+    },
+    {
+      "id": "hatlapa-v150-r01",
+      "name": "Hatlapa V150",
+      "description": "Integrasi workspace tersedia di branch, tetapi paket model belum lengkap di GitHub.",
+      "package": "produksi/hatlapa-v150-r01",
+      "status": "incomplete",
+      "origin": "imported-baseline",
+      "qa": "UNVERIFIED",
+      "notes": ["GLB, master, inventaris, vendor, generator dan tes yang dirujuk belum tersedia pada commit sumber.", "Belum dapat dimuat sebagai preview model."],
+      "sourceCommit": "c074608f877972dc4fb3ff88803449663461b210",
+      "versions": []
+    }
+  ]
+}

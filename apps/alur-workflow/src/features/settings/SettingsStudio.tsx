@@ -38,13 +38,13 @@ const pick = (s: Settings): Settings => ({
   takeover_minutes: s.takeover_minutes,
 });
 type StartMode = "beranda" | "editor";
-/** Halaman pembuka tersimpan; Beranda bila belum pernah dipilih. */
+/** Halaman pembuka tersimpan; Alur bila belum pernah dipilih. */
 export function readStart(): StartMode {
   try {
     const value = localStorage.getItem(startModeKey);
-    return value === "editor" || value === "agen" || value === "lokal" ? "editor" : "beranda";
+    return value === "beranda" ? "beranda" : "editor";
   } catch {
-    return "beranda";
+    return "editor";
   }
 }
 

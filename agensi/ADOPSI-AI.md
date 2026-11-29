@@ -1,6 +1,6 @@
 # Instruksi adopsi untuk AI produksi mesin berikutnya
 
-**Arah terbaru:** baca [rencana perombakan](../docs/perombakan/README.md) dan [kontrak target](../docs/perombakan/KONTRAK.md). Hasil harus dapat dilanjutkan AI lain melalui GitHub: sertakan base commit, sumber yang dapat diedit, hasil berversi/hash, perintah verifikasi dan temuan terbuka. Jangan menjadikan chat privat/localhost sebagai satu-satunya penyerahan. Artefak berada di dalam Alur; pilihan template UI dipisahkan dari model/runtime. Gunakan branch tugas yang tepat setelah memeriksa [audit](../docs/perombakan/AUDIT.md), bukan otomatis membuat proyek/branch baru untuk setiap penyedia AI. Kontrak yang masih dirancang tidak boleh disebut fitur yang sudah berjalan.
+**Arah terbaru:** baca [rencana perombakan](../docs/perombakan/README.md) dan [kontrak dan implementasi](../docs/perombakan/KONTRAK.md). Hasil harus dapat dilanjutkan AI lain melalui GitHub: sertakan base commit, sumber yang dapat diedit, hasil berversi/hash, perintah verifikasi dan temuan terbuka. Jangan menjadikan chat privat/localhost sebagai satu-satunya penyerahan. Artefak berada di dalam Alur; pilihan template UI dipisahkan dari model/runtime. Gunakan branch tugas yang tepat setelah memeriksa [audit](../docs/perombakan/AUDIT.md), bukan otomatis membuat proyek/branch baru untuk setiap penyedia AI. Daftarkan versi dan paket kandidat mengikuti [registri Artefak](artefak/README.md). Pilihan penyedia AI menghasilkan paket serah terima; agent hanya disebut aktif setelah executor benar-benar tersedia. Integrasi dan [panduan worker](../apps/alur-workflow/worker/SETUP.md) disiapkan terpisah dari penyediaan server.
 
 Gunakan dokumen ini sebagai pintu masuk lintas penyedia AI. Tujuannya adalah menerapkan disiplin produksi, kelengkapan eksplorasi dan keterlacakan bukti pada mesin yang dipesan. Hasil tetap bergantung pada referensi, alat dan QA yang benar-benar tersedia; mengikuti prompt bukan jaminan ketelitian OEM. Yanmar R06 adalah contoh implementasi yang masih mencatat batas QA, bukan standar dimensi semua mesin.
 
@@ -13,8 +13,8 @@ Kerjakan produksi model 3D edukasi mesin menggunakan repo
 https://github.com/ryzgaming/PelautJagoMesin.
 
 Baca dan terapkan agensi/ADOPSI-AI.md beserta berkas kanonis yang dirujuknya.
-Gunakan branch yang benar-benar memuat dokumen itu; jangan menganggap main
-sebagai sumber produksi terkini. Verifikasi commit dan kemampuan alat dahulu.
+Gunakan cloudflare-store sebagai sumber produksi. main adalah mirror produksi
+terverifikasi; tetap cocokkan commit dan kemampuan alat sebelum bekerja.
 
 Mesin: [MEREK DAN TIPE MESIN].
 Varian/nomor seri: belum diketahui; teliti sumber dan catat varian acuan.

@@ -11,6 +11,10 @@ Keputusan pemilik 29 November 2026: folder model hanya memuat model/data; UI har
 Baca [peta repo](docs/REPOSITORY.md), [agensi aktif](agensi/README.md) dan [daftar model](produksi/REGISTRY.json). Sumber Alur dikelompokkan di `apps/alur-workflow/src/features/`; panduan toolkit ada di `tools/gpt-production/docs/`. Skill/agen tetap pada lokasi autodiscovery `.agents/`, `.codex/`, `.claude/`. Paket per mesin memisahkan model, UI dan arsip agensi. Jangan memperbarui arsip historis ketika mengedit konfigurasi aktif. Setelah memindahkan berkas, jalankan `npm run check:repo` dan tes yang terdampak.
 
 
+## Standar UI Alur
+
+Pemilik menyetujui desain Studio Produksi pada 29 November 2026: sidebar navy, permukaan terang, aksen teal, kanvas desktop dan Tahapan sebagai tampilan awal HP. Baca [panduan Alur](docs/alur/README.md) sebelum mengubah aplikasinya. Tema ini terpisah dari Studio Gelap pada workspace mesin; model dan runtime tidak boleh ikut diubah untuk pekerjaan UI Alur.
+
 ## Standar UI workspace mesin lintas sesi
 
 - Sebelum membuat atau mengubah workspace mesin, baca [Standar Workspace Studio Gelap](docs/workspace/README.md) dan [memori proyek](docs/PROJECT_MEMORY.md).

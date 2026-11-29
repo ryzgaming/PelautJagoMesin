@@ -13,3 +13,5 @@
 fitur. `mcp.worker.ts` adalah entry worker browser. Implementasi API Alur
 di [`../functions/api/`](../functions/api/) juga memakai modul domain
 workflow dan mesin.
+
+Tema Studio Produksi ada di `redesign.css`, dimuat paling akhir setelah CSS fitur. Navigasi, direktori Tim Agen, serta Tahapan/Aktivitas/Hasil dijelaskan di [panduan Alur](../../../docs/alur/README.md).

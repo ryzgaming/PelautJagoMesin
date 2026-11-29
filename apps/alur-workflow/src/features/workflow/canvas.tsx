@@ -1,7 +1,7 @@
 "use client";
 import {useEffect,useMemo,useState,useRef,type PointerEvent as PE,type ReactNode} from "react";
 import {type Badge} from "../machines/production-status";
-import {Zap,GitBranch,Mail,ClipboardList,Plus,Minus,Scan,MousePointer2,Hand,Layers,Check,X,Bot,Type,ListChecks,Calculator,Gauge,Plug,Puzzle,Compass,BookOpenCheck,Boxes,ShieldCheck,Megaphone,Handshake,Headset,Landmark,Users,MessageSquareText,Split,TriangleAlert,UserSearch,UserPlus,Network,Combine,ClipboardCheck,Ship} from "lucide-react";
+import {Zap,GitBranch,Mail,ClipboardList,Plus,Minus,Scan,Focus,MousePointer2,Hand,Layers,Check,X,Bot,Type,ListChecks,Calculator,Gauge,Plug,Puzzle,Compass,BookOpenCheck,Boxes,ShieldCheck,Megaphone,Handshake,Headset,Landmark,Users,MessageSquareText,Split,TriangleAlert,UserSearch,UserPlus,Network,Combine,ClipboardCheck,Ship} from "lucide-react";
 import {type Graph,type Kind,type Step,type Port,validate,branches} from "./flow";
 import {pluginById} from "./plugins";
 import {directoryByKind} from "./directory";
@@ -26,15 +26,16 @@ export function Mark({kind}:{kind:Kind}) {
  return <span className={'mark '+theme(kind)}><Icon size={22}/></span>
 }
 export function Canvas({g,select,selected,update,add,notify,trace,organization,badges,monitor}:{g:Graph,select:(id:string)=>void,selected:string|null,update:(g:Graph)=>void,add:()=>void,notify:(s:string)=>void,trace:string[],organization?:()=>void,badges?:Record<string,Badge>,monitor?:ReactNode}){
- const area=useRef<HTMLDivElement>(null),[dims,size]=useState({w:1000,h:660}),[zoom,Z]=useState(1),[pan,P]=useState({x:0,y:0}),[hand,H]=useState(false);
+ const area=useRef<HTMLDivElement>(null),[dims,size]=useState({w:0,h:0}),[zoom,Z]=useState(1),[pan,P]=useState({x:0,y:0}),[hand,H]=useState(false);
  const [wire,W]=useState<{from:string,port:Port}|null>(null);
  const drag=useRef<{id:string|null,x:number,y:number,startX:number,startY:number,moved:boolean}|null>(null);
  useEffect(()=>{const el=area.current;if(!el)return;const o=new ResizeObserver(()=>size({w:el.clientWidth,h:el.clientHeight}));o.observe(el);return()=>o.disconnect()},[]);
- useEffect(()=>{P({x:0,y:0});Z(1);W(null);if(g.nodes.length>12){const t=requestAnimationFrame(()=>fitRef.current());return()=>cancelAnimationFrame(t)}},[g.id]);
+ useEffect(()=>{P({x:0,y:0});Z(1);W(null);fitted.current=null},[g.id]);
  const scale=Math.min(1.18,Math.max(.32,(dims.w-30)/920))*zoom;
  const tx=(dims.w-920*scale)/2+pan.x,ty=(dims.h-462*scale)/2+pan.y;
  const limit=(n:number)=>Math.max(.2,Math.min(2.5,n));
- const fitRef=useRef(()=>{});
+ const fitRef=useRef(()=>{}),focusRef=useRef(()=>{}),fitted=useRef<string|null>(null);
+ useEffect(()=>{if(dims.w<=0||dims.h<=0||fitted.current===g.id)return;const frame=requestAnimationFrame(()=>{if(g.nodes.length>12)focusRef.current();fitted.current=g.id});return()=>cancelAnimationFrame(frame)},[dims.w,dims.h,g.id,g.nodes.length]);
  // Roda mouse memperbesar/memperkecil di titik kursor; geser horizontal touchpad menggeser kanvas.
  const live=useRef({zoom,pan,scale,tx,ty,dims});live.current={zoom,pan,scale,tx,ty,dims};
  useEffect(()=>{const el=area.current;if(!el)return;
@@ -48,7 +49,8 @@ export function Canvas({g,select,selected,update,add,notify,trace,organization,b
   el.addEventListener('wheel',wheel,{passive:false});return()=>el.removeEventListener('wheel',wheel);},[]);
  function fit(){const xs=g.nodes.map(n=>n.x),ys=g.nodes.map(n=>n.y);const x=Math.min(...xs)-20,y=Math.min(...ys)-20,w=Math.max(...xs)+236-x,h=Math.max(...ys)+110-y;
  const z=limit(Math.min((dims.w-35)/w,(dims.h-145)/h,1.18)/(scale/zoom));Z(z);P({x:(460-x-w/2)*(scale/zoom)*z,y:(231-y-h/2)*(scale/zoom)*z});}
- fitRef.current=fit;
+ function focusNode(){const node=g.nodes.find(n=>n.id===selected)??g.nodes[0];if(!node)return;const target=Math.min(1,Math.max(.75,(dims.w-50)/500)),z=limit(target/(scale/zoom)),k=(scale/zoom)*z;Z(z);P({x:(460-node.x-109)*k,y:(231-node.y-47)*k});}
+ fitRef.current=fit;focusRef.current=focusNode;
  function start(e:PE,id:string|null){if(e.button===1){e.preventDefault();e.stopPropagation();drag.current={id:null,x:e.clientX,y:e.clientY,startX:pan.x,startY:pan.y,moved:false};area.current?.setPointerCapture(e.pointerId);return;}
  if(e.button!==0||wire)return;const n=g.nodes.find(i=>i.id===id);drag.current={id:hand?null:id,x:e.clientX,y:e.clientY,startX:n&&!hand?n.x:pan.x,startY:n&&!hand?n.y:pan.y,moved:false};e.currentTarget.setPointerCapture(e.pointerId);}
  function move(e:PE){const d=drag.current;if(!d)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(Math.abs(dx)+Math.abs(dy)<4&&!d.moved)return;d.moved=true;
@@ -72,6 +74,6 @@ export function Canvas({g,select,selected,update,add,notify,trace,organization,b
  {n.kind!=="trigger"&&<button className={'socket inlet'+(wire?' target':'')} data-in={n.id} aria-label={'Hubungkan ke '+n.name} onPointerDown={e=>e.stopPropagation()} onClick={()=>wire?connect(n.id):notify("Pilih titik keluar langkah asal terlebih dahulu.")}/>}
  {(branches(n.kind)?["yes","no"]:["out"]).map(p=><button key={p} className={'socket outlet'+(wire?.from===n.id&&wire?.port===p?' armed':'')} aria-label={'Sambungkan '+n.name+' '+p} style={{top:offset(p as Port)}} onPointerDown={e=>{e.stopPropagation();W({from:n.id,port:p as Port});e.currentTarget.setPointerCapture(e.pointerId)}} onPointerUp={e=>{e.stopPropagation();const t=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-in]')?.getAttribute('data-in');if(t)connect(t,{from:n.id,port:p as Port})}} onClick={e=>{if(e.detail===0)W({from:n.id,port:p as Port})}}/>)}
  </div>)}</div>
- <div className="zoom toolgroup" onPointerDown={e=>e.stopPropagation()}><button aria-label="Perkecil" onClick={()=>Z(limit(zoom-.15))}><Minus size={16}/></button><span>{Math.round(zoom*100)}%</span><button aria-label="Perbesar" onClick={()=>Z(limit(zoom+.15))}><Plus size={16}/></button><i/><button title="Paskan kanvas" aria-label="Paskan kanvas" onClick={fit}><Scan size={16}/></button></div>
+ <div className="zoom toolgroup" onPointerDown={e=>e.stopPropagation()}><button aria-label="Perkecil" onClick={()=>Z(limit(zoom-.15))}><Minus size={16}/></button><span>{Math.round(zoom*100)}%</span><button aria-label="Perbesar" onClick={()=>Z(limit(zoom+.15))}><Plus size={16}/></button><i/><button title="Fokus langkah terpilih" aria-label="Fokus langkah terpilih" onClick={focusNode}><Focus size={16}/></button><button title="Paskan kanvas" aria-label="Paskan kanvas" onClick={fit}><Scan size={16}/></button></div>
  <div className="canvas-count"><Layers size={14}/>{g.nodes.length} langkah</div></div>
 }

@@ -26,3 +26,5 @@ Tes antarmuka Alur tetap berdekatan dengan aplikasinya di `apps/alur-workflow/te
 Tes browser workspace memerlukan Playwright/Chromium dan fixture premium yang diizinkan. Ikuti [panduan workspace](../docs/workspace/README.md#pemeriksaan-penerimaan). Tidak tersedianya fixture tidak boleh dilaporkan sebagai tes yang lulus.
 
 Untuk paket Yanmar: dari `produksi/yanmar-6aym-wet-r06/`, jalankan `python tools/verify.py --all` dan `node tests/model-api.mjs`. Pemeriksaan hash memerlukan aset lengkap melalui Git LFS. Validator struktur repo dapat memeriksa SHA pointer pada checkout CI yang belum mengambil payload LFS.
+
+Regresi antarmuka Alur: setelah build, jalankan `node tests/browser/alur-workspace.cjs` dengan Playwright/Chromium tersedia. Runner memakai aset build dan API fixture terisolasi; tidak mengirim order. Cakupan serta batas verifikasi ada di [panduan Alur](../docs/alur/README.md).

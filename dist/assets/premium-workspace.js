@@ -7,7 +7,28 @@ function inlineScript(source) {
   return '<script>' + source.replace(/<\/script/gi, '<\\/script') + '</script>';
 }
 
-export function preparePremiumWorkspace(html, id, assets) {
+export const shinkoFiles = [...studioFiles, 'hero-bridge.js'];
+
+export function declareWorkspaceTemplate(html, template) {
+  if (!['studio-dark','light','technical'].includes(template)) return html;
+  return html.replace(/<html\b([^>]*)>/i, (_, attributes) => '<html' + attributes.replace(/\sdata-workspace-template=(?:"[^"]*"|'[^']*')/gi, '') + ' data-workspace-template="' + template + '">');
+}
+
+// The Shinko document already contains its UI integrations. Inline those exact
+// assets in their existing order instead of adding another set of controls.
+export function prepareShinkoWorkspace(html, assets, template) {
+  html = html.replace(/<script src="assets\/([^"/]+)"><\/script>/g, (tag, name) => {
+    if (!shinkoFiles.includes(name) || !Object.hasOwn(assets, name)) throw new Error('WORKSPACE_ASSET_MISSING');
+    return inlineScript(assets[name]);
+  }).replace(/<link rel="stylesheet" href="assets\/([^"/]+)">/g, (tag, name) => {
+    if (!shinkoFiles.includes(name) || !Object.hasOwn(assets, name)) throw new Error('WORKSPACE_ASSET_MISSING');
+    return '<style>' + assets[name] + '</style>';
+  });
+  return declareWorkspaceTemplate(html, template);
+}
+
+export function preparePremiumWorkspace(html, id, assets, template) {
+  html = declareWorkspaceTemplate(html, template);
   // The archived MAN admin and assembly previews add their own controls and
   // event handlers. Remove those specific bundles before the document executes.
   html = html.replace(/<style id="(?:man-v4-native-css|om-assembly-css)">[\s\S]*?<\/style>/gi, '')

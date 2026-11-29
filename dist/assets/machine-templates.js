@@ -91,7 +91,8 @@
     });
     instances.set(root,api);root.machineTemplates=api;
     const requested=new URLSearchParams(scope.location?.search||'').get('template');
-    apply((valid(requested)?requested:null)||readPreference()||(valid(defaultTemplate)?defaultTemplate:'studio-dark'),{persist:false,preserve:false});
+    const declared=document.documentElement.dataset.workspaceTemplate;
+    apply((valid(requested)?requested:null)||readPreference()||(valid(declared)?declared:null)||(valid(defaultTemplate)?defaultTemplate:'studio-dark'),{persist:false,preserve:false});
     tellParent('request');
     return api;
   }

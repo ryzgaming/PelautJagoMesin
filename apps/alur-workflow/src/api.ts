@@ -30,7 +30,8 @@ export async function api(
   if (
     r.status === 401 &&
     again &&
-    (path.startsWith("flows") ||
+    (path.startsWith("publisher") ||
+      path.startsWith("flows") ||
       path.startsWith("agent-jobs") ||
       path.startsWith("machines"))
   ) {

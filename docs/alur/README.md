@@ -1,5 +1,7 @@
 # Alur — workflow, Artefak dan template
 
+Pengelolaan halaman publik, harga, template dan publikasi kini berada di Alur: baca [panduan penerbitan](PENERBITAN.md). Workflow di bawah tetap tersedia sebagai bagian admin.
+
 Alur adalah workspace berbasis node untuk menyusun workflow, memeriksa hasil uji, mengirim snapshot ke produksi dan mereview artefak GitHub. OrangMesin tetap bagian pengunjung/katalog/workspace. Arah dan batas implementasi dijelaskan di [status perombakan](../perombakan/README.md).
 
 ## Editor dan tampilan

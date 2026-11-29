@@ -4,9 +4,11 @@ Arahan terbaru: [perombakan dua bagian OrangMesin + Alur](perombakan/README.md),
 
 Penataan 28 November 2026 memisahkan sumber aplikasi, alat aktif, hasil model dan bukti historis. [Daftar perpindahan](reorganisasi-path.json) mencatat lokasi lama dan penggantinya. Pemindahan tidak mengubah bentuk model, izin akses, harga, alur pembayaran atau katalog.
 
+Panduan halaman publik berbasis kartu dan admin penerbitan: [Penerbitan OrangMesin](alur/PENERBITAN.md).
+
 ## Aplikasi dan layanan
 
-- `apps/alur-workflow/src/features/`: fitur `machines`, `agents`, `workflow`, `artifacts`, `settings`, dan `home`. Entry point, API client, jalur aplikasi, model AI bersama dan worker MCP tetap di akar `src/`.
+- `apps/alur-workflow/src/features/`: fitur `publisher` (halaman/penjualan), `machines`, `agents`, `workflow`, `artifacts`, `settings`, dan `home`. Entry point, API client, jalur aplikasi, model AI bersama dan worker MCP tetap di akar `src/`.
 - `apps/alur-workflow/functions/`: implementasi API Alur; `functions/alur/`: adapter Cloudflare Pages di lokasi yang diwajibkan deployment. Kedua folder memiliki tugas berbeda.
 - `apps/alur-workflow/worker/`: pelaksana produksi server; `apps/alur-workflow/public/runner.py`: runner yang diunduh pengguna. Keduanya bukan duplikat yang boleh dihapus.
 - `server/api.mjs`: API untuk server preview dan pengujian; `server/edge.mjs`: implementasi commerce yang dipanggil Edge Function.

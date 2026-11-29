@@ -4,6 +4,10 @@ Keputusan pemilik, 29 November 2026: website mempunyai dua bagian utama. **Orang
 
 **Status implementasi, 29 November 2026:** editor React Flow, Artefak GitHub, pilihan template Alur/mesin dan protokol eksekusi snapshot produksi sudah diimplementasikan dan diuji. Produksi website tetap mengikuti `cloudflare-store`; PR #41, #42 dan #43 sudah digabung ke produksi. Integrasi worker dan panduan penyiapan disediakan; pemilik belum menyediakan host worker. Tidak ada klaim bahwa worker selalu aktif atau produksi mesin baru telah berjalan otomatis di server.
 
+## Pembaruan konsep penerbitan
+
+Pemilik menyetujui OrangMesin seperti Linktree dan Alur sebagai admin untuk mengatur profil, kartu, urutan, tema, mesin gratis/berbayar, harga dan penjualan. Workflow dan Artefak tetap tersedia di Alur. [Panduan penerbitan](../alur/PENERBITAN.md) menjelaskan draf, publikasi, review kandidat dan batas akses; arahan ini memperluas fungsi Alur yang sebelumnya hanya berfokus pada workflow.
+
 ## Hasil konsolidasi
 
 - [Audit awal](AUDIT.md) dan [snapshot awal](branch-snapshot.json) tetap sebagai bukti historis 49 branch pada commit `6aa1762`, bukan keadaan remote terkini.

@@ -2,11 +2,11 @@ import {useState} from 'react';
 import {alurBase} from '../../paths';
 
 export const reviewProducts = new Set(['tanabe-h74','alfa-laval-mab206s','shinko-gj-sim']);
-const revisions = ['r03', 'r02'] as const;
+const revisions = ['r04', 'r03', 'r02'] as const;
 
 export default function ModelReview({productId,title}:{productId:string;title:string}) {
   const [opened,setOpened] = useState(false);
-  const [revision,setRevision] = useState<(typeof revisions)[number]>('r03');
+  const [revision,setRevision] = useState<(typeof revisions)[number]>('r04');
   const label = revision.toUpperCase();
   const path = alurBase+'api/model-review?'+new URLSearchParams({product:productId,revision});
   return <section className="artifact-viewer owner-machine-preview" aria-label={'Kandidat '+label+' '+title}>

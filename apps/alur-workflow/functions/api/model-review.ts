@@ -14,7 +14,7 @@ export const onRequest: PagesFunction = async ({request}) => {
   const page = new URL(request.url);
   const product = page.searchParams.get('product') || '';
   const revision = page.searchParams.get('revision');
-  if(!products.has(product) || (revision !== 'r02' && revision !== 'r03')) return error(404,'Revisi belum terdaftar.');
+  if(!products.has(product) || !['r02','r03','r04'].includes(revision || '')) return error(404,'Revisi belum terdaftar.');
   const token = cookie(request,'alur_access');
   const status = await adminStatus(token);
   if(status !== 200) return error(status,errorText(status));

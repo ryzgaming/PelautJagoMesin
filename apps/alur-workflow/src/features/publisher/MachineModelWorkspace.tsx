@@ -308,7 +308,7 @@ export default function MachineModelWorkspace(props: Props) {
           )}
         </div>
         <p id={"compare-note-" + id} className="artifact-inline-note">
-          {hasReview ? "Kandidat R02 memiliki paket tersendiri. Workspace pembanding mengikuti versi produk yang sedang aktif." : "Perbandingan memerlukan dua versi model dengan preview yang terikat ke sumbernya. Snapshot repositori saja belum menjadi dua versi model."}
+          {hasReview ? "Pilih R03 atau R02 untuk membuka paket kandidat. Workspace pembanding mengikuti versi produk yang sedang aktif." : "Perbandingan memerlukan dua versi model dengan preview yang terikat ke sumbernya. Snapshot repositori saja belum menjadi dua versi model."}
         </p>
         <div className={hasReview && compareReview ? "review-model-compare" : undefined}>
         {product && hasReview && <ModelReview key={product.id} productId={product.id} title={title}/>}
@@ -352,7 +352,7 @@ export default function MachineModelWorkspace(props: Props) {
       </div>
       {tab === "source" && (
         <div className="artifact-source">
-          {hasReview && <p className="artifact-inline-note">Kandidat R02 tersimpan dalam paket privat pemilik. Lihat komponen, sumber, dan batas pengukuran pada panel Komponen di dalam preview R02.</p>}
+          {hasReview && <p className="artifact-inline-note">Kandidat R03 dan R02 tersedia untuk review pemilik. Panel Komponen memuat sumber dan batas pengukuran tiap revisi.</p>}
           <div className="artifact-source-summary">
             <h3>{versionLabel}</h3>
             <p>

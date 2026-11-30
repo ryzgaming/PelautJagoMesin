@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useEffect,useRef,useState} from 'react';
 import {alurBase} from '../../paths';
 
 export const reviewProducts = new Set(['tanabe-h74','alfa-laval-mab206s','shinko-gj-sim']);
@@ -7,6 +7,15 @@ const revisions = ['r04', 'r03', 'r02'] as const;
 export default function ModelReview({productId,title}:{productId:string;title:string}) {
   const [opened,setOpened] = useState(false);
   const [revision,setRevision] = useState<(typeof revisions)[number]>('r04');
+  const frame = useRef<HTMLIFrameElement>(null);
+  useEffect(()=>{
+    if(!opened)return;
+    const close=(e:MessageEvent)=>{
+      if(frame.current && e.source===frame.current.contentWindow && e.data?.type==='orangmesin:close-review')setOpened(false);
+    };
+    window.addEventListener('message',close);
+    return ()=>window.removeEventListener('message',close);
+  },[opened]);
   const label = revision.toUpperCase();
   const path = alurBase+'api/model-review?'+new URLSearchParams({product:productId,revision});
   return <section className="artifact-viewer owner-machine-preview" aria-label={'Kandidat '+label+' '+title}>
@@ -16,7 +25,7 @@ export default function ModelReview({productId,title}:{productId:string;title:st
         {opened && <button onClick={()=>setOpened(false)}>Tutup kandidat</button>}
       </div>
     </div>
-    {opened ? <iframe key={path} src={path} sandbox="allow-scripts" title={'Kandidat '+label+' '+title} allowFullScreen/>
+    {opened ? <iframe ref={frame} key={path} src={path} sandbox="allow-scripts" title={'Kandidat '+label+' '+title} allowFullScreen/>
       : <div className="machine-model-empty"><h3>Kandidat {label} untuk review pemilik</h3>
         <p>Pilih revisi untuk memeriksa bentuk rakitan, komponen dan mekanisme.</p>
         <button onClick={()=>setOpened(true)}>Buka kandidat {label}</button>

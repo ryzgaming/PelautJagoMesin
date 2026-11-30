@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "notice": "Scope adalah tugas penelitian, bukan daftar komponen OEM yang sudah dibuktikan. Applicability ditetapkan berdasarkan sumber. Kontrak toolkit diesel perlu diadaptasi sebelum gate non-diesel dipakai.",
+  "machines": [
+    {
+      "sourceStatus": "must-audit-current-runtime",
+      "serialStatus": "unknown",
+      "replaceOnlyAfterOwnerApproval": true,
+      "qaStatus": "UNVERIFIED",
+      "id": "man-l2330h",
+      "name": "MAN L23/30H Mk3",
+      "brand": "MAN",
+      "model": "L23/30H Mk3",
+      "family": "diesel-engine",
+      "toolkitScaffold": true,
+      "scope": [
+        "blok-poros-piston",
+        "kepala-katup",
+        "injeksi-bahan-bakar",
+        "turbo-udara-gas",
+        "pelumasan",
+        "pendinginan",
+        "starting",
+        "timing",
+        "jalur-fluida",
+        "kinematika-benturan"
+      ]
+    },
+    {
+      "sourceStatus": "must-audit-current-runtime",
+      "serialStatus": "unknown",
+      "replaceOnlyAfterOwnerApproval": true,
+      "qaStatus": "UNVERIFIED",
+      "id": "tanabe-h74",
+      "name": "Tanabe H-74",
+      "brand": "Tanabe",
+      "model": "H-74",
+      "family": "compressor",
+      "toolkitScaffold": false,
+      "scope": [
+        "cranktrain-piston",
+        "suction-discharge-valves",
+        "unloader",
+        "coolers",
+        "lubrication",
+        "drive",
+        "jalur-fluida",
+        "kinematika-benturan"
+      ]
+    },
+    {
+      "sourceStatus": "must-audit-current-runtime",
+      "serialStatus": "unknown",
+      "replaceOnlyAfterOwnerApproval": true,
+      "qaStatus": "UNVERIFIED",
+      "id": "alfa-laval-mab206s",
+      "name": "Alfa Laval MAB 206S-24",
+      "brand": "Alfa Laval",
+      "model": "MAB 206S-24",
+      "family": "separator",
+      "toolkitScaffold": false,
+      "scope": [
+        "bowl-disc-stack",
+        "spindle-bearings",
+        "drive",
+        "sealing",
+        "fluid-interfaces",
+        "lubrication",
+        "kinematika-benturan"
+      ]
+    },
+    {
+      "sourceStatus": "must-audit-current-runtime",
+      "serialStatus": "unknown",
+      "replaceOnlyAfterOwnerApproval": true,
+      "qaStatus": "UNVERIFIED",
+      "id": "shinko-gj-sim",
+      "name": "Shinko GJ 80-25",
+      "brand": "Shinko",
+      "model": "GJ 80-25",
+      "family": "pump",
+      "toolkitScaffold": false,
+      "scope": [
+        "impeller-casing",
+        "shaft-bearing",
+        "mechanical-seal",
+        "coupling-drive",
+        "fluid-interfaces",
+        "kinematika-benturan"
+      ]
+    }
+  ]
+}

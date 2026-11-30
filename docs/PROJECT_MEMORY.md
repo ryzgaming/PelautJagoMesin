@@ -2,6 +2,8 @@
 
 ## Keputusan aktif
 
+- **ENGINE-STUDIO-001 · 30 November 2026:** pemilik menyetujui nama OrangMesin Engine Studio untuk paket perangkat produksi Yanmar yang dapat diperbarui dan dipakai lintas mesin. Upgrade dilakukan satu per satu, mulai MAN L23/30H Mk3; lalu Tanabe H-74, Alfa Laval MAB 206S-24, Shinko GJ 80-25. Yanmar dipertahankan sebagai acuan mutu. Pemilik menyetujui penggantian/penghapusan versi lama dari website hanya setelah menerima pembaruan yang sama; riwayat Git tetap disimpan. Review kandidat wajib langsung di Alur Mesin.
+
 - **ALUR-MODEL-INLINE-001 · 29 November 2026 · aturan mutlak pemilik:** model harus terlihat dan dapat digunakan langsung di panel Mesin Alur. Kartu Hatlapa “Workspace tersedia / Buka workspace” ditolak karena hanya mengarah ke situs lain. Sumber model harus diimpor dan dimuat dalam viewer Alur; tautan asal hanya provenance. Jangan mengklaim selesai ketika baru menambahkan tautan. Status review/katalog dan akses tetap terpisah.
 
 - **ARAH-PRODUK-001 · 29 November 2026 · disetujui pemilik:** hanya dua bagian utama, OrangMesin (website/katalog/workspace 3D) dan Alur (workflow node seperti n8n). Artefak berada di dalam Alur dengan sumber/master/generator/runtime/QA/handoff yang dapat diambil lewat GitHub lintas GPT, Claude dan Gemini. Checkout lokal boleh untuk bekerja; hasil bersama tidak hanya di chat privat. Model direview pemilik sebelum katalog. [Rencana](perombakan/README.md).

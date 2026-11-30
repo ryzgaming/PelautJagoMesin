@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "automatedExecutor": false,
+  "initialState": "research",
+  "sequentialMachines": true,
+  "transitions": [
+    {
+      "from": "research",
+      "to": "modeling",
+      "requires": [
+        "baseline_source_hash",
+        "variant_and_source_register",
+        "datum",
+        "specialist_expected_parts",
+        "actual_agent_assignments"
+      ]
+    },
+    {
+      "from": "modeling",
+      "to": "independent_qa",
+      "requires": [
+        "candidate_model_runtime_ui_hashes",
+        "inventory_and_nested_assembly_map",
+        "motion_and_fluid_routes",
+        "source_evidence",
+        "six_view_renders"
+      ]
+    },
+    {
+      "from": "independent_qa",
+      "to": "owner_review",
+      "requires": [
+        "independent_qa_actor",
+        "scoped_pass_with_no_open_blockers",
+        "inspected_render_and_reference_pairs",
+        "desktop_mobile_viewer_evidence",
+        "local_inline_preview_bound_to_candidate_hash"
+      ]
+    },
+    {
+      "from": "owner_review",
+      "to": "approved",
+      "requires": [
+        "explicit_owner_approval_evidence",
+        "approved_revision",
+        "approved_candidate_hash"
+      ]
+    },
+    {
+      "from": "approved",
+      "to": "replaced",
+      "requires": [
+        "same_approved_candidate_hash",
+        "same_catalog_product_id",
+        "preserved_buyer_entitlements_and_owner_prices",
+        "deployed_replacement_verified",
+        "recoverable_prior_source_commit"
+      ]
+    },
+    {
+      "from": "replaced",
+      "to": "retired_old_presentation",
+      "requires": [
+        "old_model_removed_from_active_views",
+        "new_model_still_loads",
+        "git_history_retained"
+      ]
+    }
+  ],
+  "failurePolicy": {
+    "qaFailure": "return to modeling with recorded findings",
+    "evidenceGap": "remain draft/UNVERIFIED; continue verifiable work",
+    "candidateHashChangedAfterApproval": "invalidate approval; return to independent_qa",
+    "ownerRejects": "return to modeling; old active model stays",
+    "noActualWorker": "prepare/integrate only; do not claim autonomous production"
+  },
+  "forbidden": [
+    "agent self-approval for catalog",
+    "removal of old model before owner approval",
+    "using external link as inline preview",
+    "copying Yanmar dimensions to another engine",
+    "deleting buyer entitlements with a model replacement"
+  ]
+}

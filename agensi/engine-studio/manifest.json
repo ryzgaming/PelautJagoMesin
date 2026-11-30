@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "id": "orangmesin-engine-studio",
+  "name": "OrangMesin Engine Studio",
+  "version": "1.0.0",
+  "purpose": "Perangkat produksi dan peningkatan mesin bersama; sumber kanonis tidak diduplikasi.",
+  "resourceBase": "repository-root",
+  "lockFile": "resources.lock.json",
+  "resources": [
+    {
+      "id": "rules",
+      "path": "AGENTS.md",
+      "kind": "file"
+    },
+    {
+      "id": "gemini-effects-policy",
+      "path": "GEMINI.md",
+      "kind": "file"
+    },
+    {
+      "id": "adoption",
+      "path": "agensi/ADOPSI-AI.md",
+      "kind": "file"
+    },
+    {
+      "id": "agency-registry",
+      "path": "agensi/registri.json",
+      "kind": "file"
+    },
+    {
+      "id": "agent-profiles",
+      "path": ".codex/agents",
+      "kind": "tree"
+    },
+    {
+      "id": "skills",
+      "path": ".agents/skills",
+      "kind": "tree"
+    },
+    {
+      "id": "codex-config",
+      "path": ".codex/config.toml",
+      "kind": "file"
+    },
+    {
+      "id": "production-toolkit",
+      "path": "tools/gpt-production",
+      "kind": "tree"
+    },
+    {
+      "id": "worker",
+      "path": "apps/alur-workflow/worker",
+      "kind": "tree"
+    },
+    {
+      "id": "workspace-standard",
+      "path": "docs/workspace/README.md",
+      "kind": "file"
+    },
+    {
+      "id": "project-memory",
+      "path": "docs/PROJECT_MEMORY.md",
+      "kind": "file"
+    },
+    {
+      "id": "product-contract",
+      "path": "docs/perombakan/KONTRAK.md",
+      "kind": "file"
+    },
+    {
+      "id": "artifact-guide",
+      "path": "agensi/artefak/README.md",
+      "kind": "file"
+    },
+    {
+      "id": "artifact-builder",
+      "path": "scripts/build-artifacts.mjs",
+      "kind": "file"
+    },
+    {
+      "id": "artifact-integrity",
+      "path": "scripts/artifact-package.mjs",
+      "kind": "file"
+    },
+    {
+      "id": "template-api",
+      "path": "dist/assets/machine-templates.js",
+      "kind": "file"
+    },
+    {
+      "id": "template-css",
+      "path": "dist/assets/machine-templates.css",
+      "kind": "file"
+    },
+    {
+      "id": "assembly-ui",
+      "path": "dist/assets/assembly-diagram.js",
+      "kind": "file"
+    },
+    {
+      "id": "shared-workspace",
+      "path": "dist/assets/studio.js",
+      "kind": "file"
+    },
+    {
+      "id": "yanmar-model-manifest",
+      "path": "produksi/yanmar-6aym-wet-r06/model/manifest.json",
+      "kind": "file"
+    },
+    {
+      "id": "yanmar-runtime",
+      "path": "produksi/yanmar-6aym-wet-r06/runtime",
+      "kind": "tree"
+    },
+    {
+      "id": "yanmar-ui",
+      "path": "produksi/yanmar-6aym-wet-r06/ui-workspace",
+      "kind": "tree"
+    },
+    {
+      "id": "yanmar-package-index",
+      "path": "produksi/yanmar-6aym-wet-r06/MANIFEST-PAKET.json",
+      "kind": "bundle-index"
+    },
+    {
+      "id": "yanmar-provenance",
+      "path": "produksi/yanmar-6aym-wet-r06/ASAL-PAKET.json",
+      "kind": "file"
+    },
+    {
+      "id": "studio-cli",
+      "path": "agensi/engine-studio/studio.py",
+      "kind": "file"
+    },
+    {
+      "id": "studio-presets",
+      "path": "agensi/engine-studio/presets.json",
+      "kind": "file"
+    },
+    {
+      "id": "studio-lifecycle",
+      "path": "agensi/engine-studio/lifecycle.json",
+      "kind": "file"
+    },
+    {
+      "id": "studio-guide",
+      "path": "agensi/engine-studio/README.md",
+      "kind": "file"
+    }
+  ],
+  "qualityReference": {
+    "machineId": "yanmar-6aym-wet-r06",
+    "package": "produksi/yanmar-6aym-wet-r06",
+    "geometryRevision": "r06",
+    "visualFeedback": "Modelnya bagus — pemilik, 28 November 2026",
+    "oemAccuracy": "UNVERIFIED",
+    "physicalPhoneTest": "UNVERIFIED",
+    "use": "Proses, kedalaman eksplorasi, pola runtime/UI dan mutu visual; bukan dimensi, varian, jumlah part atau kelulusan mesin lain."
+  },
+  "boundaries": {
+    "model": "model/ — model dan data saja",
+    "runtime": "runtime/ — renderer, mekanisme, efek dan audio",
+    "ui": "ui-workspace/ — presentasi dan kontrol",
+    "production": "agensi/produksi/ — generator, input, alat dan provenance",
+    "evidence": "agensi/referensi/ dan agensi/qa/ — sumber, pemeriksaan dan temuan"
+  },
+  "review": {
+    "location": "Alur → Mesin → Model & versi → Preview",
+    "inlineRequired": true,
+    "externalLinkAloneComplete": false,
+    "independentQaRequired": true,
+    "ownerApprovalBeforeReplacement": true,
+    "oldVersionRemoval": "Hapus dari penyajian aktif setelah penggantian disetujui; pertahankan riwayat Git dan akses pembeli.",
+    "automaticCatalogMutation": false
+  },
+  "execution": {
+    "profilePresenceProvesAgentRun": false,
+    "workerHostProvisioned": false,
+    "prepareRunsAgents": false,
+    "preparePublishesOrDeletes": false
+  },
+  "upgradeQueue": [
+    "man-l2330h",
+    "tanabe-h74",
+    "alfa-laval-mab206s",
+    "shinko-gj-sim"
+  ],
+  "protectedReferenceMachines": [
+    "yanmar-6aym-wet-r06"
+  ]
+}

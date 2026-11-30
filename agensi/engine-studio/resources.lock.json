@@ -1,0 +1,560 @@
+{
+  "schemaVersion": 1,
+  "studioVersion": "1.0.0",
+  "manifestSha256": "365afa3bdd0c91df1b820fb25c2508af0bceb5bedd50958996e23f9ee008736f",
+  "groups": {
+    "rules": [
+      "AGENTS.md"
+    ],
+    "gemini-effects-policy": [
+      "GEMINI.md"
+    ],
+    "adoption": [
+      "agensi/ADOPSI-AI.md"
+    ],
+    "agency-registry": [
+      "agensi/registri.json"
+    ],
+    "agent-profiles": [
+      ".codex/agents/pemodel_eksterior.toml",
+      ".codex/agents/qa_visual_viewer.toml",
+      ".codex/agents/referensi_visual.toml",
+      ".codex/agents/spesialis_blok_poros_piston.toml",
+      ".codex/agents/spesialis_efek_visual.toml",
+      ".codex/agents/spesialis_injeksi_bahan_bakar.toml",
+      ".codex/agents/spesialis_jalur_fluida.toml",
+      ".codex/agents/spesialis_kepala_katup.toml",
+      ".codex/agents/spesialis_kinematika_benturan.toml",
+      ".codex/agents/spesialis_pelumasan_pompa.toml",
+      ".codex/agents/spesialis_pendingin_penukar_panas.toml",
+      ".codex/agents/spesialis_pendingin_pompa_katup.toml",
+      ".codex/agents/spesialis_starter_pengisian.toml",
+      ".codex/agents/spesialis_transmisi_timing.toml",
+      ".codex/agents/spesialis_turbo_udara_gas.toml"
+    ],
+    "skills": [
+      ".agents/skills/animasi-aliran-mesin/SKILL.md",
+      ".agents/skills/animasi-aliran-mesin/references/gaya-efek.json",
+      ".agents/skills/animasi-aliran-mesin/references/palet-media.md",
+      ".agents/skills/animasi-aliran-mesin/scripts/capture_flow.py",
+      ".agents/skills/animasi-aliran-mesin/scripts/combustion-glow.js",
+      ".agents/skills/animasi-aliran-mesin/scripts/demo.html",
+      ".agents/skills/animasi-aliran-mesin/scripts/flow-ribbons.js",
+      ".agents/skills/animasi-aliran-mesin/scripts/lab.html",
+      ".agents/skills/blender-animasi-mesin/SKILL.md",
+      ".agents/skills/blender-animasi-mesin/scripts/crank_rig.py",
+      ".agents/skills/blender-animasi-mesin/scripts/render_strip.py",
+      ".agents/skills/lookdev-efek-mesin/SKILL.md",
+      ".agents/skills/lookdev-efek-mesin/references/rubrik-visual-cgi.md"
+    ],
+    "codex-config": [
+      ".codex/config.toml"
+    ],
+    "production-toolkit": [
+      "tools/gpt-production/PROMPT-GPT.md",
+      "tools/gpt-production/PROVENANCE.json",
+      "tools/gpt-production/README.md",
+      "tools/gpt-production/assembly_scope.py",
+      "tools/gpt-production/docs/FLOW-ROUTING.md",
+      "tools/gpt-production/docs/MOTION-QA.md",
+      "tools/gpt-production/docs/ROLE-PROMPTS.md",
+      "tools/gpt-production/docs/SPECIALISTS.md",
+      "tools/gpt-production/flow_scope.py",
+      "tools/gpt-production/motion_scope.py",
+      "tools/gpt-production/probe_flow.py",
+      "tools/gpt-production/probe_motion_bounds.py",
+      "tools/gpt-production/render_six.py",
+      "tools/gpt-production/specialists.json",
+      "tools/gpt-production/tests/blender_motion_smoke.py",
+      "tools/gpt-production/tests/test_assembly_scope.py",
+      "tools/gpt-production/tests/test_flow_scope.py",
+      "tools/gpt-production/tests/test_motion_scope.py",
+      "tools/gpt-production/tests/test_toolkit.py",
+      "tools/gpt-production/toolkit.py"
+    ],
+    "worker": [
+      "apps/alur-workflow/worker/README.md",
+      "apps/alur-workflow/worker/SETUP.md",
+      "apps/alur-workflow/worker/hosted_worker.py",
+      "apps/alur-workflow/worker/test_hosted_worker.py",
+      "apps/alur-workflow/worker/test_workflow_runner.py",
+      "apps/alur-workflow/worker/workflow_runner.py"
+    ],
+    "workspace-standard": [
+      "docs/workspace/README.md"
+    ],
+    "project-memory": [
+      "docs/PROJECT_MEMORY.md"
+    ],
+    "product-contract": [
+      "docs/perombakan/KONTRAK.md"
+    ],
+    "artifact-guide": [
+      "agensi/artefak/README.md"
+    ],
+    "artifact-builder": [
+      "scripts/build-artifacts.mjs"
+    ],
+    "artifact-integrity": [
+      "scripts/artifact-package.mjs"
+    ],
+    "template-api": [
+      "dist/assets/machine-templates.js"
+    ],
+    "template-css": [
+      "dist/assets/machine-templates.css"
+    ],
+    "assembly-ui": [
+      "dist/assets/assembly-diagram.js"
+    ],
+    "shared-workspace": [
+      "dist/assets/studio.js"
+    ],
+    "yanmar-model-manifest": [
+      "produksi/yanmar-6aym-wet-r06/model/manifest.json"
+    ],
+    "yanmar-runtime": [
+      "produksi/yanmar-6aym-wet-r06/runtime/README.md",
+      "produksi/yanmar-6aym-wet-r06/runtime/engine-session.js",
+      "produksi/yanmar-6aym-wet-r06/runtime/manifest.json",
+      "produksi/yanmar-6aym-wet-r06/runtime/powertrain.js",
+      "produksi/yanmar-6aym-wet-r06/runtime/vendor/THREE-LICENSE.txt",
+      "produksi/yanmar-6aym-wet-r06/runtime/vendor/combustion-glow.js",
+      "produksi/yanmar-6aym-wet-r06/runtime/vendor/engine-audio.js",
+      "produksi/yanmar-6aym-wet-r06/runtime/vendor/flow-ribbons.js",
+      "produksi/yanmar-6aym-wet-r06/runtime/vendor/functional-motion.js",
+      "produksi/yanmar-6aym-wet-r06/runtime/vendor/three-bundle.js"
+    ],
+    "yanmar-ui": [
+      "produksi/yanmar-6aym-wet-r06/ui-workspace/README.md",
+      "produksi/yanmar-6aym-wet-r06/ui-workspace/assets/assembly-diagram.js",
+      "produksi/yanmar-6aym-wet-r06/ui-workspace/assets/machine-templates.css",
+      "produksi/yanmar-6aym-wet-r06/ui-workspace/assets/machine-templates.js",
+      "produksi/yanmar-6aym-wet-r06/ui-workspace/assets/studio.css",
+      "produksi/yanmar-6aym-wet-r06/ui-workspace/index.html",
+      "produksi/yanmar-6aym-wet-r06/ui-workspace/minimal.css",
+      "produksi/yanmar-6aym-wet-r06/ui-workspace/minimal.html",
+      "produksi/yanmar-6aym-wet-r06/ui-workspace/minimal.js",
+      "produksi/yanmar-6aym-wet-r06/ui-workspace/perbandingan.html",
+      "produksi/yanmar-6aym-wet-r06/ui-workspace/presentation.js",
+      "produksi/yanmar-6aym-wet-r06/ui-workspace/studio.js",
+      "produksi/yanmar-6aym-wet-r06/ui-workspace/suku-cadang.html"
+    ],
+    "yanmar-package-index": [
+      "produksi/yanmar-6aym-wet-r06/MANIFEST-PAKET.json"
+    ],
+    "yanmar-provenance": [
+      "produksi/yanmar-6aym-wet-r06/ASAL-PAKET.json"
+    ],
+    "studio-cli": [
+      "agensi/engine-studio/studio.py"
+    ],
+    "studio-presets": [
+      "agensi/engine-studio/presets.json"
+    ],
+    "studio-lifecycle": [
+      "agensi/engine-studio/lifecycle.json"
+    ],
+    "studio-guide": [
+      "agensi/engine-studio/README.md"
+    ]
+  },
+  "files": {
+    ".agents/skills/animasi-aliran-mesin/SKILL.md": {
+      "sha256": "66c02f54b749e64da34f964728d8a9cdd0d44fd68bf3e7ad3291b82842b91602",
+      "size": 9131
+    },
+    ".agents/skills/animasi-aliran-mesin/references/gaya-efek.json": {
+      "sha256": "fd652cf84eab52ee8df1b33938e5c0d4754157ffe726ce1fd825b156269c0a87",
+      "size": 2208
+    },
+    ".agents/skills/animasi-aliran-mesin/references/palet-media.md": {
+      "sha256": "67e8bd6c4f1e616ba27f395af3a497416030803dbe708bc60e2196d236948ab5",
+      "size": 2224
+    },
+    ".agents/skills/animasi-aliran-mesin/scripts/capture_flow.py": {
+      "sha256": "119eb3f8f47a7c10f17ef1a6e1804561abd9af764124809c75d5ec39a21658dd",
+      "size": 5580
+    },
+    ".agents/skills/animasi-aliran-mesin/scripts/combustion-glow.js": {
+      "sha256": "46df6bfb3200b34d411d825c069f904c37375d6106c53c8ed464b575747fc7fb",
+      "size": 13737
+    },
+    ".agents/skills/animasi-aliran-mesin/scripts/demo.html": {
+      "sha256": "7a1b44dee5a5e46d7b6612f985e01517a1841753b9279889f2a00cef51ab1327",
+      "size": 6241
+    },
+    ".agents/skills/animasi-aliran-mesin/scripts/flow-ribbons.js": {
+      "sha256": "34a74b961e2e975be8f10403274f3caa1ec7e0030e98ca36f72439ffad396f6e",
+      "size": 17594
+    },
+    ".agents/skills/animasi-aliran-mesin/scripts/lab.html": {
+      "sha256": "c5b81910feb746d90cbb2d46fbd9b8cd00beef5d0631a84e0936f4b56909ccc2",
+      "size": 10582
+    },
+    ".agents/skills/blender-animasi-mesin/SKILL.md": {
+      "sha256": "71b811a716a60f2a0b9b3e304391de61b691b6c95fed23464f5e7f024a7d65e3",
+      "size": 5604
+    },
+    ".agents/skills/blender-animasi-mesin/scripts/crank_rig.py": {
+      "sha256": "5d040e994aa24b176f85f9be0da5969957c641abdf4bf11eddf695a28916ab66",
+      "size": 7224
+    },
+    ".agents/skills/blender-animasi-mesin/scripts/render_strip.py": {
+      "sha256": "12d375da0be8004dc5568de051cb1ebbd4b20d149749aae3d4bc2e9dbfbfc54c",
+      "size": 7405
+    },
+    ".agents/skills/lookdev-efek-mesin/SKILL.md": {
+      "sha256": "554a9aeda1fdd8dd8328fabac4852147fd3b4109dd736dda3fc224050f1890da",
+      "size": 8600
+    },
+    ".agents/skills/lookdev-efek-mesin/references/rubrik-visual-cgi.md": {
+      "sha256": "55407abf8a6566c3cdd8ea206e8a233fabb271fe3d5f8ca73e05902b6629398e",
+      "size": 2962
+    },
+    ".codex/agents/pemodel_eksterior.toml": {
+      "sha256": "a1977ee26ddab0ebb50a0f172534fec6857665136833c477193f52aadc41b22f",
+      "size": 1595
+    },
+    ".codex/agents/qa_visual_viewer.toml": {
+      "sha256": "bae3f2442234534bc27ca46c115cebc1d0f080ffa3ecd3ddf4796f07f128b212",
+      "size": 2195
+    },
+    ".codex/agents/referensi_visual.toml": {
+      "sha256": "586c9ded632396beda7c7c494d086e08a8ca2f0f9b86c406117204f4fcdeff7c",
+      "size": 1502
+    },
+    ".codex/agents/spesialis_blok_poros_piston.toml": {
+      "sha256": "96e0546fffc96e3020094bc5e924618d20426c3b73a81c7bdadffdc27dd84ec6",
+      "size": 1255
+    },
+    ".codex/agents/spesialis_efek_visual.toml": {
+      "sha256": "b37a81960d3cb617ce9d4bd48dd81d5025d200cbf0657d4d9605d4f9a594bf7b",
+      "size": 3565
+    },
+    ".codex/agents/spesialis_injeksi_bahan_bakar.toml": {
+      "sha256": "f3ab3b5804d6432452ed735312a4f7cf572055a20703dc59179336c6ae6fcc23",
+      "size": 1324
+    },
+    ".codex/agents/spesialis_jalur_fluida.toml": {
+      "sha256": "3fa4e0f791c53bcde7fcbacda1026ae8a7d8a6da1755a309a8d63ad8d438aa03",
+      "size": 2209
+    },
+    ".codex/agents/spesialis_kepala_katup.toml": {
+      "sha256": "8ec71e505593c9c76373054da52efd670c146ec1619c54ce4ed7b56746f4e2e5",
+      "size": 1256
+    },
+    ".codex/agents/spesialis_kinematika_benturan.toml": {
+      "sha256": "fc7c62e90a21e1f9820fe2edfa741b6fbd2a4db101b5ba3c58fca6c3b73bff87",
+      "size": 1763
+    },
+    ".codex/agents/spesialis_pelumasan_pompa.toml": {
+      "sha256": "88ee83411e128bc88e70c7421cb19563d808f24ebac061c85e749a1d7f4f6fe0",
+      "size": 1244
+    },
+    ".codex/agents/spesialis_pendingin_penukar_panas.toml": {
+      "sha256": "0c2bc2063c2ac2406f7db4b367a78f22f9b9cd4cc22af070a97f951860c55114",
+      "size": 1400
+    },
+    ".codex/agents/spesialis_pendingin_pompa_katup.toml": {
+      "sha256": "99efd25fb90a5c531460b09508d39c10637bf501e0771851d543b007f10138ed",
+      "size": 1245
+    },
+    ".codex/agents/spesialis_starter_pengisian.toml": {
+      "sha256": "5e12e767bbe09fe2319d2d68b814028a435bb34ecee64ae491b0d45b6bb9b2ad",
+      "size": 1264
+    },
+    ".codex/agents/spesialis_transmisi_timing.toml": {
+      "sha256": "06d01c8a74a5c424e973250e138e4419a24088c8647086b0d42c787aae4615a2",
+      "size": 1314
+    },
+    ".codex/agents/spesialis_turbo_udara_gas.toml": {
+      "sha256": "d3a1f34f69d7c1048134f4bceeaec16fbc4634fd072914a6bcffb85eccdbd006",
+      "size": 1307
+    },
+    ".codex/config.toml": {
+      "sha256": "e4729e244d0ef943c6184eb546a767d45e0dbb170f4f15c4185e99339b8af36c",
+      "size": 946
+    },
+    "AGENTS.md": {
+      "sha256": "de207c9cdef85f2e43e957d9b508abc67e0bb2fc651cee5807c810c876a25380",
+      "size": 15133
+    },
+    "GEMINI.md": {
+      "sha256": "faae64cd142fb1a9b89a2bc77e4ae62f5ab7bd2c58df4ce6eca77be8f2eff16d",
+      "size": 5223
+    },
+    "agensi/ADOPSI-AI.md": {
+      "sha256": "4f488d102829e1ee528bb1c2af46d81da138ff6af36778e6510a7b269e9027c5",
+      "size": 19936
+    },
+    "agensi/artefak/README.md": {
+      "sha256": "b96db346c1d8804f721929a5c9bc9c1275c1b022551a7726715b45dc0b8f4fdb",
+      "size": 7002
+    },
+    "agensi/engine-studio/README.md": {
+      "sha256": "f11f3cc135adeb6432a19829f73d8828f983caad6f65b4c09c52949d93671d6e",
+      "size": 6974
+    },
+    "agensi/engine-studio/lifecycle.json": {
+      "sha256": "b6e04a489eecc336279df018613a4b88fd2b2abae94f7560ec05968c8977e04e",
+      "size": 2379
+    },
+    "agensi/engine-studio/presets.json": {
+      "sha256": "15f5b25da0467876a9a748c0acfd26fdd6a556d301400158802424fcf3044395",
+      "size": 2542
+    },
+    "agensi/engine-studio/studio.py": {
+      "sha256": "cfd993ab8b81781d7e2bdb59403b391110da2fe95c8892c180c313ef04bd6b50",
+      "size": 10926
+    },
+    "agensi/registri.json": {
+      "sha256": "a579c66e9b641533a8bcbe5e401b563e41642f116c3be501eb28eadfc8517818",
+      "size": 5718
+    },
+    "apps/alur-workflow/worker/README.md": {
+      "sha256": "d3443e6f1abe711ac43fd4ec4c7f7111477286d9ffd29673079f7dcb7603b61d",
+      "size": 39090
+    },
+    "apps/alur-workflow/worker/SETUP.md": {
+      "sha256": "089192957eafde813108f40973b93204c846a17792c4ac3dff01da2210d748a6",
+      "size": 8746
+    },
+    "apps/alur-workflow/worker/hosted_worker.py": {
+      "sha256": "b4935b01497739a918f8d547bc42afc19a623fb3787ce51f4b349c6427b96e64",
+      "size": 23223
+    },
+    "apps/alur-workflow/worker/test_hosted_worker.py": {
+      "sha256": "a18e130326b358fd427e180bca0df4f7a8f864b28ebd17cd92e558c04ec955eb",
+      "size": 17134
+    },
+    "apps/alur-workflow/worker/test_workflow_runner.py": {
+      "sha256": "2a8314b014ad98a5ca4d691dfd2ab3ba147fd86085b2ceeff8235f5603293af7",
+      "size": 4033
+    },
+    "apps/alur-workflow/worker/workflow_runner.py": {
+      "sha256": "7a38fd969dc9c85d7e237dce6a8b3d03c8d85c5c28884345426c7c19bb97a3db",
+      "size": 6308
+    },
+    "dist/assets/assembly-diagram.js": {
+      "sha256": "4dd1cdc09746c1b3d65a9453704c8bdaa21e17a08781fc1ef0e17e91d766c473",
+      "size": 7713
+    },
+    "dist/assets/machine-templates.css": {
+      "sha256": "6910d6e697faafee20f8365320bf2ef9d87a9ce40edcd7848389cd93c7b8682c",
+      "size": 11993
+    },
+    "dist/assets/machine-templates.js": {
+      "sha256": "0e7ebb3257ffddada6bce3f422c4997d8a4d3d476e1f2350cd414cecdfdf9d05",
+      "size": 6613
+    },
+    "dist/assets/studio.js": {
+      "sha256": "62b80ebbd36a0f5a9d454ff7b8ced58ba4f8cccd7e5f3edc891324bde5d28b13",
+      "size": 14600
+    },
+    "docs/PROJECT_MEMORY.md": {
+      "sha256": "4dd32bed60fb7da99d5f4849cbde4ed22b8f7789fd80f287fd725129dde1511e",
+      "size": 19119
+    },
+    "docs/perombakan/KONTRAK.md": {
+      "sha256": "67773fb85553a7944626571af47f33d7ede2d4258e8c7a14911bcdd06fcf32f1",
+      "size": 10687
+    },
+    "docs/workspace/README.md": {
+      "sha256": "6bffc4756007c667b7c3ea22edf096582c796dea4d0b00c09bc5cf8b602d19ae",
+      "size": 6981
+    },
+    "produksi/yanmar-6aym-wet-r06/ASAL-PAKET.json": {
+      "sha256": "86f7da7f96bfffc269f389401c39fd8359014d97754a19f3bb9a23b77526cc41",
+      "size": 1554
+    },
+    "produksi/yanmar-6aym-wet-r06/MANIFEST-PAKET.json": {
+      "sha256": "a56d94f456f2ad87520b5af7beb19d5a010864399fff29ae97c319eb5fff1532",
+      "size": 927411
+    },
+    "produksi/yanmar-6aym-wet-r06/model/manifest.json": {
+      "sha256": "04480ed3b3a838151f104a67839df551205db1c3279e1b0c017a836b02c059af",
+      "size": 986
+    },
+    "produksi/yanmar-6aym-wet-r06/runtime/README.md": {
+      "sha256": "34fdfcd360d40bea38e955b39f83136316f0fd732f5c8e3ba88dea53bc92e72a",
+      "size": 4368
+    },
+    "produksi/yanmar-6aym-wet-r06/runtime/engine-session.js": {
+      "sha256": "b18d507be58df1fdec3315f0864501c2b1486252aab773f59cde5b307cb98bfa",
+      "size": 61124
+    },
+    "produksi/yanmar-6aym-wet-r06/runtime/manifest.json": {
+      "sha256": "3b0de1a9be7a066772241b51c5e6b3084cafd5a19a79bfb580a093592dbae9cd",
+      "size": 332
+    },
+    "produksi/yanmar-6aym-wet-r06/runtime/powertrain.js": {
+      "sha256": "178a96fc9d794b0e674ecd7f6efaa62ea677e3b6f9868fff40448d132021edf2",
+      "size": 4342
+    },
+    "produksi/yanmar-6aym-wet-r06/runtime/vendor/THREE-LICENSE.txt": {
+      "sha256": "7dddf7c5b8fd10ee654db8857d75d104b5557889aa5a91fc4ca545ea7c07062f",
+      "size": 1081
+    },
+    "produksi/yanmar-6aym-wet-r06/runtime/vendor/combustion-glow.js": {
+      "sha256": "46df6bfb3200b34d411d825c069f904c37375d6106c53c8ed464b575747fc7fb",
+      "size": 13737
+    },
+    "produksi/yanmar-6aym-wet-r06/runtime/vendor/engine-audio.js": {
+      "sha256": "a2a0036e0f27f753db3549fba5e255f2b548d4cad15239ebfa923ae551407a9d",
+      "size": 9025
+    },
+    "produksi/yanmar-6aym-wet-r06/runtime/vendor/flow-ribbons.js": {
+      "sha256": "34a74b961e2e975be8f10403274f3caa1ec7e0030e98ca36f72439ffad396f6e",
+      "size": 17594
+    },
+    "produksi/yanmar-6aym-wet-r06/runtime/vendor/functional-motion.js": {
+      "sha256": "0933f4bb115d46188055bbcac7444f011bf4a6becb51ad55027ec12053bf040a",
+      "size": 6104
+    },
+    "produksi/yanmar-6aym-wet-r06/runtime/vendor/three-bundle.js": {
+      "sha256": "d8a3523aafca3d7bc8ae5a4bdd6060366d63246fd14639bddd1fef235b191ce4",
+      "size": 726372
+    },
+    "produksi/yanmar-6aym-wet-r06/ui-workspace/README.md": {
+      "sha256": "031a1fb34e8fd66c4bfdd2c998b3b6aef96153dcfa2e11879630e270f4b2085e",
+      "size": 3080
+    },
+    "produksi/yanmar-6aym-wet-r06/ui-workspace/assets/assembly-diagram.js": {
+      "sha256": "23a369dc335584c198d4397d7896fad64e19f59625bcfcefc0b530b7b970b1f4",
+      "size": 8177
+    },
+    "produksi/yanmar-6aym-wet-r06/ui-workspace/assets/machine-templates.css": {
+      "sha256": "6910d6e697faafee20f8365320bf2ef9d87a9ce40edcd7848389cd93c7b8682c",
+      "size": 11993
+    },
+    "produksi/yanmar-6aym-wet-r06/ui-workspace/assets/machine-templates.js": {
+      "sha256": "0e7ebb3257ffddada6bce3f422c4997d8a4d3d476e1f2350cd414cecdfdf9d05",
+      "size": 6613
+    },
+    "produksi/yanmar-6aym-wet-r06/ui-workspace/assets/studio.css": {
+      "sha256": "d1ed93f9be69920f146ff5df9fed108d434274eaee942db612514a764cf03b6c",
+      "size": 9436
+    },
+    "produksi/yanmar-6aym-wet-r06/ui-workspace/index.html": {
+      "sha256": "bc8f1016cb1a2f7989eeccf7891c0bb0fd00e777c6ba659b06f895a3d34588d7",
+      "size": 5058
+    },
+    "produksi/yanmar-6aym-wet-r06/ui-workspace/minimal.css": {
+      "sha256": "b9cd38bbb1e1c97dd33d76e8ea1ec81287a11c177fc409da3cff65980f862762",
+      "size": 1189
+    },
+    "produksi/yanmar-6aym-wet-r06/ui-workspace/minimal.html": {
+      "sha256": "7df21681bd659628313d6f75267d034292cf40958f06f652b586fa97a43a7787",
+      "size": 2073
+    },
+    "produksi/yanmar-6aym-wet-r06/ui-workspace/minimal.js": {
+      "sha256": "522a1b878cadac625f8b1355845b2cb13a252645b8929d5b21b0f56636612594",
+      "size": 3357
+    },
+    "produksi/yanmar-6aym-wet-r06/ui-workspace/perbandingan.html": {
+      "sha256": "7f37b2f14c059e9e5983b5e919ddcef3cae45aad0ef85aed99e48a0f51d5d965",
+      "size": 3860
+    },
+    "produksi/yanmar-6aym-wet-r06/ui-workspace/presentation.js": {
+      "sha256": "1b7f5e3d2a49ade01087b1ebb0cb04db0ca8308a4a2177423a0dee8f31f014fc",
+      "size": 359
+    },
+    "produksi/yanmar-6aym-wet-r06/ui-workspace/studio.js": {
+      "sha256": "039849c6a308eba165478c00862a98d065de9872082af8646821ca8f3678ea84",
+      "size": 47269
+    },
+    "produksi/yanmar-6aym-wet-r06/ui-workspace/suku-cadang.html": {
+      "sha256": "b84ab288d45121ebcdf6fc4884c8d3693d609012f163b5d779160d8d4ff3b902",
+      "size": 4668
+    },
+    "scripts/artifact-package.mjs": {
+      "sha256": "88620b6182c36116ccae402579f1b848d943945483d2edb5b01d2db8603e1f92",
+      "size": 2479
+    },
+    "scripts/build-artifacts.mjs": {
+      "sha256": "ac7ae0c77fc44e84fb7518bb9b5d388dd92bd1d7c6b1a94803eb08cd47df9422",
+      "size": 8219
+    },
+    "tools/gpt-production/PROMPT-GPT.md": {
+      "sha256": "2246794481128f5d153b48d47310e1462ee8431db116368077808f85a95ebd76",
+      "size": 14220
+    },
+    "tools/gpt-production/PROVENANCE.json": {
+      "sha256": "ae4602aaa4e8acf37c850857067caa2f275967eec60105424d0a5a312f69d60f",
+      "size": 394
+    },
+    "tools/gpt-production/README.md": {
+      "sha256": "370e655ed5adb9ebb53b11ac20b8799fdc5a8e8e2ab6b2fcedebbb2b31e88fbd",
+      "size": 8263
+    },
+    "tools/gpt-production/assembly_scope.py": {
+      "sha256": "1aa35d6c26baccae1f484f68b4d4bcddb46cc22e065f9e50875426a53a92b37c",
+      "size": 12448
+    },
+    "tools/gpt-production/docs/FLOW-ROUTING.md": {
+      "sha256": "89fd99a2461a48ef65b81a655a25c2e7036ba0b31411edea5a425f134d492ede",
+      "size": 7490
+    },
+    "tools/gpt-production/docs/MOTION-QA.md": {
+      "sha256": "2774b64fde4f7151eca1ad2fd31583da10428b4ab915ecf998777027c614c5ea",
+      "size": 8839
+    },
+    "tools/gpt-production/docs/ROLE-PROMPTS.md": {
+      "sha256": "7e33a8aa7b27ea271cc061f594efd901bb4df1979525c120c5d73355201e960b",
+      "size": 10683
+    },
+    "tools/gpt-production/docs/SPECIALISTS.md": {
+      "sha256": "7f1829f9f1ba02885642f04b7615cc606a364a2a701ecbdd249c997936c6f992",
+      "size": 9565
+    },
+    "tools/gpt-production/flow_scope.py": {
+      "sha256": "9f56699b6c96c9bfea2de97dde2076231c889be5e79c31fddb99fd0a342c5f35",
+      "size": 14427
+    },
+    "tools/gpt-production/motion_scope.py": {
+      "sha256": "aa990d995559228b1c5d586f0dff4d685110f948ac798bfde26a7bbb77d35d45",
+      "size": 17262
+    },
+    "tools/gpt-production/probe_flow.py": {
+      "sha256": "e1557679d07bc696a9a5b6b25c20081bcea1b37809c4c34dd704d1ca69d59e65",
+      "size": 4151
+    },
+    "tools/gpt-production/probe_motion_bounds.py": {
+      "sha256": "d004cfc98d2b2f45a68f4c65fbd477d8339a47ea0aeb318650dcc290a004a9bc",
+      "size": 5761
+    },
+    "tools/gpt-production/render_six.py": {
+      "sha256": "68c4001c7284d99b51504ea79024aa9ac425cc3ad2ad4a0ed187d121bd7dbb09",
+      "size": 4215
+    },
+    "tools/gpt-production/specialists.json": {
+      "sha256": "7db54280359467c86377155b82d2c52a8992a22cd2cbf69c37fb9797876eb60f",
+      "size": 1163
+    },
+    "tools/gpt-production/tests/blender_motion_smoke.py": {
+      "sha256": "db823cf8a54e76fc6f38de39d387c04be20a042add78bd5b855443adafc648ae",
+      "size": 2598
+    },
+    "tools/gpt-production/tests/test_assembly_scope.py": {
+      "sha256": "e1cf3b8beb7b35bcbf5fc37490574a79ac892bda9db0d7896eed9659f04717be",
+      "size": 7122
+    },
+    "tools/gpt-production/tests/test_flow_scope.py": {
+      "sha256": "974b35e80b873ad893e09d4b43f43922fa924b9d335685f3e82666aa49138cd2",
+      "size": 7468
+    },
+    "tools/gpt-production/tests/test_motion_scope.py": {
+      "sha256": "0e071af23baa92e9d922237a4b653e2a0db03f130a960276956b3841133b711c",
+      "size": 9315
+    },
+    "tools/gpt-production/tests/test_toolkit.py": {
+      "sha256": "24e9e69891ecd8e866741e31d073a1b9194cc168e654bb8863a83a0afb9424ec",
+      "size": 5863
+    },
+    "tools/gpt-production/toolkit.py": {
+      "sha256": "eada85dc1b18291cbaaaf477585a7ee458a9599b9d277562abdffb5d15eb8028",
+      "size": 12784
+    }
+  }
+}

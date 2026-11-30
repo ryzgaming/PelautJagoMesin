@@ -1,5 +1,7 @@
 # Agensi aktif
 
+**[OrangMesin Engine Studio](engine-studio/README.md)** adalah paket bernama dan berversi yang menghubungkan seluruh perangkat kerja ini dengan bahan produksi Yanmar yang tersedia. Gunakan manifest, resource lock dan perintah `prepare` untuk memulai upgrade mesin berikutnya dengan baseline dan aturan review yang terlacak.
+
 Folder ini adalah pintu masuk tim pembuat mesin dan perangkat kerjanya. [Registri JSON](registri.json) mencatat lokasi kanonis semua profil dan skill; tidak membuat salinan instruksi baru. Baca [aturan proyek](../AGENTS.md), lalu [prompt produksi](../tools/gpt-production/PROMPT-GPT.md).
 
 Untuk memakai sistem ini dengan AI berikutnya atau mesin lain, mulai dari **[instruksi adopsi AI](ADOPSI-AI.md)**. Dokumen tersebut menyediakan prompt siap ditempel, pemetaan jenis mesin, dan gerbang bukti/QA.

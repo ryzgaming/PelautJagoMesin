@@ -31,6 +31,7 @@ import {
 import "../artifacts/artifacts.css";
 import "./machine-model-workspace.css";
 import OwnerMachinePreview from "./OwnerMachinePreview";
+import ModelReview, {reviewProducts} from "./ModelReview";
 
 type Props = {
   id: string;
@@ -130,6 +131,8 @@ export default function MachineModelWorkspace(props: Props) {
   useEffect(() => {
     setChosenTemplate(template);
   }, [template]);
+  const [compareReview,setCompareReview] = useState(false);
+  const hasReview = !!product && reviewProducts.has(product.id);
   const source = catalog?.products.find(
     (item) => item.productId === product?.id,
   );
@@ -281,9 +284,9 @@ export default function MachineModelWorkspace(props: Props) {
       )}
       <div hidden={tab !== "preview"}>
         <div className="artifact-compare-controls">
-          <button disabled aria-describedby={"compare-note-" + id}>
+          <button disabled={!hasReview || !product?.sourceReady} aria-pressed={hasReview ? compareReview : undefined} onClick={()=>setCompareReview(value=>!value)} aria-describedby={"compare-note-" + id}>
             <Columns2 size={16} />
-            Bandingkan versi
+            {hasReview ? "Bandingkan dengan workspace aktif" : "Bandingkan versi"}
           </button>
           {product && (
             <label>
@@ -305,9 +308,10 @@ export default function MachineModelWorkspace(props: Props) {
           )}
         </div>
         <p id={"compare-note-" + id} className="artifact-inline-note">
-          Perbandingan memerlukan dua versi model dengan preview yang terikat ke
-          sumbernya. Snapshot repositori saja belum menjadi dua versi model.
+          {hasReview ? "Pilih R04, R03 atau R02 untuk membuka paket kandidat. Workspace pembanding mengikuti versi produk yang sedang aktif." : "Perbandingan memerlukan dua versi model dengan preview yang terikat ke sumbernya. Snapshot repositori saja belum menjadi dua versi model."}
         </p>
+        <div className={hasReview && compareReview ? "review-model-compare" : undefined}>
+        {product && hasReview && <ModelReview key={product.id} productId={product.id} title={title}/>}
         {product?.sourceReady ? (
           <OwnerMachinePreview
             productId={product.id}
@@ -339,6 +343,7 @@ export default function MachineModelWorkspace(props: Props) {
             </div>
           </div>
         )}
+        </div>
         <p className="artifact-inline-note">
           {product
             ? "Preview memakai workspace aktif dan pilihan template di panel ini. Pilihan template preview tidak mengubah draf publikasi atau geometri mesin."
@@ -347,6 +352,7 @@ export default function MachineModelWorkspace(props: Props) {
       </div>
       {tab === "source" && (
         <div className="artifact-source">
+          {hasReview && <p className="artifact-inline-note">Kandidat R04, R03 dan R02 tersedia untuk review pemilik. Panel Komponen memuat sumber dan batas pengukuran tiap revisi.</p>}
           <div className="artifact-source-summary">
             <h3>{versionLabel}</h3>
             <p>

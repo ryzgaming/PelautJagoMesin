@@ -107,6 +107,32 @@ class HostedWorkerTests(unittest.TestCase):
             context = json.loads((folder / "roles" / role / "context.json").read_text())
             self.assertEqual(context["production_guide"], {"file": "../../production-guide.json", "sha256": digest})
 
+    def test_blender_skill_packet_reaches_every_role_and_provider(self):
+        # Packet creation alone is not a real subagent invocation or QA verdict.
+        for model in ("gpt-6.2-sol", "claude-opus-5-5"):
+            self.claim.update(ai_model=model, budget_usd=25)
+            folder = worker.prepare(self.root, self.packet)
+            path = folder / "blender-skill-pack.json"
+            pack = json.loads(path.read_text())
+            digest = hashlib.sha256(path.read_bytes()).hexdigest()
+            routing = pack["routing"]
+            self.assertEqual(len(routing["sources"]), 5)
+            self.assertEqual(sum(x["unique_skills"] for x in routing["sources"]), 155)
+            self.assertEqual(set(routing["role_modules"]), set(worker.ROLES))
+            root = Path(worker.__file__).resolve().parents[3]
+            registry = json.loads((root / "agensi/registri.json").read_text())
+            for profile in registry["agents"]:
+                self.assertIn(profile["id"], routing["profile_modules"])
+            for role in worker.ROLES:
+                context = json.loads((folder / "roles" / role / "context.json").read_text())["blender_skill_pack"]
+                self.assertEqual(context["sha256"], digest)
+                self.assertEqual(context["file"], "../../blender-skill-pack.json")
+                self.assertEqual(context["execution_state"], "INSTRUCTIONS_ONLY")
+                self.assertEqual(context["modules"], routing["role_modules"][role])
+                self.assertIn("execution-safety", context["modules"])
+                self.assertTrue(set(context["modules"]) <= set(routing["modules"]))
+            self.assertIn("independent-qa", routing["role_modules"]["qa"])
+
     def brief_parts(self, brief, size=40):
         """Tiru read_flow_brief: teks brief dipotong per bagian, digest dihitung server."""
         text = json.dumps(brief, ensure_ascii=False)

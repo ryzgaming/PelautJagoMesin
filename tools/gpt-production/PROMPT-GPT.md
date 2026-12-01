@@ -119,3 +119,7 @@ KELUARAN AKHIR
 Baca [README](README.md) untuk `init`, `preflight`, `check-review`, renderer enam sudut dan format laporan. Input mesin baru selalu kosong/UNVERIFIED. Angka, bentuk, laporan PASS, hash dan foto Caterpillar tidak boleh dipakai untuk meluluskan mesin baru.
 
 Instruksi peran lebih rinci ada di [ROLE-PROMPTS.md](docs/ROLE-PROMPTS.md). Lampiran historis disertakan di paket unduhan privat sebagai referensi dan tidak dieksekusi otomatis.
+
+## Blender Production Skill Pack
+
+Baca [skill terkurasi](../../.agents/skills/orangmesin-blender-production/SKILL.md) dan references/adoption.json; gunakan profile_modules untuk brief subagen. Jika worker memberi blender-skill-pack.json, periksa hash dan baca modul yang ditugaskan sebelum modeling/QA. Jangan menganggap paket yang siap sebagai invocation nyata. Hindari instalasi otomatis dan perubahan konfigurasi MCP; seluruh eksekusi hanya pada cloud worker yang terverifikasi.

@@ -25,6 +25,11 @@
       "responsibility": "Agen foto yang menentukan sudut kamera pembanding dan penanda bentuk yang bisa dinilai dari sumber nyata."
     },
     {
+      "id": "spesialis_bahasa_maritim",
+      "path": ".codex/agents/spesialis_bahasa_maritim.toml",
+      "responsibility": "Spesialis istilah kamar mesin kapal niaga dan narasi edukasi masinis/taruna."
+    },
+    {
       "id": "spesialis_blok_poros_piston",
       "path": ".codex/agents/spesialis_blok_poros_piston.toml",
       "responsibility": "Spesialis Blok, poros engkol, liner dan piston untuk bukti bentuk, identitas subkomponen dan kelengkapan internal."
@@ -70,6 +75,11 @@
       "responsibility": "Spesialis Pompa dan katup air tawar serta air laut untuk bukti bentuk, identitas subkomponen dan kelengkapan internal."
     },
     {
+      "id": "spesialis_sinematografi_tur",
+      "path": ".codex/agents/spesialis_sinematografi_tur.toml",
+      "responsibility": "Menentukan dan menguji sudut kamera edukatif otomatis per langkah, framing gerak dan transisi."
+    },
+    {
       "id": "spesialis_starter_pengisian",
       "path": ".codex/agents/spesialis_starter_pengisian.toml",
       "responsibility": "Spesialis Starter, pengisian dan aksesori elektrik untuk bukti bentuk, identitas subkomponen dan kelengkapan internal."
@@ -83,6 +93,11 @@
       "id": "spesialis_turbo_udara_gas",
       "path": ".codex/agents/spesialis_turbo_udara_gas.toml",
       "responsibility": "Spesialis Turbo, udara masuk dan gas buang untuk bukti bentuk, identitas subkomponen dan kelengkapan internal."
+    },
+    {
+      "id": "spesialis_visibilitas_anotasi",
+      "path": ".codex/agents/spesialis_visibilitas_anotasi.toml",
+      "responsibility": "Menentukan keterlihatan mekanisme, rute, target panah, X-ray dan ruang label tanpa mengubah makna teknis."
     }
   ],
   "skills": [
@@ -117,7 +132,8 @@
       "tools/gpt-production/docs/ROLE-PROMPTS.md",
       "tools/gpt-production/docs/SPECIALISTS.md",
       "tools/gpt-production/docs/FLOW-ROUTING.md",
-      "tools/gpt-production/docs/MOTION-QA.md"
+      "tools/gpt-production/docs/MOTION-QA.md",
+      "docs/workspace/TUR-OTOMATIS.md"
     ]
   },
   "immutable_history": "produksi/*/agensi"

@@ -1249,7 +1249,7 @@ function installR06Details(T,root,data,r05){
   function r12CloseAssembly(restore=true){if(!r12Assembly)return;const saved=r12Assembly.saved;r12Assembly=null;resetOffsets();solo=null;group=null;spread=0;sim.classList.remove('r12-assembly-open');$('r12-assembly-panel').hidden=true;$('r12-assembly-list').replaceChildren();if(restore){({started,playing,t,speed,spread,xray,xrayTouched,solo,group}=saved);Object.assign(cutState,saved.cut);controls.target.copy(saved.camera[0]);camera.position.copy(saved.camera[1]);controls.minDistance=saved.camera[2];camera.near=saved.camera[3];camera.updateProjectionMatrix();controls.update();r11Hit=null;choose(saved.selected);last=performance.now();}visual();dirty=true;}
   function r12AssemblyPlace(){const a=r12Assembly;if(!a)return false;root.updateMatrixWorld(true);const n=a.members.length;if(n<2||spread<=0)return true;const nodes=a.members.map(p=>objects.get(p.node));const box=new T.Box3();for(const e of meshes)if(e.o.userData.inspectVisible){e.o.geometry.computeBoundingBox();box.union(e.o.geometry.boundingBox.clone().applyMatrix4(e.o.matrixWorld));}const span=Math.max(size*.16,box.getSize(new T.Vector3()).length()*.46);for(let i=0;i<n;i++){const o=nodes[i];if(!o)continue;const v=new T.Vector3(...(a.members[i].explode||[0,0,0]));if(v.lengthSq()<1e-8)v.set(0,1,0);v.normalize().multiplyScalar((i/(n-1)-.5)*span*spread);const inv=o.parent.matrixWorld.clone().invert(),delta=v.applyMatrix4(inv).sub(new T.Vector3().applyMatrix4(inv));moved.push([o,o.position.clone()]);o.position.add(delta);}root.updateMatrixWorld(true);return true;}
   function r12Init(){
-    r12InitGauges();r12InitSplash();$('r12-xray').oninput=e=>{if(r12Assembly)r12CloseAssembly();r12SetXray(e.target.value);};$('r12-stop').onclick=r12Stop;$('r12-pause').onclick=r12Pause;$('main-play').onclick=r12Start;
+    r12InitGauges();r12InitSplash();$('r12-xray').oninput=e=>{if(r12Assembly)r12CloseAssembly();r12SetXray(e.target.value);};$('r12-xray').onchange=()=>{if(tourActive&&tourView==='detail'&&!tourManualFocus){tourJumpCamera();tourHUD();}};$('r12-stop').onclick=r12Stop;$('r12-pause').onclick=r12Pause;$('main-play').onclick=r12Start;
     $('om-label-more').textContent='Eksplor rakitan';$('om-label-more').onclick=()=>{if(selected)r12OpenAssembly(selected);};$('assembly').onclick=()=>{if(selected)r12OpenAssembly(selected);};
     $('r12-assembly-close').onclick=()=>r12CloseAssembly();$('r12-assembly-up').onclick=()=>{if(r12Assembly?.parent&&parents.get(r12Assembly.parent))r12OpenAssembly(parents.get(r12Assembly.parent));};$('r12-assembly-spread').oninput=e=>{spread=Number(e.target.value)/100;dirty=true;};$('r12-assembly-zoom').onclick=()=>{resetOffsets();place();r12FitAssembly();};
     $('r12-assembly-deeper').onclick=()=>{if(selected&&children.get(selected)?.length)r12OpenAssembly(selected);};
@@ -1288,7 +1288,7 @@ function installR06Details(T,root,data,r05){
     for(const b of $('tour-view-controls').querySelectorAll('button')){const pressed=String(b.dataset.tourView===tourView),disabled=b.dataset.tourView!=='context'&&!ids.length;if(b.getAttribute('aria-pressed')!==pressed)b.setAttribute('aria-pressed',pressed);if(b.disabled!==disabled)b.disabled=disabled;}
     if(!l.route){$('academy-route').hidden=false;r10Text('academy-route',started?'Aliran: rute aktif mengikuti siklus mesin.':'Aliran: tidak berjalan (inspeksi).');}
     else {$('academy-route').hidden=false;const r=routes.find(r=>r.id===s.viewer_binding.route_id);const active=!!r&&started&&R04Cycle.active(r,t);r10Text('academy-route','Jalur: '+l.route.from+' → '+l.route.to+' · '+(tourView==='isolate'?'overlay disembunyikan saat isolasi':active?'disorot':'belum aktif pada fase ini'));}
-    r10Text('tour-detail-summary',[s.headline,s.subtitle,$('tour-live-mode').textContent,s.badges.join(' · '),$('academy-phase').textContent,$('academy-route').textContent].filter(Boolean).join('\n'));
+    r10Text('tour-detail-summary',[s.headline,s.subtitle,$('tour-live-mode').textContent,s.badges.join(' · '),$('academy-phase').textContent,$('academy-route').textContent,tourCameraPlan?.quality==='needs-visual-review'?'Sudut terbaik kandidat belum menjamin target bebas penghalang; gunakan X-ray atau putar saat jeda.':''].filter(Boolean).join('\n'));
   }
   function setTourDetails(open){
     open=!!open&&tourActive;tourBox.hidden=!open;sim.classList.toggle('tour-details-open',open);$('tour-details-toggle').setAttribute('aria-expanded',String(open));$('tour-details-toggle').textContent=open?'Tutup detail':'Alur & detail';dirty=true;
@@ -1586,17 +1586,112 @@ function installR06Details(T,root,data,r05){
 
   function academyFocusBounds(ids){const box=tourBoxFor(ids);if(!academyMoving(ids)||academyTracking(ids))return box;const now=t;for(const d of [.75,1.5,2.25,3]){academyPose(now+d);box.union(tourBoxFor(ids));}academyPose(now);return box;}
 
+  function tourCameraQuality(m){
+    // Visibility and a truthful readable pointer are more important than zoom or continuity.
+    return (m.anchorClear?1000:0)+(m.anchorOnscreen?350:0)+(m.labelFits?170:0)
+      +m.contextVisible*95+m.routeVisible*110+m.focusSpan*55
+      -m.labelCover*160-(m.cameraInside?130:0)-m.turn*18;
+  }
+  function chooseTourCamera(candidates){
+    let best=null;
+    for(const c of candidates){const score=tourCameraQuality(c.metrics);if(Number.isFinite(score)&&(!best||score>best.score))best={...c,score};}
+    return best;
+  }
+  let tourCameraPlan=null;
   function tourCamera(step){
-    const ids=tourView==='context'?[]:focusRecipeIds(),box=academyFocusBounds(ids),target=box.getCenter(new T.Vector3()),extent=box.getSize(new T.Vector3());
-    const v=activeView();let dir=v?.direction||new T.Vector3(...step.camera.position).sub(new T.Vector3(...step.camera.target)).toArray();
-    // Look from a useful service angle for manually chosen small components.
-    if(tourManualFocus){dir=tourManualFocus==='GJ_IMPELLER_16'?[-1,.22,.9]:[.65,.25,1.2];}
-    const direction=new T.Vector3(...dir).normalize(),right=new T.Vector3().crossVectors(new T.Vector3(0,1,0),direction).normalize();
-    const up=new T.Vector3().crossVectors(direction,right).normalize(),fov=ids.length?34:36,tan=Math.tan(T.MathUtils.degToRad(fov/2));
-    let distance=0;const measure=point=>{const d=point.clone().sub(target);distance=Math.max(distance,d.dot(direction)+Math.max(Math.abs(d.dot(right))/(tan*Math.max(.15,camera.aspect)),Math.abs(d.dot(up))/tan));};
-    visitFocusPoints(ids,box,measure,ids.length>0);if(academyMoving(ids)&&!academyTracking(ids)){const now=t;for(const off of [.75,1.5,2.25,3]){academyPose(now+off);visitFocusPoints(ids,box,measure,true);}academyPose(now);}
-    distance=Math.max(extent.length()*.025,distance*1.13,1e-5);
-    return {position:target.clone().addScaledVector(direction,distance).toArray(),target:target.toArray(),fov,transition_sec:step.camera.transition_sec,extent:extent.length(),distance};
+    const ids=tourView==='context'?[]:focusRecipeIds(),box=academyFocusBounds(ids),target=box.getCenter(new T.Vector3()),extent=box.getSize(new T.Vector3()),extentSize=Math.max(1e-5,extent.length());
+    const recipe=activeView(),authored=recipe?.direction||new T.Vector3(...step.camera.position).sub(new T.Vector3(...step.camera.target)).toArray();
+    const manualDir=tourManualFocus?(tourManualFocus==='GJ_IMPELLER_16'?[-1,.22,.9]:[.65,.25,1.2]):authored;
+    const preferred=new T.Vector3(...manualDir).normalize(),aspect=Math.max(.15,camera.aspect),fov=ids.length?36:38,tan=Math.tan(T.MathUtils.degToRad(fov/2));
+    const w=stage.clientWidth,h=stage.clientHeight,auto=tourView==='detail'&&!tourManualFocus&&ids.length>0;
+    root.updateMatrixWorld(true);
+    const focusCorners=[];visitFocusPoints([],box,p=>focusCorners.push(p.clone()),false);
+    const fitFor=(direction,zoom)=>{
+      const right=new T.Vector3().crossVectors(new T.Vector3(0,1,0),direction).normalize(),up=new T.Vector3().crossVectors(direction,right).normalize();
+      let d=0;for(const p of focusCorners){const v=p.clone().sub(target);d=Math.max(d,v.dot(direction)+Math.max(Math.abs(v.dot(right))/(tan*aspect),Math.abs(v.dot(up))/tan));}
+      const distance=Math.max(extentSize*.03,d*1.22*zoom,1e-5);
+      return {position:target.clone().addScaledVector(direction,distance).toArray(),target:target.toArray(),fov,transition_sec:step.camera.transition_sec,extent:extentSize,distance};
+    };
+    if(!auto){tourCameraPlan={step:step.step_id,mode:tourView,reason:'explicit view',candidates:[]};return fitFor(preferred,1);}
+    const begin=performance.now(),anchorId=step.annotation.anchor_node_id;
+    const anchor=tourNodePoint(anchorId)||tourBoxFor([anchorId]).getCenter(new T.Vector3());
+    const contextIds=[...new Set([...(recipe?.context||[]),...step.callouts.map(c=>c.node_id)])].filter(id=>id!==anchorId).slice(0,3);
+    const context=contextIds.map(id=>({id,p:tourBoxFor([id]).getCenter(new T.Vector3())}));
+    const route=routes.find(r=>r.id===step.viewer_binding.route_id);
+    const routeSamples=[];
+    if(route&&step.visual_state.flow_active&&route.points?.length){
+      const near=route.points.map(p=>new T.Vector3(...p)).filter(p=>p.distanceTo(target)<=extentSize*2.5);
+      const points=near.length?near:route.points.map(p=>new T.Vector3(...p)).sort((a,b)=>a.distanceToSquared(target)-b.distanceToSquared(target)).slice(0,1);
+      for(const i of new Set([0,Math.floor((points.length-1)/2),points.length-1]))if(points[i])routeSamples.push(points[i]);
+    }
+    // Evaluate the installed model, not just an authored camera direction. Ignore only
+    // target descendants and sufficiently transparent material for this visibility proxy.
+    const opaque=meshes.filter(e=>e.o.userData.inspectVisible!==false&&e.mats.some(m=>m.visible!==false&&m.opacity>=.85)).map(e=>{
+      if(!e.o.geometry.boundingBox)e.o.geometry.computeBoundingBox();
+      return {entry:e,box:e.o.geometry.boundingBox.clone().applyMatrix4(e.o.matrixWorld)};
+    });
+    const ray=new T.Raycaster();
+    function clearFrom(pos,p,ignore){
+      const d=p.clone().sub(pos),len=d.length();if(len<=1e-6)return false;
+      ray.set(pos,d.multiplyScalar(1/len));ray.near=1e-7;ray.far=Math.max(0,len-Math.max(1e-6,extentSize*.002));
+      const candidates=opaque.filter(({entry,box})=>!entry.ancestry.some(a=>a.node===ignore)&&ray.ray.intersectsBox(box)).map(x=>x.entry.o);
+      for(const hit of ray.intersectObjects(candidates,false)){
+        const clip=hit.object.userData.r05Clip;
+        if(!clip||clip.distanceToPoint(hit.point)>=0)return false;
+      }
+      return true;
+    }
+    const yaw=Math.atan2(preferred.x,preferred.z),pitch=Math.asin(preferred.y),rad=Math.PI/180;
+    const angles=[[0,0],[35,0],[-35,0],[80,0],[-80,0],[180,0],[0,23],[0,-18]];
+    const candidates=[];
+    const probeCamera=new T.PerspectiveCamera(fov,aspect,Math.max(1e-7,extentSize*.0001),Math.max(100,size*100));
+    const oldDir=camera.position.clone().sub(controls.target).normalize();
+    for(const [az,el] of angles){
+      const a=yaw+az*rad,e=Math.max(-.60,Math.min(.85,pitch+el*rad)),dir=new T.Vector3(Math.sin(a)*Math.cos(e),Math.sin(e),Math.cos(a)*Math.cos(e));
+      for(const zoom of [1,1.33]){
+        const fit=fitFor(dir,zoom),pos=new T.Vector3(...fit.position);
+        probeCamera.position.copy(pos);probeCamera.lookAt(target);probeCamera.updateMatrixWorld(true);
+        const project=p=>{const v=p.clone().project(probeCamera);return {x:(v.x+1)*w*.5,y:(1-v.y)*h*.5,ndc:v,on:v.z>=-1&&v.z<=1&&Math.abs(v.x)<.94&&Math.abs(v.y)<.94};};
+        const q=project(anchor),subjectPoints=focusCorners.map(project),rect={left:Math.min(...subjectPoints.map(p=>p.x)),right:Math.max(...subjectPoints.map(p=>p.x)),top:Math.min(...subjectPoints.map(p=>p.y)),bottom:Math.max(...subjectPoints.map(p=>p.y))};
+        const lw=Math.min(w-16,w<=600?176:220),lh=65;
+        const placement=q.on?tourLabelPlacement(w,h,lw,lh,q.x,q.y,rect):null;
+        const cover=placement?Math.max(0,Math.min(placement.x+lw,rect.right)-Math.max(placement.x,rect.left))*Math.max(0,Math.min(placement.y+lh,rect.bottom)-Math.max(placement.y,rect.top))/(lw*lh):1;
+        const anchorClear=q.on&&clearFrom(pos,anchor,anchorId);
+        const contextVisible=context.length?context.filter(c=>project(c.p).on&&clearFrom(pos,c.p,c.id)).length/context.length:1;
+        const routeVisible=routeSamples.length?routeSamples.filter(p=>project(p).on&&clearFrom(pos,p,null)).length/routeSamples.length:0;
+        const span=Math.min(1,Math.max((rect.right-rect.left)/Math.max(1,w),(rect.bottom-rect.top)/Math.max(1,h)));
+        const cameraInside=opaque.some(({entry,box})=>!entry.ancestry.some(a=>a.node===anchorId)&&box.containsPoint(pos));
+        const turn=oldDir.lengthSq()?oldDir.angleTo(dir)/Math.PI:0;
+        candidates.push({fit,az,el,zoom,metrics:{anchorClear,anchorOnscreen:q.on,labelFits:!!placement,contextVisible,routeVisible,focusSpan:span,labelCover:cover,cameraInside,turn}});
+      }
+    }
+    const picked=chooseTourCamera(candidates);
+    if(!picked){tourCameraPlan={step:step.step_id,mode:'auto',reason:'no finite candidate',candidates:[]};return fitFor(preferred,1);}
+    tourCameraPlan={step:step.step_id,mode:'auto',target:anchorId,selected:{az:picked.az,el:picked.el,zoom:picked.zoom,score:picked.score,...picked.metrics},candidates:candidates.map(c=>({az:c.az,el:c.el,zoom:c.zoom,score:tourCameraQuality(c.metrics),...c.metrics})),elapsedMs:performance.now()-begin,quality:picked.metrics.anchorClear&&picked.metrics.labelFits?'candidate-clear':'needs-visual-review'};
+    return picked.fit;
+  }
+  function applyTourCamera(fit){
+    camera.position.set(...fit.position);controls.target.set(...fit.target);camera.fov=fit.fov;camera.updateProjectionMatrix();controls.update();
+    engine._camStart={pos:fit.position,target:fit.target,fov:fit.fov};engine._camEnd={...engine._camStart};
+  }
+  function tourCameraTransition(fit){
+    const from=camera.position.clone(),to=new T.Vector3(...fit.position),old=camera.position.clone().sub(controls.target),next=to.clone().sub(new T.Vector3(...fit.target));
+    const delta=to.clone().sub(from),distance=delta.length();
+    // Large turns or a straight path intersecting opaque geometry get an immediate
+    // shot change rather than a misleading flight through the machinery.
+    let safe=old.lengthSq()>0&&next.lengthSq()>0&&old.angleTo(next)<Math.PI/5;
+    if(safe&&distance>1e-6){
+      const ray=new T.Ray(from,delta.normalize());
+      for(const e of meshes){
+        if(e.o.userData.inspectVisible===false||!e.mats.some(m=>m.visible!==false&&m.opacity>=.85))continue;
+        if(!e.o.geometry.boundingBox)e.o.geometry.computeBoundingBox();
+        const bb=e.o.geometry.boundingBox.clone().applyMatrix4(e.o.matrixWorld),hit=ray.intersectBox(bb,new T.Vector3());
+        if(bb.containsPoint(from)||bb.containsPoint(to)||(hit&&hit.distanceTo(from)<distance)){safe=false;break;}
+      }
+    }
+    if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)safe=false;
+    if(tourCameraPlan)tourCameraPlan.transition=safe?'smooth':'direct-cut';
+    if(safe)engine._camEnd={pos:fit.position,target:fit.target,fov:fit.fov};else applyTourCamera(fit);
   }
   function tourReveal(step){
     const vs=step.visual_state,v=activeView();xray=tourView!=='isolate'&&vs.xray_opacity>0;
@@ -1617,8 +1712,8 @@ function installR06Details(T,root,data,r05){
       started=step.visual_state.flow_active;playing=false;t=b.phase_start;speed=step.visual_state.rpm_scale;
       setHighlight(b.route_id||'');academyPose(t);tourReveal(step);
       // Keep authored data stable and recompute the camera from actual bounds on each screen size.
-      const fit=tourCamera(step);engine._camEnd={pos:fit.position,target:fit.target,fov:fit.fov};
-      setTourLens(fit);
+      academyRevealImpeller(step.lesson.reveal_front_shroud);
+      const fit=tourCamera(step);setTourLens(fit);tourCameraTransition(fit);
       $('tour-count').textContent=(index+1)+' / '+total+' · '+step.duration_sec+' dtk';
       $('tour-head').textContent=step.annotation.label;$('tour-copy').textContent=step.subtitle;
       $('tour-badges').replaceChildren(...step.badges.map(v=>element('span',v)));
@@ -1653,7 +1748,7 @@ function installR06Details(T,root,data,r05){
     $('tour-play').textContent=tourFinished?'Ulangi':engine.playing?'Jeda':'Lanjut';
     if(tourFault){$('tour-fault').textContent='Skema sebab → akibat (ILUSTRASI) · aliran 3D tetap contoh normal';$('tour-fault').classList.add('fault-active');}else $('tour-fault').classList.remove('fault-active');academyHUD();
   }
-  function tourJumpCamera(){const fit=tourCamera(tourStep);setTourLens(fit);camera.position.set(...fit.position);controls.target.set(...fit.target);camera.fov=fit.fov;camera.updateProjectionMatrix();controls.update();engine._camStart={pos:fit.position,target:fit.target,fov:fit.fov};engine._camEnd={...engine._camStart};dirty=true;}
+  function tourJumpCamera(){const fit=tourCamera(tourStep);setTourLens(fit);applyTourCamera(fit);if(tourCameraPlan)tourCameraPlan.transition='direct-fit';dirty=true;}
   function tourRefit(){if(!tourActive||!tourStep)return;const w=stage.clientWidth,h=stage.clientHeight;if(w<2||h<2)return;camera.aspect=w/h;camera.updateProjectionMatrix();tourJumpCamera();}
   // Each brief has one explicit, semantically matched model target. Never substitute
   // an unrelated component or a flow direction arrow when that target is offscreen.
@@ -1739,7 +1834,7 @@ function installR06Details(T,root,data,r05){
   }
   function tourExit(){
     if(!tourActive)return;academyCancelSpeech();academySpoken=-1;engine.pause();tourActive=false;academyRevealImpeller(false);tourFinished=false;tourStep=null;tourFault=null;tourManualFocus=null;tourHighlights.clear();stage.insertBefore($('key'),$('restore-focus'));
-    sim.classList.remove('tour-active');setTourDetails(false);$('tour-transport').hidden=true;$('tour-view-row').hidden=true;hideTourAnnotation();tourView='context';$('tour-launch').hidden=false;tourCallouts.replaceChildren();tourCallouts.classList.remove('fault-active');
+    sim.classList.remove('tour-active');setTourDetails(false);$('tour-transport').hidden=true;$('tour-view-row').hidden=true;hideTourAnnotation();tourView='context';tourCameraPlan=null;$('tour-launch').hidden=false;tourCallouts.replaceChildren();tourCallouts.classList.remove('fault-active');
     $('main-play').disabled=false;$('parts').disabled=false;const s=tourSaved;tourSaved=null;r12Xray=s.r12Xray;document.querySelector('.studio-dock').append($('r12-xray-box'));
     ({started,playing,t,speed,xray,xrayTouched,spread,rememberSpread,selected,solo,group,mode,highlight,panelCamera}=s);
     Object.assign(cutState,s.cut);syncCutControls();$('cut-panel').hidden=s.cutPanel;
@@ -1749,7 +1844,7 @@ function installR06Details(T,root,data,r05){
   function tourSeek(sec){
     if(!tourActive)return;engine.pause();tourFinished=false;let left=Math.max(0,Math.min(tourTotal,Number(sec))),i=0;
     while(i<tourData.steps.length-1&&left>=tourData.steps[i].duration_sec){left-=tourData.steps[i].duration_sec;i++;}
-    engine.goTo(i);engine.elapsedInStep=Math.min(left,tourStep.duration_sec);tourFinished=Number(sec)>=tourTotal;tourJumpCamera();tourTick(0);dirty=true;
+    engine.goTo(i);engine.elapsedInStep=Math.min(left,tourStep.duration_sec);tourFinished=Number(sec)>=tourTotal;tourTick(0);academyPose(t);tourJumpCamera();dirty=true;
   }
   function tourTick(dt){
     if(!tourActive)return;
@@ -1769,7 +1864,7 @@ function installR06Details(T,root,data,r05){
   $('tour-prev').onclick=()=>{if(engine.stepIndex>0)tourSeek(tourData.steps.slice(0,engine.stepIndex-1).reduce((n,s)=>n+s.duration_sec,0));};
   $('tour-next').onclick=()=>{if(engine.stepIndex<tourData.steps.length-1)tourSeek(tourData.steps.slice(0,engine.stepIndex+1).reduce((n,s)=>n+s.duration_sec,0));};
   $('tour-progress').max=tourTotal;$('tour-progress').oninput=e=>tourSeek(e.target.value);
-  academyInit();r10Init();window.__omR10={probe:r10Probe};window.__omTourAnnotation={probe:()=>({enabled:tourLabelsEnabled,visible:!$('tour-live').hidden,placement:tourLabelProbe,leader:!$('tour-step-leader').hasAttribute('hidden')})};
+  academyInit();r10Init();window.__omR10={probe:r10Probe};window.__omTourCamera={probe:()=>tourCameraPlan};window.__omTourAnnotation={probe:()=>({enabled:tourLabelsEnabled,visible:!$('tour-live').hidden,placement:tourLabelProbe,leader:!$('tour-step-leader').hasAttribute('hidden')})};
   document.addEventListener('keydown',e=>{if(tourActive&&e.key==='Escape')tourExit();});
   new ResizeObserver(()=>tourRefit()).observe(stage);
   $('tour-launch').disabled=false;

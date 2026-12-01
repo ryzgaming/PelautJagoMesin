@@ -38,3 +38,20 @@ test('label placement keeps leader outside card for desktop and phone',()=>{
  }
  assert.match(shell,/id="tour-arrow-line"[^>]*marker-end="url\(#tour-arrow-tip\)"/);
 });
+
+test('automatic tour camera chooses visibility, context, route and readable labels before continuity',()=>{
+ const shell=fs.readFileSync('apps/alur-workflow/src/features/publisher/review-runtime/viewer.html','utf8');
+ const code=/function tourCameraQuality\([\s\S]*?(?=\n  let tourCameraPlan=null;)/.exec(shell);assert(code);
+ const choose=new Function(code[0]+';return chooseTourCamera;')();
+ const m={anchorClear:true,anchorOnscreen:true,labelFits:true,contextVisible:.5,routeVisible:.5,focusSpan:.8,labelCover:0,cameraInside:false,turn:.2};
+ const pairs=[
+  [{id:'clear',metrics:m},{id:'blocked',metrics:{...m,anchorClear:false,contextVisible:1,routeVisible:1,focusSpan:1,turn:0}},'clear'],
+  [{id:'covered',metrics:{...m,labelCover:1}},{id:'free',metrics:m},'free'],
+  [{id:'route',metrics:{...m,routeVisible:1,contextVisible:1}},{id:'tight',metrics:{...m,focusSpan:1,routeVisible:0,contextVisible:0}},'route'],
+  [{id:'far',metrics:{...m,anchorOnscreen:false,anchorClear:false}},{id:'clear',metrics:m},'clear'],
+  [{id:'turn',metrics:{...m,turn:1}},{id:'steady',metrics:{...m,turn:0}},'steady']
+ ];
+ for(const [a,b,id] of pairs){assert.equal(choose([a,b]).id,id);assert.equal(choose([b,a]).id,id);}
+ assert.match(shell,/window\.__omTourCamera=\{probe:/);assert.match(shell,/ray\.intersectObjects\(candidates,false\)/);
+ assert.match(shell,/for\(const zoom of \[1,1\.33\]\)/);
+});

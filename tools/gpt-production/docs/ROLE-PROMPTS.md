@@ -139,3 +139,7 @@ Periksa berkas asli, bukan ringkasan:
 Tulis qa.json: verdict, per_sudut, per_rakitan, pengukuran, temuan (id, keparahan, peran yang memperbaiki, bukti angka, saran).
 Putaran berikutnya: periksa ulang dengan metode sendiri, simpan versi lama.
 ```
+
+### Tur animasi — delegasi tambahan pada integrator
+
+Jika mesin memiliki tur, koordinator memanggil `spesialis_sinematografi_tur`, `spesialis_visibilitas_anotasi`, dan `spesialis_bahasa_maritim` sebagai subagen nyata sesuai profil kanonis. Beri data mesin, node/route, timing, viewer, dan kontrak [tur otomatis](../../../docs/workspace/TUR-OTOMATIS.md). Integrator menyatukan hasil; jangan mengganti GLB untuk mengejar skor kamera. QA independen menerima bukti asli semua langkah dan identitas agen. Catat status per langkah, termasuk jika tidak tersedia browser atau aset privat. Gerbang review mengikuti README worker dan tidak boleh mengubah akses publik.

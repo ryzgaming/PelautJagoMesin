@@ -19,6 +19,9 @@ def run(id,w,h):
   for idx,s in enumerate(tours[id]['steps']):
    f.evaluate('(t)=>__omAcademy.seek(t)',offset);offset+=s['duration_sec'];f.wait_for_function('(i)=>__omTour.probe().step===i',arg=idx)
    q=f.evaluate('()=>({state:__omR10.probe(),fit:__omR08.probe(),panel:document.querySelector("#tour-box").hidden,cap:document.querySelector("#tour-live").getBoundingClientRect().height,transport:!document.querySelector("#tour-transport").hidden,head:document.querySelector("#tour-head").textContent,overflow:document.documentElement.scrollWidth>innerWidth})')
+   plan=f.evaluate('__omTourCamera.probe()')
+   assert plan['mode']=='auto' and plan['step']==s['step_id'] and plan['target']==s['annotation']['anchor_node_id'],(id,w,idx,plan)
+   assert len(plan['candidates'])==16 and abs(plan['selected']['score']-max(c['score'] for c in plan['candidates']))<1e-7,(id,w,idx,plan)
    assert q['state']['view']=='detail' and q['state']['focus'],(id,w,idx,q['state']);assert q['state']['hidden']==0,(id,w,idx,'hidden meshes',q['state']);assert q['state']['clippedInternals']==0,(id,w,idx,'clipped internal')
    assert q['panel'] and q['transport'] and q['head'] and not q['overflow'],(id,w,idx,q)
    f.wait_for_function('()=>__omTourAnnotation.probe().visible')
@@ -43,7 +46,7 @@ def run(id,w,h):
    assert q['state']['stage'][0]>=w-4 and q['state']['stage'][1]>=h*.45,(id,w,idx,'canvas',q['state']['stage'])
    pr=q['fit']['projected'];span=max(pr['right']-pr['left'],pr['top']-pr['bottom'])/2
    assert all(math.isfinite(x) for x in pr.values()) and max(abs(x) for x in pr.values())<=1.05,(id,w,idx,'fit',pr)
-   min_span=min(min_span,span);steps.append({'step':idx+1,'focus':q['state']['focus'],'frame_span':round(span,3),'stage':q['state']['stage'],'caption_height':q['cap']})
+   min_span=min(min_span,span);steps.append({'step':idx+1,'focus':q['state']['focus'],'frame_span':round(span,3),'stage':q['state']['stage'],'caption_height':q['cap'],'camera_plan':plan})
    if idx== (7 if id=='alfa-laval-mab206s' else 3):page.screenshot(path=str(shots/f'{id}-{w}.png'))
   old=f.evaluate('__omTour.probe()');fr.locator('#tour-details-toggle').click();f.wait_for_function('()=> (!document.querySelector("#tour-box").hidden)');assert fr.locator('#academy-step').is_visible();assert f.evaluate('__omTour.probe().step')==old['step'];fr.locator('#tour-details-toggle').click();f.wait_for_function('()=> (document.querySelector("#tour-box").hidden)')
   fr.locator('[data-tour-view="context"]').click();assert f.evaluate('__omR10.probe().view')=='context';fr.locator('#tour-prev').click();assert f.evaluate('__omR10.probe().view')=='detail';fr.locator('[data-tour-view="isolate"]').click();assert f.evaluate('__omR10.probe().hidden')>0;fr.locator('#tour-prev').click();assert f.evaluate('__omR10.probe().hidden')==0

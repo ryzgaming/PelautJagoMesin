@@ -308,7 +308,7 @@ export default function MachineModelWorkspace(props: Props) {
           )}
         </div>
         <p id={"compare-note-" + id} className="artifact-inline-note">
-          {hasReview ? "R06 meneruskan R05 dengan rekonstruksi saluran berongga dan rincian instrumen. Revisi lama tidak ditampilkan sebagai kandidat aktif. Workspace produk publik tetap terpisah untuk pembanding." : "Perbandingan memerlukan dua versi model dengan preview yang terikat ke sumbernya. Snapshot repositori saja belum menjadi dua versi model."}
+          {hasReview ? "R07 meneruskan model R06 dengan tur animasi terpandu 60 detik. Gunakan tombol Tur animasi untuk memilih babak atau kembali ke eksplorasi bebas. Revisi lama tidak ditampilkan sebagai kandidat aktif. Workspace publik tetap terpisah." : "Perbandingan memerlukan dua versi model dengan preview yang terikat ke sumbernya. Snapshot repositori saja belum menjadi dua versi model."}
         </p>
         <div className={hasReview && compareReview ? "review-model-compare" : undefined}>
         {product && hasReview && <ModelReview key={product.id} productId={product.id} title={title}/>}
@@ -352,7 +352,7 @@ export default function MachineModelWorkspace(props: Props) {
       </div>
       {tab === "source" && (
         <div className="artifact-source">
-          {hasReview && <p className="artifact-inline-note">R06 memuat geometri tambahan dan potongan bidang; tebal pipa dan interior motor masih estimasi, bukan BOM OEM lengkap. QA independen dan WebGL belum terverifikasi. Revisi lama diarsipkan privat. Panel Komponen memuat sumber dan batas pengukuran tiap revisi.</p>}
+          {hasReview && <p className="artifact-inline-note">R07 memuat tur terpandu di atas geometri R06; tebal pipa dan interior motor masih estimasi. Gangguan merupakan anotasi edukatif. QA independen dan WebGL belum terverifikasi. Revisi lama diarsipkan privat. Panel Komponen memuat sumber dan batas pengukuran tiap revisi.</p>}
           <div className="artifact-source-summary">
             <h3>{versionLabel}</h3>
             <p>

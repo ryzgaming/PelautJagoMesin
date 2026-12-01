@@ -1,0 +1,7 @@
+# LIMITATIONS.md — Keterbatasan & Batas Teknis
+
+1. **Bukan Mesin Renderer 3D:** Subagent tidak menjalankan Blender atau Three.js WebGL secara langsung di dalam paket ini. Ia mengaudit artefak hasil render (PNG/JPG) dan metadata JSON (palet, inventaris, review bundle) yang diserahkan oleh agen pembuat.
+2. **Segmentasi Siluet Berbasis Latar Studio Gelap:** Fungsi `_foreground_mask` mengasumsikan latar *Studio Gelap* (dark graphite, ambang luminance/kanal `<= 28`) sesuai `GEMINI.md`. Render dengan latar terang memerlukan penyesuaian parameter ambang batas.
+3. **Audit Warna ISO 14726 Berbasis Palet JSON:** Versi `1.0.0` memvalidasi nilai hex pada berkas palet (`gaya-efek.json` / `palette_json`). Ekstraksi otomatis warna pipa langsung dari piksel render 3D tanpa masker segmentasi per komponen belum diimplementasikan karena rentan bias pencahayaan/bayangan PBR.
+4. **Status QA Independen Awal (`UNVERIFIED_BUILDER_ONLY`):** Seluruh pengujian pada versi `1.0.0` dijalankan oleh pembuat paket di cloud sandbox menggunakan fixture sintetis (bukan aset produksi privat). Status baru dapat diubah ke `VERIFIED_INDEPENDENT` setelah auditor independen menjalankan `tests/test_subagent.py` dan audit pada aset nyata.
+5. **Tanpa Akses Tulis GitHub & Admin Alur:** Pembuatan paket di cloud sandbox tidak memiliki izin `git push` langsung ke `ryzgaming/PelautJagoMesin` maupun akses ke halaman login admin `pelautjagomesin.pages.dev/alur/`.

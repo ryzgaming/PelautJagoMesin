@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pelautjagomesin.pages.dev/schemas/om-visual-forensics-qa/task_response.schema.json",
+  "title": "Orang Mesin Cross-Platform Subagent Task Response",
+  "type": "object",
+  "required": [
+    "task_id",
+    "agent_id",
+    "agent_version",
+    "status",
+    "machine",
+    "analysis",
+    "actions_executed",
+    "tools_used",
+    "references",
+    "artifacts",
+    "test_results",
+    "findings",
+    "limitations",
+    "correction_recommendations",
+    "execution_evidence"
+  ],
+  "properties": {
+    "task_id": { "type": "string" },
+    "agent_id": { "type": "string", "const": "om-visual-forensics-qa" },
+    "agent_version": { "type": "string" },
+    "status": {
+      "type": "string",
+      "enum": ["completed", "completed_with_findings", "partial", "failed", "blocked"]
+    },
+    "machine": {
+      "type": "object",
+      "required": ["brand", "model", "revision"],
+      "properties": {
+        "brand": { "type": "string" },
+        "model": { "type": "string" },
+        "revision": { "type": "string" },
+        "branch": { "type": "string" }
+      }
+    },
+    "analysis": { "type": "string" },
+    "actions_executed": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "tools_used": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "references": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "path", "sha256", "bytes"],
+        "properties": {
+          "id": { "type": "string" },
+          "type": { "type": "string" },
+          "path": { "type": "string" },
+          "sha256": { "type": "string" },
+          "bytes": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "test_results": {
+      "type": "object",
+      "required": ["passed", "failed", "warnings", "checks"],
+      "properties": {
+        "passed": { "type": "integer", "minimum": 0 },
+        "failed": { "type": "integer", "minimum": 0 },
+        "warnings": { "type": "integer", "minimum": 0 },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["check_id", "category", "status", "metrics", "message"],
+            "properties": {
+              "check_id": { "type": "string" },
+              "category": { "type": "string" },
+              "status": { "type": "string", "enum": ["pass", "fail", "warn", "skipped"] },
+              "metrics": { "type": "object" },
+              "message": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["severity", "code", "message"],
+        "properties": {
+          "severity": { "type": "string", "enum": ["critical", "major", "minor", "info"] },
+          "code": { "type": "string" },
+          "message": { "type": "string" },
+          "evidence_ref": { "type": "string" }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "correction_recommendations": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "execution_evidence": {
+      "type": "object",
+      "required": [
+        "timestamp_utc",
+        "runtime",
+        "input_hashes",
+        "completed_steps",
+        "pending_steps",
+        "independent_qa_status"
+      ],
+      "properties": {
+        "timestamp_utc": { "type": "string" },
+        "runtime": { "type": "string" },
+        "input_hashes": { "type": "object" },
+        "completed_steps": { "type": "array", "items": { "type": "string" } },
+        "pending_steps": { "type": "array", "items": { "type": "string" } },
+        "resume_token": { "type": ["string", "null"] },
+        "independent_qa_status": {
+          "type": "string",
+          "enum": ["VERIFIED_INDEPENDENT", "UNVERIFIED_BUILDER_ONLY"]
+        }
+      }
+    }
+  }
+}

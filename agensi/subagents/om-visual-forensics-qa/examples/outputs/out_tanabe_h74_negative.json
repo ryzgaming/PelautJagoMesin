@@ -1,0 +1,168 @@
+{
+  "task_id": "demo-tanabe-h74-defect-check",
+  "agent_id": "om-visual-forensics-qa",
+  "agent_version": "1.0.0",
+  "status": "completed_with_findings",
+  "machine": {
+    "brand": "Tanabe",
+    "model": "H-74",
+    "revision": "R06-synthetic-defect",
+    "branch": "review/tiga-mesin-r06-skill-adoption"
+  },
+  "analysis": "Audit full_audit untuk Tanabe H-74 (revisi R06-synthetic-defect) selesai dengan status 'completed_with_findings': 0 lulus, 4 gagal, 0 peringatan.",
+  "actions_executed": [
+    "Validasi TaskRequest terhadap schemas/task_request.schema.json",
+    "Komparasi visual kamera 'cam01' (IoU=0.71465, PSNR=15.49 dB)",
+    "Audit kepatuhan warna ISO 14726 pada palette",
+    "Audit inventaris komponen & provenance OEM pada inventory",
+    "Audit gerbang QA independen pada review"
+  ],
+  "tools_used": [
+    "python3",
+    "tools/artifact_auditor.py",
+    "tools/run_task.py",
+    "tools/visual_forensics.py",
+    "tools/visual_forensics.py::check_iso14726_palette"
+  ],
+  "references": [
+    "AGENTS.md",
+    "GEMINI.md",
+    "knowledge/iso-14726-marine-colors.json",
+    "knowledge/qa-gates-orangmesin.md"
+  ],
+  "artifacts": [
+    {
+      "id": "diff_heatmap_cam01",
+      "type": "image/png",
+      "path": "/working_dir/c_df57cc2f2853b56e/artifacts/file_generation/ttl=63d/intermediate/pkg_staging/agensi/subagents/om-visual-forensics-qa/examples/outputs/artifacts/demo-tanabe-h74-defect-check_cam01_diff_heatmap.png",
+      "sha256": "16020a87a4ed7f32c21e6ac0f910e6771e11ef629bff309d8ddf15ba6337f3cd",
+      "bytes": 1073
+    }
+  ],
+  "test_results": {
+    "passed": 0,
+    "failed": 4,
+    "warnings": 0,
+    "checks": [
+      {
+        "check_id": "visual_diff_cam01",
+        "category": "visual_forensics",
+        "status": "fail",
+        "metrics": {
+          "resolution_match": true,
+          "silhouette_iou": 0.71465,
+          "psnr_db": 15.49,
+          "mae": 13.124,
+          "diff_pixel_ratio": 0.1195,
+          "edge_iou": 0.28094,
+          "opencv_used": true
+        },
+        "message": "Silhouette IoU 0.71465 di bawah ambang batas 0.95000 (indikasi pergeseran kamera atau siluet).; PSNR 15.49 dB di bawah ambang batas 24.00 dB."
+      },
+      {
+        "check_id": "iso14726_palette",
+        "category": "iso14726_compliance",
+        "status": "fail",
+        "metrics": {
+          "checked_media": 2,
+          "failed_media": 1
+        },
+        "message": "Warna #9C27B0 (HSV=291.24°, 0.7784, 0.6902) menyimpang dari ISO 14726 untuk lube_oil (yellow_orange: H=30-58°, S=0.45-1.0, V=0.45-1.0)."
+      },
+      {
+        "check_id": "inventory_inventory",
+        "category": "artifact_integrity",
+        "status": "fail",
+        "metrics": {
+          "total_components": 1,
+          "oem_components": 1,
+          "estimated_components": 0,
+          "oem_ratio": 1.0,
+          "hollow_pipes_total": 1,
+          "hollow_pipes_watertight": 0
+        },
+        "message": "Pelanggaran kejujuran teknis (AGENTS.md): komponen tanabe-hp-pipe-01 mengklaim 'oem_manual' tanpa source_ref.; Pipa berongga tanabe-hp-pipe-01 gagal syarat geometri PR #58 (watertight=False, annular_ends=False)."
+      },
+      {
+        "check_id": "review_gate_review",
+        "category": "qa_governance",
+        "status": "fail",
+        "metrics": {
+          "maker_agent": "codex-builder-01",
+          "auditor_agent": "codex-builder-01",
+          "evidence_count": 1,
+          "render_backend": "cpu-fallback"
+        },
+        "message": "Pelanggaran gerbang QA independen (PR #53): self-review terdeteksi (maker_agent == auditor_agent == 'codex-builder-01').; Render menggunakan 'cpu-fallback' (bukan GPU/Blender penuh); tandai keterbatasan visual pada laporan akhir."
+      }
+    ]
+  },
+  "findings": [
+    {
+      "severity": "major",
+      "code": "VISUAL_DRIFT_DETECTED",
+      "message": "[cam01] Silhouette IoU 0.71465 di bawah ambang batas 0.95000 (indikasi pergeseran kamera atau siluet).",
+      "evidence_ref": "/working_dir/c_df57cc2f2853b56e/artifacts/file_generation/ttl=63d/intermediate/pkg_staging/agensi/subagents/om-visual-forensics-qa/examples/outputs/artifacts/demo-tanabe-h74-defect-check_cam01_diff_heatmap.png"
+    },
+    {
+      "severity": "major",
+      "code": "VISUAL_DRIFT_DETECTED",
+      "message": "[cam01] PSNR 15.49 dB di bawah ambang batas 24.00 dB.",
+      "evidence_ref": "/working_dir/c_df57cc2f2853b56e/artifacts/file_generation/ttl=63d/intermediate/pkg_staging/agensi/subagents/om-visual-forensics-qa/examples/outputs/artifacts/demo-tanabe-h74-defect-check_cam01_diff_heatmap.png"
+    },
+    {
+      "severity": "major",
+      "code": "ISO14726_VIOLATION",
+      "message": "Warna #9C27B0 (HSV=291.24°, 0.7784, 0.6902) menyimpang dari ISO 14726 untuk lube_oil (yellow_orange: H=30-58°, S=0.45-1.0, V=0.45-1.0).",
+      "evidence_ref": "fixtures/tanabe_palette_bad.json"
+    },
+    {
+      "severity": "critical",
+      "code": "INVENTORY_PROVENANCE_ERROR",
+      "message": "Pelanggaran kejujuran teknis (AGENTS.md): komponen tanabe-hp-pipe-01 mengklaim 'oem_manual' tanpa source_ref.",
+      "evidence_ref": "fixtures/tanabe_inventory_bad.json"
+    },
+    {
+      "severity": "critical",
+      "code": "INVENTORY_PROVENANCE_ERROR",
+      "message": "Pipa berongga tanabe-hp-pipe-01 gagal syarat geometri PR #58 (watertight=False, annular_ends=False).",
+      "evidence_ref": "fixtures/tanabe_inventory_bad.json"
+    },
+    {
+      "severity": "critical",
+      "code": "QA_GATE_VIOLATION",
+      "message": "Pelanggaran gerbang QA independen (PR #53): self-review terdeteksi (maker_agent == auditor_agent == 'codex-builder-01').",
+      "evidence_ref": "fixtures/tanabe_review_bad.json"
+    }
+  ],
+  "limitations": [
+    "Audit dijalankan pada runtime CPU tanpa rendering Blender GPU langsung; gambar masukan diaudit apa adanya.",
+    "Render menggunakan 'cpu-fallback' (bukan GPU/Blender penuh); tandai keterbatasan visual pada laporan akhir."
+  ],
+  "correction_recommendations": [
+    "Lengkapi source_ref untuk klaim OEM dan pastikan seluruh pipa berongga memenuhi watertight=true serta annular_ends=true.",
+    "Periksa kembali posisi kamera/siluet 'cam01' pada heatmap demo-tanabe-h74-defect-check_cam01_diff_heatmap.png.",
+    "Sesuaikan warna hex fluida di gaya-efek.json dengan standar ISO 14726 pada knowledge/iso-14726-marine-colors.json.",
+    "Tetapkan auditor_agent yang berbeda dari maker_agent dan sertakan bukti terverifikasi (PR #53)."
+  ],
+  "execution_evidence": {
+    "timestamp_utc": "2026-12-01T10:20:09Z",
+    "runtime": "Python 3.11.2 (Linux)",
+    "input_hashes": {
+      "base_cam01": "e9cc727e101bacd62dd29d612d5417f9606eda1df0e698f766fa9768e4f94208",
+      "cand_cam01": "792d913a5b6a80a513182ce8cc3d71fea136570d4c32a8ac75d634bf1f748d7f",
+      "palette": "ed8b096887c4f7b9c8827cc0553b2f789345f27cf749f45b0a009d1021fc29dc",
+      "inventory": "7eab708eda3313f925f1d97ca0cfe71cab1296f5c25a428ecae1041feb22a22f",
+      "review": "19cb9dbf32a32a7ed0fffb6c23fe6fe963c2e96e4bb1d96234e1bb714188bbfc"
+    },
+    "completed_steps": [
+      "inventory_audit",
+      "iso14726_audit",
+      "review_bundle_audit",
+      "visual_diff"
+    ],
+    "pending_steps": [],
+    "resume_token": null,
+    "independent_qa_status": "UNVERIFIED_BUILDER_ONLY"
+  }
+}

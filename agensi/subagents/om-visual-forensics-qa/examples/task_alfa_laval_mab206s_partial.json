@@ -1,0 +1,37 @@
+{
+  "task_id": "demo-alfalaval-mab206s-step1",
+  "requested_by": "claude-code",
+  "target_agent": "om-visual-forensics-qa",
+  "mode": "full_audit",
+  "machine": {
+    "brand": "Alfa Laval",
+    "model": "MAB 206S-24",
+    "revision": "R06-synthetic-partial",
+    "branch": "review/tiga-mesin-r06-skill-adoption"
+  },
+  "objective": "Simulasi pekerjaan parsial ketika render kandidat cam01 belum diunggah untuk Alfa Laval MAB 206S-24.",
+  "inputs": [
+    {
+      "id": "base_cam01",
+      "type": "baseline_render",
+      "path": "fixtures/alfalaval_r05_cam01.png",
+      "camera_id": "cam01"
+    },
+    {
+      "id": "palette",
+      "type": "palette_json",
+      "path": "fixtures/alfalaval_palette.json"
+    }
+  ],
+  "constraints": [
+    "Harus mengembalikan status partial dan resume_token."
+  ],
+  "required_outputs": [
+    "task_response.json"
+  ],
+  "acceptance_criteria": [
+    "ISO 14726 lulus",
+    "Status partial dengan resume_token"
+  ],
+  "status": "pending"
+}

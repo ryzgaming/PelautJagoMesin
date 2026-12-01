@@ -44,6 +44,10 @@ Katalog awal sebelum pengaturan pemilik melalui Alur menampilkan satu simulator 
 
 Untuk pekerjaan desain/revisi mesin, baca [Orang Mesin Blender Production](./.agents/skills/orangmesin-blender-production/SKILL.md) dan routing pada references/adoption.json. Skill mengadaptasi metode arjun988, EL4CTEO, mromidev, RobLe3 dan integrasi MCP yang dipatok commit. Dispatcher memberi modul sesuai profile ID ke subagen nyata; worker prepare menyertakan paket kepada 10 role untuk semua provider. Tidak mengeksekusi skrip upstream atau memasang addon secara otomatis. Cek Blender/API/backend dan lisensi terlebih dahulu. Aturan OEM, QA independen, cloud-only, shader ownership dan persetujuan katalog tetap berlaku. Status INSTRUCTIONS_ONLY bukan bukti agent execution.
 
+## Tur animasi dan audit forensik
+
+Untuk tur animasi edukasi, gunakan [Guided Tour Suite](agensi/subagents/om-guided-tour-suite/README.md), baca BRAIN/MEMORY/ROUTING-GRAPH, lalu pilih ID, datum, route dan fase dari model aktual. Validasi JSON melalui tour_validator.py, uji binding kamera/komponen dan clock runtime di browser; enam babak, potongan sebenarnya, badge estimasi/gerak lambat dan gangguan ilustratif. Jangan mengubah API OrangMesinFlow/Fire. R07 tiga mesin memakai adapter di functions/_shared dengan sumber kanonis di paket tur. Gunakan [Visual Forensics QA](agensi/subagents/om-visual-forensics-qa/CHATGPT-HANDOFF.md) pada gambar kamera/fase yang sama dan inventaris nyata. Lulus perbandingan visual/palet bukan sertifikasi OEM/ISO, dan anti-self-review tetap wajib. Tidak ada QA agen independen tanpa invocation dan bukti sebenarnya. Kedua registry-patch tetap deklaratif sampai rekonsiliasi PR #53; profil yang sudah ada tidak dihapus.
+
 ## Prioritas model 3D
 
 Untuk produksi dengan GPT/Codex, baca [prompt produksi GPT](tools/gpt-production/PROMPT-GPT.md) dan [toolkit](tools/gpt-production/README.md). Panduan ini mengadopsi lampiran pemilik 28 November 2026; contoh Caterpillar dan hasil QA historis tidak menjadi bukti untuk mesin baru.

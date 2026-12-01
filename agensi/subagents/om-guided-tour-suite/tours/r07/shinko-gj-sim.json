@@ -1,0 +1,464 @@
+{
+  "schema_version": "1.0.0",
+  "tour_id": "shinko-gj-sim-r07-guided-tour",
+  "machine": {
+    "machine_id": "shinko-gj-sim",
+    "brand": "Shinko",
+    "model": "GJ 80-25",
+    "revision": "R07",
+    "variant": "horizontal · 132M · gland packing"
+  },
+  "title": "Mengapa tekanan pompa bisa turun?",
+  "language": "id",
+  "target_duration_sec": 60,
+  "media_palette": {
+    "fresh_water": "#1E88E5"
+  },
+  "steps": [
+    {
+      "step_id": "beat-1",
+      "beat_type": "overview_hook",
+      "duration_sec": 8,
+      "headline": "Pompa Shinko: dari putaran menjadi aliran",
+      "subtitle": "Pompa horizontal 132M. Motor memutar poros dan impeller. Mengapa tekanan tekan dapat turun?",
+      "camera": {
+        "position": [
+          -1.0223191,
+          1.2870152,
+          2.3372157
+        ],
+        "target": [
+          0.465,
+          0.384,
+          0.0
+        ],
+        "fov": 36,
+        "transition_sec": 1.1
+      },
+      "visual_state": {
+        "xray_opacity": 0,
+        "cutaway_plane": "none",
+        "rpm_scale": 1,
+        "flow_active": false,
+        "fault_mode": null,
+        "highlight_components": [
+          "GJ_MOTOR",
+          "GJ_SUCT",
+          "GJ_DISCH"
+        ],
+        "is_estimated_visual": true
+      },
+      "callouts": [
+        {
+          "label": "Motor 132M",
+          "anchor_xyz": [
+            0.7455,
+            0.36672,
+            0.0015045
+          ],
+          "accent_hex": "#D6EFE7",
+          "node_id": "GJ_MOTOR"
+        },
+        {
+          "label": "Flensa hisap",
+          "anchor_xyz": [
+            -0.026,
+            0.34,
+            0.0
+          ],
+          "accent_hex": "#D6EFE7",
+          "node_id": "GJ_SUCT"
+        },
+        {
+          "label": "Flensa tekan",
+          "anchor_xyz": [
+            0.09,
+            0.61,
+            0.0
+          ],
+          "accent_hex": "#D6EFE7",
+          "node_id": "GJ_DISCH"
+        }
+      ],
+      "badges": [
+        "ILUSTRASI"
+      ],
+      "hud_card": null,
+      "viewer_binding": {
+        "focus_ids": [],
+        "cut_axis": null,
+        "cut_scope": "machine",
+        "route_id": null,
+        "phase_start": 0,
+        "fault_annotation_only": false
+      }
+    },
+    {
+      "step_id": "beat-2",
+      "beat_type": "xray_reveal",
+      "duration_sec": 9,
+      "headline": "Buka rumah pompa dan transmisi",
+      "subtitle": "Lihat impeller, poros dan kopling di balik casing. Potongan bidang memakai mesh yang benar-benar ada.",
+      "camera": {
+        "position": [
+          -0.7852906,
+          1.1530199,
+          1.993367
+        ],
+        "target": [
+          0.473,
+          0.3890578,
+          0.0160531
+        ],
+        "fov": 36,
+        "transition_sec": 1.1
+      },
+      "visual_state": {
+        "xray_opacity": 0.65,
+        "cutaway_plane": "half_z",
+        "rpm_scale": 1,
+        "flow_active": false,
+        "fault_mode": null,
+        "highlight_components": [
+          "GJ_IMPELLER_16",
+          "GJ_SHAFT_18",
+          "GJ_COUP_49"
+        ],
+        "is_estimated_visual": true
+      },
+      "callouts": [
+        {
+          "label": "Impeller",
+          "anchor_xyz": [
+            0.072,
+            0.34,
+            0.0
+          ],
+          "accent_hex": "#D6EFE7",
+          "node_id": "GJ_IMPELLER_16"
+        },
+        {
+          "label": "Poros impeller",
+          "anchor_xyz": [
+            0.2775,
+            0.34,
+            0.0
+          ],
+          "accent_hex": "#D6EFE7",
+          "node_id": "GJ_SHAFT_18"
+        },
+        {
+          "label": "Kopling pompa",
+          "anchor_xyz": [
+            0.5055,
+            0.34,
+            0.0
+          ],
+          "accent_hex": "#D6EFE7",
+          "node_id": "GJ_COUP_49"
+        }
+      ],
+      "badges": [
+        "ILUSTRASI"
+      ],
+      "hud_card": null,
+      "viewer_binding": {
+        "focus_ids": [
+          "GJ_CASING_01",
+          "GJ_MOTOR"
+        ],
+        "cut_axis": "z",
+        "cut_scope": "machine",
+        "route_id": null,
+        "phase_start": 0,
+        "fault_annotation_only": false
+      }
+    },
+    {
+      "step_id": "beat-3",
+      "beat_type": "flow_trace",
+      "duration_sec": 11,
+      "headline": "Air bergerak dari hisap ke tekan",
+      "subtitle": "Air masuk melalui mata impeller, mendapat energi, lalu menuju volut dan flensa tekan. Jalur putus-putus adalah estimasi.",
+      "camera": {
+        "position": [
+          -0.5937474,
+          0.786583,
+          1.0449418
+        ],
+        "target": [
+          0.061,
+          0.3890578,
+          0.0160531
+        ],
+        "fov": 36,
+        "transition_sec": 1.1
+      },
+      "visual_state": {
+        "xray_opacity": 0.65,
+        "cutaway_plane": "half_z",
+        "rpm_scale": 0.7,
+        "flow_active": true,
+        "fault_mode": null,
+        "highlight_components": [
+          "GJ_SUCT",
+          "GJ_IMPELLER_16",
+          "GJ_DISCH"
+        ],
+        "is_estimated_visual": true
+      },
+      "callouts": [
+        {
+          "label": "Flensa hisap",
+          "anchor_xyz": [
+            -0.026,
+            0.34,
+            0.0
+          ],
+          "accent_hex": "#D6EFE7",
+          "node_id": "GJ_SUCT"
+        },
+        {
+          "label": "Impeller",
+          "anchor_xyz": [
+            0.072,
+            0.34,
+            0.0
+          ],
+          "accent_hex": "#D6EFE7",
+          "node_id": "GJ_IMPELLER_16"
+        },
+        {
+          "label": "Flensa tekan",
+          "anchor_xyz": [
+            0.09,
+            0.61,
+            0.0
+          ],
+          "accent_hex": "#D6EFE7",
+          "node_id": "GJ_DISCH"
+        }
+      ],
+      "badges": [
+        "ILUSTRASI",
+        "GERAK LAMBAT"
+      ],
+      "hud_card": null,
+      "viewer_binding": {
+        "focus_ids": [
+          "GJ_CASING_01"
+        ],
+        "cut_axis": "z",
+        "cut_scope": "machine",
+        "route_id": "hydraulic",
+        "phase_start": 2,
+        "fault_annotation_only": false
+      }
+    },
+    {
+      "step_id": "beat-4",
+      "beat_type": "component_closeup",
+      "duration_sec": 10,
+      "headline": "Packing melingkari poros",
+      "subtitle": "Gland follower menekan packing pada sleeve; lantern bush menyalurkan air perapat. Ini bukan mechanical seal.",
+      "camera": {
+        "position": [
+          0.0479585,
+          0.4335252,
+          0.2420653
+        ],
+        "target": [
+          0.202,
+          0.34,
+          0.0
+        ],
+        "fov": 36,
+        "transition_sec": 1.1
+      },
+      "visual_state": {
+        "xray_opacity": 0.65,
+        "cutaway_plane": "half_z",
+        "rpm_scale": 0.35,
+        "flow_active": true,
+        "fault_mode": null,
+        "highlight_components": [
+          "GJ_PACK_1",
+          "GJ_LANTERN_46",
+          "GJ_GLAND_47"
+        ],
+        "is_estimated_visual": true
+      },
+      "callouts": [
+        {
+          "label": "Packing",
+          "anchor_xyz": [
+            0.174,
+            0.34,
+            5e-06
+          ],
+          "accent_hex": "#D6EFE7",
+          "node_id": "GJ_PACK_1"
+        },
+        {
+          "label": "Lantern bush",
+          "anchor_xyz": [
+            0.1925,
+            0.34,
+            0.0
+          ],
+          "accent_hex": "#D6EFE7",
+          "node_id": "GJ_LANTERN_46"
+        },
+        {
+          "label": "Gland follower",
+          "anchor_xyz": [
+            0.22505,
+            0.34,
+            0.0
+          ],
+          "accent_hex": "#D6EFE7",
+          "node_id": "GJ_GLAND_47"
+        }
+      ],
+      "badges": [
+        "ILUSTRASI",
+        "GERAK LAMBAT"
+      ],
+      "hud_card": null,
+      "viewer_binding": {
+        "focus_ids": [
+          "GJ_PACK_1",
+          "GJ_PACK_4",
+          "GJ_GLAND_47",
+          "GJ_LANTERN_46"
+        ],
+        "cut_axis": "z",
+        "cut_scope": "machine",
+        "route_id": null,
+        "phase_start": 2,
+        "fault_annotation_only": false
+      }
+    },
+    {
+      "step_id": "beat-5",
+      "beat_type": "fault_simulation",
+      "duration_sec": 12,
+      "headline": "Bagaimana jika tekanan hisap terlalu rendah?",
+      "subtitle": "Kavitasi dapat terjadi bila tekanan lokal turun hingga tekanan uap. Sorotan menunjukkan daerah risiko; aliran tetap contoh normal.",
+      "camera": {
+        "position": [
+          -0.5937474,
+          0.786583,
+          1.0449418
+        ],
+        "target": [
+          0.061,
+          0.3890578,
+          0.0160531
+        ],
+        "fov": 36,
+        "transition_sec": 1.1
+      },
+      "visual_state": {
+        "xray_opacity": 0.65,
+        "cutaway_plane": "half_z",
+        "rpm_scale": 0.5,
+        "flow_active": true,
+        "fault_mode": "cavitation_risk",
+        "highlight_components": [
+          "GJ_IMPELLER_16"
+        ],
+        "is_estimated_visual": true
+      },
+      "callouts": [
+        {
+          "label": "Impeller",
+          "anchor_xyz": [
+            0.072,
+            0.34,
+            0.0
+          ],
+          "accent_hex": "#D6EFE7",
+          "node_id": "GJ_IMPELLER_16"
+        }
+      ],
+      "badges": [
+        "ILUSTRASI",
+        "GERAK LAMBAT"
+      ],
+      "hud_card": {
+        "title": "Perbandingan kualitatif",
+        "bullets": [
+          "Normal: air mengalir ke mata impeller.",
+          "Gangguan ilustratif: risiko kavitasi di mata impeller.",
+          "Gejala yang mungkin: bunyi, getaran, head turun."
+        ]
+      },
+      "viewer_binding": {
+        "focus_ids": [
+          "GJ_CASING_01"
+        ],
+        "cut_axis": "z",
+        "cut_scope": "machine",
+        "route_id": "hydraulic",
+        "phase_start": 2,
+        "fault_annotation_only": true
+      }
+    },
+    {
+      "step_id": "beat-6",
+      "beat_type": "takeaway_summary",
+      "duration_sec": 10,
+      "headline": "Tiga pemeriksaan sebelum menyimpulkan",
+      "subtitle": "Ikuti manual dan prosedur keselamatan kapal. Ini bukan pembacaan tekanan atau instruksi pembongkaran.",
+      "camera": {
+        "position": [
+          -1.0223191,
+          1.2870152,
+          2.3372157
+        ],
+        "target": [
+          0.465,
+          0.384,
+          0.0
+        ],
+        "fov": 36,
+        "transition_sec": 1.1
+      },
+      "visual_state": {
+        "xray_opacity": 0,
+        "cutaway_plane": "none",
+        "rpm_scale": 1,
+        "flow_active": false,
+        "fault_mode": null,
+        "highlight_components": [],
+        "is_estimated_visual": true
+      },
+      "callouts": [],
+      "badges": [
+        "ILUSTRASI"
+      ],
+      "hud_card": {
+        "title": "Pemeriksaan",
+        "bullets": [
+          "Periksa kondisi hisap dan priming.",
+          "Periksa indikasi tekanan dan getaran.",
+          "Evaluasi packing dan aliran perapat sesuai manual."
+        ]
+      },
+      "viewer_binding": {
+        "focus_ids": [],
+        "cut_axis": null,
+        "cut_scope": "machine",
+        "route_id": null,
+        "phase_start": 0,
+        "fault_annotation_only": false
+      }
+    }
+  ],
+  "notes": [
+    "Warna identitas media mengikuti konvensi paket, bukan sertifikasi ISO.",
+    "Jenis air pompa, fluida pendingin dan minyak umpan aktual bergantung instalasi; pilihan warna adalah ilustrasi.",
+    "Sumber model R06. Semua pose, kecepatan dan gangguan dalam tur adalah demonstrasi; tidak ada data operasi terukur baru."
+  ]
+}

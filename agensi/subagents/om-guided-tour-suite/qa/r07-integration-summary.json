@@ -1,0 +1,465 @@
+{
+  "baseline": "2e4d28d923affaf1fe45b7966799045dca195bb5",
+  "gemini_import": "252e35dd75e8ff7e05ba5bb62800c120d1890d8e",
+  "scope": "Three R07 guided tours over pinned R06 model geometry; CPU fallback. Not OEM/independent signoff.",
+  "package_tests": {
+    "visual_forensics": 5,
+    "guided_tour": 3,
+    "passed": 8
+  },
+  "machines": {
+    "tanabe-h74": {
+      "count": 136,
+      "browser_cases": [
+        {
+          "width": 1100,
+          "renderer": "CPU",
+          "status": "PASS",
+          "restored": true,
+          "beats": [
+            {
+              "step": 1,
+              "labels": 3,
+              "active_routes": 0,
+              "cut": false
+            },
+            {
+              "step": 2,
+              "labels": 3,
+              "active_routes": 7,
+              "cut": true
+            },
+            {
+              "step": 3,
+              "labels": 3,
+              "active_routes": 7,
+              "cut": true
+            },
+            {
+              "step": 4,
+              "labels": 2,
+              "active_routes": 7,
+              "cut": true
+            },
+            {
+              "step": 5,
+              "labels": 1,
+              "active_routes": 7,
+              "cut": true
+            },
+            {
+              "step": 6,
+              "labels": 0,
+              "active_routes": 0,
+              "cut": false
+            }
+          ]
+        },
+        {
+          "width": 390,
+          "renderer": "CPU",
+          "status": "PASS",
+          "restored": true,
+          "beats": [
+            {
+              "step": 1,
+              "labels": 3,
+              "active_routes": 0,
+              "cut": false
+            },
+            {
+              "step": 2,
+              "labels": 3,
+              "active_routes": 7,
+              "cut": true
+            },
+            {
+              "step": 3,
+              "labels": 3,
+              "active_routes": 7,
+              "cut": true
+            },
+            {
+              "step": 4,
+              "labels": 2,
+              "active_routes": 7,
+              "cut": true
+            },
+            {
+              "step": 5,
+              "labels": 1,
+              "active_routes": 7,
+              "cut": true
+            },
+            {
+              "step": 6,
+              "labels": 0,
+              "active_routes": 0,
+              "cut": false
+            }
+          ]
+        }
+      ],
+      "audit": {
+        "visual": {
+          "status": "pass",
+          "metrics": {
+            "resolution_match": true,
+            "silhouette_iou": 1.0,
+            "psnr_db": 99.0,
+            "mae": 0.0,
+            "diff_pixel_ratio": 0.0,
+            "edge_iou": 1.0,
+            "opencv_used": true
+          }
+        },
+        "palette": {
+          "status": "pass",
+          "metrics": {
+            "checked_media": 3,
+            "failed_media": 0
+          }
+        },
+        "inventory": {
+          "status": "warn",
+          "metrics": {
+            "total_components": 136,
+            "oem_components": 0,
+            "estimated_components": 136,
+            "oem_ratio": 0.0,
+            "hollow_pipes_total": 0,
+            "hollow_pipes_watertight": 0
+          }
+        },
+        "independence": {
+          "status": "fail",
+          "metrics": {
+            "maker_agent": "chatgpt-r07",
+            "auditor_agent": "chatgpt-r07",
+            "evidence_count": 1,
+            "render_backend": "cpu fallback"
+          }
+        }
+      },
+      "tour_sha256": "5a5d44dfdb15ac681efe2f05c26625df17aa07e2018453c27f6e1d6c301a4ce7",
+      "validator": "pass",
+      "duration_seconds": 60,
+      "beat_count": 6
+    },
+    "alfa-laval-mab206s": {
+      "count": 184,
+      "browser_cases": [
+        {
+          "width": 1100,
+          "renderer": "CPU",
+          "status": "PASS",
+          "restored": true,
+          "beats": [
+            {
+              "step": 1,
+              "labels": 3,
+              "active_routes": 0,
+              "cut": false
+            },
+            {
+              "step": 2,
+              "labels": 3,
+              "active_routes": 3,
+              "cut": true
+            },
+            {
+              "step": 3,
+              "labels": 3,
+              "active_routes": 5,
+              "cut": true
+            },
+            {
+              "step": 4,
+              "labels": 3,
+              "active_routes": 5,
+              "cut": true
+            },
+            {
+              "step": 5,
+              "labels": 2,
+              "active_routes": 5,
+              "cut": true
+            },
+            {
+              "step": 6,
+              "labels": 0,
+              "active_routes": 0,
+              "cut": false
+            }
+          ]
+        },
+        {
+          "width": 390,
+          "renderer": "CPU",
+          "status": "PASS",
+          "restored": true,
+          "beats": [
+            {
+              "step": 1,
+              "labels": 3,
+              "active_routes": 0,
+              "cut": false
+            },
+            {
+              "step": 2,
+              "labels": 3,
+              "active_routes": 3,
+              "cut": true
+            },
+            {
+              "step": 3,
+              "labels": 3,
+              "active_routes": 5,
+              "cut": true
+            },
+            {
+              "step": 4,
+              "labels": 3,
+              "active_routes": 5,
+              "cut": true
+            },
+            {
+              "step": 5,
+              "labels": 2,
+              "active_routes": 5,
+              "cut": true
+            },
+            {
+              "step": 6,
+              "labels": 0,
+              "active_routes": 0,
+              "cut": false
+            }
+          ]
+        }
+      ],
+      "audit": {
+        "visual": {
+          "status": "pass",
+          "metrics": {
+            "resolution_match": true,
+            "silhouette_iou": 1.0,
+            "psnr_db": 99.0,
+            "mae": 0.0,
+            "diff_pixel_ratio": 0.0,
+            "edge_iou": 1.0,
+            "opencv_used": true
+          }
+        },
+        "palette": {
+          "status": "pass",
+          "metrics": {
+            "checked_media": 3,
+            "failed_media": 0
+          }
+        },
+        "inventory": {
+          "status": "warn",
+          "metrics": {
+            "total_components": 184,
+            "oem_components": 0,
+            "estimated_components": 184,
+            "oem_ratio": 0.0,
+            "hollow_pipes_total": 0,
+            "hollow_pipes_watertight": 0
+          }
+        },
+        "independence": {
+          "status": "fail",
+          "metrics": {
+            "maker_agent": "chatgpt-r07",
+            "auditor_agent": "chatgpt-r07",
+            "evidence_count": 1,
+            "render_backend": "cpu fallback"
+          }
+        }
+      },
+      "tour_sha256": "8ed00417b6d7618b34710ec8b4625ddf9f1252ed95860e7a4887a116f421f84f",
+      "validator": "pass",
+      "duration_seconds": 60,
+      "beat_count": 6
+    },
+    "shinko-gj-sim": {
+      "count": 168,
+      "browser_cases": [
+        {
+          "width": 1100,
+          "renderer": "CPU",
+          "status": "PASS",
+          "restored": true,
+          "beats": [
+            {
+              "step": 1,
+              "labels": 3,
+              "active_routes": 0,
+              "cut": false
+            },
+            {
+              "step": 2,
+              "labels": 3,
+              "active_routes": 0,
+              "cut": true
+            },
+            {
+              "step": 3,
+              "labels": 3,
+              "active_routes": 1,
+              "cut": true
+            },
+            {
+              "step": 4,
+              "labels": 3,
+              "active_routes": 1,
+              "cut": true
+            },
+            {
+              "step": 5,
+              "labels": 1,
+              "active_routes": 1,
+              "cut": true
+            },
+            {
+              "step": 6,
+              "labels": 0,
+              "active_routes": 0,
+              "cut": false
+            }
+          ]
+        },
+        {
+          "width": 390,
+          "renderer": "CPU",
+          "status": "PASS",
+          "restored": true,
+          "beats": [
+            {
+              "step": 1,
+              "labels": 3,
+              "active_routes": 0,
+              "cut": false
+            },
+            {
+              "step": 2,
+              "labels": 3,
+              "active_routes": 0,
+              "cut": true
+            },
+            {
+              "step": 3,
+              "labels": 3,
+              "active_routes": 1,
+              "cut": true
+            },
+            {
+              "step": 4,
+              "labels": 3,
+              "active_routes": 1,
+              "cut": true
+            },
+            {
+              "step": 5,
+              "labels": 1,
+              "active_routes": 1,
+              "cut": true
+            },
+            {
+              "step": 6,
+              "labels": 0,
+              "active_routes": 0,
+              "cut": false
+            }
+          ]
+        }
+      ],
+      "audit": {
+        "visual": {
+          "status": "pass",
+          "metrics": {
+            "resolution_match": true,
+            "silhouette_iou": 1.0,
+            "psnr_db": 99.0,
+            "mae": 0.0,
+            "diff_pixel_ratio": 0.0,
+            "edge_iou": 1.0,
+            "opencv_used": true
+          }
+        },
+        "palette": {
+          "status": "pass",
+          "metrics": {
+            "checked_media": 1,
+            "failed_media": 0
+          }
+        },
+        "inventory": {
+          "status": "warn",
+          "metrics": {
+            "total_components": 168,
+            "oem_components": 0,
+            "estimated_components": 168,
+            "oem_ratio": 0.0,
+            "hollow_pipes_total": 0,
+            "hollow_pipes_watertight": 0
+          }
+        },
+        "independence": {
+          "status": "fail",
+          "metrics": {
+            "maker_agent": "chatgpt-r07",
+            "auditor_agent": "chatgpt-r07",
+            "evidence_count": 1,
+            "render_backend": "cpu fallback"
+          }
+        }
+      },
+      "tour_sha256": "6275444b9498ea7a051d1480552f4852f3474423315eb343dc470ebb1208b67a",
+      "validator": "pass",
+      "duration_seconds": 60,
+      "beat_count": 6
+    }
+  },
+  "regressions": [
+    {
+      "machine": "shinko-gj-sim",
+      "auto_transition": true,
+      "auto_finish": true,
+      "replay": true,
+      "restore_paused_cut": true,
+      "renderer": "CPU",
+      "errors": []
+    },
+    {
+      "machine": "tanabe-h74",
+      "auto_transition": true,
+      "auto_finish": true,
+      "replay": true,
+      "restore_paused_cut": true,
+      "renderer": "CPU",
+      "errors": []
+    },
+    {
+      "machine": "alfa-laval-mab206s",
+      "auto_transition": true,
+      "auto_finish": true,
+      "replay": true,
+      "restore_paused_cut": true,
+      "renderer": "CPU",
+      "errors": []
+    }
+  ],
+  "limitations": [
+    "No new geometry; R06 retained.",
+    "Visual comparison is idle model-only R06 versus R07, not OEM likeness or all-phase accuracy.",
+    "Palette checked against bundled RGB/HSV convention; not ISO certification.",
+    "Fault steps are labeled qualitative annotations on normal operation, not a new fault physics simulation.",
+    "Inventory audit conservatively sets all nodes estimated; no renewed per-node OEM verification.",
+    "Independent QA fails self-review; actual independent reviewer required.",
+    "Blender headless CI failed; Blender/MCP/GPU and autonomous AI dispatch not exercised.",
+    "Public source only: no private model payloads or screenshots."
+  ]
+}

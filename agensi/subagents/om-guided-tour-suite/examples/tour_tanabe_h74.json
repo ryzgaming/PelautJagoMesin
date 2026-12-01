@@ -1,0 +1,337 @@
+{
+  "schema_version": "1.0.0",
+  "tour_id": "tanabe-h74-guided-tour",
+  "machine": {
+    "machine_id": "tanabe-h-74",
+    "brand": "Tanabe",
+    "model": "H-74",
+    "revision": "R06-tour-v1"
+  },
+  "title": "Cara Kerja Kompresor Udara Start Tanabe H-74 & Katup Bocor",
+  "language": "id",
+  "target_duration_sec": 56,
+  "media_palette": {
+    "compressed_air": "#CFD8DC",
+    "fresh_water": "#1E88E5",
+    "lube_oil": "#FB8C00"
+  },
+  "steps": [
+    {
+      "step_id": "step-01-hook",
+      "beat_type": "overview_hook",
+      "duration_sec": 8,
+      "headline": "Pengisian botol angin lama & silinder cepat panas?",
+      "subtitle": "Kompresor Tanabe H-74 berputar penuh, tapi tekanan botol udara start naik sangat lambat. Mari kita bedah mekanisme dua tingkatnya.",
+      "camera": {
+        "position": [
+          2.9,
+          1.7,
+          3.1
+        ],
+        "target": [
+          0.0,
+          0.8,
+          0.0
+        ],
+        "fov": 42,
+        "transition_sec": 1.2
+      },
+      "visual_state": {
+        "xray_opacity": 0.0,
+        "cutaway_plane": "none",
+        "rpm_scale": 1.0,
+        "flow_active": false,
+        "fault_mode": null,
+        "highlight_components": [
+          "compressor_block"
+        ]
+      },
+      "callouts": [
+        {
+          "label": "Tanabe H-74",
+          "anchor_xyz": [
+            0.0,
+            1.35,
+            0.0
+          ],
+          "accent_hex": "#CFD8DC"
+        }
+      ],
+      "badges": [
+        "DATA OEM"
+      ],
+      "hud_card": {
+        "title": "Tekanan Start Air",
+        "gauge_label": "Air Receiver",
+        "gauge_level": 0.4,
+        "bullets": [
+          "Pengisian lambat",
+          "Suhu discharge naik"
+        ]
+      }
+    },
+    {
+      "step_id": "step-02-xray",
+      "beat_type": "xray_reveal",
+      "duration_sec": 8,
+      "headline": "Membedah blok silinder LP & HP",
+      "subtitle": "Dengan mode X-ray terlihat poros engkol menggerakkan piston tingkat rendah (LP) dan tingkat tinggi (HP) bersama jalur oli pelumas dan air pendingin.",
+      "camera": {
+        "position": [
+          2.2,
+          1.35,
+          2.3
+        ],
+        "target": [
+          0.0,
+          0.8,
+          0.0
+        ],
+        "fov": 40,
+        "transition_sec": 1.3
+      },
+      "visual_state": {
+        "xray_opacity": 0.55,
+        "cutaway_plane": "half_x",
+        "rpm_scale": 1.0,
+        "flow_active": true,
+        "fault_mode": null,
+        "highlight_components": [
+          "lp_cylinder",
+          "hp_cylinder"
+        ]
+      },
+      "callouts": [
+        {
+          "label": "silinder LP",
+          "anchor_xyz": [
+            -0.35,
+            1.05,
+            0.0
+          ],
+          "accent_hex": "#CFD8DC"
+        },
+        {
+          "label": "silinder HP",
+          "anchor_xyz": [
+            0.35,
+            1.05,
+            0.0
+          ],
+          "accent_hex": "#CFD8DC"
+        }
+      ],
+      "badges": [],
+      "hud_card": null
+    },
+    {
+      "step_id": "step-03-flow",
+      "beat_type": "flow_trace",
+      "duration_sec": 10,
+      "headline": "Udara dikompresi 2 tahap + didinginkan",
+      "subtitle": "Udara ditekan di silinder LP, didinginkan lewat intercooler air tawar (biru), lalu ditekan ulang di silinder HP hingga mencapai tekanan udara start.",
+      "camera": {
+        "position": [
+          1.9,
+          1.15,
+          2.1
+        ],
+        "target": [
+          0.0,
+          0.9,
+          0.0
+        ],
+        "fov": 38,
+        "transition_sec": 1.2
+      },
+      "visual_state": {
+        "xray_opacity": 0.65,
+        "cutaway_plane": "half_x",
+        "rpm_scale": 0.7,
+        "flow_active": true,
+        "fault_mode": null,
+        "highlight_components": [
+          "intercooler",
+          "hp_pipe"
+        ]
+      },
+      "callouts": [
+        {
+          "label": "intercooler",
+          "anchor_xyz": [
+            0.0,
+            0.95,
+            0.35
+          ],
+          "accent_hex": "#1E88E5"
+        },
+        {
+          "label": "oli pelumas",
+          "anchor_xyz": [
+            0.0,
+            0.35,
+            0.0
+          ],
+          "accent_hex": "#FB8C00"
+        }
+      ],
+      "badges": [
+        "GERAK LAMBAT"
+      ],
+      "hud_card": null
+    },
+    {
+      "step_id": "step-04-closeup",
+      "beat_type": "component_closeup",
+      "duration_sec": 10,
+      "headline": "Katup hisap & katup tekan di kepala silinder",
+      "subtitle": "Dalam gerak lambat terlihat pelat katup membuka saat langkah hisap dan menutup rapat ketika piston menekan udara keluar.",
+      "camera": {
+        "position": [
+          0.95,
+          1.25,
+          1.1
+        ],
+        "target": [
+          0.3,
+          1.1,
+          0.0
+        ],
+        "fov": 34,
+        "transition_sec": 1.1
+      },
+      "visual_state": {
+        "xray_opacity": 0.7,
+        "cutaway_plane": "quarter_cut",
+        "rpm_scale": 0.25,
+        "flow_active": true,
+        "fault_mode": null,
+        "highlight_components": [
+          "hp_valve_assembly",
+          "piston_rings"
+        ]
+      },
+      "callouts": [
+        {
+          "label": "katup tekan HP",
+          "anchor_xyz": [
+            0.32,
+            1.22,
+            0.05
+          ],
+          "accent_hex": "#CFD8DC"
+        },
+        {
+          "label": "ring piston",
+          "anchor_xyz": [
+            0.32,
+            0.96,
+            0.05
+          ],
+          "accent_hex": "#FB8C00"
+        }
+      ],
+      "badges": [
+        "GERAK LAMBAT"
+      ],
+      "hud_card": null
+    },
+    {
+      "step_id": "step-05-fault",
+      "beat_type": "fault_simulation",
+      "duration_sec": 12,
+      "headline": "Saat katup tekan berkerak karbon & bocor",
+      "subtitle": "Udara panas bertekanan bocor balik ke silinder saat langkah hisap. Udara dikompresi berulang-ulang sehingga suhu melonjak dan tekanan tidak naik.",
+      "camera": {
+        "position": [
+          1.0,
+          1.2,
+          1.15
+        ],
+        "target": [
+          0.3,
+          1.1,
+          0.0
+        ],
+        "fov": 35,
+        "transition_sec": 1.0
+      },
+      "visual_state": {
+        "xray_opacity": 0.7,
+        "cutaway_plane": "quarter_cut",
+        "rpm_scale": 0.3,
+        "flow_active": true,
+        "fault_mode": "hp_discharge_valve_leak",
+        "highlight_components": [
+          "hp_valve_assembly"
+        ],
+        "is_estimated_visual": true
+      },
+      "callouts": [
+        {
+          "label": "kebocoran balik",
+          "anchor_xyz": [
+            0.32,
+            1.22,
+            0.08
+          ],
+          "accent_hex": "#D84315"
+        }
+      ],
+      "badges": [
+        "GERAK LAMBAT",
+        "ILUSTRASI"
+      ],
+      "hud_card": {
+        "title": "Indikasi Katup Bocor",
+        "gauge_label": "Suhu Discharge",
+        "gauge_level": 0.9,
+        "bullets": [
+          "Udara bocor balik",
+          "Kerak karbon di pelat katup"
+        ]
+      }
+    },
+    {
+      "step_id": "step-06-summary",
+      "beat_type": "takeaway_summary",
+      "duration_sec": 8,
+      "headline": "Checklist perawatan cepat Tanabe H-74",
+      "subtitle": "Periksa dan bersihkan pelat katup LP/HP dari kerak karbon, buang kondensat intercooler secara rutin, dan jaga level oli crankcase.",
+      "camera": {
+        "position": [
+          2.7,
+          1.6,
+          2.9
+        ],
+        "target": [
+          0.0,
+          0.85,
+          0.0
+        ],
+        "fov": 42,
+        "transition_sec": 1.2
+      },
+      "visual_state": {
+        "xray_opacity": 0.3,
+        "cutaway_plane": "none",
+        "rpm_scale": 1.0,
+        "flow_active": true,
+        "fault_mode": null,
+        "highlight_components": []
+      },
+      "callouts": [],
+      "badges": [],
+      "hud_card": {
+        "title": "Aksi Perawatan",
+        "gauge_label": "Efisiensi Kompresi",
+        "gauge_level": 0.94,
+        "bullets": [
+          "Overhaul & lapping katup",
+          "Drain air intercooler",
+          "Cek level oli & pendingin"
+        ]
+      }
+    }
+  ]
+}

@@ -9,3 +9,7 @@
   - Gunakan istilah teknis kapal yang tepat namun dijelaskan dengan bahasa sehari-hari.
   - Jangan mengarang spesifikasi OEM; tandai setiap bagian ilustrasi/estimasi.
 - **Handoff Berikutnya:** Menyerahkan naskah ke `om-camera-choreographer`.
+
+## Mandatory Academy gate (R09)
+
+Untuk Academy, output boleh berupa bab dan banyak langkah atomik (total maksimum 1200 detik sesuai schema), bukan dibatasi enam babak/75 detik. Ikuti PEDAGOGY-GATE.md, tiap langkah punya tujuan, sebab-akibat, observasi dan state aktual.

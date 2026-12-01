@@ -123,6 +123,21 @@
       "id": "spesialis_turbo_udara_gas",
       "path": ".codex/agents/spesialis_turbo_udara_gas.toml",
       "responsibility": "Spesialis Turbo, udara masuk dan gas buang untuk bukti bentuk, identitas subkomponen dan kelengkapan internal."
+    },
+    {
+      "id": "om_sp_curriculum_decomposition",
+      "path": ".codex/agents/om_sp_curriculum_decomposition.toml",
+      "responsibility": "Urai setiap sistem menjadi tujuan belajar atomik, bab, langkah, fase, penjelasan sebab-proses-akibat, pengamatan dan kuis; cocokkan inventaris aktual dan referensi."
+    },
+    {
+      "id": "om_sp_narration_sync",
+      "path": ".codex/agents/om_sp_narration_sync.toml",
+      "responsibility": "Sinkronkan narasi Indonesia opsional, teks, fase gerak, dan transisi; uji suara lokal serta fallback, tanpa klaim audio yang tidak teruji."
+    },
+    {
+      "id": "om_qa_learning_completeness",
+      "path": ".codex/agents/om_qa_learning_completeness.toml",
+      "responsibility": "Audit independen kelengkapan mekanisme, bukti OEM, tujuan belajar, perbedaan ilustrasi/fisika, keterbacaan, state entry, transisi dan kuis; kembalikan bukti render dan hash."
     }
   ],
   "skills": [

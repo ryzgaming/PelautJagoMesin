@@ -84,3 +84,7 @@ Pada produksi dan revisi model mesin, koordinator juga [menugaskan spesialis tia
 Untuk tugas pemodelan atau revisi bentuk mesin, gunakan agen proyek `referensi_visual` (foto), `pemodel_eksterior` (eksterior), dan `qa_visual_viewer` (QA independen). Ikuti [cara menjalankan agen](tools/gpt-production/docs/ROLE-PROMPTS.md#agen-proyek-untuk-kemiripan-dan-viewer). Koordinator meneruskan foto dan penanda, model dan hash, lalu temuan QA di antara tiga peran ini.
 
 Dashboard ada di `dist/index.html`. `dist/shinko-gj-sim.html` memuat simulator Shinko yang akses langsungnya diperiksa middleware sesuai publikasi pemilik. Berkas premium ada di `premium-source/`; jangan menyalinnya ke `dist/` sebelum autentikasi dan pemeriksaan akses server siap. Build aktif memakai `scripts/check-build.mjs` dan `scripts/build-alur.mjs`; daftar perintah tersedia di README akar.
+
+## Academy R09 — kurikulum dan QA
+
+Untuk tur panjang gunakan [PEDAGOGY-GATE.md](agensi/subagents/om-guided-tour-suite/qa/PEDAGOGY-GATE.md), delegasikan dekomposisi kurikulum, sinkronisasi narasi dan audit kelengkapan kepada profil Academy yang terdaftar. Jangan menggantikan audit independen dengan bundle instruksi. Gate visibilitas R08 tetap berlaku.

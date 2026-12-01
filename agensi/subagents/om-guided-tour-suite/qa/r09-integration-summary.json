@@ -1,0 +1,259 @@
+{
+  "scope": "producer automated CPU browser tests, not independent AI/OEM QA",
+  "curriculum": {
+    "shinko-gj-sim": {
+      "steps": 28,
+      "chapters": 6,
+      "seconds": 377,
+      "quizzes": 3,
+      "fault_steps": 3,
+      "route_steps": 12
+    },
+    "tanabe-h74": {
+      "steps": 42,
+      "chapters": 7,
+      "seconds": 554,
+      "quizzes": 3,
+      "fault_steps": 3,
+      "route_steps": 21
+    },
+    "alfa-laval-mab206s": {
+      "steps": 49,
+      "chapters": 7,
+      "seconds": 651,
+      "quizzes": 3,
+      "fault_steps": 3,
+      "route_steps": 21
+    }
+  },
+  "browser_cases": [
+    {
+      "machine": "alfa-laval-mab206s",
+      "viewport": [
+        1100,
+        760
+      ],
+      "renderer": "CPU",
+      "step_count": 49,
+      "chapter_navigation": true,
+      "quiz": true,
+      "auto_next_pause": true,
+      "repeat": true,
+      "local_voice_control": "Suara lokal ID tidak tersedia",
+      "voice_audio_verified": false,
+      "restore": true,
+      "shroud_toggle_verified": false,
+      "errors": [],
+      "result": "PASS",
+      "min_projected_span": 0.6168,
+      "max_edge_ndc": 0.9474,
+      "under_60pct_target": []
+    },
+    {
+      "machine": "alfa-laval-mab206s",
+      "viewport": [
+        390,
+        844
+      ],
+      "renderer": "CPU",
+      "step_count": 49,
+      "chapter_navigation": true,
+      "quiz": true,
+      "auto_next_pause": true,
+      "repeat": true,
+      "local_voice_control": "Suara lokal ID tidak tersedia",
+      "voice_audio_verified": false,
+      "restore": true,
+      "shroud_toggle_verified": false,
+      "errors": [],
+      "result": "PASS",
+      "min_projected_span": 0.7795,
+      "max_edge_ndc": 0.9488,
+      "under_60pct_target": []
+    },
+    {
+      "machine": "shinko-gj-sim",
+      "viewport": [
+        1100,
+        760
+      ],
+      "renderer": "CPU",
+      "step_count": 28,
+      "chapter_navigation": true,
+      "quiz": true,
+      "auto_next_pause": true,
+      "repeat": true,
+      "local_voice_control": "Suara lokal ID tidak tersedia",
+      "voice_audio_verified": false,
+      "restore": true,
+      "shroud_toggle_verified": true,
+      "errors": [],
+      "result": "PASS",
+      "min_projected_span": 0.5761,
+      "max_edge_ndc": 0.9469,
+      "under_60pct_target": [
+        {
+          "index": 4,
+          "title": "Energi listrik menuju motor",
+          "span": 0.5761,
+          "edge": 0.8855,
+          "focus": [
+            "GJ_TERMINAL__R05-BOARD"
+          ],
+          "stage": [
+            1100,
+            338
+          ],
+          "routes": 0,
+          "renderer": "CPU"
+        }
+      ]
+    },
+    {
+      "machine": "shinko-gj-sim",
+      "viewport": [
+        390,
+        844
+      ],
+      "renderer": "CPU",
+      "step_count": 28,
+      "chapter_navigation": true,
+      "quiz": true,
+      "auto_next_pause": true,
+      "repeat": true,
+      "local_voice_control": "Suara lokal ID tidak tersedia",
+      "voice_audio_verified": false,
+      "restore": true,
+      "shroud_toggle_verified": true,
+      "errors": [],
+      "result": "PASS",
+      "min_projected_span": 0.7997,
+      "max_edge_ndc": 0.9477,
+      "under_60pct_target": []
+    },
+    {
+      "machine": "tanabe-h74",
+      "viewport": [
+        1100,
+        760
+      ],
+      "renderer": "CPU",
+      "step_count": 42,
+      "chapter_navigation": true,
+      "quiz": true,
+      "auto_next_pause": true,
+      "repeat": true,
+      "local_voice_control": "Suara lokal ID tidak tersedia",
+      "voice_audio_verified": false,
+      "restore": true,
+      "shroud_toggle_verified": false,
+      "errors": [],
+      "result": "PASS",
+      "min_projected_span": 0.6064,
+      "max_edge_ndc": 0.9477,
+      "under_60pct_target": []
+    },
+    {
+      "machine": "tanabe-h74",
+      "viewport": [
+        390,
+        844
+      ],
+      "renderer": "CPU",
+      "step_count": 42,
+      "chapter_navigation": true,
+      "quiz": true,
+      "auto_next_pause": true,
+      "repeat": true,
+      "local_voice_control": "Suara lokal ID tidak tersedia",
+      "voice_audio_verified": false,
+      "restore": true,
+      "shroud_toggle_verified": false,
+      "errors": [],
+      "result": "PASS",
+      "min_projected_span": 0.685,
+      "max_edge_ndc": 0.9504,
+      "under_60pct_target": []
+    }
+  ],
+  "steps_at_initial_pose": 238,
+  "forensics": [
+    {
+      "machine": "shinko-gj-sim",
+      "idle_visual_diff": {
+        "resolution_match": true,
+        "silhouette_iou": 1.0,
+        "psnr_db": 33.01,
+        "mae": 0.272,
+        "diff_pixel_ratio": 0.00242,
+        "edge_iou": 0.90078,
+        "opencv_used": true
+      },
+      "finish_replay_restore_previous_all_mesh_cut": true,
+      "renderer": "CPU",
+      "errors": []
+    },
+    {
+      "machine": "tanabe-h74",
+      "idle_visual_diff": {
+        "resolution_match": true,
+        "silhouette_iou": 1.0,
+        "psnr_db": 33.02,
+        "mae": 0.272,
+        "diff_pixel_ratio": 0.00242,
+        "edge_iou": 0.90353,
+        "opencv_used": true
+      },
+      "finish_replay_restore_previous_all_mesh_cut": true,
+      "renderer": "CPU",
+      "errors": []
+    },
+    {
+      "machine": "alfa-laval-mab206s",
+      "idle_visual_diff": {
+        "resolution_match": true,
+        "silhouette_iou": 1.0,
+        "psnr_db": 33.25,
+        "mae": 0.263,
+        "diff_pixel_ratio": 0.00234,
+        "edge_iou": 0.85645,
+        "opencv_used": true
+      },
+      "finish_replay_restore_previous_all_mesh_cut": true,
+      "renderer": "CPU",
+      "errors": []
+    }
+  ],
+  "original_package_unittests": {
+    "guided_tour": 3,
+    "visual_forensics": 5
+  },
+  "source_note": "Reference YouTube inaccessible. Runtime inventory + previous source record, engineering explanation; no new OEM confirmation.",
+  "impeller_source_ranges": {
+    "triangles": 5372,
+    "front_shroud": [
+      0,
+      1919
+    ],
+    "rear_shroud": [
+      1920,
+      4335
+    ],
+    "blades": [
+      4336,
+      5371
+    ],
+    "blade_components": 7,
+    "open_view_triangles": 3452
+  },
+  "limitations": [
+    "No independent agent receipts",
+    "CPU only; no physical mobile/GPU proof",
+    "No continuous all-frame envelope proof",
+    "One sampled Shinko desktop terminal focus 57.61% (<60% target)",
+    "Indonesian local speech unavailable on test browser; no audio verified",
+    "Faults explanatory concept sequences only; existing 3D flow remains example normal",
+    "External reference video not inspected",
+    "Existing model geometry incomplete / estimated"
+  ]
+}

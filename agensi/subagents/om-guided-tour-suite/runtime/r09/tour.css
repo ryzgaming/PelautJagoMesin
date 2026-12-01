@@ -1,0 +1,13 @@
+/* R09 Academy: preserve R08 off-canvas labels and shell-only section defaults. */
+#tour-box{max-height:45dvh;grid-template-rows:auto auto minmax(0,1fr) auto auto auto auto}
+#academy-nav{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px;width:100%}
+#academy-nav label{display:flex;align-items:center;gap:5px;min-width:0;font-size:11px;color:#a3c6bb}
+#academy-nav select{width:100%;min-width:0;min-height:31px;font-size:12px;padding:3px 6px;background:#202e31;border:1px solid #46635c;color:#e4f1ea;border-radius:6px}
+#academy-chapter-count{color:#a6d3c3;font-size:11px}#academy-phase{font-weight:650;font-size:12px;color:#bbd9cb;margin-top:6px}
+#academy-route{border-left:2px solid #80c9bc;padding:4px 7px;color:#c5e7df;font-size:12px;line-height:1.35}
+#academy-observe{font-size:12px;color:#b6d2c6;margin:4px 0}#tour-bullets{display:none!important}
+#academy-options{display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:#c5d8ce;font-size:11px}#academy-options button{padding:4px 8px;font-size:11px;min-height:30px}#academy-options label{display:inline-flex;align-items:center;gap:4px}#academy-shroud[hidden]{display:none!important}
+#academy-concept{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0}#academy-concept[hidden],#academy-quiz[hidden],#academy-route[hidden]{display:none!important}
+#academy-concept span{flex:1;min-width:80px;border:1px solid #6c6755;color:#d7c7ad;padding:5px;border-radius:5px;font-size:11px}#academy-concept span.academy-current{border-color:#ffc582;color:#ffe3b6;background:#473524}
+#academy-quiz{display:grid;gap:5px;border-top:1px solid #4d655b;margin-top:8px;padding-top:8px;color:#dceee4;font-size:12px}#academy-quiz button{min-height:34px;text-align:left;padding:6px}#academy-quiz p{margin:0;color:#a8ddc2}#academy-source{font-size:10px;color:#9bb1a8}
+@media(max-width:760px){#tour-box{max-height:46dvh;padding:5px 7px;gap:4px}#academy-nav{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:4px}#academy-nav label{display:block}#academy-nav select{min-height:34px;font-size:11px}#tour-story{grid-row:1;border-top:0;padding-top:0}#tour-label-rail{grid-row:2;border-top:1px solid #40524e;padding-top:5px}#academy-options{gap:5px}#academy-options button{min-height:32px;padding:3px 6px}#academy-phase,#academy-observe,#academy-route{font-size:11px}#tour-box h2{font-size:14px}#tour-copy{font-size:12px}}

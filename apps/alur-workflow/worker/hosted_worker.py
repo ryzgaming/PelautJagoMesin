@@ -338,6 +338,13 @@ def prepare(root, packet):
         "camera": (suite / "subagents/om-camera-choreographer/AGENT.md").read_text(encoding="utf-8"),
         "tour_qa": (suite / "subagents/om-tour-qa-auditor/AGENT.md").read_text(encoding="utf-8"),
         "execution_state": "INSTRUCTIONS_ONLY"}
+    academy_profiles = ["om_sp_curriculum_decomposition", "om_sp_narration_sync", "om_qa_learning_completeness"]
+    blender_pack["academy_pedagogy"] = {
+        "gate": (suite / "qa/PEDAGOGY-GATE.md").read_text(encoding="utf-8"),
+        "profiles": {name: (repo_root / ".codex/agents" / (name + ".toml")).read_text(encoding="utf-8") for name in academy_profiles},
+        "director": (suite / "subagents/om-tour-director/AGENT.md").read_text(encoding="utf-8"),
+        "fault": (suite / "subagents/om-fault-simulator/AGENT.md").read_text(encoding="utf-8"),
+        "execution_state": "INSTRUCTIONS_ONLY"}
     if set(blender_pack["routing"]["role_modules"]) != set(ROLES):
         raise ValueError("Blender skill routing must cover every workflow role")
     save(dest / "blender-skill-pack.json", blender_pack)
@@ -350,7 +357,7 @@ def prepare(root, packet):
         guide = {name: (guide_root / name).read_text() for name in ("PROMPT-GPT.md", "docs/ROLE-PROMPTS.md", "README.md", "docs/SPECIALISTS.md", "specialists.json", "docs/FLOW-ROUTING.md", "docs/MOTION-QA.md")}
         profiles = [row["profile"] for row in json.loads(guide["specialists.json"]).values()]
         r05_profiles = ["om_sp_electric_motor_detail", "om_sp_section_cut_interaction", "om_sp_exposure_calibration", "om_sp_instrument_pipe_detail", "om_qa_motor_cut_piping", "om_qa_exposure_gpu"]
-        for profile in dict.fromkeys(["referensi_visual", "pemodel_eksterior", "qa_visual_viewer", "spesialis_jalur_fluida", "spesialis_kinematika_benturan", *profiles, *r05_profiles, *visibility_profiles]):
+        for profile in dict.fromkeys(["referensi_visual", "pemodel_eksterior", "qa_visual_viewer", "spesialis_jalur_fluida", "spesialis_kinematika_benturan", *profiles, *r05_profiles, *visibility_profiles, *academy_profiles]):
             relative = f".codex/agents/{profile}.toml"
             guide[relative] = (guide_root.parents[1] / relative).read_text()
         # Skill animasi ikut dikirim agar subagen tanpa akses skill repo tetap tahu alat dan lokasinya.

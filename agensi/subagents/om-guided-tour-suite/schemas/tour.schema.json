@@ -14,24 +14,56 @@
     "steps"
   ],
   "properties": {
-    "schema_version": { "type": "string", "const": "1.0.0" },
-    "tour_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "tour_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
     "machine": {
       "type": "object",
-      "required": ["machine_id", "brand", "model", "revision"],
+      "required": [
+        "machine_id",
+        "brand",
+        "model",
+        "revision"
+      ],
       "properties": {
-        "machine_id": { "type": "string" },
-        "brand": { "type": "string" },
-        "model": { "type": "string" },
-        "revision": { "type": "string" }
+        "machine_id": {
+          "type": "string"
+        },
+        "brand": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "string"
+        }
       }
     },
-    "title": { "type": "string", "minLength": 5 },
-    "language": { "type": "string", "default": "id" },
-    "target_duration_sec": { "type": "number", "minimum": 20, "maximum": 180 },
+    "title": {
+      "type": "string",
+      "minLength": 5
+    },
+    "language": {
+      "type": "string",
+      "default": "id"
+    },
+    "target_duration_sec": {
+      "type": "number",
+      "minimum": 20,
+      "maximum": 1200
+    },
     "media_palette": {
       "type": "object",
-      "additionalProperties": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^#[0-9A-Fa-f]{6}$"
+      }
     },
     "steps": {
       "type": "array",
@@ -50,7 +82,9 @@
           "badges"
         ],
         "properties": {
-          "step_id": { "type": "string" },
+          "step_id": {
+            "type": "string"
+          },
           "beat_type": {
             "type": "string",
             "enum": [
@@ -62,30 +96,105 @@
               "takeaway_summary"
             ]
           },
-          "duration_sec": { "type": "number", "minimum": 3, "maximum": 25 },
-          "headline": { "type": "string", "maxLength": 70 },
-          "subtitle": { "type": "string", "maxLength": 200 },
+          "duration_sec": {
+            "type": "number",
+            "minimum": 3,
+            "maximum": 25
+          },
+          "headline": {
+            "type": "string",
+            "maxLength": 70
+          },
+          "subtitle": {
+            "type": "string",
+            "maxLength": 360
+          },
           "camera": {
             "type": "object",
-            "required": ["position", "target", "fov", "transition_sec"],
+            "required": [
+              "position",
+              "target",
+              "fov",
+              "transition_sec"
+            ],
             "properties": {
-              "position": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
-              "target": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
-              "fov": { "type": "number", "minimum": 20, "maximum": 75 },
-              "transition_sec": { "type": "number", "minimum": 0.3, "maximum": 4.0 }
+              "position": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "target": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "fov": {
+                "type": "number",
+                "minimum": 20,
+                "maximum": 75
+              },
+              "transition_sec": {
+                "type": "number",
+                "minimum": 0.3,
+                "maximum": 4.0
+              }
             }
           },
           "visual_state": {
             "type": "object",
-            "required": ["xray_opacity", "cutaway_plane", "rpm_scale", "flow_active", "fault_mode"],
+            "required": [
+              "xray_opacity",
+              "cutaway_plane",
+              "rpm_scale",
+              "flow_active",
+              "fault_mode"
+            ],
             "properties": {
-              "xray_opacity": { "type": "number", "minimum": 0, "maximum": 1 },
-              "cutaway_plane": { "type": "string", "enum": ["none", "half_x", "half_y", "half_z", "quarter_cut"] },
-              "rpm_scale": { "type": "number", "minimum": 0, "maximum": 2.0 },
-              "flow_active": { "type": "boolean" },
-              "fault_mode": { "type": ["string", "null"] },
-              "highlight_components": { "type": "array", "items": { "type": "string" } },
-              "is_estimated_visual": { "type": "boolean", "default": false }
+              "xray_opacity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "cutaway_plane": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "half_x",
+                  "half_y",
+                  "half_z",
+                  "quarter_cut"
+                ]
+              },
+              "rpm_scale": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2.0
+              },
+              "flow_active": {
+                "type": "boolean"
+              },
+              "fault_mode": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "highlight_components": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "is_estimated_visual": {
+                "type": "boolean",
+                "default": false
+              }
             }
           },
           "callouts": {
@@ -93,11 +202,27 @@
             "maxItems": 3,
             "items": {
               "type": "object",
-              "required": ["label", "anchor_xyz"],
+              "required": [
+                "label",
+                "anchor_xyz"
+              ],
               "properties": {
-                "label": { "type": "string", "maxLength": 36 },
-                "anchor_xyz": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
-                "accent_hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+                "label": {
+                  "type": "string",
+                  "maxLength": 36
+                },
+                "anchor_xyz": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "accent_hex": {
+                  "type": "string",
+                  "pattern": "^#[0-9A-Fa-f]{6}$"
+                }
               }
             }
           },
@@ -105,20 +230,160 @@
             "type": "array",
             "items": {
               "type": "string",
-              "enum": ["GERAK LAMBAT", "ILUSTRASI", "DATA OEM", "ESTIMASI"]
+              "enum": [
+                "GERAK LAMBAT",
+                "ILUSTRASI",
+                "DATA OEM",
+                "ESTIMASI"
+              ]
             }
           },
           "hud_card": {
-            "type": ["object", "null"],
+            "type": [
+              "object",
+              "null"
+            ],
             "properties": {
-              "title": { "type": "string" },
-              "gauge_label": { "type": "string" },
-              "gauge_level": { "type": "number", "minimum": 0, "maximum": 1 },
-              "bullets": { "type": "array", "items": { "type": "string" }, "maxItems": 3 }
+              "title": {
+                "type": "string"
+              },
+              "gauge_label": {
+                "type": "string"
+              },
+              "gauge_level": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "bullets": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 3
+              }
+            }
+          },
+          "lesson": {
+            "type": "object",
+            "required": [
+              "chapter",
+              "mode",
+              "observation"
+            ],
+            "properties": {
+              "chapter": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "mode": {
+                "enum": [
+                  "static",
+                  "run",
+                  "cut",
+                  "trace",
+                  "fault",
+                  "diagram"
+                ]
+              },
+              "observation": {
+                "type": "string",
+                "minLength": 10
+              },
+              "concept_stages": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "quiz": {
+                "type": "object",
+                "required": [
+                  "question",
+                  "choices",
+                  "correct",
+                  "feedback"
+                ],
+                "properties": {
+                  "question": {
+                    "type": "string"
+                  },
+                  "choices": {
+                    "type": "array",
+                    "minItems": 2,
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "correct": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "feedback": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "chapters": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "first",
+          "count"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 3
+          },
+          "first": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "chapters"
+        ]
+      },
+      "then": {
+        "properties": {
+          "steps": {
+            "items": {
+              "required": [
+                "lesson",
+                "viewer_binding"
+              ]
             }
           }
         }
       }
     }
-  }
+  ]
 }

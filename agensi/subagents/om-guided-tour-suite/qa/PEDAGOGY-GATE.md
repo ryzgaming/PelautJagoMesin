@@ -1,0 +1,9 @@
+# PEDAGOGY GATE — R09 Academy (mandatory for new/revised tours)
+
+- Build a component/system curriculum from actual inventory IDs, validated source notes, route registry and motion phases. Six beats are a short overview only, not the maximum detail. Full course must separate preparation, energy transfer, component functions, normal flow, abnormal mechanisms, inspection and review as applicable to the machine.
+- Each step needs a single learning objective, concrete causal explanation, a named component/route/phase to observe, and an actual viewer state that supports the explanation. Do not pad duration or duplicate steps to meet a count.
+- Verify every ID and route against the real model. No invented OEM specifications. Distinguish illustrated, inferred and source-verified claims. Fault overlays must not be presented as a physics simulation; expose missing physical behavior as a limitation.
+- Reuse the mandatory VISIBILITY-GATE: mesh-based camera framing, protected inner parts, off-canvas labels, desktop and mobile legibility. Inspect actual frames for occlusion and clipped parts; visible flags alone are insufficient.
+- Verify playback, chapter/step selection, repeat, step pause, quiz feedback, reset/restore, and representative automatic transitions. Narration is optional; verify actual local voice and fallback separately. Do not claim voice availability or external reference video inspection without evidence.
+- Run schema/validator and curriculum tests, integration browser checks for all step entry states at desktop/mobile, and matched-state visual regression. Report exceptions, renderer, scope and hashes. Sample continuous motion separately; entry-state tests are not full playback verification.
+- QA agents must be distinct from authoring/integration agents. Independent PASS requires real invocation and returned evidence. Prepared instruction bundles are not invocation.

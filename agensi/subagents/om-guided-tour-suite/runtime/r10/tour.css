@@ -1,0 +1,65 @@
+/* R10: persistent process captions are a separate row, never on top of the machine. */
+#simroot.tour-active .center{display:flex;flex-direction:column;min-height:0;overflow:hidden;}
+#simroot.tour-active .center #stage{position:relative;inset:auto;flex:1 1 0;min-height:0;height:auto;max-height:none;width:100%;}
+#tour-live{flex:none;display:grid;gap:4px;padding:9px 14px;border-bottom:1px solid #42605b;background:#192729;color:#e7f4ee;min-width:0;}
+#tour-live[hidden]{display:none!important}
+#tour-live-meta{display:flex;gap:6px 12px;flex-wrap:wrap;align-items:center;font-size:11px;color:#9dcdbf;font-weight:650;}
+#tour-live-mode{color:#d6eadc;font-size:10px;letter-spacing:.03em;}
+#tour-live-chapter{color:#b0c4bd;}
+#tour-live h2{font-size:clamp(16px,2vw,21px);line-height:1.2;margin:0;color:#ecfbf3;}
+#tour-live #tour-copy{font-size:13px;line-height:1.4;color:#d6e6de;margin:0;}
+#tour-live-lines{display:grid;gap:2px;font-size:12px;line-height:1.35;overflow-wrap:anywhere;}
+#tour-live #academy-phase{margin:0;font-size:12px;font-weight:650;color:#b3e7d4;}
+#tour-live #academy-route{padding:0 0 0 7px;font-size:12px;color:#d0ece2;}
+#tour-live-target{font-size:12px;color:#cfe4d9;font-weight:650;}
+#tour-view-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+#tour-view-controls{display:flex;gap:4px;flex:none;}
+#tour-view-controls button{min-height:31px;padding:3px 9px;font-size:11px;white-space:nowrap;border-radius:6px;}
+#tour-view-controls button[aria-pressed=true]{color:#153629;background:#a3dfc7;border-color:#a3dfc7;font-weight:700;}
+#tour-live-view{font-size:11px;line-height:1.3;color:#a7c8bd;}
+#tour-box{grid-template-rows:auto minmax(0,1fr) auto auto auto auto;}
+#tour-content{min-height:0;overscroll-behavior:contain;}
+#tour-options-details{font-size:11px;color:#a8c7bc;min-height:24px;}
+#tour-options-details summary{cursor:pointer;line-height:26px;}
+#tour-options-details[open] #academy-options{padding-bottom:4px;}
+#tour-box #tour-focus-note{color:#bad8c9;}
+#tour-box #academy-observe{color:#c8dfd4;}
+#tour-box #tour-media{min-width:0;}
+#tour-box #tour-controls{flex-wrap:nowrap;}
+#tour-box #tour-controls button{min-width:36px;}
+#tour-box #tour-close{white-space:nowrap;}
+@media(min-width:900px){
+  #simroot.tour-active.studio{grid-template: auto minmax(0,1fr) / minmax(0,1fr) minmax(290px,340px);}
+  #simroot.tour-active .center{grid-area:2 / 1;width:100%;height:100%;}
+  #simroot.tour-active .studio-footer{grid-area:2 / 2;height:100%;min-height:0;align-items:stretch;justify-content:stretch;flex-direction:column;flex-wrap:nowrap;padding:8px;background:#151e21;overflow:hidden;}
+  #simroot.tour-active #tour-box{height:100%;width:100%;max-height:none;min-height:0;padding:10px;}
+  #tour-content{grid-template-columns:minmax(0,1fr);gap:8px;}
+  #tour-story{grid-column:1;grid-row:1;}
+  #tour-label-rail{grid-column:1;grid-row:2;border-left:0;border-top:1px solid #40524e;padding:8px 0 0;}
+  #academy-nav{grid-template-columns:minmax(0,1fr);}
+  #academy-nav label{display:grid;grid-template-columns:50px minmax(0,1fr);}
+}
+@media(max-width:899px){
+  #tour-live{gap:3px;padding:6px 9px;}
+  #tour-live-meta{font-size:10px;gap:3px 7px;}
+  #tour-live-chapter{display:none;}
+  #tour-live h2{font-size:15px;}
+  #tour-live #tour-copy{font-size:12px;line-height:1.33;}
+  #tour-live-lines,#tour-live #academy-phase,#tour-live #academy-route,#tour-live-target{font-size:11px;line-height:1.3;}
+  #tour-view-row{gap:4px 7px;}
+  #tour-view-controls button{min-height:34px;padding:3px 8px;}
+  #tour-live-view{font-size:10px;}
+  #tour-box{max-height:min(29dvh,248px);gap:3px;padding:6px 8px;overflow:hidden;}
+  #tour-box #tour-meta{gap:3px;}
+  #tour-box #tour-badges{display:none;}
+  #tour-count{display:none;}
+  #tour-media #key{font-size:10px;}
+  #tour-options-details summary{line-height:22px;}
+}
+/* For short embedded review frames keep captions reachable, not clipped behind fixed controls. */
+@media(max-height:550px) and (max-width:899px){
+ #simroot.tour-active.studio{overflow:auto;grid-template-rows:auto auto auto auto;}
+ #simroot.tour-active .center{height:auto;min-height:370px;}
+ #simroot.tour-active .center #stage{min-height:210px;}
+ #tour-box{max-height:340px;min-height:230px;}
+}

@@ -1,0 +1,44 @@
+name: Cloud Blender preflight (public synthetic fixture)
+on:
+  push:
+    branches: [test/cloud-blender-preflight-v1]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: om-blender-preflight
+  cancel-in-progress: true
+jobs:
+  preflight:
+    if: github.repository == 'ryzgaming/PelautJagoMesin' && github.ref == 'refs/heads/test/cloud-blender-preflight-v1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          lfs: false
+          fetch-depth: 1
+      - name: Fetch pinned Blender 5.2.5 and verify official checksum
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          file=blender-5.2.5-linux-x64.tar.xz
+          origin=https://download.blender.org/release/Blender5.2
+          curl --proto '=https' --tlsv1.2 -fLsS --retry 2 --max-time 240 "$origin/blender-5.2.5.sha256" -o checksums.txt
+          awk -v f="$file" '{n=$2; sub(/^\\*/,"",n); if(n==f && length($1)==64 && $1 ~ /^[0-9a-fA-F]+$/) print $1 "  " f}' checksums.txt > selected.sha256
+          test "$(wc -l < selected.sha256)" = 1
+          curl --proto '=https' --tlsv1.2 -fLsS --retry 2 --max-time 300 "$origin/$file" -o "$file"
+          sha256sum -c selected.sha256
+          mkdir -p blender-preflight
+          tar -xJf "$file" -C blender-preflight --strip-components=1
+          "$RUNNER_TEMP/blender-preflight/blender" --version
+      - name: Native geometry, material, animation, GLB round trip and CPU render
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/om-preflight"
+          OM_PREFLIGHT_OUTPUT="$RUNNER_TEMP/om-preflight" "$RUNNER_TEMP/blender-preflight/blender" --background --factory-startup --disable-autoexec --threads 4 --python-exit-code 1 --python tools/gpt-production/cloud_preflight.py
+          cat "$RUNNER_TEMP/om-preflight/report.json" >> "$GITHUB_STEP_SUMMARY"
+      # Intentionally no secret access, private model input, deployment or artifact upload.

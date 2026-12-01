@@ -1,0 +1,231 @@
+{
+  "shinko-gj-sim": [
+    null,
+    {
+      "focus": [
+        "GJ_IMPELLER_16"
+      ],
+      "context": [
+        "GJ_CASING_01",
+        "GJ_COVER_02",
+        "GJ_SHAFT_18",
+        "GJ_SUCT",
+        "GJ_DISCH"
+      ],
+      "direction": [
+        -1,
+        0.28,
+        0.92
+      ],
+      "note": "Fokus impeller · rumah transparan; poros dan flensa sebagai konteks"
+    },
+    {
+      "focus": [
+        "GJ_IMPELLER_16"
+      ],
+      "context": [
+        "GJ_CASING_01",
+        "GJ_COVER_02",
+        "GJ_SUCT",
+        "GJ_DISCH",
+        "GJ_SHAFT_18"
+      ],
+      "direction": [
+        -0.85,
+        0.28,
+        1.1
+      ],
+      "note": "Fokus impeller dan aliran; bagian lain disembunyikan"
+    },
+    {
+      "focus": [
+        "GJ_PACK_1",
+        "GJ_PACK_2",
+        "GJ_PACK_3",
+        "GJ_PACK_4",
+        "GJ_LANTERN_46",
+        "GJ_GLAND_47"
+      ],
+      "context": [
+        "GJ_GLAND_STUDS"
+      ],
+      "direction": [
+        -0.38,
+        0.27,
+        1.3
+      ],
+      "flow": false,
+      "note": "Rakitan packing utuh; rumah dan poros panjang disembunyikan untuk inspeksi"
+    },
+    {
+      "focus": [
+        "GJ_IMPELLER_16"
+      ],
+      "context": [
+        "GJ_CASING_01",
+        "GJ_SUCT",
+        "GJ_DISCH"
+      ],
+      "direction": [
+        -1,
+        0.18,
+        0.95
+      ],
+      "note": "Fokus risiko kavitasi pada impeller · ilustrasi"
+    },
+    null
+  ],
+  "tanabe-h74": [
+    null,
+    {
+      "focus": [
+        "TH74-PISTON",
+        "TH74-ROD",
+        "TH74-CRANK"
+      ],
+      "context": [
+        "TH74-CASE",
+        "TH74-BLOCK",
+        "TH74-HEAD"
+      ],
+      "direction": [
+        -0.32,
+        0.18,
+        1.15
+      ],
+      "note": "Mekanisme engkol–piston utuh; rumah dipotong"
+    },
+    {
+      "focus": [
+        "TH74-BLOCK",
+        "TH74-HEAD",
+        "TH74-COOL-LP",
+        "TH74-COOL-HP"
+      ],
+      "context": [
+        "TH74-PISTON",
+        "TH74-CARTRIDGE-LP",
+        "TH74-CARTRIDGE-HP",
+        "TH74-AIR-OUT",
+        "TH74-JACKET-LP",
+        "TH74-JACKET-HP"
+      ],
+      "direction": [
+        -0.64,
+        0.24,
+        1.18
+      ],
+      "note": "Fokus silinder dan pendingin; motor tidak menghalangi pandangan"
+    },
+    {
+      "focus": [
+        "TH74-PISTON"
+      ],
+      "context": [
+        "TH74-ROD"
+      ],
+      "direction": [
+        -0.28,
+        0.18,
+        1.15
+      ],
+      "flow": false,
+      "note": "Fokus piston utuh · pilih Katup tekan HP untuk melihat detailnya"
+    },
+    {
+      "focus": [
+        "TH74-CARTRIDGE-HP"
+      ],
+      "context": [],
+      "direction": [
+        -0.44,
+        0.32,
+        1.12
+      ],
+      "flow": false,
+      "note": "Fokus katup tekan HP · gangguan merupakan ilustrasi"
+    },
+    null
+  ],
+  "alfa-laval-mab206s": [
+    null,
+    {
+      "focus": [
+        "disc_stack",
+        "bowl_body",
+        "bowl_hood"
+      ],
+      "context": [
+        "spindle",
+        "distributor",
+        "top_disc",
+        "gravity_disc",
+        "large_lockring",
+        "small_lockring",
+        "bowl_seals"
+      ],
+      "direction": [
+        0.7,
+        0.16,
+        1.2
+      ],
+      "note": "Fokus bowl; badan dan hood dipotong, semua disc tetap utuh"
+    },
+    {
+      "focus": [
+        "disc_stack",
+        "bowl_hood",
+        "bowl_body"
+      ],
+      "context": [
+        "distributor",
+        "gravity_disc",
+        "inlet_head",
+        "seal206",
+        "fed201",
+        "oil220",
+        "water221",
+        "paring",
+        "top_disc"
+      ],
+      "direction": [
+        0.68,
+        0.19,
+        1.2
+      ],
+      "note": "Fokus jalur separasi di bowl; mesin lain disembunyikan"
+    },
+    {
+      "focus": [
+        "disc_stack"
+      ],
+      "context": [
+        "distributor"
+      ],
+      "direction": [
+        0.7,
+        0.13,
+        1.2
+      ],
+      "flow": false,
+      "note": "22 disc pada model dipertahankan utuh · bowl dan top disc disembunyikan untuk inspeksi"
+    },
+    {
+      "focus": [
+        "gravity_disc"
+      ],
+      "context": [
+        "paring",
+        "water221"
+      ],
+      "direction": [
+        0.62,
+        0.21,
+        1.2
+      ],
+      "flow": false,
+      "note": "Fokus pengatur batas fase · pilih keluaran air untuk melihat fitting"
+    },
+    null
+  ]
+}

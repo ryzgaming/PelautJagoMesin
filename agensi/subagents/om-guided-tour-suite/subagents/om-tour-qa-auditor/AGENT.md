@@ -9,3 +9,7 @@
   4. Kepatuhan warna `media_palette` terhadap standar **ISO 14726**.
   5. Batas keterbacaan seluler (maks 3 callout/babak, subtitle <= 200 karakter, durasi wajar).
 - **Handoff Berikutnya:** Menyerahkan laporan QA ke `om-visual-forensics-qa` untuk audit render PNG.
+
+## Mandatory visibility gate (R08)
+
+R08 owner gate: schema is not enough. Require actual screenshots for each beat and manual X-ray/cut, protected inner mesh flags, focal frame coverage/readability, no on-stage text callouts, mobile label controls, playback and restoration. Follow qa/VISIBILITY-GATE.md and Visual Forensics. No independent PASS without a distinct auditor.

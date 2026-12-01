@@ -2,7 +2,7 @@ import {useEffect,useRef,useState} from 'react';
 import {alurBase} from '../../paths';
 
 export const reviewProducts = new Set(['tanabe-h74','alfa-laval-mab206s','shinko-gj-sim']);
-const revision = 'r07';
+const revision = 'r08';
 
 export default function ModelReview({productId,title}:{productId:string;title:string}) {
   const [opened,setOpened] = useState(false);
@@ -23,7 +23,7 @@ export default function ModelReview({productId,title}:{productId:string;title:st
     </div>
     {opened ? <iframe ref={frame} key={path} src={path} sandbox="allow-scripts" title={'Kandidat '+label+' '+title} allowFullScreen/>
       : <div className="machine-model-empty"><h3>Kandidat {label} untuk review pemilik</h3>
-        <p>Satu kandidat R07: tur animasi enam babak, kamera dan callout otomatis, potongan blok, hierarki serta geometri R06. Gangguan adalah ilustrasi, bukan simulasi fisik. QA independen dan GPU belum terverifikasi.</p>
+        <p>Satu kandidat R08: tur enam babak, label di luar kanvas, fokus komponen dari mesh, potongan rumah saja (internal utuh) atau semua mesh. Alfa Laval: X-ray bowl dan fokus disc stack. Gangguan ilustratif; QA independen dan GPU belum terverifikasi.</p>
         <button onClick={()=>setOpened(true)}>Buka kandidat {label}</button>
       </div>}
   </section>;

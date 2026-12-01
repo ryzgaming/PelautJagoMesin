@@ -48,6 +48,10 @@ Untuk pekerjaan desain/revisi mesin, baca [Orang Mesin Blender Production](./.ag
 
 Untuk tur animasi edukasi, gunakan [Guided Tour Suite](agensi/subagents/om-guided-tour-suite/README.md), baca BRAIN/MEMORY/ROUTING-GRAPH, lalu pilih ID, datum, route dan fase dari model aktual. Validasi JSON melalui tour_validator.py, uji binding kamera/komponen dan clock runtime di browser; enam babak, potongan sebenarnya, badge estimasi/gerak lambat dan gangguan ilustratif. Jangan mengubah API OrangMesinFlow/Fire. R07 tiga mesin memakai adapter di functions/_shared dengan sumber kanonis di paket tur. Gunakan [Visual Forensics QA](agensi/subagents/om-visual-forensics-qa/CHATGPT-HANDOFF.md) pada gambar kamera/fase yang sama dan inventaris nyata. Lulus perbandingan visual/palet bukan sertifikasi OEM/ISO, dan anti-self-review tetap wajib. Tidak ada QA agen independen tanpa invocation dan bukti sebenarnya. Kedua registry-patch tetap deklaratif sampai rekonsiliasi PR #53; profil yang sudah ada tidak dihapus.
 
+## Gerbang keterbacaan internal dan tur (R08)
+
+Temuan pemilik R07 wajib ditangani sebelum review semua mesin: label di luar area model, potongan rumah default menjaga geometri internal utuh, X-ray memperlihatkan penutup bertingkat (termasuk bowl dan disc), kamera fokus lokal berdasarkan mesh aktual. Baca [VISIBILITY-GATE.md](agensi/subagents/om-guided-tour-suite/qa/VISIBILITY-GATE.md); tugaskan om_sp_annotation_layout, om_sp_section_cut_interaction, om-camera-choreographer dan om_qa_tour_visibility yang independen. Gunakan tes browser dan bukti visual sebelum/sesudah. Paket konteks worker bukan bukti agen bekerja. Pertahankan seluruh standar OEM, anti-self-review, akses privat, dan persetujuan katalog.
+
 ## Prioritas model 3D
 
 Untuk produksi dengan GPT/Codex, baca [prompt produksi GPT](tools/gpt-production/PROMPT-GPT.md) dan [toolkit](tools/gpt-production/README.md). Panduan ini mengadopsi lampiran pemilik 28 November 2026; contoh Caterpillar dan hasil QA historis tidak menjadi bukti untuk mesin baru.

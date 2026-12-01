@@ -10,6 +10,281 @@
   },
   "agents": [
     {
+      "id": "om_master_evidence",
+      "path": ".codex/agents/om_master_evidence.toml",
+      "responsibility": "Konsolidasikan dokumen OEM, foto, video, konflik varian, dimensi, dan sumber independen."
+    },
+    {
+      "id": "om_master_geometry",
+      "path": ".codex/agents/om_master_geometry.toml",
+      "responsibility": "Koordinasi siluet, coran, machining, internal, mating dan datum bersama."
+    },
+    {
+      "id": "om_master_integration",
+      "path": ".codex/agents/om_master_integration.toml",
+      "responsibility": "Jaga pemisahan model/runtime/UI/agensi, akses privat Alur, hash dan handoff."
+    },
+    {
+      "id": "om_master_inventory",
+      "path": ".codex/agents/om_master_inventory.toml",
+      "responsibility": "Susun BOM harapan independen dari mesh; cakup seluruh rakitan sampai leaf fisik."
+    },
+    {
+      "id": "om_master_lookdev",
+      "path": ".codex/agents/om_master_lookdev.toml",
+      "responsibility": "Kelola material fisik, detail permukaan, pencahayaan dan framing, tidak merusak bentuk."
+    },
+    {
+      "id": "om_master_motion",
+      "path": ".codex/agents/om_master_motion.toml",
+      "responsibility": "Koordinasi register gerak per mesh, interaksi mekanisme dan lifecycle semua sistem."
+    },
+    {
+      "id": "om_master_production",
+      "path": ".codex/agents/om_master_production.toml",
+      "responsibility": "Kunci varian dan baseline; bagi tugas, ownership, dependency, batas biaya/slot dan checkpoint; jangan mengerjakan semua produksi sendiri."
+    },
+    {
+      "id": "om_master_qa",
+      "path": ".codex/agents/om_master_qa.toml",
+      "responsibility": "Bertindak sebagai qa_agent_id final, berbeda dari semua pembuat; kumpulkan QA spesialis, buka bukti asli, veto review."
+    },
+    {
+      "id": "om_master_systems",
+      "path": ".codex/agents/om_master_systems.toml",
+      "responsibility": "Tentukan sistem spesifik mesin, pembagian rakitan dan interface; tidak menambahkan sistem diesel ke semua mesin."
+    },
+    {
+      "id": "om_master_vfx",
+      "path": ".codex/agents/om_master_vfx.toml",
+      "responsibility": "Jadikan gaya efek Yanmar R06 acuan visual minimum untuk media yang relevan, bukan salin efek lintas mesin."
+    },
+    {
+      "id": "om_qa_coverage",
+      "path": ".codex/agents/om_qa_coverage.toml",
+      "responsibility": "Audit terhadap sumber OEM/varian dan BOM harapan; temukan bagian yang diabaikan oleh modeler."
+    },
+    {
+      "id": "om_qa_geometry",
+      "path": ".codex/agents/om_qa_geometry.toml",
+      "responsibility": "Impor ulang GLB, ukur dan render sendiri; audit siluet, fitur, rongga, fit dan benturan statis."
+    },
+    {
+      "id": "om_qa_lookdev",
+      "path": ".codex/agents/om_qa_lookdev.toml",
+      "responsibility": "Periksa frame nyata sebelum/sesudah, material, cahaya, aliran, suhu, efek dan artefak shader; bedakan CPU/GPU."
+    },
+    {
+      "id": "om_qa_motion",
+      "path": ".codex/agents/om_qa_motion.toml",
+      "responsibility": "Audit pose, lifecycle, arah, rasio, port, benturan dinamis, kondisi proses; inspeksi bukti runtime."
+    },
+    {
+      "id": "om_qa_web_release",
+      "path": ".codex/agents/om_qa_web_release.toml",
+      "responsibility": "Uji hash, UI, perangkat, akses admin/nonadmin, keamanan preview, rollback dan batas publikasi."
+    },
+    {
+      "id": "om_sp_assembly_fit",
+      "path": ".codex/agents/om_sp_assembly_fit.toml",
+      "responsibility": "Rakit mesh dengan datum tunggal, mating surfaces dan clearance."
+    },
+    {
+      "id": "om_sp_bearing_seals",
+      "path": ".codex/agents/om_sp_bearing_seals.toml",
+      "responsibility": "Inventaris bearing/race/cage/roller, bush, seal ring, packing, O-ring dan gasket."
+    },
+    {
+      "id": "om_sp_bom_recursive",
+      "path": ".codex/agents/om_sp_bom_recursive.toml",
+      "responsibility": "Turunkan mesin → sistem → assembly → subassembly → part hingga leaf; bukti terminal wajib."
+    },
+    {
+      "id": "om_sp_cast_paint",
+      "path": ".codex/agents/om_sp_cast_paint.toml",
+      "responsibility": "Cat OEM, coran, permukaan kasar, primer/coating hanya bila didukung bukti."
+    },
+    {
+      "id": "om_sp_casting_ribs",
+      "path": ".codex/agents/om_sp_casting_ribs.toml",
+      "responsibility": "Tangani casing, coran, ribs, bosses, parting line, fillet dan wall transitions."
+    },
+    {
+      "id": "om_sp_centrifugal_pump",
+      "path": ".codex/agents/om_sp_centrifugal_pump.toml",
+      "responsibility": "Pompa volute, impeller, suction/discharge, shaft, wear ring, seal dan coupling."
+    },
+    {
+      "id": "om_sp_cloud_review",
+      "path": ".codex/agents/om_sp_cloud_review.toml",
+      "responsibility": "Simpan sumber/master, hash, preview owner-only dan rollback di Alur."
+    },
+    {
+      "id": "om_sp_combustion_vfx",
+      "path": ".codex/agents/om_sp_combustion_vfx.toml",
+      "responsibility": "Efek volume, atomisasi, fase nyala dan bara pada mesin pembakaran saja."
+    },
+    {
+      "id": "om_sp_compressor",
+      "path": ".codex/agents/om_sp_compressor.toml",
+      "responsibility": "Kompresor piston/screw sesuai unit; valve LP/HP, ring, crank, cooler, unloader."
+    },
+    {
+      "id": "om_sp_fastener_locking",
+      "path": ".codex/agents/om_sp_fastener_locking.toml",
+      "responsibility": "Inventaris baut/stud/nut/washer/pin/circlip/retainer/key dan locking."
+    },
+    {
+      "id": "om_sp_fig_exploded",
+      "path": ".codex/agents/om_sp_fig_exploded.toml",
+      "responsibility": "Telusuri callout, potongan dan exploded drawing termasuk kit dan opsi."
+    },
+    {
+      "id": "om_sp_gas_vfx",
+      "path": ".codex/agents/om_sp_gas_vfx.toml",
+      "responsibility": "Gas, udara kompresi, uap/knalpot bila relevan; shader ringan."
+    },
+    {
+      "id": "om_sp_heat_exchange",
+      "path": ".codex/agents/om_sp_heat_exchange.toml",
+      "responsibility": "FWG, evaporator, condenser, plate/tube bundle, ejector, demister, vacuum."
+    },
+    {
+      "id": "om_sp_hydraulic_electrical",
+      "path": ".codex/agents/om_sp_hydraulic_electrical.toml",
+      "responsibility": "Actuator, regulator, directional valves, sensors, panel/motor/wiring yang berlaku."
+    },
+    {
+      "id": "om_sp_industrial_audio",
+      "path": ".codex/agents/om_sp_industrial_audio.toml",
+      "responsibility": "Suara starter/motor/pompa/kompresor/mesin sesuai lifecycle dan speed."
+    },
+    {
+      "id": "om_sp_internal_cavities",
+      "path": ".codex/agents/om_sp_internal_cavities.toml",
+      "responsibility": "Modelkan ruang internal, passage cor, pocket, lumen, channel dan cutaway asli."
+    },
+    {
+      "id": "om_sp_lighting_camera",
+      "path": ".codex/agents/om_sp_lighting_camera.toml",
+      "responsibility": "Pencahayaan, HDRI bila sah, contact shadows, exposure, framing."
+    },
+    {
+      "id": "om_sp_linear_actuation",
+      "path": ".codex/agents/om_sp_linear_actuation.toml",
+      "responsibility": "Piston, rod, cam, spring, plunger, stem, valve stroke."
+    },
+    {
+      "id": "om_sp_liquid_vfx",
+      "path": ".codex/agents/om_sp_liquid_vfx.toml",
+      "responsibility": "Water, oil, fuel, lumen ribbons, optical depth dan rim; gunakan shader bersama."
+    },
+    {
+      "id": "om_sp_machined_features",
+      "path": ".codex/agents/om_sp_machined_features.toml",
+      "responsibility": "Modelkan chamfer, fillet, seat, taper, slot, bore, thread dan machining pads."
+    },
+    {
+      "id": "om_sp_metal_pbr",
+      "path": ".codex/agents/om_sp_metal_pbr.toml",
+      "responsibility": "Baja, stainless, bronze, aluminium; variasi roughness/metallic dan refleksi."
+    },
+    {
+      "id": "om_sp_micro_feature_map",
+      "path": ".codex/agents/om_sp_micro_feature_map.toml",
+      "responsibility": "Bedakan fitur geometri (groove, hole, chamfer, keyway, thread) dari part fisik."
+    },
+    {
+      "id": "om_sp_nested_explorer",
+      "path": ".codex/agents/om_sp_nested_explorer.toml",
+      "responsibility": "Pohon komponen, drilldown, isolate, cutaway, explode, kembali, hide labels."
+    },
+    {
+      "id": "om_sp_oem_docs",
+      "path": ".codex/agents/om_sp_oem_docs.toml",
+      "responsibility": "Cari manual, parts book, gambar GA, drawing, revisi dan sumber OEM/dealer yang sah."
+    },
+    {
+      "id": "om_sp_operation_clock",
+      "path": ".codex/agents/om_sp_operation_clock.toml",
+      "responsibility": "Start→run→stop, pause/resume/reset, conditional phases, deterministik."
+    },
+    {
+      "id": "om_sp_pipe_solid",
+      "path": ".codex/agents/om_sp_pipe_solid.toml",
+      "responsibility": "Bentuk pipa fisik, bend, flens, sambungan fleksibel, clamp; rute dari spesialis jalur."
+    },
+    {
+      "id": "om_sp_primary_form",
+      "path": ".codex/agents/om_sp_primary_form.toml",
+      "responsibility": "Bangun bentuk khas pabrikan dan proporsi volume besar berdasarkan referensi."
+    },
+    {
+      "id": "om_sp_rotating_drive",
+      "path": ".codex/agents/om_sp_rotating_drive.toml",
+      "responsibility": "Poros, impeller, gear, belt, pulley, coupling, bearing followers."
+    },
+    {
+      "id": "om_sp_rubber_glass",
+      "path": ".codex/agents/om_sp_rubber_glass.toml",
+      "responsibility": "Karet, plastik, gasket, insulator, sight glass, transparency."
+    },
+    {
+      "id": "om_sp_runtime_contract",
+      "path": ".codex/agents/om_sp_runtime_contract.toml",
+      "responsibility": "Pisahkan model/runtime/UI; API state, loader, kompatibilitas dan hash."
+    },
+    {
+      "id": "om_sp_separation_vfx",
+      "path": ".codex/agents/om_sp_separation_vfx.toml",
+      "responsibility": "Perlihatkan zona fase, aliran minyak/air/sludge dan spin-up purifier."
+    },
+    {
+      "id": "om_sp_separator",
+      "path": ".codex/agents/om_sp_separator.toml",
+      "responsibility": "Purifier, clarifier, bowl, distributor, disc stack, spindle, seal dan pompa."
+    },
+    {
+      "id": "om_sp_service_hardware",
+      "path": ".codex/agents/om_sp_service_hardware.toml",
+      "responsibility": "Rinci flange, fitting, union, clamp, bracket, plug, drain, vent dan cover."
+    },
+    {
+      "id": "om_sp_surface_texture",
+      "path": ".codex/agents/om_sp_surface_texture.toml",
+      "responsibility": "Normal/roughness detail coran dan machining, UV dan texel density."
+    },
+    {
+      "id": "om_sp_thermal_state",
+      "path": ".codex/agents/om_sp_thermal_state.toml",
+      "responsibility": "Model keadaan tekanan/temperatur relatif, bypass, spin-up dan kondisi media."
+    },
+    {
+      "id": "om_sp_thermal_vfx",
+      "path": ".codex/agents/om_sp_thermal_vfx.toml",
+      "responsibility": "Visualisasi panas-dingin dan heat exchange berbasis state yang tersedia."
+    },
+    {
+      "id": "om_sp_valve_engineering",
+      "path": ".codex/agents/om_sp_valve_engineering.toml",
+      "responsibility": "Globe, gate, butterfly, ball, check, relief dan aktuator sesuai varian."
+    },
+    {
+      "id": "om_sp_variant_datum",
+      "path": ".codex/agents/om_sp_variant_datum.toml",
+      "responsibility": "Kunci unit, orientasi, unit meter/mm, datum dan sumbu pemasangan."
+    },
+    {
+      "id": "om_sp_video_teardown",
+      "path": ".codex/agents/om_sp_video_teardown.toml",
+      "responsibility": "Inspeksi frame video nyata, urutan bongkar dan tampak detail; metadata tidak sama dengan menonton."
+    },
+    {
+      "id": "om_sp_webgl_performance",
+      "path": ".codex/agents/om_sp_webgl_performance.toml",
+      "responsibility": "Profil GPU, draw calls, tekstur, LOD, lazy loading dan fallback CPU."
+    },
+    {
       "id": "pemodel_eksterior",
       "path": ".codex/agents/pemodel_eksterior.toml",
       "responsibility": "Pemodel eksterior mekanis yang mengerjakan bentuk coran, antarmuka dan subkomponen berdasarkan gambar dan foto varian yang dipilih."

@@ -11,6 +11,7 @@ import sys
 import assembly_scope
 import flow_scope
 import motion_scope
+import ultra_scope
 
 ROLES = ('documents', 'photos', 'video', 'dimension', 'fuel', 'lubrication',
          'intake-exhaust', 'freshwater', 'seawater', 'exterior', 'internals', 'integrator', 'qa')
@@ -35,7 +36,7 @@ def initialize(root, brand, model, ai_model):
     for folder in ('doc', 'foto', 'video', 'model/exterior', 'model/internal', 'model/systems',
                    'model/assemblies', 'qa', 'review'):
         (root / folder).mkdir(parents=True, exist_ok=True)
-    spec = {'schema_version': 4, 'brand': brand, 'model': model, 'ai_model': ai_model,
+    spec = {'schema_version': 5, 'brand': brand, 'model': model, 'ai_model': ai_model,
             'revision': 'r01', 'purpose': 'educational', 'catalog_approval': None,
             'dimension_target_percent': 1, 'dimension_target_kind': 'educational_nominal_not_manufacturing'}
     write_json(root / 'job.json', spec)
@@ -55,6 +56,7 @@ def initialize(root, brand, model, ai_model):
         'views': {view: {'status': 'UNVERIFIED', 'render': None, 'reference': None,
                          'real_reference_inspected': False, 'reason': 'Belum diperiksa'} for view in VIEWS},
         'findings': [], 'verdict': 'UNVERIFIED'})
+    ultra_scope.prepare(root, spec['revision'])
     return {'workspace': str(root), 'status': 'DRAFT', 'next': 'Run preflight, then use PROMPT-GPT.md with real subagents.'}
 
 
@@ -168,6 +170,13 @@ def check_review(root):
             statuses.extend(motion_statuses)
         except (OSError, ValueError, TypeError, KeyError, AttributeError, IndexError) as exc:
             errors.append(f'Invalid motion evidence: {exc}')
+    if job.get('schema_version', 1) >= 5 or (root / ultra_scope.PLAN).exists():
+        try:
+            ultra_errors, ultra_statuses = ultra_scope.inspect(root, job['revision'], verified, qa_id, records)
+            errors.extend(ultra_errors)
+            statuses.extend(ultra_statuses)
+        except (OSError, ValueError, TypeError, KeyError, AttributeError, IndexError) as exc:
+            errors.append(f'Invalid ultra evidence: {exc}')
     if 'FAIL' in statuses or any(isinstance(f, dict) and f.get('severity') in ('critical', 'major') for f in open_findings):
         verdict = 'FAIL'
     elif errors or open_findings or any(s not in ('PASS', 'N/A') for s in statuses):
@@ -192,6 +201,8 @@ def main():
     briefs.add_argument('--workspace', type=Path, required=True)
     candidates = sub.add_parser('motion-candidates', help='Return swept broad-phase pairs by operating condition')
     candidates.add_argument('--workspace', type=Path, required=True)
+    for name in ('ultra-prepare', 'ultra-briefs'):
+        sub.add_parser(name).add_argument('--workspace', type=Path, required=True)
     gate = sub.add_parser('check-review')
     gate.add_argument('--workspace', type=Path, required=True)
     args = parser.parse_args()
@@ -204,6 +215,14 @@ def main():
                 result.extend(flow_scope.task(args.workspace))
             if (args.workspace / motion_scope.PLAN).exists():
                 result.append(motion_scope.task(args.workspace))
+        elif args.command == 'ultra-prepare':
+            job_path = args.workspace / 'job.json'
+            job = json.loads(job_path.read_text())
+            result = ultra_scope.prepare(args.workspace, job['revision'])
+            job['schema_version'] = max(5, job.get('schema_version', 1))
+            write_json(job_path, job)
+        elif args.command == 'ultra-briefs':
+            result = ultra_scope.briefs(args.workspace)
         elif args.command == 'motion-candidates':
             result = motion_scope.candidate_manifest(args.workspace)
         elif args.command == 'preflight':

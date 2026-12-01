@@ -102,6 +102,12 @@ class HostedWorkerTests(unittest.TestCase):
             self.assertIn("developer_instructions", data[f".codex/agents/{profile}.toml"])
         for skill in ("animasi-aliran-mesin", "blender-animasi-mesin"):
             self.assertIn("## Lokasi alat", data[f".agents/skills/{skill}/SKILL.md"])
+        ultra = json.loads(data["ultra-checklist-v1.json"])
+        self.assertEqual(len(ultra["profiles"]), 70)
+        self.assertIn("docs/ULTRA-ENGINEERING.md", data)
+        for profile in ultra["profiles"]:
+            self.assertIn("developer_instructions", data[profile["profile"]])
+        self.assertIn(".agents/skills/lookdev-efek-mesin/SKILL.md", data)
         self.assertNotIn("not-for-workers", guide.read_text())
         for role in worker.ROLES:
             context = json.loads((folder / "roles" / role / "context.json").read_text())

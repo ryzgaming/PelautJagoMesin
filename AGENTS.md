@@ -40,6 +40,10 @@ Keputusan pemilik terbaru: seluruh katalog, artefak dan hasil sesi dikelompokkan
 
 Katalog awal sebelum pengaturan pemilik melalui Alur menampilkan satu simulator gratis (Shinko GJ Simulator) dan tiga katalog premium (MAN L23/30H Mk3, Tanabe H-74, Alfa Laval MAB 206S-24). Panduan deployment dan pembayaran ada di [operasional](docs/operations/README.md). Jangan tambahkan lagi Taiko HD300B, Shinko GJ versi lama (`shinko-gj`), Mitsubishi SJ-H, atau DESMI NSLH ke dashboard tanpa permintaan pemilik.
 
+## Standar Ultra Engineering & Realistic CGI
+
+Gunakan [agensi Ultra Engineering](agensi/ultra-engineering/README.md) serta [gerbang checklist](tools/gpt-production/docs/ULTRA-ENGINEERING.md). Untuk order/revisi baru schema 5: wajib keputusan cakupan, receipt nyata per profil aktif, QA independen per butir, bukti hash dan final check-review. Profil tidak sama dengan agen aktif. Jalankan dispatcher yang benar-benar tersedia; bila tidak ada subagen independen, jangan tandai siap review. Produksi dan penyimpanan master hanya di cloud yang diizinkan; laptop/OneDrive bukan lokasi produksi. Preview interaktif wajib melalui Alur privat, katalog tetap perlu persetujuan. Draf belum lulus boleh diperlihatkan dengan batas bukti atas permintaan pemilik.
+
 ## Prioritas model 3D
 
 Untuk produksi dengan GPT/Codex, baca [prompt produksi GPT](tools/gpt-production/PROMPT-GPT.md) dan [toolkit](tools/gpt-production/README.md). Panduan ini mengadopsi lampiran pemilik 28 November 2026; contoh Caterpillar dan hasil QA historis tidak menjadi bukti untuk mesin baru.

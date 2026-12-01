@@ -16,6 +16,10 @@ Untuk memakai sistem ini dengan AI berikutnya atau mesin lain, mulai dari **[ins
 | `tools/gpt-production/docs/` | Kontrak peran, rakitan, fluida dan kinematika |
 | `apps/alur-workflow/worker/` | Integrasi antrean, memori dan penyerahan hasil produksi |
 
+## Divisi Ultra Engineering & Realistic CGI
+
+[Katalog 70 profil dan checklist](ultra-engineering/README.md) melengkapi 15 profil sebelumnya. Master, spesialis dan QA diaktifkan sesuai keputusan cakupan yang diperiksa. Jangan menganggap profil sudah dieksekusi; ikuti [gerbang schema 5](../tools/gpt-production/docs/ULTRA-ENGINEERING.md).
+
 ## Profil agen
 
 Profil menentukan tugas yang dapat diberikan. Agen tetap harus benar-benar dijalankan dan menyerahkan bukti; keberadaan profil bukan bukti produksi atau QA. QA berbeda dari pembuat.

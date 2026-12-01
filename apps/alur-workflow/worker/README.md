@@ -4,6 +4,10 @@ Belum memiliki host pekerja? Mulai dari [persiapan komputer/VPS dan batas integr
 
 Titik masuk untuk satu eksekusi automasi Codex. Pengguna mengirim merek dan model dari dashboard. Worker mengambil satu permintaan, mencari sumber, mengerjakan peran yang didukung bukti dan mengembalikan hasil ke sesi tersebut. Pemilik tetap memutuskan kelayakan katalog.
 
+## Agensi Ultra Engineering
+
+Order baru toolkit schema 5 membawa [checklist dan penugasan](../../../tools/gpt-production/docs/ULTRA-ENGINEERING.md). Koordinator membaca production-guide yang dipatok hash dan menjalankan ultra-briefs dengan dispatcher aktual; penugasan bersyarat dan bukti masuk dalam checkpoint privat yang sudah tersedia, tanpa mengubah ID peran SQL. Sebelum finish(review), wajib check-review serta pemeriksaan visual dan receipt independen. Jika tidak ada launcher/QA, catat blocker; profil dalam packet tidak membuktikan agen berjalan. Semua pengerjaan dan penyimpanan master di cloud yang diizinkan, tanpa mewajibkan unduh ke laptop. Preview tetap inline owner-only di Alur.
+
 ## Ambil sesi dan pulihkan memori
 
 1. Gunakan checkout tepercaya `ryzgaming/PelautJagoMesin`, branch produksi `cloudflare-store`. Pada lingkungan baru ambil branch tersebut dengan GitHub connector atau Git, baca `AGENTS.md`, runbook ini, `hosted_worker.py` dan definisi RPC di `apps/alur-workflow/supabase/`. Catat commit yang digunakan. Checkout berisi sumber bersama. Lease, kredensial dan konteks akun disimpan privat; kandidat model dikerjakan di direktori sementara, lalu sumber, master, runtime, generator dan QA diserahkan ke paket GitHub berversi sesuai aturan artefak.

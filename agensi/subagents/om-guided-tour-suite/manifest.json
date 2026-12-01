@@ -1,0 +1,55 @@
+{
+  "suite_id": "om-guided-tour-suite",
+  "name": "Orang Mesin Universal Guided Animation Tour Suite",
+  "version": "1.0.0",
+  "canonical_path": "agensi/subagents/om-guided-tour-suite",
+  "portable_brain": {
+    "architecture_doc": "brain/BRAIN.md",
+    "structured_memory": "brain/MEMORY.json",
+    "routing_graph": "brain/ROUTING-GRAPH.json"
+  },
+  "subagents": [
+    {
+      "id": "om-tour-director",
+      "role": "Story & Pedagogy Director (6-Beat Guided Tour)",
+      "spec": "subagents/om-tour-director/AGENT.md",
+      "skill": "skills/guided-tour-authoring/SKILL.md"
+    },
+    {
+      "id": "om-camera-choreographer",
+      "role": "3D Camera, Cutaway & Callout Pin Choreographer",
+      "spec": "subagents/om-camera-choreographer/AGENT.md",
+      "skill": "skills/camera-cutaway-choreography/SKILL.md"
+    },
+    {
+      "id": "om-fault-simulator",
+      "role": "Normal vs. Fault Mode Visual & HUD Designer",
+      "spec": "subagents/om-fault-simulator/AGENT.md",
+      "skill": "skills/fault-mode-storytelling/SKILL.md"
+    },
+    {
+      "id": "om-tour-qa-auditor",
+      "role": "Tour Schema, Honesty Badge & ISO 14726 Auditor",
+      "spec": "subagents/om-tour-qa-auditor/AGENT.md",
+      "skill": "skills/tour-qa-verification/SKILL.md"
+    }
+  ],
+  "runtime_engine": "runtime/om-tour-engine.js",
+  "tools": {
+    "builder_cli": "tools/tour_builder.py",
+    "validator_cli": "tools/tour_validator.py",
+    "test_suite": "tests/test_tour_suite.py"
+  },
+  "schemas": {
+    "tour": "schemas/tour.schema.json"
+  },
+  "cross_ai_adapters": {
+    "gemini_antigravity_codex": ".agents/skills/om-guided-tour-suite/SKILL.md",
+    "claude_code": ".claude/skills/om-guided-tour-suite/SKILL.md",
+    "chatgpt_entry": "CROSS-AI-BRAIN-ACCESS.md"
+  },
+  "verification_status": {
+    "unit_and_integration_tests": "PASSED_3_OF_3",
+    "independent_qa_audit": "UNVERIFIED_BUILDER_ONLY"
+  }
+}

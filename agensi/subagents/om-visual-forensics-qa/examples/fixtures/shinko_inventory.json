@@ -1,0 +1,30 @@
+{
+  "machine": "Shinko GJ 80-25",
+  "components": [
+    {
+      "id": "shinko-casing-01",
+      "name": "Volute Casing",
+      "assembly": "pump_body",
+      "provenance": "oem_manual",
+      "source_ref": "Shinko GJ Instruction Manual Sec. 3.1 (synthetic fixture)",
+      "geometry_type": "solid_casting"
+    },
+    {
+      "id": "shinko-suction-pipe-01",
+      "name": "Sea Water Suction Pipe",
+      "assembly": "piping",
+      "provenance": "oem_photo_video",
+      "source_ref": "Engine room reference frame #12 (synthetic fixture)",
+      "geometry_type": "hollow_pipe",
+      "watertight": true,
+      "annular_ends": true
+    },
+    {
+      "id": "shinko-gauge-bracket-01",
+      "name": "Pressure Gauge Bracket",
+      "assembly": "instruments",
+      "provenance": "estimated",
+      "geometry_type": "bracket"
+    }
+  ]
+}

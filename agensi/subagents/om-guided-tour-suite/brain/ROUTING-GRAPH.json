@@ -1,0 +1,43 @@
+{
+  "orchestration_id": "om-guided-tour-pipeline-v1",
+  "description": "Graf orkestrasi 4 subagent spesialis tur animasi + integrasi dengan om-visual-forensics-qa",
+  "coordinator_master": "om_master_qa / om_master_story_ux",
+  "steps": [
+    {
+      "order": 1,
+      "subagent": "om-tour-director",
+      "skill": "skills/guided-tour-authoring/SKILL.md",
+      "input": ["inventory_json", "oem_notes", "brain/MEMORY.json"],
+      "output": "story_script_6beats.json"
+    },
+    {
+      "order": 2,
+      "subagent": "om-camera-choreographer",
+      "skill": "skills/camera-cutaway-choreography/SKILL.md",
+      "input": ["story_script_6beats.json", "component_bboxes_json"],
+      "output": "camera_and_callout_tracks.json"
+    },
+    {
+      "order": 3,
+      "subagent": "om-fault-simulator",
+      "skill": "skills/fault-mode-storytelling/SKILL.md",
+      "input": ["camera_and_callout_tracks.json", "iso_14726_rules"],
+      "output": "tour_<machine_id>.json"
+    },
+    {
+      "order": 4,
+      "subagent": "om-tour-qa-auditor",
+      "skill": "skills/tour-qa-verification/SKILL.md",
+      "tool": "tools/tour_validator.py",
+      "input": ["tour_<machine_id>.json", "schemas/tour.schema.json"],
+      "output": "tour_qa_report.json"
+    },
+    {
+      "order": 5,
+      "subagent": "om-visual-forensics-qa",
+      "external_package": "agensi/subagents/om-visual-forensics-qa",
+      "input": ["rendered_tour_frames_png", "tour_qa_report.json"],
+      "output": "final_visual_forensics_response.json"
+    }
+  ]
+}

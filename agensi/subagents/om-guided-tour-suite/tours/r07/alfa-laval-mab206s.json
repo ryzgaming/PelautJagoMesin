@@ -1,0 +1,482 @@
+{
+  "schema_version": "1.0.0",
+  "tour_id": "alfa-laval-mab206s-r07-guided-tour",
+  "machine": {
+    "machine_id": "alfa-laval-mab206s",
+    "brand": "Alfa Laval",
+    "model": "MAB 206S-24",
+    "revision": "R07",
+    "variant": "881240-22-15/1 · solids-retaining · dengan pompa umpan"
+  },
+  "title": "Mengapa purifier dapat membawa minyak ke keluaran air?",
+  "language": "id",
+  "target_duration_sec": 60,
+  "media_palette": {
+    "fuel_oil": "#795548",
+    "fresh_water": "#1E88E5",
+    "lube_oil": "#FB8C00"
+  },
+  "steps": [
+    {
+      "step_id": "beat-1",
+      "beat_type": "overview_hook",
+      "duration_sec": 8,
+      "headline": "MAB 206S-24: memisahkan minyak dan air",
+      "subtitle": "Purifier dengan bowl penahan padatan. Motor dan transmisi mempercepat bowl. Apa yang terjadi bila batas fase bergeser?",
+      "camera": {
+        "position": [
+          1.4006324,
+          1.6521329,
+          3.0893497
+        ],
+        "target": [
+          -0.1084,
+          0.5725,
+          -0.0391321
+        ],
+        "fov": 36,
+        "transition_sec": 1.1
+      },
+      "visual_state": {
+        "xray_opacity": 0,
+        "cutaway_plane": "none",
+        "rpm_scale": 1,
+        "flow_active": false,
+        "fault_mode": null,
+        "highlight_components": [
+          "motor_stator",
+          "collecting_cover",
+          "gear_pump"
+        ],
+        "is_estimated_visual": true
+      },
+      "callouts": [
+        {
+          "label": "Motor",
+          "anchor_xyz": [
+            -0.4344,
+            0.3216041,
+            0.15
+          ],
+          "accent_hex": "#D6EFE7",
+          "node_id": "motor_stator"
+        },
+        {
+          "label": "Tudung purifier",
+          "anchor_xyz": [
+            0.0,
+            0.755,
+            0.0
+          ],
+          "accent_hex": "#D6EFE7",
+          "node_id": "collecting_cover"
+        },
+        {
+          "label": "Pompa umpan",
+          "anchor_xyz": [
+            0.24,
+            0.3,
+            0.1475
+          ],
+          "accent_hex": "#D6EFE7",
+          "node_id": "gear_pump"
+        }
+      ],
+      "badges": [
+        "ILUSTRASI"
+      ],
+      "hud_card": null,
+      "viewer_binding": {
+        "focus_ids": [],
+        "cut_axis": null,
+        "cut_scope": "machine",
+        "route_id": null,
+        "phase_start": 0,
+        "fault_annotation_only": false
+      }
+    },
+    {
+      "step_id": "beat-2",
+      "beat_type": "xray_reveal",
+      "duration_sec": 9,
+      "headline": "Spindle memutar bowl dan disc stack",
+      "subtitle": "Bowl berputar di atas spindle. Tumpukan cakram memperpendek lintasan separasi. Padatan tertahan; tidak ada sludge discharge otomatis.",
+      "camera": {
+        "position": [
+          0.6692418,
+          0.9492821,
+          1.3874525
+        ],
+        "target": [
+          0.0,
+          0.470475,
+          0.0
+        ],
+        "fov": 36,
+        "transition_sec": 1.1
+      },
+      "visual_state": {
+        "xray_opacity": 0.65,
+        "cutaway_plane": "half_z",
+        "rpm_scale": 0.55,
+        "flow_active": true,
+        "fault_mode": null,
+        "highlight_components": [
+          "spindle",
+          "bowl_body",
+          "disc_stack"
+        ],
+        "is_estimated_visual": true
+      },
+      "callouts": [
+        {
+          "label": "Spindle",
+          "anchor_xyz": [
+            0.0,
+            0.4215,
+            0.0
+          ],
+          "accent_hex": "#D6EFE7",
+          "node_id": "spindle"
+        },
+        {
+          "label": "Bowl body",
+          "anchor_xyz": [
+            0.0,
+            0.66,
+            0.0
+          ],
+          "accent_hex": "#D6EFE7",
+          "node_id": "bowl_body"
+        },
+        {
+          "label": "Disc stack",
+          "anchor_xyz": [
+            0.0,
+            0.702475,
+            0.0
+          ],
+          "accent_hex": "#D6EFE7",
+          "node_id": "disc_stack"
+        }
+      ],
+      "badges": [
+        "ILUSTRASI",
+        "GERAK LAMBAT"
+      ],
+      "hud_card": null,
+      "viewer_binding": {
+        "focus_ids": [
+          "bowl_body",
+          "spindle",
+          "disc_stack"
+        ],
+        "cut_axis": "z",
+        "cut_scope": "machine",
+        "route_id": null,
+        "phase_start": 2,
+        "fault_annotation_only": false
+      }
+    },
+    {
+      "step_id": "beat-3",
+      "beat_type": "flow_trace",
+      "duration_sec": 11,
+      "headline": "Air perapat, umpan dan dua keluaran",
+      "subtitle": "Lihat jalur 206 dan 201.3 menuju bowl, lalu 220 minyak dan 221 fase air. Warna media membantu membaca diagram, bukan pengukuran.",
+      "camera": {
+        "position": [
+          0.7075536,
+          1.3122172,
+          1.4668794
+        ],
+        "target": [
+          0.0,
+          0.806,
+          0.0
+        ],
+        "fov": 36,
+        "transition_sec": 1.1
+      },
+      "visual_state": {
+        "xray_opacity": 0.65,
+        "cutaway_plane": "half_z",
+        "rpm_scale": 0.7,
+        "flow_active": true,
+        "fault_mode": null,
+        "highlight_components": [
+          "seal206",
+          "fed201",
+          "oil220"
+        ],
+        "is_estimated_visual": true
+      },
+      "callouts": [
+        {
+          "label": "Air perapat 206",
+          "anchor_xyz": [
+            -0.1924591,
+            0.8565,
+            0.045221
+          ],
+          "accent_hex": "#D6EFE7",
+          "node_id": "seal206"
+        },
+        {
+          "label": "Umpan 201.3",
+          "anchor_xyz": [
+            -0.224309,
+            0.73675,
+            -0.0700043
+          ],
+          "accent_hex": "#D6EFE7",
+          "node_id": "fed201"
+        },
+        {
+          "label": "Minyak 220",
+          "anchor_xyz": [
+            -0.22624,
+            0.8154666,
+            0.0776879
+          ],
+          "accent_hex": "#D6EFE7",
+          "node_id": "oil220"
+        }
+      ],
+      "badges": [
+        "ILUSTRASI",
+        "GERAK LAMBAT"
+      ],
+      "hud_card": null,
+      "viewer_binding": {
+        "focus_ids": [
+          "collecting_cover",
+          "bowl_body",
+          "inlet_head"
+        ],
+        "cut_axis": "z",
+        "cut_scope": "machine",
+        "route_id": "feed",
+        "phase_start": 10,
+        "fault_annotation_only": false
+      }
+    },
+    {
+      "step_id": "beat-4",
+      "beat_type": "component_closeup",
+      "duration_sec": 10,
+      "headline": "Distributor, disc stack dan gravity disc",
+      "subtitle": "Distributor membawa umpan ke cakram; gaya sentrifugal memisahkan fase. Gravity disc berkaitan dengan posisi batas fase.",
+      "camera": {
+        "position": [
+          0.3648126,
+          0.9900041,
+          0.7563189
+        ],
+        "target": [
+          0.0,
+          0.729,
+          0.0
+        ],
+        "fov": 36,
+        "transition_sec": 1.1
+      },
+      "visual_state": {
+        "xray_opacity": 0.65,
+        "cutaway_plane": "half_z",
+        "rpm_scale": 0.35,
+        "flow_active": true,
+        "fault_mode": null,
+        "highlight_components": [
+          "distributor",
+          "disc_stack",
+          "gravity_disc"
+        ],
+        "is_estimated_visual": true
+      },
+      "callouts": [
+        {
+          "label": "Distributor",
+          "anchor_xyz": [
+            0.0,
+            0.7075,
+            0.0
+          ],
+          "accent_hex": "#D6EFE7",
+          "node_id": "distributor"
+        },
+        {
+          "label": "Disc stack",
+          "anchor_xyz": [
+            0.0,
+            0.702475,
+            0.0
+          ],
+          "accent_hex": "#D6EFE7",
+          "node_id": "disc_stack"
+        },
+        {
+          "label": "Gravity disc",
+          "anchor_xyz": [
+            0.0,
+            0.836,
+            0.0
+          ],
+          "accent_hex": "#D6EFE7",
+          "node_id": "gravity_disc"
+        }
+      ],
+      "badges": [
+        "ILUSTRASI",
+        "GERAK LAMBAT"
+      ],
+      "hud_card": null,
+      "viewer_binding": {
+        "focus_ids": [
+          "distributor",
+          "disc_stack",
+          "gravity_disc"
+        ],
+        "cut_axis": "z",
+        "cut_scope": "machine",
+        "route_id": null,
+        "phase_start": 10,
+        "fault_annotation_only": false
+      }
+    },
+    {
+      "step_id": "beat-5",
+      "beat_type": "fault_simulation",
+      "duration_sec": 12,
+      "headline": "Jika water seal gagal",
+      "subtitle": "Batas fase dapat berubah dan minyak mungkin ikut keluar lewat sisi air. Sorotan menunjukkan jalur terkait; tidak menghitung kebocoran.",
+      "camera": {
+        "position": [
+          0.6015009,
+          1.0035697,
+          0.9488554
+        ],
+        "target": [
+          0.1115,
+          0.653,
+          -0.067
+        ],
+        "fov": 36,
+        "transition_sec": 1.1
+      },
+      "visual_state": {
+        "xray_opacity": 0.65,
+        "cutaway_plane": "half_z",
+        "rpm_scale": 0.5,
+        "flow_active": true,
+        "fault_mode": "water_seal_loss",
+        "highlight_components": [
+          "gravity_disc",
+          "water221"
+        ],
+        "is_estimated_visual": true
+      },
+      "callouts": [
+        {
+          "label": "Gravity disc",
+          "anchor_xyz": [
+            0.0,
+            0.836,
+            0.0
+          ],
+          "accent_hex": "#D6EFE7",
+          "node_id": "gravity_disc"
+        },
+        {
+          "label": "Fase air 221",
+          "anchor_xyz": [
+            0.2098288,
+            0.5838921,
+            -0.1355
+          ],
+          "accent_hex": "#D6EFE7",
+          "node_id": "water221"
+        }
+      ],
+      "badges": [
+        "ILUSTRASI",
+        "GERAK LAMBAT"
+      ],
+      "hud_card": {
+        "title": "Perbandingan kualitatif",
+        "bullets": [
+          "Normal: fase minyak dan air keluar terpisah.",
+          "Gangguan ilustratif: risiko minyak di outlet air.",
+          "Periksa pembentukan seal dan konfigurasi disc."
+        ]
+      },
+      "viewer_binding": {
+        "focus_ids": [
+          "gravity_disc",
+          "paring",
+          "water221"
+        ],
+        "cut_axis": "z",
+        "cut_scope": "machine",
+        "route_id": "heavy",
+        "phase_start": 10,
+        "fault_annotation_only": true
+      }
+    },
+    {
+      "step_id": "beat-6",
+      "beat_type": "takeaway_summary",
+      "duration_sec": 10,
+      "headline": "Tiga pemeriksaan pemisahan",
+      "subtitle": "Bandingkan kondisi proses dengan manual varian purifier. Hentikan dan isolasi sesuai prosedur sebelum membuka bowl.",
+      "camera": {
+        "position": [
+          1.4006324,
+          1.6521329,
+          3.0893497
+        ],
+        "target": [
+          -0.1084,
+          0.5725,
+          -0.0391321
+        ],
+        "fov": 36,
+        "transition_sec": 1.1
+      },
+      "visual_state": {
+        "xray_opacity": 0,
+        "cutaway_plane": "none",
+        "rpm_scale": 1,
+        "flow_active": false,
+        "fault_mode": null,
+        "highlight_components": [],
+        "is_estimated_visual": true
+      },
+      "callouts": [],
+      "badges": [
+        "ILUSTRASI"
+      ],
+      "hud_card": {
+        "title": "Pemeriksaan",
+        "bullets": [
+          "Pastikan prosedur pembentukan water seal.",
+          "Periksa konfigurasi gravity disc dan kondisi umpan.",
+          "Amati outlet air dan jadwal pembersihan bowl."
+        ]
+      },
+      "viewer_binding": {
+        "focus_ids": [],
+        "cut_axis": null,
+        "cut_scope": "machine",
+        "route_id": null,
+        "phase_start": 0,
+        "fault_annotation_only": false
+      }
+    }
+  ],
+  "notes": [
+    "Warna identitas media mengikuti konvensi paket, bukan sertifikasi ISO.",
+    "Jenis air pompa, fluida pendingin dan minyak umpan aktual bergantung instalasi; pilihan warna adalah ilustrasi.",
+    "Sumber model R06. Semua pose, kecepatan dan gangguan dalam tur adalah demonstrasi; tidak ada data operasi terukur baru."
+  ]
+}

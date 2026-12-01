@@ -1,0 +1,71 @@
+{
+  "standard": "ISO 14726:2008",
+  "scope": "Ships and marine technology — Identification colours for the content of piping systems (selaras dengan GEMINI.md & palet-media.md Orang Mesin)",
+  "version": "1.0.0",
+  "media_rules": {
+    "fresh_water": {
+      "label_id": "Air Tawar / Air Pendingin (Fresh Water)",
+      "iso_base_color": "blue",
+      "hue_deg_range": [190, 245],
+      "min_saturation": 0.25,
+      "min_value": 0.20,
+      "reference_hex": ["#1E88E5", "#29B6F6", "#0288D1"],
+      "notes": "Digunakan pada sirkuit jacket cooling water, fresh water hydrofor, dan pendingin kompresor/pompa."
+    },
+    "sea_water": {
+      "label_id": "Air Laut (Sea Water)",
+      "iso_base_color": "green",
+      "hue_deg_range": [95, 165],
+      "min_saturation": 0.25,
+      "min_value": 0.20,
+      "reference_hex": ["#2E7D32", "#43A047", "#00897B"],
+      "notes": "Digunakan pada pompa ballast/pendingin air laut (mis. Shinko GJ 80-25, intercooler air laut)."
+    },
+    "fuel_oil": {
+      "label_id": "Bahan Bakar (Fuel Oil / MDO / HFO)",
+      "iso_base_color": "brown",
+      "hue_deg_range": [12, 38],
+      "min_saturation": 0.30,
+      "min_value": 0.15,
+      "max_value": 0.68,
+      "reference_hex": ["#795548", "#8D4E2A", "#6D4C41"],
+      "notes": "Digunakan pada purifier bahan bakar (mis. Alfa Laval MAB 206S-24) dan saluran injeksi."
+    },
+    "lube_oil": {
+      "label_id": "Oli Pelumas (Lubricating Oil)",
+      "iso_base_color": "yellow_orange",
+      "hue_deg_range": [30, 58],
+      "min_saturation": 0.45,
+      "min_value": 0.45,
+      "reference_hex": ["#FB8C00", "#FFA000", "#F59E0B"],
+      "notes": "Selaras dengan GEMINI.md (oranye/kuning oli) untuk crankcase, gear, dan purifier oli."
+    },
+    "compressed_air": {
+      "label_id": "Udara Bertekanan / Starting Air",
+      "iso_base_color": "grey_white_cyan_tint",
+      "hue_deg_range": [0, 360],
+      "max_saturation": 0.25,
+      "min_value": 0.55,
+      "reference_hex": ["#CFD8DC", "#ECEFF1", "#B0BEC5"],
+      "notes": "Udara start bertekanan (mis. Tanabe H-74) tampil abu-abu terang/putih bersih di atas latar Studio Gelap."
+    },
+    "exhaust_gas": {
+      "label_id": "Gas Buang (Exhaust Gas)",
+      "iso_base_color": "dark_grey_red_glow",
+      "hue_deg_range": [0, 25],
+      "min_saturation": 0.0,
+      "min_value": 0.12,
+      "reference_hex": ["#546E7A", "#78909C", "#D84315"],
+      "notes": "Saluran gas buang atau nyala ruang bakar."
+    },
+    "steam": {
+      "label_id": "Uap (Steam)",
+      "iso_base_color": "silver_grey",
+      "hue_deg_range": [0, 360],
+      "max_saturation": 0.18,
+      "min_value": 0.65,
+      "reference_hex": ["#E0E0E0", "#BDBDBD"],
+      "notes": "Uap pemanas pada sistem pemanas bahan bakar."
+    }
+  }
+}

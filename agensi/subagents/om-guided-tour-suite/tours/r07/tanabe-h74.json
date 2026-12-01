@@ -1,0 +1,459 @@
+{
+  "schema_version": "1.0.0",
+  "tour_id": "tanabe-h74-r07-guided-tour",
+  "machine": {
+    "machine_id": "tanabe-h74",
+    "brand": "Tanabe",
+    "model": "H-74",
+    "revision": "R07",
+    "variant": "G2-8673 · motor 225S · kompresi dua tahap"
+  },
+  "title": "Ke mana udara pergi di kompresor dua tahap?",
+  "language": "id",
+  "target_duration_sec": 60,
+  "media_palette": {
+    "compressed_air": "#CFD8DC",
+    "fresh_water": "#1E88E5",
+    "lube_oil": "#FB8C00"
+  },
+  "steps": [
+    {
+      "step_id": "beat-1",
+      "beat_type": "overview_hook",
+      "duration_sec": 8,
+      "headline": "Tanabe H-74: pengisian udara start",
+      "subtitle": "Mengapa pengisian botol angin bisa lambat? Kenali motor, blok kompresor dan jalur pendingin sebelum melihat mekanisme dalam.",
+      "camera": {
+        "position": [
+          -2.5664285,
+          2.2312942,
+          3.6399166
+        ],
+        "target": [
+          0.0231678,
+          0.6325,
+          0.037
+        ],
+        "fov": 36,
+        "transition_sec": 1.1
+      },
+      "visual_state": {
+        "xray_opacity": 0,
+        "cutaway_plane": "none",
+        "rpm_scale": 1,
+        "flow_active": false,
+        "fault_mode": null,
+        "highlight_components": [
+          "TH74-MOTOR",
+          "TH74-BLOCK",
+          "TH74-INSTRUMENTS"
+        ],
+        "is_estimated_visual": true
+      },
+      "callouts": [
+        {
+          "label": "Motor 225S",
+          "anchor_xyz": [
+            0.4441928,
+            0.44575,
+            0.0
+          ],
+          "accent_hex": "#D6EFE7",
+          "node_id": "TH74-MOTOR"
+        },
+        {
+          "label": "Blok silinder",
+          "anchor_xyz": [
+            -0.325,
+            0.722,
+            0.0
+          ],
+          "accent_hex": "#D6EFE7",
+          "node_id": "TH74-BLOCK"
+        },
+        {
+          "label": "Panel manometer",
+          "anchor_xyz": [
+            -0.49075,
+            0.694506,
+            -0.03475
+          ],
+          "accent_hex": "#D6EFE7",
+          "node_id": "TH74-INSTRUMENTS"
+        }
+      ],
+      "badges": [
+        "ILUSTRASI"
+      ],
+      "hud_card": null,
+      "viewer_binding": {
+        "focus_ids": [],
+        "cut_axis": null,
+        "cut_scope": "machine",
+        "route_id": null,
+        "phase_start": 0,
+        "fault_annotation_only": false
+      }
+    },
+    {
+      "step_id": "beat-2",
+      "beat_type": "xray_reveal",
+      "duration_sec": 9,
+      "headline": "Engkol menggerakkan piston bertingkat",
+      "subtitle": "Poros engkol dan batang penghubung mengubah putaran menjadi gerak bolak-balik piston. Silinder LP dan HP berada dalam rakitan ini.",
+      "camera": {
+        "position": [
+          -1.4107869,
+          1.2058554,
+          1.5106601
+        ],
+        "target": [
+          -0.325,
+          0.5355,
+          0.0
+        ],
+        "fov": 36,
+        "transition_sec": 1.1
+      },
+      "visual_state": {
+        "xray_opacity": 0.65,
+        "cutaway_plane": "half_z",
+        "rpm_scale": 0.55,
+        "flow_active": true,
+        "fault_mode": null,
+        "highlight_components": [
+          "TH74-CRANK",
+          "TH74-ROD",
+          "TH74-PISTON"
+        ],
+        "is_estimated_visual": true
+      },
+      "callouts": [
+        {
+          "label": "Poros engkol",
+          "anchor_xyz": [
+            -0.197,
+            0.432,
+            0.0
+          ],
+          "accent_hex": "#D6EFE7",
+          "node_id": "TH74-CRANK"
+        },
+        {
+          "label": "Batang penghubung",
+          "anchor_xyz": [
+            -0.325,
+            0.618,
+            0.0
+          ],
+          "accent_hex": "#D6EFE7",
+          "node_id": "TH74-ROD"
+        },
+        {
+          "label": "Piston bertingkat",
+          "anchor_xyz": [
+            -0.3250004,
+            0.7535,
+            0.0
+          ],
+          "accent_hex": "#D6EFE7",
+          "node_id": "TH74-PISTON"
+        }
+      ],
+      "badges": [
+        "ILUSTRASI",
+        "GERAK LAMBAT"
+      ],
+      "hud_card": null,
+      "viewer_binding": {
+        "focus_ids": [
+          "TH74-BLOCK",
+          "TH74-CASE"
+        ],
+        "cut_axis": "z",
+        "cut_scope": "machine",
+        "route_id": null,
+        "phase_start": 3,
+        "fault_annotation_only": false
+      }
+    },
+    {
+      "step_id": "beat-3",
+      "beat_type": "flow_trace",
+      "duration_sec": 11,
+      "headline": "Kompresi, intercooler, kompresi lagi",
+      "subtitle": "Ikuti LP, pendingin antartingkat, HP, lalu pendingin akhir. Warna suhu hanya relatif; pendinginan dan pelumasan ikut aktif.",
+      "camera": {
+        "position": [
+          -1.3023376,
+          1.3773997,
+          1.359774
+        ],
+        "target": [
+          -0.325,
+          0.774,
+          0.0
+        ],
+        "fov": 36,
+        "transition_sec": 1.1
+      },
+      "visual_state": {
+        "xray_opacity": 0.65,
+        "cutaway_plane": "half_z",
+        "rpm_scale": 0.7,
+        "flow_active": true,
+        "fault_mode": null,
+        "highlight_components": [
+          "TH74-COOL-LP",
+          "TH74-COOL-HP",
+          "TH74-AIR-OUT"
+        ],
+        "is_estimated_visual": true
+      },
+      "callouts": [
+        {
+          "label": "Intercooler",
+          "anchor_xyz": [
+            -0.325,
+            0.637,
+            0.2266016
+          ],
+          "accent_hex": "#D6EFE7",
+          "node_id": "TH74-COOL-LP"
+        },
+        {
+          "label": "Aftercooler",
+          "anchor_xyz": [
+            -0.325,
+            0.637,
+            -0.2266016
+          ],
+          "accent_hex": "#D6EFE7",
+          "node_id": "TH74-COOL-HP"
+        },
+        {
+          "label": "Keluaran udara",
+          "anchor_xyz": [
+            -0.193975,
+            0.9315,
+            -0.34
+          ],
+          "accent_hex": "#D6EFE7",
+          "node_id": "TH74-AIR-OUT"
+        }
+      ],
+      "badges": [
+        "ILUSTRASI",
+        "GERAK LAMBAT"
+      ],
+      "hud_card": null,
+      "viewer_binding": {
+        "focus_ids": [
+          "TH74-BLOCK",
+          "TH74-HEAD",
+          "TH74-COOL-LP",
+          "TH74-COOL-HP"
+        ],
+        "cut_axis": "z",
+        "cut_scope": "machine",
+        "route_id": "lp-cool",
+        "phase_start": 3,
+        "fault_annotation_only": false
+      }
+    },
+    {
+      "step_id": "beat-4",
+      "beat_type": "component_closeup",
+      "duration_sec": 10,
+      "headline": "Piston, ring dan katup menahan tekanan",
+      "subtitle": "Katup mengatur satu arah aliran. Ring membatasi kebocoran melewati piston. Gerak pelat katup OEM belum tervalidasi dalam model.",
+      "camera": {
+        "position": [
+          -1.0787401,
+          1.2188523,
+          1.0486813
+        ],
+        "target": [
+          -0.3250004,
+          0.7535,
+          0.0
+        ],
+        "fov": 36,
+        "transition_sec": 1.1
+      },
+      "visual_state": {
+        "xray_opacity": 0.65,
+        "cutaway_plane": "half_z",
+        "rpm_scale": 0.35,
+        "flow_active": true,
+        "fault_mode": null,
+        "highlight_components": [
+          "TH74-PISTON",
+          "TH74-CARTRIDGE-HP"
+        ],
+        "is_estimated_visual": true
+      },
+      "callouts": [
+        {
+          "label": "Piston bertingkat",
+          "anchor_xyz": [
+            -0.3250004,
+            0.7535,
+            0.0
+          ],
+          "accent_hex": "#D6EFE7",
+          "node_id": "TH74-PISTON"
+        },
+        {
+          "label": "Katup tekan HP",
+          "anchor_xyz": [
+            -0.325,
+            0.764,
+            -0.2035
+          ],
+          "accent_hex": "#D6EFE7",
+          "node_id": "TH74-CARTRIDGE-HP"
+        }
+      ],
+      "badges": [
+        "ILUSTRASI",
+        "GERAK LAMBAT"
+      ],
+      "hud_card": null,
+      "viewer_binding": {
+        "focus_ids": [
+          "TH74-PISTON",
+          "TH74-CARTRIDGE-HP",
+          "TH74-CARTRIDGE-LP"
+        ],
+        "cut_axis": "z",
+        "cut_scope": "machine",
+        "route_id": null,
+        "phase_start": 3,
+        "fault_annotation_only": false
+      }
+    },
+    {
+      "step_id": "beat-5",
+      "beat_type": "fault_simulation",
+      "duration_sec": 12,
+      "headline": "Jika katup tekan HP tidak rapat",
+      "subtitle": "Kebocoran balik dapat memperlambat kenaikan tekanan dan menaikkan suhu. Sorotan menunjukkan lokasi dugaan; belum ada model kebocoran fisik.",
+      "camera": {
+        "position": [
+          -0.6274697,
+          0.9507422,
+          0.1865775
+        ],
+        "target": [
+          -0.325,
+          0.764,
+          -0.23425
+        ],
+        "fov": 36,
+        "transition_sec": 1.1
+      },
+      "visual_state": {
+        "xray_opacity": 0.65,
+        "cutaway_plane": "half_z",
+        "rpm_scale": 0.4,
+        "flow_active": true,
+        "fault_mode": "hp_discharge_valve_leak",
+        "highlight_components": [
+          "TH74-CARTRIDGE-HP"
+        ],
+        "is_estimated_visual": true
+      },
+      "callouts": [
+        {
+          "label": "Katup tekan HP",
+          "anchor_xyz": [
+            -0.325,
+            0.764,
+            -0.2035
+          ],
+          "accent_hex": "#D6EFE7",
+          "node_id": "TH74-CARTRIDGE-HP"
+        }
+      ],
+      "badges": [
+        "ILUSTRASI",
+        "GERAK LAMBAT"
+      ],
+      "hud_card": {
+        "title": "Perbandingan kualitatif",
+        "bullets": [
+          "Normal: katup tekan menahan aliran balik.",
+          "Gangguan ilustratif: kemungkinan bocor balik.",
+          "Bandingkan tekanan dan suhu aktual dengan manual."
+        ]
+      },
+      "viewer_binding": {
+        "focus_ids": [
+          "TH74-CARTRIDGE-HP",
+          "TH74-VALVECOVER-HP"
+        ],
+        "cut_axis": "z",
+        "cut_scope": "machine",
+        "route_id": "hp-hot",
+        "phase_start": 3,
+        "fault_annotation_only": true
+      }
+    },
+    {
+      "step_id": "beat-6",
+      "beat_type": "takeaway_summary",
+      "duration_sec": 10,
+      "headline": "Pemeriksaan sebelum membuka kompresor",
+      "subtitle": "Isolasi energi dan tekanan sebelum pekerjaan fisik. Gunakan prosedur OEM dan kapal; tur ini tidak memberikan setpoint atau diagnosis pasti.",
+      "camera": {
+        "position": [
+          -2.5664285,
+          2.2312942,
+          3.6399166
+        ],
+        "target": [
+          0.0231678,
+          0.6325,
+          0.037
+        ],
+        "fov": 36,
+        "transition_sec": 1.1
+      },
+      "visual_state": {
+        "xray_opacity": 0,
+        "cutaway_plane": "none",
+        "rpm_scale": 1,
+        "flow_active": false,
+        "fault_mode": null,
+        "highlight_components": [],
+        "is_estimated_visual": true
+      },
+      "callouts": [],
+      "badges": [
+        "ILUSTRASI"
+      ],
+      "hud_card": {
+        "title": "Pemeriksaan",
+        "bullets": [
+          "Catat tekanan dan suhu tiap tingkat.",
+          "Periksa drain serta sirkulasi pendingin.",
+          "Periksa kondisi katup dan pelumasan sesuai prosedur."
+        ]
+      },
+      "viewer_binding": {
+        "focus_ids": [],
+        "cut_axis": null,
+        "cut_scope": "machine",
+        "route_id": null,
+        "phase_start": 0,
+        "fault_annotation_only": false
+      }
+    }
+  ],
+  "notes": [
+    "Warna identitas media mengikuti konvensi paket, bukan sertifikasi ISO.",
+    "Jenis air pompa, fluida pendingin dan minyak umpan aktual bergantung instalasi; pilihan warna adalah ilustrasi.",
+    "Sumber model R06. Semua pose, kecepatan dan gangguan dalam tur adalah demonstrasi; tidak ada data operasi terukur baru."
+  ]
+}

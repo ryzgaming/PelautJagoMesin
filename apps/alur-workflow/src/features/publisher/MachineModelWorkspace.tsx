@@ -308,7 +308,7 @@ export default function MachineModelWorkspace(props: Props) {
           )}
         </div>
         <p id={"compare-note-" + id} className="artifact-inline-note">
-          {hasReview ? "Pilih R04 CGI untuk kandidat visual atau R04, R03 dan R02 untuk membandingkan baseline. Workspace pembanding mengikuti versi produk yang sedang aktif." : "Perbandingan memerlukan dua versi model dengan preview yang terikat ke sumbernya. Snapshot repositori saja belum menjadi dua versi model."}
+          {hasReview ? "Pilih R04 DETAIL untuk eksplorasi bertingkat, R04 CGI untuk kandidat visual, atau R04, R03 dan R02 untuk baseline. Workspace pembanding mengikuti versi produk yang sedang aktif." : "Perbandingan memerlukan dua versi model dengan preview yang terikat ke sumbernya. Snapshot repositori saja belum menjadi dua versi model."}
         </p>
         <div className={hasReview && compareReview ? "review-model-compare" : undefined}>
         {product && hasReview && <ModelReview key={product.id} productId={product.id} title={title}/>}
@@ -352,7 +352,7 @@ export default function MachineModelWorkspace(props: Props) {
       </div>
       {tab === "source" && (
         <div className="artifact-source">
-          {hasReview && <p className="artifact-inline-note">Kandidat R04 CGI, R04, R03 dan R02 tersedia untuk review pemilik pada build cabang ini. R04 CGI masih memerlukan QA WebGL independen. Panel Komponen memuat sumber dan batas pengukuran tiap revisi.</p>}
+          {hasReview && <p className="artifact-inline-note">R04 DETAIL membuka node model yang sudah ada; bukan BOM OEM lengkap. R04 CGI masih memerlukan QA WebGL independen. R04, R03 dan R02 tetap tersedia pada build cabang ini. Panel Komponen memuat sumber dan batas pengukuran tiap revisi.</p>}
           <div className="artifact-source-summary">
             <h3>{versionLabel}</h3>
             <p>

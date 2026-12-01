@@ -308,7 +308,7 @@ export default function MachineModelWorkspace(props: Props) {
           )}
         </div>
         <p id={"compare-note-" + id} className="artifact-inline-note">
-          {hasReview ? "R05 menggabungkan eksplorasi DETAIL, visual CGI dan geometri tambahan. R04 dan revisi sebelumnya tidak lagi menjadi pilihan kandidat aktif. Workspace produk publik tetap terpisah untuk pembanding." : "Perbandingan memerlukan dua versi model dengan preview yang terikat ke sumbernya. Snapshot repositori saja belum menjadi dua versi model."}
+          {hasReview ? "R06 meneruskan R05 dengan rekonstruksi saluran berongga dan rincian instrumen. Revisi lama tidak ditampilkan sebagai kandidat aktif. Workspace produk publik tetap terpisah untuk pembanding." : "Perbandingan memerlukan dua versi model dengan preview yang terikat ke sumbernya. Snapshot repositori saja belum menjadi dua versi model."}
         </p>
         <div className={hasReview && compareReview ? "review-model-compare" : undefined}>
         {product && hasReview && <ModelReview key={product.id} productId={product.id} title={title}/>}
@@ -352,7 +352,7 @@ export default function MachineModelWorkspace(props: Props) {
       </div>
       {tab === "source" && (
         <div className="artifact-source">
-          {hasReview && <p className="artifact-inline-note">R05 memuat tambahan geometri motor edukatif dan potongan bidang; belum merupakan BOM OEM lengkap. QA independen serta WebGL masih belum terverifikasi. Revisi lama diarsipkan privat. Panel Komponen memuat sumber dan batas pengukuran tiap revisi.</p>}
+          {hasReview && <p className="artifact-inline-note">R06 memuat geometri tambahan dan potongan bidang; tebal pipa dan interior motor masih estimasi, bukan BOM OEM lengkap. QA independen dan WebGL belum terverifikasi. Revisi lama diarsipkan privat. Panel Komponen memuat sumber dan batas pengukuran tiap revisi.</p>}
           <div className="artifact-source-summary">
             <h3>{versionLabel}</h3>
             <p>

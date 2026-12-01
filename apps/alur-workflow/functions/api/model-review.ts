@@ -1,7 +1,7 @@
 import {url,apiKey} from '../config';
 import {adminStatus,cookie,errorText} from './session';
 import {sourceGzip} from '../_shared/review-cgi';
-import {buildR05Review} from '../_shared/review-r05';
+import {buildR06Review} from '../_shared/review-r06';
 
 const products = new Set(['tanabe-h74','alfa-laval-mab206s','shinko-gj-sim']);
 const headers = {
@@ -16,7 +16,7 @@ export const onRequest: PagesFunction = async ({request}) => {
   const page = new URL(request.url);
   const product = page.searchParams.get('product') || '';
   const revision = page.searchParams.get('revision');
-  if(!products.has(product) || revision!=='r05') return error(404,'Kandidat aktif hanya R05. Riwayat lama diarsipkan privat.');
+  if(!products.has(product) || revision!=='r06') return error(404,'Kandidat aktif hanya R06. Riwayat lama diarsipkan privat.');
   const token = cookie(request,'alur_access');
   const status = await adminStatus(token);
   if(status !== 200) return error(status,errorText(status));
@@ -34,6 +34,6 @@ export const onRequest: PagesFunction = async ({request}) => {
     if(digest !== row.gzipSha256) return error(503,'Integritas paket belum terverifikasi.');
     if(digest !== sourceGzip[product]) return error(503,'Baseline turunan R04 berubah; audit ulang diperlukan.');
     const body = new Response(packed).body!.pipeThrough(new DecompressionStream('gzip'));
-    return new Response(buildR05Review(await new Response(body).text(),product),{headers:{...headers,'Content-Type':'text/html; charset=utf-8'}});
+    return new Response(buildR06Review(await new Response(body).text(),product),{headers:{...headers,'Content-Type':'text/html; charset=utf-8'}});
   } catch { return error(503,'Preview privat belum tersedia.'); }
 };

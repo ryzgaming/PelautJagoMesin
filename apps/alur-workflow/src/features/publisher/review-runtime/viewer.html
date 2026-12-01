@@ -153,11 +153,17 @@
 #academy-concept span{flex:1;min-width:80px;border:1px solid #6c6755;color:#d7c7ad;padding:5px;border-radius:5px;font-size:11px}#academy-concept span.academy-current{border-color:#ffc582;color:#ffe3b6;background:#473524}
 #academy-quiz{display:grid;gap:5px;border-top:1px solid #4d655b;margin-top:8px;padding-top:8px;color:#dceee4;font-size:12px}#academy-quiz button{min-height:34px;text-align:left;padding:6px}#academy-quiz p{margin:0;color:#a8ddc2}#academy-source{font-size:10px;color:#9bb1a8}
 @media(max-width:760px){#tour-box{max-height:46dvh;padding:5px 7px;gap:4px}#academy-nav{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:4px}#academy-nav label{display:block}#academy-nav select{min-height:34px;font-size:11px}#tour-story{grid-row:1;border-top:0;padding-top:0}#tour-label-rail{grid-row:2;border-top:1px solid #40524e;padding-top:5px}#academy-options{gap:5px}#academy-options button{min-height:32px;padding:3px 6px}#academy-phase,#academy-observe,#academy-route{font-size:11px}#tour-box h2{font-size:14px}#tour-copy{font-size:12px}}
-</style><style id="om-r10-css">/* Shared system tour: focus first; captions and transport outside canvas. */
+</style><style id="om-r10-css">/* Shared system tour: model-anchored annotations, transport outside canvas. */
 #simroot.tour-active.studio{grid-template: auto minmax(0,1fr) auto / minmax(0,1fr);}
 #simroot.tour-active .center{grid-area:2 / 1;display:flex;flex-direction:column;min-height:0;min-width:0;width:100%;height:100%;overflow:hidden}
 #simroot.tour-active .center #stage{position:relative;inset:auto;flex:1 1 0;min-height:0;height:auto;max-height:none;width:100%}
-#tour-live{flex:none;display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding:5px 10px;border-bottom:1px solid #42605b;background:#192729;color:#e7f4ee;min-width:0;overflow-wrap:anywhere}
+#tour-live{position:absolute;z-index:4;left:0;top:0;width:min(260px,calc(100% - 16px));display:grid;grid-template-columns:minmax(0,1fr);gap:3px;padding:7px 9px;border:1px solid #86b9a8;border-radius:8px;background:#142524ed;color:#e7f4ee;min-width:0;overflow-wrap:anywhere;pointer-events:none;box-shadow:0 3px 12px #0005;max-height:65%;overflow:hidden;visibility:hidden}
+#tour-live[data-positioned=true]{visibility:visible}
+#tour-step-leader{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:hidden}
+#tour-live-anchor{color:#bcebd8;font-size:10px;font-weight:650;line-height:1.2}
+#tour-label-switch[aria-pressed=true]{border-color:#8dc9b2;color:#d9f5e8}
+#tour-detail-summary{font-size:12px;color:#d0e7df;white-space:pre-line;overflow-wrap:anywhere}
+@media(max-width:600px){#tour-live{width:min(218px,calc(100% - 16px));padding:5px 7px}}
 #tour-live[hidden]{display:none!important}
 #tour-live-meta{display:flex;gap:4px 8px;flex-wrap:wrap;align-items:center;font-size:10px;color:#9dcdbf;font-weight:650}
 #tour-live-mode{color:#d6eadc;font-size:10px;letter-spacing:.03em}
@@ -167,7 +173,7 @@
 #tour-live-lines{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:11px;line-height:1.25}
 #tour-live #academy-phase{margin:0;font-size:11px;font-weight:650;color:#b3e7d4}
 #tour-live #academy-route{padding:0 0 0 6px;font-size:11px;color:#d0ece2}
-#tour-view-row{display:flex;gap:5px;align-items:center;flex-wrap:wrap;min-width:0}
+#tour-view-row{display:flex;gap:5px;align-items:center;justify-content:center;flex-wrap:wrap;min-width:0;width:100%;padding:2px 0}#tour-view-row[hidden]{display:none!important}#tour-label-switch{min-height:32px;padding:3px 7px;font-size:11px;border-radius:6px}
 #tour-view-controls{display:flex;gap:3px;flex:none}
 #tour-view-controls button{min-height:32px;padding:3px 7px;font-size:11px;white-space:nowrap;border-radius:6px}
 #tour-view-controls button[aria-pressed=true]{color:#153629;background:#a3dfc7;border-color:#a3dfc7;font-weight:700}
@@ -187,8 +193,6 @@
 #academy-nav label{display:grid;grid-template-columns:38px minmax(0,1fr)}
 @media(min-width:900px){
  #simroot.tour-active.tour-details-open.studio{grid-template-columns:minmax(0,1fr) minmax(270px,320px)}
- #simroot.tour-active:not(.tour-details-open) #tour-live{grid-template-columns:minmax(0,1fr) auto;column-gap:10px;grid-template-areas:"meta view" "head view" "copy view" "lines view"}
- #simroot.tour-active:not(.tour-details-open) #tour-live-meta{grid-area:meta}#simroot.tour-active:not(.tour-details-open) #tour-head{grid-area:head}#simroot.tour-active:not(.tour-details-open) #tour-copy{grid-area:copy}#simroot.tour-active:not(.tour-details-open) #tour-live-lines{grid-area:lines}#simroot.tour-active:not(.tour-details-open) #tour-view-row{grid-area:view;align-self:center;justify-content:flex-end;max-width:380px}
 }
 @media(max-width:899px){
  #simroot.tour-active.tour-details-open.studio{grid-template-rows:auto minmax(0,1fr) min(26dvh,220px) auto}
@@ -238,8 +242,8 @@
 <main class="studio" id="simroot">
 <header class="topbar"><a href="index.html" id="back" aria-label="Kembali ke koleksi mesin" title="Kembali ke koleksi mesin">‹</a><div class="brand"><small>OrangMesin <span> / R12 DRAF</span></small><h1>@@OM_TITLE@@</h1></div>
 <div class="actions"><button id="parts" aria-label="Daftar komponen" title="Daftar komponen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h3v3H4zM4 11h3v3H4zM4 17h3v3H4zM10 6h11M10 12h11M10 18h11"/></svg></button><div id="r12-mcc" aria-label="Panel motor kapal · demonstrasi"><span class="r12-lamp" id="r12-run-lamp"><i></i>RUN</span><span class="r12-lamp stop" id="r12-stop-lamp"><i></i>STOP</span><button id="main-play" class="start" disabled><span id="play-symbol" hidden>▶</span><span id="play-label">START</span></button><button id="r12-stop" disabled>STOP</button><button id="r12-pause" disabled>JEDA</button><small>SIMULASI</small><span id="r12-mcc-state" aria-live="polite">STOP</span></div></div></header>
-<section class="center" aria-label="Model mesin"><section id="tour-live" hidden aria-label="Proses yang sedang dijelaskan"><div id="tour-live-meta"><span id="tour-live-count"></span><span id="tour-live-mode"></span><span id="tour-badges"></span><span id="tour-live-chapter"></span></div><h2 id="tour-head" aria-live="polite"></h2><p id="tour-copy"></p><div id="tour-live-lines"><div id="academy-phase"></div><div id="academy-route"></div><div id="tour-live-target"></div></div><div id="tour-view-row"><div id="tour-view-controls" role="group" aria-label="Tampilan tur"><button data-tour-view="context" aria-pressed="true">Mesin utuh</button><button data-tour-view="detail" aria-pressed="false">Fokus alur</button><button data-tour-view="isolate" aria-pressed="false">Isolasi</button></div><small id="tour-live-view"></small></div></section>
-<div id="stage"><canvas aria-label="Model tiga dimensi interaktif"></canvas><svg id="om-part-leader" hidden aria-hidden="true"><polyline fill="none" stroke="#b5e6d6" stroke-width="1.5" stroke-linejoin="round"/><circle r="4" stroke="#e8f9f3" stroke-width="1.5" fill="#417d6c"/></svg>
+<section class="center" aria-label="Model mesin">
+<div id="stage"><canvas aria-label="Model tiga dimensi interaktif"></canvas><svg id="tour-step-leader" hidden aria-hidden="true"><polyline fill="none" stroke="#bcebd8" stroke-width="1.5" stroke-linejoin="round"/><circle r="3.5" stroke="#e8f9f3" stroke-width="1.5" fill="#417d6c"/></svg><section id="tour-live" hidden aria-label="Proses yang sedang dijelaskan"><div id="tour-live-meta"><span id="tour-live-count"></span><span id="tour-live-mode"></span><span id="tour-badges"></span><span id="tour-live-chapter"></span></div><h2 id="tour-head" aria-live="polite"></h2><p id="tour-copy"></p><div id="tour-live-lines"><div id="academy-phase"></div><div id="academy-route"></div><div id="tour-live-target"></div></div><div id="tour-live-anchor"></div></section><svg id="om-part-leader" hidden aria-hidden="true"><polyline fill="none" stroke="#b5e6d6" stroke-width="1.5" stroke-linejoin="round"/><circle r="4" stroke="#e8f9f3" stroke-width="1.5" fill="#417d6c"/></svg>
 <button id="tour-launch" disabled>▶ Tur alur sistem <small>Langkah</small></button><div id="status" role="status">Memuat model…</div>
 <div id="headsup" hidden><div id="run-title"></div><div id="phase-note"></div></div><div id="callouts" aria-hidden="true"></div>
 <div id="key" hidden><div id="mediums"></div><div id="temp-key" hidden><i></i><span>Suhu relatif (bukan °C)</span></div></div>
@@ -251,8 +255,8 @@
 <section id="operation-pane" hidden><h2>Pengoperasian</h2><p id="stage-description"></p><div class="read"><label for="phase">Waktu simulasi</label><output id="time">0,0 dtk</output></div><input id="phase" type="range" step=".05" value="0" min="0" max="16"><p class="quiet">Waktu diperlambat untuk belajar. Geser untuk menjeda semua sistem pada satu waktu.</p>
 <label for="speed">Kecepatan demonstrasi</label><select id="speed"><option value=".25">0,25×</option><option value=".5">0,5×</option><option selected value="1">1×</option></select><div class="row"><button id="stop">Stop</button><button id="reset">Kembali ke awal</button><button id="home">Kamera awal</button></div><div id="phase-list"></div></section>
 </div></aside>
-<section id="tour-box" hidden aria-label="Tur animasi terpandu"><div id="tour-meta"><span id="tour-count"></span><div id="academy-chapter-count"></div><div id="academy-nav"><label>Bab <select id="academy-chapter" aria-label="Pilih bab"></select></label><label>Alur <select id="academy-step" aria-label="Pilih langkah sistem"></select></label></div></div><div id="tour-content"><div id="tour-label-rail"><div id="tour-label-bar"><strong>Komponen disorot</strong><button id="tour-label-toggle" aria-expanded="true" aria-controls="tour-pins">Sembunyikan label</button></div><p id="tour-focus-note"></p><div id="tour-pins"></div><button id="tour-focus-back" hidden>Fokus babak</button></div><div id="tour-story"><p id="academy-observe"></p><div id="academy-concept" hidden></div><div id="academy-quiz" hidden></div><small id="academy-source"></small><div id="tour-fault" hidden></div><ul id="tour-bullets" hidden></ul></div></div><div id="tour-media"></div><details id="tour-options-details"><summary>Opsi pembelajaran</summary><div id="academy-options"><label><input type="checkbox" id="academy-step-pause"> Jeda tiap langkah</label><button id="academy-repeat">Ulangi langkah</button><button id="academy-shroud" hidden>Lihat sudu</button><button id="academy-voice">Narasi suara</button></div></details></section>
-<footer class="studio-footer"><div id="r12-instrument-strip" aria-label="Indikasi instrumen demonstrasi"><span id="r12-phase">Siap · motor berhenti</span><div id="r12-gauges"></div><small>Indikasi relatif demo · bukan bar/MPa atau setpoint</small></div><div class="studio-spread" id="spread-panel" hidden><label for="spread">Jarak urai</label><output id="distance">50%</output><input id="spread" type="range" min="0" max="100" value="50"><small>Terpasang</small><small>Terurai</small></div><nav class="studio-dock" aria-label="Mode workspace"><button data-mode="explore" aria-pressed="false">Eksplor keseluruhan</button><button data-mode="system" aria-pressed="false">Sistem</button><button data-mode="operation" aria-pressed="false">Pengoperasian</button><div id="r12-xray-box"><label for="r12-xray">X-ray</label><input id="r12-xray" type="range" min="0" max="100" value="0" aria-label="Transparansi X-ray"><output id="r12-xray-value">0%</output><button id="xray" hidden aria-pressed="false">X-ray</button></div><button id="cut-toggle" aria-pressed="false">Potongan blok</button></nav><div id="r08-inspect-tools" hidden><button id="r08-inner-focus" hidden>Fokus internal</button><button id="r08-labels" aria-pressed="false">Tampilkan label aliran</button></div><div id="tour-transport" hidden aria-label="Kontrol tur"><input id="tour-progress" type="range" min="0" step="0.1" value="0" aria-label="Waktu tur animasi"><div id="tour-controls"><button id="tour-prev" aria-label="Babak sebelumnya">‹</button><button id="tour-play">Jeda</button><button id="tour-next" aria-label="Babak berikutnya">›</button><output id="tour-time"></output><button id="tour-details-toggle" aria-expanded="false" aria-controls="tour-box">Alur &amp; detail</button><button id="tour-close">Keluar tur</button></div></div>
+<section id="tour-box" hidden aria-label="Tur animasi terpandu"><div id="tour-meta"><span id="tour-count"></span><div id="academy-chapter-count"></div><div id="academy-nav"><label>Bab <select id="academy-chapter" aria-label="Pilih bab"></select></label><label>Alur <select id="academy-step" aria-label="Pilih langkah sistem"></select></label></div></div><div id="tour-content"><div id="tour-label-rail"><div id="tour-label-bar"><strong>Komponen disorot</strong><button id="tour-label-toggle" aria-expanded="true" aria-controls="tour-pins">Sembunyikan daftar</button></div><p id="tour-focus-note"></p><div id="tour-pins"></div><button id="tour-focus-back" hidden>Fokus babak</button></div><div id="tour-story"><p id="tour-detail-summary"></p><p id="academy-observe"></p><div id="academy-concept" hidden></div><div id="academy-quiz" hidden></div><small id="academy-source"></small><div id="tour-fault" hidden></div><ul id="tour-bullets" hidden></ul></div></div><div id="tour-media"></div><details id="tour-options-details"><summary>Opsi pembelajaran</summary><div id="academy-options"><label><input type="checkbox" id="academy-step-pause"> Jeda tiap langkah</label><button id="academy-repeat">Ulangi langkah</button><button id="academy-shroud" hidden>Lihat sudu</button><button id="academy-voice">Narasi suara</button></div></details></section>
+<footer class="studio-footer"><div id="r12-instrument-strip" aria-label="Indikasi instrumen demonstrasi"><span id="r12-phase">Siap · motor berhenti</span><div id="r12-gauges"></div><small>Indikasi relatif demo · bukan bar/MPa atau setpoint</small></div><div class="studio-spread" id="spread-panel" hidden><label for="spread">Jarak urai</label><output id="distance">50%</output><input id="spread" type="range" min="0" max="100" value="50"><small>Terpasang</small><small>Terurai</small></div><nav class="studio-dock" aria-label="Mode workspace"><button data-mode="explore" aria-pressed="false">Eksplor keseluruhan</button><button data-mode="system" aria-pressed="false">Sistem</button><button data-mode="operation" aria-pressed="false">Pengoperasian</button><div id="r12-xray-box"><label for="r12-xray">X-ray</label><input id="r12-xray" type="range" min="0" max="100" value="0" aria-label="Transparansi X-ray"><output id="r12-xray-value">0%</output><button id="xray" hidden aria-pressed="false">X-ray</button></div><button id="cut-toggle" aria-pressed="false">Potongan blok</button></nav><div id="r08-inspect-tools" hidden><button id="r08-inner-focus" hidden>Fokus internal</button><button id="r08-labels" aria-pressed="false">Tampilkan label aliran</button></div><div id="tour-view-row" hidden><div id="tour-view-controls" role="group" aria-label="Tampilan tur"><button data-tour-view="context" aria-pressed="true">Mesin utuh</button><button data-tour-view="detail" aria-pressed="false">Fokus alur</button><button data-tour-view="isolate" aria-pressed="false">Isolasi</button></div><small id="tour-live-view"></small><button id="tour-label-switch" aria-pressed="true" aria-controls="tour-live">Label alur</button></div><div id="tour-transport" hidden aria-label="Kontrol tur"><input id="tour-progress" type="range" min="0" step="0.1" value="0" aria-label="Waktu tur animasi"><div id="tour-controls"><button id="tour-prev" aria-label="Babak sebelumnya">‹</button><button id="tour-play">Jeda</button><button id="tour-next" aria-label="Babak berikutnya">›</button><output id="tour-time"></output><button id="tour-details-toggle" aria-expanded="false" aria-controls="tour-box">Alur &amp; detail</button><button id="tour-close">Keluar tur</button></div></div>
 </footer></main>
 <script type="application/json" id="om-tour-data">@@OM_TOUR@@</script><script>/**
  * om-tour-engine.js — Orang Mesin Universal Guided Animation Tour Engine (v1.0.0)
@@ -1285,12 +1289,14 @@ function installR06Details(T,root,data,r05){
     for(const b of $('tour-view-controls').querySelectorAll('button')){const pressed=String(b.dataset.tourView===tourView),disabled=b.dataset.tourView!=='context'&&!ids.length;if(b.getAttribute('aria-pressed')!==pressed)b.setAttribute('aria-pressed',pressed);if(b.disabled!==disabled)b.disabled=disabled;}
     if(!l.route){$('academy-route').hidden=false;r10Text('academy-route',started?'Aliran: rute aktif mengikuti siklus mesin.':'Aliran: tidak berjalan (inspeksi).');}
     else {$('academy-route').hidden=false;const r=routes.find(r=>r.id===s.viewer_binding.route_id);const active=!!r&&started&&R04Cycle.active(r,t);r10Text('academy-route','Jalur: '+l.route.from+' → '+l.route.to+' · '+(tourView==='isolate'?'overlay disembunyikan saat isolasi':active?'disorot':'belum aktif pada fase ini'));}
+    r10Text('tour-detail-summary',[s.headline,s.subtitle,$('tour-badges').textContent,$('academy-phase').textContent,$('academy-route').textContent].filter(Boolean).join('\n'));
   }
   function setTourDetails(open){
     open=!!open&&tourActive;tourBox.hidden=!open;sim.classList.toggle('tour-details-open',open);$('tour-details-toggle').setAttribute('aria-expanded',String(open));$('tour-details-toggle').textContent=open?'Tutup detail':'Alur & detail';dirty=true;
   }
   function r10Init(){
     $('tour-details-toggle').onclick=()=>setTourDetails(tourBox.hidden);
+    $('tour-label-switch').onclick=()=>{tourLabelsEnabled=!tourLabelsEnabled;$('tour-label-switch').setAttribute('aria-pressed',String(tourLabelsEnabled));dirty=true;tourPins();};
     $('tour-view-controls').addEventListener('click',e=>{const b=e.target.closest('button[data-tour-view]');if(b&&!b.disabled)r10SetView(b.dataset.tourView,tourManualFocus);});
   }
   // The probe reports actual material/visibility state, not merely the desired recipe.
@@ -1575,7 +1581,7 @@ function installR06Details(T,root,data,r05){
   function academyTracking(ids){return ids.length===1&&/^TH74-(PISTON|RING-LP|RING-HP)(?:__.*)?$/.test(ids[0]);}
   function exactTourFit(ids){return ids.length>0&&(!academyMoving(ids)||academyTracking(ids));}
   function academyRouteVisible(id){return !tourActive||tourView!=='isolate';}
-  function academyFollow(){if(!tourActive||tourView==='context'||!tourStep||!academyTracking(focusRecipeIds()))return;if(engine.playing&&engine.elapsedInStep<engine._camDuration)return;const target=tourBoxFor(focusRecipeIds()).getCenter(new T.Vector3());camera.position.add(target.clone().sub(controls.target));controls.target.copy(target);controls.update();camera.updateMatrixWorld();}
+  function academyFollow(){if(!tourActive||!engine.playing||tourView==='context'||!tourStep||!academyTracking(focusRecipeIds()))return;if(engine.playing&&engine.elapsedInStep<engine._camDuration)return;const target=tourBoxFor(focusRecipeIds()).getCenter(new T.Vector3());camera.position.add(target.clone().sub(controls.target));controls.target.copy(target);controls.update();camera.updateMatrixWorld();}
 
   function academyFocusBounds(ids){const box=tourBoxFor(ids);if(!academyMoving(ids)||academyTracking(ids))return box;const now=t;for(const d of [.75,1.5,2.25,3]){academyPose(now+d);box.union(tourBoxFor(ids));}academyPose(now);return box;}
 
@@ -1648,8 +1654,68 @@ function installR06Details(T,root,data,r05){
   }
   function tourJumpCamera(){const fit=tourCamera(tourStep);setTourLens(fit);camera.position.set(...fit.position);controls.target.set(...fit.target);camera.fov=fit.fov;camera.updateProjectionMatrix();controls.update();engine._camStart={pos:fit.position,target:fit.target,fov:fit.fov};engine._camEnd={...engine._camStart};dirty=true;}
   function tourRefit(){if(!tourActive||!tourStep)return;const w=stage.clientWidth,h=stage.clientHeight;if(w<2||h<2)return;camera.aspect=w/h;camera.updateProjectionMatrix();tourJumpCamera();}
-  // Labels are now ordinary buttons outside the canvas, never projected over the machine.
-  function tourPins(){}
+  // One explanation per step, bound to live model nodes (or a validated route).
+  // Screen-space placement is independent of simulation time and never changes the camera.
+  let tourLabelsEnabled=true,tourLabelProbe=null;
+  function hideTourAnnotation(){
+    $('tour-live').hidden=true;$('tour-live').dataset.positioned='false';
+    $('tour-step-leader').setAttribute('hidden','');tourLabelProbe=null;
+  }
+  function tourNodePoint(id){
+    const node=objects.get(id);if(!node)return null;
+    let a=tourAnchors.get(id);
+    if(!a){try{a=tourBoxFor([id]).getCenter(new T.Vector3()).applyMatrix4(node.matrixWorld.clone().invert());tourAnchors.set(id,a);}catch{return null;}}
+    return a.clone().applyMatrix4(node.matrixWorld);
+  }
+  function tourPins(){
+    if(!tourActive||!tourStep||!tourLabelsEnabled){hideTourAnnotation();return;}
+    const w=stage.clientWidth,h=stage.clientHeight;
+    if(w<100||h<100){hideTourAnnotation();return;}
+    root.updateMatrixWorld(true);camera.updateMatrixWorld();
+    const project=point=>{
+      if(!point)return null;const p=point.clone().project(camera);
+      if(![p.x,p.y,p.z].every(Number.isFinite)||p.z< -1||p.z>1||Math.abs(p.x)>.985||Math.abs(p.y)>.985)return null;
+      return {x:(p.x+1)*w/2,y:(1-p.y)*h/2};
+    };
+    const focus=r10Ids(),calls=tourStep.callouts.map(c=>c.node_id);
+    // Prefer a real callout within the current focus; never invent coordinates.
+    const ids=[...new Set(tourManualFocus?[tourManualFocus]:[...calls.filter(id=>focus.includes(id)),...focus,...calls])];
+    let anchor=null,anchorId=null,kind='node';
+    for(const id of ids){if(tourView==='isolate'&&!focus.includes(id))continue;const p=project(tourNodePoint(id));if(p){anchor=p;anchorId=id;break;}}
+    if(!anchor&&tourView!=='isolate'&&!tourManualFocus){
+      const route=routes.find(r=>r.id===tourStep.viewer_binding.route_id);
+      if(route&&started&&R04Cycle.active(route,t)){
+        for(const pt of route.points){const p=project(new T.Vector3(...pt));if(p&&(!anchor||Math.hypot(p.x-w/2,p.y-h/2)<Math.hypot(anchor.x-w/2,anchor.y-h/2)))anchor=p;}
+        if(anchor){anchorId=route.id;kind='route';}
+      }
+    }
+    // An offscreen or unbound subject gets no misleading pointer. The optional details
+    // panel retains the complete explanation and the focus button can recover the view.
+    if(!anchor){hideTourAnnotation();return;}
+    const label=$('tour-live'),svg=$('tour-step-leader');
+    r10Text('tour-live-anchor',kind==='node'?'Posisi model · '+(r11Name(catalog.get(anchorId))||anchorId):'Posisi jalur · '+anchorId);
+    label.hidden=false;
+    const lw=label.offsetWidth,lh=label.offsetHeight,m=8,gap=18;
+    if(!lw||!lh||lw>w-2*m||lh>h-2*m){hideTourAnnotation();return;}
+    const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
+    // Candidates near the subject, on four sides; avoid covering the anchor and favor
+    // space farther from the center of the focused view. One card means no label-label overlap.
+    const raw=[[anchor.x+gap,anchor.y-lh/2],[anchor.x-lw-gap,anchor.y-lh/2],[anchor.x-lw/2,anchor.y-lh-gap],[anchor.x-lw/2,anchor.y+gap]];
+    let best=null;
+    for(const [rx,ry] of raw){
+      const x=clamp(rx,m,w-lw-m),y=clamp(ry,m,h-lh-m);
+      const overlap=anchor.x>=x-6&&anchor.x<=x+lw+6&&anchor.y>=y-6&&anchor.y<=y+lh+6;
+      const score=(overlap?10000:0)+Math.abs(x-rx)+Math.abs(y-ry)-.12*Math.hypot(x+lw/2-w/2,y+lh/2-h/2);
+      if(!best||score<best.score)best={x,y,score,overlap};
+    }
+    if(!best||best.overlap){hideTourAnnotation();return;}
+    const {x,y}=best,ex=clamp(anchor.x,x,x+lw),ey=clamp(anchor.y,y,y+lh);
+    label.style.transform='translate('+Math.round(x)+'px,'+Math.round(y)+'px)';label.dataset.positioned='true';
+    svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.removeAttribute('hidden');
+    svg.querySelector('polyline').setAttribute('points',anchor.x+','+anchor.y+' '+ex+','+ey);
+    const dot=svg.querySelector('circle');dot.setAttribute('cx',anchor.x);dot.setAttribute('cy',anchor.y);
+    tourLabelProbe={step:tourStep.step_id,kind,id:anchorId,anchor:[anchor.x,anchor.y],rect:[x,y,lw,lh],stage:[w,h]};
+  }
   function tourFocusNote(){
     $('tour-focus-note').textContent=tourView==='isolate'?'Isolasi atas pilihan pengguna. Kembali ke Mesin utuh untuk melihat hubungan rakitan.':tourView==='detail'?'Kamera mendekat; rakitan lain tetap ada.':'Seluruh mesin tetap dirakit; sorotan dan X-ray membantu mengikuti proses.';
     $('tour-focus-back').hidden=tourView==='context';
@@ -1657,19 +1723,19 @@ function installR06Details(T,root,data,r05){
   }
   function tourPick(id){if(!tourActive||!catalog.has(id))return;engine.pause();r10SetView('detail',id);}
   $('tour-focus-back').onclick=()=>r10SetView('context');$('tour-focus-back').textContent='Kembali ke mesin utuh';
-  $('tour-label-toggle').onclick=()=>{const hidden=!tourCallouts.hidden;tourCallouts.hidden=hidden;$('tour-label-toggle').textContent=hidden?'Tampilkan label':'Sembunyikan label';$('tour-label-toggle').setAttribute('aria-expanded',String(!hidden));};
+  $('tour-label-toggle').onclick=()=>{const hidden=!tourCallouts.hidden;tourCallouts.hidden=hidden;$('tour-label-toggle').textContent=hidden?'Tampilkan daftar':'Sembunyikan daftar';$('tour-label-toggle').setAttribute('aria-expanded',String(!hidden));};
   function tourBegin(){
     if(tourActive)return;if(r12Assembly)r12CloseAssembly();
     if(unmap){$('tour-launch').title='Tutup eksplor rakitan sebelum membuka tur';return;}
     tourSaved={r12Xray,camera:snapshotCamera(),fov:camera.fov,controlsEnabled:controls.enabled,started,playing,t,speed,xray,xrayTouched,spread,rememberSpread,selected,solo,group,mode,highlight,cut:{...cutState},cutPanel:$('cut-panel').hidden,panelCamera};
     closeAssembly();resetOffsets();spread=0;choose(null);panel('');$('cut-panel').hidden=true;
-    tourActive=true;tourFinished=false;sim.classList.add('tour-active');r11Sync();setTourDetails(false);$('tour-transport').hidden=false;$('tour-live').hidden=false;$('tour-view-row').append($('r12-xray-box'));$('tour-launch').hidden=true;$('tour-media').append($('key'));tourManualFocus=null;
+    tourActive=true;tourFinished=false;sim.classList.add('tour-active');r11Sync();setTourDetails(false);$('tour-transport').hidden=false;$('tour-view-row').hidden=false;$('tour-view-row').append($('r12-xray-box'));$('tour-launch').hidden=true;$('tour-media').append($('key'));tourManualFocus=null;
     controls.enabled=false;$('main-play').disabled=true;$('parts').disabled=true;
     engine.load(tourData);tourJumpCamera();engine.play();last=performance.now();tourHUD();dirty=true;
   }
   function tourExit(){
     if(!tourActive)return;academyCancelSpeech();academySpoken=-1;engine.pause();tourActive=false;academyRevealImpeller(false);tourFinished=false;tourStep=null;tourFault=null;tourManualFocus=null;tourHighlights.clear();stage.insertBefore($('key'),$('restore-focus'));
-    sim.classList.remove('tour-active');setTourDetails(false);$('tour-transport').hidden=true;$('tour-live').hidden=true;tourView='context';$('tour-launch').hidden=false;tourCallouts.replaceChildren();tourCallouts.classList.remove('fault-active');
+    sim.classList.remove('tour-active');setTourDetails(false);$('tour-transport').hidden=true;$('tour-view-row').hidden=true;hideTourAnnotation();tourView='context';$('tour-launch').hidden=false;tourCallouts.replaceChildren();tourCallouts.classList.remove('fault-active');
     $('main-play').disabled=false;$('parts').disabled=false;const s=tourSaved;tourSaved=null;r12Xray=s.r12Xray;document.querySelector('.studio-dock').append($('r12-xray-box'));
     ({started,playing,t,speed,xray,xrayTouched,spread,rememberSpread,selected,solo,group,mode,highlight,panelCamera}=s);
     Object.assign(cutState,s.cut);syncCutControls();$('cut-panel').hidden=s.cutPanel;
@@ -1699,7 +1765,7 @@ function installR06Details(T,root,data,r05){
   $('tour-prev').onclick=()=>{if(engine.stepIndex>0)tourSeek(tourData.steps.slice(0,engine.stepIndex-1).reduce((n,s)=>n+s.duration_sec,0));};
   $('tour-next').onclick=()=>{if(engine.stepIndex<tourData.steps.length-1)tourSeek(tourData.steps.slice(0,engine.stepIndex+1).reduce((n,s)=>n+s.duration_sec,0));};
   $('tour-progress').max=tourTotal;$('tour-progress').oninput=e=>tourSeek(e.target.value);
-  academyInit();r10Init();window.__omR10={probe:r10Probe};
+  academyInit();r10Init();window.__omR10={probe:r10Probe};window.__omTourAnnotation={probe:()=>({enabled:tourLabelsEnabled,visible:!$('tour-live').hidden,placement:tourLabelProbe,leader:!$('tour-step-leader').hasAttribute('hidden')})};
   document.addEventListener('keydown',e=>{if(tourActive&&e.key==='Escape')tourExit();});
   new ResizeObserver(()=>tourRefit()).observe(stage);
   $('tour-launch').disabled=false;
@@ -1713,7 +1779,7 @@ function installR06Details(T,root,data,r05){
     if(!playing&&!dirty&&!(tourActive&&engine.playing)){last=now;return;}
     if((playing||(tourActive&&engine.playing))&&!dirty&&renderer.isSoftware&&now-last<48)return;
     const dt=last?Math.max(0,Math.min(.25,(now-last)/1000)):0;last=now;
-    if(tourActive)tourTick(dt);else if(playing)t+=dt*speed;
+    if(tourActive){tourTick(dt);controls.enabled=!engine.playing;}else if(playing)t+=dt*speed;
     camera.updateMatrixWorld();clockFrame();academyFollow();renderer.render(scene,camera);
     if(renderer.isSoftware){for(const flow of flows)flow.draw2D(renderer.ctx,canvas.width,canvas.height);}
     tourPins();r11Leader();dirty=false;

@@ -21,6 +21,18 @@ def run(id,w,h):
    q=f.evaluate('()=>({state:__omR10.probe(),fit:__omR08.probe(),panel:document.querySelector("#tour-box").hidden,cap:document.querySelector("#tour-live").getBoundingClientRect().height,transport:!document.querySelector("#tour-transport").hidden,head:document.querySelector("#tour-head").textContent,overflow:document.documentElement.scrollWidth>innerWidth})')
    assert q['state']['view']=='detail' and q['state']['focus'],(id,w,idx,q['state']);assert q['state']['hidden']==0,(id,w,idx,'hidden meshes',q['state']);assert q['state']['clippedInternals']==0,(id,w,idx,'clipped internal')
    assert q['panel'] and q['transport'] and q['head'] and not q['overflow'],(id,w,idx,q)
+   f.wait_for_function('()=>__omTourAnnotation.probe().visible')
+   ann=f.evaluate('()=>({a:__omTourAnnotation.probe(),parent:document.querySelector("#tour-live").parentElement.id,position:getComputedStyle(document.querySelector("#tour-live")).position,viewParent:document.querySelector("#tour-view-row").parentElement.className})')
+   assert ann['parent']=='stage' and ann['position']=='absolute' and ann['viewParent']=='studio-footer',(id,w,idx,ann)
+   a=ann['a'];assert a['visible'] and a['leader'] and a['placement']['step']==s['step_id'],(id,w,idx,ann)
+   x,y,lw,lh=a['placement']['rect'];ax,ay=a['placement']['anchor'];sw,sh=a['placement']['stage']
+   assert 0<=x and 0<=y and x+lw<=sw and y+lh<=sh and 0<=ax<=sw and 0<=ay<=sh,(id,w,idx,ann)
+   assert not (x<=ax<=x+lw and y<=ay<=y+lh),(id,w,idx,'anchor covered')
+   if idx==0:
+    old_stage=q['state']['stage'];fr.locator('#tour-label-switch').click();f.wait_for_function('()=>!__omTourAnnotation.probe().visible&&!__omTourAnnotation.probe().leader')
+    assert f.evaluate('__omR10.probe().stage')==old_stage
+    fr.locator('#tour-label-switch').click();f.wait_for_function('()=>__omTourAnnotation.probe().visible')
+
    assert q['state']['stage'][0]>=w-4 and q['state']['stage'][1]>=h*.45,(id,w,idx,'canvas',q['state']['stage'])
    pr=q['fit']['projected'];span=max(pr['right']-pr['left'],pr['top']-pr['bottom'])/2
    assert all(math.isfinite(x) for x in pr.values()) and max(abs(x) for x in pr.values())<=1.05,(id,w,idx,'fit',pr)

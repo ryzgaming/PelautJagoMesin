@@ -1,0 +1,339 @@
+{
+  "schema_version": "1.0.0",
+  "tour_id": "alfa-laval-mab206s-24-guided-tour",
+  "machine": {
+    "machine_id": "alfa-laval-mab-206s-24",
+    "brand": "Alfa Laval",
+    "model": "MAB 206S-24",
+    "revision": "R06-tour-v1"
+  },
+  "title": "Cara Kerja Purifier Alfa Laval MAB 206S-24 & Water Seal Hilang",
+  "language": "id",
+  "target_duration_sec": 56,
+  "media_palette": {
+    "fuel_oil": "#795548",
+    "lube_oil": "#FB8C00",
+    "fresh_water": "#1E88E5"
+  },
+  "steps": [
+    {
+      "step_id": "step-01-hook",
+      "beat_type": "overview_hook",
+      "duration_sec": 8,
+      "headline": "Bahan bakar malah keluar lewat saluran air?",
+      "subtitle": "Purifier Alfa Laval MAB 206S-24 berputar kencang, tapi minyak ikut terbuang di outlet air. Apa yang terjadi di dalam bowl?",
+      "camera": {
+        "position": [
+          2.6,
+          1.7,
+          2.8
+        ],
+        "target": [
+          0.0,
+          0.95,
+          0.0
+        ],
+        "fov": 42,
+        "transition_sec": 1.2
+      },
+      "visual_state": {
+        "xray_opacity": 0.0,
+        "cutaway_plane": "none",
+        "rpm_scale": 1.0,
+        "flow_active": false,
+        "fault_mode": null,
+        "highlight_components": [
+          "purifier_hood"
+        ]
+      },
+      "callouts": [
+        {
+          "label": "Alfa Laval MAB 206S-24",
+          "anchor_xyz": [
+            0.0,
+            1.45,
+            0.0
+          ],
+          "accent_hex": "#795548"
+        }
+      ],
+      "badges": [
+        "DATA OEM"
+      ],
+      "hud_card": {
+        "title": "Peringatan Overflow",
+        "gauge_label": "Minyak di Outlet Air",
+        "gauge_level": 0.82,
+        "bullets": [
+          "Minyak terbuang",
+          "Water seal gagal"
+        ]
+      }
+    },
+    {
+      "step_id": "step-02-xray",
+      "beat_type": "xray_reveal",
+      "duration_sec": 8,
+      "headline": "Membedah bowl dan tumpukan disc stack",
+      "subtitle": "Di dalam hood terdapat bowl berputar ribuan RPM berisi tumpukan piringan kerucut (disc stack) untuk memisahkan minyak, air, dan lumpur.",
+      "camera": {
+        "position": [
+          1.9,
+          1.35,
+          2.0
+        ],
+        "target": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "fov": 38,
+        "transition_sec": 1.3
+      },
+      "visual_state": {
+        "xray_opacity": 0.55,
+        "cutaway_plane": "half_x",
+        "rpm_scale": 1.0,
+        "flow_active": true,
+        "fault_mode": null,
+        "highlight_components": [
+          "bowl_body",
+          "disc_stack"
+        ]
+      },
+      "callouts": [
+        {
+          "label": "disc stack",
+          "anchor_xyz": [
+            0.0,
+            1.02,
+            0.15
+          ],
+          "accent_hex": "#795548"
+        },
+        {
+          "label": "gravity disc",
+          "anchor_xyz": [
+            0.0,
+            1.25,
+            0.05
+          ],
+          "accent_hex": "#1E88E5"
+        }
+      ],
+      "badges": [],
+      "hud_card": null
+    },
+    {
+      "step_id": "step-03-flow",
+      "beat_type": "flow_trace",
+      "duration_sec": 10,
+      "headline": "Pemisahan gaya sentrifugal (ISO 14726)",
+      "subtitle": "Air yang lebih berat (biru) terdorong ke dinding luar bowl membentuk water seal, sementara bahan bakar bersih (cokelat) naik lewat celah disc menuju outlet.",
+      "camera": {
+        "position": [
+          1.65,
+          1.2,
+          1.75
+        ],
+        "target": [
+          0.0,
+          1.05,
+          0.0
+        ],
+        "fov": 36,
+        "transition_sec": 1.2
+      },
+      "visual_state": {
+        "xray_opacity": 0.68,
+        "cutaway_plane": "half_x",
+        "rpm_scale": 0.6,
+        "flow_active": true,
+        "fault_mode": null,
+        "highlight_components": [
+          "disc_stack",
+          "water_outlet",
+          "oil_outlet"
+        ]
+      },
+      "callouts": [
+        {
+          "label": "minyak bersih",
+          "anchor_xyz": [
+            -0.22,
+            1.32,
+            0.0
+          ],
+          "accent_hex": "#795548"
+        },
+        {
+          "label": "water seal (air)",
+          "anchor_xyz": [
+            0.28,
+            1.05,
+            0.0
+          ],
+          "accent_hex": "#1E88E5"
+        }
+      ],
+      "badges": [
+        "GERAK LAMBAT"
+      ],
+      "hud_card": null
+    },
+    {
+      "step_id": "step-04-closeup",
+      "beat_type": "component_closeup",
+      "duration_sec": 10,
+      "headline": "Peran krusial gravity disc & garis interface",
+      "subtitle": "Diameter dalam gravity disc mengatur posisi batas (interface) antara air dan minyak agar selalu berada tepat di luar tepi top disc.",
+      "camera": {
+        "position": [
+          0.85,
+          1.32,
+          0.95
+        ],
+        "target": [
+          0.0,
+          1.22,
+          0.0
+        ],
+        "fov": 32,
+        "transition_sec": 1.1
+      },
+      "visual_state": {
+        "xray_opacity": 0.72,
+        "cutaway_plane": "quarter_cut",
+        "rpm_scale": 0.2,
+        "flow_active": true,
+        "fault_mode": null,
+        "highlight_components": [
+          "gravity_disc",
+          "top_disc"
+        ]
+      },
+      "callouts": [
+        {
+          "label": "gravity disc",
+          "anchor_xyz": [
+            0.08,
+            1.28,
+            0.06
+          ],
+          "accent_hex": "#1E88E5"
+        },
+        {
+          "label": "garis interface",
+          "anchor_xyz": [
+            0.22,
+            1.15,
+            0.06
+          ],
+          "accent_hex": "#FB8C00"
+        }
+      ],
+      "badges": [
+        "GERAK LAMBAT"
+      ],
+      "hud_card": null
+    },
+    {
+      "step_id": "step-05-fault",
+      "beat_type": "fault_simulation",
+      "duration_sec": 12,
+      "headline": "Gravity disc terlalu besar → water seal pecah",
+      "subtitle": "Jika diameter gravity disc terlalu besar atau air segel kurang, garis interface bergeser keluar melewati tepi top disc sehingga minyak langsung tumpah ke saluran air.",
+      "camera": {
+        "position": [
+          0.9,
+          1.3,
+          1.0
+        ],
+        "target": [
+          0.0,
+          1.22,
+          0.0
+        ],
+        "fov": 34,
+        "transition_sec": 1.0
+      },
+      "visual_state": {
+        "xray_opacity": 0.72,
+        "cutaway_plane": "quarter_cut",
+        "rpm_scale": 0.25,
+        "flow_active": true,
+        "fault_mode": "broken_water_seal",
+        "highlight_components": [
+          "gravity_disc",
+          "water_outlet"
+        ],
+        "is_estimated_visual": true
+      },
+      "callouts": [
+        {
+          "label": "minyak lolos ke air",
+          "anchor_xyz": [
+            0.25,
+            1.26,
+            0.05
+          ],
+          "accent_hex": "#D84315"
+        }
+      ],
+      "badges": [
+        "GERAK LAMBAT",
+        "ILUSTRASI"
+      ],
+      "hud_card": {
+        "title": "Penyebab Overflow",
+        "gauge_label": "Integritas Water Seal",
+        "gauge_level": 0.12,
+        "bullets": [
+          "Gravity disc terlalu besar",
+          "Suhu minyak terlalu rendah"
+        ]
+      }
+    },
+    {
+      "step_id": "step-06-summary",
+      "beat_type": "takeaway_summary",
+      "duration_sec": 8,
+      "headline": "3 cek wajib sebelum start purifier",
+      "subtitle": "Cocokkan ukuran gravity disc dengan densitas & suhu bahan bakar, isi air water seal penuh sebelum membuka feed minyak, dan jaga putaran nominal.",
+      "camera": {
+        "position": [
+          2.5,
+          1.65,
+          2.7
+        ],
+        "target": [
+          0.0,
+          0.95,
+          0.0
+        ],
+        "fov": 42,
+        "transition_sec": 1.2
+      },
+      "visual_state": {
+        "xray_opacity": 0.3,
+        "cutaway_plane": "none",
+        "rpm_scale": 1.0,
+        "flow_active": true,
+        "fault_mode": null,
+        "highlight_components": []
+      },
+      "callouts": [],
+      "badges": [],
+      "hud_card": {
+        "title": "SOP Cepat Purifier",
+        "gauge_label": "Kestabilan Interface",
+        "gauge_level": 0.95,
+        "bullets": [
+          "Pilih gravity disc sesuai nomogram",
+          "Isi water seal sebelum feed",
+          "Cek suhu heater & RPM"
+        ]
+      }
+    }
+  ]
+}

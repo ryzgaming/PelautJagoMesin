@@ -1,0 +1,184 @@
+{
+  "agent_id": "om-visual-forensics-qa",
+  "name": "Orang Mesin Visual Forensics & Cross-Platform QA Auditor",
+  "version": "1.0.0",
+  "specialization": "Computer Vision Visual Forensics, ISO 14726 Marine Media Compliance, 3D Artifact & Provenance Integrity Auditing, dan Cross-AI QA Handoff",
+  "canonical_path": "agensi/subagents/om-visual-forensics-qa",
+  "coordinator_master": "om_master_qa (PR #53 Ultra Engineering) / QA Lead (main)",
+  "supported_platforms": [
+    {
+      "platform": "gemini",
+      "mode": "native_skill_and_python_sandbox",
+      "adapter": ".agents/skills/om-visual-forensics-qa/SKILL.md"
+    },
+    {
+      "platform": "antigravity",
+      "mode": "native_skill_and_local_or_cloud_cli",
+      "adapter": ".agents/skills/om-visual-forensics-qa/SKILL.md"
+    },
+    {
+      "platform": "chatgpt",
+      "mode": "portable_handoff_and_code_interpreter",
+      "entry_doc": "CHATGPT-HANDOFF.md"
+    },
+    {
+      "platform": "claude-code",
+      "mode": "skill_adapter_and_cli",
+      "adapter": ".claude/skills/om-visual-forensics-qa/SKILL.md"
+    },
+    {
+      "platform": "codex",
+      "mode": "skill_adapter_and_cli",
+      "adapter": ".agents/skills/om-visual-forensics-qa/SKILL.md"
+    },
+    {
+      "platform": "github-actions",
+      "mode": "automated_ci_cli",
+      "entry_script": "tools/run_task.py"
+    },
+    {
+      "platform": "alur-cloud-worker",
+      "mode": "json_contract_worker_step",
+      "entry_script": "tools/run_task.py"
+    }
+  ],
+  "capabilities": {
+    "verified_tested": [
+      {
+        "id": "visual_silhouette_iou_and_diff",
+        "description": "Menghitung Silhouette IoU, PSNR, rasio piksel berbeda, dan menghasilkan peta panas perbedaan (diff heatmap PNG) antara render baseline dan kandidat (mis. R05 vs R06) menggunakan Pillow/NumPy/OpenCV."
+      },
+      {
+        "id": "iso14726_color_compliance",
+        "description": "Memverifikasi warna fluida/pipa pada palet JSON (gaya-efek.json) maupun piksel gambar render terhadap standar kelautan ISO 14726 (air tawar, air laut, bahan bakar, oli pelumas, udara bertekanan)."
+      },
+      {
+        "id": "artifact_provenance_and_anti_self_review",
+        "description": "Mengaudit inventaris komponen 3D (jumlah komponen, status watertight pipa berongga, kejujuran sumber OEM vs estimasi, hash SHA-256 artefak) dan memblokir pelanggaran self-review (maker == auditor)."
+      },
+      {
+        "id": "structured_handoff_and_resume",
+        "description": "Validasi TaskRequest dan pembangkitan TaskResponse sesuai JSON Schema, termasuk penanganan gagal, hasil parsial, dan resume token lintas-AI."
+      },
+      {
+        "id": "versioned_self_improvement_logging",
+        "description": "Pencatatan akar penyebab kegagalan, aturan pencegahan, dan usulan regression test secara berversi di knowledge/lessons_learned.jsonl tanpa eskalasi izin."
+      }
+    ],
+    "designed_ready_for_integration": [
+      {
+        "id": "alur_webhook_adapter",
+        "description": "Integrasi payload TaskResponse ke node review Alur (apps/alur-workflow/worker/hosted_worker.py) melalui ekspor JSON terstandar."
+      },
+      {
+        "id": "mcp_stdio_wrapper",
+        "description": "Pembungkus MCP (Model Context Protocol) untuk memanggil tools/run_task.py sebagai tool server eksternal pada runtime yang mendukung MCP."
+      },
+      {
+        "id": "github_actions_pr_gate",
+        "description": "Workflow CI untuk menjalankan audit visual & artefak otomatis saat PR mesin baru dibuka."
+      }
+    ],
+    "unavailable_in_current_sandbox": [
+      {
+        "id": "blender_headless_gpu_rendering",
+        "description": "Rendering Blender headless berbasis GPU secara langsung tidak tersedia di sandbox VM ini; subagent mengaudit gambar hasil render yang diserahkan oleh pipeline Blender/Three.js."
+      },
+      {
+        "id": "direct_github_push_and_alur_admin_api",
+        "description": "Tidak memiliki kredensial tulis GitHub maupun login admin Alur di lingkungan sandbox ini."
+      }
+    ]
+  },
+  "required_tools": [
+    "python3 (>=3.10)",
+    "pillow",
+    "numpy"
+  ],
+  "optional_tools": [
+    "opencv-python (meningkatkan analisis kontur & tepi)",
+    "jsonschema (validasi skema penuh; tersedia validator fallback bawaan Python)",
+    "blender-headless (eksternal, sebagai penghasil render masukan)",
+    "git (untuk verifikasi commit & branch lokal)"
+  ],
+  "dependencies": {
+    "runtime": "Python 3.10+",
+    "packages": [
+      {
+        "name": "numpy",
+        "license": "BSD-3-Clause",
+        "required": true
+      },
+      {
+        "name": "Pillow",
+        "license": "HPND",
+        "required": true
+      },
+      {
+        "name": "opencv-python",
+        "license": "Apache-2.0",
+        "required": false
+      },
+      {
+        "name": "jsonschema",
+        "license": "MIT",
+        "required": false
+      }
+    ]
+  },
+  "execution_modes": [
+    "full_audit",
+    "visual_diff",
+    "iso14726_audit",
+    "artifact_integrity",
+    "resume"
+  ],
+  "schemas": {
+    "input": "schemas/task_request.schema.json",
+    "output": "schemas/task_response.schema.json"
+  },
+  "permission_requirements": {
+    "filesystem_read": [
+      "input artifacts",
+      "schemas/",
+      "knowledge/"
+    ],
+    "filesystem_write": [
+      "output report directory",
+      "knowledge/lessons_learned.jsonl (hanya saat flag --record-lesson diaktifkan)"
+    ],
+    "network": "none_required",
+    "credentials": "none_required",
+    "production_mutation": "strictly_forbidden"
+  },
+  "resource_requirements": {
+    "cpu": "1-2 vCPU",
+    "ram_mb": 512,
+    "gpu": "not_required",
+    "disk_mb": 50
+  },
+  "estimated_cost_characteristics": {
+    "compute": "sangat rendah (eksekusi lokal/cloud CPU < 2 detik per tugas audit standar)",
+    "api_calls": "0 panggilan API berbayar untuk lapisan eksekusi Python"
+  },
+  "entry_points": {
+    "cli": "tools/run_task.py",
+    "visual_module": "tools/visual_forensics.py",
+    "artifact_module": "tools/artifact_auditor.py",
+    "self_improvement_module": "tools/self_improvement.py",
+    "test_suite": "tests/test_subagent.py"
+  },
+  "verification_status": {
+    "unit_and_integration_tests": "PASSED_5_OF_5_SYNTHETIC",
+    "independent_qa_audit": "UNVERIFIED_BUILDER_ONLY"
+  },
+  "source_references": [
+    "https://github.com/ryzgaming/PelautJagoMesin",
+    "https://github.com/ryzgaming/PelautJagoMesin/blob/main/AGENTS.md",
+    "https://github.com/ryzgaming/PelautJagoMesin/blob/main/GEMINI.md",
+    "https://github.com/ryzgaming/PelautJagoMesin/blob/main/agensi/registri.json",
+    "https://github.com/ryzgaming/PelautJagoMesin/pull/53",
+    "https://github.com/ryzgaming/PelautJagoMesin/pull/57",
+    "https://github.com/ryzgaming/PelautJagoMesin/pull/58"
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "task_id": "demo-shinko-gj80-25-r06",
+  "agent_id": "om-visual-forensics-qa",
+  "agent_version": "1.0.0",
+  "status": "completed",
+  "machine": {
+    "brand": "Shinko",
+    "model": "GJ 80-25",
+    "revision": "R06-synthetic-demo",
+    "branch": "review/tiga-mesin-r06-skill-adoption"
+  },
+  "analysis": "Audit full_audit untuk Shinko GJ 80-25 (revisi R06-synthetic-demo) selesai dengan status 'completed': 4 lulus, 0 gagal, 0 peringatan.",
+  "actions_executed": [
+    "Validasi TaskRequest terhadap schemas/task_request.schema.json",
+    "Komparasi visual kamera 'cam01' (IoU=1.0, PSNR=48.67 dB)",
+    "Audit kepatuhan warna ISO 14726 pada palette",
+    "Audit inventaris komponen & provenance OEM pada inventory",
+    "Audit gerbang QA independen pada review"
+  ],
+  "tools_used": [
+    "python3",
+    "tools/artifact_auditor.py",
+    "tools/run_task.py",
+    "tools/visual_forensics.py",
+    "tools/visual_forensics.py::check_iso14726_palette"
+  ],
+  "references": [
+    "AGENTS.md",
+    "GEMINI.md",
+    "knowledge/iso-14726-marine-colors.json",
+    "knowledge/qa-gates-orangmesin.md"
+  ],
+  "artifacts": [
+    {
+      "id": "diff_heatmap_cam01",
+      "type": "image/png",
+      "path": "/working_dir/c_df57cc2f2853b56e/artifacts/file_generation/ttl=63d/intermediate/pkg_staging/agensi/subagents/om-visual-forensics-qa/examples/outputs/artifacts/demo-shinko-gj80-25-r06_cam01_diff_heatmap.png",
+      "sha256": "e9d44e998cd87f1bf534e46b90483113b1d5fa8645d4c24cb06cff2aee74d04b",
+      "bytes": 753
+    }
+  ],
+  "test_results": {
+    "passed": 4,
+    "failed": 0,
+    "warnings": 0,
+    "checks": [
+      {
+        "check_id": "visual_diff_cam01",
+        "category": "visual_forensics",
+        "status": "pass",
+        "metrics": {
+          "resolution_match": true,
+          "silhouette_iou": 1.0,
+          "psnr_db": 48.67,
+          "mae": 0.441,
+          "diff_pixel_ratio": 0.0,
+          "edge_iou": 1.0,
+          "opencv_used": true
+        },
+        "message": "Konsistensi kamera & siluet terverifikasi."
+      },
+      {
+        "check_id": "iso14726_palette",
+        "category": "iso14726_compliance",
+        "status": "pass",
+        "metrics": {
+          "checked_media": 2,
+          "failed_media": 0
+        },
+        "message": "Semua warna media sesuai ISO 14726."
+      },
+      {
+        "check_id": "inventory_inventory",
+        "category": "artifact_integrity",
+        "status": "pass",
+        "metrics": {
+          "total_components": 3,
+          "oem_components": 2,
+          "estimated_components": 1,
+          "oem_ratio": 0.6667,
+          "hollow_pipes_total": 1,
+          "hollow_pipes_watertight": 1
+        },
+        "message": "Inventaris komponen & kejujuran OEM lulus."
+      },
+      {
+        "check_id": "review_gate_review",
+        "category": "qa_governance",
+        "status": "pass",
+        "metrics": {
+          "maker_agent": "codex-threejs-builder",
+          "auditor_agent": "om-visual-forensics-qa",
+          "evidence_count": 2,
+          "render_backend": "headless-blender-cycles"
+        },
+        "message": "Gerbang QA independen terpenuhi."
+      }
+    ]
+  },
+  "findings": [],
+  "limitations": [
+    "Audit dijalankan pada runtime CPU tanpa rendering Blender GPU langsung; gambar masukan diaudit apa adanya."
+  ],
+  "correction_recommendations": [],
+  "execution_evidence": {
+    "timestamp_utc": "2026-12-01T10:20:08Z",
+    "runtime": "Python 3.11.2 (Linux)",
+    "input_hashes": {
+      "base_cam01": "55c23ec0a517b552f23d201ede1a761ad7798af0ea4773d32b85b6cf5fa2af3b",
+      "cand_cam01": "53ff535e09d746bc90864dd917ee0c1e7e2389826a8651df45e887c9ea4a6464",
+      "palette": "49913395308af5947717d3bb2de96852e2687be62da20784e790169b866702b3",
+      "inventory": "188e6ddf655dd538730045af472f4f8e3e18efe283d7889853425d009519df4d",
+      "review": "bd4ea97bfe17fe2639aa30968170f2d28ac03863c3e0d395a32f6c8faa64db42"
+    },
+    "completed_steps": [
+      "inventory_audit",
+      "iso14726_audit",
+      "review_bundle_audit",
+      "visual_diff"
+    ],
+    "pending_steps": [],
+    "resume_token": null,
+    "independent_qa_status": "UNVERIFIED_BUILDER_ONLY"
+  }
+}

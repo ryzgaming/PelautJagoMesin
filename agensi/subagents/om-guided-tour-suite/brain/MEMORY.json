@@ -1,0 +1,64 @@
+{
+  "memory_schema_version": "1.0.0",
+  "updated_at_utc": "2026-12-01T10:45:00Z",
+  "project": {
+    "name": "Orang Mesin / Pelaut Jago Mesin",
+    "repository": "https://github.com/ryzgaming/PelautJagoMesin",
+    "website": "https://pelautjagomesin.pages.dev/",
+    "alur_dashboard": "https://pelautjagomesin.pages.dev/alur/",
+    "inspected_main_commit": "89e29ca",
+    "open_draft_prs": {
+      "PR_53": "feat/ultra-engineering-agency-v1 (70 profil Ultra Engineering, 175 checklist, toolkit schema 5)",
+      "PR_56": "review/tiga-mesin-r05-unified (6 spesialis R05 tambahan)",
+      "PR_57": "feat/blender-skill-adoption-v1 (Blender Production Skill Pack)",
+      "PR_58": "review/tiga-mesin-r06-skill-adoption (revisi R06: Shinko GJ 80-25, Tanabe H-74, Alfa Laval MAB 206S-24)"
+    }
+  },
+  "runtime_contracts": {
+    "threejs_version": "r128",
+    "mobile_fps_target": 30,
+    "studio_theme": "Studio Gelap (dark graphite)",
+    "immutable_flow_api": [
+      "create", "start", "stop", "pause", "resume",
+      "setRpm", "setXray", "setCrank", "update", "probe", "links", "phases"
+    ],
+    "iso_14726_palette": {
+      "fresh_water": "#1E88E5",
+      "sea_water": "#2E7D32",
+      "fuel_oil": "#795548",
+      "lube_oil": "#FB8C00",
+      "compressed_air": "#CFD8DC",
+      "exhaust_gas": "#D84315"
+    }
+  },
+  "active_machines": [
+    {
+      "machine_id": "shinko-gj-80-25",
+      "brand": "Shinko",
+      "model": "GJ 80-25",
+      "category": "Vertical Centrifugal Sea Water / Ballast Pump",
+      "primary_media": ["sea_water"],
+      "key_fault_demo": "Kavitasi pada impeller akibat tekanan hisap terlalu rendah / strainer tersumbat"
+    },
+    {
+      "machine_id": "tanabe-h-74",
+      "brand": "Tanabe",
+      "model": "H-74",
+      "category": "2-Stage Starting Air Compressor",
+      "primary_media": ["compressed_air", "fresh_water", "lube_oil"],
+      "key_fault_demo": "Kebocoran katup tekan / ring piston aus sehingga tekanan udara start lambat naik dan suhu tinggi"
+    },
+    {
+      "machine_id": "alfa-laval-mab-206s-24",
+      "brand": "Alfa Laval",
+      "model": "MAB 206S-24",
+      "category": "Centrifugal Fuel / Lube Oil Purifier",
+      "primary_media": ["fuel_oil", "lube_oil", "fresh_water"],
+      "key_fault_demo": "Salah ukuran gravity disc atau hilangnya water seal sehingga minyak ikut keluar lewat saluran air"
+    }
+  ],
+  "companion_subagents": [
+    "agensi/subagents/om-visual-forensics-qa"
+  ],
+  "user_intent_summary": "Pengguna menginginkan sistem tur animasi 3D terpandu ala video edukasi 'Kita Bedah' (kamera otomatis per babak, X-ray/cutaway mulus, callout pin dinamis, gerak lambat berlabel, simulasi normal vs gangguan, subtitle singkat) yang dapat diterapkan ke SEMUA model mesin 3D Orang Mesin dan dapat diakses/dijalankan lintas platform AI."
+}

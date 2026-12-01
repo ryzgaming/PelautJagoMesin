@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pelautjagomesin.pages.dev/schemas/om-visual-forensics-qa/task_request.schema.json",
+  "title": "Orang Mesin Cross-Platform Subagent Task Request",
+  "type": "object",
+  "required": [
+    "task_id",
+    "requested_by",
+    "target_agent",
+    "machine",
+    "objective",
+    "inputs",
+    "required_outputs",
+    "status"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "minLength": 3,
+      "pattern": "^[A-Za-z0-9._-]+$"
+    },
+    "requested_by": {
+      "type": "string",
+      "enum": [
+        "chatgpt",
+        "claude",
+        "claude-code",
+        "gemini",
+        "antigravity",
+        "codex",
+        "alur-worker",
+        "github-actions",
+        "human"
+      ]
+    },
+    "target_agent": {
+      "type": "string",
+      "const": "om-visual-forensics-qa"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "full_audit",
+        "visual_diff",
+        "iso14726_audit",
+        "artifact_integrity",
+        "resume"
+      ],
+      "default": "full_audit"
+    },
+    "machine": {
+      "type": "object",
+      "required": ["brand", "model", "revision"],
+      "properties": {
+        "brand": { "type": "string", "minLength": 1 },
+        "model": { "type": "string", "minLength": 1 },
+        "revision": { "type": "string", "minLength": 1 },
+        "branch": { "type": "string" }
+      }
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 5
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "path"],
+        "properties": {
+          "id": { "type": "string" },
+          "type": {
+            "type": "string",
+            "enum": [
+              "baseline_render",
+              "candidate_render",
+              "palette_json",
+              "inventory_json",
+              "review_bundle_json",
+              "oem_reference_meta"
+            ]
+          },
+          "path": { "type": "string" },
+          "expected_sha256": { "type": "string" },
+          "camera_id": { "type": "string" },
+          "expected_media": { "type": "string" }
+        }
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": []
+    },
+    "thresholds": {
+      "type": "object",
+      "properties": {
+        "min_silhouette_iou": { "type": "number", "minimum": 0, "maximum": 1, "default": 0.95 },
+        "min_psnr_db": { "type": "number", "minimum": 0, "default": 24.0 },
+        "max_diff_pixel_ratio": { "type": "number", "minimum": 0, "maximum": 1, "default": 0.15 },
+        "min_oem_provenance_ratio": { "type": "number", "minimum": 0, "maximum": 1, "default": 0.5 },
+        "forbid_self_review": { "type": "boolean", "default": true }
+      }
+    },
+    "required_outputs": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "acceptance_criteria": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": []
+    },
+    "resume_from": {
+      "type": "object",
+      "properties": {
+        "previous_task_id": { "type": "string" },
+        "resume_token": { "type": "string" },
+        "completed_steps": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": ["pending", "in_progress", "resumed"]
+    }
+  }
+}

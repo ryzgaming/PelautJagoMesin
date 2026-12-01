@@ -1,0 +1,12 @@
+/* R11: one contextual label, a dedicated lane, and no automatic explorer pane. */
+#simroot:not(.tour-active).om-label-open .center{display:flex;flex-direction:row;min-width:0;min-height:0;align-items:stretch;overflow:hidden;background:#1d252a}
+#simroot:not(.tour-active).om-label-open .center #stage{position:relative;inset:auto;flex:1 1 0;min-width:0;width:auto;height:auto;min-height:0;overflow:hidden}
+#om-part-caption{flex:0 0 clamp(215px,25%,285px);align-self:stretch;display:flex;align-items:center;min-width:0;padding:8px 10px 8px 0;box-sizing:border-box;background:transparent}
+#om-part-caption[hidden],#om-part-leader[hidden]{display:none!important}
+.om-label-card{width:100%;min-width:0;border:1px solid #598d7c;background:#1b2a2b;border-radius:9px;padding:10px 12px;color:#e5f3ee;box-sizing:border-box;box-shadow:0 4px 12px #0002;max-height:100%;overflow:auto}
+.om-label-title{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;font-size:15px;line-height:1.25}
+#om-label-close{padding:0 5px;min-width:30px;min-height:30px;font-size:20px;background:transparent;border-color:transparent;color:#d8ede6;flex:none}
+#om-label-name{overflow-wrap:anywhere;align-self:center}#om-label-desc{margin:5px 0 7px;font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+#om-label-status{display:block;color:#abc4ba;font-size:10px;line-height:1.35}#om-label-more{margin-top:7px;min-height:30px;padding:3px 8px;font-size:11px;color:#c3e5d8}
+#om-part-leader{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:hidden}
+@media(max-width:760px){#simroot:not(.tour-active).om-label-open .center{flex-direction:column}#om-part-caption{flex:0 0 auto;max-height:155px;padding:3px 7px 6px;align-items:stretch}.om-label-card{padding:5px 9px;overflow:auto}.om-label-title{font-size:14px}#om-label-desc{font-size:12px;margin:2px 0 3px}#om-label-status{font-size:9px}#om-label-more{margin-top:4px;min-height:30px}#om-label-close{min-height:30px}}

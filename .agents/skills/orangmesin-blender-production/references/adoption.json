@@ -172,12 +172,20 @@
         "Orang Mesin owner R08 feedback; R09 Academy; Guided Tour Suite"
       ],
       "rule": "Follow agensi/subagents/om-guided-tour-suite/qa/PEDAGOGY-GATE.md. Decompose actual inventory and routes into atomic learning objectives, causal explanations, observed mechanism phases, and quizzes. Keep visibility gate. Verify state entry at desktop/mobile, playback, narration fallback and matched-state regression. Mark conceptual faults, inferred data and unavailable OEM evidence. Independent QA requires distinct actual execution."
+    },
+    "merchant-marine-language": {
+      "title": "Merchant-vessel engine-room terminology and concise captions",
+      "source": [
+        "Owner R10 feedback; OEM-linked component data; agensi/subagents/om-merchant-marine-language/SKILL.md"
+      ],
+      "rule": "Read the canonical maritime skill. Preserve OEM names, IDs and source status. Use natural Indonesian with established engine-room terms and explain abbreviations. Verify variant, media, safety and concise labels; require distinct learning QA."
     }
   },
   "role_modules": {
     "evidence": [
       "execution-safety",
-      "reference-fit"
+      "reference-fit",
+      "merchant-marine-language"
     ],
     "fuel": [
       "execution-safety",
@@ -213,13 +221,15 @@
       "execution-safety",
       "reference-fit",
       "geometry",
-      "material-lookdev"
+      "material-lookdev",
+      "merchant-marine-language"
     ],
     "internals": [
       "execution-safety",
       "reference-fit",
       "geometry",
-      "motion"
+      "motion",
+      "merchant-marine-language"
     ],
     "integrator": [
       "execution-safety",
@@ -229,7 +239,8 @@
       "cinematic",
       "export-runtime",
       "tour-visibility",
-      "academy-pedagogy"
+      "academy-pedagogy",
+      "merchant-marine-language"
     ],
     "qa": [
       "execution-safety",
@@ -240,7 +251,8 @@
       "motion",
       "export-runtime",
       "tour-visibility",
-      "academy-pedagogy"
+      "academy-pedagogy",
+      "merchant-marine-language"
     ]
   },
   "profile_modules": {
@@ -672,7 +684,8 @@
     "om_sp_annotation_layout": [
       "execution-safety",
       "export-runtime",
-      "tour-visibility"
+      "tour-visibility",
+      "merchant-marine-language"
     ],
     "om_qa_tour_visibility": [
       "execution-safety",
@@ -689,7 +702,8 @@
       "cinematic",
       "export-runtime",
       "tour-visibility",
-      "academy-pedagogy"
+      "academy-pedagogy",
+      "merchant-marine-language"
     ],
     "om_sp_narration_sync": [
       "execution-safety",
@@ -699,7 +713,8 @@
       "cinematic",
       "export-runtime",
       "tour-visibility",
-      "academy-pedagogy"
+      "academy-pedagogy",
+      "merchant-marine-language"
     ],
     "om_qa_learning_completeness": [
       "execution-safety",
@@ -710,7 +725,14 @@
       "motion",
       "export-runtime",
       "tour-visibility",
-      "academy-pedagogy"
+      "academy-pedagogy",
+      "merchant-marine-language"
+    ],
+    "om_sp_merchant_marine_engineering": [
+      "execution-safety",
+      "reference-fit",
+      "academy-pedagogy",
+      "merchant-marine-language"
     ]
   },
   "profile_basis": {

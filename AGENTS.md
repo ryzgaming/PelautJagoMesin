@@ -92,3 +92,7 @@ Untuk tur panjang gunakan [PEDAGOGY-GATE.md](agensi/subagents/om-guided-tour-sui
 ## R10 review context, caption and fullscreen
 
 Follow the updated Guided Tour Suite visibility and pedagogy gates: assembled context is default; close-up must not hide other meshes; explicit isolation resets on the next step. Current process caption stays outside the model and outside the scrollable detail pane. Native fullscreen or viewport fallback must retain the same authorized opaque iframe. Assign existing annotation-layout, camera choreographer and tour visibility QA roles; actual independent execution and evidence remain mandatory.
+
+## Bahasa maritim niaga (R11)
+
+Tugaskan om_sp_merchant_marine_engineering untuk terminologi, keterangan ringkas, narasi dan konsistensi prinsip kerja pada mesin kapal niaga. Baca [agensi/subagents/om-merchant-marine-language/SKILL.md](agensi/subagents/om-merchant-marine-language/SKILL.md); gunakan nama OEM/istilah kamar mesin yang tepat dan pertahankan bukti/ID. Reviewer pembelajaran independen harus memeriksa materi. Klik komponen menampilkan satu label, detail lengkap hanya bila diminta. Tidak ada klaim seluruh istilah OEM terverifikasi atau agen nyata aktif dari paket instruksi.

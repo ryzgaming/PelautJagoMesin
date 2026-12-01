@@ -3,7 +3,7 @@ import {alurBase} from '../../paths';
 import {enterCandidateFullscreen,leaveCandidateFullscreen} from './candidateFullscreen';
 
 export const reviewProducts = new Set(['tanabe-h74','alfa-laval-mab206s','shinko-gj-sim']);
-const revision = 'r11';
+const revision = 'r12';
 
 export default function ModelReview({productId,title}:{productId:string;title:string}) {
   const [opened,setOpened] = useState(false);
@@ -46,7 +46,7 @@ export default function ModelReview({productId,title}:{productId:string;title:st
     </div>
     {opened ? <iframe ref={frame} key={path} src={path} sandbox="allow-scripts" title={'Kandidat '+label+' '+title} allow="fullscreen" allowFullScreen/>
       : <div className="machine-model-empty"><h3>Kandidat {label} untuk review pemilik</h3>
-        <p>R11: label komponen ringkas beristilah kamar mesin, garis penunjuk ketika terlihat, daftar/detail opsional. Tur 119 langkah dan fullscreen R10 tetap tersedia. Terminologi belum diaudit independen; GPU dan login pemilik belum terverifikasi.</p>
+        <p>R12: panel MCC, eksplor rakitan bernama, X-ray 0–100%, manometer relatif demo, animasi media dan tur alur sistem. Kandidat privat; tekanan bukan pembacaan OEM. QA independen dan GPU belum terverifikasi.</p>
         <button onClick={()=>setOpened(true)}>Buka kandidat {label}</button>
       </div>}
   </section>;

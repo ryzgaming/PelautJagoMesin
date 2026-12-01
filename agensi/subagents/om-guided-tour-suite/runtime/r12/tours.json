@@ -1,0 +1,2209 @@
+{
+  "shinko-gj-sim": {
+    "schema_version": "1.0.0",
+    "tour_id": "shinko-gj-sim-r12-system-flow",
+    "machine": {
+      "machine_id": "shinko-gj-sim",
+      "brand": "Shinko",
+      "model": "GJ 80-25",
+      "revision": "r12",
+      "variant": "horizontal · 132M · gland packing"
+    },
+    "title": "Tur alur sistem Shinko GJ 80-25",
+    "language": "id",
+    "target_duration_sec": 73,
+    "media_palette": {
+      "fresh_water": "#1E88E5"
+    },
+    "notes": [
+      "Skenario demonstrasi edukatif; tidak menetapkan angka kerja OEM. Semua rute yang berlaku mengikuti clock yang sama."
+    ],
+    "chapters": [
+      {
+        "id": "bab-1",
+        "title": "Alur sistem",
+        "first": 0,
+        "count": 6
+      }
+    ],
+    "steps": [
+      {
+        "step_id": "system-01",
+        "beat_type": "overview_hook",
+        "duration_sec": 10,
+        "headline": "Persiapan: casing dan suction terisi",
+        "subtitle": "Skenario demonstrasi menganggap casing dan suction line telah terisi air. Jalur tekan siap sesuai prosedur kapal.",
+        "camera": {
+          "position": [
+            -0.85,
+            0.22,
+            1.05
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ],
+          "fov": 34,
+          "transition_sec": 1.1
+        },
+        "visual_state": {
+          "xray_opacity": 0,
+          "cutaway_plane": "none",
+          "rpm_scale": 1,
+          "flow_active": false,
+          "fault_mode": null,
+          "highlight_components": [
+            "GJ_CASING_01"
+          ],
+          "is_estimated_visual": true
+        },
+        "badges": [
+          "ILUSTRASI"
+        ],
+        "callouts": [
+          {
+            "node_id": "GJ_CASING_01",
+            "label": "Rumah volute",
+            "anchor_xyz": [
+              0.061,
+              0.389058,
+              0.016053
+            ],
+            "accent_hex": "#D6EFE7"
+          },
+          {
+            "node_id": "GJ_SUCT",
+            "label": "Flensa isap",
+            "anchor_xyz": [
+              -0.026,
+              0.34,
+              0
+            ],
+            "accent_hex": "#D6EFE7"
+          },
+          {
+            "node_id": "GJ_DISCH",
+            "label": "Flensa tekan",
+            "anchor_xyz": [
+              0.09,
+              0.61,
+              0
+            ],
+            "accent_hex": "#D6EFE7"
+          }
+        ],
+        "hud_card": {
+          "bullets": []
+        },
+        "viewer_binding": {
+          "focus_ids": [
+            "GJ_CASING_01"
+          ],
+          "route_id": null,
+          "cut_axis": "z",
+          "cut_scope": "machine",
+          "phase_start": 0,
+          "phase_end": null,
+          "fault_annotation_only": false
+        },
+        "lesson": {
+          "chapter": 0,
+          "mode": "static",
+          "observation": "Ikuti proses dan jalur yang disorot pada model; gunakan X-ray atau Dekatkan bila perlu.",
+          "reveal_front_shroud": false,
+          "visible_routes": [],
+          "route": null
+        }
+      },
+      {
+        "step_id": "system-02",
+        "beat_type": "xray_reveal",
+        "duration_sec": 12,
+        "headline": "START: motor memutar impeller",
+        "subtitle": "Motor meneruskan torsi melalui coupling dan shaft. Aliran serta manometer mengikuti siklus demonstrasi.",
+        "camera": {
+          "position": [
+            -0.85,
+            0.22,
+            1.05
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ],
+          "fov": 34,
+          "transition_sec": 1.1
+        },
+        "visual_state": {
+          "xray_opacity": 0.65,
+          "cutaway_plane": "none",
+          "rpm_scale": 0.65,
+          "flow_active": true,
+          "fault_mode": null,
+          "highlight_components": [
+            "GJ_IMPELLER_16"
+          ],
+          "is_estimated_visual": true
+        },
+        "badges": [
+          "ILUSTRASI",
+          "GERAK LAMBAT"
+        ],
+        "callouts": [
+          {
+            "node_id": "GJ_IMPELLER_16",
+            "label": "Impeller",
+            "anchor_xyz": [
+              0.072,
+              0.34,
+              0
+            ],
+            "accent_hex": "#D6EFE7"
+          }
+        ],
+        "hud_card": {
+          "bullets": []
+        },
+        "viewer_binding": {
+          "focus_ids": [
+            "GJ_IMPELLER_16"
+          ],
+          "route_id": "hydraulic",
+          "cut_axis": "z",
+          "cut_scope": "machine",
+          "phase_start": 0,
+          "phase_end": null,
+          "fault_annotation_only": false
+        },
+        "lesson": {
+          "chapter": 0,
+          "mode": "cut",
+          "observation": "Ikuti proses dan jalur yang disorot pada model; gunakan X-ray atau Dekatkan bila perlu.",
+          "reveal_front_shroud": false,
+          "visible_routes": [
+            "hydraulic"
+          ],
+          "route": {
+            "from": "Flensa isap DN100",
+            "to": "Flensa tekan DN80",
+            "stroke": null,
+            "status": "DOCUMENTED"
+          }
+        }
+      },
+      {
+        "step_id": "system-03",
+        "beat_type": "flow_trace",
+        "duration_sec": 12,
+        "headline": "Suction: air masuk ke impeller",
+        "subtitle": "Air masuk dari suction flange menuju impeller eye; jalur isap dan discharge merupakan satu rangkaian.",
+        "camera": {
+          "position": [
+            -0.85,
+            0.22,
+            1.05
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ],
+          "fov": 34,
+          "transition_sec": 1.1
+        },
+        "visual_state": {
+          "xray_opacity": 0.65,
+          "cutaway_plane": "none",
+          "rpm_scale": 0.65,
+          "flow_active": true,
+          "fault_mode": null,
+          "highlight_components": [
+            "GJ_SUCT"
+          ],
+          "is_estimated_visual": true
+        },
+        "badges": [
+          "ILUSTRASI",
+          "GERAK LAMBAT"
+        ],
+        "callouts": [
+          {
+            "node_id": "GJ_SUCT",
+            "label": "Flensa isap",
+            "anchor_xyz": [
+              -0.026,
+              0.34,
+              0
+            ],
+            "accent_hex": "#D6EFE7"
+          },
+          {
+            "node_id": "GJ_IMPELLER_16",
+            "label": "Impeller",
+            "anchor_xyz": [
+              0.072,
+              0.34,
+              0
+            ],
+            "accent_hex": "#D6EFE7"
+          }
+        ],
+        "hud_card": {
+          "bullets": []
+        },
+        "viewer_binding": {
+          "focus_ids": [
+            "GJ_SUCT"
+          ],
+          "route_id": "hydraulic",
+          "cut_axis": "z",
+          "cut_scope": "machine",
+          "phase_start": 3,
+          "phase_end": null,
+          "fault_annotation_only": false
+        },
+        "lesson": {
+          "chapter": 0,
+          "mode": "trace",
+          "observation": "Ikuti proses dan jalur yang disorot pada model; gunakan X-ray atau Dekatkan bila perlu.",
+          "reveal_front_shroud": false,
+          "visible_routes": [
+            "hydraulic"
+          ],
+          "route": {
+            "from": "Flensa isap DN100",
+            "to": "Flensa tekan DN80",
+            "stroke": null,
+            "status": "DOCUMENTED"
+          }
+        }
+      },
+      {
+        "step_id": "system-04",
+        "beat_type": "flow_trace",
+        "duration_sec": 15,
+        "headline": "Impeller: energi putaran ke air",
+        "subtitle": "Air mengikuti vane menuju keliling impeller. Pandangan sudu adalah inspeksi edukatif, bukan kondisi casing terbuka saat beroperasi.",
+        "camera": {
+          "position": [
+            -0.85,
+            0.22,
+            1.05
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ],
+          "fov": 34,
+          "transition_sec": 1.1
+        },
+        "visual_state": {
+          "xray_opacity": 0.65,
+          "cutaway_plane": "none",
+          "rpm_scale": 0.65,
+          "flow_active": true,
+          "fault_mode": null,
+          "highlight_components": [
+            "GJ_IMPELLER_16"
+          ],
+          "is_estimated_visual": true
+        },
+        "badges": [
+          "ILUSTRASI",
+          "GERAK LAMBAT"
+        ],
+        "callouts": [
+          {
+            "node_id": "GJ_IMPELLER_16",
+            "label": "Impeller",
+            "anchor_xyz": [
+              0.072,
+              0.34,
+              0
+            ],
+            "accent_hex": "#D6EFE7"
+          },
+          {
+            "node_id": "GJ_SHAFT_18",
+            "label": "Poros impeller bertingkat",
+            "anchor_xyz": [
+              0.2775,
+              0.34,
+              0
+            ],
+            "accent_hex": "#D6EFE7"
+          }
+        ],
+        "hud_card": {
+          "bullets": []
+        },
+        "viewer_binding": {
+          "focus_ids": [
+            "GJ_IMPELLER_16"
+          ],
+          "route_id": "hydraulic",
+          "cut_axis": "z",
+          "cut_scope": "machine",
+          "phase_start": 5,
+          "phase_end": null,
+          "fault_annotation_only": false
+        },
+        "lesson": {
+          "chapter": 0,
+          "mode": "trace",
+          "observation": "Ikuti proses dan jalur yang disorot pada model; gunakan X-ray atau Dekatkan bila perlu.",
+          "reveal_front_shroud": false,
+          "visible_routes": [],
+          "route": {
+            "from": "Flensa isap DN100",
+            "to": "Flensa tekan DN80",
+            "stroke": null,
+            "status": "DOCUMENTED"
+          }
+        }
+      },
+      {
+        "step_id": "system-05",
+        "beat_type": "xray_reveal",
+        "duration_sec": 12,
+        "headline": "Volute: aliran menuju discharge",
+        "subtitle": "Volute mengumpulkan aliran dan mengubah sebagian energi kecepatan menjadi tekanan.",
+        "camera": {
+          "position": [
+            -0.85,
+            0.22,
+            1.05
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ],
+          "fov": 34,
+          "transition_sec": 1.1
+        },
+        "visual_state": {
+          "xray_opacity": 0.65,
+          "cutaway_plane": "half_z",
+          "rpm_scale": 0.65,
+          "flow_active": true,
+          "fault_mode": null,
+          "highlight_components": [
+            "GJ_CASING_01"
+          ],
+          "is_estimated_visual": true
+        },
+        "badges": [
+          "ILUSTRASI",
+          "GERAK LAMBAT"
+        ],
+        "callouts": [
+          {
+            "node_id": "GJ_CASING_01",
+            "label": "Rumah volute",
+            "anchor_xyz": [
+              0.061,
+              0.389058,
+              0.016053
+            ],
+            "accent_hex": "#D6EFE7"
+          },
+          {
+            "node_id": "GJ_IMPELLER_16",
+            "label": "Impeller",
+            "anchor_xyz": [
+              0.072,
+              0.34,
+              0
+            ],
+            "accent_hex": "#D6EFE7"
+          },
+          {
+            "node_id": "GJ_DISCH",
+            "label": "Flensa tekan",
+            "anchor_xyz": [
+              0.09,
+              0.61,
+              0
+            ],
+            "accent_hex": "#D6EFE7"
+          }
+        ],
+        "hud_card": {
+          "bullets": []
+        },
+        "viewer_binding": {
+          "focus_ids": [
+            "GJ_CASING_01"
+          ],
+          "route_id": "hydraulic",
+          "cut_axis": "z",
+          "cut_scope": "machine",
+          "phase_start": 7,
+          "phase_end": null,
+          "fault_annotation_only": false
+        },
+        "lesson": {
+          "chapter": 0,
+          "mode": "cut",
+          "observation": "Ikuti proses dan jalur yang disorot pada model; gunakan X-ray atau Dekatkan bila perlu.",
+          "reveal_front_shroud": false,
+          "visible_routes": [
+            "hydraulic"
+          ],
+          "route": {
+            "from": "Flensa isap DN100",
+            "to": "Flensa tekan DN80",
+            "stroke": null,
+            "status": "DOCUMENTED"
+          }
+        }
+      },
+      {
+        "step_id": "system-06",
+        "beat_type": "takeaway_summary",
+        "duration_sec": 12,
+        "headline": "Discharge: suplai menuju sistem",
+        "subtitle": "Air keluar dari discharge flange. Manometer menunjukkan respons relatif, bukan pembacaan bar/MPa nyata.",
+        "camera": {
+          "position": [
+            -0.85,
+            0.22,
+            1.05
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ],
+          "fov": 34,
+          "transition_sec": 1.1
+        },
+        "visual_state": {
+          "xray_opacity": 0.65,
+          "cutaway_plane": "none",
+          "rpm_scale": 0.65,
+          "flow_active": true,
+          "fault_mode": null,
+          "highlight_components": [
+            "GJ_DISCH"
+          ],
+          "is_estimated_visual": true
+        },
+        "badges": [
+          "ILUSTRASI",
+          "GERAK LAMBAT"
+        ],
+        "callouts": [
+          {
+            "node_id": "GJ_DISCH",
+            "label": "Flensa tekan",
+            "anchor_xyz": [
+              0.09,
+              0.61,
+              0
+            ],
+            "accent_hex": "#D6EFE7"
+          }
+        ],
+        "hud_card": {
+          "bullets": []
+        },
+        "viewer_binding": {
+          "focus_ids": [
+            "GJ_DISCH"
+          ],
+          "route_id": "hydraulic",
+          "cut_axis": "z",
+          "cut_scope": "machine",
+          "phase_start": 8,
+          "phase_end": null,
+          "fault_annotation_only": false
+        },
+        "lesson": {
+          "chapter": 0,
+          "mode": "trace",
+          "observation": "Ikuti proses dan jalur yang disorot pada model; gunakan X-ray atau Dekatkan bila perlu.",
+          "reveal_front_shroud": false,
+          "visible_routes": [
+            "hydraulic"
+          ],
+          "route": {
+            "from": "Flensa isap DN100",
+            "to": "Flensa tekan DN80",
+            "stroke": null,
+            "status": "DOCUMENTED"
+          }
+        }
+      }
+    ]
+  },
+  "tanabe-h74": {
+    "schema_version": "1.0.0",
+    "tour_id": "tanabe-h74-r12-system-flow",
+    "machine": {
+      "machine_id": "tanabe-h74",
+      "brand": "Tanabe",
+      "model": "H-74",
+      "revision": "r12",
+      "variant": "G2-8673 · motor 225S · kompresi dua tahap"
+    },
+    "title": "Tur alur sistem Tanabe H-74",
+    "language": "id",
+    "target_duration_sec": 120,
+    "media_palette": {
+      "compressed_air": "#9C3657",
+      "fresh_water": "#1E88E5",
+      "lube_oil": "#FB8C00"
+    },
+    "notes": [
+      "Skenario demonstrasi edukatif; tidak menetapkan angka kerja OEM. Semua rute yang berlaku mengikuti clock yang sama."
+    ],
+    "chapters": [
+      {
+        "id": "bab-1",
+        "title": "Alur sistem",
+        "first": 0,
+        "count": 9
+      }
+    ],
+    "steps": [
+      {
+        "step_id": "system-01",
+        "beat_type": "overview_hook",
+        "duration_sec": 12,
+        "headline": "START tanpa beban",
+        "subtitle": "Motor memutar crankshaft; pelumasan dan cooling water bekerja. Fase unloading disingkat untuk demonstrasi.",
+        "camera": {
+          "position": [
+            -0.32,
+            0.22,
+            1.2
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ],
+          "fov": 34,
+          "transition_sec": 1.1
+        },
+        "visual_state": {
+          "xray_opacity": 0.65,
+          "cutaway_plane": "none",
+          "rpm_scale": 0.65,
+          "flow_active": true,
+          "fault_mode": null,
+          "highlight_components": [
+            "TH74-UNLOADER"
+          ],
+          "is_estimated_visual": true
+        },
+        "badges": [
+          "ILUSTRASI",
+          "GERAK LAMBAT"
+        ],
+        "callouts": [
+          {
+            "node_id": "TH74-UNLOADER",
+            "label": "Solenoid unloader dan sambungan d…",
+            "anchor_xyz": [
+              -0.6545,
+              0.1946,
+              -0.37
+            ],
+            "accent_hex": "#D6EFE7"
+          },
+          {
+            "node_id": "TH74-DRAIN",
+            "label": "Pipa kondensat dan trap",
+            "anchor_xyz": [
+              -0.4475,
+              0.24925,
+              0.061
+            ],
+            "accent_hex": "#D6EFE7"
+          }
+        ],
+        "hud_card": {
+          "bullets": []
+        },
+        "viewer_binding": {
+          "focus_ids": [
+            "TH74-UNLOADER"
+          ],
+          "route_id": null,
+          "cut_axis": "z",
+          "cut_scope": "machine",
+          "phase_start": 0,
+          "phase_end": 2,
+          "fault_annotation_only": false
+        },
+        "lesson": {
+          "chapter": 0,
+          "mode": "run",
+          "observation": "Ikuti proses dan jalur yang disorot pada model; gunakan X-ray atau Dekatkan bila perlu.",
+          "reveal_front_shroud": false,
+          "visible_routes": [],
+          "route": null
+        }
+      },
+      {
+        "step_id": "system-02",
+        "beat_type": "flow_trace",
+        "duration_sec": 12,
+        "headline": "LO: pelumasan crankcase",
+        "subtitle": "Sirkulasi LO memberi pelumasan pada mekanisme yang bergerak; lintasan internal merupakan skema edukatif.",
+        "camera": {
+          "position": [
+            -0.32,
+            0.22,
+            1.2
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ],
+          "fov": 34,
+          "transition_sec": 1.1
+        },
+        "visual_state": {
+          "xray_opacity": 0.65,
+          "cutaway_plane": "none",
+          "rpm_scale": 0.65,
+          "flow_active": true,
+          "fault_mode": null,
+          "highlight_components": [
+            "TH74-CRANK"
+          ],
+          "is_estimated_visual": true
+        },
+        "badges": [
+          "ILUSTRASI",
+          "GERAK LAMBAT"
+        ],
+        "callouts": [
+          {
+            "node_id": "TH74-CRANK",
+            "label": "Poros engkol dan pena engkol",
+            "anchor_xyz": [
+              -0.197,
+              0.432,
+              0
+            ],
+            "accent_hex": "#D6EFE7"
+          },
+          {
+            "node_id": "TH74-OIL",
+            "label": "Pompa, saringan dan gelas duga oli",
+            "anchor_xyz": [
+              -0.5155,
+              0.3435,
+              0
+            ],
+            "accent_hex": "#D6EFE7"
+          }
+        ],
+        "hud_card": {
+          "bullets": []
+        },
+        "viewer_binding": {
+          "focus_ids": [
+            "TH74-CRANK"
+          ],
+          "route_id": "lub",
+          "cut_axis": "z",
+          "cut_scope": "machine",
+          "phase_start": 0,
+          "phase_end": 2,
+          "fault_annotation_only": false
+        },
+        "lesson": {
+          "chapter": 0,
+          "mode": "trace",
+          "observation": "Ikuti proses dan jalur yang disorot pada model; gunakan X-ray atau Dekatkan bila perlu.",
+          "reveal_front_shroud": false,
+          "visible_routes": [
+            "lub"
+          ],
+          "route": {
+            "from": "Sump dan saringan",
+            "to": "Jurnal poros engkol",
+            "stroke": null,
+            "status": "INFERRED"
+          }
+        }
+      },
+      {
+        "step_id": "system-03",
+        "beat_type": "flow_trace",
+        "duration_sec": 12,
+        "headline": "Cooling water: sirkulasi pendingin",
+        "subtitle": "Air pendingin melewati jaket dan cooler. Warna jalur menunjukkan media, garis termal menunjukkan perubahan suhu relatif.",
+        "camera": {
+          "position": [
+            -0.32,
+            0.22,
+            1.2
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ],
+          "fov": 34,
+          "transition_sec": 1.1
+        },
+        "visual_state": {
+          "xray_opacity": 0.65,
+          "cutaway_plane": "none",
+          "rpm_scale": 0.65,
+          "flow_active": true,
+          "fault_mode": null,
+          "highlight_components": [
+            "TH74-WATER-PUMP"
+          ],
+          "is_estimated_visual": true
+        },
+        "badges": [
+          "ILUSTRASI",
+          "GERAK LAMBAT"
+        ],
+        "callouts": [
+          {
+            "node_id": "TH74-WATER-PUMP",
+            "label": "Pompa air pendingin",
+            "anchor_xyz": [
+              -0.59726,
+              0.511168,
+              0
+            ],
+            "accent_hex": "#D6EFE7"
+          },
+          {
+            "node_id": "TH74-WATER-OUT",
+            "label": "Pipa keluar air dan water checker",
+            "anchor_xyz": [
+              -0.181725,
+              1.06375,
+              -0.1325
+            ],
+            "accent_hex": "#D6EFE7"
+          }
+        ],
+        "hud_card": {
+          "bullets": []
+        },
+        "viewer_binding": {
+          "focus_ids": [
+            "TH74-WATER-PUMP"
+          ],
+          "route_id": "cw",
+          "cut_axis": "z",
+          "cut_scope": "machine",
+          "phase_start": 0,
+          "phase_end": 2,
+          "fault_annotation_only": false
+        },
+        "lesson": {
+          "chapter": 0,
+          "mode": "trace",
+          "observation": "Ikuti proses dan jalur yang disorot pada model; gunakan X-ray atau Dekatkan bila perlu.",
+          "reveal_front_shroud": false,
+          "visible_routes": [
+            "cw"
+          ],
+          "route": {
+            "from": "Pompa air",
+            "to": "Keluaran jaket kepala",
+            "stroke": null,
+            "status": "DOCUMENTED"
+          }
+        }
+      },
+      {
+        "step_id": "system-04",
+        "beat_type": "flow_trace",
+        "duration_sec": 12,
+        "headline": "LP: udara masuk saat piston turun",
+        "subtitle": "Udara diisap menuju ruang LP. Gerak piston dan aliran disinkronkan dengan fase mekanisme.",
+        "camera": {
+          "position": [
+            -0.32,
+            0.22,
+            1.2
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ],
+          "fov": 34,
+          "transition_sec": 1.1
+        },
+        "visual_state": {
+          "xray_opacity": 0.65,
+          "cutaway_plane": "none",
+          "rpm_scale": 0.65,
+          "flow_active": true,
+          "fault_mode": null,
+          "highlight_components": [
+            "TH74-PISTON"
+          ],
+          "is_estimated_visual": true
+        },
+        "badges": [
+          "ILUSTRASI",
+          "GERAK LAMBAT"
+        ],
+        "callouts": [
+          {
+            "node_id": "TH74-PISTON",
+            "label": "Piston bertingkat",
+            "anchor_xyz": [
+              -0.325,
+              0.7535,
+              0
+            ],
+            "accent_hex": "#D6EFE7"
+          },
+          {
+            "node_id": "TH74-LP-VALVE",
+            "label": "Katup LP",
+            "anchor_xyz": [
+              -0.325,
+              0.904,
+              0
+            ],
+            "accent_hex": "#D6EFE7"
+          },
+          {
+            "node_id": "TH74-ROD",
+            "label": "Batang penghubung",
+            "anchor_xyz": [
+              -0.325,
+              0.618,
+              0
+            ],
+            "accent_hex": "#D6EFE7"
+          }
+        ],
+        "hud_card": {
+          "bullets": []
+        },
+        "viewer_binding": {
+          "focus_ids": [
+            "TH74-PISTON"
+          ],
+          "route_id": "lp-intake",
+          "cut_axis": "z",
+          "cut_scope": "machine",
+          "phase_start": 4,
+          "phase_end": null,
+          "fault_annotation_only": false
+        },
+        "lesson": {
+          "chapter": 0,
+          "mode": "trace",
+          "observation": "Ikuti proses dan jalur yang disorot pada model; gunakan X-ray atau Dekatkan bila perlu.",
+          "reveal_front_shroud": false,
+          "visible_routes": [
+            "lp-intake"
+          ],
+          "route": {
+            "from": "Filter isap",
+            "to": "Ruang LP",
+            "stroke": "down",
+            "status": "DOCUMENTED"
+          }
+        }
+      },
+      {
+        "step_id": "system-05",
+        "beat_type": "flow_trace",
+        "duration_sec": 15,
+        "headline": "LP: kompresi saat piston naik",
+        "subtitle": "Volume ruang LP mengecil. Udara terkompresi menuju intercooler; kenaikan suhu bersifat ilustratif.",
+        "camera": {
+          "position": [
+            -0.32,
+            0.22,
+            1.2
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ],
+          "fov": 34,
+          "transition_sec": 1.1
+        },
+        "visual_state": {
+          "xray_opacity": 0.65,
+          "cutaway_plane": "none",
+          "rpm_scale": 0.65,
+          "flow_active": true,
+          "fault_mode": null,
+          "highlight_components": [
+            "TH74-PISTON"
+          ],
+          "is_estimated_visual": true
+        },
+        "badges": [
+          "ILUSTRASI",
+          "GERAK LAMBAT"
+        ],
+        "callouts": [
+          {
+            "node_id": "TH74-PISTON",
+            "label": "Piston bertingkat",
+            "anchor_xyz": [
+              -0.325,
+              0.7535,
+              0
+            ],
+            "accent_hex": "#D6EFE7"
+          },
+          {
+            "node_id": "TH74-ROD",
+            "label": "Batang penghubung",
+            "anchor_xyz": [
+              -0.325,
+              0.618,
+              0
+            ],
+            "accent_hex": "#D6EFE7"
+          }
+        ],
+        "hud_card": {
+          "bullets": []
+        },
+        "viewer_binding": {
+          "focus_ids": [
+            "TH74-PISTON"
+          ],
+          "route_id": "lp-cool",
+          "cut_axis": "z",
+          "cut_scope": "machine",
+          "phase_start": 5.5,
+          "phase_end": null,
+          "fault_annotation_only": false
+        },
+        "lesson": {
+          "chapter": 0,
+          "mode": "trace",
+          "observation": "Ikuti proses dan jalur yang disorot pada model; gunakan X-ray atau Dekatkan bila perlu.",
+          "reveal_front_shroud": false,
+          "visible_routes": [
+            "lp-cool"
+          ],
+          "route": {
+            "from": "Ruang LP",
+            "to": "Pemisah antar-tahap",
+            "stroke": "up",
+            "status": "DOCUMENTED"
+          }
+        }
+      },
+      {
+        "step_id": "system-06",
+        "beat_type": "xray_reveal",
+        "duration_sec": 15,
+        "headline": "Intercooler: buang panas antartingkat",
+        "subtitle": "Udara dari LP didinginkan sebelum menuju HP. Air pendingin menerima panas; kondensat dipisahkan sesuai sistem.",
+        "camera": {
+          "position": [
+            -0.32,
+            0.22,
+            1.2
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ],
+          "fov": 34,
+          "transition_sec": 1.1
+        },
+        "visual_state": {
+          "xray_opacity": 0.65,
+          "cutaway_plane": "none",
+          "rpm_scale": 0.65,
+          "flow_active": true,
+          "fault_mode": null,
+          "highlight_components": [
+            "TH74-COOL-LP"
+          ],
+          "is_estimated_visual": true
+        },
+        "badges": [
+          "ILUSTRASI",
+          "GERAK LAMBAT"
+        ],
+        "callouts": [
+          {
+            "node_id": "TH74-COOL-LP",
+            "label": "Intercooler",
+            "anchor_xyz": [
+              -0.325,
+              0.637,
+              0.226602
+            ],
+            "accent_hex": "#D6EFE7"
+          }
+        ],
+        "hud_card": {
+          "bullets": []
+        },
+        "viewer_binding": {
+          "focus_ids": [
+            "TH74-COOL-LP"
+          ],
+          "route_id": "lp-cool",
+          "cut_axis": "z",
+          "cut_scope": "machine",
+          "phase_start": 6,
+          "phase_end": null,
+          "fault_annotation_only": false
+        },
+        "lesson": {
+          "chapter": 0,
+          "mode": "cut",
+          "observation": "Ikuti proses dan jalur yang disorot pada model; gunakan X-ray atau Dekatkan bila perlu.",
+          "reveal_front_shroud": false,
+          "visible_routes": [
+            "lp-cool"
+          ],
+          "route": {
+            "from": "Ruang LP",
+            "to": "Pemisah antar-tahap",
+            "stroke": "up",
+            "status": "DOCUMENTED"
+          }
+        }
+      },
+      {
+        "step_id": "system-07",
+        "beat_type": "flow_trace",
+        "duration_sec": 15,
+        "headline": "HP: kompresi tahap kedua",
+        "subtitle": "Ruang HP anular mengecil saat piston turun. Katup dan rute yang tervalidasi hanya pada tingkat yang sudah dimodelkan.",
+        "camera": {
+          "position": [
+            -0.32,
+            0.22,
+            1.2
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ],
+          "fov": 34,
+          "transition_sec": 1.1
+        },
+        "visual_state": {
+          "xray_opacity": 0.65,
+          "cutaway_plane": "none",
+          "rpm_scale": 0.65,
+          "flow_active": true,
+          "fault_mode": null,
+          "highlight_components": [
+            "TH74-PISTON"
+          ],
+          "is_estimated_visual": true
+        },
+        "badges": [
+          "ILUSTRASI",
+          "GERAK LAMBAT"
+        ],
+        "callouts": [
+          {
+            "node_id": "TH74-PISTON",
+            "label": "Piston bertingkat",
+            "anchor_xyz": [
+              -0.325,
+              0.7535,
+              0
+            ],
+            "accent_hex": "#D6EFE7"
+          },
+          {
+            "node_id": "TH74-CARTRIDGE-HP",
+            "label": "Katup tekan HP",
+            "anchor_xyz": [
+              -0.325,
+              0.764,
+              -0.2035
+            ],
+            "accent_hex": "#D6EFE7"
+          },
+          {
+            "node_id": "TH74-ROD",
+            "label": "Batang penghubung",
+            "anchor_xyz": [
+              -0.325,
+              0.618,
+              0
+            ],
+            "accent_hex": "#D6EFE7"
+          }
+        ],
+        "hud_card": {
+          "bullets": []
+        },
+        "viewer_binding": {
+          "focus_ids": [
+            "TH74-PISTON"
+          ],
+          "route_id": "hp-hot",
+          "cut_axis": "z",
+          "cut_scope": "machine",
+          "phase_start": 7,
+          "phase_end": null,
+          "fault_annotation_only": false
+        },
+        "lesson": {
+          "chapter": 0,
+          "mode": "trace",
+          "observation": "Ikuti proses dan jalur yang disorot pada model; gunakan X-ray atau Dekatkan bila perlu.",
+          "reveal_front_shroud": false,
+          "visible_routes": [
+            "hp-hot"
+          ],
+          "route": {
+            "from": "Ruang anular HP",
+            "to": "Sisi masuk aftercooler",
+            "stroke": "down",
+            "status": "DOCUMENTED"
+          }
+        }
+      },
+      {
+        "step_id": "system-08",
+        "beat_type": "xray_reveal",
+        "duration_sec": 15,
+        "headline": "Aftercooler: pendinginan udara tekan",
+        "subtitle": "Udara keluar HP menuju aftercooler. Perubahan suhu relatif tidak menunjukkan temperatur kerja terukur.",
+        "camera": {
+          "position": [
+            -0.32,
+            0.22,
+            1.2
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ],
+          "fov": 34,
+          "transition_sec": 1.1
+        },
+        "visual_state": {
+          "xray_opacity": 0.65,
+          "cutaway_plane": "none",
+          "rpm_scale": 0.65,
+          "flow_active": true,
+          "fault_mode": null,
+          "highlight_components": [
+            "TH74-COOL-HP"
+          ],
+          "is_estimated_visual": true
+        },
+        "badges": [
+          "ILUSTRASI",
+          "GERAK LAMBAT"
+        ],
+        "callouts": [
+          {
+            "node_id": "TH74-COOL-HP",
+            "label": "Aftercooler",
+            "anchor_xyz": [
+              -0.325,
+              0.637,
+              -0.226602
+            ],
+            "accent_hex": "#D6EFE7"
+          },
+          {
+            "node_id": "TH74-AIR-OUT",
+            "label": "Pipa keluar udara dan check valve",
+            "anchor_xyz": [
+              -0.193975,
+              0.9315,
+              -0.34
+            ],
+            "accent_hex": "#D6EFE7"
+          }
+        ],
+        "hud_card": {
+          "bullets": []
+        },
+        "viewer_binding": {
+          "focus_ids": [
+            "TH74-COOL-HP"
+          ],
+          "route_id": "after",
+          "cut_axis": "z",
+          "cut_scope": "machine",
+          "phase_start": 8,
+          "phase_end": null,
+          "fault_annotation_only": false
+        },
+        "lesson": {
+          "chapter": 0,
+          "mode": "cut",
+          "observation": "Ikuti proses dan jalur yang disorot pada model; gunakan X-ray atau Dekatkan bila perlu.",
+          "reveal_front_shroud": false,
+          "visible_routes": [
+            "after"
+          ],
+          "route": {
+            "from": "Sisi udara aftercooler",
+            "to": "Flensa udara keluar",
+            "stroke": null,
+            "status": "DOCUMENTED"
+          }
+        }
+      },
+      {
+        "step_id": "system-09",
+        "beat_type": "takeaway_summary",
+        "duration_sec": 12,
+        "headline": "Discharge: udara tekan menuju air bottle",
+        "subtitle": "Udara melewati check valve menuju batas sistem. Manometer LP, HP, LO, dan CW bergerak mengikuti skenario demonstrasi.",
+        "camera": {
+          "position": [
+            -0.32,
+            0.22,
+            1.2
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ],
+          "fov": 34,
+          "transition_sec": 1.1
+        },
+        "visual_state": {
+          "xray_opacity": 0.65,
+          "cutaway_plane": "none",
+          "rpm_scale": 0.65,
+          "flow_active": true,
+          "fault_mode": null,
+          "highlight_components": [
+            "TH74-AIR-OUT"
+          ],
+          "is_estimated_visual": true
+        },
+        "badges": [
+          "ILUSTRASI",
+          "GERAK LAMBAT"
+        ],
+        "callouts": [
+          {
+            "node_id": "TH74-AIR-OUT",
+            "label": "Pipa keluar udara dan check valve",
+            "anchor_xyz": [
+              -0.193975,
+              0.9315,
+              -0.34
+            ],
+            "accent_hex": "#D6EFE7"
+          },
+          {
+            "node_id": "TH74-COOL-HP",
+            "label": "Aftercooler",
+            "anchor_xyz": [
+              -0.325,
+              0.637,
+              -0.226602
+            ],
+            "accent_hex": "#D6EFE7"
+          }
+        ],
+        "hud_card": {
+          "bullets": []
+        },
+        "viewer_binding": {
+          "focus_ids": [
+            "TH74-AIR-OUT"
+          ],
+          "route_id": "after",
+          "cut_axis": "z",
+          "cut_scope": "machine",
+          "phase_start": 8,
+          "phase_end": null,
+          "fault_annotation_only": false
+        },
+        "lesson": {
+          "chapter": 0,
+          "mode": "trace",
+          "observation": "Ikuti proses dan jalur yang disorot pada model; gunakan X-ray atau Dekatkan bila perlu.",
+          "reveal_front_shroud": false,
+          "visible_routes": [
+            "after"
+          ],
+          "route": {
+            "from": "Sisi udara aftercooler",
+            "to": "Flensa udara keluar",
+            "stroke": null,
+            "status": "DOCUMENTED"
+          }
+        }
+      }
+    ]
+  },
+  "alfa-laval-mab206s": {
+    "schema_version": "1.0.0",
+    "tour_id": "alfa-laval-mab206s-r12-system-flow",
+    "machine": {
+      "machine_id": "alfa-laval-mab206s",
+      "brand": "Alfa Laval",
+      "model": "MAB 206S-24",
+      "revision": "r12",
+      "variant": "881240-22-15/1 · solids-retaining · dengan pompa umpan"
+    },
+    "title": "Tur alur sistem Alfa Laval MAB 206S-24",
+    "language": "id",
+    "target_duration_sec": 124,
+    "media_palette": {
+      "fresh_water": "#1E88E5",
+      "lube_oil": "#FB8C00"
+    },
+    "notes": [
+      "Skenario demonstrasi edukatif; tidak menetapkan angka kerja OEM. Semua rute yang berlaku mengikuti clock yang sama."
+    ],
+    "chapters": [
+      {
+        "id": "bab-1",
+        "title": "Alur sistem",
+        "first": 0,
+        "count": 9
+      }
+    ],
+    "steps": [
+      {
+        "step_id": "system-01",
+        "beat_type": "overview_hook",
+        "duration_sec": 14,
+        "headline": "START: worm wheel dan LO splash",
+        "subtitle": "Worm wheel berputar di dalam oil bath. Percikan LO menuju bearing; lintasan percik adalah ilustrasi berdasarkan prinsip pelumasan.",
+        "camera": {
+          "position": [
+            0.7,
+            0.22,
+            1.2
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ],
+          "fov": 34,
+          "transition_sec": 1.1
+        },
+        "visual_state": {
+          "xray_opacity": 0.65,
+          "cutaway_plane": "half_z",
+          "rpm_scale": 0.65,
+          "flow_active": true,
+          "fault_mode": null,
+          "highlight_components": [
+            "gearcase"
+          ],
+          "is_estimated_visual": true
+        },
+        "badges": [
+          "ILUSTRASI",
+          "GERAK LAMBAT"
+        ],
+        "callouts": [
+          {
+            "node_id": "gearcase",
+            "label": "Rumah penggerak dan bak oli",
+            "anchor_xyz": [
+              -0.0315,
+              0.278,
+              0.0635
+            ],
+            "accent_hex": "#D6EFE7"
+          },
+          {
+            "node_id": "wheel",
+            "label": "Worm wheel pada poros horizontal",
+            "anchor_xyz": [
+              0.0009,
+              0.300001,
+              0.15
+            ],
+            "accent_hex": "#D6EFE7"
+          },
+          {
+            "node_id": "spindle",
+            "label": "Spindel bowl dan worm",
+            "anchor_xyz": [
+              0,
+              0.4215,
+              0
+            ],
+            "accent_hex": "#D6EFE7"
+          }
+        ],
+        "hud_card": {
+          "bullets": []
+        },
+        "viewer_binding": {
+          "focus_ids": [
+            "gearcase"
+          ],
+          "route_id": "splash",
+          "cut_axis": "z",
+          "cut_scope": "machine",
+          "phase_start": 3,
+          "phase_end": null,
+          "fault_annotation_only": false
+        },
+        "lesson": {
+          "chapter": 0,
+          "mode": "cut",
+          "observation": "Ikuti proses dan jalur yang disorot pada model; gunakan X-ray atau Dekatkan bila perlu.",
+          "reveal_front_shroud": false,
+          "visible_routes": [
+            "splash"
+          ],
+          "route": {
+            "from": "Bak oli · worm wheel",
+            "to": "Bantalan spindel",
+            "stroke": null,
+            "status": "INFERRED"
+          }
+        }
+      },
+      {
+        "step_id": "system-02",
+        "beat_type": "flow_trace",
+        "duration_sec": 14,
+        "headline": "Feed pump: suction ke sisi tekan",
+        "subtitle": "Pompa gear menarik minyak dari 201.1 dan mendorong ke 201.2. Pemanas merupakan sistem di luar batas model.",
+        "camera": {
+          "position": [
+            0.7,
+            0.22,
+            1.2
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ],
+          "fov": 34,
+          "transition_sec": 1.1
+        },
+        "visual_state": {
+          "xray_opacity": 0.65,
+          "cutaway_plane": "none",
+          "rpm_scale": 0.65,
+          "flow_active": true,
+          "fault_mode": null,
+          "highlight_components": [
+            "pump_suction"
+          ],
+          "is_estimated_visual": true
+        },
+        "badges": [
+          "ILUSTRASI",
+          "GERAK LAMBAT"
+        ],
+        "callouts": [
+          {
+            "node_id": "pump_suction",
+            "label": "Pipa isap pompa 201.1",
+            "anchor_xyz": [
+              0.319,
+              0.179,
+              0.15
+            ],
+            "accent_hex": "#D6EFE7"
+          }
+        ],
+        "hud_card": {
+          "bullets": []
+        },
+        "viewer_binding": {
+          "focus_ids": [
+            "pump_suction"
+          ],
+          "route_id": "recirc",
+          "cut_axis": "z",
+          "cut_scope": "machine",
+          "phase_start": 3,
+          "phase_end": null,
+          "fault_annotation_only": false
+        },
+        "lesson": {
+          "chapter": 0,
+          "mode": "trace",
+          "observation": "Ikuti proses dan jalur yang disorot pada model; gunakan X-ray atau Dekatkan bila perlu.",
+          "reveal_front_shroud": false,
+          "visible_routes": [
+            "recirc"
+          ],
+          "route": {
+            "from": "201.1 · isap pompa",
+            "to": "201.2 · ke pemanas eksternal",
+            "stroke": null,
+            "status": "DOCUMENTED"
+          }
+        }
+      },
+      {
+        "step_id": "system-03",
+        "beat_type": "flow_trace",
+        "duration_sec": 12,
+        "headline": "Sirkulasi menuju heater eksternal",
+        "subtitle": "Minyak proses disirkulasikan melalui heater eksternal; suhu kerja aktual tidak disimulasikan.",
+        "camera": {
+          "position": [
+            0.7,
+            0.22,
+            1.2
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ],
+          "fov": 34,
+          "transition_sec": 1.1
+        },
+        "visual_state": {
+          "xray_opacity": 0.65,
+          "cutaway_plane": "none",
+          "rpm_scale": 0.65,
+          "flow_active": true,
+          "fault_mode": null,
+          "highlight_components": [
+            "pump_pressure",
+            "fed201"
+          ],
+          "is_estimated_visual": true
+        },
+        "badges": [
+          "ILUSTRASI",
+          "GERAK LAMBAT"
+        ],
+        "callouts": [
+          {
+            "node_id": "pump_pressure",
+            "label": "Sisi tekan pompa 201.2",
+            "anchor_xyz": [
+              0.2405,
+              0.4345,
+              0.15
+            ],
+            "accent_hex": "#D6EFE7"
+          },
+          {
+            "node_id": "fed201",
+            "label": "Masukan dari pemanas 201.3",
+            "anchor_xyz": [
+              -0.224309,
+              0.73675,
+              -0.070004
+            ],
+            "accent_hex": "#D6EFE7"
+          }
+        ],
+        "hud_card": {
+          "bullets": []
+        },
+        "viewer_binding": {
+          "focus_ids": [
+            "pump_pressure",
+            "fed201"
+          ],
+          "route_id": "recirc",
+          "cut_axis": "z",
+          "cut_scope": "machine",
+          "phase_start": 3,
+          "phase_end": null,
+          "fault_annotation_only": false
+        },
+        "lesson": {
+          "chapter": 0,
+          "mode": "trace",
+          "observation": "Ikuti proses dan jalur yang disorot pada model; gunakan X-ray atau Dekatkan bila perlu.",
+          "reveal_front_shroud": false,
+          "visible_routes": [
+            "recirc"
+          ],
+          "route": {
+            "from": "201.1 · isap pompa",
+            "to": "201.2 · ke pemanas eksternal",
+            "stroke": null,
+            "status": "DOCUMENTED"
+          }
+        }
+      },
+      {
+        "step_id": "system-04",
+        "beat_type": "flow_trace",
+        "duration_sec": 14,
+        "headline": "Sealing water: bentuk water seal",
+        "subtitle": "Sealing water masuk melalui 206 sebelum feed oil. Fase pengisian ditampilkan pada jendela waktu demonstrasi.",
+        "camera": {
+          "position": [
+            0.7,
+            0.22,
+            1.2
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ],
+          "fov": 34,
+          "transition_sec": 1.1
+        },
+        "visual_state": {
+          "xray_opacity": 0.65,
+          "cutaway_plane": "none",
+          "rpm_scale": 0.65,
+          "flow_active": true,
+          "fault_mode": null,
+          "highlight_components": [
+            "seal206"
+          ],
+          "is_estimated_visual": true
+        },
+        "badges": [
+          "ILUSTRASI",
+          "GERAK LAMBAT"
+        ],
+        "callouts": [
+          {
+            "node_id": "seal206",
+            "label": "Air perapat 206 dan needle valve",
+            "anchor_xyz": [
+              -0.192459,
+              0.8565,
+              0.045221
+            ],
+            "accent_hex": "#D6EFE7"
+          },
+          {
+            "node_id": "inlet_head",
+            "label": "Kepala inlet–outlet",
+            "anchor_xyz": [
+              0,
+              0.9625,
+              0
+            ],
+            "accent_hex": "#D6EFE7"
+          }
+        ],
+        "hud_card": {
+          "bullets": []
+        },
+        "viewer_binding": {
+          "focus_ids": [
+            "seal206"
+          ],
+          "route_id": "seal",
+          "cut_axis": "z",
+          "cut_scope": "machine",
+          "phase_start": 4,
+          "phase_end": 7,
+          "fault_annotation_only": false
+        },
+        "lesson": {
+          "chapter": 0,
+          "mode": "trace",
+          "observation": "Ikuti proses dan jalur yang disorot pada model; gunakan X-ray atau Dekatkan bila perlu.",
+          "reveal_front_shroud": false,
+          "visible_routes": [
+            "seal"
+          ],
+          "route": {
+            "from": "206 · water seal",
+            "to": "Ruang berat bowl",
+            "stroke": null,
+            "status": "DOCUMENTED"
+          }
+        }
+      },
+      {
+        "step_id": "system-05",
+        "beat_type": "flow_trace",
+        "duration_sec": 10,
+        "headline": "Overflow: water seal mencapai outlet",
+        "subtitle": "Air mencapai jalur 221. Tidak semua rute aktif bersamaan karena mengikuti urutan proses purifier.",
+        "camera": {
+          "position": [
+            0.7,
+            0.22,
+            1.2
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ],
+          "fov": 34,
+          "transition_sec": 1.1
+        },
+        "visual_state": {
+          "xray_opacity": 0.65,
+          "cutaway_plane": "none",
+          "rpm_scale": 0.65,
+          "flow_active": true,
+          "fault_mode": null,
+          "highlight_components": [
+            "water221"
+          ],
+          "is_estimated_visual": true
+        },
+        "badges": [
+          "ILUSTRASI",
+          "GERAK LAMBAT"
+        ],
+        "callouts": [
+          {
+            "node_id": "water221",
+            "label": "Keluaran air 221",
+            "anchor_xyz": [
+              0.209829,
+              0.583892,
+              -0.1355
+            ],
+            "accent_hex": "#D6EFE7"
+          },
+          {
+            "node_id": "gravity_disc",
+            "label": "Gravity disc",
+            "anchor_xyz": [
+              0,
+              0.836,
+              0
+            ],
+            "accent_hex": "#D6EFE7"
+          },
+          {
+            "node_id": "bowl_body",
+            "label": "Bowl body",
+            "anchor_xyz": [
+              0,
+              0.66,
+              0
+            ],
+            "accent_hex": "#D6EFE7"
+          }
+        ],
+        "hud_card": {
+          "bullets": []
+        },
+        "viewer_binding": {
+          "focus_ids": [
+            "water221"
+          ],
+          "route_id": "seal-out",
+          "cut_axis": "z",
+          "cut_scope": "machine",
+          "phase_start": 6,
+          "phase_end": 7,
+          "fault_annotation_only": false
+        },
+        "lesson": {
+          "chapter": 0,
+          "mode": "trace",
+          "observation": "Ikuti proses dan jalur yang disorot pada model; gunakan X-ray atau Dekatkan bila perlu.",
+          "reveal_front_shroud": false,
+          "visible_routes": [
+            "seal-out"
+          ],
+          "route": {
+            "from": "Ruang berat bowl",
+            "to": "221 · keluaran air",
+            "stroke": null,
+            "status": "DOCUMENTED"
+          }
+        }
+      },
+      {
+        "step_id": "system-06",
+        "beat_type": "flow_trace",
+        "duration_sec": 14,
+        "headline": "Feed oil: umpan menuju distributor",
+        "subtitle": "Minyak hangat masuk melalui 201.3, menuju distributor dan disc stack. Jenis minyak adalah skenario LO, bukan konfirmasi instalasi kapal.",
+        "camera": {
+          "position": [
+            0.7,
+            0.22,
+            1.2
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ],
+          "fov": 34,
+          "transition_sec": 1.1
+        },
+        "visual_state": {
+          "xray_opacity": 0.65,
+          "cutaway_plane": "none",
+          "rpm_scale": 0.65,
+          "flow_active": true,
+          "fault_mode": null,
+          "highlight_components": [
+            "fed201"
+          ],
+          "is_estimated_visual": true
+        },
+        "badges": [
+          "ILUSTRASI",
+          "GERAK LAMBAT"
+        ],
+        "callouts": [
+          {
+            "node_id": "fed201",
+            "label": "Masukan dari pemanas 201.3",
+            "anchor_xyz": [
+              -0.224309,
+              0.73675,
+              -0.070004
+            ],
+            "accent_hex": "#D6EFE7"
+          },
+          {
+            "node_id": "inlet_head",
+            "label": "Kepala inlet–outlet",
+            "anchor_xyz": [
+              0,
+              0.9625,
+              0
+            ],
+            "accent_hex": "#D6EFE7"
+          },
+          {
+            "node_id": "inlet_tube",
+            "label": "Pipa umpan pusat",
+            "anchor_xyz": [
+              0,
+              0.8195,
+              0
+            ],
+            "accent_hex": "#D6EFE7"
+          }
+        ],
+        "hud_card": {
+          "bullets": []
+        },
+        "viewer_binding": {
+          "focus_ids": [
+            "fed201"
+          ],
+          "route_id": "feed",
+          "cut_axis": "z",
+          "cut_scope": "machine",
+          "phase_start": 7,
+          "phase_end": null,
+          "fault_annotation_only": false
+        },
+        "lesson": {
+          "chapter": 0,
+          "mode": "trace",
+          "observation": "Ikuti proses dan jalur yang disorot pada model; gunakan X-ray atau Dekatkan bila perlu.",
+          "reveal_front_shroud": false,
+          "visible_routes": [
+            "feed"
+          ],
+          "route": {
+            "from": "201.3 · dari pemanas eksternal",
+            "to": "Distributor dan disc stack",
+            "stroke": null,
+            "status": "DOCUMENTED"
+          }
+        }
+      },
+      {
+        "step_id": "system-07",
+        "beat_type": "flow_trace",
+        "duration_sec": 16,
+        "headline": "Pemisahan: clean oil menuju sumbu",
+        "subtitle": "Fase minyak yang lebih ringan bergerak ke radius lebih kecil, menuju paring disc. Jalur merupakan visualisasi edukatif.",
+        "camera": {
+          "position": [
+            0.7,
+            0.22,
+            1.2
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ],
+          "fov": 34,
+          "transition_sec": 1.1
+        },
+        "visual_state": {
+          "xray_opacity": 0.65,
+          "cutaway_plane": "none",
+          "rpm_scale": 0.65,
+          "flow_active": true,
+          "fault_mode": null,
+          "highlight_components": [
+            "disc_stack"
+          ],
+          "is_estimated_visual": true
+        },
+        "badges": [
+          "ILUSTRASI",
+          "GERAK LAMBAT"
+        ],
+        "callouts": [
+          {
+            "node_id": "disc_stack",
+            "label": "Disc stack",
+            "anchor_xyz": [
+              0,
+              0.702475,
+              0
+            ],
+            "accent_hex": "#D6EFE7"
+          },
+          {
+            "node_id": "paring",
+            "label": "Paring disc",
+            "anchor_xyz": [
+              0,
+              0.8085,
+              0
+            ],
+            "accent_hex": "#D6EFE7"
+          },
+          {
+            "node_id": "top_disc",
+            "label": "Top disc",
+            "anchor_xyz": [
+              0,
+              0.7695,
+              0
+            ],
+            "accent_hex": "#D6EFE7"
+          }
+        ],
+        "hud_card": {
+          "bullets": []
+        },
+        "viewer_binding": {
+          "focus_ids": [
+            "disc_stack"
+          ],
+          "route_id": "light",
+          "cut_axis": "z",
+          "cut_scope": "machine",
+          "phase_start": 9,
+          "phase_end": null,
+          "fault_annotation_only": false
+        },
+        "lesson": {
+          "chapter": 0,
+          "mode": "trace",
+          "observation": "Ikuti proses dan jalur yang disorot pada model; gunakan X-ray atau Dekatkan bila perlu.",
+          "reveal_front_shroud": false,
+          "visible_routes": [
+            "light",
+            "heavy"
+          ],
+          "route": {
+            "from": "Celah antar-disc · fase ringan",
+            "to": "220 · minyak keluar",
+            "stroke": null,
+            "status": "DOCUMENTED"
+          }
+        }
+      },
+      {
+        "step_id": "system-08",
+        "beat_type": "flow_trace",
+        "duration_sec": 16,
+        "headline": "Pemisahan: water ke keliling bowl",
+        "subtitle": "Fase air yang lebih berat bergerak ke keliling bowl; sludge tertahan di bowl, tidak dibuang otomatis.",
+        "camera": {
+          "position": [
+            0.7,
+            0.22,
+            1.2
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ],
+          "fov": 34,
+          "transition_sec": 1.1
+        },
+        "visual_state": {
+          "xray_opacity": 0.65,
+          "cutaway_plane": "none",
+          "rpm_scale": 0.65,
+          "flow_active": true,
+          "fault_mode": null,
+          "highlight_components": [
+            "disc_stack"
+          ],
+          "is_estimated_visual": true
+        },
+        "badges": [
+          "ILUSTRASI",
+          "GERAK LAMBAT"
+        ],
+        "callouts": [
+          {
+            "node_id": "disc_stack",
+            "label": "Disc stack",
+            "anchor_xyz": [
+              0,
+              0.702475,
+              0
+            ],
+            "accent_hex": "#D6EFE7"
+          },
+          {
+            "node_id": "gravity_disc",
+            "label": "Gravity disc",
+            "anchor_xyz": [
+              0,
+              0.836,
+              0
+            ],
+            "accent_hex": "#D6EFE7"
+          }
+        ],
+        "hud_card": {
+          "bullets": []
+        },
+        "viewer_binding": {
+          "focus_ids": [
+            "disc_stack"
+          ],
+          "route_id": "heavy",
+          "cut_axis": "z",
+          "cut_scope": "machine",
+          "phase_start": 9,
+          "phase_end": null,
+          "fault_annotation_only": false
+        },
+        "lesson": {
+          "chapter": 0,
+          "mode": "trace",
+          "observation": "Ikuti proses dan jalur yang disorot pada model; gunakan X-ray atau Dekatkan bila perlu.",
+          "reveal_front_shroud": false,
+          "visible_routes": [
+            "heavy"
+          ],
+          "route": {
+            "from": "Pinggir bowl · fase berat",
+            "to": "221 · keluaran air",
+            "stroke": null,
+            "status": "DOCUMENTED"
+          }
+        }
+      },
+      {
+        "step_id": "system-09",
+        "beat_type": "takeaway_summary",
+        "duration_sec": 14,
+        "headline": "Outlet: clean oil dan separated water",
+        "subtitle": "Clean oil keluar 220, separated water keluar 221. LO splash tetap berlangsung. Indikasi manometer bersifat relatif.",
+        "camera": {
+          "position": [
+            0.7,
+            0.22,
+            1.2
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ],
+          "fov": 34,
+          "transition_sec": 1.1
+        },
+        "visual_state": {
+          "xray_opacity": 0.65,
+          "cutaway_plane": "none",
+          "rpm_scale": 0.65,
+          "flow_active": true,
+          "fault_mode": null,
+          "highlight_components": [
+            "water221"
+          ],
+          "is_estimated_visual": true
+        },
+        "badges": [
+          "ILUSTRASI",
+          "GERAK LAMBAT"
+        ],
+        "callouts": [
+          {
+            "node_id": "water221",
+            "label": "Keluaran air 221",
+            "anchor_xyz": [
+              0.209829,
+              0.583892,
+              -0.1355
+            ],
+            "accent_hex": "#D6EFE7"
+          },
+          {
+            "node_id": "gravity_disc",
+            "label": "Gravity disc",
+            "anchor_xyz": [
+              0,
+              0.836,
+              0
+            ],
+            "accent_hex": "#D6EFE7"
+          }
+        ],
+        "hud_card": {
+          "bullets": []
+        },
+        "viewer_binding": {
+          "focus_ids": [
+            "water221"
+          ],
+          "route_id": "heavy",
+          "cut_axis": "z",
+          "cut_scope": "machine",
+          "phase_start": 9,
+          "phase_end": null,
+          "fault_annotation_only": false
+        },
+        "lesson": {
+          "chapter": 0,
+          "mode": "trace",
+          "observation": "Ikuti proses dan jalur yang disorot pada model; gunakan X-ray atau Dekatkan bila perlu.",
+          "reveal_front_shroud": false,
+          "visible_routes": [
+            "heavy"
+          ],
+          "route": {
+            "from": "Pinggir bowl · fase berat",
+            "to": "221 · keluaran air",
+            "stroke": null,
+            "status": "DOCUMENTED"
+          }
+        }
+      }
+    ]
+  }
+}

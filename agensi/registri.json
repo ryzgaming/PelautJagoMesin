@@ -15,6 +15,11 @@
       "responsibility": "Compare actual render images with reference and baseline using same camera/phase. Inspect brightness, geometry readability, material separation, shader compilation, section clipping and operation. Test WebGL and fallback separately; desktop and 390×844 emulation; no physical-device performance claim without evidence. Remain independent of producer."
     },
     {
+      "id": "om_qa_functional_operation",
+      "path": ".codex/agents/om_qa_functional_operation.toml",
+      "responsibility": "Independent audit of per-node behavior, actual gauge transforms, panel/clock states, media route and thermal meaning, named assembly, transparency, concise system playback and rendered CPU/GPU evidence. Refuse self-review and unsupported claims."
+    },
+    {
       "id": "om_qa_learning_completeness",
       "path": ".codex/agents/om_qa_learning_completeness.toml",
       "responsibility": "Audit independen kelengkapan mekanisme, bukti OEM, tujuan belajar, perbedaan ilustrasi/fisika, keterbacaan, state entry, transisi dan kuis; kembalikan bukti render dan hash."
@@ -53,6 +58,11 @@
       "id": "om_sp_instrument_pipe_detail",
       "path": ".codex/agents/om_sp_instrument_pipe_detail.toml",
       "responsibility": "Map every existing instrument tapping, fitting, union, valve, support and physical pipe to evidence and port IDs. Pressure impulse tubing is not continuous through-flow. Measure continuity and gaps, protect casting when boring ports; do not infer a physical pipe from a schematic centerline."
+    },
+    {
+      "id": "om_sp_marine_instrumentation_control",
+      "path": ".codex/agents/om_sp_marine_instrumentation_control.toml",
+      "responsibility": "Merchant-ship MCC controls, instrument mesh pivots, actual clock-linked responses, functional behavior registry, medium identification and thermal/pressure evidence. Distinguish relative demo from OEM calibration."
     },
     {
       "id": "om_sp_merchant_marine_engineering",

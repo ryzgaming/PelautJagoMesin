@@ -96,3 +96,7 @@ Follow the updated Guided Tour Suite visibility and pedagogy gates: assembled co
 ## Bahasa maritim niaga (R11)
 
 Tugaskan om_sp_merchant_marine_engineering untuk terminologi, keterangan ringkas, narasi dan konsistensi prinsip kerja pada mesin kapal niaga. Baca [agensi/subagents/om-merchant-marine-language/SKILL.md](agensi/subagents/om-merchant-marine-language/SKILL.md); gunakan nama OEM/istilah kamar mesin yang tepat dan pertahankan bukti/ID. Reviewer pembelajaran independen harus memeriksa materi. Klik komponen menampilkan satu label, detail lengkap hanya bila diminta. Tidak ada klaim seluruh istilah OEM terverifikasi atau agen nyata aktif dari paket instruksi.
+
+## R12 functional marine workspace — mandatory
+
+Apply [agensi/subagents/om-guided-tour-suite/qa/FUNCTIONAL-OPERATION-GATE.md](agensi/subagents/om-guided-tour-suite/qa/FUNCTIONAL-OPERATION-GATE.md) for all new/revised machines. Assign the two registered instrumentation/control and independent functional QA profiles. Keep all prior OEM evidence, component coverage, motion, safety, visibility and owner-approval gates. The new system-only tour and simplified visible toolbar take precedence over earlier default long lessons or mandatory extra menu pages. Existing models must be migrated and tested individually; no universal PASS from three fixtures.

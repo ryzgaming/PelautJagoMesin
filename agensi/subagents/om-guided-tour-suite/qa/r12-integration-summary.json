@@ -1,0 +1,142 @@
+{
+  "scope": "Author regression on private R11-derived HTML with exact R12 adapter; not independent OEM QA",
+  "desktop_mobile": [
+    {
+      "machine": "shinko-gj-sim",
+      "viewport": [
+        1100,
+        760
+      ],
+      "renderer": "CPU",
+      "gauges": 2,
+      "routes_at_10": 1,
+      "tour_steps": 6,
+      "assembly_labels": 10,
+      "xray_opacity_25_70": [
+        0.7825,
+        0.391
+      ],
+      "status": "PASS"
+    },
+    {
+      "machine": "shinko-gj-sim",
+      "viewport": [
+        390,
+        844
+      ],
+      "renderer": "CPU",
+      "gauges": 2,
+      "routes_at_10": 1,
+      "tour_steps": 6,
+      "assembly_labels": 10,
+      "xray_opacity_25_70": [
+        0.7825,
+        0.391
+      ],
+      "status": "PASS"
+    },
+    {
+      "machine": "tanabe-h74",
+      "viewport": [
+        1100,
+        760
+      ],
+      "renderer": "CPU",
+      "gauges": 4,
+      "routes_at_10": 7,
+      "tour_steps": 9,
+      "assembly_labels": 9,
+      "xray_opacity_25_70": [
+        0.7825,
+        0.391
+      ],
+      "status": "PASS"
+    },
+    {
+      "machine": "tanabe-h74",
+      "viewport": [
+        390,
+        844
+      ],
+      "renderer": "CPU",
+      "gauges": 4,
+      "routes_at_10": 7,
+      "tour_steps": 9,
+      "assembly_labels": 9,
+      "xray_opacity_25_70": [
+        0.7825,
+        0.391
+      ],
+      "status": "PASS"
+    },
+    {
+      "machine": "alfa-laval-mab206s",
+      "viewport": [
+        1100,
+        760
+      ],
+      "renderer": "CPU",
+      "gauges": 1,
+      "routes_at_10": 5,
+      "tour_steps": 9,
+      "assembly_labels": 12,
+      "xray_opacity_25_70": [
+        0.76,
+        0.32800000000000007
+      ],
+      "status": "PASS"
+    },
+    {
+      "machine": "alfa-laval-mab206s",
+      "viewport": [
+        390,
+        844
+      ],
+      "renderer": "CPU",
+      "gauges": 1,
+      "routes_at_10": 5,
+      "tour_steps": 9,
+      "assembly_labels": 12,
+      "xray_opacity_25_70": [
+        0.76,
+        0.32800000000000007
+      ],
+      "status": "PASS"
+    }
+  ],
+  "live": [
+    {
+      "machine": "shinko-gj-sim",
+      "renderer": "CPU",
+      "run_pause_resume": true,
+      "stop_lamp": true,
+      "tour_xray_restore": true,
+      "splash_motion_checked": false,
+      "status": "PASS"
+    },
+    {
+      "machine": "tanabe-h74",
+      "renderer": "CPU",
+      "run_pause_resume": true,
+      "stop_lamp": true,
+      "tour_xray_restore": true,
+      "splash_motion_checked": false,
+      "status": "PASS"
+    },
+    {
+      "machine": "alfa-laval-mab206s",
+      "renderer": "CPU",
+      "run_pause_resume": true,
+      "stop_lamp": true,
+      "tour_xray_restore": true,
+      "splash_motion_checked": true,
+      "status": "PASS"
+    }
+  ],
+  "webgl": "UNVERIFIED: all available cloud Chromium GL context attempts failed; CPU fallback only",
+  "physical_mobile": "UNVERIFIED",
+  "owner_login": "UNVERIFIED",
+  "independent_agents": "NOT_INVOKED",
+  "pressure": "Relative demonstration 0–100%, not calibrated pressure",
+  "fixture_provenance": "Private R11 HTML patched with canonical R11 labels.js (blob f07e43e82f2ddc4e4b55a703529c8d375bbb8d05) before R12. Private assets not exported to public repository."
+}

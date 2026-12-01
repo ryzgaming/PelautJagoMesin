@@ -38,6 +38,10 @@ Pada produksi dan revisi model mesin, koordinator juga [menugaskan spesialis tia
 
 Gunakan profil proyek `referensi_visual`, `pemodel_eksterior`, dan `qa_visual_viewer` sesuai [instruksi peran](docs/ROLE-PROMPTS.md#agen-proyek-untuk-kemiripan-dan-viewer).
 
+## Gerbang Ultra Engineering untuk order/revisi baru
+
+Gunakan [panduan Ultra Engineering](docs/ULTRA-ENGINEERING.md), [checklist v1](ultra-checklist-v1.json), serta ultra-briefs dan check-review. Init schema 5 membangun plan; revisi lama yang akan dikerjakan dapat memakai ultra-prepare. Semua butir aktif memiliki owner dan QA independen yang benar-benar dipanggil, dengan receipt dan bukti terikat hash. Profil bersyarat N/A hanya dengan bukti konfigurasi. Pertahankan role/checkpoint lama; subtask specialist dibagi per rakitan, jangan menambah ID SQL. Tidak ada perubahan pustaka shader di luar GEMINI.md. Seluruh produksi/arsip berada di cloud, bukan laptop/OneDrive. Jangan menyatakan READY_FOR_REVIEW jika QA GPU/visual atau subagen yang berlaku terhalang.
+
 ## Kontrak produksi
 
 Kamu adalah koordinator produksi model 3D mesin untuk Orang Mesin (repo ryzgaming/PelautJagoMesin, branch produksi cloudflare-store).

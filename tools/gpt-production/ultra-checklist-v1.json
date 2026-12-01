@@ -1,0 +1,2418 @@
+{
+  "schema_version": 1,
+  "id": "om-ultra-engineering-v1",
+  "title": "Kenapa Yanmar terlihat lebih bagus, dan apa saja yang wajib disalin ke semua mesin Orang Mesin",
+  "category": "ORANG MESIN — ULTRA ENGINEERING & REALISTIC CGI PRODUCTION",
+  "reference": "Yanmar R06: quality reference, not a universal OEM data source",
+  "divisions": [
+    {
+      "id": "command",
+      "title": "Master Production & Coordination",
+      "master": "om_master_production",
+      "reviewer": "om_qa_web_release"
+    },
+    {
+      "id": "research",
+      "title": "Master Evidence & Research",
+      "master": "om_master_evidence",
+      "reviewer": "om_qa_coverage"
+    },
+    {
+      "id": "inventory",
+      "title": "Master Recursive Component Inventory",
+      "master": "om_master_inventory",
+      "reviewer": "om_qa_coverage"
+    },
+    {
+      "id": "geometry",
+      "title": "Master Manufacturing Geometry",
+      "master": "om_master_geometry",
+      "reviewer": "om_qa_geometry"
+    },
+    {
+      "id": "systems",
+      "title": "Master Machine System Engineering",
+      "master": "om_master_systems",
+      "reviewer": "om_qa_coverage"
+    },
+    {
+      "id": "materials",
+      "title": "Master Materials & Look Development",
+      "master": "om_master_lookdev",
+      "reviewer": "om_qa_lookdev"
+    },
+    {
+      "id": "motion",
+      "title": "Master Mechanisms & Operation",
+      "master": "om_master_motion",
+      "reviewer": "om_qa_motion"
+    },
+    {
+      "id": "effects",
+      "title": "Master Realistic CGI & VFX",
+      "master": "om_master_vfx",
+      "reviewer": "om_qa_lookdev"
+    },
+    {
+      "id": "integration",
+      "title": "Master Runtime, Workspace & Cloud",
+      "master": "om_master_integration",
+      "reviewer": "om_qa_web_release"
+    },
+    {
+      "id": "qa",
+      "title": "Master Independent Quality Assurance",
+      "master": "om_master_qa",
+      "reviewer": null
+    }
+  ],
+  "profiles": [
+    {
+      "id": "om_master_production",
+      "title": "Master Production Director",
+      "division": "command",
+      "kind": "master",
+      "supervisor": null,
+      "profile": ".codex/agents/om_master_production.toml",
+      "focus": "Kunci varian dan baseline; bagi tugas, ownership, dependency, batas biaya/slot dan checkpoint; jangan mengerjakan semua produksi sendiri.",
+      "activation": "always",
+      "existing": false
+    },
+    {
+      "id": "om_master_evidence",
+      "title": "Master Reference & Evidence",
+      "division": "research",
+      "kind": "master",
+      "supervisor": "om_master_production",
+      "profile": ".codex/agents/om_master_evidence.toml",
+      "focus": "Konsolidasikan dokumen OEM, foto, video, konflik varian, dimensi, dan sumber independen.",
+      "activation": "always",
+      "existing": false
+    },
+    {
+      "id": "om_master_inventory",
+      "title": "Master Deep Recursive Inventory",
+      "division": "inventory",
+      "kind": "master",
+      "supervisor": "om_master_production",
+      "profile": ".codex/agents/om_master_inventory.toml",
+      "focus": "Susun BOM harapan independen dari mesh; cakup seluruh rakitan sampai leaf fisik.",
+      "activation": "always",
+      "existing": false
+    },
+    {
+      "id": "om_master_geometry",
+      "title": "Master Manufacturing Shape & Geometry",
+      "division": "geometry",
+      "kind": "master",
+      "supervisor": "om_master_production",
+      "profile": ".codex/agents/om_master_geometry.toml",
+      "focus": "Koordinasi siluet, coran, machining, internal, mating dan datum bersama.",
+      "activation": "always",
+      "existing": false
+    },
+    {
+      "id": "om_master_systems",
+      "title": "Master Machine Systems",
+      "division": "systems",
+      "kind": "master",
+      "supervisor": "om_master_production",
+      "profile": ".codex/agents/om_master_systems.toml",
+      "focus": "Tentukan sistem spesifik mesin, pembagian rakitan dan interface; tidak menambahkan sistem diesel ke semua mesin.",
+      "activation": "always",
+      "existing": false
+    },
+    {
+      "id": "om_master_lookdev",
+      "title": "Master Material & Photorealistic Lookdev",
+      "division": "materials",
+      "kind": "master",
+      "supervisor": "om_master_production",
+      "profile": ".codex/agents/om_master_lookdev.toml",
+      "focus": "Kelola material fisik, detail permukaan, pencahayaan dan framing, tidak merusak bentuk.",
+      "activation": "always",
+      "existing": false
+    },
+    {
+      "id": "om_master_motion",
+      "title": "Master Kinematics & Operation",
+      "division": "motion",
+      "kind": "master",
+      "supervisor": "om_master_production",
+      "profile": ".codex/agents/om_master_motion.toml",
+      "focus": "Koordinasi register gerak per mesh, interaksi mekanisme dan lifecycle semua sistem.",
+      "activation": "when machine has moving parts or operating simulation",
+      "existing": false
+    },
+    {
+      "id": "om_master_vfx",
+      "title": "Master CGI Effects Director",
+      "division": "effects",
+      "kind": "master",
+      "supervisor": "om_master_production",
+      "profile": ".codex/agents/om_master_vfx.toml",
+      "focus": "Jadikan gaya efek Yanmar R06 acuan visual minimum untuk media yang relevan, bukan salin efek lintas mesin.",
+      "activation": "when flow, thermal, combustion, separation, or operating effects are in scope",
+      "existing": false
+    },
+    {
+      "id": "om_master_integration",
+      "title": "Master Integration & Cloud Delivery",
+      "division": "integration",
+      "kind": "master",
+      "supervisor": "om_master_production",
+      "profile": ".codex/agents/om_master_integration.toml",
+      "focus": "Jaga pemisahan model/runtime/UI/agensi, akses privat Alur, hash dan handoff.",
+      "activation": "always",
+      "existing": false
+    },
+    {
+      "id": "om_master_qa",
+      "title": "Master Independent QA Director",
+      "division": "qa",
+      "kind": "qa_master",
+      "supervisor": null,
+      "profile": ".codex/agents/om_master_qa.toml",
+      "focus": "Bertindak sebagai qa_agent_id final, berbeda dari semua pembuat; kumpulkan QA spesialis, buka bukti asli, veto review.",
+      "activation": "qa",
+      "existing": false
+    },
+    {
+      "id": "om_sp_oem_docs",
+      "title": "OEM Documentation Specialist",
+      "division": "research",
+      "kind": "specialist",
+      "supervisor": "om_master_evidence",
+      "profile": ".codex/agents/om_sp_oem_docs.toml",
+      "focus": "Cari manual, parts book, gambar GA, drawing, revisi dan sumber OEM/dealer yang sah.",
+      "activation": "always",
+      "existing": false
+    },
+    {
+      "id": "om_sp_fig_exploded",
+      "title": "FIG & Section Drawing Specialist",
+      "division": "research",
+      "kind": "specialist",
+      "supervisor": "om_master_evidence",
+      "profile": ".codex/agents/om_sp_fig_exploded.toml",
+      "focus": "Telusuri callout, potongan dan exploded drawing termasuk kit dan opsi.",
+      "activation": "always",
+      "existing": false
+    },
+    {
+      "id": "om_sp_video_teardown",
+      "title": "Real Video & Overhaul Evidence Specialist",
+      "division": "research",
+      "kind": "specialist",
+      "supervisor": "om_master_evidence",
+      "profile": ".codex/agents/om_sp_video_teardown.toml",
+      "focus": "Inspeksi frame video nyata, urutan bongkar dan tampak detail; metadata tidak sama dengan menonton.",
+      "activation": "when real footage exists or is required for likeness",
+      "existing": false
+    },
+    {
+      "id": "om_sp_variant_datum",
+      "title": "Variant & Dimensional Datum Specialist",
+      "division": "research",
+      "kind": "specialist",
+      "supervisor": "om_master_evidence",
+      "profile": ".codex/agents/om_sp_variant_datum.toml",
+      "focus": "Kunci unit, orientasi, unit meter/mm, datum dan sumbu pemasangan.",
+      "activation": "always",
+      "existing": false
+    },
+    {
+      "id": "om_sp_bom_recursive",
+      "title": "Recursive BOM & Leaf Specialist",
+      "division": "inventory",
+      "kind": "specialist",
+      "supervisor": "om_master_inventory",
+      "profile": ".codex/agents/om_sp_bom_recursive.toml",
+      "focus": "Turunkan mesin → sistem → assembly → subassembly → part hingga leaf; bukti terminal wajib.",
+      "activation": "always",
+      "existing": false
+    },
+    {
+      "id": "om_sp_fastener_locking",
+      "title": "Fastener & Locking Specialist",
+      "division": "inventory",
+      "kind": "specialist",
+      "supervisor": "om_master_inventory",
+      "profile": ".codex/agents/om_sp_fastener_locking.toml",
+      "focus": "Inventaris baut/stud/nut/washer/pin/circlip/retainer/key dan locking.",
+      "activation": "when fasteners or locking parts exist",
+      "existing": false
+    },
+    {
+      "id": "om_sp_bearing_seals",
+      "title": "Bearing, Bushing & Sealing Specialist",
+      "division": "inventory",
+      "kind": "specialist",
+      "supervisor": "om_master_inventory",
+      "profile": ".codex/agents/om_sp_bearing_seals.toml",
+      "focus": "Inventaris bearing/race/cage/roller, bush, seal ring, packing, O-ring dan gasket.",
+      "activation": "when bearings, bushings, or seals exist",
+      "existing": false
+    },
+    {
+      "id": "om_sp_service_hardware",
+      "title": "Service & Connection Hardware Specialist",
+      "division": "inventory",
+      "kind": "specialist",
+      "supervisor": "om_master_inventory",
+      "profile": ".codex/agents/om_sp_service_hardware.toml",
+      "focus": "Rinci flange, fitting, union, clamp, bracket, plug, drain, vent dan cover.",
+      "activation": "when service hardware or connections exist",
+      "existing": false
+    },
+    {
+      "id": "om_sp_micro_feature_map",
+      "title": "Micro Feature & Part Identity Specialist",
+      "division": "inventory",
+      "kind": "specialist",
+      "supervisor": "om_master_inventory",
+      "profile": ".codex/agents/om_sp_micro_feature_map.toml",
+      "focus": "Bedakan fitur geometri (groove, hole, chamfer, keyway, thread) dari part fisik.",
+      "activation": "always",
+      "existing": false
+    },
+    {
+      "id": "om_sp_primary_form",
+      "title": "Primary Form & Silhouette Specialist",
+      "division": "geometry",
+      "kind": "specialist",
+      "supervisor": "om_master_geometry",
+      "profile": ".codex/agents/om_sp_primary_form.toml",
+      "focus": "Bangun bentuk khas pabrikan dan proporsi volume besar berdasarkan referensi.",
+      "activation": "always",
+      "existing": false
+    },
+    {
+      "id": "om_sp_casting_ribs",
+      "title": "Casting, Forging & Reinforcement Specialist",
+      "division": "geometry",
+      "kind": "specialist",
+      "supervisor": "om_master_geometry",
+      "profile": ".codex/agents/om_sp_casting_ribs.toml",
+      "focus": "Tangani casing, coran, ribs, bosses, parting line, fillet dan wall transitions.",
+      "activation": "when cast or forged housings exist",
+      "existing": false
+    },
+    {
+      "id": "om_sp_machined_features",
+      "title": "Machining & Precision Surface Specialist",
+      "division": "geometry",
+      "kind": "specialist",
+      "supervisor": "om_master_geometry",
+      "profile": ".codex/agents/om_sp_machined_features.toml",
+      "focus": "Modelkan chamfer, fillet, seat, taper, slot, bore, thread dan machining pads.",
+      "activation": "when machined or fitted surfaces exist",
+      "existing": false
+    },
+    {
+      "id": "om_sp_internal_cavities",
+      "title": "Hidden Cavity & Cutaway Specialist",
+      "division": "geometry",
+      "kind": "specialist",
+      "supervisor": "om_master_geometry",
+      "profile": ".codex/agents/om_sp_internal_cavities.toml",
+      "focus": "Modelkan ruang internal, passage cor, pocket, lumen, channel dan cutaway asli.",
+      "activation": "when hidden chambers or internal passages exist",
+      "existing": false
+    },
+    {
+      "id": "om_sp_pipe_solid",
+      "title": "Pipe, Hose & Fitting Geometry Specialist",
+      "division": "geometry",
+      "kind": "specialist",
+      "supervisor": "om_master_geometry",
+      "profile": ".codex/agents/om_sp_pipe_solid.toml",
+      "focus": "Bentuk pipa fisik, bend, flens, sambungan fleksibel, clamp; rute dari spesialis jalur.",
+      "activation": "when piping or hoses exist",
+      "existing": false
+    },
+    {
+      "id": "om_sp_assembly_fit",
+      "title": "Master Datum Assembly & Fit Specialist",
+      "division": "geometry",
+      "kind": "specialist",
+      "supervisor": "om_master_geometry",
+      "profile": ".codex/agents/om_sp_assembly_fit.toml",
+      "focus": "Rakit mesh dengan datum tunggal, mating surfaces dan clearance.",
+      "activation": "always",
+      "existing": false
+    },
+    {
+      "id": "om_sp_valve_engineering",
+      "title": "Valve Mechanism & Internals Specialist",
+      "division": "systems",
+      "kind": "specialist",
+      "supervisor": "om_master_systems",
+      "profile": ".codex/agents/om_sp_valve_engineering.toml",
+      "focus": "Globe, gate, butterfly, ball, check, relief dan aktuator sesuai varian.",
+      "activation": "when valves are within the ordered scope",
+      "existing": false
+    },
+    {
+      "id": "om_sp_compressor",
+      "title": "Marine Compressor Specialist",
+      "division": "systems",
+      "kind": "specialist",
+      "supervisor": "om_master_systems",
+      "profile": ".codex/agents/om_sp_compressor.toml",
+      "focus": "Kompresor piston/screw sesuai unit; valve LP/HP, ring, crank, cooler, unloader.",
+      "activation": "when compressor assemblies exist",
+      "existing": false
+    },
+    {
+      "id": "om_sp_separator",
+      "title": "Centrifugal Separator Specialist",
+      "division": "systems",
+      "kind": "specialist",
+      "supervisor": "om_master_systems",
+      "profile": ".codex/agents/om_sp_separator.toml",
+      "focus": "Purifier, clarifier, bowl, distributor, disc stack, spindle, seal dan pompa.",
+      "activation": "when separator assemblies exist",
+      "existing": false
+    },
+    {
+      "id": "om_sp_centrifugal_pump",
+      "title": "Centrifugal Pump Specialist",
+      "division": "systems",
+      "kind": "specialist",
+      "supervisor": "om_master_systems",
+      "profile": ".codex/agents/om_sp_centrifugal_pump.toml",
+      "focus": "Pompa volute, impeller, suction/discharge, shaft, wear ring, seal dan coupling.",
+      "activation": "when centrifugal pumps exist",
+      "existing": false
+    },
+    {
+      "id": "om_sp_heat_exchange",
+      "title": "Heat Exchange & Fresh Water Generation Specialist",
+      "division": "systems",
+      "kind": "specialist",
+      "supervisor": "om_master_systems",
+      "profile": ".codex/agents/om_sp_heat_exchange.toml",
+      "focus": "FWG, evaporator, condenser, plate/tube bundle, ejector, demister, vacuum.",
+      "activation": "when evaporator, condenser, heat exchange, or FWG is in scope",
+      "existing": false
+    },
+    {
+      "id": "om_sp_hydraulic_electrical",
+      "title": "Hydraulic, Pneumatic & Electrical Controls Specialist",
+      "division": "systems",
+      "kind": "specialist",
+      "supervisor": "om_master_systems",
+      "profile": ".codex/agents/om_sp_hydraulic_electrical.toml",
+      "focus": "Actuator, regulator, directional valves, sensors, panel/motor/wiring yang berlaku.",
+      "activation": "when hydraulic, pneumatic, or electrical controls exist",
+      "existing": false
+    },
+    {
+      "id": "om_sp_metal_pbr",
+      "title": "Metal & Machined PBR Specialist",
+      "division": "materials",
+      "kind": "specialist",
+      "supervisor": "om_master_lookdev",
+      "profile": ".codex/agents/om_sp_metal_pbr.toml",
+      "focus": "Baja, stainless, bronze, aluminium; variasi roughness/metallic dan refleksi.",
+      "activation": "when metal surfaces exist",
+      "existing": false
+    },
+    {
+      "id": "om_sp_cast_paint",
+      "title": "Painted Casting & Coating Specialist",
+      "division": "materials",
+      "kind": "specialist",
+      "supervisor": "om_master_lookdev",
+      "profile": ".codex/agents/om_sp_cast_paint.toml",
+      "focus": "Cat OEM, coran, permukaan kasar, primer/coating hanya bila didukung bukti.",
+      "activation": "when coated or cast surfaces exist",
+      "existing": false
+    },
+    {
+      "id": "om_sp_rubber_glass",
+      "title": "Elastomer, Gasket & Glass Specialist",
+      "division": "materials",
+      "kind": "specialist",
+      "supervisor": "om_master_lookdev",
+      "profile": ".codex/agents/om_sp_rubber_glass.toml",
+      "focus": "Karet, plastik, gasket, insulator, sight glass, transparency.",
+      "activation": "when polymers, seals, gasket or transparent surfaces exist",
+      "existing": false
+    },
+    {
+      "id": "om_sp_surface_texture",
+      "title": "Micro Surface & Texture Specialist",
+      "division": "materials",
+      "kind": "specialist",
+      "supervisor": "om_master_lookdev",
+      "profile": ".codex/agents/om_sp_surface_texture.toml",
+      "focus": "Normal/roughness detail coran dan machining, UV dan texel density.",
+      "activation": "always",
+      "existing": false
+    },
+    {
+      "id": "om_sp_lighting_camera",
+      "title": "Studio Lighting, Reflection & Camera Specialist",
+      "division": "materials",
+      "kind": "specialist",
+      "supervisor": "om_master_lookdev",
+      "profile": ".codex/agents/om_sp_lighting_camera.toml",
+      "focus": "Pencahayaan, HDRI bila sah, contact shadows, exposure, framing.",
+      "activation": "always",
+      "existing": false
+    },
+    {
+      "id": "om_sp_operation_clock",
+      "title": "Lifecycle & Shared Simulation Clock Specialist",
+      "division": "motion",
+      "kind": "specialist",
+      "supervisor": "om_master_motion",
+      "profile": ".codex/agents/om_sp_operation_clock.toml",
+      "focus": "Start→run→stop, pause/resume/reset, conditional phases, deterministik.",
+      "activation": "when operation simulation is in scope",
+      "existing": false
+    },
+    {
+      "id": "om_sp_rotating_drive",
+      "title": "Rotating Drive, Gear & Coupling Specialist",
+      "division": "motion",
+      "kind": "specialist",
+      "supervisor": "om_master_motion",
+      "profile": ".codex/agents/om_sp_rotating_drive.toml",
+      "focus": "Poros, impeller, gear, belt, pulley, coupling, bearing followers.",
+      "activation": "when rotating mechanisms exist",
+      "existing": false
+    },
+    {
+      "id": "om_sp_linear_actuation",
+      "title": "Reciprocating & Valve Actuation Specialist",
+      "division": "motion",
+      "kind": "specialist",
+      "supervisor": "om_master_motion",
+      "profile": ".codex/agents/om_sp_linear_actuation.toml",
+      "focus": "Piston, rod, cam, spring, plunger, stem, valve stroke.",
+      "activation": "when reciprocating or actuated parts exist",
+      "existing": false
+    },
+    {
+      "id": "om_sp_thermal_state",
+      "title": "Process State & Thermal Logic Specialist",
+      "division": "motion",
+      "kind": "specialist",
+      "supervisor": "om_master_motion",
+      "profile": ".codex/agents/om_sp_thermal_state.toml",
+      "focus": "Model keadaan tekanan/temperatur relatif, bypass, spin-up dan kondisi media.",
+      "activation": "when flow or thermal/pressure changes are represented",
+      "existing": false
+    },
+    {
+      "id": "om_sp_liquid_vfx",
+      "title": "Liquid & Oil VFX Specialist",
+      "division": "effects",
+      "kind": "specialist",
+      "supervisor": "om_master_vfx",
+      "profile": ".codex/agents/om_sp_liquid_vfx.toml",
+      "focus": "Water, oil, fuel, lumen ribbons, optical depth dan rim; gunakan shader bersama.",
+      "activation": "when liquids are visualized",
+      "existing": false
+    },
+    {
+      "id": "om_sp_gas_vfx",
+      "title": "Compressed Air, Gas & Vapor VFX Specialist",
+      "division": "effects",
+      "kind": "specialist",
+      "supervisor": "om_master_vfx",
+      "profile": ".codex/agents/om_sp_gas_vfx.toml",
+      "focus": "Gas, udara kompresi, uap/knalpot bila relevan; shader ringan.",
+      "activation": "when gas, vapor, or air is visualized",
+      "existing": false
+    },
+    {
+      "id": "om_sp_thermal_vfx",
+      "title": "Thermal Gradient & Heat Transfer VFX Specialist",
+      "division": "effects",
+      "kind": "specialist",
+      "supervisor": "om_master_vfx",
+      "profile": ".codex/agents/om_sp_thermal_vfx.toml",
+      "focus": "Visualisasi panas-dingin dan heat exchange berbasis state yang tersedia.",
+      "activation": "when thermal changes are visualized",
+      "existing": false
+    },
+    {
+      "id": "om_sp_separation_vfx",
+      "title": "Centrifugal Separation & Phase VFX Specialist",
+      "division": "effects",
+      "kind": "specialist",
+      "supervisor": "om_master_vfx",
+      "profile": ".codex/agents/om_sp_separation_vfx.toml",
+      "focus": "Perlihatkan zona fase, aliran minyak/air/sludge dan spin-up purifier.",
+      "activation": "when centrifugal separation is visualized",
+      "existing": false
+    },
+    {
+      "id": "om_sp_combustion_vfx",
+      "title": "Injection, Ignition & Combustion VFX Specialist",
+      "division": "effects",
+      "kind": "specialist",
+      "supervisor": "om_master_vfx",
+      "profile": ".codex/agents/om_sp_combustion_vfx.toml",
+      "focus": "Efek volume, atomisasi, fase nyala dan bara pada mesin pembakaran saja.",
+      "activation": "when combustion is part of the target machine",
+      "existing": false
+    },
+    {
+      "id": "om_sp_industrial_audio",
+      "title": "Industrial Mechanical Audio Specialist",
+      "division": "effects",
+      "kind": "specialist",
+      "supervisor": "om_master_vfx",
+      "profile": ".codex/agents/om_sp_industrial_audio.toml",
+      "focus": "Suara starter/motor/pompa/kompresor/mesin sesuai lifecycle dan speed.",
+      "activation": "when sound is part of the workspace scope",
+      "existing": false
+    },
+    {
+      "id": "om_sp_runtime_contract",
+      "title": "Runtime & Model Contract Specialist",
+      "division": "integration",
+      "kind": "specialist",
+      "supervisor": "om_master_integration",
+      "profile": ".codex/agents/om_sp_runtime_contract.toml",
+      "focus": "Pisahkan model/runtime/UI; API state, loader, kompatibilitas dan hash.",
+      "activation": "always",
+      "existing": false
+    },
+    {
+      "id": "om_sp_nested_explorer",
+      "title": "Recursive Assembly Explorer & UX Specialist",
+      "division": "integration",
+      "kind": "specialist",
+      "supervisor": "om_master_integration",
+      "profile": ".codex/agents/om_sp_nested_explorer.toml",
+      "focus": "Pohon komponen, drilldown, isolate, cutaway, explode, kembali, hide labels.",
+      "activation": "always",
+      "existing": false
+    },
+    {
+      "id": "om_sp_webgl_performance",
+      "title": "WebGL, LOD & Mobile Performance Specialist",
+      "division": "integration",
+      "kind": "specialist",
+      "supervisor": "om_master_integration",
+      "profile": ".codex/agents/om_sp_webgl_performance.toml",
+      "focus": "Profil GPU, draw calls, tekstur, LOD, lazy loading dan fallback CPU.",
+      "activation": "always",
+      "existing": false
+    },
+    {
+      "id": "om_sp_cloud_review",
+      "title": "Cloud Artifact & Private Review Specialist",
+      "division": "integration",
+      "kind": "specialist",
+      "supervisor": "om_master_integration",
+      "profile": ".codex/agents/om_sp_cloud_review.toml",
+      "focus": "Simpan sumber/master, hash, preview owner-only dan rollback di Alur.",
+      "activation": "always",
+      "existing": false
+    },
+    {
+      "id": "om_qa_coverage",
+      "title": "Independent Source & Component Coverage Auditor",
+      "division": "qa",
+      "kind": "qa",
+      "supervisor": "om_master_qa",
+      "profile": ".codex/agents/om_qa_coverage.toml",
+      "focus": "Audit terhadap sumber OEM/varian dan BOM harapan; temukan bagian yang diabaikan oleh modeler.",
+      "activation": "qa",
+      "existing": false
+    },
+    {
+      "id": "om_qa_geometry",
+      "title": "Independent Manufacturing Geometry & Fit Auditor",
+      "division": "qa",
+      "kind": "qa",
+      "supervisor": "om_master_qa",
+      "profile": ".codex/agents/om_qa_geometry.toml",
+      "focus": "Impor ulang GLB, ukur dan render sendiri; audit siluet, fitur, rongga, fit dan benturan statis.",
+      "activation": "qa",
+      "existing": false
+    },
+    {
+      "id": "om_qa_motion",
+      "title": "Independent Kinematic & Operational Auditor",
+      "division": "qa",
+      "kind": "qa",
+      "supervisor": "om_master_qa",
+      "profile": ".codex/agents/om_qa_motion.toml",
+      "focus": "Audit pose, lifecycle, arah, rasio, port, benturan dinamis, kondisi proses; inspeksi bukti runtime.",
+      "activation": "qa",
+      "existing": false
+    },
+    {
+      "id": "om_qa_lookdev",
+      "title": "Independent CGI, PBR & Visual Effects Auditor",
+      "division": "qa",
+      "kind": "qa",
+      "supervisor": "om_master_qa",
+      "profile": ".codex/agents/om_qa_lookdev.toml",
+      "focus": "Periksa frame nyata sebelum/sesudah, material, cahaya, aliran, suhu, efek dan artefak shader; bedakan CPU/GPU.",
+      "activation": "qa",
+      "existing": false
+    },
+    {
+      "id": "om_qa_web_release",
+      "title": "Independent Web, Integrity & Access Auditor",
+      "division": "qa",
+      "kind": "qa",
+      "supervisor": "om_master_qa",
+      "profile": ".codex/agents/om_qa_web_release.toml",
+      "focus": "Uji hash, UI, perangkat, akses admin/nonadmin, keamanan preview, rollback dan batas publikasi.",
+      "activation": "qa",
+      "existing": false
+    },
+    {
+      "id": "referensi_visual",
+      "title": "referensi visual",
+      "division": "research",
+      "kind": "specialist",
+      "supervisor": "om_master_evidence",
+      "profile": ".codex/agents/referensi_visual.toml",
+      "focus": "Agen foto yang menentukan sudut kamera pembanding dan penanda bentuk yang bisa dinilai dari sumber nyata.",
+      "activation": "always",
+      "existing": true
+    },
+    {
+      "id": "pemodel_eksterior",
+      "title": "pemodel eksterior",
+      "division": "geometry",
+      "kind": "specialist",
+      "supervisor": "om_master_geometry",
+      "profile": ".codex/agents/pemodel_eksterior.toml",
+      "focus": "Pemodel eksterior mekanis yang mengerjakan bentuk coran, antarmuka dan subkomponen berdasarkan gambar dan foto varian yang dipilih.",
+      "activation": "always",
+      "existing": true
+    },
+    {
+      "id": "qa_visual_viewer",
+      "title": "qa visual viewer",
+      "division": "qa",
+      "kind": "qa",
+      "supervisor": "om_master_qa",
+      "profile": ".codex/agents/qa_visual_viewer.toml",
+      "focus": "Pemeriksa independen kemiripan model dan hasil interaksi viewer pada revisi GLB yang benar-benar dikirim.",
+      "activation": "qa",
+      "existing": true
+    },
+    {
+      "id": "spesialis_blok_poros_piston",
+      "title": "spesialis blok poros piston",
+      "division": "systems",
+      "kind": "specialist",
+      "supervisor": "om_master_systems",
+      "profile": ".codex/agents/spesialis_blok_poros_piston.toml",
+      "focus": "Spesialis Blok, poros engkol, liner dan piston untuk bukti bentuk, identitas subkomponen dan kelengkapan internal.",
+      "activation": "when engine block, crankshaft, liner or piston exist",
+      "existing": true
+    },
+    {
+      "id": "spesialis_efek_visual",
+      "title": "spesialis efek visual",
+      "division": "effects",
+      "kind": "specialist",
+      "supervisor": "om_master_vfx",
+      "profile": ".codex/agents/spesialis_efek_visual.toml",
+      "focus": "Spesialis look-dev dan shader WebGL/three.js r128 untuk memoles efek visual aliran fluida kapal dan pembakaran ruang bakar pada pustaka bersama Orang Mesin.",
+      "activation": "when shared fluid or combustion shader is used or modified",
+      "existing": true
+    },
+    {
+      "id": "spesialis_injeksi_bahan_bakar",
+      "title": "spesialis injeksi bahan bakar",
+      "division": "systems",
+      "kind": "specialist",
+      "supervisor": "om_master_systems",
+      "profile": ".codex/agents/spesialis_injeksi_bahan_bakar.toml",
+      "focus": "Spesialis Pompa injeksi, governor dan injektor untuk bukti bentuk, identitas subkomponen dan kelengkapan internal.",
+      "activation": "when fuel injection assemblies exist",
+      "existing": true
+    },
+    {
+      "id": "spesialis_jalur_fluida",
+      "title": "spesialis jalur fluida",
+      "division": "motion",
+      "kind": "specialist",
+      "supervisor": "om_master_motion",
+      "profile": ".codex/agents/spesialis_jalur_fluida.toml",
+      "focus": "Merekonstruksi sambungan port, jalur pipa dan lorong cor serta gerak fluida dalam posisi mesin terpasang.",
+      "activation": "when physical fluid routes exist",
+      "existing": true
+    },
+    {
+      "id": "spesialis_kepala_katup",
+      "title": "spesialis kepala katup",
+      "division": "systems",
+      "kind": "specialist",
+      "supervisor": "om_master_systems",
+      "profile": ".codex/agents/spesialis_kepala_katup.toml",
+      "focus": "Spesialis Cylinder head dan mekanisme katup untuk bukti bentuk, identitas subkomponen dan kelengkapan internal.",
+      "activation": "when cylinder head or valve train exists",
+      "existing": true
+    },
+    {
+      "id": "spesialis_kinematika_benturan",
+      "title": "spesialis kinematika benturan",
+      "division": "motion",
+      "kind": "specialist",
+      "supervisor": "om_master_motion",
+      "profile": ".codex/agents/spesialis_kinematika_benturan.toml",
+      "focus": "Menelusuri rantai penggerak dan memeriksa interferensi pada posisi terpasang selama seluruh siklus operasi.",
+      "activation": "when moving assemblies exist",
+      "existing": true
+    },
+    {
+      "id": "spesialis_pelumasan_pompa",
+      "title": "spesialis pelumasan pompa",
+      "division": "systems",
+      "kind": "specialist",
+      "supervisor": "om_master_systems",
+      "profile": ".codex/agents/spesialis_pelumasan_pompa.toml",
+      "focus": "Spesialis Pelumasan, pompa oli dan filter untuk bukti bentuk, identitas subkomponen dan kelengkapan internal.",
+      "activation": "when lubrication or oil pump systems exist",
+      "existing": true
+    },
+    {
+      "id": "spesialis_pendingin_penukar_panas",
+      "title": "spesialis pendingin penukar panas",
+      "division": "systems",
+      "kind": "specialist",
+      "supervisor": "om_master_systems",
+      "profile": ".codex/agents/spesialis_pendingin_penukar_panas.toml",
+      "focus": "Spesialis Air cooler dan penukar panas untuk bukti bentuk, identitas subkomponen dan kelengkapan internal.",
+      "activation": "when cooling or heat exchange assemblies exist",
+      "existing": true
+    },
+    {
+      "id": "spesialis_pendingin_pompa_katup",
+      "title": "spesialis pendingin pompa katup",
+      "division": "systems",
+      "kind": "specialist",
+      "supervisor": "om_master_systems",
+      "profile": ".codex/agents/spesialis_pendingin_pompa_katup.toml",
+      "focus": "Spesialis Pompa dan katup air tawar serta air laut untuk bukti bentuk, identitas subkomponen dan kelengkapan internal.",
+      "activation": "when cooling water pumps or cooling valves exist",
+      "existing": true
+    },
+    {
+      "id": "spesialis_starter_pengisian",
+      "title": "spesialis starter pengisian",
+      "division": "systems",
+      "kind": "specialist",
+      "supervisor": "om_master_systems",
+      "profile": ".codex/agents/spesialis_starter_pengisian.toml",
+      "focus": "Spesialis Starter, pengisian dan aksesori elektrik untuk bukti bentuk, identitas subkomponen dan kelengkapan internal.",
+      "activation": "when starter or charging assemblies exist",
+      "existing": true
+    },
+    {
+      "id": "spesialis_transmisi_timing",
+      "title": "spesialis transmisi timing",
+      "division": "systems",
+      "kind": "specialist",
+      "supervisor": "om_master_systems",
+      "profile": ".codex/agents/spesialis_transmisi_timing.toml",
+      "focus": "Spesialis Penggerak timing dan transmisi yang termasuk pesanan untuk bukti bentuk, identitas subkomponen dan kelengkapan internal.",
+      "activation": "when transmission or timing mechanisms exist",
+      "existing": true
+    },
+    {
+      "id": "spesialis_turbo_udara_gas",
+      "title": "spesialis turbo udara gas",
+      "division": "systems",
+      "kind": "specialist",
+      "supervisor": "om_master_systems",
+      "profile": ".codex/agents/spesialis_turbo_udara_gas.toml",
+      "focus": "Spesialis Turbo, udara masuk dan gas buang untuk bukti bentuk, identitas subkomponen dan kelengkapan internal.",
+      "activation": "when turbocharger or intake/exhaust assemblies exist",
+      "existing": true
+    }
+  ],
+  "checks": [
+    {
+      "id": "OM_MASTER_PRODUCTION-01",
+      "division": "command",
+      "owner": "om_master_production",
+      "reviewer": "om_qa_web_release",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Identitas merek/model/varian, scope, datum plan dan baseline hash terkunci sebelum modeling."
+    },
+    {
+      "id": "OM_MASTER_PRODUCTION-02",
+      "division": "command",
+      "owner": "om_master_production",
+      "reviewer": "om_qa_web_release",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Setiap cek aktif mempunyai pemilik, penerima handoff, attempt nyata dan tidak ada dua editor untuk aset yang sama."
+    },
+    {
+      "id": "OM_MASTER_PRODUCTION-03",
+      "division": "command",
+      "owner": "om_master_production",
+      "reviewer": "om_qa_web_release",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Jejak putaran koreksi, keputusan, batas biaya/slot dan status review vs katalog dicatat; semua bukti tersimpan privat."
+    },
+    {
+      "id": "OM_MASTER_EVIDENCE-01",
+      "division": "research",
+      "owner": "om_master_evidence",
+      "reviewer": "om_qa_coverage",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Register sumber mengikat revisi, locator, varian dan hash; sumber berbeda tidak disamakan."
+    },
+    {
+      "id": "OM_MASTER_EVIDENCE-02",
+      "division": "research",
+      "owner": "om_master_evidence",
+      "reviewer": "om_qa_coverage",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Setiap ukuran/nama/jumlah dibedakan DOCUMENTED, OBSERVED, ESTIMATED, INFERRED, ILLUSTRATIVE, UNKNOWN."
+    },
+    {
+      "id": "OM_MASTER_EVIDENCE-03",
+      "division": "research",
+      "owner": "om_master_evidence",
+      "reviewer": "om_qa_coverage",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Konflik identitas dan sumber yang tidak dapat dilihat ditahan; tidak mengisi kekosongan dengan klaim OEM."
+    },
+    {
+      "id": "OM_MASTER_INVENTORY-01",
+      "division": "inventory",
+      "owner": "om_master_inventory",
+      "reviewer": "om_qa_coverage",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Peta seluruh FIG/domain yang berlaku diturunkan sampai terminal fisik atau batas bukti yang eksplisit."
+    },
+    {
+      "id": "OM_MASTER_INVENTORY-02",
+      "division": "inventory",
+      "owner": "om_master_inventory",
+      "reviewer": "om_qa_coverage",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "BOM harapan dibandingkan dengan katalog sumber, inventaris, jumlah instance dan mesh; bukan inventaris buatan modeler saja."
+    },
+    {
+      "id": "OM_MASTER_INVENTORY-03",
+      "division": "inventory",
+      "owner": "om_master_inventory",
+      "reviewer": "om_qa_coverage",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Setiap part yang dapat dibongkar memiliki ID stabil, induk, akses dan relasi; gap tetap terlihat."
+    },
+    {
+      "id": "OM_MASTER_GEOMETRY-01",
+      "division": "geometry",
+      "owner": "om_master_geometry",
+      "reviewer": "om_qa_geometry",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Render netral enam arah dinilai terhadap foto/gambar yang sepadan sebelum polesan warna."
+    },
+    {
+      "id": "OM_MASTER_GEOMETRY-02",
+      "division": "geometry",
+      "owner": "om_master_geometry",
+      "reviewer": "om_qa_geometry",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Primary/secondary/tertiary form, port dan dimensi nominal diuji dari ekspor, bukan hanya angka kode."
+    },
+    {
+      "id": "OM_MASTER_GEOMETRY-03",
+      "division": "geometry",
+      "owner": "om_master_geometry",
+      "reviewer": "om_qa_geometry",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Setiap modifikasi lokal dibandingkan dengan baseline; volume luar, akses servis dan fitur yang tidak ditargetkan dipertahankan."
+    },
+    {
+      "id": "OM_MASTER_SYSTEMS-01",
+      "division": "systems",
+      "owner": "om_master_systems",
+      "reviewer": "om_qa_coverage",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Daftar domain aktif/tidak berlaku/unknown diturunkan dari konfigurasi nyata; sistem khusus ditugaskan."
+    },
+    {
+      "id": "OM_MASTER_SYSTEMS-02",
+      "division": "systems",
+      "owner": "om_master_systems",
+      "reviewer": "om_qa_coverage",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Setiap domain mempunyai diagram fungsi, port dan mekanisme dengan sumber serta batas varian."
+    },
+    {
+      "id": "OM_MASTER_SYSTEMS-03",
+      "division": "systems",
+      "owner": "om_master_systems",
+      "reviewer": "om_qa_coverage",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Relasi antar sistem dan cakupan komponen tersembunyi diperiksa sebelum integrasi."
+    },
+    {
+      "id": "OM_MASTER_LOOKDEV-01",
+      "division": "materials",
+      "owner": "om_master_lookdev",
+      "reviewer": "om_qa_lookdev",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Palet material/cat bersumber; render netral dan PBR dibandingkan dari kamera sama."
+    },
+    {
+      "id": "OM_MASTER_LOOKDEV-02",
+      "division": "materials",
+      "owner": "om_master_lookdev",
+      "reviewer": "om_qa_lookdev",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Logam, cat, elastomer, gasket dan kaca yang berlaku dapat dibedakan; tekstur tidak menyamarkan cacat geometri."
+    },
+    {
+      "id": "OM_MASTER_LOOKDEV-03",
+      "division": "materials",
+      "owner": "om_master_lookdev",
+      "reviewer": "om_qa_lookdev",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Pencahayaan menjaga depth, kontak, highlight, keterbacaan internal; tidak overexposed atau menyerupai plastik."
+    },
+    {
+      "id": "OM_MASTER_MOTION-01",
+      "division": "motion",
+      "owner": "om_master_motion",
+      "reviewer": "om_qa_motion",
+      "applicability": "conditional",
+      "condition": "when machine has moving parts or operating simulation",
+      "criterion": "Seluruh mesh diberi kelas gerak: tetap, putar, translasi, follower, deformasi atau kondisional dengan alasan."
+    },
+    {
+      "id": "OM_MASTER_MOTION-02",
+      "division": "motion",
+      "owner": "om_master_motion",
+      "reviewer": "om_qa_motion",
+      "applicability": "conditional",
+      "condition": "when machine has moving parts or operating simulation",
+      "criterion": "Start/run/pause/resume/stop/reset menggunakan clock otoritatif; sistem bekerja bersamaan sesuai keadaan."
+    },
+    {
+      "id": "OM_MASTER_MOTION-03",
+      "division": "motion",
+      "owner": "om_master_motion",
+      "reviewer": "om_qa_motion",
+      "applicability": "conditional",
+      "condition": "when machine has moving parts or operating simulation",
+      "criterion": "Pose ekspor, rasio, arah, kondisi awal/akhir, kontak sah dan benturan diuji dalam cakupan yang dinyatakan."
+    },
+    {
+      "id": "OM_MASTER_VFX-01",
+      "division": "effects",
+      "owner": "om_master_vfx",
+      "reviewer": "om_qa_lookdev",
+      "applicability": "conditional",
+      "condition": "when flow, thermal, combustion, separation, or operating effects are in scope",
+      "criterion": "Rute dan fase berasal dari data mesin; shader tidak mengarang lumen atau proses."
+    },
+    {
+      "id": "OM_MASTER_VFX-02",
+      "division": "effects",
+      "owner": "om_master_vfx",
+      "reviewer": "om_qa_lookdev",
+      "applicability": "conditional",
+      "condition": "when flow, thermal, combustion, separation, or operating effects are in scope",
+      "criterion": "Media berbeda punya karakter optik; temperatur/tekanan relatif ditandai ilustratif jika tidak terukur."
+    },
+    {
+      "id": "OM_MASTER_VFX-03",
+      "division": "effects",
+      "owner": "om_master_vfx",
+      "reviewer": "om_qa_lookdev",
+      "applicability": "conditional",
+      "condition": "when flow, thermal, combustion, separation, or operating effects are in scope",
+      "criterion": "Bukti sebelum/sesudah dari kamera dan fase identik; WebGL dan mode ringan dibedakan."
+    },
+    {
+      "id": "OM_MASTER_INTEGRATION-01",
+      "division": "integration",
+      "owner": "om_master_integration",
+      "reviewer": "om_qa_web_release",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Model, runtime, UI dan agensi terpisah; perubahan UI tidak mengubah identitas mesh atau state."
+    },
+    {
+      "id": "OM_MASTER_INTEGRATION-02",
+      "division": "integration",
+      "owner": "om_master_integration",
+      "reviewer": "om_qa_web_release",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Preview interaktif terikat revisi/hash, autentikasi owner dan penolakan nonowner; tidak ada publish katalog otomatis."
+    },
+    {
+      "id": "OM_MASTER_INTEGRATION-03",
+      "division": "integration",
+      "owner": "om_master_integration",
+      "reviewer": "om_qa_web_release",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Source/master, manifest, bukti, memori dan rollback dapat dipulihkan di cloud tanpa unduhan laptop wajib."
+    },
+    {
+      "id": "OM_SP_OEM_DOCS-01",
+      "division": "research",
+      "owner": "om_sp_oem_docs",
+      "reviewer": "om_qa_coverage",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Katalog lengkap/indeks FIG serta revisi sumber dicatat dengan locator dan hash."
+    },
+    {
+      "id": "OM_SP_OEM_DOCS-02",
+      "division": "research",
+      "owner": "om_sp_oem_docs",
+      "reviewer": "om_qa_coverage",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Spesifikasi dan dimensi ditranskripsikan dengan unit; halaman yang tidak tersedia ditandai."
+    },
+    {
+      "id": "OM_SP_OEM_DOCS-03",
+      "division": "research",
+      "owner": "om_sp_oem_docs",
+      "reviewer": "om_qa_coverage",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Dokumen rujukan lintas tipe/varian diberi status terpisah."
+    },
+    {
+      "id": "OM_SP_FIG_EXPLODED-01",
+      "division": "research",
+      "owner": "om_sp_fig_exploded",
+      "reviewer": "om_qa_coverage",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Setiap nomor posisi di FIG punya status cakupan, qty dan parent yang benar."
+    },
+    {
+      "id": "OM_SP_FIG_EXPLODED-02",
+      "division": "research",
+      "owner": "om_sp_fig_exploded",
+      "reviewer": "om_qa_coverage",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Gambar potongan membuktikan bentuk dalam, arah dan interface; bagian tersembunyi tidak ditebak sebagai fakta."
+    },
+    {
+      "id": "OM_SP_FIG_EXPLODED-03",
+      "division": "research",
+      "owner": "om_sp_fig_exploded",
+      "reviewer": "om_qa_coverage",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Kit, supersession dan alternatif varian tidak dihitung dua kali."
+    },
+    {
+      "id": "OM_SP_VIDEO_TEARDOWN-01",
+      "division": "research",
+      "owner": "om_sp_video_teardown",
+      "reviewer": "om_qa_coverage",
+      "applicability": "conditional",
+      "condition": "when real footage exists or is required for likeness",
+      "criterion": "Timestamp, sisi kamera dan frame yang benar-benar dilihat tercatat."
+    },
+    {
+      "id": "OM_SP_VIDEO_TEARDOWN-02",
+      "division": "research",
+      "owner": "om_sp_video_teardown",
+      "reviewer": "om_qa_coverage",
+      "applicability": "conditional",
+      "condition": "when real footage exists or is required for likeness",
+      "criterion": "Bukti unit/varian dan keterbatasan kualitas frame dipisah dari referensi prinsip."
+    },
+    {
+      "id": "OM_SP_VIDEO_TEARDOWN-03",
+      "division": "research",
+      "owner": "om_sp_video_teardown",
+      "reviewer": "om_qa_coverage",
+      "applicability": "conditional",
+      "condition": "when real footage exists or is required for likeness",
+      "criterion": "Urutan bongkar dan bagian yang terlihat dipetakan ke rakitan; tidak mengklaim akses video yang gagal."
+    },
+    {
+      "id": "OM_SP_VARIANT_DATUM-01",
+      "division": "research",
+      "owner": "om_sp_variant_datum",
+      "reviewer": "om_qa_coverage",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Variant, arrangement, nameplate bila terbukti, dan arah tampak dicatat."
+    },
+    {
+      "id": "OM_SP_VARIANT_DATUM-02",
+      "division": "research",
+      "owner": "om_sp_variant_datum",
+      "reviewer": "om_qa_coverage",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Skala, datum, toleransi model edukasi dan metode pengukuran ditetapkan bersama."
+    },
+    {
+      "id": "OM_SP_VARIANT_DATUM-03",
+      "division": "research",
+      "owner": "om_sp_variant_datum",
+      "reviewer": "om_qa_coverage",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Ukuran terukur dari gambar/foto tidak disamakan dengan dimensi OEM; konflik dimensi dicatat."
+    },
+    {
+      "id": "OM_SP_BOM_RECURSIVE-01",
+      "division": "inventory",
+      "owner": "om_sp_bom_recursive",
+      "reviewer": "om_qa_coverage",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Tidak ada rakitan aktif tanpa daftar anak atau alasan terminal fisik berbukti."
+    },
+    {
+      "id": "OM_SP_BOM_RECURSIVE-02",
+      "division": "inventory",
+      "owner": "om_sp_bom_recursive",
+      "reviewer": "om_qa_coverage",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Katalog posisi, part number, quantity dan instance terpisah; opsi tidak dijumlahkan."
+    },
+    {
+      "id": "OM_SP_BOM_RECURSIVE-03",
+      "division": "inventory",
+      "owner": "om_sp_bom_recursive",
+      "reviewer": "om_qa_coverage",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Setiap harapan yang hilang, parsial, model tunggal atau unresolved tercatat."
+    },
+    {
+      "id": "OM_SP_FASTENER_LOCKING-01",
+      "division": "inventory",
+      "owner": "om_sp_fastener_locking",
+      "reviewer": "om_qa_coverage",
+      "applicability": "conditional",
+      "condition": "when fasteners or locking parts exist",
+      "criterion": "Jumlah, pola, posisi, jenis head dan fungsi pengunci sesuai FIG/foto yang diketahui."
+    },
+    {
+      "id": "OM_SP_FASTENER_LOCKING-02",
+      "division": "inventory",
+      "owner": "om_sp_fastener_locking",
+      "reviewer": "om_qa_coverage",
+      "applicability": "conditional",
+      "condition": "when fasteners or locking parts exist",
+      "criterion": "Fastener yang dapat dilepas dipisah instance; thread fitur bukan suku cadang tambahan."
+    },
+    {
+      "id": "OM_SP_FASTENER_LOCKING-03",
+      "division": "inventory",
+      "owner": "om_sp_fastener_locking",
+      "reviewer": "om_qa_coverage",
+      "applicability": "conditional",
+      "condition": "when fasteners or locking parts exist",
+      "criterion": "Pin, washer dan retaining ring sesuai pasangan, ukuran yang belum terbukti berlabel."
+    },
+    {
+      "id": "OM_SP_BEARING_SEALS-01",
+      "division": "inventory",
+      "owner": "om_sp_bearing_seals",
+      "reviewer": "om_qa_coverage",
+      "applicability": "conditional",
+      "condition": "when bearings, bushings, or seals exist",
+      "criterion": "Jenis dan jumlah elemen penumpu/seal berdasarkan varian; bearing sealed tidak diurai tanpa dasar."
+    },
+    {
+      "id": "OM_SP_BEARING_SEALS-02",
+      "division": "inventory",
+      "owner": "om_sp_bearing_seals",
+      "reviewer": "om_qa_coverage",
+      "applicability": "conditional",
+      "condition": "when bearings, bushings, or seals exist",
+      "criterion": "Ring, cage, roller, lip dan seal yang diketahui dapat diperiksa terpisah."
+    },
+    {
+      "id": "OM_SP_BEARING_SEALS-03",
+      "division": "inventory",
+      "owner": "om_sp_bearing_seals",
+      "reviewer": "om_qa_coverage",
+      "applicability": "conditional",
+      "condition": "when bearings, bushings, or seals exist",
+      "criterion": "Alur/dudukan, sisi kontak, komponen diam/bergerak serta kekurangan data tercatat."
+    },
+    {
+      "id": "OM_SP_SERVICE_HARDWARE-01",
+      "division": "inventory",
+      "owner": "om_sp_service_hardware",
+      "reviewer": "om_qa_coverage",
+      "applicability": "conditional",
+      "condition": "when service hardware or connections exist",
+      "criterion": "Semua hardware yang terlihat/sumber identifikasi tercatat ke parent dan node."
+    },
+    {
+      "id": "OM_SP_SERVICE_HARDWARE-02",
+      "division": "inventory",
+      "owner": "om_sp_service_hardware",
+      "reviewer": "om_qa_coverage",
+      "applicability": "conditional",
+      "condition": "when service hardware or connections exist",
+      "criterion": "Port, nipple, drain/vent, gasket dan baut pasangan sesuai konfigurasi."
+    },
+    {
+      "id": "OM_SP_SERVICE_HARDWARE-03",
+      "division": "inventory",
+      "owner": "om_sp_service_hardware",
+      "reviewer": "om_qa_coverage",
+      "applicability": "conditional",
+      "condition": "when service hardware or connections exist",
+      "criterion": "Akses servis, orientasi dan dukungan clamp/bracket diperiksa."
+    },
+    {
+      "id": "OM_SP_MICRO_FEATURE_MAP-01",
+      "division": "inventory",
+      "owner": "om_sp_micro_feature_map",
+      "reviewer": "om_qa_coverage",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Fitur fungsional tiap part yang diketahui dipetakan ke ID part, bukan menambah BOM palsu."
+    },
+    {
+      "id": "OM_SP_MICRO_FEATURE_MAP-02",
+      "division": "inventory",
+      "owner": "om_sp_micro_feature_map",
+      "reviewer": "om_qa_coverage",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Thread, keyway, chamfer, fillet dan bore yang perlu ada dicatat dengan status dimensi."
+    },
+    {
+      "id": "OM_SP_MICRO_FEATURE_MAP-03",
+      "division": "inventory",
+      "owner": "om_sp_micro_feature_map",
+      "reviewer": "om_qa_coverage",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Perbandingan daftar fitur vs mesh hasil ekspor menunjukkan fitur yang tidak dibuat."
+    },
+    {
+      "id": "OM_SP_PRIMARY_FORM-01",
+      "division": "geometry",
+      "owner": "om_sp_primary_form",
+      "reviewer": "om_qa_geometry",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Outline depan/samping/atas dan 3/4 dibandingkan pada kamera serta skala sama."
+    },
+    {
+      "id": "OM_SP_PRIMARY_FORM-02",
+      "division": "geometry",
+      "owner": "om_sp_primary_form",
+      "reviewer": "om_qa_geometry",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Posisi volume utama, poros, flange, mounting dan tinggi-lebar-panjang sesuai datum."
+    },
+    {
+      "id": "OM_SP_PRIMARY_FORM-03",
+      "division": "geometry",
+      "owner": "om_sp_primary_form",
+      "reviewer": "om_qa_geometry",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Bentuk generik kotak/silinder yang menggantikan ciri OEM ditandai sebagai gap."
+    },
+    {
+      "id": "OM_SP_CASTING_RIBS-01",
+      "division": "geometry",
+      "owner": "om_sp_casting_ribs",
+      "reviewer": "om_qa_geometry",
+      "applicability": "conditional",
+      "condition": "when cast or forged housings exist",
+      "criterion": "Siluet coran, rib, boss, flange pad dan relief sesuai bukti gambar/foto."
+    },
+    {
+      "id": "OM_SP_CASTING_RIBS-02",
+      "division": "geometry",
+      "owner": "om_sp_casting_ribs",
+      "reviewer": "om_qa_geometry",
+      "applicability": "conditional",
+      "condition": "when cast or forged housings exist",
+      "criterion": "Ketebalan dinding dan rongga mengikuti sumber atau ditandai estimasi."
+    },
+    {
+      "id": "OM_SP_CASTING_RIBS-03",
+      "division": "geometry",
+      "owner": "om_sp_casting_ribs",
+      "reviewer": "om_qa_geometry",
+      "applicability": "conditional",
+      "condition": "when cast or forged housings exist",
+      "criterion": "Boolean port tidak merusak coran, rusuk, dudukan atau cover di luar daerah edit."
+    },
+    {
+      "id": "OM_SP_MACHINED_FEATURES-01",
+      "division": "geometry",
+      "owner": "om_sp_machined_features",
+      "reviewer": "om_qa_geometry",
+      "applicability": "conditional",
+      "condition": "when machined or fitted surfaces exist",
+      "criterion": "Permukaan duduk, bore dan pola lubang nyata terbentuk di mesh."
+    },
+    {
+      "id": "OM_SP_MACHINED_FEATURES-02",
+      "division": "geometry",
+      "owner": "om_sp_machined_features",
+      "reviewer": "om_qa_geometry",
+      "applicability": "conditional",
+      "condition": "when machined or fitted surfaces exist",
+      "criterion": "Chamfer/fillet/step dibedakan dari sekadar normal shading; ukuran bersumber atau estimasi."
+    },
+    {
+      "id": "OM_SP_MACHINED_FEATURES-03",
+      "division": "geometry",
+      "owner": "om_sp_machined_features",
+      "reviewer": "om_qa_geometry",
+      "applicability": "conditional",
+      "condition": "when machined or fitted surfaces exist",
+      "criterion": "Kontak, arah sumbu, concentricity dan orientasi pasangan diukur dari ekspor."
+    },
+    {
+      "id": "OM_SP_INTERNAL_CAVITIES-01",
+      "division": "geometry",
+      "owner": "om_sp_internal_cavities",
+      "reviewer": "om_qa_geometry",
+      "applicability": "conditional",
+      "condition": "when hidden chambers or internal passages exist",
+      "criterion": "Penampang menunjukkan rongga dan dinding aktual; tidak membuat solid palsu di lokasi fluida."
+    },
+    {
+      "id": "OM_SP_INTERNAL_CAVITIES-02",
+      "division": "geometry",
+      "owner": "om_sp_internal_cavities",
+      "reviewer": "om_qa_geometry",
+      "applicability": "conditional",
+      "condition": "when hidden chambers or internal passages exist",
+      "criterion": "Lubang tembus, dudukan seal dan port dalam cocok dengan rakitan pasangan."
+    },
+    {
+      "id": "OM_SP_INTERNAL_CAVITIES-03",
+      "division": "geometry",
+      "owner": "om_sp_internal_cavities",
+      "reviewer": "om_qa_geometry",
+      "applicability": "conditional",
+      "condition": "when hidden chambers or internal passages exist",
+      "criterion": "X-ray/section membuka bagian yang tepat dan geometri yang tidak diketahui tetap ditandai."
+    },
+    {
+      "id": "OM_SP_PIPE_SOLID-01",
+      "division": "geometry",
+      "owner": "om_sp_pipe_solid",
+      "reviewer": "om_qa_geometry",
+      "applicability": "conditional",
+      "condition": "when piping or hoses exist",
+      "criterion": "Geometri pipa menyambung port asal dan tujuan, tidak menggantung/terpotong."
+    },
+    {
+      "id": "OM_SP_PIPE_SOLID-02",
+      "division": "geometry",
+      "owner": "om_sp_pipe_solid",
+      "reviewer": "om_qa_geometry",
+      "applicability": "conditional",
+      "condition": "when piping or hoses exist",
+      "criterion": "Lumen, wall dan flange/fitting terpisah secara logis; bend tidak menembus komponen lain."
+    },
+    {
+      "id": "OM_SP_PIPE_SOLID-03",
+      "division": "geometry",
+      "owner": "om_sp_pipe_solid",
+      "reviewer": "om_qa_geometry",
+      "applicability": "conditional",
+      "condition": "when piping or hoses exist",
+      "criterion": "Pipa diperiksa pada posisi terpasang dan kondisi gerak yang relevan."
+    },
+    {
+      "id": "OM_SP_ASSEMBLY_FIT-01",
+      "division": "geometry",
+      "owner": "om_sp_assembly_fit",
+      "reviewer": "om_qa_geometry",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Origin, axis, transform terpasang, mating part dan satuan konsisten."
+    },
+    {
+      "id": "OM_SP_ASSEMBLY_FIT-02",
+      "division": "geometry",
+      "owner": "om_sp_assembly_fit",
+      "reviewer": "om_qa_geometry",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Periksa clearance, kontak seal/fit yang disengaja, benturan tak sah, duplikasi dan komponen hilang."
+    },
+    {
+      "id": "OM_SP_ASSEMBLY_FIT-03",
+      "division": "geometry",
+      "owner": "om_sp_assembly_fit",
+      "reviewer": "om_qa_geometry",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Explode/reassemble mengembalikan transform yang sama; tidak mengubah geometri baseline tanpa otorisasi."
+    },
+    {
+      "id": "OM_SP_VALVE_ENGINEERING-01",
+      "division": "systems",
+      "owner": "om_sp_valve_engineering",
+      "reviewer": "om_qa_coverage",
+      "applicability": "conditional",
+      "condition": "when valves are within the ordered scope",
+      "criterion": "Stem/disc/ball/seat/gland/packing serta pengikat sesuai konstruksi spesifik."
+    },
+    {
+      "id": "OM_SP_VALVE_ENGINEERING-02",
+      "division": "systems",
+      "owner": "om_sp_valve_engineering",
+      "reviewer": "om_qa_coverage",
+      "applicability": "conditional",
+      "condition": "when valves are within the ordered scope",
+      "criterion": "Port dan seal menjelaskan kondisi buka/tutup, non-return/actuator bila berlaku."
+    },
+    {
+      "id": "OM_SP_VALVE_ENGINEERING-03",
+      "division": "systems",
+      "owner": "om_sp_valve_engineering",
+      "reviewer": "om_qa_coverage",
+      "applicability": "conditional",
+      "condition": "when valves are within the ordered scope",
+      "criterion": "Stroke/rotasi, posisi duduk dan arah aliran tidak dipertukarkan antar tipe."
+    },
+    {
+      "id": "OM_SP_COMPRESSOR-01",
+      "division": "systems",
+      "owner": "om_sp_compressor",
+      "reviewer": "om_qa_coverage",
+      "applicability": "conditional",
+      "condition": "when compressor assemblies exist",
+      "criterion": "Sistem kompresi, intake/discharge, check/unloader, cooler dan lubrikasi sesuai jenis."
+    },
+    {
+      "id": "OM_SP_COMPRESSOR-02",
+      "division": "systems",
+      "owner": "om_sp_compressor",
+      "reviewer": "om_qa_coverage",
+      "applicability": "conditional",
+      "condition": "when compressor assemblies exist",
+      "criterion": "Rakitan tiap tahap sampai valve plate, spring, piston/ring dan dudukan sesuai sumber."
+    },
+    {
+      "id": "OM_SP_COMPRESSOR-03",
+      "division": "systems",
+      "owner": "om_sp_compressor",
+      "reviewer": "om_qa_coverage",
+      "applicability": "conditional",
+      "condition": "when compressor assemblies exist",
+      "criterion": "Siklus, jalur tekanan dan kondisi start/run dibedakan; temperatur tidak diklaim terukur tanpa bukti."
+    },
+    {
+      "id": "OM_SP_SEPARATOR-01",
+      "division": "systems",
+      "owner": "om_sp_separator",
+      "reviewer": "om_qa_coverage",
+      "applicability": "conditional",
+      "condition": "when separator assemblies exist",
+      "criterion": "Konstruksi bowl/drive, jumlah disc yang diketahui, distributor, seal dan jalur keluaran dipetakan."
+    },
+    {
+      "id": "OM_SP_SEPARATOR-02",
+      "division": "systems",
+      "owner": "om_sp_separator",
+      "reviewer": "om_qa_coverage",
+      "applicability": "conditional",
+      "condition": "when separator assemblies exist",
+      "criterion": "Fase minyak/air/sludge mengikuti tipe purifier/clarifier dan keadaan; tidak menciptakan discharge palsu."
+    },
+    {
+      "id": "OM_SP_SEPARATOR-03",
+      "division": "systems",
+      "owner": "om_sp_separator",
+      "reviewer": "om_qa_coverage",
+      "applicability": "conditional",
+      "condition": "when separator assemblies exist",
+      "criterion": "Spin-up, feed, seal dan pengoperasian mengikuti data serta batas simulasi edukasi."
+    },
+    {
+      "id": "OM_SP_CENTRIFUGAL_PUMP-01",
+      "division": "systems",
+      "owner": "om_sp_centrifugal_pump",
+      "reviewer": "om_qa_coverage",
+      "applicability": "conditional",
+      "condition": "when centrifugal pumps exist",
+      "criterion": "Impeller/volute/eye, arah putar dan jalur isap-tekan sesuai varian."
+    },
+    {
+      "id": "OM_SP_CENTRIFUGAL_PUMP-02",
+      "division": "systems",
+      "owner": "om_sp_centrifugal_pump",
+      "reviewer": "om_qa_coverage",
+      "applicability": "conditional",
+      "condition": "when centrifugal pumps exist",
+      "criterion": "Subkomponen coupling/bearing/seal/wear ring sampai leaf berbukti."
+    },
+    {
+      "id": "OM_SP_CENTRIFUGAL_PUMP-03",
+      "division": "systems",
+      "owner": "om_sp_centrifugal_pump",
+      "reviewer": "om_qa_coverage",
+      "applicability": "conditional",
+      "condition": "when centrifugal pumps exist",
+      "criterion": "Celah impeller, seal dan poros cocok; startup/flow/cavitation hanya bila sumber mendukung."
+    },
+    {
+      "id": "OM_SP_HEAT_EXCHANGE-01",
+      "division": "systems",
+      "owner": "om_sp_heat_exchange",
+      "reviewer": "om_qa_coverage",
+      "applicability": "conditional",
+      "condition": "when evaporator, condenser, heat exchange, or FWG is in scope",
+      "criterion": "Konfigurasi tube/plate/core dan port tiap media dipisah sesuai unit."
+    },
+    {
+      "id": "OM_SP_HEAT_EXCHANGE-02",
+      "division": "systems",
+      "owner": "om_sp_heat_exchange",
+      "reviewer": "om_qa_coverage",
+      "applicability": "conditional",
+      "condition": "when evaporator, condenser, heat exchange, or FWG is in scope",
+      "criterion": "Internal bundle, baffle, gasket dan alat vakum/demister yang berlaku terdata."
+    },
+    {
+      "id": "OM_SP_HEAT_EXCHANGE-03",
+      "division": "systems",
+      "owner": "om_sp_heat_exchange",
+      "reviewer": "om_qa_coverage",
+      "applicability": "conditional",
+      "condition": "when evaporator, condenser, heat exchange, or FWG is in scope",
+      "criterion": "Jalur panas/dingin, evaporation/condensation hanya jika relevan dan terlabel kondisi."
+    },
+    {
+      "id": "OM_SP_HYDRAULIC_ELECTRICAL-01",
+      "division": "systems",
+      "owner": "om_sp_hydraulic_electrical",
+      "reviewer": "om_qa_coverage",
+      "applicability": "conditional",
+      "condition": "when hydraulic, pneumatic, or electrical controls exist",
+      "criterion": "Jenis actuator, motor, sensor dan konektor dipetakan ke sumber dan state."
+    },
+    {
+      "id": "OM_SP_HYDRAULIC_ELECTRICAL-02",
+      "division": "systems",
+      "owner": "om_sp_hydraulic_electrical",
+      "reviewer": "om_qa_coverage",
+      "applicability": "conditional",
+      "condition": "when hydraulic, pneumatic, or electrical controls exist",
+      "criterion": "Jalur hidraulik/pneumatik/kabel tidak bercampur atau berakhir tanpa port."
+    },
+    {
+      "id": "OM_SP_HYDRAULIC_ELECTRICAL-03",
+      "division": "systems",
+      "owner": "om_sp_hydraulic_electrical",
+      "reviewer": "om_qa_coverage",
+      "applicability": "conditional",
+      "condition": "when hydraulic, pneumatic, or electrical controls exist",
+      "criterion": "Control state/limit/interlock yang tidak diketahui tidak diklaim sebagai sistem nyata."
+    },
+    {
+      "id": "OM_SP_METAL_PBR-01",
+      "division": "materials",
+      "owner": "om_sp_metal_pbr",
+      "reviewer": "om_qa_lookdev",
+      "applicability": "conditional",
+      "condition": "when metal surfaces exist",
+      "criterion": "Material tiap komponen dibedakan dari warna cat dan identitas OEM yang belum pasti."
+    },
+    {
+      "id": "OM_SP_METAL_PBR-02",
+      "division": "materials",
+      "owner": "om_sp_metal_pbr",
+      "reviewer": "om_qa_lookdev",
+      "applicability": "conditional",
+      "condition": "when metal surfaces exist",
+      "criterion": "Metalness/roughness dan orientasi machining mengikuti jenis permukaan, tidak seragam krom."
+    },
+    {
+      "id": "OM_SP_METAL_PBR-03",
+      "division": "materials",
+      "owner": "om_sp_metal_pbr",
+      "reviewer": "om_qa_lookdev",
+      "applicability": "conditional",
+      "condition": "when metal surfaces exist",
+      "criterion": "Close-up sebelum/sesudah di cahaya sama membuktikan bentuk dan refleksi terbaca."
+    },
+    {
+      "id": "OM_SP_CAST_PAINT-01",
+      "division": "materials",
+      "owner": "om_sp_cast_paint",
+      "reviewer": "om_qa_lookdev",
+      "applicability": "conditional",
+      "condition": "when coated or cast surfaces exist",
+      "criterion": "Warna cat dirujuk foto unit dan kondisi cahaya; estimasi dicatat."
+    },
+    {
+      "id": "OM_SP_CAST_PAINT-02",
+      "division": "materials",
+      "owner": "om_sp_cast_paint",
+      "reviewer": "om_qa_lookdev",
+      "applicability": "conditional",
+      "condition": "when coated or cast surfaces exist",
+      "criterion": "PBR cat nonmetal dan bagian machining tidak disamakan; roughness/detail cor proporsional."
+    },
+    {
+      "id": "OM_SP_CAST_PAINT-03",
+      "division": "materials",
+      "owner": "om_sp_cast_paint",
+      "reviewer": "om_qa_lookdev",
+      "applicability": "conditional",
+      "condition": "when coated or cast surfaces exist",
+      "criterion": "Tidak menambah karat, minyak atau kerusakan fiktif yang menyerupai kondisi unit sebenarnya."
+    },
+    {
+      "id": "OM_SP_RUBBER_GLASS-01",
+      "division": "materials",
+      "owner": "om_sp_rubber_glass",
+      "reviewer": "om_qa_lookdev",
+      "applicability": "conditional",
+      "condition": "when polymers, seals, gasket or transparent surfaces exist",
+      "criterion": "Elastomer dan gasket tidak menyerupai logam; material spesifik tidak ditebak."
+    },
+    {
+      "id": "OM_SP_RUBBER_GLASS-02",
+      "division": "materials",
+      "owner": "om_sp_rubber_glass",
+      "reviewer": "om_qa_lookdev",
+      "applicability": "conditional",
+      "condition": "when polymers, seals, gasket or transparent surfaces exist",
+      "criterion": "Sight glass/transparent cover memperlihatkan volume yang memang ada, bukan efek palsu."
+    },
+    {
+      "id": "OM_SP_RUBBER_GLASS-03",
+      "division": "materials",
+      "owner": "om_sp_rubber_glass",
+      "reviewer": "om_qa_lookdev",
+      "applicability": "conditional",
+      "condition": "when polymers, seals, gasket or transparent surfaces exist",
+      "criterion": "Transparansi dan X-ray tidak menghilangkan permukaan/ID komponen."
+    },
+    {
+      "id": "OM_SP_SURFACE_TEXTURE-01",
+      "division": "materials",
+      "owner": "om_sp_surface_texture",
+      "reviewer": "om_qa_lookdev",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Detail permukaan memakai bukti atau gaya berlabel; tidak mengganti bentuk dengan texture palsu."
+    },
+    {
+      "id": "OM_SP_SURFACE_TEXTURE-02",
+      "division": "materials",
+      "owner": "om_sp_surface_texture",
+      "reviewer": "om_qa_lookdev",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Tidak ada seam/repetition/aliasing yang mengganggu; skala detail konsisten dengan ukuran mesin."
+    },
+    {
+      "id": "OM_SP_SURFACE_TEXTURE-03",
+      "division": "materials",
+      "owner": "om_sp_surface_texture",
+      "reviewer": "om_qa_lookdev",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Detail close-up dipertahankan pada LOD yang sesuai; lisensi texture aman."
+    },
+    {
+      "id": "OM_SP_LIGHTING_CAMERA-01",
+      "division": "materials",
+      "owner": "om_sp_lighting_camera",
+      "reviewer": "om_qa_lookdev",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Render netral dan final dari enam sudut serta close-up dibandingkan; framing tidak memotong mesin."
+    },
+    {
+      "id": "OM_SP_LIGHTING_CAMERA-02",
+      "division": "materials",
+      "owner": "om_sp_lighting_camera",
+      "reviewer": "om_qa_lookdev",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Refleksi, bayangan kontak dan exposure membedakan bentuk tanpa silau/gelap berlebihan."
+    },
+    {
+      "id": "OM_SP_LIGHTING_CAMERA-03",
+      "division": "materials",
+      "owner": "om_sp_lighting_camera",
+      "reviewer": "om_qa_lookdev",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Kamera fokus komponen serta X-ray tidak menyembunyikan fungsi/part; desktop dan HP terbaca."
+    },
+    {
+      "id": "OM_SP_OPERATION_CLOCK-01",
+      "division": "motion",
+      "owner": "om_sp_operation_clock",
+      "reviewer": "om_qa_motion",
+      "applicability": "conditional",
+      "condition": "when operation simulation is in scope",
+      "criterion": "Satu clock otoritatif menggerakkan mekanisme, fluida, efek dan audio terkait."
+    },
+    {
+      "id": "OM_SP_OPERATION_CLOCK-02",
+      "division": "motion",
+      "owner": "om_sp_operation_clock",
+      "reviewer": "om_qa_motion",
+      "applicability": "conditional",
+      "condition": "when operation simulation is in scope",
+      "criterion": "Start/run/stop/pause/resume/reset dan perubahan speed diuji melalui UI; tidak perlu pilih media satu per satu."
+    },
+    {
+      "id": "OM_SP_OPERATION_CLOCK-03",
+      "division": "motion",
+      "owner": "om_sp_operation_clock",
+      "reviewer": "om_qa_motion",
+      "applicability": "conditional",
+      "condition": "when operation simulation is in scope",
+      "criterion": "State awal dan akhir sesuai mekanisme; reset tidak menumpuk offset; label gerak lambat jelas."
+    },
+    {
+      "id": "OM_SP_ROTATING_DRIVE-01",
+      "division": "motion",
+      "owner": "om_sp_rotating_drive",
+      "reviewer": "om_qa_motion",
+      "applicability": "conditional",
+      "condition": "when rotating mechanisms exist",
+      "criterion": "Sumbu/pivot, rasio putar, arah, phase dan pengikut dicatat per mesh."
+    },
+    {
+      "id": "OM_SP_ROTATING_DRIVE-02",
+      "division": "motion",
+      "owner": "om_sp_rotating_drive",
+      "reviewer": "om_qa_motion",
+      "applicability": "conditional",
+      "condition": "when rotating mechanisms exist",
+      "criterion": "Housing/race diam tidak ikut berputar; gear/coupling/pasak meneruskan gerak."
+    },
+    {
+      "id": "OM_SP_ROTATING_DRIVE-03",
+      "division": "motion",
+      "owner": "om_sp_rotating_drive",
+      "reviewer": "om_qa_motion",
+      "applicability": "conditional",
+      "condition": "when rotating mechanisms exist",
+      "criterion": "Uji pose gerak dan gear contact dengan langkah sampling yang dicatat."
+    },
+    {
+      "id": "OM_SP_LINEAR_ACTUATION-01",
+      "division": "motion",
+      "owner": "om_sp_linear_actuation",
+      "reviewer": "om_qa_motion",
+      "applicability": "conditional",
+      "condition": "when reciprocating or actuated parts exist",
+      "criterion": "Stroke, pivot, fase dan kondisi gerak sesuai jenis mekanisme."
+    },
+    {
+      "id": "OM_SP_LINEAR_ACTUATION-02",
+      "division": "motion",
+      "owner": "om_sp_linear_actuation",
+      "reviewer": "om_qa_motion",
+      "applicability": "conditional",
+      "condition": "when reciprocating or actuated parts exist",
+      "criterion": "Spring, valve, plunger, piston dan follower bergerak tanpa penetrasi tidak sah pada pose yang diuji."
+    },
+    {
+      "id": "OM_SP_LINEAR_ACTUATION-03",
+      "division": "motion",
+      "owner": "om_sp_linear_actuation",
+      "reviewer": "om_qa_motion",
+      "applicability": "conditional",
+      "condition": "when reciprocating or actuated parts exist",
+      "criterion": "Fase aktuasi, posisi duduk, return/limit dan reset diuji pada mesh hasil ekspor."
+    },
+    {
+      "id": "OM_SP_THERMAL_STATE-01",
+      "division": "motion",
+      "owner": "om_sp_thermal_state",
+      "reviewer": "om_qa_motion",
+      "applicability": "conditional",
+      "condition": "when flow or thermal/pressure changes are represented",
+      "criterion": "Perubahan state didasarkan data mesin atau asumsi edukasi yang eksplisit."
+    },
+    {
+      "id": "OM_SP_THERMAL_STATE-02",
+      "division": "motion",
+      "owner": "om_sp_thermal_state",
+      "reviewer": "om_qa_motion",
+      "applicability": "conditional",
+      "condition": "when flow or thermal/pressure changes are represented",
+      "criterion": "Bypass, heat exchange, tekanan dan fase tidak diklaim CFD atau nilai OEM tanpa bukti."
+    },
+    {
+      "id": "OM_SP_THERMAL_STATE-03",
+      "division": "motion",
+      "owner": "om_sp_thermal_state",
+      "reviewer": "om_qa_motion",
+      "applicability": "conditional",
+      "condition": "when flow or thermal/pressure changes are represented",
+      "criterion": "State mengendalikan visual secara konsisten dan tidak mengubah rute faktual."
+    },
+    {
+      "id": "OM_SP_LIQUID_VFX-01",
+      "division": "effects",
+      "owner": "om_sp_liquid_vfx",
+      "reviewer": "om_qa_lookdev",
+      "applicability": "conditional",
+      "condition": "when liquids are visualized",
+      "criterion": "Air/oli/bahan bakar yang relevan punya karakter optik berbeda, bukan garis neon sama."
+    },
+    {
+      "id": "OM_SP_LIQUID_VFX-02",
+      "division": "effects",
+      "owner": "om_sp_liquid_vfx",
+      "reviewer": "om_qa_lookdev",
+      "applicability": "conditional",
+      "condition": "when liquids are visualized",
+      "criterion": "Arah dan kecepatan ilustratif mengikuti rute serta clock; efek tetap dalam lintasan terdaftar."
+    },
+    {
+      "id": "OM_SP_LIQUID_VFX-03",
+      "division": "effects",
+      "owner": "om_sp_liquid_vfx",
+      "reviewer": "om_qa_lookdev",
+      "applicability": "conditional",
+      "condition": "when liquids are visualized",
+      "criterion": "Frame menunjukkan kedalaman, pantulan halus dan keterbacaan dalam X-ray tanpa menghapus tanda estimasi."
+    },
+    {
+      "id": "OM_SP_GAS_VFX-01",
+      "division": "effects",
+      "owner": "om_sp_gas_vfx",
+      "reviewer": "om_qa_lookdev",
+      "applicability": "conditional",
+      "condition": "when gas, vapor, or air is visualized",
+      "criterion": "Gas dibedakan dari badan cair; arah, fase dan perubahan kondisi berdasarkan sistem."
+    },
+    {
+      "id": "OM_SP_GAS_VFX-02",
+      "division": "effects",
+      "owner": "om_sp_gas_vfx",
+      "reviewer": "om_qa_lookdev",
+      "applicability": "conditional",
+      "condition": "when gas, vapor, or air is visualized",
+      "criterion": "Visual kompresi/ekspansi mengikuti lifecycle, bukan sekadar particle loop."
+    },
+    {
+      "id": "OM_SP_GAS_VFX-03",
+      "division": "effects",
+      "owner": "om_sp_gas_vfx",
+      "reviewer": "om_qa_lookdev",
+      "applicability": "conditional",
+      "condition": "when gas, vapor, or air is visualized",
+      "criterion": "Tidak menambahkan asap/uap fiktif; lintasan tak terbukti tetap ditandai."
+    },
+    {
+      "id": "OM_SP_THERMAL_VFX-01",
+      "division": "effects",
+      "owner": "om_sp_thermal_vfx",
+      "reviewer": "om_qa_lookdev",
+      "applicability": "conditional",
+      "condition": "when thermal changes are visualized",
+      "criterion": "Gradien panas/dingin hanya pada segmen yang didukung state/arah; legenda membedakan media dan suhu."
+    },
+    {
+      "id": "OM_SP_THERMAL_VFX-02",
+      "division": "effects",
+      "owner": "om_sp_thermal_vfx",
+      "reviewer": "om_qa_lookdev",
+      "applicability": "conditional",
+      "condition": "when thermal changes are visualized",
+      "criterion": "Transisi warna mengikuti waktu dan lintasan, tidak menyatakan angka suhu tanpa sumber."
+    },
+    {
+      "id": "OM_SP_THERMAL_VFX-03",
+      "division": "effects",
+      "owner": "om_sp_thermal_vfx",
+      "reviewer": "om_qa_lookdev",
+      "applicability": "conditional",
+      "condition": "when thermal changes are visualized",
+      "criterion": "Frame awal, steady state dan stop membuktikan efek tidak menyala pada bagian yang salah."
+    },
+    {
+      "id": "OM_SP_SEPARATION_VFX-01",
+      "division": "effects",
+      "owner": "om_sp_separation_vfx",
+      "reviewer": "om_qa_lookdev",
+      "applicability": "conditional",
+      "condition": "when centrifugal separation is visualized",
+      "criterion": "Zona fase mengikuti bowl dan konfigurasi nyata; tidak ada aliran melintasi dinding atau outlet salah."
+    },
+    {
+      "id": "OM_SP_SEPARATION_VFX-02",
+      "division": "effects",
+      "owner": "om_sp_separation_vfx",
+      "reviewer": "om_qa_lookdev",
+      "applicability": "conditional",
+      "condition": "when centrifugal separation is visualized",
+      "criterion": "Minyak/air/sludge dibedakan secara optik, feed/clean output mengikuti sequence."
+    },
+    {
+      "id": "OM_SP_SEPARATION_VFX-03",
+      "division": "effects",
+      "owner": "om_sp_separation_vfx",
+      "reviewer": "om_qa_lookdev",
+      "applicability": "conditional",
+      "condition": "when centrifugal separation is visualized",
+      "criterion": "Visual separasi kualitatif diberi label, bukan perhitungan CFD atau efisiensi OEM."
+    },
+    {
+      "id": "OM_SP_COMBUSTION_VFX-01",
+      "division": "effects",
+      "owner": "om_sp_combustion_vfx",
+      "reviewer": "om_qa_lookdev",
+      "applicability": "conditional",
+      "condition": "when combustion is part of the target machine",
+      "criterion": "Semburan dan api mengikuti sudut engkol, firing order dan volume ruang bakar yang didukung."
+    },
+    {
+      "id": "OM_SP_COMBUSTION_VFX-02",
+      "division": "effects",
+      "owner": "om_sp_combustion_vfx",
+      "reviewer": "om_qa_lookdev",
+      "applicability": "conditional",
+      "condition": "when combustion is part of the target machine",
+      "criterion": "Efek tidak menembus piston/liner; kilau, ekspansi dan bara tidak berlebihan."
+    },
+    {
+      "id": "OM_SP_COMBUSTION_VFX-03",
+      "division": "effects",
+      "owner": "om_sp_combustion_vfx",
+      "reviewer": "om_qa_lookdev",
+      "applicability": "conditional",
+      "condition": "when combustion is part of the target machine",
+      "criterion": "Uji frame fase injeksi/ignition/expansion/afterglow dengan shader bersama; batas estimasi jelas."
+    },
+    {
+      "id": "OM_SP_INDUSTRIAL_AUDIO-01",
+      "division": "effects",
+      "owner": "om_sp_industrial_audio",
+      "reviewer": "om_qa_lookdev",
+      "applicability": "conditional",
+      "condition": "when sound is part of the workspace scope",
+      "criterion": "Rekaman sah atau audio sintetis berlabel; tidak menyebut suara sintetis sebagai rekaman OEM."
+    },
+    {
+      "id": "OM_SP_INDUSTRIAL_AUDIO-02",
+      "division": "effects",
+      "owner": "om_sp_industrial_audio",
+      "reviewer": "om_qa_lookdev",
+      "applicability": "conditional",
+      "condition": "when sound is part of the workspace scope",
+      "criterion": "Suara aktif melalui interaksi pengguna, mengikuti start/run/stop dan mute/volume."
+    },
+    {
+      "id": "OM_SP_INDUSTRIAL_AUDIO-03",
+      "division": "effects",
+      "owner": "om_sp_industrial_audio",
+      "reviewer": "om_qa_lookdev",
+      "applicability": "conditional",
+      "condition": "when sound is part of the workspace scope",
+      "criterion": "Jeda, resume, reset, tab background dan cleanup audio tidak menghasilkan suara tersangkut."
+    },
+    {
+      "id": "OM_SP_RUNTIME_CONTRACT-01",
+      "division": "integration",
+      "owner": "om_sp_runtime_contract",
+      "reviewer": "om_qa_web_release",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Manifest model/data, master dan runtime version-pin; perubahan UI tidak mengubah hash model."
+    },
+    {
+      "id": "OM_SP_RUNTIME_CONTRACT-02",
+      "division": "integration",
+      "owner": "om_sp_runtime_contract",
+      "reviewer": "om_qa_web_release",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "ID, bind pose, selection, lifecycle dan state tetap saat UI diganti."
+    },
+    {
+      "id": "OM_SP_RUNTIME_CONTRACT-03",
+      "division": "integration",
+      "owner": "om_sp_runtime_contract",
+      "reviewer": "om_qa_web_release",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Test kontrak dua UI atau adapter yang tersedia; fallback berlabel tanpa klaim render palsu."
+    },
+    {
+      "id": "OM_SP_NESTED_EXPLORER-01",
+      "division": "integration",
+      "owner": "om_sp_nested_explorer",
+      "reviewer": "qa_visual_viewer",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Ketuk part→subassembly→leaf yang dikenal dari sumber; internal benar-benar bisa dipilih."
+    },
+    {
+      "id": "OM_SP_NESTED_EXPLORER-02",
+      "division": "integration",
+      "owner": "om_sp_nested_explorer",
+      "reviewer": "qa_visual_viewer",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Explode/reset, X-ray, focus dan back mempertahankan ID/kamera/state sesuai kontrak."
+    },
+    {
+      "id": "OM_SP_NESTED_EXPLORER-03",
+      "division": "integration",
+      "owner": "om_sp_nested_explorer",
+      "reviewer": "qa_visual_viewer",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Kontrol mobile terbaca, label dapat disembunyikan, tidak ada tombol dummy."
+    },
+    {
+      "id": "OM_SP_WEBGL_PERFORMANCE-01",
+      "division": "integration",
+      "owner": "om_sp_webgl_performance",
+      "reviewer": "om_qa_web_release",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Shader dikompilasi pada runtime web aktual; tidak ada error/blank scene dalam cakupan uji."
+    },
+    {
+      "id": "OM_SP_WEBGL_PERFORMANCE-02",
+      "division": "integration",
+      "owner": "om_sp_webgl_performance",
+      "reviewer": "om_qa_web_release",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Ukur frame time, load dan memory dengan perangkat/runtime tercatat; emulasi bukan HP fisik."
+    },
+    {
+      "id": "OM_SP_WEBGL_PERFORMANCE-03",
+      "division": "integration",
+      "owner": "om_sp_webgl_performance",
+      "reviewer": "om_qa_web_release",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "LOD dan optimasi tidak menghapus part interaktif atau merusak ID, fungsi dan kualitas yang disepakati."
+    },
+    {
+      "id": "OM_SP_CLOUD_REVIEW-01",
+      "division": "integration",
+      "owner": "om_sp_cloud_review",
+      "reviewer": "om_qa_web_release",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Aset yang disajikan cocok dengan hash hasil QA, dapat dipulihkan, dan model tampil inline di Alur."
+    },
+    {
+      "id": "OM_SP_CLOUD_REVIEW-02",
+      "division": "integration",
+      "owner": "om_sp_cloud_review",
+      "reviewer": "om_qa_web_release",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Owner login diuji; nonowner/unauthenticated ditolak; katalog, harga, entitlement tidak diubah."
+    },
+    {
+      "id": "OM_SP_CLOUD_REVIEW-03",
+      "division": "integration",
+      "owner": "om_sp_cloud_review",
+      "reviewer": "om_qa_web_release",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Master, sumber dan QA disimpan privat sesuai hak akses; tidak perlu unduh ZIP/clone penuh di laptop."
+    },
+    {
+      "id": "REFERENSI_VISUAL-01",
+      "division": "research",
+      "owner": "referensi_visual",
+      "reviewer": "om_qa_coverage",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Foto nyata benar-benar dibuka; sudut, sisi dan penanda bentuk tercatat."
+    },
+    {
+      "id": "REFERENSI_VISUAL-02",
+      "division": "research",
+      "owner": "referensi_visual",
+      "reviewer": "om_qa_coverage",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Kamera render cocok dengan foto pembanding; selisih tidak disembunyikan oleh warna."
+    },
+    {
+      "id": "PEMODEL_EKSTERIOR-01",
+      "division": "geometry",
+      "owner": "pemodel_eksterior",
+      "reviewer": "om_qa_geometry",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Model eksterior mengikuti datum serta detail khas; bentuk coran dan aksesori tidak disederhanakan tanpa catatan."
+    },
+    {
+      "id": "PEMODEL_EKSTERIOR-02",
+      "division": "geometry",
+      "owner": "pemodel_eksterior",
+      "reviewer": "om_qa_geometry",
+      "applicability": "always",
+      "condition": "always",
+      "criterion": "Ekspor eksterior dan inventaris sinkron; render netral serta warna dibuka."
+    },
+    {
+      "id": "SPESIALIS_BLOK_POROS_PISTON-01",
+      "division": "systems",
+      "owner": "spesialis_blok_poros_piston",
+      "reviewer": "om_qa_coverage",
+      "applicability": "conditional",
+      "condition": "when engine block, crankshaft, liner or piston exist",
+      "criterion": "Cakupan blok/liner/cranktrain mencakup bagian kecil berdasarkan sumber."
+    },
+    {
+      "id": "SPESIALIS_BLOK_POROS_PISTON-02",
+      "division": "systems",
+      "owner": "spesialis_blok_poros_piston",
+      "reviewer": "om_qa_coverage",
+      "applicability": "conditional",
+      "condition": "when engine block, crankshaft, liner or piston exist",
+      "criterion": "Posisi rakitan dan komponen tersembunyi cocok dengan gambar potongan."
+    },
+    {
+      "id": "SPESIALIS_EFEK_VISUAL-01",
+      "division": "effects",
+      "owner": "spesialis_efek_visual",
+      "reviewer": "om_qa_lookdev",
+      "applicability": "conditional",
+      "condition": "when shared fluid or combustion shader is used or modified",
+      "criterion": "Gunakan pustaka shader bersama dan ikuti GEMINI.md serta batas file; API/rute tetap."
+    },
+    {
+      "id": "SPESIALIS_EFEK_VISUAL-02",
+      "division": "effects",
+      "owner": "spesialis_efek_visual",
+      "reviewer": "om_qa_lookdev",
+      "applicability": "conditional",
+      "condition": "when shared fluid or combustion shader is used or modified",
+      "criterion": "Bukti render sebelum/sesudah dan uji kontrak shader; tidak meluluskan CPU sebagai GPU."
+    },
+    {
+      "id": "SPESIALIS_INJEKSI_BAHAN_BAKAR-01",
+      "division": "systems",
+      "owner": "spesialis_injeksi_bahan_bakar",
+      "reviewer": "om_qa_coverage",
+      "applicability": "conditional",
+      "condition": "when fuel injection assemblies exist",
+      "criterion": "BOM pump/governor/injector sampai plunger, spring, needle dan seal yang terbukti."
+    },
+    {
+      "id": "SPESIALIS_INJEKSI_BAHAN_BAKAR-02",
+      "division": "systems",
+      "owner": "spesialis_injeksi_bahan_bakar",
+      "reviewer": "om_qa_coverage",
+      "applicability": "conditional",
+      "condition": "when fuel injection assemblies exist",
+      "criterion": "Port, fungsi, fase dan bentuk tersembunyi diperiksa tanpa menebak nomor part."
+    },
+    {
+      "id": "SPESIALIS_JALUR_FLUIDA-01",
+      "division": "motion",
+      "owner": "spesialis_jalur_fluida",
+      "reviewer": "om_qa_motion",
+      "applicability": "conditional",
+      "condition": "when physical fluid routes exist",
+      "criterion": "Register port, lumen, carrier dan koneksi arah per medium; celah/penetrasi dicatat."
+    },
+    {
+      "id": "SPESIALIS_JALUR_FLUIDA-02",
+      "division": "motion",
+      "owner": "spesialis_jalur_fluida",
+      "reviewer": "om_qa_motion",
+      "applicability": "conditional",
+      "condition": "when physical fluid routes exist",
+      "criterion": "Pemeriksaan ekspor dan viewer membuktikan continuity dan pengoperasian sesuai state."
+    },
+    {
+      "id": "SPESIALIS_KEPALA_KATUP-01",
+      "division": "systems",
+      "owner": "spesialis_kepala_katup",
+      "reviewer": "om_qa_coverage",
+      "applicability": "conditional",
+      "condition": "when cylinder head or valve train exists",
+      "criterion": "BOM head/rocker/valve hingga seat, guide, spring dan retainer yang didukung."
+    },
+    {
+      "id": "SPESIALIS_KEPALA_KATUP-02",
+      "division": "systems",
+      "owner": "spesialis_kepala_katup",
+      "reviewer": "om_qa_coverage",
+      "applicability": "conditional",
+      "condition": "when cylinder head or valve train exists",
+      "criterion": "Gerak katup, dudukan dan bagian dalam dipetakan ke sumber."
+    },
+    {
+      "id": "SPESIALIS_KINEMATIKA_BENTURAN-01",
+      "division": "motion",
+      "owner": "spesialis_kinematika_benturan",
+      "reviewer": "om_qa_motion",
+      "applicability": "conditional",
+      "condition": "when moving assemblies exist",
+      "criterion": "Seluruh mesh diklasifikasikan fungsi dan diuji pose berbasis driver; pivot/ratio diketahui."
+    },
+    {
+      "id": "SPESIALIS_KINEMATIKA_BENTURAN-02",
+      "division": "motion",
+      "owner": "spesialis_kinematika_benturan",
+      "reviewer": "om_qa_motion",
+      "applicability": "conditional",
+      "condition": "when moving assemblies exist",
+      "criterion": "Kontak disengaja dan penetrasi dibedakan dengan cakupan sampling eksplisit."
+    },
+    {
+      "id": "SPESIALIS_PELUMASAN_POMPA-01",
+      "division": "systems",
+      "owner": "spesialis_pelumasan_pompa",
+      "reviewer": "om_qa_coverage",
+      "applicability": "conditional",
+      "condition": "when lubrication or oil pump systems exist",
+      "criterion": "Sumber pompa, filter, cooler, seal dan galerinya ditelusuri sampai leaf."
+    },
+    {
+      "id": "SPESIALIS_PELUMASAN_POMPA-02",
+      "division": "systems",
+      "owner": "spesialis_pelumasan_pompa",
+      "reviewer": "om_qa_coverage",
+      "applicability": "conditional",
+      "condition": "when lubrication or oil pump systems exist",
+      "criterion": "Aliran pelumas dan bagian bergerak/diam cocok dengan sistem."
+    },
+    {
+      "id": "SPESIALIS_PENDINGIN_PENUKAR_PANAS-01",
+      "division": "systems",
+      "owner": "spesialis_pendingin_penukar_panas",
+      "reviewer": "om_qa_coverage",
+      "applicability": "conditional",
+      "condition": "when cooling or heat exchange assemblies exist",
+      "criterion": "Bagian dalam cooler/core/bundle, cover dan gasket sesuai varian."
+    },
+    {
+      "id": "SPESIALIS_PENDINGIN_PENUKAR_PANAS-02",
+      "division": "systems",
+      "owner": "spesialis_pendingin_penukar_panas",
+      "reviewer": "om_qa_coverage",
+      "applicability": "conditional",
+      "condition": "when cooling or heat exchange assemblies exist",
+      "criterion": "Port media terpisah dan rakitan dapat dibuka; gap internal dicatat."
+    },
+    {
+      "id": "SPESIALIS_PENDINGIN_POMPA_KATUP-01",
+      "division": "systems",
+      "owner": "spesialis_pendingin_pompa_katup",
+      "reviewer": "om_qa_coverage",
+      "applicability": "conditional",
+      "condition": "when cooling water pumps or cooling valves exist",
+      "criterion": "Pompa, impeller, seal, katup dan fitting pendingin diinventarisasi."
+    },
+    {
+      "id": "SPESIALIS_PENDINGIN_POMPA_KATUP-02",
+      "division": "systems",
+      "owner": "spesialis_pendingin_pompa_katup",
+      "reviewer": "om_qa_coverage",
+      "applicability": "conditional",
+      "condition": "when cooling water pumps or cooling valves exist",
+      "criterion": "Arah pendinginan, bypass/termostat bila ada dan mating diuji."
+    },
+    {
+      "id": "SPESIALIS_STARTER_PENGISIAN-01",
+      "division": "systems",
+      "owner": "spesialis_starter_pengisian",
+      "reviewer": "om_qa_coverage",
+      "applicability": "conditional",
+      "condition": "when starter or charging assemblies exist",
+      "criterion": "Starter, pinion, solenoid, alternator dan wiring yang relevan sampai leaf."
+    },
+    {
+      "id": "SPESIALIS_STARTER_PENGISIAN-02",
+      "division": "systems",
+      "owner": "spesialis_starter_pengisian",
+      "reviewer": "om_qa_coverage",
+      "applicability": "conditional",
+      "condition": "when starter or charging assemblies exist",
+      "criterion": "Engagement/disengagement, pengisian dan bagian diam/putar sesuai bukti."
+    },
+    {
+      "id": "SPESIALIS_TRANSMISI_TIMING-01",
+      "division": "systems",
+      "owner": "spesialis_transmisi_timing",
+      "reviewer": "om_qa_coverage",
+      "applicability": "conditional",
+      "condition": "when transmission or timing mechanisms exist",
+      "criterion": "Gear, key, bearing dan pengunci timing/drive diinventarisasi."
+    },
+    {
+      "id": "SPESIALIS_TRANSMISI_TIMING-02",
+      "division": "systems",
+      "owner": "spesialis_transmisi_timing",
+      "reviewer": "om_qa_coverage",
+      "applicability": "conditional",
+      "condition": "when transmission or timing mechanisms exist",
+      "criterion": "Rasio/phase, sumbu dan pasangan gear diuji sesuai konfigurasi."
+    },
+    {
+      "id": "SPESIALIS_TURBO_UDARA_GAS-01",
+      "division": "systems",
+      "owner": "spesialis_turbo_udara_gas",
+      "reviewer": "om_qa_coverage",
+      "applicability": "conditional",
+      "condition": "when turbocharger or intake/exhaust assemblies exist",
+      "criterion": "Turbo, shaft, bearing, seal, manifold, duct dan clamp diinventarisasi."
+    },
+    {
+      "id": "SPESIALIS_TURBO_UDARA_GAS-02",
+      "division": "systems",
+      "owner": "spesialis_turbo_udara_gas",
+      "reviewer": "om_qa_coverage",
+      "applicability": "conditional",
+      "condition": "when turbocharger or intake/exhaust assemblies exist",
+      "criterion": "Udara/gas, gerak rotor dan bagian tetap tidak dipertukarkan."
+    }
+  ]
+}

@@ -34,6 +34,8 @@ class ToolkitTests(unittest.TestCase):
         (self.root / t.assembly_scope.PLAN).unlink(missing_ok=True)
         (self.root / t.flow_scope.PLAN).unlink(missing_ok=True)
         (self.root / t.motion_scope.PLAN).unlink(missing_ok=True)
+        (self.root / t.ultra_scope.PLAN).unlink(missing_ok=True)
+        (self.root / t.ultra_scope.REVIEW).unlink(missing_ok=True)
         # Synthetic bytes test the legacy hash/report contract only.
         paths = ['model/exterior/exterior.glb', 'model/internal/internal.glb', 'review/index.html',
                  'model/datum.json', 'model/exterior/inventory.json', 'model/internal/inventory.json', 'doc/sources.json', 'qa/evidence.txt']

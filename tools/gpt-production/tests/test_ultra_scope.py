@@ -57,6 +57,16 @@ class UltraTests(unittest.TestCase):
         profiles = self.data['profiles']
         self.assertEqual(len(profiles), 70)
         self.assertEqual(sum(p['kind'] in ('master', 'qa_master') for p in profiles), 10)
+        by_id = {p['id']: p for p in profiles}
+        self.assertIsNone(by_id['om_master_qa']['supervisor'])
+        self.assertIsNone(by_id['om_master_production']['supervisor'])
+        for p in profiles:
+            seen = {p['id']}
+            parent = p['supervisor']
+            while parent is not None:
+                self.assertNotIn(parent, seen)
+                seen.add(parent)
+                parent = by_id[parent]['supervisor']
         registry = json.loads((repo / 'agensi/registri.json').read_text())
         self.assertEqual({p['id'] for p in profiles}, {r['id'] for r in registry['agents']})
         for p in profiles:

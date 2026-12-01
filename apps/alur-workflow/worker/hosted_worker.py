@@ -324,6 +324,17 @@ def prepare(root, packet):
     shared["previous_sessions"] = [{k: r[k] for k in ("id", "status", "updated_at") if k in r}
                                    for r in history["previous_sessions"]]
     shared.update(sections)
+    # Provider-neutral skill packet; reviewed instructions only, no upstream execution.
+    pack_root = Path(__file__).resolve().parents[3] / ".agents/skills/orangmesin-blender-production"
+    blender_pack = {"skill": (pack_root / "SKILL.md").read_text(encoding="utf-8"),
+                    "routing": json.loads((pack_root / "references/adoption.json").read_text(encoding="utf-8"))}
+    if set(blender_pack["routing"]["role_modules"]) != set(ROLES):
+        raise ValueError("Blender skill routing must cover every workflow role")
+    save(dest / "blender-skill-pack.json", blender_pack)
+    shared["blender_skill_pack"] = {"file": "blender-skill-pack.json",
+                                    "sha256": hashlib.sha256((dest / "blender-skill-pack.json").read_bytes()).hexdigest(),
+                                    "profile_routing": "routing.profile_modules",
+                                    "execution_state": "INSTRUCTIONS_ONLY"}
     if claim.get("worker") == "codex" or str(claim.get("ai_model") or "").startswith("gpt-"):
         guide_root = Path(__file__).resolve().parents[3] / "tools/gpt-production"
         guide = {name: (guide_root / name).read_text() for name in ("PROMPT-GPT.md", "docs/ROLE-PROMPTS.md", "README.md", "docs/SPECIALISTS.md", "specialists.json", "docs/FLOW-ROUTING.md", "docs/MOTION-QA.md")}
@@ -350,6 +361,9 @@ def prepare(root, packet):
             context["revision_task"] = revision
         if production_options:
             context["production_options"] = production_options
+        context["blender_skill_pack"] = dict(shared["blender_skill_pack"],
+                                             file="../../blender-skill-pack.json",
+                                             modules=blender_pack["routing"]["role_modules"][role])
         if "production_guide" in shared:
             context["production_guide"] = dict(shared["production_guide"], file="../../production-guide.json")
         if brief:

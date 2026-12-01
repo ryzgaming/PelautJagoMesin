@@ -40,6 +40,10 @@ Keputusan pemilik terbaru: seluruh katalog, artefak dan hasil sesi dikelompokkan
 
 Katalog awal sebelum pengaturan pemilik melalui Alur menampilkan satu simulator gratis (Shinko GJ Simulator) dan tiga katalog premium (MAN L23/30H Mk3, Tanabe H-74, Alfa Laval MAB 206S-24). Panduan deployment dan pembayaran ada di [operasional](docs/operations/README.md). Jangan tambahkan lagi Taiko HD300B, Shinko GJ versi lama (`shinko-gj`), Mitsubishi SJ-H, atau DESMI NSLH ke dashboard tanpa permintaan pemilik.
 
+## Skill Blender eksternal terkurasi
+
+Untuk pekerjaan desain/revisi mesin, baca [Orang Mesin Blender Production](./.agents/skills/orangmesin-blender-production/SKILL.md) dan routing pada references/adoption.json. Skill mengadaptasi metode arjun988, EL4CTEO, mromidev, RobLe3 dan integrasi MCP yang dipatok commit. Dispatcher memberi modul sesuai profile ID ke subagen nyata; worker prepare menyertakan paket kepada 10 role untuk semua provider. Tidak mengeksekusi skrip upstream atau memasang addon secara otomatis. Cek Blender/API/backend dan lisensi terlebih dahulu. Aturan OEM, QA independen, cloud-only, shader ownership dan persetujuan katalog tetap berlaku. Status INSTRUCTIONS_ONLY bukan bukti agent execution.
+
 ## Prioritas model 3D
 
 Untuk produksi dengan GPT/Codex, baca [prompt produksi GPT](tools/gpt-production/PROMPT-GPT.md) dan [toolkit](tools/gpt-production/README.md). Panduan ini mengadopsi lampiran pemilik 28 November 2026; contoh Caterpillar dan hasil QA historis tidak menjadi bukti untuk mesin baru.

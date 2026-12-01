@@ -1,0 +1,656 @@
+{
+  "schema_version": 1,
+  "pack_id": "orangmesin-blender-production-v1",
+  "mode": "curated_adaptation_no_external_execution",
+  "sources": [
+    {
+      "id": "arjun",
+      "repo": "arjun988/blender-skills",
+      "commit": "904f095d8f36a6e72adaebb08d07f884a074743d",
+      "license": "MIT",
+      "unique_skills": 94,
+      "reviewed_skill_paths": [
+        ".claude/skills/blender-director/SKILL.md",
+        ".claude/skills/hard-surface/SKILL.md",
+        ".claude/skills/materials/SKILL.md",
+        ".claude/skills/lookdev/SKILL.md",
+        ".claude/skills/qa-review/SKILL.md",
+        ".claude/skills/export-pipeline/SKILL.md"
+      ]
+    },
+    {
+      "id": "el4cteo",
+      "repo": "EL4CTEO/blender-skills",
+      "commit": "ab601e27a247c18773924188eb580f81c561b249",
+      "license": "MIT",
+      "unique_skills": 28,
+      "compatibility": "Blender 5.2+ according to upstream; tested upstream on 5.3; check actual version and API before use",
+      "reviewed_skill_paths": [
+        "skills/blender-core/SKILL.md",
+        "skills/blender-hardsurface-modeling/SKILL.md",
+        "skills/blender-pbr-materials/SKILL.md",
+        "skills/blender-animation/SKILL.md",
+        "skills/blender-asset-qa/SKILL.md",
+        "skills/blender-export-pipelines/SKILL.md"
+      ]
+    },
+    {
+      "id": "mromi",
+      "repo": "mromidev/claude-blender-skills",
+      "commit": "567116bf3514ce0e469c2cb5cb04fa974fca217a",
+      "license": "MIT",
+      "unique_skills": 3,
+      "reviewed_skill_paths": [
+        "skills/blender-film/SKILL.md",
+        "skills/blender-car-film/SKILL.md"
+      ],
+      "notes": "Only transfer shot planning, motion, reproducible render and sound QA concepts; no scene assets or executable bridge/scripts imported."
+    },
+    {
+      "id": "roble",
+      "repo": "RobLe3/cc-blender-skill",
+      "commit": "a2634b588e80265e796aa53f8ab178d75105c2af",
+      "license": "MIT",
+      "unique_skills": 30,
+      "notes": "31 SKILL.md entries found; one mirrored wireframe-to-3d path excluded from the unique count.",
+      "reviewed_skill_paths": [
+        "plugin/skills/reference-to-3d/SKILL.md",
+        "plugin/skills/source-part-segmentation/SKILL.md",
+        "plugin/skills/multiview-fit-loop/SKILL.md",
+        "plugin/skills/reference-look-calibration/SKILL.md",
+        "plugin/skills/quality-refinement-autoloop/SKILL.md",
+        "plugin/skills/animation-quality-gate/SKILL.md"
+      ]
+    },
+    {
+      "id": "mcp",
+      "repo": "ahujasid/mcp-for-blender",
+      "commit": "76da658ff1de1aa11549df8dcd4975b192b15a30",
+      "license": "GPL-3.0-or-later (current upstream README; earlier versions had MIT terms)",
+      "unique_skills": 0,
+      "reviewed_skill_paths": [],
+      "reference_paths": [
+        "README.md",
+        ".codex/config.toml"
+      ],
+      "notes": "External execution adapter only. No addon, script, relay config or binary redistributed or installed."
+    }
+  ],
+  "modules": {
+    "director": {
+      "title": "Planning and specialist delegation",
+      "source": [
+        "arjun:blender-director",
+        "roble:quality-refinement-autoloop"
+      ],
+      "rule": "Freeze accepted baseline and variant; separate task, source, owning profile and independent reviewer. Define datum, component inventory, budgets, QA gates and path ownership before production; parallelize only nonconflicting tasks. Stop iteration when evidence passes or report unresolved conflict, not when count increases."
+    },
+    "reference-fit": {
+      "title": "Source-locked multiview reconstruction",
+      "source": [
+        "roble:reference-to-3d",
+        "roble:source-part-segmentation",
+        "roble:multiview-fit-loop",
+        "arjun:blender-director"
+      ],
+      "rule": "Record OEM revision/part locator and distinguish actual viewed photo/video from metadata. Register orthographic views or calibrate perspective per photo using common datum. Separate structural contours, openings and overlays; never treat image segmentation as a verified physical BOM. Compare silhouettes, extent, landmarks and (only on registered comparable masks) IoU; inspect overlays from all available views, correct one region and re-render. Unknown rear/inside geometry remains unknown or explicitly estimated; never scale independent axes just to match inconsistent photos."
+    },
+    "geometry": {
+      "title": "Manufacturing hard-surface and fit",
+      "source": [
+        "arjun:hard-surface",
+        "el4cteo:blender-hardsurface-modeling",
+        "el4cteo:blender-core"
+      ],
+      "rule": "Use non-destructive modifier stacks on copies: correct scale, primary volumes, construction seams, exact cut and port, then bevel/radius and normal cleanup. Preserve individual physical part identities, mating datums, cavities and fasteners. Verify shell thickness, port connectivity, clearance, wall integrity and reassembly from the exported asset. No generic greebles or artistic panel lines unless supported. Test Blender version and operator enums before executing a reviewed script; use headless Blender on cloud when approved MCP is unavailable."
+    },
+    "material-lookdev": {
+      "title": "PBR, exposure and reference look calibration",
+      "source": [
+        "arjun:materials",
+        "arjun:lookdev",
+        "el4cteo:blender-pbr-materials",
+        "roble:reference-look-calibration"
+      ],
+      "rule": "Lock camera and geometry first, render a neutral clay pass then material and light pass. Separate dielectric paint, bare metal, rubber, glass and copper by evidence; physically plausible roughness is an artistic parameter, not certified material identification. Compare object-mask brightness mean/p95, clipped pixels, hue/saturation and depth cues for comparable exposures, inspect contact shadows and readable edges. Vary one major factor at a time; do not hide wrong geometry with glow, darkness or textures. Compare actual WebGL and CPU fallback separately."
+    },
+    "motion": {
+      "title": "Mechanical animation, phases and scene verification",
+      "source": [
+        "el4cteo:blender-animation",
+        "roble:animation-quality-gate",
+        "mromi:blender-film"
+      ],
+      "rule": "Derive axes, pivots, ratios, follower relationships and timing from existing MOTION-QA and machine evidence. One authoritative clock drives all relevant operation state. Capture actual frame strips at start, operating cycle and stop; inspect silhouette/flicker, contact, stationary parts, collisions and loop/reset. Do not replace mechanical constraints with arbitrary cinematic easing. Preserve existing shared flow library ownership and source-backed routes."
+    },
+    "cinematic": {
+      "title": "Cinematic educational capture and audio",
+      "source": [
+        "mromi:blender-film",
+        "mromi:blender-car-film",
+        "roble:animation-quality-gate"
+      ],
+      "rule": "Plan an educational shot list with camera position, duration, state and intended visible mechanism; use locked comparison cameras for QA and separate presentation cameras. Render in approved background Blender from a saved checkpoint, benchmark a few representative frames first and verify all frame files before encoding. Label synthetic audio, synchronize it to state, allow mute, keep motion readable without excessive shake, grade or effects. No third-party paid asset/API or sound service without approval."
+    },
+    "export-runtime": {
+      "title": "Verified export, runtime and mobile",
+      "source": [
+        "arjun:export-pipeline",
+        "el4cteo:blender-export-pipelines",
+        "el4cteo:blender-asset-qa"
+      ],
+      "rule": "Maintain .blend master and GLB or documented procedural geometry with stable IDs, units, pivots, materials and animations. Reimport and compare bounds, node mapping, transform, normals, texture and motion. Test section clipping, isolate, nested tree and shared clock in Alur with asset hashes. LOD must not remove selectable physical parts or functional features; profile actual device/renderer and state limitations. Keep model/runtime/UI/agency separate; private cloud only."
+    },
+    "independent-qa": {
+      "title": "Evidence-backed QA and correction loop",
+      "source": [
+        "arjun:qa-review",
+        "el4cteo:blender-asset-qa",
+        "roble:quality-refinement-autoloop",
+        "roble:animation-quality-gate"
+      ],
+      "rule": "A different actual auditor obtains OEM evidence and inspects exported mesh, neutral and colored renders, registered views, cutaways and operation frames. Log concrete defects with severity, affected stable IDs, source locator, measured comparison, hash and producer. Return failures for correction and independently recheck new revision. Missing source, GPU or launcher is UNVERIFIED/BLOCKED, never PASS. Existing Ultra Engineering and owner approval remain mandatory. A checklist packet is not proof that any agent ran."
+    },
+    "execution-safety": {
+      "title": "Cloud Blender execution boundary",
+      "source": [
+        "el4cteo:blender-core",
+        "mcp:README"
+      ],
+      "rule": "Use only an approved cloud worker with verified Blender/API version. Check permissions and capabilities; retain a single approved backend per job. Do not run remote curl|sh/PowerShell installers, external bridge, scripts or autoexec from downloaded .blend files. Review code/dependencies/licence; disable telemetry, paid asset integrations and external relay unless separately approved. Prefer isolated headless Blender --disable-autoexec or existing authorized local-to-worker MCP. Do not install on owner laptop, expose a Blender socket, transmit private OEM assets, or assume upstream safe-mode flags are effective without testing."
+    }
+  },
+  "role_modules": {
+    "evidence": [
+      "execution-safety",
+      "reference-fit"
+    ],
+    "fuel": [
+      "execution-safety",
+      "reference-fit",
+      "geometry",
+      "motion"
+    ],
+    "freshwater": [
+      "execution-safety",
+      "reference-fit",
+      "geometry",
+      "motion"
+    ],
+    "seawater": [
+      "execution-safety",
+      "reference-fit",
+      "geometry",
+      "motion"
+    ],
+    "lubrication": [
+      "execution-safety",
+      "reference-fit",
+      "geometry",
+      "motion"
+    ],
+    "intake-exhaust": [
+      "execution-safety",
+      "reference-fit",
+      "geometry",
+      "motion"
+    ],
+    "exterior": [
+      "execution-safety",
+      "reference-fit",
+      "geometry",
+      "material-lookdev"
+    ],
+    "internals": [
+      "execution-safety",
+      "reference-fit",
+      "geometry",
+      "motion"
+    ],
+    "integrator": [
+      "execution-safety",
+      "director",
+      "material-lookdev",
+      "motion",
+      "cinematic",
+      "export-runtime"
+    ],
+    "qa": [
+      "execution-safety",
+      "independent-qa",
+      "reference-fit",
+      "geometry",
+      "material-lookdev",
+      "motion",
+      "export-runtime"
+    ]
+  },
+  "profile_modules": {
+    "om_master_production": [
+      "execution-safety",
+      "director"
+    ],
+    "om_master_evidence": [
+      "execution-safety",
+      "reference-fit"
+    ],
+    "om_master_inventory": [
+      "execution-safety",
+      "reference-fit",
+      "geometry"
+    ],
+    "om_master_geometry": [
+      "execution-safety",
+      "reference-fit",
+      "geometry"
+    ],
+    "om_master_systems": [
+      "execution-safety",
+      "reference-fit",
+      "geometry",
+      "motion"
+    ],
+    "om_master_lookdev": [
+      "execution-safety",
+      "reference-fit",
+      "material-lookdev"
+    ],
+    "om_master_motion": [
+      "execution-safety",
+      "motion",
+      "geometry"
+    ],
+    "om_master_vfx": [
+      "execution-safety",
+      "material-lookdev",
+      "motion",
+      "cinematic"
+    ],
+    "om_master_integration": [
+      "execution-safety",
+      "export-runtime"
+    ],
+    "om_master_qa": [
+      "execution-safety",
+      "independent-qa",
+      "reference-fit",
+      "material-lookdev",
+      "motion",
+      "export-runtime"
+    ],
+    "om_sp_oem_docs": [
+      "execution-safety",
+      "reference-fit"
+    ],
+    "om_sp_fig_exploded": [
+      "execution-safety",
+      "reference-fit"
+    ],
+    "om_sp_video_teardown": [
+      "execution-safety",
+      "reference-fit"
+    ],
+    "om_sp_variant_datum": [
+      "execution-safety",
+      "reference-fit"
+    ],
+    "om_sp_bom_recursive": [
+      "execution-safety",
+      "reference-fit",
+      "geometry"
+    ],
+    "om_sp_fastener_locking": [
+      "execution-safety",
+      "reference-fit",
+      "geometry"
+    ],
+    "om_sp_bearing_seals": [
+      "execution-safety",
+      "reference-fit",
+      "geometry"
+    ],
+    "om_sp_service_hardware": [
+      "execution-safety",
+      "reference-fit",
+      "geometry"
+    ],
+    "om_sp_micro_feature_map": [
+      "execution-safety",
+      "reference-fit",
+      "geometry"
+    ],
+    "om_sp_primary_form": [
+      "execution-safety",
+      "reference-fit",
+      "geometry"
+    ],
+    "om_sp_casting_ribs": [
+      "execution-safety",
+      "reference-fit",
+      "geometry"
+    ],
+    "om_sp_machined_features": [
+      "execution-safety",
+      "reference-fit",
+      "geometry"
+    ],
+    "om_sp_internal_cavities": [
+      "execution-safety",
+      "reference-fit",
+      "geometry"
+    ],
+    "om_sp_pipe_solid": [
+      "execution-safety",
+      "reference-fit",
+      "geometry"
+    ],
+    "om_sp_assembly_fit": [
+      "execution-safety",
+      "reference-fit",
+      "geometry"
+    ],
+    "om_sp_valve_engineering": [
+      "execution-safety",
+      "reference-fit",
+      "geometry",
+      "motion"
+    ],
+    "om_sp_compressor": [
+      "execution-safety",
+      "reference-fit",
+      "geometry",
+      "motion"
+    ],
+    "om_sp_separator": [
+      "execution-safety",
+      "reference-fit",
+      "geometry",
+      "motion"
+    ],
+    "om_sp_centrifugal_pump": [
+      "execution-safety",
+      "reference-fit",
+      "geometry",
+      "motion"
+    ],
+    "om_sp_heat_exchange": [
+      "execution-safety",
+      "reference-fit",
+      "geometry",
+      "motion"
+    ],
+    "om_sp_hydraulic_electrical": [
+      "execution-safety",
+      "reference-fit",
+      "geometry",
+      "motion"
+    ],
+    "om_sp_metal_pbr": [
+      "execution-safety",
+      "reference-fit",
+      "material-lookdev"
+    ],
+    "om_sp_cast_paint": [
+      "execution-safety",
+      "reference-fit",
+      "material-lookdev"
+    ],
+    "om_sp_rubber_glass": [
+      "execution-safety",
+      "reference-fit",
+      "material-lookdev"
+    ],
+    "om_sp_surface_texture": [
+      "execution-safety",
+      "reference-fit",
+      "material-lookdev"
+    ],
+    "om_sp_lighting_camera": [
+      "execution-safety",
+      "reference-fit",
+      "material-lookdev"
+    ],
+    "om_sp_operation_clock": [
+      "execution-safety",
+      "motion",
+      "geometry"
+    ],
+    "om_sp_rotating_drive": [
+      "execution-safety",
+      "motion",
+      "geometry"
+    ],
+    "om_sp_linear_actuation": [
+      "execution-safety",
+      "motion",
+      "geometry"
+    ],
+    "om_sp_thermal_state": [
+      "execution-safety",
+      "motion",
+      "geometry"
+    ],
+    "om_sp_liquid_vfx": [
+      "execution-safety",
+      "material-lookdev",
+      "motion",
+      "cinematic"
+    ],
+    "om_sp_gas_vfx": [
+      "execution-safety",
+      "material-lookdev",
+      "motion",
+      "cinematic"
+    ],
+    "om_sp_thermal_vfx": [
+      "execution-safety",
+      "material-lookdev",
+      "motion",
+      "cinematic"
+    ],
+    "om_sp_separation_vfx": [
+      "execution-safety",
+      "material-lookdev",
+      "motion",
+      "cinematic"
+    ],
+    "om_sp_combustion_vfx": [
+      "execution-safety",
+      "material-lookdev",
+      "motion",
+      "cinematic"
+    ],
+    "om_sp_industrial_audio": [
+      "execution-safety",
+      "material-lookdev",
+      "motion",
+      "cinematic"
+    ],
+    "om_sp_runtime_contract": [
+      "execution-safety",
+      "export-runtime"
+    ],
+    "om_sp_nested_explorer": [
+      "execution-safety",
+      "export-runtime"
+    ],
+    "om_sp_webgl_performance": [
+      "execution-safety",
+      "export-runtime"
+    ],
+    "om_sp_cloud_review": [
+      "execution-safety",
+      "export-runtime"
+    ],
+    "om_qa_coverage": [
+      "execution-safety",
+      "independent-qa",
+      "reference-fit",
+      "material-lookdev",
+      "motion",
+      "export-runtime"
+    ],
+    "om_qa_geometry": [
+      "execution-safety",
+      "independent-qa",
+      "reference-fit",
+      "material-lookdev",
+      "motion",
+      "export-runtime"
+    ],
+    "om_qa_motion": [
+      "execution-safety",
+      "independent-qa",
+      "reference-fit",
+      "material-lookdev",
+      "motion",
+      "export-runtime"
+    ],
+    "om_qa_lookdev": [
+      "execution-safety",
+      "independent-qa",
+      "reference-fit",
+      "material-lookdev",
+      "motion",
+      "export-runtime"
+    ],
+    "om_qa_web_release": [
+      "execution-safety",
+      "independent-qa",
+      "reference-fit",
+      "material-lookdev",
+      "motion",
+      "export-runtime"
+    ],
+    "referensi_visual": [
+      "execution-safety",
+      "reference-fit"
+    ],
+    "pemodel_eksterior": [
+      "execution-safety",
+      "reference-fit",
+      "geometry"
+    ],
+    "qa_visual_viewer": [
+      "execution-safety",
+      "independent-qa",
+      "reference-fit",
+      "material-lookdev",
+      "motion",
+      "export-runtime"
+    ],
+    "spesialis_blok_poros_piston": [
+      "execution-safety",
+      "reference-fit",
+      "geometry",
+      "motion"
+    ],
+    "spesialis_efek_visual": [
+      "execution-safety",
+      "material-lookdev",
+      "motion",
+      "cinematic"
+    ],
+    "spesialis_injeksi_bahan_bakar": [
+      "execution-safety",
+      "reference-fit",
+      "geometry",
+      "motion"
+    ],
+    "spesialis_jalur_fluida": [
+      "execution-safety",
+      "motion",
+      "geometry"
+    ],
+    "spesialis_kepala_katup": [
+      "execution-safety",
+      "reference-fit",
+      "geometry",
+      "motion"
+    ],
+    "spesialis_kinematika_benturan": [
+      "execution-safety",
+      "motion",
+      "geometry"
+    ],
+    "spesialis_pelumasan_pompa": [
+      "execution-safety",
+      "reference-fit",
+      "geometry",
+      "motion"
+    ],
+    "spesialis_pendingin_penukar_panas": [
+      "execution-safety",
+      "reference-fit",
+      "geometry",
+      "motion"
+    ],
+    "spesialis_pendingin_pompa_katup": [
+      "execution-safety",
+      "reference-fit",
+      "geometry",
+      "motion"
+    ],
+    "spesialis_starter_pengisian": [
+      "execution-safety",
+      "reference-fit",
+      "geometry",
+      "motion"
+    ],
+    "spesialis_transmisi_timing": [
+      "execution-safety",
+      "reference-fit",
+      "geometry",
+      "motion"
+    ],
+    "spesialis_turbo_udara_gas": [
+      "execution-safety",
+      "reference-fit",
+      "geometry",
+      "motion"
+    ],
+    "om_sp_electric_motor_detail": [
+      "execution-safety",
+      "reference-fit",
+      "geometry",
+      "motion"
+    ],
+    "om_sp_section_cut_interaction": [
+      "execution-safety",
+      "geometry",
+      "export-runtime",
+      "motion"
+    ],
+    "om_sp_exposure_calibration": [
+      "execution-safety",
+      "reference-fit",
+      "material-lookdev"
+    ],
+    "om_sp_instrument_pipe_detail": [
+      "execution-safety",
+      "reference-fit",
+      "geometry",
+      "motion"
+    ],
+    "om_qa_motor_cut_piping": [
+      "execution-safety",
+      "independent-qa",
+      "reference-fit",
+      "geometry",
+      "motion",
+      "export-runtime"
+    ],
+    "om_qa_exposure_gpu": [
+      "execution-safety",
+      "independent-qa",
+      "material-lookdev",
+      "motion",
+      "export-runtime"
+    ]
+  },
+  "profile_basis": {
+    "active_r05": "e3bf320993883fbbf41f2d9bf1a12cb8b7076dc7",
+    "ultra_candidate": "9f89a4bdc74a7e67fb0928408a6291aeb0fbb36c"
+  },
+  "notes": "Profile routing includes both pending branches; existence of a route does not install a profile or dispatch a worker. The five upstreams are pinned as references only. Full upstream catalog and code are not imported. Existing project engineering, security and QA rules take precedence."
+}

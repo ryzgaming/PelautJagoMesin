@@ -2,7 +2,7 @@ import {useEffect,useRef,useState} from 'react';
 import {alurBase} from '../../paths';
 
 export const reviewProducts = new Set(['tanabe-h74','alfa-laval-mab206s','shinko-gj-sim']);
-const revision = 'r05';
+const revision = 'r06';
 
 export default function ModelReview({productId,title}:{productId:string;title:string}) {
   const [opened,setOpened] = useState(false);
@@ -23,7 +23,7 @@ export default function ModelReview({productId,title}:{productId:string;title:st
     </div>
     {opened ? <iframe ref={frame} key={path} src={path} sandbox="allow-scripts" title={'Kandidat '+label+' '+title} allowFullScreen/>
       : <div className="machine-model-empty"><h3>Kandidat {label} untuk review pemilik</h3>
-        <p>Satu kandidat R05: eksplorasi bertingkat, material, geometri motor tambahan dan potongan blok. Draf edukasi; QA independen, kecocokan OEM internal dan WebGL masih terbuka.</p>
+        <p>Satu kandidat R06: hierarki, CGI, motor, potongan blok dan 18 ruas berongga di tiga mesin. Dimensi internal estimasi. QA independen dan GPU belum terverifikasi.</p>
         <button onClick={()=>setOpened(true)}>Buka kandidat {label}</button>
       </div>}
   </section>;

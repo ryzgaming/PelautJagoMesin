@@ -9,3 +9,7 @@
   - Pin label hanya aktif pada komponen yang dibahas di babak berjalan.
   - Setiap `rpm_scale < 1.0` wajib memicu lencana `GERAK LAMBAT` (selaras `GEMINI.md`).
 - **Handoff Berikutnya:** Menyerahkan track ke `om-fault-simulator`.
+
+## Mandatory visibility gate (R08)
+
+R08 owner gate: use actual node IDs and vertex projection for local focus, conservative motion bounds for moving mechanisms; no full-machine framing of a microcomponent. All callout text outside the model canvas, label buttons focus one part and allow return. Preserve inner components when cutting shells; verify actual desktop/HP frames, including all animated phases. Follow qa/VISIBILITY-GATE.md.

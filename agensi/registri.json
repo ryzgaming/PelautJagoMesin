@@ -20,6 +20,16 @@
       "responsibility": "Never create or repair the model you audit. Open actual mesh and source, inspect motor internals, rotor/stator/shaft/bearing clearance and motion, section planes and resets, instrument line continuity and source status. Return concrete findings with source, screenshot/mesh/pose evidence and hash. Report UNVERIFIED when OEM/GPU/independent launcher unavailable. No fabricated execution receipts."
     },
     {
+      "id": "om_qa_tour_visibility",
+      "path": ".codex/agents/om_qa_tour_visibility.toml",
+      "responsibility": "Independent auditor: enforce VISIBILITY-GATE.md against the exact shipped viewer and asset hashes. Inspect every beat on desktop/mobile, shell-only cut X/Y/Z and explicit all-mesh mode, nested X-ray bowl/discs, preserved inner impeller/rotor/piston and actual focus screen extent. Verify pause/seek/replay/restore and matched idle renders using visual-forensics tools. Separate actual render evidence from state checks. Never audit own production; return FAIL or UNVERIFIED when evidence/launcher unavailable."
+    },
+    {
+      "id": "om_sp_annotation_layout",
+      "path": ".codex/agents/om_sp_annotation_layout.toml",
+      "responsibility": "Responsible for preventing text and callout occlusion of the model. Use outside-stage label rails, accessible optional label toggle and local focus controls; inspect actual desktop/mobile render, focus order, scrolling and labels during motion. Coordinate with om-camera-choreographer. Reject text covering the focused mesh. Preserve simulation and route data."
+    },
+    {
       "id": "om_sp_electric_motor_detail",
       "path": ".codex/agents/om_sp_electric_motor_detail.toml",
       "responsibility": "Identify actual motor frame/type, separate housing/end shields, fan/cowl, terminal, shaft, stator/rotor, bearing/retainer/fastener. Use model-specific section and spare-parts evidence. Where evidence is missing, preserve exact exterior datum and mark internal geometry ESTIMATED. Check annular clearances, shaft continuity, component hierarchy and static/moving classification. Never claim a generic rotor or six terminals is an exact OEM part list."

@@ -132,6 +132,12 @@ class HostedWorkerTests(unittest.TestCase):
                 self.assertIn("execution-safety", context["modules"])
                 self.assertTrue(set(context["modules"]) <= set(routing["modules"]))
             self.assertIn("independent-qa", routing["role_modules"]["qa"])
+            self.assertIn("tour-visibility", routing["role_modules"]["qa"])
+            self.assertIn("tour-visibility", routing["role_modules"]["integrator"])
+            self.assertEqual(pack["tour_visibility"]["execution_state"], "INSTRUCTIONS_ONLY")
+            self.assertIn("om_sp_annotation_layout", pack["tour_visibility"]["profiles"])
+            self.assertIn("om_qa_tour_visibility", pack["tour_visibility"]["profiles"])
+            self.assertIn("R08", pack["tour_visibility"]["gate"])
 
     def brief_parts(self, brief, size=40):
         """Tiru read_flow_brief: teks brief dipotong per bagian, digest dihitung server."""

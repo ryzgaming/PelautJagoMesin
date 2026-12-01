@@ -1,0 +1,1485 @@
+{
+  "scope": "producer_runtime_regression_not_independent_OEM_audit",
+  "base": "R07 PR60 4e18778301bf35f82b9cae8015c5b7a7f55c8e63",
+  "revision": "R08 draft",
+  "viewports": [
+    [
+      1100,
+      760
+    ],
+    [
+      390,
+      844
+    ]
+  ],
+  "cases": [
+    {
+      "machine": "alfa-laval-mab206s",
+      "viewport": [
+        1100,
+        760
+      ],
+      "renderer": "CPU",
+      "manual_xray": true,
+      "manual_xray_focus": true,
+      "normal_label_toggle": true,
+      "housing_cut_xyz": true,
+      "optional_all_mesh": true,
+      "label_overlays": 0,
+      "beats": [
+        {
+          "beat": 1,
+          "focus": [],
+          "manual": null,
+          "view": "",
+          "stage": [
+            1100,
+            434
+          ],
+          "projected": {
+            "left": -0.2857477099542993,
+            "right": 0.26132928559235497,
+            "bottom": -0.8776564914812511,
+            "top": 0.6836686062084228
+          },
+          "fitBasis": "conservative_bbox",
+          "labelOverlays": 0,
+          "cutKind": "housing",
+          "showFlow": true,
+          "parts": 184,
+          "renderer": "CPU",
+          "playing": false,
+          "activeRoutes": 0
+        },
+        {
+          "beat": 2,
+          "focus": [
+            "disc_stack",
+            "bowl_body",
+            "bowl_hood"
+          ],
+          "manual": null,
+          "view": "Fokus bowl; badan dan hood dipotong, semua disc tetap utuh",
+          "stage": [
+            1100,
+            418
+          ],
+          "projected": {
+            "left": -0.32748386735775187,
+            "right": 0.3274108221909973,
+            "bottom": -0.9009258290135482,
+            "top": 0.6933860867121061
+          },
+          "fitBasis": "mesh_vertices",
+          "labelOverlays": 0,
+          "cutKind": "housing",
+          "showFlow": true,
+          "parts": 184,
+          "renderer": "CPU",
+          "playing": false,
+          "activeRoutes": 2
+        },
+        {
+          "beat": 3,
+          "focus": [
+            "disc_stack",
+            "bowl_hood",
+            "bowl_body"
+          ],
+          "manual": null,
+          "view": "Fokus jalur separasi di bowl; mesin lain disembunyikan",
+          "stage": [
+            1100,
+            418
+          ],
+          "projected": {
+            "left": -0.323832835975654,
+            "right": 0.32366908486368895,
+            "bottom": -0.9016865727128386,
+            "top": 0.6794623744980145
+          },
+          "fitBasis": "mesh_vertices",
+          "labelOverlays": 0,
+          "cutKind": "housing",
+          "showFlow": true,
+          "parts": 184,
+          "renderer": "CPU",
+          "playing": false,
+          "activeRoutes": 5
+        },
+        {
+          "beat": 4,
+          "focus": [
+            "disc_stack"
+          ],
+          "manual": null,
+          "view": "22 disc pada model dipertahankan utuh · bowl dan top disc disembunyikan untuk inspeksi",
+          "stage": [
+            1100,
+            419
+          ],
+          "projected": {
+            "left": -0.39489838103668146,
+            "right": 0.3963501590698472,
+            "bottom": -0.8904639576068341,
+            "top": 0.5777350849699333
+          },
+          "fitBasis": "mesh_vertices",
+          "labelOverlays": 0,
+          "cutKind": "housing",
+          "showFlow": false,
+          "parts": 184,
+          "renderer": "CPU",
+          "playing": false,
+          "activeRoutes": 5
+        },
+        {
+          "beat": 5,
+          "focus": [
+            "gravity_disc"
+          ],
+          "manual": null,
+          "view": "Fokus pengatur batas fase · pilih keluaran air untuk melihat fitting",
+          "stage": [
+            1100,
+            403
+          ],
+          "projected": {
+            "left": -0.7609522907912052,
+            "right": 0.7602160027830619,
+            "bottom": -0.8385365317547887,
+            "top": 0.23989635793385172
+          },
+          "fitBasis": "mesh_vertices",
+          "labelOverlays": 0,
+          "cutKind": "housing",
+          "showFlow": false,
+          "parts": 184,
+          "renderer": "CPU",
+          "playing": false,
+          "activeRoutes": 5
+        },
+        {
+          "beat": 6,
+          "focus": [],
+          "manual": null,
+          "view": "",
+          "stage": [
+            1100,
+            420
+          ],
+          "projected": {
+            "left": -0.2765300418912574,
+            "right": 0.2528993086377629,
+            "bottom": -0.8776564914812511,
+            "top": 0.6836686062084228
+          },
+          "fitBasis": "conservative_bbox",
+          "labelOverlays": 0,
+          "cutKind": "housing",
+          "showFlow": true,
+          "parts": 184,
+          "renderer": "CPU",
+          "playing": false,
+          "activeRoutes": 0
+        }
+      ],
+      "manual_focus": {
+        "focus": [
+          "disc_stack"
+        ],
+        "manual": "disc_stack",
+        "view": "22 disc pada model dipertahankan utuh · bowl dan top disc disembunyikan untuk inspeksi",
+        "stage": [
+          1100,
+          384
+        ],
+        "projected": {
+          "left": -0.3396952818294566,
+          "right": 0.33980263294618984,
+          "bottom": -0.8955865034763424,
+          "top": 0.5261908184798569
+        },
+        "fitBasis": "mesh_vertices",
+        "labelOverlays": 0,
+        "cutKind": "housing",
+        "showFlow": false,
+        "parts": 184,
+        "renderer": "CPU"
+      },
+      "restore": true,
+      "errors": [],
+      "result": "PASS"
+    },
+    {
+      "machine": "shinko-gj-sim",
+      "viewport": [
+        1100,
+        760
+      ],
+      "renderer": "CPU",
+      "manual_xray": true,
+      "manual_xray_focus": true,
+      "normal_label_toggle": true,
+      "housing_cut_xyz": true,
+      "optional_all_mesh": true,
+      "label_overlays": 0,
+      "beats": [
+        {
+          "beat": 1,
+          "focus": [],
+          "manual": null,
+          "view": "",
+          "stage": [
+            1100,
+            434
+          ],
+          "projected": {
+            "left": -0.3442049864209698,
+            "right": 0.3213037228173064,
+            "bottom": -0.8735787676842995,
+            "top": 0.6424020402140909
+          },
+          "fitBasis": "conservative_bbox",
+          "labelOverlays": 0,
+          "cutKind": "housing",
+          "showFlow": true,
+          "parts": 168,
+          "renderer": "CPU",
+          "playing": false,
+          "activeRoutes": 0
+        },
+        {
+          "beat": 2,
+          "focus": [
+            "GJ_IMPELLER_16"
+          ],
+          "manual": null,
+          "view": "Fokus impeller · rumah transparan; poros dan flensa sebagai konteks",
+          "stage": [
+            1100,
+            434
+          ],
+          "projected": {
+            "left": -0.22467165774391357,
+            "right": 0.35273584770112404,
+            "bottom": -0.8707523147273317,
+            "top": 0.9153806573004385
+          },
+          "fitBasis": "mesh_vertices",
+          "labelOverlays": 0,
+          "cutKind": "housing",
+          "showFlow": true,
+          "parts": 168,
+          "renderer": "CPU",
+          "playing": false,
+          "activeRoutes": 0
+        },
+        {
+          "beat": 3,
+          "focus": [
+            "GJ_IMPELLER_16"
+          ],
+          "manual": null,
+          "view": "Fokus impeller dan aliran; bagian lain disembunyikan",
+          "stage": [
+            1100,
+            418
+          ],
+          "projected": {
+            "left": -0.17701744911619094,
+            "right": 0.31322418020260423,
+            "bottom": -0.8856585384654122,
+            "top": 0.9156082052813227
+          },
+          "fitBasis": "mesh_vertices",
+          "labelOverlays": 0,
+          "cutKind": "housing",
+          "showFlow": true,
+          "parts": 168,
+          "renderer": "CPU",
+          "playing": false,
+          "activeRoutes": 1
+        },
+        {
+          "beat": 4,
+          "focus": [
+            "GJ_PACK_1",
+            "GJ_PACK_2",
+            "GJ_PACK_3",
+            "GJ_PACK_4",
+            "GJ_LANTERN_46",
+            "GJ_GLAND_47"
+          ],
+          "manual": null,
+          "view": "Rakitan packing utuh; rumah dan poros panjang disembunyikan untuk inspeksi",
+          "stage": [
+            1100,
+            419
+          ],
+          "projected": {
+            "left": -0.32342158734040793,
+            "right": 0.5485254610359339,
+            "bottom": -0.8350258534460377,
+            "top": 0.9194134222983704
+          },
+          "fitBasis": "mesh_vertices",
+          "labelOverlays": 0,
+          "cutKind": "housing",
+          "showFlow": false,
+          "parts": 168,
+          "renderer": "CPU",
+          "playing": false,
+          "activeRoutes": 1
+        },
+        {
+          "beat": 5,
+          "focus": [
+            "GJ_IMPELLER_16"
+          ],
+          "manual": null,
+          "view": "Fokus risiko kavitasi pada impeller · ilustrasi",
+          "stage": [
+            1100,
+            387
+          ],
+          "projected": {
+            "left": -0.19706833823730224,
+            "right": 0.3143449952693757,
+            "bottom": -0.8879710790435027,
+            "top": 0.9164537876711739
+          },
+          "fitBasis": "mesh_vertices",
+          "labelOverlays": 0,
+          "cutKind": "housing",
+          "showFlow": true,
+          "parts": 168,
+          "renderer": "CPU",
+          "playing": false,
+          "activeRoutes": 1
+        },
+        {
+          "beat": 6,
+          "focus": [],
+          "manual": null,
+          "view": "",
+          "stage": [
+            1100,
+            420
+          ],
+          "projected": {
+            "left": -0.33310159976222875,
+            "right": 0.3109390865973933,
+            "bottom": -0.8735787676842995,
+            "top": 0.6424020402140909
+          },
+          "fitBasis": "conservative_bbox",
+          "labelOverlays": 0,
+          "cutKind": "housing",
+          "showFlow": true,
+          "parts": 168,
+          "renderer": "CPU",
+          "playing": false,
+          "activeRoutes": 0
+        }
+      ],
+      "manual_focus": {
+        "focus": [
+          "GJ_IMPELLER_16"
+        ],
+        "manual": "GJ_IMPELLER_16",
+        "view": "Fokus impeller dan aliran; bagian lain disembunyikan",
+        "stage": [
+          1100,
+          384
+        ],
+        "projected": {
+          "left": -0.20104348286149923,
+          "right": 0.3139473306210821,
+          "bottom": -0.8788344602959384,
+          "top": 0.9165517429579452
+        },
+        "fitBasis": "mesh_vertices",
+        "labelOverlays": 0,
+        "cutKind": "housing",
+        "showFlow": false,
+        "parts": 168,
+        "renderer": "CPU"
+      },
+      "restore": true,
+      "errors": [],
+      "result": "PASS"
+    },
+    {
+      "machine": "tanabe-h74",
+      "viewport": [
+        1100,
+        760
+      ],
+      "renderer": "CPU",
+      "manual_xray": true,
+      "manual_xray_focus": true,
+      "normal_label_toggle": true,
+      "housing_cut_xyz": true,
+      "optional_all_mesh": true,
+      "label_overlays": 0,
+      "beats": [
+        {
+          "beat": 1,
+          "focus": [],
+          "manual": null,
+          "view": "",
+          "stage": [
+            1100,
+            434
+          ],
+          "projected": {
+            "left": -0.3219397941520356,
+            "right": 0.30831805528646594,
+            "bottom": -0.8736913608219145,
+            "top": 0.6434793682542221
+          },
+          "fitBasis": "conservative_bbox",
+          "labelOverlays": 0,
+          "cutKind": "housing",
+          "showFlow": true,
+          "parts": 136,
+          "renderer": "CPU",
+          "playing": false,
+          "activeRoutes": 0
+        },
+        {
+          "beat": 2,
+          "focus": [
+            "TH74-PISTON",
+            "TH74-ROD",
+            "TH74-CRANK"
+          ],
+          "manual": null,
+          "view": "Mekanisme engkol–piston utuh; rumah dipotong",
+          "stage": [
+            1100,
+            418
+          ],
+          "projected": {
+            "left": -0.2539784678217514,
+            "right": 0.3193580701862543,
+            "bottom": -0.904691680711226,
+            "top": 0.7063782136841898
+          },
+          "fitBasis": "conservative_bbox",
+          "labelOverlays": 0,
+          "cutKind": "housing",
+          "showFlow": true,
+          "parts": 136,
+          "renderer": "CPU",
+          "playing": false,
+          "activeRoutes": 7
+        },
+        {
+          "beat": 3,
+          "focus": [
+            "TH74-BLOCK",
+            "TH74-HEAD",
+            "TH74-COOL-LP",
+            "TH74-COOL-HP"
+          ],
+          "manual": null,
+          "view": "Fokus silinder dan pendingin; motor tidak menghalangi pandangan",
+          "stage": [
+            1100,
+            418
+          ],
+          "projected": {
+            "left": -0.21180267442925077,
+            "right": 0.29619102596245744,
+            "bottom": -0.898573112232377,
+            "top": 0.6775622375295502
+          },
+          "fitBasis": "mesh_vertices",
+          "labelOverlays": 0,
+          "cutKind": "housing",
+          "showFlow": true,
+          "parts": 136,
+          "renderer": "CPU",
+          "playing": false,
+          "activeRoutes": 7
+        },
+        {
+          "beat": 4,
+          "focus": [
+            "TH74-PISTON"
+          ],
+          "manual": null,
+          "view": "Fokus piston utuh · pilih Katup tekan HP untuk melihat detailnya",
+          "stage": [
+            1100,
+            419
+          ],
+          "projected": {
+            "left": -0.19572651053573878,
+            "right": 0.24133390533693955,
+            "bottom": -0.9096352600167954,
+            "top": 0.7782110510110404
+          },
+          "fitBasis": "conservative_bbox",
+          "labelOverlays": 0,
+          "cutKind": "housing",
+          "showFlow": false,
+          "parts": 136,
+          "renderer": "CPU",
+          "playing": false,
+          "activeRoutes": 7
+        },
+        {
+          "beat": 5,
+          "focus": [
+            "TH74-CARTRIDGE-HP"
+          ],
+          "manual": null,
+          "view": "Fokus katup tekan HP · gangguan merupakan ilustrasi",
+          "stage": [
+            1100,
+            403
+          ],
+          "projected": {
+            "left": -0.22306952511850844,
+            "right": 0.36309045607705054,
+            "bottom": -0.8991992426598379,
+            "top": 0.5227643945240882
+          },
+          "fitBasis": "mesh_vertices",
+          "labelOverlays": 0,
+          "cutKind": "housing",
+          "showFlow": false,
+          "parts": 136,
+          "renderer": "CPU",
+          "playing": false,
+          "activeRoutes": 7
+        },
+        {
+          "beat": 6,
+          "focus": [],
+          "manual": null,
+          "view": "",
+          "stage": [
+            1100,
+            420
+          ],
+          "projected": {
+            "left": -0.31155463950197,
+            "right": 0.29837231156754773,
+            "bottom": -0.8736913608219145,
+            "top": 0.6434793682542221
+          },
+          "fitBasis": "conservative_bbox",
+          "labelOverlays": 0,
+          "cutKind": "housing",
+          "showFlow": true,
+          "parts": 136,
+          "renderer": "CPU",
+          "playing": false,
+          "activeRoutes": 0
+        }
+      ],
+      "manual_focus": {
+        "focus": [
+          "TH74-PISTON"
+        ],
+        "manual": "TH74-PISTON",
+        "view": "Mekanisme engkol–piston utuh; rumah dipotong",
+        "stage": [
+          1100,
+          384
+        ],
+        "projected": {
+          "left": -0.18593396628584777,
+          "right": 0.18594525473408433,
+          "bottom": -0.9155305989956375,
+          "top": 0.854652784579349
+        },
+        "fitBasis": "mesh_vertices",
+        "labelOverlays": 0,
+        "cutKind": "housing",
+        "showFlow": false,
+        "parts": 136,
+        "renderer": "CPU"
+      },
+      "restore": true,
+      "errors": [],
+      "result": "PASS"
+    },
+    {
+      "machine": "alfa-laval-mab206s",
+      "viewport": [
+        390,
+        844
+      ],
+      "renderer": "CPU",
+      "manual_xray": true,
+      "manual_xray_focus": true,
+      "normal_label_toggle": true,
+      "housing_cut_xyz": true,
+      "optional_all_mesh": true,
+      "label_overlays": 0,
+      "beats": [
+        {
+          "beat": 1,
+          "focus": [],
+          "manual": null,
+          "view": "",
+          "stage": [
+            390,
+            486
+          ],
+          "projected": {
+            "left": -0.881002891652856,
+            "right": 0.8073621896525406,
+            "bottom": -0.856207955216247,
+            "top": 0.6705830543232563
+          },
+          "fitBasis": "conservative_bbox",
+          "labelOverlays": 0,
+          "cutKind": "housing",
+          "showFlow": true,
+          "parts": 184,
+          "renderer": "CPU",
+          "playing": false,
+          "activeRoutes": 0
+        },
+        {
+          "beat": 2,
+          "focus": [
+            "disc_stack",
+            "bowl_body",
+            "bowl_hood"
+          ],
+          "manual": null,
+          "view": "Fokus bowl; badan dan hood dipotong, semua disc tetap utuh",
+          "stage": [
+            390,
+            433
+          ],
+          "projected": {
+            "left": -0.9162625989025481,
+            "right": 0.9156927811580441,
+            "bottom": -0.8561170738996253,
+            "top": 0.6627441443337727
+          },
+          "fitBasis": "mesh_vertices",
+          "labelOverlays": 0,
+          "cutKind": "housing",
+          "showFlow": true,
+          "parts": 184,
+          "renderer": "CPU",
+          "playing": false,
+          "activeRoutes": 2
+        },
+        {
+          "beat": 3,
+          "focus": [
+            "disc_stack",
+            "bowl_hood",
+            "bowl_body"
+          ],
+          "manual": null,
+          "view": "Fokus jalur separasi di bowl; mesin lain disembunyikan",
+          "stage": [
+            390,
+            433
+          ],
+          "projected": {
+            "left": -0.9161161819816572,
+            "right": 0.91526774091612,
+            "bottom": -0.8682589045802744,
+            "top": 0.6568475076795126
+          },
+          "fitBasis": "mesh_vertices",
+          "labelOverlays": 0,
+          "cutKind": "housing",
+          "showFlow": true,
+          "parts": 184,
+          "renderer": "CPU",
+          "playing": false,
+          "activeRoutes": 5
+        },
+        {
+          "beat": 4,
+          "focus": [
+            "disc_stack"
+          ],
+          "manual": null,
+          "view": "22 disc pada model dipertahankan utuh · bowl dan top disc disembunyikan untuk inspeksi",
+          "stage": [
+            390,
+            433
+          ],
+          "projected": {
+            "left": -0.9164791796742044,
+            "right": 0.9153053821119002,
+            "bottom": -0.6682577890781068,
+            "top": 0.4566407236603955
+          },
+          "fitBasis": "mesh_vertices",
+          "labelOverlays": 0,
+          "cutKind": "housing",
+          "showFlow": false,
+          "parts": 184,
+          "renderer": "CPU",
+          "playing": false,
+          "activeRoutes": 5
+        },
+        {
+          "beat": 5,
+          "focus": [
+            "gravity_disc"
+          ],
+          "manual": null,
+          "view": "Fokus pengatur batas fase · pilih keluaran air untuk melihat fitting",
+          "stage": [
+            390,
+            433
+          ],
+          "projected": {
+            "left": -0.9166353573224472,
+            "right": 0.9158920316423202,
+            "bottom": -0.2423069221551887,
+            "top": 0.12744374349816015
+          },
+          "fitBasis": "mesh_vertices",
+          "labelOverlays": 0,
+          "cutKind": "housing",
+          "showFlow": false,
+          "parts": 184,
+          "renderer": "CPU",
+          "playing": false,
+          "activeRoutes": 5
+        },
+        {
+          "beat": 6,
+          "focus": [],
+          "manual": null,
+          "view": "",
+          "stage": [
+            390,
+            464
+          ],
+          "projected": {
+            "left": -0.8616662599590827,
+            "right": 0.7880330105538105,
+            "bottom": -0.8776564914812511,
+            "top": 0.6836686062084228
+          },
+          "fitBasis": "conservative_bbox",
+          "labelOverlays": 0,
+          "cutKind": "housing",
+          "showFlow": true,
+          "parts": 184,
+          "renderer": "CPU",
+          "playing": false,
+          "activeRoutes": 0
+        }
+      ],
+      "manual_focus": {
+        "focus": [
+          "disc_stack"
+        ],
+        "manual": "disc_stack",
+        "view": "22 disc pada model dipertahankan utuh · bowl dan top disc disembunyikan untuk inspeksi",
+        "stage": [
+          390,
+          433
+        ],
+        "projected": {
+          "left": -0.9160227716333431,
+          "right": 0.9157903398038096,
+          "bottom": -0.7337679658291155,
+          "top": 0.454722978350733
+        },
+        "fitBasis": "mesh_vertices",
+        "labelOverlays": 0,
+        "cutKind": "housing",
+        "showFlow": false,
+        "parts": 184,
+        "renderer": "CPU"
+      },
+      "restore": true,
+      "errors": [],
+      "result": "PASS"
+    },
+    {
+      "machine": "shinko-gj-sim",
+      "viewport": [
+        390,
+        844
+      ],
+      "renderer": "CPU",
+      "manual_xray": true,
+      "manual_xray_focus": true,
+      "normal_label_toggle": true,
+      "housing_cut_xyz": true,
+      "optional_all_mesh": true,
+      "label_overlays": 0,
+      "beats": [
+        {
+          "beat": 1,
+          "focus": [],
+          "manual": null,
+          "view": "",
+          "stage": [
+            390,
+            486
+          ],
+          "projected": {
+            "left": -0.884372532598997,
+            "right": 0.8359057204417994,
+            "bottom": -0.7007958155780981,
+            "top": 0.5438062396084863
+          },
+          "fitBasis": "conservative_bbox",
+          "labelOverlays": 0,
+          "cutKind": "housing",
+          "showFlow": true,
+          "parts": 168,
+          "renderer": "CPU",
+          "playing": false,
+          "activeRoutes": 0
+        },
+        {
+          "beat": 2,
+          "focus": [
+            "GJ_IMPELLER_16"
+          ],
+          "manual": null,
+          "view": "Fokus impeller · rumah transparan; poros dan flensa sebagai konteks",
+          "stage": [
+            390,
+            472
+          ],
+          "projected": {
+            "left": -0.6056063448669061,
+            "right": 0.9105760973901336,
+            "bottom": -0.7489010497820737,
+            "top": 0.7808427791750516
+          },
+          "fitBasis": "mesh_vertices",
+          "labelOverlays": 0,
+          "cutKind": "housing",
+          "showFlow": true,
+          "parts": 168,
+          "renderer": "CPU",
+          "playing": false,
+          "activeRoutes": 0
+        },
+        {
+          "beat": 3,
+          "focus": [
+            "GJ_IMPELLER_16"
+          ],
+          "manual": null,
+          "view": "Fokus impeller dan aliran; bagian lain disembunyikan",
+          "stage": [
+            390,
+            445
+          ],
+          "projected": {
+            "left": -0.5176667529469448,
+            "right": 0.9050028945582262,
+            "bottom": -0.8570084427493926,
+            "top": 0.8849672969748831
+          },
+          "fitBasis": "mesh_vertices",
+          "labelOverlays": 0,
+          "cutKind": "housing",
+          "showFlow": true,
+          "parts": 168,
+          "renderer": "CPU",
+          "playing": false,
+          "activeRoutes": 1
+        },
+        {
+          "beat": 4,
+          "focus": [
+            "GJ_PACK_1",
+            "GJ_PACK_2",
+            "GJ_PACK_3",
+            "GJ_PACK_4",
+            "GJ_LANTERN_46",
+            "GJ_GLAND_47"
+          ],
+          "manual": null,
+          "view": "Rakitan packing utuh; rumah dan poros panjang disembunyikan untuk inspeksi",
+          "stage": [
+            390,
+            445
+          ],
+          "projected": {
+            "left": -0.631083249624991,
+            "right": 0.9042470753580826,
+            "bottom": -0.5297319502394118,
+            "top": 0.5816656427272703
+          },
+          "fitBasis": "mesh_vertices",
+          "labelOverlays": 0,
+          "cutKind": "housing",
+          "showFlow": false,
+          "parts": 168,
+          "renderer": "CPU",
+          "playing": false,
+          "activeRoutes": 1
+        },
+        {
+          "beat": 5,
+          "focus": [
+            "GJ_IMPELLER_16"
+          ],
+          "manual": null,
+          "view": "Fokus risiko kavitasi pada impeller · ilustrasi",
+          "stage": [
+            390,
+            433
+          ],
+          "projected": {
+            "left": -0.5834132497016811,
+            "right": 0.9093215071824391,
+            "bottom": -0.8229776128507896,
+            "top": 0.8470535343996229
+          },
+          "fitBasis": "mesh_vertices",
+          "labelOverlays": 0,
+          "cutKind": "housing",
+          "showFlow": true,
+          "parts": 168,
+          "renderer": "CPU",
+          "playing": false,
+          "activeRoutes": 1
+        },
+        {
+          "beat": 6,
+          "focus": [],
+          "manual": null,
+          "view": "",
+          "stage": [
+            390,
+            464
+          ],
+          "projected": {
+            "left": -0.8839742473393741,
+            "right": 0.833385299185204,
+            "bottom": -0.735777838867467,
+            "top": 0.5646377529203446
+          },
+          "fitBasis": "conservative_bbox",
+          "labelOverlays": 0,
+          "cutKind": "housing",
+          "showFlow": true,
+          "parts": 168,
+          "renderer": "CPU",
+          "playing": false,
+          "activeRoutes": 0
+        }
+      ],
+      "manual_focus": {
+        "focus": [
+          "GJ_IMPELLER_16"
+        ],
+        "manual": "GJ_IMPELLER_16",
+        "view": "Fokus impeller dan aliran; bagian lain disembunyikan",
+        "stage": [
+          390,
+          433
+        ],
+        "projected": {
+          "left": -0.5967361693985602,
+          "right": 0.9100796053158722,
+          "bottom": -0.8101959907270988,
+          "top": 0.8416184596960112
+        },
+        "fitBasis": "mesh_vertices",
+        "labelOverlays": 0,
+        "cutKind": "housing",
+        "showFlow": false,
+        "parts": 168,
+        "renderer": "CPU"
+      },
+      "restore": true,
+      "errors": [],
+      "result": "PASS"
+    },
+    {
+      "machine": "tanabe-h74",
+      "viewport": [
+        390,
+        844
+      ],
+      "renderer": "CPU",
+      "manual_xray": true,
+      "manual_xray_focus": true,
+      "normal_label_toggle": true,
+      "housing_cut_xyz": true,
+      "optional_all_mesh": true,
+      "label_overlays": 0,
+      "beats": [
+        {
+          "beat": 1,
+          "focus": [],
+          "manual": null,
+          "view": "",
+          "stage": [
+            390,
+            469
+          ],
+          "projected": {
+            "left": -0.8844944521751357,
+            "right": 0.8506195378073663,
+            "bottom": -0.7809887598083043,
+            "top": 0.5917472819629309
+          },
+          "fitBasis": "conservative_bbox",
+          "labelOverlays": 0,
+          "cutKind": "housing",
+          "showFlow": true,
+          "parts": 136,
+          "renderer": "CPU",
+          "playing": false,
+          "activeRoutes": 0
+        },
+        {
+          "beat": 2,
+          "focus": [
+            "TH74-PISTON",
+            "TH74-ROD",
+            "TH74-CRANK"
+          ],
+          "manual": null,
+          "view": "Mekanisme engkol–piston utuh; rumah dipotong",
+          "stage": [
+            390,
+            433
+          ],
+          "projected": {
+            "left": -0.7268803717655968,
+            "right": 0.909208785282553,
+            "bottom": -0.8805135471949994,
+            "top": 0.6860789374634184
+          },
+          "fitBasis": "conservative_bbox",
+          "labelOverlays": 0,
+          "cutKind": "housing",
+          "showFlow": true,
+          "parts": 136,
+          "renderer": "CPU",
+          "playing": false,
+          "activeRoutes": 7
+        },
+        {
+          "beat": 3,
+          "focus": [
+            "TH74-BLOCK",
+            "TH74-HEAD",
+            "TH74-COOL-LP",
+            "TH74-COOL-HP"
+          ],
+          "manual": null,
+          "view": "Fokus silinder dan pendingin; motor tidak menghalangi pandangan",
+          "stage": [
+            390,
+            433
+          ],
+          "projected": {
+            "left": -0.6188296763013872,
+            "right": 0.8653894348295822,
+            "bottom": -0.898573112232377,
+            "top": 0.6775622375295502
+          },
+          "fitBasis": "mesh_vertices",
+          "labelOverlays": 0,
+          "cutKind": "housing",
+          "showFlow": true,
+          "parts": 136,
+          "renderer": "CPU",
+          "playing": false,
+          "activeRoutes": 7
+        },
+        {
+          "beat": 4,
+          "focus": [
+            "TH74-PISTON"
+          ],
+          "manual": null,
+          "view": "Fokus piston utuh · pilih Katup tekan HP untuk melihat detailnya",
+          "stage": [
+            390,
+            433
+          ],
+          "projected": {
+            "left": -0.5704946880128046,
+            "right": 0.703429038075909,
+            "bottom": -0.9096352600167954,
+            "top": 0.7782110510110404
+          },
+          "fitBasis": "conservative_bbox",
+          "labelOverlays": 0,
+          "cutKind": "housing",
+          "showFlow": false,
+          "parts": 136,
+          "renderer": "CPU",
+          "playing": false,
+          "activeRoutes": 7
+        },
+        {
+          "beat": 5,
+          "focus": [
+            "TH74-CARTRIDGE-HP"
+          ],
+          "manual": null,
+          "view": "Fokus katup tekan HP · gangguan merupakan ilustrasi",
+          "stage": [
+            390,
+            433
+          ],
+          "projected": {
+            "left": -0.590892536333087,
+            "right": 0.9057293445083436,
+            "bottom": -0.7365131905792687,
+            "top": 0.4575552799787916
+          },
+          "fitBasis": "mesh_vertices",
+          "labelOverlays": 0,
+          "cutKind": "housing",
+          "showFlow": false,
+          "parts": 136,
+          "renderer": "CPU",
+          "playing": false,
+          "activeRoutes": 7
+        },
+        {
+          "beat": 6,
+          "focus": [],
+          "manual": null,
+          "view": "",
+          "stage": [
+            390,
+            446
+          ],
+          "projected": {
+            "left": -0.884067437866074,
+            "right": 0.8485494563060546,
+            "bottom": -0.8240621697837831,
+            "top": 0.6161493574083472
+          },
+          "fitBasis": "conservative_bbox",
+          "labelOverlays": 0,
+          "cutKind": "housing",
+          "showFlow": true,
+          "parts": 136,
+          "renderer": "CPU",
+          "playing": false,
+          "activeRoutes": 0
+        }
+      ],
+      "manual_focus": {
+        "focus": [
+          "TH74-PISTON"
+        ],
+        "manual": "TH74-PISTON",
+        "view": "Mekanisme engkol–piston utuh; rumah dipotong",
+        "stage": [
+          390,
+          433
+        ],
+        "projected": {
+          "left": -0.5913484785119478,
+          "right": 0.5913843805411617,
+          "bottom": -0.9155305989956375,
+          "top": 0.854652784579349
+        },
+        "fitBasis": "mesh_vertices",
+        "labelOverlays": 0,
+        "cutKind": "housing",
+        "showFlow": false,
+        "parts": 136,
+        "renderer": "CPU"
+      },
+      "restore": true,
+      "errors": [],
+      "result": "PASS"
+    }
+  ],
+  "regression": [
+    {
+      "machine": "shinko-gj-sim",
+      "idle_visual_diff": {
+        "resolution_match": true,
+        "silhouette_iou": 1.0,
+        "psnr_db": 99.0,
+        "mae": 0.0,
+        "diff_pixel_ratio": 0.0,
+        "edge_iou": 1.0,
+        "opencv_used": true
+      },
+      "automatic_transition_finish_replay_restore": true,
+      "renderer": "CPU",
+      "errors": []
+    },
+    {
+      "machine": "tanabe-h74",
+      "idle_visual_diff": {
+        "resolution_match": true,
+        "silhouette_iou": 1.0,
+        "psnr_db": 99.0,
+        "mae": 0.0,
+        "diff_pixel_ratio": 0.0,
+        "edge_iou": 1.0,
+        "opencv_used": true
+      },
+      "automatic_transition_finish_replay_restore": true,
+      "renderer": "CPU",
+      "errors": []
+    },
+    {
+      "machine": "alfa-laval-mab206s",
+      "idle_visual_diff": {
+        "resolution_match": true,
+        "silhouette_iou": 1.0,
+        "psnr_db": 99.0,
+        "mae": 0.0,
+        "diff_pixel_ratio": 0.0,
+        "edge_iou": 1.0,
+        "opencv_used": true
+      },
+      "automatic_transition_finish_replay_restore": true,
+      "renderer": "CPU",
+      "errors": []
+    }
+  ],
+  "renderer": "CPU fallback",
+  "independent_qa": "UNVERIFIED: producer and verifier same session; no independent launcher",
+  "unchanged_geometry": "R07/R06 underlying assets retained; no new OEM claim",
+  "focus_span_fraction_min": 0.710981818591963,
+  "focus_span_fraction_max": 0.9162636944823837,
+  "screenshots": [
+    {
+      "name": "alfa-laval-mab206s-1100-beat1.png",
+      "sha256": "05bb20fed1336b1cb172ed346b1c94d989259f777915c87b99fe4259b7d037a4"
+    },
+    {
+      "name": "alfa-laval-mab206s-1100-beat2.png",
+      "sha256": "35f7189eda699c6c117becca513d4d216eec2fcfa5959e89363bb26abf161b55"
+    },
+    {
+      "name": "alfa-laval-mab206s-1100-beat3.png",
+      "sha256": "092e1d4f625b5e72b65c149857f43d0310ed3d1f20f0597b03a1aeb32aa94b1c"
+    },
+    {
+      "name": "alfa-laval-mab206s-1100-beat4.png",
+      "sha256": "3ea5a099701b9b879f4b27b71ec60fa75eccad478d2fdc8424b653186778465b"
+    },
+    {
+      "name": "alfa-laval-mab206s-1100-beat5.png",
+      "sha256": "ed1f10fbf25fa1810bf28643506e1b9c565692f819bbcbca7e7c2ed8bb17f4e3"
+    },
+    {
+      "name": "alfa-laval-mab206s-1100-beat6.png",
+      "sha256": "661e7d5e22cbf9bea3c4c437fc451b898b05eb9ae23ac9cf9c1e383a41aa4a63"
+    },
+    {
+      "name": "alfa-laval-mab206s-1100-manual-focus.png",
+      "sha256": "b89a18f97d522b93f176538c6412674772426a1aed363c36086fd488810d556c"
+    },
+    {
+      "name": "alfa-laval-mab206s-1100-manual-xray.png",
+      "sha256": "111239353d19f5d53f505d647b1f613d037ea114bebb141e2e276625053a0505"
+    },
+    {
+      "name": "alfa-laval-mab206s-1100-xray-focus.png",
+      "sha256": "65a568bb5d20cedcf20b2a70cb6bd01de8a2922436704e96a2fad3105cc2c96b"
+    },
+    {
+      "name": "alfa-laval-mab206s-390-beat3.png",
+      "sha256": "0686942505bf60cba9da18d918602339f84c758d165466ab321aef7a6b600ed7"
+    },
+    {
+      "name": "alfa-laval-mab206s-390-beat4.png",
+      "sha256": "251fb94583d349d31c37e97cd9cddd14bfde123d56fa5b8fabae96316b8c7b44"
+    },
+    {
+      "name": "alfa-laval-mab206s-390-beat5.png",
+      "sha256": "358436c81379ec10d01c13ef74b440d091f87919d17b90b742b02073a993af72"
+    },
+    {
+      "name": "alfa-laval-mab206s-390-manual-focus.png",
+      "sha256": "7783afd9bf39a48d6570af4099689686c0a8622d8538b1a50bd751c22af69ac4"
+    },
+    {
+      "name": "alfa-laval-mab206s-390-manual-xray.png",
+      "sha256": "d9f4c26cfe379eef81721db1ea92403a6ee1779bb577763b21e830e6474530bc"
+    },
+    {
+      "name": "alfa-laval-mab206s-390-xray-focus.png",
+      "sha256": "4c6b3b5769bd2f48d099a211e88cacd3e7a272005e487cf49d9cc1aa31d2766d"
+    },
+    {
+      "name": "alfa-laval-mab206s-r07-idle-model.png",
+      "sha256": "dff17bc1eeca95aa225cfd6459607e4d156b7069b5860ebb36d8828ffd3d44c4"
+    },
+    {
+      "name": "alfa-laval-mab206s-r08-idle-diff.png",
+      "sha256": "6e6b9999969b05012ef39b1fc3a9fbfe2d21535cb5ca995b5a70a4e5973f37e0"
+    },
+    {
+      "name": "alfa-laval-mab206s-r08-idle-model.png",
+      "sha256": "dff17bc1eeca95aa225cfd6459607e4d156b7069b5860ebb36d8828ffd3d44c4"
+    },
+    {
+      "name": "shinko-gj-sim-1100-beat1.png",
+      "sha256": "a42ea400183a09aac188d16244badc63464b9f2e77070f588cc231defd8fbc51"
+    },
+    {
+      "name": "shinko-gj-sim-1100-beat2.png",
+      "sha256": "27238d252da908ffc9b9f94a7da188af998af26125de21e029d71976a0d68d24"
+    },
+    {
+      "name": "shinko-gj-sim-1100-beat3.png",
+      "sha256": "103147d514e89d426561024801d175e8be1dcfc602fb273bb15caea4c95112cc"
+    },
+    {
+      "name": "shinko-gj-sim-1100-beat4.png",
+      "sha256": "63ee31871a7c2bd45b0d8d8dff7fe4ebbbd264a0845fb7e2411a8b561bd56e7b"
+    },
+    {
+      "name": "shinko-gj-sim-1100-beat5.png",
+      "sha256": "9fc2a15543a937bc2e52aa4638eb97d3ff66abf288d5784ba6182fa788b6e15a"
+    },
+    {
+      "name": "shinko-gj-sim-1100-beat6.png",
+      "sha256": "92c4c30f2dbb31b810e0c7b8e0e03819a6e790980555098fd4c352f3b3a218f6"
+    },
+    {
+      "name": "shinko-gj-sim-1100-manual-focus.png",
+      "sha256": "dff8b260b70372fa189e2b7330b2281690530c4e2b6f3aaaa69484f1e6a9818b"
+    },
+    {
+      "name": "shinko-gj-sim-1100-manual-xray.png",
+      "sha256": "3f3830cd19603bd99759f5835367ddf069ad914a1bbc57b0bd72782b800de2fd"
+    },
+    {
+      "name": "shinko-gj-sim-1100-xray-focus.png",
+      "sha256": "4275ccb8c4922befabdac99c91f57ac80a96b305e48bf31a64466bc8c32aa6df"
+    },
+    {
+      "name": "shinko-gj-sim-390-beat3.png",
+      "sha256": "03145858f0625df8d247ef5ffa0658ca06bfa09c15f4530aa0d647315a3d6eff"
+    },
+    {
+      "name": "shinko-gj-sim-390-beat4.png",
+      "sha256": "f60443f4d1a365b0c21ffc43984a1b7af752a002ae4f9692368ad73661559c66"
+    },
+    {
+      "name": "shinko-gj-sim-390-beat5.png",
+      "sha256": "19ce9235a5dc464748f3408e00170f20f043671c12eeb87e21f1176617fb61f4"
+    },
+    {
+      "name": "shinko-gj-sim-390-manual-focus.png",
+      "sha256": "4448532043500ca2d646aef6423f48f5316877e88ed070b488aeff565bbb69db"
+    },
+    {
+      "name": "shinko-gj-sim-390-manual-xray.png",
+      "sha256": "835654135c42deb67b5000eaba8944f8080dc0e646655cf149150fbf44a4902a"
+    },
+    {
+      "name": "shinko-gj-sim-390-xray-focus.png",
+      "sha256": "682755231d56690dcb5dd80a3ec300e5a39006ed8efabd0766daf97cd2d6040e"
+    },
+    {
+      "name": "shinko-gj-sim-r07-idle-model.png",
+      "sha256": "53898d2f95935b00935137dee005c501369e97f7acf43798fa6c22e2fb32e2c8"
+    },
+    {
+      "name": "shinko-gj-sim-r08-idle-diff.png",
+      "sha256": "056d76f11d6ed11a8b915aef98c6883f3c9bb26adba05e94d4b659fd36d57a3f"
+    },
+    {
+      "name": "shinko-gj-sim-r08-idle-model.png",
+      "sha256": "53898d2f95935b00935137dee005c501369e97f7acf43798fa6c22e2fb32e2c8"
+    },
+    {
+      "name": "tanabe-h74-1100-beat1.png",
+      "sha256": "5ef01e8efbb83d56315706b5adeaffd7a08ecb19bd3581699129e679df9ad96f"
+    },
+    {
+      "name": "tanabe-h74-1100-beat2.png",
+      "sha256": "574a067a20f60e13b3c87dbcbc7520b50d3a601e2e3c8cd1c02d3cd308d74e14"
+    },
+    {
+      "name": "tanabe-h74-1100-beat3.png",
+      "sha256": "00f747c6b1f35e7e2d8b0d31ca505c710da4e88828fa229b7e9033b5b54f05c9"
+    },
+    {
+      "name": "tanabe-h74-1100-beat4.png",
+      "sha256": "ec62435c01704977c89a8619d8a56bfd172465da0ad7200e73d0c38799d0c6c5"
+    },
+    {
+      "name": "tanabe-h74-1100-beat5.png",
+      "sha256": "3d66ddc54df90d7c56326f68a00a51e00116dcbd2958a90174278df236e2fe6f"
+    },
+    {
+      "name": "tanabe-h74-1100-beat6.png",
+      "sha256": "df0c00a0ee98d8d3a63b65d59f993f48b4fddc7943dfc62a5cc7516bf43819e8"
+    },
+    {
+      "name": "tanabe-h74-1100-manual-focus.png",
+      "sha256": "94c7f35363c69dfe13582fde09f3a090b2dfc27796c4bf822e44f36a3d555490"
+    },
+    {
+      "name": "tanabe-h74-1100-manual-xray.png",
+      "sha256": "83dc1759a446c48030ba3676eb70839a82c5803713d4890b1dc8777f05c2a55c"
+    },
+    {
+      "name": "tanabe-h74-1100-xray-focus.png",
+      "sha256": "d08a988edcb5cc0e773008bd054e019176747588fc0647f7b55be26b7cd6c334"
+    },
+    {
+      "name": "tanabe-h74-390-beat3.png",
+      "sha256": "946ba220797d8b3c28643930bcc0e4bd6ea3d4b6f8dc0a1b7d178aba514a766e"
+    },
+    {
+      "name": "tanabe-h74-390-beat4.png",
+      "sha256": "7f423be8f6a8dca4f5118c74d1d303018e7633e4c3b5666c9402ef38fc3c8988"
+    },
+    {
+      "name": "tanabe-h74-390-beat5.png",
+      "sha256": "8073d90e5fcce4636cc944a2070670eb6a91a3ebe7d39b239ce3126cdd88f826"
+    },
+    {
+      "name": "tanabe-h74-390-manual-focus.png",
+      "sha256": "8413d7e263410736f8146a842492af392fdeeeecd3c0d28d4760ea18593510d3"
+    },
+    {
+      "name": "tanabe-h74-390-manual-xray.png",
+      "sha256": "812c31d98974f92fe86e55a994e6debc4bda1181da98391dbb27365efff7ce11"
+    },
+    {
+      "name": "tanabe-h74-390-xray-focus.png",
+      "sha256": "a443c4326aa713f81ea8a48733f524f8335689f0067418f0d6012a65076b3d08"
+    },
+    {
+      "name": "tanabe-h74-r07-idle-model.png",
+      "sha256": "80f49bb358dd982ddc5414db08bd08d9e6ff91cdb6fa30559d267ddb9fef26ea"
+    },
+    {
+      "name": "tanabe-h74-r08-idle-diff.png",
+      "sha256": "8e0c36de1011a143a8bb9d1b9ff8cc9bb32b193523d78914ed74f448bba7c0f9"
+    },
+    {
+      "name": "tanabe-h74-r08-idle-model.png",
+      "sha256": "80f49bb358dd982ddc5414db08bd08d9e6ff91cdb6fa30559d267ddb9fef26ea"
+    }
+  ],
+  "limits": [
+    "Not a proof of OEM disc count or geometry",
+    "No native GPU or physical HP test",
+    "Not a physics model of failure",
+    "Full mesh section may intentionally cut internals; housing mode defaults to preserving them"
+  ]
+}

@@ -10,6 +10,36 @@
   },
   "agents": [
     {
+      "id": "om_qa_exposure_gpu",
+      "path": ".codex/agents/om_qa_exposure_gpu.toml",
+      "responsibility": "Compare actual render images with reference and baseline using same camera/phase. Inspect brightness, geometry readability, material separation, shader compilation, section clipping and operation. Test WebGL and fallback separately; desktop and 390×844 emulation; no physical-device performance claim without evidence. Remain independent of producer."
+    },
+    {
+      "id": "om_qa_motor_cut_piping",
+      "path": ".codex/agents/om_qa_motor_cut_piping.toml",
+      "responsibility": "Never create or repair the model you audit. Open actual mesh and source, inspect motor internals, rotor/stator/shaft/bearing clearance and motion, section planes and resets, instrument line continuity and source status. Return concrete findings with source, screenshot/mesh/pose evidence and hash. Report UNVERIFIED when OEM/GPU/independent launcher unavailable. No fabricated execution receipts."
+    },
+    {
+      "id": "om_sp_electric_motor_detail",
+      "path": ".codex/agents/om_sp_electric_motor_detail.toml",
+      "responsibility": "Identify actual motor frame/type, separate housing/end shields, fan/cowl, terminal, shaft, stator/rotor, bearing/retainer/fastener. Use model-specific section and spare-parts evidence. Where evidence is missing, preserve exact exterior datum and mark internal geometry ESTIMATED. Check annular clearances, shaft continuity, component hierarchy and static/moving classification. Never claim a generic rotor or six terminals is an exact OEM part list."
+    },
+    {
+      "id": "om_sp_exposure_calibration",
+      "path": ".codex/agents/om_sp_exposure_calibration.toml",
+      "responsibility": "Audit linear/sRGB conversion, exposure, tone map, material and renderer fallback. Match actual reference angles and luminance; avoid clipping highlights and excessive darkness. Separate metal, coating and rubber response; inspect actual browser output, not only light numbers. Document CPU vs WebGL evidence."
+    },
+    {
+      "id": "om_sp_instrument_pipe_detail",
+      "path": ".codex/agents/om_sp_instrument_pipe_detail.toml",
+      "responsibility": "Map every existing instrument tapping, fitting, union, valve, support and physical pipe to evidence and port IDs. Pressure impulse tubing is not continuous through-flow. Measure continuity and gaps, protect casting when boring ports; do not infer a physical pipe from a schematic centerline."
+    },
+    {
+      "id": "om_sp_section_cut_interaction",
+      "path": ".codex/agents/om_sp_section_cut_interaction.toml",
+      "responsibility": "Implement real mesh clipping X/Y/Z, reversible moving plane, local assembly, X-ray, isolate, exploded, reset and state/clock continuity. Test clipping on WebGL and software fallback separately; no hiding complete housing and calling it a section. Check visible cut walls, picking and mobile controls; label uncapped section and schematic overlays."
+    },
+    {
       "id": "pemodel_eksterior",
       "path": ".codex/agents/pemodel_eksterior.toml",
       "responsibility": "Pemodel eksterior mekanis yang mengerjakan bentuk coran, antarmuka dan subkomponen berdasarkan gambar dan foto varian yang dipilih."

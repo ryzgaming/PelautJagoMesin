@@ -25,7 +25,14 @@ def run(id,w,h):
    ann=f.evaluate('()=>({a:__omTourAnnotation.probe(),parent:document.querySelector("#tour-live").parentElement.id,position:getComputedStyle(document.querySelector("#tour-live")).position,viewParent:document.querySelector("#tour-view-row").parentElement.className})')
    assert ann['parent']=='stage' and ann['position']=='absolute' and ann['viewParent']=='studio-footer',(id,w,idx,ann)
    a=ann['a'];assert a['visible'] and a['leader'] and a['placement']['step']==s['step_id'],(id,w,idx,ann)
+   assert a['placement']['copy']==s['annotation']['label'] and a['placement']['id']==s['annotation']['anchor_node_id'],(id,w,idx,ann)
+   assert q['head']==s['annotation']['label'] and len(q['head'].split())<=12,(id,w,idx,q)
+   assert a['placement']['leaderLength']>=49,(id,w,idx,ann)
    x,y,lw,lh=a['placement']['rect'];ax,ay=a['placement']['anchor'];sw,sh=a['placement']['stage']
+   sx,sy=a['placement']['leaderStart']
+   for f0 in [v/20 for v in range(21)]:
+    px,py=sx+(ax-sx)*f0,sy+(ay-sy)*f0
+    assert not (x<=px<=x+lw and y<=py<=y+lh),(id,w,idx,'leader covered',ann)
    assert 0<=x and 0<=y and x+lw<=sw and y+lh<=sh and 0<=ax<=sw and 0<=ay<=sh,(id,w,idx,ann)
    assert not (x<=ax<=x+lw and y<=ay<=y+lh),(id,w,idx,'anchor covered')
    if idx==0:

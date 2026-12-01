@@ -179,6 +179,16 @@
         "Owner R10 feedback; OEM-linked component data; agensi/subagents/om-merchant-marine-language/SKILL.md"
       ],
       "rule": "Read the canonical maritime skill. Preserve OEM names, IDs and source status. Use natural Indonesian with established engine-room terms and explain abbreviations. Verify variant, media, safety and concise labels; require distinct learning QA."
+    },
+    "functional-operation": {
+      "title": "Meaningful marine machinery operation and concise system workspace",
+      "source": [
+        "Owner R11 nine findings",
+        "R12 candidate",
+        "ISO 14726:2008 main colour families",
+        "agensi/subagents/om-guided-tour-suite/qa/FUNCTIONAL-OPERATION-GATE.md"
+      ],
+      "rule": "Apply FUNCTIONAL-OPERATION-GATE.md. Audit node behaviors; wire real controls and instruments to one clock. Preserve labels, adjustable X-ray, named assembly, concise system tour, media identity and separately labelled thermal state; do not claim calibrated data or independent QA without evidence."
     }
   },
   "role_modules": {
@@ -191,31 +201,36 @@
       "execution-safety",
       "reference-fit",
       "geometry",
-      "motion"
+      "motion",
+      "functional-operation"
     ],
     "freshwater": [
       "execution-safety",
       "reference-fit",
       "geometry",
-      "motion"
+      "motion",
+      "functional-operation"
     ],
     "seawater": [
       "execution-safety",
       "reference-fit",
       "geometry",
-      "motion"
+      "motion",
+      "functional-operation"
     ],
     "lubrication": [
       "execution-safety",
       "reference-fit",
       "geometry",
-      "motion"
+      "motion",
+      "functional-operation"
     ],
     "intake-exhaust": [
       "execution-safety",
       "reference-fit",
       "geometry",
-      "motion"
+      "motion",
+      "functional-operation"
     ],
     "exterior": [
       "execution-safety",
@@ -229,7 +244,8 @@
       "reference-fit",
       "geometry",
       "motion",
-      "merchant-marine-language"
+      "merchant-marine-language",
+      "functional-operation"
     ],
     "integrator": [
       "execution-safety",
@@ -240,7 +256,8 @@
       "export-runtime",
       "tour-visibility",
       "academy-pedagogy",
-      "merchant-marine-language"
+      "merchant-marine-language",
+      "functional-operation"
     ],
     "qa": [
       "execution-safety",
@@ -252,7 +269,8 @@
       "export-runtime",
       "tour-visibility",
       "academy-pedagogy",
-      "merchant-marine-language"
+      "merchant-marine-language",
+      "functional-operation"
     ]
   },
   "profile_modules": {
@@ -662,7 +680,8 @@
       "execution-safety",
       "reference-fit",
       "geometry",
-      "motion"
+      "motion",
+      "functional-operation"
     ],
     "om_qa_motor_cut_piping": [
       "execution-safety",
@@ -671,7 +690,8 @@
       "geometry",
       "motion",
       "export-runtime",
-      "tour-visibility"
+      "tour-visibility",
+      "functional-operation"
     ],
     "om_qa_exposure_gpu": [
       "execution-safety",
@@ -692,7 +712,8 @@
       "independent-qa",
       "reference-fit",
       "export-runtime",
-      "tour-visibility"
+      "tour-visibility",
+      "functional-operation"
     ],
     "om_sp_curriculum_decomposition": [
       "execution-safety",
@@ -703,7 +724,8 @@
       "export-runtime",
       "tour-visibility",
       "academy-pedagogy",
-      "merchant-marine-language"
+      "merchant-marine-language",
+      "functional-operation"
     ],
     "om_sp_narration_sync": [
       "execution-safety",
@@ -726,13 +748,40 @@
       "export-runtime",
       "tour-visibility",
       "academy-pedagogy",
-      "merchant-marine-language"
+      "merchant-marine-language",
+      "functional-operation"
     ],
     "om_sp_merchant_marine_engineering": [
       "execution-safety",
       "reference-fit",
       "academy-pedagogy",
-      "merchant-marine-language"
+      "merchant-marine-language",
+      "functional-operation"
+    ],
+    "om_sp_marine_instrumentation_control": [
+      "execution-safety",
+      "director",
+      "material-lookdev",
+      "motion",
+      "cinematic",
+      "export-runtime",
+      "tour-visibility",
+      "academy-pedagogy",
+      "merchant-marine-language",
+      "functional-operation"
+    ],
+    "om_qa_functional_operation": [
+      "execution-safety",
+      "independent-qa",
+      "reference-fit",
+      "geometry",
+      "material-lookdev",
+      "motion",
+      "export-runtime",
+      "tour-visibility",
+      "academy-pedagogy",
+      "merchant-marine-language",
+      "functional-operation"
     ]
   },
   "profile_basis": {

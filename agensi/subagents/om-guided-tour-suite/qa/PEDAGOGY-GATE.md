@@ -15,3 +15,7 @@ Every automatic step starts in assembled machine context. A close-up may crop th
 ## Merchant marine language (R11)
 
 Apply agensi/subagents/om-merchant-marine-language/SKILL.md. Review titles, aliases, abbreviations, function, safety and variant against OEM and actual node IDs. Keep machine context, one compact label, no automatic isolation/panel. Distinct reviewer signs evidence. Unreviewed terms remain marked.
+
+## R12 owner requirement (supersedes default long Academy presentation)
+
+Read agensi/subagents/om-guided-tour-suite/qa/FUNCTIONAL-OPERATION-GATE.md. Default is a concise system-flow tour, not a component-by-component course. Keep the installed-machine context, current process label, slider-controlled X-ray and named assembly exploration. MCC controls and instruments respond to the same demonstration clock. Maritime medium identity is distinct from heat; show only applicable media and label uncertainty. Existing long courses are archived. Full per-node behavior evidence and distinct QA are required; these files alone do not prove compliance.

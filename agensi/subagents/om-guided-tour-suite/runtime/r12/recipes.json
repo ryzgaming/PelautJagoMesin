@@ -1,0 +1,368 @@
+{
+  "shinko-gj-sim": [
+    {
+      "focus": [
+        "GJ_CASING_01"
+      ],
+      "context": [
+        "GJ_SUCT",
+        "GJ_DISCH"
+      ],
+      "direction": [
+        -0.85,
+        0.22,
+        1.05
+      ],
+      "note": "Fokus lokal · Model belum mensimulasikan pengisian rongga atau udara terjebak.",
+      "flow": false
+    },
+    {
+      "focus": [
+        "GJ_IMPELLER_16"
+      ],
+      "context": [],
+      "direction": [
+        -0.85,
+        0.22,
+        1.05
+      ],
+      "note": "Fokus lokal · Lihat impeller utuh di balik casing dan arah geraknya. Penutup sekitar disembunyikan untuk inspeksi lokal; bukan potongan fisik.",
+      "flow": true
+    },
+    {
+      "focus": [
+        "GJ_SUCT"
+      ],
+      "context": [
+        "GJ_IMPELLER_16"
+      ],
+      "direction": [
+        -0.85,
+        0.22,
+        1.05
+      ],
+      "note": "Fokus lokal · Ikuti awal jalur biru dari flensa. Penutup sekitar disembunyikan untuk inspeksi lokal; bukan potongan fisik.",
+      "flow": true
+    },
+    {
+      "focus": [
+        "GJ_IMPELLER_16"
+      ],
+      "context": [
+        "GJ_SHAFT_18"
+      ],
+      "direction": [
+        -1,
+        0.15,
+        0.45
+      ],
+      "note": "Fokus lokal · Pandangan edukatif: shroud depan disembunyikan sementara; tujuh sudu dari mesh sumber tetap utuh. Jumlah/bentuk OEM belum dikonfirmasi.",
+      "flow": false
+    },
+    {
+      "focus": [
+        "GJ_CASING_01"
+      ],
+      "context": [
+        "GJ_IMPELLER_16",
+        "GJ_DISCH"
+      ],
+      "direction": [
+        -0.85,
+        0.22,
+        1.05
+      ],
+      "note": "Fokus lokal · Perhatikan hubungan volute dan outlet; rongga estimasi tidak setara CFD.",
+      "flow": true
+    },
+    {
+      "focus": [
+        "GJ_DISCH"
+      ],
+      "context": [],
+      "direction": [
+        -0.85,
+        0.22,
+        1.05
+      ],
+      "note": "Fokus lokal · Lihat akhir jalur menuju batas instalasi kapal. Penutup sekitar disembunyikan untuk inspeksi lokal; bukan potongan fisik.",
+      "flow": true
+    }
+  ],
+  "tanabe-h74": [
+    {
+      "focus": [
+        "TH74-UNLOADER"
+      ],
+      "context": [
+        "TH74-DRAIN"
+      ],
+      "direction": [
+        -0.32,
+        0.22,
+        1.2
+      ],
+      "note": "Fokus lokal · Tidak ada simulasi aktuasi solenoid terverifikasi. Penutup sekitar disembunyikan untuk inspeksi lokal; bukan potongan fisik.",
+      "flow": false
+    },
+    {
+      "focus": [
+        "TH74-CRANK"
+      ],
+      "context": [
+        "TH74-OIL"
+      ],
+      "direction": [
+        -0.32,
+        0.22,
+        1.2
+      ],
+      "note": "Fokus lokal · Lihat pita oli relatif dan engkol yang berputar. Penutup sekitar disembunyikan untuk inspeksi lokal; bukan potongan fisik.",
+      "flow": true
+    },
+    {
+      "focus": [
+        "TH74-WATER-PUMP"
+      ],
+      "context": [
+        "TH74-WATER-OUT"
+      ],
+      "direction": [
+        -0.32,
+        0.22,
+        1.2
+      ],
+      "note": "Fokus lokal · Warna termal merupakan gambaran relatif. Penutup sekitar disembunyikan untuk inspeksi lokal; bukan potongan fisik.",
+      "flow": true
+    },
+    {
+      "focus": [
+        "TH74-PISTON"
+      ],
+      "context": [
+        "TH74-LP-VALVE",
+        "TH74-ROD"
+      ],
+      "direction": [
+        -0.32,
+        0.22,
+        1.2
+      ],
+      "note": "Fokus lokal · Saat turun, panel fase menunjukkan isap LP; HP sedang kompresi. Penutup sekitar disembunyikan untuk inspeksi lokal; bukan potongan fisik.",
+      "flow": true
+    },
+    {
+      "focus": [
+        "TH74-PISTON"
+      ],
+      "context": [
+        "TH74-ROD"
+      ],
+      "direction": [
+        -0.32,
+        0.22,
+        1.2
+      ],
+      "note": "Fokus lokal · Saat naik, HP berada pada fase isap anular. Penutup sekitar disembunyikan untuk inspeksi lokal; bukan potongan fisik.",
+      "flow": true
+    },
+    {
+      "focus": [
+        "TH74-COOL-LP"
+      ],
+      "context": [],
+      "direction": [
+        -0.32,
+        0.22,
+        1.2
+      ],
+      "note": "Fokus lokal · Potongan membuka cooler; lihat bundel, bukan sekadar pipa luar. Penutup sekitar disembunyikan untuk inspeksi lokal; bukan potongan fisik.",
+      "flow": true
+    },
+    {
+      "focus": [
+        "TH74-PISTON"
+      ],
+      "context": [
+        "TH74-CARTRIDGE-HP",
+        "TH74-ROD"
+      ],
+      "direction": [
+        -0.32,
+        0.22,
+        1.2
+      ],
+      "note": "Fokus lokal · Fase turun: LP isap, HP kompresi. Penutup sekitar disembunyikan untuk inspeksi lokal; bukan potongan fisik.",
+      "flow": true
+    },
+    {
+      "focus": [
+        "TH74-COOL-HP"
+      ],
+      "context": [
+        "TH74-AIR-OUT"
+      ],
+      "direction": [
+        -0.32,
+        0.22,
+        1.2
+      ],
+      "note": "Fokus lokal · Bandingkan bagian masuk yang lebih panas dengan bagian keluar. Penutup sekitar disembunyikan untuk inspeksi lokal; bukan potongan fisik.",
+      "flow": true
+    },
+    {
+      "focus": [
+        "TH74-AIR-OUT"
+      ],
+      "context": [
+        "TH74-COOL-HP"
+      ],
+      "direction": [
+        -0.32,
+        0.22,
+        1.2
+      ],
+      "note": "Fokus lokal · Receiver dan katup instalasi lanjutan berada di luar model.",
+      "flow": true
+    }
+  ],
+  "alfa-laval-mab206s": [
+    {
+      "focus": [
+        "gearcase"
+      ],
+      "context": [
+        "wheel",
+        "spindle",
+        "shaft_bearings"
+      ],
+      "direction": [
+        0.7,
+        0.22,
+        1.2
+      ],
+      "note": "Fokus lokal · Ikuti jalur oli oranye di rumah yang dipotong.",
+      "flow": true
+    },
+    {
+      "focus": [
+        "pump_suction"
+      ],
+      "context": [],
+      "direction": [
+        0.7,
+        0.22,
+        1.2
+      ],
+      "note": "Fokus lokal · Lihat awal jalur sirkulasi minyak. Penutup sekitar disembunyikan untuk inspeksi lokal; bukan potongan fisik.",
+      "flow": true
+    },
+    {
+      "focus": [
+        "pump_pressure",
+        "fed201"
+      ],
+      "context": [],
+      "direction": [
+        0.7,
+        0.22,
+        1.2
+      ],
+      "note": "Fokus lokal · Lihat dua batas sistem, bukan lintasan fisik pemanas.",
+      "flow": true
+    },
+    {
+      "focus": [
+        "seal206"
+      ],
+      "context": [
+        "inlet_head"
+      ],
+      "direction": [
+        0.7,
+        0.22,
+        1.2
+      ],
+      "note": "Fokus lokal · Pita biru muncul pada fase sealing, bukan umpan minyak. Penutup sekitar disembunyikan untuk inspeksi lokal; bukan potongan fisik.",
+      "flow": true
+    },
+    {
+      "focus": [
+        "water221"
+      ],
+      "context": [
+        "gravity_disc",
+        "bowl_body"
+      ],
+      "direction": [
+        0.7,
+        0.22,
+        1.2
+      ],
+      "note": "Fokus lokal · Ikuti pita air menuju keluaran; durasi aktual tidak ditentukan.",
+      "flow": true
+    },
+    {
+      "focus": [
+        "fed201"
+      ],
+      "context": [
+        "inlet_head",
+        "inlet_tube"
+      ],
+      "direction": [
+        0.7,
+        0.22,
+        1.2
+      ],
+      "note": "Fokus lokal · Pita umpan cokelat mengikuti jalur yang terdaftar.",
+      "flow": true
+    },
+    {
+      "focus": [
+        "disc_stack"
+      ],
+      "context": [
+        "paring",
+        "top_disc"
+      ],
+      "direction": [
+        0.7,
+        0.22,
+        1.2
+      ],
+      "note": "Fokus lokal · Sorot jalur fase ringan menuju sumbu.",
+      "flow": true
+    },
+    {
+      "focus": [
+        "disc_stack"
+      ],
+      "context": [
+        "gravity_disc"
+      ],
+      "direction": [
+        0.7,
+        0.22,
+        1.2
+      ],
+      "note": "Fokus lokal · Sorot jalur fase berat menuju radius lebih besar. Penutup sekitar disembunyikan untuk inspeksi lokal; bukan potongan fisik.",
+      "flow": true
+    },
+    {
+      "focus": [
+        "water221"
+      ],
+      "context": [
+        "gravity_disc"
+      ],
+      "direction": [
+        0.7,
+        0.22,
+        1.2
+      ],
+      "note": "Fokus lokal · Lihat outlet air dan kaca intip.",
+      "flow": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+import {url,apiKey} from '../config';
+import {adminStatus,cookie,errorText} from './session';
+
+const products=new Set(['tanabe-h74','alfa-laval-mab206s','shinko-gj-sim']);
+const headers={'Cache-Control':'private, no-store','Vary':'Cookie','X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex, nofollow','Content-Type':'application/json; charset=utf-8','Content-Security-Policy':"default-src 'none'; frame-ancestors 'none'; sandbox"};
+const error=(status:number,message:string)=>Response.json({error:message},{status,headers});
+export const onRequest: PagesFunction=async({request})=>{
+ if(request.method!=='GET')return error(405,'Gunakan GET.');
+ const p=new URL(request.url).searchParams,product=p.get('product')||'';
+ if(!products.has(product)||p.get('revision')!=='r12')return error(404,'Model aktif belum tersedia.');
+ const token=cookie(request,'alur_access');const status=await adminStatus(token);
+ if(status!==200)return error(status,errorText(status));
+ try{
+  const upstream=await fetch(url+'/rest/v1/rpc/alur_read_model_review',{method:'POST',headers:{apikey:apiKey,Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({p_product:product,p_revision:'r04'}),signal:AbortSignal.timeout(30000)});
+  if(!upstream.ok)return error([401,403].includes(upstream.status)?upstream.status:503,'Model privat belum tersedia.');
+  if(!upstream.body||!upstream.headers.get('Content-Type')?.includes('application/json'))return error(503,'Format paket tidak valid.');
+  // No body read, base64 decode, decompression, hashing, HTML replacement or revision imports at the edge.
+  // Browser verifies the pinned compressed AND uncompressed SHA before opening the opaque sandbox.
+  return new Response(upstream.body,{status:200,headers});
+ }catch{return error(503,'Model privat belum tersedia.');}
+};

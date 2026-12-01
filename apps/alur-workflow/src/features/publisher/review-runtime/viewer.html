@@ -1,0 +1,1735 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1e252a"><title>@@OM_TITLE@@ · Studio mesin</title><style>#simroot.studio {
+  --accent:#4de1c7; --accent-ink:#06261f; --stage:#202529; --surface:#20262a;
+  --surface2:#2c393b; --chip:#252c31; --line:#40494e; --ink:#edf4f3; --muted:#b3c0c2;
+  --glass:rgba(28,34,38,.97); --gap:max(8px,env(safe-area-inset-bottom));
+  position:fixed; inset:0; height:100%; overflow:hidden; color:var(--ink);
+}
+.studio .center, .studio .center #stage {position:absolute; inset:0; margin:0; padding:0; width:100%; height:100%; min-height:0; max-height:none; border:0; border-radius:0}
+.studio .center #stage {background:radial-gradient(ellipse at 52% 42%,#3c4448,#22272b 70%,#191d20);box-shadow:none}
+.studio .topbar,.studio #shop,.studio .studio-dock {
+  position:absolute; z-index:10; background:var(--glass); border:1px solid var(--line);
+  border-radius:14px; box-shadow:0 6px 20px #0004; margin:0;
+}
+.studio .topbar {left:max(8px,env(safe-area-inset-left)); top:max(6px,env(safe-area-inset-top)); width:fit-content; max-width:calc(100% - 78px); height:50px; padding:3px 14px; gap:8px; flex-wrap:nowrap}
+.studio .brand h1 {font-size:clamp(14px,2vw,18px);overflow:hidden;text-overflow:ellipsis}
+.studio :is(.modebar, .stats, #ctrl, #bMenu, #bPanel, #bLand, #oriHint, #bQuiz, #selchip) {display:none!important}
+.studio #shop {overflow:hidden}
+.studio #pbody {min-height:0;overflow:auto; overscroll-behavior:contain}
+.studio .studio-dock {left:50%;transform:translateX(-50%);bottom:var(--gap);z-index:12;display:flex;gap:4px;padding:5px;width:min(290px,calc(100% - 16px))}
+.studio .btn.cb {min-width:44px;min-height:44px}
+.studio .studio-dock button {flex:1;min-width:44px;flex-direction:row;gap:7px;padding:4px 8px;font-size:13px;background:transparent;border-color:transparent}
+.studio .studio-dock button:is([aria-pressed=true],[aria-expanded=true]) {background:#193936;border-color:var(--accent);color:var(--accent)}
+.studio .studio-dock svg {width:19px;height:19px}
+.studio .studio-dock #bXray[aria-pressed=true] span {text-decoration:underline;text-underline-offset:3px}
+.studio #stage .hint {display:none}
+.studio .shophud,.studio .plhud,.studio .legend,.studio .pumpnote {top:68px;bottom:auto;left:8px;max-height:calc(100% - 150px);overflow:auto}
+.studio .btn.primary {background:var(--accent);color:var(--accent-ink)}
+.studio :focus-visible {outline:2px solid var(--accent);outline-offset:-2px}
+@media (max-width:760px) {
+  .studio .topbar .eyebrow {display:none}
+  .studio .studio-dock {gap:2px}
+  .studio .studio-dock button {padding:5px;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce) { .studio *, .studio *::after {animation-duration:0s!important;transition-duration:0s!important} }
+.studio #discl {top:68px!important;width:min(520px,calc(100% - 32px));border-color:var(--line)!important}
+
+/* Give the camera its own rectangle. ResizeObserver in PelautSim reframes the canvas. */
+#simroot.studio {
+  display:grid;
+  grid-template: auto minmax(0,1fr) auto / minmax(0,1fr) auto;
+}
+.studio .topbar {position:static;grid-area:1 / 1 / 2 / -1;margin:5px 8px;height:44px}
+.studio .center {position:relative;grid-area:2 / 1;inset:auto;width:100%;height:100%}
+.studio #shop {
+  position:relative;grid-area:2 / 2;inset:auto;width:min(60vw,var(--pw,clamp(250px,32vw,420px)));height:100%;
+  border-radius:12px;min-height:0;
+}
+.studio .studio-footer {
+  grid-area:3 / 1 / 4 / -1;display:flex;align-items:center;justify-content:center;
+  flex-wrap:wrap;gap:6px 16px;padding:5px 8px var(--gap);background:#171d20;
+}
+.studio .studio-dock {position:static;transform:none}
+.studio-selection {display:flex;align-items:center;justify-content:center;gap:8px;min-width:0}
+.studio-selection span {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:min(42vw,24ch);font-size:13px}
+.studio-explore {min-height:44px;border-color:var(--accent);color:var(--accent)}
+.studio-system #stage :is(.tip,.legend,.plhud,.pumpnote,.shophud,.slabel:not(.acn)) {display:none!important}
+.studio #pbody > :is(.plhud,#discl,.pumpnote) {
+  position:static!important;transform:none!important;width:auto;max-width:100%;max-height:none;flex:none;
+}
+.studio-assembly #pbody > :is(.plhud,.pumpnote) {display:none!important}
+.studio-assembly :is(#shopBody,#treeWrap,#learnMore,#bQuiz) {display:none!important}
+.studio-assembly #detail {display:block}
+.studio-assembly #bClose {display:inline-flex;flex-direction:row;gap:5px}
+.studio-assembly #bClose .ico {display:none}
+@media (max-width:760px) and (orientation:portrait) {
+  #simroot.studio {grid-template: auto minmax(0,1fr) auto auto / minmax(0,1fr)}
+  .studio #shop {grid-area:3 / 1;width:100%;height:min(33dvh,330px)}
+  .studio .studio-footer {grid-area:4 / 1}
+}
+.studio .studio-dock {width:min(480px,calc(100% - 12px))}
+.studio-overview .center #stage {background:#0b0e11}
+.studio-overview #pins {display:none}
+.studio .studio-spread {display:none}
+.studio-overview .studio-spread {
+  display:grid;grid-template-columns:1fr auto;gap:3px 8px;flex:1 1 240px;min-width:0;max-width:420px;
+  padding:8px 14px;border-radius:12px;background:var(--surface);color:var(--ink)
+}
+.studio-spread label {font-size:14px;font-weight:650}
+.studio-spread output {color:var(--accent);font-variant-numeric:tabular-nums}
+.studio-spread input {grid-column:1 / -1;width:100%;height:28px;margin:0;accent-color:var(--accent)}
+.studio-spread small {font-size:12px;color:var(--muted)}
+.studio-spread small:last-child {text-align:right}
+@media (max-width:520px) { .studio-overview .studio-spread {flex-basis:100%} }
+@media (max-width:520px) {
+  .studio .studio-dock button {flex-direction:column;gap:2px;padding:4px 2px;font-size:12px;white-space:normal;line-height:1.15}
+  .studio .studio-dock svg {display:none}
+}
+.studio .studio-dock button[aria-current=false] {background:transparent;color:var(--ink);border-color:transparent;box-shadow:none}
+.studio .studio-dock button[aria-current=page] {background:#193936;border-color:var(--accent);color:var(--accent)}
+.studio-assembly #pins {display:none}
+.assembly-callouts,.assembly-callouts svg {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.assembly-callouts line {stroke:#84d2c6;stroke-width:1;opacity:.85}
+.assembly-callouts button {position:absolute;left:0;top:0;pointer-events:auto;border:1px solid #70c4ba;border-radius:50%;min-width:25px;height:25px;color:white;background:#18292d;cursor:pointer}
+.assembly-sheet {flex:none;padding:12px;background:var(--surface);border-radius:10px}
+.assembly-sheet h3,.assembly-sheet p {margin:0 0 8px}
+.assembly-sheet p,.assembly-sheet small {font-size:12px;color:var(--muted)}
+.assembly-sheet ol {padding-left:30px;margin:8px 0}
+.assembly-sheet li {padding:4px 0;border-bottom:1px solid var(--line)}
+.assembly-sheet li button {text-align:left;background:none;color:inherit;border:0;min-height:36px;font:inherit;cursor:pointer}
+.assembly-sheet small {display:block}
+.assembly-sheet button[aria-pressed=true],.assembly-callouts button[aria-pressed=true] {color:var(--accent);font-weight:bold}
+
+.catalog-fallback{min-height:100dvh;padding:clamp(16px,3vw,36px);background:var(--bg);color:var(--ink);font-family:var(--f-body)}
+.catalog-fallback main{max-width:1100px;margin:auto}
+.catalog-fallback h1{margin:4px 0 12px;font-size:clamp(24px,3vw,36px)}
+.catalog-fallback h2{font-size:19px;margin:28px 0 12px}
+.catalog-fallback p{line-height:1.55;color:var(--muted)}
+.catalog-fallback .fallback-status{padding:14px 18px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.catalog-fallback .fallback-status p{margin:0 0 10px}
+.catalog-fallback .fallback-actions{display:flex;flex-wrap:wrap;gap:8px}
+.catalog-fallback .fallback-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.8fr);gap:24px}
+.catalog-fallback details{margin:8px 0;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.catalog-fallback details details{background:var(--bg)}
+.catalog-fallback summary{cursor:pointer;font-weight:600}
+.catalog-fallback summary:focus-visible,.catalog-fallback button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.catalog-fallback .fallback-count{color:var(--muted);font-size:12px;font-weight:400}
+.catalog-fallback .fallback-actions button{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);cursor:pointer}
+@media(max-width:760px){.catalog-fallback .fallback-grid{grid-template-columns:1fr}}
+</style><style>*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#141b1e;color:#e7efed;font:15px/1.42 Inter,system-ui,Arial,sans-serif}#simroot.studio{height:100dvh} [hidden]{display:none!important}button,input,select{font:inherit;color:inherit}button,a,select,summary{touch-action:manipulation}button,select{min-height:44px;border:1px solid #475458;background:#263034;border-radius:9px;padding:7px 12px;cursor:pointer}button:hover,a:hover,button:focus-visible{border-color:var(--accent)}button:disabled{opacity:.45;cursor:default}a{color:#8ee5d3}.studio .topbar{border:0;border-bottom:1px solid #394448;border-radius:0;background:#1c2327;box-shadow:none;width:100%;max-width:none;margin:0;height:65px;display:flex;gap:12px;align-items:center;padding:5px max(16px,env(safe-area-inset-right)) 5px max(12px,env(safe-area-inset-left))}.studio .topbar #back{font:2rem/1 system-ui;width:44px;height:44px;display:grid;place-items:center;text-decoration:none;border:1px solid #414e51;border-radius:9px}.brand{min-width:0}.brand small{font-size:.68rem;letter-spacing:.075em;color:#a6b7b5}.brand small span{color:#86c3b2}.studio .brand h1{font-size:clamp(16px,2.1vw,23px);margin:0;letter-spacing:-.035em;line-height:1.15}.actions{margin-left:auto;display:flex;gap:7px;align-items:center}.actions button{height:44px;display:flex;gap:7px;align-items:center}.actions svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}.actions .start{background:#83e3c4;color:#102e25;font-weight:730;border:1px solid #a2eacf;min-width:92px;justify-content:center}.start span:first-child{font-size:.85rem}.center{isolation:isolate}#simroot .center #stage{position:absolute;inset:0;overflow:hidden}canvas{position:absolute;width:100%;height:100%;inset:0;touch-action:none}#status{position:absolute;inset:43% 0 auto;text-align:center;color:white;pointer-events:none}#status:empty{display:none}#headsup{position:absolute;left:clamp(9px,2vw,25px);top:10px;max-width:min(560px,calc(100% - 20px));pointer-events:none;text-shadow:0 1px 3px black;background:#151e22cf;border-left:3px solid #87ddc0;padding:6px 10px;border-radius:0 7px 7px 0}#run-title{font-size:14px;font-weight:650}#phase-note{color:#cbd7d5;font-size:12px}#key{position:absolute;left:clamp(8px,2vw,25px);bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:calc(100% - 16px);background:#151d21e6;padding:5px 8px;border-radius:7px;pointer-events:none;font-size:12px}#mediums{display:flex;align-items:center;gap:9px;flex-wrap:wrap}#mediums span{display:inline-flex;align-items:center;gap:4px}#mediums i{width:13px;height:4px;border-radius:3px}#temp-key{display:flex;gap:5px;align-items:center}#temp-key i{width:32px;height:6px;border-radius:2px}#callouts{position:absolute;inset:0;pointer-events:none}#restore-focus{position:absolute;right:9px;bottom:11px}.studio #shop{background:#20282b;border:0;border-left:1px solid #414d50;border-radius:0;box-shadow:none;overflow:auto}.studio #pbody{padding:16px;overflow-y:auto;height:100%}#close{float:right;width:44px;font-size:22px;padding:0}h2{font-size:1.18rem;letter-spacing:-.035em;margin:3px 0 14px}p{margin:.48em 0;color:#c3d2cf}.quiet,small{font-size:.82rem;color:#a9bdb7}label{display:block;color:#c2d1cf;font-size:.88rem}select,input[type=search]{width:100%;margin:4px 0 8px}input[type=search]{background:#131d20;border:1px solid #4a595b;border-radius:7px;padding:10px;min-height:44px}input[type=range]{width:100%;accent-color:#83e3c4;min-height:32px}.read,.row{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.read{justify-content:space-between}#detail>*{display:block}details{margin-top:14px}summary{cursor:pointer}.route{display:block;text-align:left;width:100%;margin:0 0 7px;border-left:3px solid var(--swatch)}.route small,.route span{display:block}.route span{color:#ccdad6;font-size:.86rem}.route[aria-pressed=true]{background:#23413c;border-color:#77cbb4}.route .route-state{font:600 .72rem system-ui;color:#9ab4aa}#phase-list{border-top:1px solid #445350;margin-top:12px}.stage-row{padding:6px 4px;color:#a9bab8}.stage-row[aria-current=step]{color:#b7f4d9;font-weight:670}.studio .studio-footer{padding:7px 8px max(8px,env(safe-area-inset-bottom))}.studio .studio-dock{display:flex;padding:4px;width:min(560px,100%)}.studio-dock button{min-height:44px;line-height:1.2}.studio .studio-dock button[aria-pressed=true]{border:1px solid #74d6bd;background:#1d3b34;color:#acedd7}.assembly-callouts{position:absolute;inset:0;pointer-events:none}.assembly-callouts svg{width:100%;height:100%}.assembly-callouts line{stroke:#99dfcc;stroke-width:1}.assembly-callouts button{position:absolute;top:0;left:0;min-height:25px;width:25px;height:25px;border-radius:50%;padding:0;pointer-events:auto;font-size:12px}.assembly-sheet ol{padding-left:1.3rem}.assembly-sheet li{margin:4px 0}.assembly-sheet li small{display:block}.assembly-sheet li button{padding:6px;text-align:left}#simroot.studio .studio-spread:not([hidden]){display:grid}
+@media(max-width:760px){.studio .topbar{height:58px;padding:4px 8px;gap:8px}.studio .topbar #back{width:34px;border:0}.actions{gap:4px}.actions button{padding:6px 9px}.actions .start{min-width:78px}.studio #pbody{padding:9px 13px}.studio .studio-dock button{font-size:12px}.studio .studio-footer{gap:5px}#headsup{top:6px;left:6px;padding:4px 6px}#phase-note{font-size:11px}#key{left:5px;bottom:4px;font-size:10px;gap:4px 8px;padding:4px 6px}.brand small{font-size:9px}.studio .brand h1{font-size:15px}#mediums{gap:6px}}@media(max-height:475px){.studio .topbar{height:46px}.studio .studio-footer{padding:2px}#phase-note{display:none}#headsup{top:3px}.studio #shop{width:260px}}
+.flow-tag{position:absolute;border:1.5px solid var(--swatch);background:#142126eb;min-width:17px;height:17px;border-radius:50%;text-align:center;line-height:14px;font:650 10px/15px system-ui;color:#fff;transform:translate(5px,-16px)}.studio .topbar .brand small{display:block}
+</style><style id="r05-css">
+#cut-panel{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);width:min(95%,480px);padding:12px 16px;background:#152526f5;border:1px solid #57766d;border-radius:12px;z-index:15;color:#dcebe5;box-shadow:0 8px 24px #0008}#cut-panel[hidden]{display:none}#cut-panel .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#cut-panel select{width:auto;flex:1;min-width:85px}#cut-panel input{width:100%}#cut-panel small{display:block;font-size:.74rem;color:#a9c4bc;margin:.4rem 0}#cut-panel button{min-height:36px}#cut-panel label{font-size:.8rem}#cut-panel output{float:right}#detail-summary{display:block;margin:.4rem 0;color:#9cbab3;font-size:.8rem}.r05-tree{display:grid;gap:4px;max-height:30vh;overflow:auto}.r05-tree button{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;min-height:40px;font-size:.82rem}.r05-crumb{display:flex;gap:4px;flex-wrap:wrap;margin:.4rem 0}.r05-crumb button{font-size:.73rem;padding:6px;min-height:32px}.r05-meta{font-size:.76rem;color:#bed3cb;overflow-wrap:anywhere}.r05-tree small{white-space:nowrap}#render-kind{font-size:.72rem;color:#9cbab3}#r05-inspect-note{color:#c8d2bd;font-size:.75rem}.studio-dock{max-width:100%;flex-wrap:wrap!important}.studio-dock button{flex:1;min-width:0}.studio-dock #cut-toggle{font-size:.76rem}@media(max-width:720px){#cut-panel{bottom:10px;padding:10px}#cut-panel .row{gap:6px}.r05-tree{max-height:22vh}}
+</style><style id="om-tour-css">#tour-launch{position:absolute;right:12px;top:12px;z-index:5;display:flex;align-items:center;gap:8px;border:1px solid #5f9d8c;background:#203a35;color:#caf5e2;font-weight:650;padding:7px 14px;border-radius:11px;box-shadow:0 3px 10px #0004}#tour-launch small{color:#aec8bd;font-size:.74rem}#tour-box{width:min(1040px,100%);padding:10px 18px 9px;display:grid;gap:6px;max-height:42dvh;overflow:auto;background:#1c2729;border:1px solid #465a57;border-radius:12px}#simroot.tour-active .studio-dock,#simroot.tour-active #spread-panel,#simroot.tour-active #headsup,#simroot.tour-active #restore-focus{display:none!important}#tour-box h2{font-size:clamp(15px,2.2vw,21px);line-height:1.2;margin:0;color:#edf7f2}#tour-copy{font-size:clamp(12px,1.8vw,14px);line-height:1.45;margin:0;color:#c8dbd5}#tour-meta{display:flex;gap:9px;align-items:center;justify-content:space-between;flex-wrap:wrap;color:#a3c6bb;font-size:12px;font-weight:650}#tour-badges{display:flex;gap:4px;flex-wrap:wrap}#tour-badges span{border:1px solid #567168;border-radius:4px;padding:2px 5px;font-size:9px;letter-spacing:.04em;color:#bed9ce}#tour-chapters{display:flex;gap:4px}#tour-chapters button{min-height:30px;min-width:30px;padding:3px 7px;font-size:12px;border-radius:6px}#tour-chapters button[aria-current=step]{background:#a2e2c8;border-color:#a2e2c8;color:#183629;font-weight:700}#tour-progress{min-height:26px;margin:0}#tour-controls{display:flex;align-items:center;gap:5px}#tour-controls button{min-height:39px;padding:6px 10px;font-size:13px}#tour-play{background:#a0e3c6;color:#153b2b;font-weight:750;min-width:85px}#tour-close{margin-left:auto}#tour-time{font-size:12px;white-space:nowrap;color:#b0c9c0}#tour-bullets{margin:0;padding-left:18px;color:#c9dcd3;font-size:12px;display:grid;gap:2px}#tour-fault{font-size:12px;font-weight:700;color:#acdec9}#tour-fault.fault-active{color:#f6c98c}#tour-pins{position:absolute;inset:0;pointer-events:none;z-index:4}.tour-pin{position:absolute;display:block;max-width:calc(100% - 10px);background:#132a27e8;border:1px solid var(--pin);border-radius:5px;color:#e0f8ed;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;line-height:1.2;padding:4px 6px;box-shadow:0 1px 3px #0009}.fault-active .tour-pin{border-color:#ffc582;color:#ffd39c;background:#49331eee}#tour-box[hidden],#tour-launch[hidden]{display:none!important}@media(max-width:760px){#tour-box{padding:8px 9px;gap:4px;max-height:44dvh}#tour-count{font-size:11px}#tour-chapters button{min-height:28px;min-width:28px}#tour-controls button{min-height:38px;padding:5px 7px;font-size:12px}#tour-time{font-size:10px}#tour-launch{right:7px;top:7px;padding:5px 9px;font-size:13px;min-height:36px}.tour-pin{font-size:10px;padding:3px 5px}#tour-copy{font-size:12px}}
+</style><style id="om-r08-css">/* R08: the machine owns its viewport. All text callouts live in the footer. */
+#simroot.tour-active #stage #callouts{display:none!important}
+#simroot:not(.tour-active):not(.r08-show-labels) #stage :is(#key,#callouts){display:none!important}
+#r08-inspect-tools{display:flex;flex-wrap:wrap;justify-content:center;gap:5px}#r08-inspect-tools button{min-height:33px;padding:4px 9px;font-size:12px}#simroot.tour-active #r08-inspect-tools{display:none!important}
+#r08-labels[aria-pressed=true]{background:#193936;color:#a2e2c8}
+@media(max-width:760px){#r08-inspect-tools button{min-height:36px}}
+#tour-box{width:min(1100px,100%);max-height:42dvh;overflow:hidden;grid-template-rows:auto auto minmax(0,1fr) auto auto auto;gap:5px;padding:8px 14px}
+#tour-content{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(245px,1fr);gap:14px;min-height:0;overflow:auto;overscroll-behavior:contain}
+#tour-story{min-width:0;grid-column:1;grid-row:1}#tour-label-rail{grid-column:2;grid-row:1;min-width:0;border-left:1px solid #40524e;padding-left:12px;display:flex;flex-direction:column;gap:4px}
+#tour-label-bar{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:11px;color:#b6cec5}
+#tour-label-toggle,#tour-focus-back{min-height:31px;font-size:11px;padding:4px 7px;border-radius:6px}
+#tour-focus-note{margin:0;font-size:11px;line-height:1.3;color:#a9c6ba}
+#tour-pins{position:static;inset:auto;display:flex;flex-wrap:wrap;gap:4px;pointer-events:auto;z-index:auto}
+.tour-pin{position:static;max-width:100%;display:inline-flex;align-items:center;white-space:normal;text-align:left;overflow-wrap:anywhere;border-color:#53746a;min-height:32px;font-size:12px;padding:5px 8px;box-shadow:none;background:#23342f;color:#e0f8ed}
+.tour-pin[aria-pressed=true]{background:#a2e2c8;color:#153b2b;font-weight:700}
+#tour-media #key{position:static;left:auto;bottom:auto;max-width:none;pointer-events:auto;background:transparent;padding:0;font-size:11px;gap:4px 10px;display:flex}
+#tour-media:has(#key[hidden]){display:none}#tour-bullets{margin:3px 0 0}
+#tour-progress{width:100%;min-height:23px}#tour-controls button{min-height:40px}
+@media(max-width:760px){#tour-box{max-height:40dvh;padding:6px 8px;gap:4px}#tour-content{grid-template-columns:minmax(0,1fr);gap:5px}#tour-label-rail{grid-column:1;grid-row:1;border-left:0;padding:0}#tour-story{grid-column:1;grid-row:2;border-top:1px solid #40524e;padding-top:5px}#tour-label-toggle,#tour-focus-back,.tour-pin{min-height:36px}#tour-box h2{font-size:15px}#tour-controls button{min-height:40px}#tour-media #key{font-size:10px;gap:2px 6px}#tour-badges span{font-size:8px}#tour-chapters button{min-height:30px}#tour-focus-note{font-size:11px}}
+</style><style id="om-r09-css">/* R09 Academy: preserve R08 off-canvas labels and shell-only section defaults. */
+#tour-box{max-height:45dvh;grid-template-rows:auto auto minmax(0,1fr) auto auto auto auto}
+#academy-nav{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px;width:100%}
+#academy-nav label{display:flex;align-items:center;gap:5px;min-width:0;font-size:11px;color:#a3c6bb}
+#academy-nav select{width:100%;min-width:0;min-height:31px;font-size:12px;padding:3px 6px;background:#202e31;border:1px solid #46635c;color:#e4f1ea;border-radius:6px}
+#academy-chapter-count{color:#a6d3c3;font-size:11px}#academy-phase{font-weight:650;font-size:12px;color:#bbd9cb;margin-top:6px}
+#academy-route{border-left:2px solid #80c9bc;padding:4px 7px;color:#c5e7df;font-size:12px;line-height:1.35}
+#academy-observe{font-size:12px;color:#b6d2c6;margin:4px 0}#tour-bullets{display:none!important}
+#academy-options{display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:#c5d8ce;font-size:11px}#academy-options button{padding:4px 8px;font-size:11px;min-height:30px}#academy-options label{display:inline-flex;align-items:center;gap:4px}#academy-shroud[hidden]{display:none!important}
+#academy-concept{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0}#academy-concept[hidden],#academy-quiz[hidden],#academy-route[hidden]{display:none!important}
+#academy-concept span{flex:1;min-width:80px;border:1px solid #6c6755;color:#d7c7ad;padding:5px;border-radius:5px;font-size:11px}#academy-concept span.academy-current{border-color:#ffc582;color:#ffe3b6;background:#473524}
+#academy-quiz{display:grid;gap:5px;border-top:1px solid #4d655b;margin-top:8px;padding-top:8px;color:#dceee4;font-size:12px}#academy-quiz button{min-height:34px;text-align:left;padding:6px}#academy-quiz p{margin:0;color:#a8ddc2}#academy-source{font-size:10px;color:#9bb1a8}
+@media(max-width:760px){#tour-box{max-height:46dvh;padding:5px 7px;gap:4px}#academy-nav{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:4px}#academy-nav label{display:block}#academy-nav select{min-height:34px;font-size:11px}#tour-story{grid-row:1;border-top:0;padding-top:0}#tour-label-rail{grid-row:2;border-top:1px solid #40524e;padding-top:5px}#academy-options{gap:5px}#academy-options button{min-height:32px;padding:3px 6px}#academy-phase,#academy-observe,#academy-route{font-size:11px}#tour-box h2{font-size:14px}#tour-copy{font-size:12px}}
+</style><style id="om-r10-css">/* R10: persistent process captions are a separate row, never on top of the machine. */
+#simroot.tour-active .center{display:flex;flex-direction:column;min-height:0;overflow:hidden;}
+#simroot.tour-active .center #stage{position:relative;inset:auto;flex:1 1 0;min-height:0;height:auto;max-height:none;width:100%;}
+#tour-live{flex:none;display:grid;gap:4px;padding:9px 14px;border-bottom:1px solid #42605b;background:#192729;color:#e7f4ee;min-width:0;}
+#tour-live[hidden]{display:none!important}
+#tour-live-meta{display:flex;gap:6px 12px;flex-wrap:wrap;align-items:center;font-size:11px;color:#9dcdbf;font-weight:650;}
+#tour-live-mode{color:#d6eadc;font-size:10px;letter-spacing:.03em;}
+#tour-live-chapter{color:#b0c4bd;}
+#tour-live h2{font-size:clamp(16px,2vw,21px);line-height:1.2;margin:0;color:#ecfbf3;}
+#tour-live #tour-copy{font-size:13px;line-height:1.4;color:#d6e6de;margin:0;}
+#tour-live-lines{display:grid;gap:2px;font-size:12px;line-height:1.35;overflow-wrap:anywhere;}
+#tour-live #academy-phase{margin:0;font-size:12px;font-weight:650;color:#b3e7d4;}
+#tour-live #academy-route{padding:0 0 0 7px;font-size:12px;color:#d0ece2;}
+#tour-live-target{font-size:12px;color:#cfe4d9;font-weight:650;}
+#tour-view-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+#tour-view-controls{display:flex;gap:4px;flex:none;}
+#tour-view-controls button{min-height:31px;padding:3px 9px;font-size:11px;white-space:nowrap;border-radius:6px;}
+#tour-view-controls button[aria-pressed=true]{color:#153629;background:#a3dfc7;border-color:#a3dfc7;font-weight:700;}
+#tour-live-view{font-size:11px;line-height:1.3;color:#a7c8bd;}
+#tour-box{grid-template-rows:auto minmax(0,1fr) auto auto auto auto;}
+#tour-content{min-height:0;overscroll-behavior:contain;}
+#tour-options-details{font-size:11px;color:#a8c7bc;min-height:24px;}
+#tour-options-details summary{cursor:pointer;line-height:26px;}
+#tour-options-details[open] #academy-options{padding-bottom:4px;}
+#tour-box #tour-focus-note{color:#bad8c9;}
+#tour-box #academy-observe{color:#c8dfd4;}
+#tour-box #tour-media{min-width:0;}
+#tour-box #tour-controls{flex-wrap:nowrap;}
+#tour-box #tour-controls button{min-width:36px;}
+#tour-box #tour-close{white-space:nowrap;}
+@media(min-width:900px){
+  #simroot.tour-active.studio{grid-template: auto minmax(0,1fr) / minmax(0,1fr) minmax(290px,340px);}
+  #simroot.tour-active .center{grid-area:2 / 1;width:100%;height:100%;}
+  #simroot.tour-active .studio-footer{grid-area:2 / 2;height:100%;min-height:0;align-items:stretch;justify-content:stretch;flex-direction:column;flex-wrap:nowrap;padding:8px;background:#151e21;overflow:hidden;}
+  #simroot.tour-active #tour-box{height:100%;width:100%;max-height:none;min-height:0;padding:10px;}
+  #tour-content{grid-template-columns:minmax(0,1fr);gap:8px;}
+  #tour-story{grid-column:1;grid-row:1;}
+  #tour-label-rail{grid-column:1;grid-row:2;border-left:0;border-top:1px solid #40524e;padding:8px 0 0;}
+  #academy-nav{grid-template-columns:minmax(0,1fr);}
+  #academy-nav label{display:grid;grid-template-columns:50px minmax(0,1fr);}
+}
+@media(max-width:899px){
+  #tour-live{gap:3px;padding:6px 9px;}
+  #tour-live-meta{font-size:10px;gap:3px 7px;}
+  #tour-live-chapter{display:none;}
+  #tour-live h2{font-size:15px;}
+  #tour-live #tour-copy{font-size:12px;line-height:1.33;}
+  #tour-live-lines,#tour-live #academy-phase,#tour-live #academy-route,#tour-live-target{font-size:11px;line-height:1.3;}
+  #tour-view-row{gap:4px 7px;}
+  #tour-view-controls button{min-height:34px;padding:3px 8px;}
+  #tour-live-view{font-size:10px;}
+  #tour-box{max-height:min(29dvh,248px);gap:3px;padding:6px 8px;overflow:hidden;}
+  #tour-box #tour-meta{gap:3px;}
+  #tour-box #tour-badges{display:none;}
+  #tour-count{display:none;}
+  #tour-media #key{font-size:10px;}
+  #tour-options-details summary{line-height:22px;}
+}
+/* For short embedded review frames keep captions reachable, not clipped behind fixed controls. */
+@media(max-height:550px) and (max-width:899px){
+ #simroot.tour-active.studio{overflow:auto;grid-template-rows:auto auto auto auto;}
+ #simroot.tour-active .center{height:auto;min-height:370px;}
+ #simroot.tour-active .center #stage{min-height:210px;}
+ #tour-box{max-height:340px;min-height:230px;}
+}
+</style><style id="om-r11-css">/* R11: one contextual label, a dedicated lane, and no automatic explorer pane. */
+#simroot:not(.tour-active).om-label-open .center{display:flex;flex-direction:row;min-width:0;min-height:0;align-items:stretch;overflow:hidden;background:#1d252a}
+#simroot:not(.tour-active).om-label-open .center #stage{position:relative;inset:auto;flex:1 1 0;min-width:0;width:auto;height:auto;min-height:0;overflow:hidden}
+#om-part-caption{flex:0 0 clamp(215px,25%,285px);align-self:stretch;display:flex;align-items:center;min-width:0;padding:8px 10px 8px 0;box-sizing:border-box;background:transparent}
+#om-part-caption[hidden],#om-part-leader[hidden]{display:none!important}
+.om-label-card{width:100%;min-width:0;border:1px solid #598d7c;background:#1b2a2b;border-radius:9px;padding:10px 12px;color:#e5f3ee;box-sizing:border-box;box-shadow:0 4px 12px #0002;max-height:100%;overflow:auto}
+.om-label-title{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;font-size:15px;line-height:1.25}
+#om-label-close{padding:0 5px;min-width:30px;min-height:30px;font-size:20px;background:transparent;border-color:transparent;color:#d8ede6;flex:none}
+#om-label-name{overflow-wrap:anywhere;align-self:center}#om-label-desc{margin:5px 0 7px;font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+#om-label-status{display:block;color:#abc4ba;font-size:10px;line-height:1.35}#om-label-more{margin-top:7px;min-height:30px;padding:3px 8px;font-size:11px;color:#c3e5d8}
+#om-part-leader{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:hidden}
+@media(max-width:760px){#simroot:not(.tour-active).om-label-open .center{flex-direction:column}#om-part-caption{flex:0 0 auto;max-height:155px;padding:3px 7px 6px;align-items:stretch}.om-label-card{padding:5px 9px;overflow:auto}.om-label-title{font-size:14px}#om-label-desc{font-size:12px;margin:2px 0 3px}#om-label-status{font-size:9px}#om-label-more{margin-top:4px;min-height:30px}#om-label-close{min-height:30px}}
+</style><style id="om-r12-css">/* R12: compact merchant-vessel starter (educational, not an OEM electrical schematic). */
+#r12-mcc{display:flex;gap:5px;align-items:center;padding:5px 7px;background:linear-gradient(#b9c3b0,#8b9b88);color:#17251b;border:1px solid #c3cdbb;border-radius:5px;box-shadow:inset 0 0 0 2px #566a5d;max-width:100%;font-family:system-ui,sans-serif}
+#r12-mcc button{border:2px solid #38443c;border-radius:5px;min-height:35px;padding:4px 9px;font-size:12px;font-weight:800;letter-spacing:.04em;box-shadow:inset 0 -2px 2px #0005;color:white}
+#r12-mcc #main-play{background:#247b45;color:#f7fff7}#r12-mcc #r12-stop{background:#ac3838}#r12-mcc #r12-pause{background:#303b39;color:#fff}#r12-mcc button:disabled{opacity:.5}
+.r12-lamp{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:800}.r12-lamp i{display:block;width:13px;height:13px;border-radius:100%;background:#354b3d;border:2px solid #38483e;box-shadow:inset 0 0 2px #111}.r12-lamp.stop i{background:#64282b}.r12-lamp.lit i{background:#68e991;box-shadow:0 0 5px #49d97c}.r12-lamp.stop.lit i{background:#fb7974;box-shadow:0 0 5px #ec6868}#r12-mcc-state{font-size:10px;font-weight:800}#r12-mcc small{font-size:9px}
+#r12-xray-box{display:flex;align-items:center;gap:6px;min-width:155px;padding:5px 9px;border:1px solid #53665f;border-radius:8px;background:#1d2b2c;font-size:12px}#r12-xray{width:clamp(80px,12vw,180px);height:24px}#r12-xray-value{min-width:34px;color:#bde2d2;font-variant-numeric:tabular-nums}
+#simroot .studio-dock [data-mode="operation"],#simroot #cut-toggle,#simroot #r08-inner-focus{display:none!important}#simroot:not(.tour-active) #r08-inspect-tools{padding:0!important}#simroot.tour-active #r12-xray-box{min-width:130px;padding:3px 6px}#simroot.tour-active #r12-xray{width:clamp(75px,10vw,125px)}
+#r12-instrument-strip{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:2px 6px;color:#b6cbc0;font-size:11px}#r12-gauges{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}.r12-gauge{font-size:11px!important;padding:3px 7px!important;min-height:27px!important;border-color:#556b61!important;color:#e3eee6!important}#r12-phase{font-weight:650;color:#bfdfd1}#r12-instrument-strip small{font-size:10px}
+#simroot.tour-active #r12-instrument-strip{display:none}#r12-assembly-panel{display:grid;gap:6px;border-top:1px solid #53665f;margin-top:6px;padding-top:6px}#r12-assembly-panel[hidden]{display:none!important}.r12-assembly-actions{display:flex;gap:4px;flex-wrap:wrap}.r12-assembly-actions button{min-height:29px;font-size:11px;padding:4px 7px}#r12-assembly-list{display:grid;grid-template-columns:1fr;gap:3px;max-height:clamp(88px,30vh,260px);overflow:auto}.r12-assembly-name{text-align:left!important;font-size:12px!important;padding:4px 6px!important;min-height:30px!important}.r12-assembly-name[aria-pressed=true]{border-color:#9ee6c6;background:#2c4a40}#r12-assembly-title{font-size:12px}#r12-assembly-panel label{font-size:11px}#r12-assembly-spread{width:100%}#simroot.r12-assembly-open #om-label-more{display:none}
+#academy-nav{grid-template-columns:1fr!important}#academy-nav label:first-child,#academy-chapter-count,#tour-options-details,#academy-quiz,#tour-bullets{display:none!important}#tour-box{gap:5px}#tour-content{min-height:0}#tour-live-meta #tour-live-chapter{display:none}#tour-box #tour-label-bar strong{font-size:12px}
+@media(max-width:760px){.topbar .actions{flex-wrap:wrap;justify-content:flex-end;gap:4px}#r12-mcc{padding:4px 5px;gap:4px}#r12-mcc button{min-height:32px;padding:3px 5px;font-size:10px}.r12-lamp{font-size:9px}.r12-lamp i{width:11px;height:11px}#r12-mcc small{display:none}#r12-instrument-strip{gap:3px}#r12-instrument-strip small{font-size:9px}#r12-gauges{gap:3px}#simroot.r12-assembly-open #om-part-caption{max-height:220px}#r12-assembly-list{max-height:82px;grid-template-columns:1fr 1fr}#r12-assembly-name{font-size:10px}#r12-xray-box{min-width:130px}#r12-xray{width:90px}.studio-dock{gap:4px!important}.studio-dock button{padding:4px 6px!important;font-size:11px!important}}
+
+#r12-mcc small{color:#283a30!important}#r12-xray-box #xray{display:none!important}
+/* Keep the MCC on its own row on phone; never squeeze the machine name into a narrow column. */
+@media(max-width:760px){
+ #simroot .topbar{display:grid;grid-template-columns:40px minmax(0,1fr);grid-template-rows:auto auto;gap:5px 7px;padding:7px 8px;min-height:0;height:auto;align-items:center}
+ #simroot .topbar .brand{grid-column:2;grid-row:1;min-width:0}#simroot .topbar .brand h1{font-size:17px;white-space:normal;line-height:1.2;overflow-wrap:normal;margin:2px 0}#simroot .topbar .brand small{font-size:10px;white-space:normal}
+ #simroot .topbar #back{grid-column:1;grid-row:1;width:36px;height:36px}#simroot .topbar .actions{grid-column:1/-1;grid-row:2;display:flex;flex-wrap:nowrap;justify-content:space-between;width:100%;gap:5px;min-width:0}
+ #simroot .topbar #parts{flex:0 0 34px;min-width:34px;width:34px;height:34px;padding:5px}#r12-mcc{flex:1;min-width:0;justify-content:space-between}#r12-mcc #main-play{min-width:0;width:auto}#r12-mcc .r12-lamp{flex-shrink:0}#r12-mcc button{flex-shrink:0}
+ #simroot.r12-assembly-open #om-part-caption{max-height:230px}.om-label-card #r12-assembly-list{max-height:84px}#simroot.r12-assembly-open #om-label-desc{display:none}#simroot.r12-assembly-open #om-label-status{font-size:9px}
+ #tour-launch{top:8px;right:8px}
+}</style></head><body>
+<main class="studio" id="simroot">
+<header class="topbar"><a href="index.html" id="back" aria-label="Kembali ke koleksi mesin" title="Kembali ke koleksi mesin">‹</a><div class="brand"><small>OrangMesin <span> / R12 DRAF</span></small><h1>@@OM_TITLE@@</h1></div>
+<div class="actions"><button id="parts" aria-label="Daftar komponen" title="Daftar komponen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h3v3H4zM4 11h3v3H4zM4 17h3v3H4zM10 6h11M10 12h11M10 18h11"/></svg></button><div id="r12-mcc" aria-label="Panel motor kapal · demonstrasi"><span class="r12-lamp" id="r12-run-lamp"><i></i>RUN</span><span class="r12-lamp stop" id="r12-stop-lamp"><i></i>STOP</span><button id="main-play" class="start" disabled><span id="play-symbol" hidden>▶</span><span id="play-label">START</span></button><button id="r12-stop" disabled>STOP</button><button id="r12-pause" disabled>JEDA</button><small>SIMULASI</small><span id="r12-mcc-state" aria-live="polite">STOP</span></div></div></header>
+<section class="center" aria-label="Model mesin"><section id="tour-live" hidden aria-label="Proses yang sedang dijelaskan"><div id="tour-live-meta"><span id="tour-live-count"></span><span id="tour-live-mode"></span><span id="tour-live-chapter"></span></div><h2 id="tour-head" aria-live="polite"></h2><p id="tour-copy"></p><div id="tour-live-lines"><div id="academy-phase"></div><div id="academy-route"></div><div id="tour-live-target"></div></div><div id="tour-view-row"><div id="tour-view-controls" role="group" aria-label="Tampilan tur"><button data-tour-view="context" aria-pressed="true">Mesin utuh</button><button data-tour-view="detail" aria-pressed="false">Dekatkan</button><button data-tour-view="isolate" aria-pressed="false">Isolasi</button></div><small id="tour-live-view"></small></div></section>
+<div id="stage"><canvas aria-label="Model tiga dimensi interaktif"></canvas><svg id="om-part-leader" hidden aria-hidden="true"><polyline fill="none" stroke="#b5e6d6" stroke-width="1.5" stroke-linejoin="round"/><circle r="4" stroke="#e8f9f3" stroke-width="1.5" fill="#417d6c"/></svg>
+<button id="tour-launch" disabled>▶ Tur alur sistem <small>Langkah</small></button><div id="status" role="status">Memuat model…</div>
+<div id="headsup" hidden><div id="run-title"></div><div id="phase-note"></div></div><div id="callouts" aria-hidden="true"></div>
+<div id="key" hidden><div id="mediums"></div><div id="temp-key" hidden><i></i><span>Suhu relatif (bukan °C)</span></div></div>
+<button id="restore-focus" hidden>Tampilkan mesin utuh</button><div id="cut-panel" hidden><div class="row"><strong>Potongan blok</strong><button id="cut-hide">Sembunyikan kontrol</button><button id="cut-off">Reset</button></div><div class="row"><label for="cut-axis">Sumbu</label><select id="cut-axis"><option value="x">X</option><option value="y">Y</option><option value="z" selected>Z</option></select><label for="cut-scope">Lingkup</label><select id="cut-scope"><option value="machine">Mesin</option><option value="part">Rakitan terpilih</option></select><button id="cut-reverse">Balik sisi</button></div><label for="cut-kind">Bagian dipotong</label><select id="cut-kind"><option value="housing" selected>Rumah saja · internal utuh</option><option value="all">Semua mesh · penampang teknis</option></select><label for="cut-position">Posisi bidang <output id="cut-value">50%</output></label><input id="cut-position" type="range" min="0" max="100" value="50"><small>Default: bidang memotong penutup/rumah, komponen dalam tetap utuh. Pilih Semua mesh untuk penampang geometris. Tanpa cap potongan.</small></div></div><aside id="om-part-caption" hidden aria-label="Keterangan komponen terpilih"><div class="om-label-card"><div class="om-label-title"><strong id="om-label-name"></strong><button type="button" id="om-label-close" aria-label="Tutup keterangan komponen">×</button></div><p id="om-label-desc"></p><small id="om-label-status"></small><button type="button" id="om-label-more">Eksplor rakitan</button><div id="r12-assembly-panel" hidden aria-label="Eksplor rakitan berlabel"><strong id="r12-assembly-title"></strong><div class="r12-assembly-actions"><button id="r12-assembly-close">Kembali</button><button id="r12-assembly-up">Rakitan induk</button><button id="r12-assembly-deeper">Subrakitan</button><button id="r12-assembly-zoom">Pas kanvas</button></div><label for="r12-assembly-spread">Jarak urai</label><input id="r12-assembly-spread" type="range" min="0" max="100" value="45"><div id="r12-assembly-list" aria-label="Nama bagian rakitan"></div><small>Nama mengikuti model. Jarak urai ilustratif, bukan prosedur overhaul.</small></div></div></aside>
+</section>
+<aside id="shop" hidden><div id="pbody"><button id="close" aria-label="Tutup panel">×</button>
+<section id="parts-pane" hidden><h2>Komponen bertingkat</h2><small id="detail-summary"></small><p id="r05-inspect-note">Motor, lumen pipa dan dimensi internal baru adalah rekonstruksi edukatif. Jumlah pilihan bukan BOM OEM.</p><label for="search">Cari semua bagian</label><input type="search" id="search" placeholder="Cari komponen"><select id="part" aria-label="Pilih komponen"></select><div id="detail"></div><div class="row"><button id="focus">Dekatkan</button><button id="solo">Lihat bagian saja</button><button id="assembly">Eksplor rakitan</button></div><details><summary>Referensi dan batas model</summary><p id="notes"></p><ul id="sources"></ul></details></section>
+<section id="system-pane" hidden><h2>Sistem</h2><p id="system-intro">Pilih jalur untuk menyorotnya. Semua jalur yang aktif tetap berjalan.</p><div id="route-list"></div><button id="unhighlight" hidden>Hapus sorotan</button></section>
+<section id="operation-pane" hidden><h2>Pengoperasian</h2><p id="stage-description"></p><div class="read"><label for="phase">Waktu simulasi</label><output id="time">0,0 dtk</output></div><input id="phase" type="range" step=".05" value="0" min="0" max="16"><p class="quiet">Waktu diperlambat untuk belajar. Geser untuk menjeda semua sistem pada satu waktu.</p>
+<label for="speed">Kecepatan demonstrasi</label><select id="speed"><option value=".25">0,25×</option><option value=".5">0,5×</option><option selected value="1">1×</option></select><div class="row"><button id="stop">Stop</button><button id="reset">Kembali ke awal</button><button id="home">Kamera awal</button></div><div id="phase-list"></div></section>
+</div></aside>
+<footer class="studio-footer"><div id="r12-instrument-strip" aria-label="Indikasi instrumen demonstrasi"><span id="r12-phase">Siap · motor berhenti</span><div id="r12-gauges"></div><small>Indikasi relatif demo · bukan bar/MPa atau setpoint</small></div><div class="studio-spread" id="spread-panel" hidden><label for="spread">Jarak urai</label><output id="distance">50%</output><input id="spread" type="range" min="0" max="100" value="50"><small>Terpasang</small><small>Terurai</small></div><nav class="studio-dock" aria-label="Mode workspace"><button data-mode="explore" aria-pressed="false">Eksplor keseluruhan</button><button data-mode="system" aria-pressed="false">Sistem</button><button data-mode="operation" aria-pressed="false">Pengoperasian</button><div id="r12-xray-box"><label for="r12-xray">X-ray</label><input id="r12-xray" type="range" min="0" max="100" value="0" aria-label="Transparansi X-ray"><output id="r12-xray-value">0%</output><button id="xray" hidden aria-pressed="false">X-ray</button></div><button id="cut-toggle" aria-pressed="false">Potongan blok</button></nav><div id="r08-inspect-tools" hidden><button id="r08-inner-focus" hidden>Fokus internal</button><button id="r08-labels" aria-pressed="false">Tampilkan label aliran</button></div><section id="tour-box" hidden aria-label="Tur animasi terpandu"><div id="tour-meta"><span id="tour-count"></span><span id="tour-badges"></span><div id="academy-chapter-count"></div><div id="academy-nav"><label>Bab <select id="academy-chapter" aria-label="Pilih bab"></select></label><label>Alur <select id="academy-step" aria-label="Pilih langkah sistem"></select></label></div></div><div id="tour-content"><div id="tour-label-rail"><div id="tour-label-bar"><strong>Komponen disorot</strong><button id="tour-label-toggle" aria-expanded="true" aria-controls="tour-pins">Sembunyikan label</button></div><p id="tour-focus-note"></p><div id="tour-pins"></div><button id="tour-focus-back" hidden>Fokus babak</button></div><div id="tour-story"><p id="academy-observe"></p><div id="academy-concept" hidden></div><div id="academy-quiz" hidden></div><small id="academy-source"></small><div id="tour-fault" hidden></div><ul id="tour-bullets" hidden></ul></div></div><div id="tour-media"></div><input id="tour-progress" type="range" min="0" step="0.1" value="0" aria-label="Waktu tur animasi"><details id="tour-options-details"><summary>Opsi pembelajaran</summary><div id="academy-options"><label><input type="checkbox" id="academy-step-pause"> Jeda tiap langkah</label><button id="academy-repeat">Ulangi langkah</button><button id="academy-shroud" hidden>Lihat sudu</button><button id="academy-voice">Narasi suara</button></div></details><div id="tour-controls"><button id="tour-prev" aria-label="Babak sebelumnya">‹</button><button id="tour-play">Jeda</button><button id="tour-next" aria-label="Babak berikutnya">›</button><output id="tour-time"></output><button id="tour-close">Keluar tur</button></div></section>
+</footer></main>
+<script type="application/json" id="om-tour-data">@@OM_TOUR@@</script><script>/**
+ * om-tour-engine.js — Orang Mesin Universal Guided Animation Tour Engine (v1.0.0)
+ *
+ * Kompatibel dengan Three.js r128 dan API publik OrangMesinFlow / OrangMesinFire
+ * (create, start, stop, pause, resume, setRpm, setXray, setCrank, update)
+ * TANPA mengubah tanda tangan API tersebut.
+ */
+(function (global) {
+  "use strict";
+
+  function easeInOutCubic(t) {
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+
+  function lerp(a, b, t) {
+    return a + (b - a) * t;
+  }
+
+  class OrangMesinTourEngine {
+    constructor(options) {
+      this.camera = options.camera || null;
+      this.controls = options.controls || null;
+      this.flowApi = options.flowApi || global.OrangMesinFlow || null;
+      this.onCutaway = typeof options.onCutaway === "function" ? options.onCutaway : function () {};
+      this.onHighlight = typeof options.onHighlight === "function" ? options.onHighlight : function () {};
+      this.onFaultMode = typeof options.onFaultMode === "function" ? options.onFaultMode : function () {};
+      this.onStepChange = typeof options.onStepChange === "function" ? options.onStepChange : function () {};
+      this.baseRpm = options.baseRpm || 600;
+
+      this.tour = null;
+      this.stepIndex = -1;
+      this.playing = false;
+      this.elapsedInStep = 0;
+      this._camStart = null;
+      this._camEnd = null;
+      this._camDuration = 1.0;
+    }
+
+    load(tourJson) {
+      if (!tourJson || !Array.isArray(tourJson.steps) || tourJson.steps.length === 0) {
+        throw new Error("Tour JSON tidak valid atau steps kosong.");
+      }
+      this.tour = tourJson;
+      this.stepIndex = -1;
+      this.playing = false;
+      this.elapsedInStep = 0;
+      this.goTo(0);
+    }
+
+    play() {
+      if (!this.tour) return;
+      this.playing = true;
+      if (this.flowApi && typeof this.flowApi.resume === "function") {
+        this.flowApi.resume();
+      }
+    }
+
+    pause() {
+      this.playing = false;
+      if (this.flowApi && typeof this.flowApi.pause === "function") {
+        this.flowApi.pause();
+      }
+    }
+
+    next() {
+      if (!this.tour) return;
+      const nextIdx = (this.stepIndex + 1) % this.tour.steps.length;
+      this.goTo(nextIdx);
+    }
+
+    prev() {
+      if (!this.tour) return;
+      const prevIdx = (this.stepIndex - 1 + this.tour.steps.length) % this.tour.steps.length;
+      this.goTo(prevIdx);
+    }
+
+    goTo(index) {
+      if (!this.tour || index < 0 || index >= this.tour.steps.length) return;
+      const step = this.tour.steps[index];
+      this.stepIndex = index;
+      this.elapsedInStep = 0;
+
+      if (this.camera && step.camera) {
+        const curTarget = this.controls && this.controls.target
+          ? [this.controls.target.x, this.controls.target.y, this.controls.target.z]
+          : [0, 0, 0];
+        this._camStart = {
+          pos: [this.camera.position.x, this.camera.position.y, this.camera.position.z],
+          target: curTarget,
+          fov: this.camera.fov || 45
+        };
+        this._camEnd = {
+          pos: step.camera.position,
+          target: step.camera.target,
+          fov: step.camera.fov
+        };
+        this._camDuration = Math.max(0.1, step.camera.transition_sec || 1.0);
+      }
+
+      const vs = step.visual_state || {};
+      if (this.flowApi) {
+        if (typeof this.flowApi.setXray === "function") {
+          this.flowApi.setXray(vs.xray_opacity || 0);
+        }
+        if (typeof this.flowApi.setRpm === "function") {
+          this.flowApi.setRpm(this.baseRpm * (vs.rpm_scale !== undefined ? vs.rpm_scale : 1.0));
+        }
+      }
+
+      this.onCutaway(vs.cutaway_plane || "none", vs.xray_opacity || 0);
+      this.onHighlight(vs.highlight_components || []);
+      this.onFaultMode(vs.fault_mode || null);
+      this.onStepChange({
+        index: this.stepIndex,
+        total: this.tour.steps.length,
+        step: step
+      });
+    }
+
+    update(dtSeconds) {
+      if (!this.tour || this.stepIndex < 0) return;
+      const step = this.tour.steps[this.stepIndex];
+
+      if (this.camera && this._camStart && this._camEnd) {
+        const rawT = Math.min(1, this.elapsedInStep / this._camDuration);
+        const k = easeInOutCubic(rawT);
+        this.camera.position.set(
+          lerp(this._camStart.pos[0], this._camEnd.pos[0], k),
+          lerp(this._camStart.pos[1], this._camEnd.pos[1], k),
+          lerp(this._camStart.pos[2], this._camEnd.pos[2], k)
+        );
+        if (this.controls && this.controls.target) {
+          this.controls.target.set(
+            lerp(this._camStart.target[0], this._camEnd.target[0], k),
+            lerp(this._camStart.target[1], this._camEnd.target[1], k),
+            lerp(this._camStart.target[2], this._camEnd.target[2], k)
+          );
+          if (typeof this.controls.update === "function") this.controls.update();
+        }
+        if (this.camera.fov !== undefined) {
+          this.camera.fov = lerp(this._camStart.fov, this._camEnd.fov, k);
+          if (typeof this.camera.updateProjectionMatrix === "function") {
+            this.camera.updateProjectionMatrix();
+          }
+        }
+      }
+
+      if (this.playing) {
+        this.elapsedInStep += dtSeconds;
+        if (this.elapsedInStep >= step.duration_sec) {
+          if (this.stepIndex + 1 < this.tour.steps.length) {
+            this.goTo(this.stepIndex + 1);
+          } else {
+            this.pause();
+          }
+        }
+      }
+    }
+  }
+
+  global.OrangMesinTourEngine = OrangMesinTourEngine;
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = { OrangMesinTourEngine };
+  }
+})(typeof window !== "undefined" ? window : globalThis);
+</script><script type="application/json" id="payload">@@OM_PAYLOAD@@</script><script>@@OM_BASE_1@@</script><script>@@OM_BASE_2@@</script><script>@@OM_BASE_3@@</script><script>@@OM_BASE_4@@</script><script>@@OM_BASE_5@@</script><script>/* CPU rasterizer for model inspection on browsers without WebGL.
+   It reads the same Three.js meshes, vertex normals, materials and camera.
+   Projection is perspective, with per-pixel depth and Gouraud shading. */
+class ValveSoftwareRenderer {
+  constructor(options) {
+    this.canvas = options.canvas;
+    this.ctx = this.canvas.getContext('2d', {alpha: true});
+    if (!this.ctx) throw new Error('Canvas 2D unavailable');
+    this.meta = new WeakMap();
+    this.matrix = new THREE.Matrix4();
+    this.viewProjection = new THREE.Matrix4();
+    this.normalMatrix = new THREE.Matrix3();
+    this.isSoftware = true;
+  }
+  setPixelRatio() {}
+  setClearColor() {}
+  setSize(width, height) {
+    const scale = Math.min(1.2, 1024 / Math.max(width, height));
+    const w = Math.max(2, Math.round(width * scale));
+    const h = Math.max(2, Math.round(height * scale));
+    if (w === this.canvas.width && h === this.canvas.height && this.image) return;
+    this.canvas.width = w; this.canvas.height = h;
+    this.image = this.ctx.createImageData(w, h);
+    this.color = new Uint32Array(this.image.data.buffer);
+    this.depth = new Float32Array(w*h);this.ghostDepth=new Float32Array(w*h);this.ghostColor=new Uint32Array(w*h);this.ghostAlpha=new Uint8Array(w*h);
+  }
+  buffers(geometry) {
+    let cached = this.meta.get(geometry);
+    if (!cached) {
+      const n = geometry.attributes.position.count;
+      cached = {x:new Float32Array(n), y:new Float32Array(n), z:new Float32Array(n), luminance:new Float32Array(n),plane:new Float32Array(n)};
+      this.meta.set(geometry, cached);
+    }
+    return cached;
+  }
+  render(scene, camera) {
+    if (!this.image) return;
+    this.depth.fill(-Infinity); this.color.fill(0);this.ghostDepth.fill(-Infinity);this.ghostColor.fill(0);this.ghostAlpha.fill(0);
+    scene.updateMatrixWorld(true); camera.updateMatrixWorld();
+    this.viewProjection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+    scene.traverseVisible(mesh => {
+      if (!mesh.isMesh || !mesh.userData.partEntry || mesh.userData.inspectVisible===false) return;
+      this.drawMesh(mesh);
+    });
+    for(let i=0;i<this.depth.length;i++){if(this.ghostDepth[i]<=this.depth[i]||!this.ghostAlpha[i])continue;const a=this.ghostAlpha[i]/255,g=this.ghostColor[i],c=this.color[i];if(!c){this.color[i]=(this.ghostAlpha[i]<<24)|(g&0xffffff);continue;}const blend=k=>Math.round(((g>>>k)&255)*a+((c>>>k)&255)*(1-a));this.color[i]=(255<<24)|(blend(16)<<16)|(blend(8)<<8)|blend(0);}this.ctx.putImageData(this.image, 0, 0);
+  }
+  drawMesh(mesh) {
+    const w=this.canvas.width, h=this.canvas.height;
+    const geom=mesh.geometry, pos=geom.attributes.position, normal=geom.attributes.normal;
+    const data=this.buffers(geom), sx=data.x,sy=data.y,sz=data.z, shade=data.luminance;
+    const m=this.matrix.multiplyMatrices(this.viewProjection,mesh.matrixWorld).elements;
+    const n=this.normalMatrix.getNormalMatrix(mesh.matrixWorld).elements;
+    const mat=Array.isArray(mesh.material)?mesh.material[0]:mesh.material; if (!mat || !mat.color || !normal) return;
+    const selected=mat.emissive && mat.emissive.g > .035;
+    const color=mat.color.clone(),clip=mesh.userData.r05Clip,wm=mesh.matrixWorld.elements,cp=data.plane;const rgb=selected?[color.r*.85+.025,color.g*.85+.08,color.b*.85+.045]:[color.r,color.g,color.b];
+    for (let i=0;i<pos.count;i++) {
+      const x=pos.getX(i), y=pos.getY(i), z=pos.getZ(i);
+      const inv=1/(m[3]*x+m[7]*y+m[11]*z+m[15]);
+      sx[i]=(1+(m[0]*x+m[4]*y+m[8]*z+m[12])*inv)*w*.5;
+      sy[i]=(1-(m[1]*x+m[5]*y+m[9]*z+m[13])*inv)*h*.5;
+      sz[i]=inv;if(clip)cp[i]=(clip.normal.x*(wm[0]*x+wm[4]*y+wm[8]*z+wm[12])+clip.normal.y*(wm[1]*x+wm[5]*y+wm[9]*z+wm[13])+clip.normal.z*(wm[2]*x+wm[6]*y+wm[10]*z+wm[14])+clip.constant)*inv;
+      const a=normal.getX(i),b=normal.getY(i),c=normal.getZ(i);
+      const nx=n[0]*a+n[3]*b+n[6]*c,ny=n[1]*a+n[4]*b+n[7]*c,nz=n[2]*a+n[5]*b+n[8]*c;
+      const key=Math.max(0,-.48*nx+.70*ny+.52*nz);
+      const rim=Math.max(0,.75*nx+.38*ny-.54*nz);
+      const sheen=Math.max(0,-.29*nx+.48*ny+.83*nz);
+      shade[i]=.24+.66*key+.18*rim+(mat.metalness>.5?.25:.09)*Math.pow(sheen,18);
+    }
+    const ghost=mat.transparent&&mat.opacity<.999;const index=geom.index ? geom.index.array : null,colors=ghost?this.ghostColor:this.color,depths=ghost?this.ghostDepth:this.depth;
+    const palette=new Uint32Array(256);
+    for(let i=0;i<256;i++) {
+      const lum=i/158;
+      const srgb=v=>Math.round(255*Math.min(1,Math.max(0,v<=.0031308?12.92*v:1.055*Math.pow(v,1/2.4)-.055)));const r=srgb(rgb[0]*lum),g=srgb(rgb[1]*lum),b=srgb(rgb[2]*lum);
+      palette[i]=(255<<24)|(b<<16)|(g<<8)|r;
+    }
+    for (let k=0;k<(index ? index.length : pos.count);k+=3) {
+      const a=index ? index[k] : k,b=index ? index[k+1] : k+1,c=index ? index[k+2] : k+2;
+      const ax=sx[a],ay=sy[a],bx=sx[b],by=sy[b],cx=sx[c],cy=sy[c];
+      const u=bx-ax,v=by-ay,q=cx-ax,r=cy-ay,det=u*r-v*q;
+      if ((clip?Math.abs(det)<.001:det>=-.001) || Math.min(sz[a],sz[b],sz[c])<=0) continue;
+      const xmin=Math.max(0,Math.ceil(Math.min(ax,bx,cx)-.5));
+      const xmax=Math.min(w-1,Math.floor(Math.max(ax,bx,cx)-.5));
+      const ymin=Math.max(0,Math.ceil(Math.min(ay,by,cy)-.5));
+      const ymax=Math.min(h-1,Math.floor(Math.max(ay,by,cy)-.5));
+      if (xmin>xmax || ymin>ymax) continue;
+      const inv=1/det,du=r*inv,dv=-v*inv;
+      const z0=sz[a],zu=sz[b]-z0,zv=sz[c]-z0;
+      const s0=shade[a],su=shade[b]-s0,sv=shade[c]-s0;
+      for (let y=ymin;y<=ymax;y++) {
+        const dy=y+.5-ay,dx=xmin+.5-ax;
+        let s=(r*dx-q*dy)*inv,t=(u*dy-v*dx)*inv,p=y*w+xmin;
+        for (let x=xmin;x<=xmax;x++,p++,s+=du,t+=dv) {
+          if (s<-.00001 || t<-.00001 || s+t>1.00001) continue;
+          const z=z0+s*zu+t*zv;
+          if(clip&&cp[a]+s*(cp[b]-cp[a])+t*(cp[c]-cp[a])<0)continue;if(z<=depths[p])continue;if(ghost)this.ghostAlpha[p]=Math.round(255*Math.max(.04,Math.min(.98,mat.opacity)));
+          depths[p]=z;
+          const tone=Math.max(0,Math.min(255,((s0+s*su+t*sv)*158)|0));
+          colors[p]=palette[tone];
+        }
+      }
+    }
+  }
+}
+window.ValveSoftwareRenderer=ValveSoftwareRenderer;
+</script><script>@@OM_BASE_7@@</script><script>@@OM_BASE_8@@</script><script>/* OrangMesin R04. The project's flow-ribbons shader draws the medium.
+   This adapter synchronizes it to the simulation clock and annotates direction
+   and source-supported relative temperatures. Positions use the GLB world datum. */
+(function (root, factory) {
+  var api = factory(root);
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  root.OrangMesinR04Flow = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (root) {
+  'use strict';
+
+  const family = {
+    air:'charge_air', charge_air:'charge_air', start_air:'start_air',
+    water:'fresh_water', cooling_water:'fresh_water', seal_water:'fresh_water',
+    pumped_water:'fresh_water', fresh_water:'fresh_water', sea_water:'sea_water',
+    oil:'lube_oil', lube_oil:'lube_oil', process_oil:'lube_oil', light_phase:'lube_oil',
+    heavy_phase:'fresh_water', exhaust:'exhaust', fuel:'fuel'
+  };
+  const heatStops = [
+    {at:0.00,color:'#5ddcfa',label:'Lebih sejuk'},
+    {at:0.45,color:'#fae396',label:'Sedang'},
+    {at:0.72,color:'#ffa057',label:'Hangat'},
+    {at:1.00,color:'#ff5965',label:'Lebih panas'}
+  ];
+  const clamp = (v, lo=0, hi=1) => Math.min(hi,Math.max(lo,v));
+  const unit = n => (n%1+1)%1;
+  const hexRGB = s => [1,3,5].map(i=>parseInt(s.slice(i,i+2),16));
+  const thermalRGB = heatStops.map(s=>hexRGB(s.color));
+  function heatColor(value) {
+    if (!Number.isFinite(value)) return null;
+    const h=clamp(value);
+    let i=0;
+    while(i<heatStops.length-2 && h>heatStops[i+1].at)i++;
+    const mix=(h-heatStops[i].at)/(heatStops[i+1].at-heatStops[i].at);
+    return '#'+thermalRGB[i].map((n,j)=>Math.round(n+(thermalRGB[i+1][j]-n)*mix).toString(16).padStart(2,'0')).join('');
+  }
+  function mediaColor(medium,style) {
+    const fixed={process_oil:'#D87924',light_phase:'#F4AE48',heavy_phase:'#1E88E5',seal_water:'#1E88E5',cooling_water:'#1E88E5',pumped_water:'#1E88E5',lube_oil:'#FB8C00',charge_air:'#9C3657'};if(fixed[medium])return fixed[medium];const key=family[medium]||'unknown';
+    return style?.media?.[key]?.color || root.OrangMesinFlow?.MEDIA?.[key]?.color || '#9aa5ad';
+  }
+
+  // Simple glyphs are screen annotations. A ring with dot/cross resolves axial
+  // flow toward/away from the observer when projecting a tangent yields no arrow.
+  const outline=[[.38,0],[-.06,.31],[-.39,.31],[.035,0],[-.39,-.31],[-.06,-.31]];
+  function edgeDistance(x,y,a,b) {
+    const dx=b[0]-a[0],dy=b[1]-a[1];
+    const t=clamp(((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy));
+    return Math.hypot(x-a[0]-dx*t,y-a[1]-dy*t);
+  }
+  function signedDistance(x,y,kind) {
+    if(kind!=='arrow') {
+      const ring=Math.abs(Math.hypot(x,y)-.31)-.053;
+      const centre=kind==='toward'?Math.hypot(x,y)-.091:
+        Math.min(edgeDistance(x,y,[-.10,-.10],[.10,.10]),edgeDistance(x,y,[-.10,.10],[.10,-.10]))-.036;
+      return Math.min(ring,centre);
+    }
+    let inside=false,edge=1;
+    for(let i=0,j=outline.length-1;i<outline.length;j=i++) {
+      const a=outline[i],b=outline[j];
+      if((a[1]>y)!==(b[1]>y) && x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])inside=!inside;
+      edge=Math.min(edge,edgeDistance(x,y,a,b));
+    }
+    return inside?-edge:edge;
+  }
+  const iconSets=new WeakMap();
+  function acquireIcons(THREE) {
+    let obj=iconSets.get(THREE);
+    if(!obj) {
+      obj={count:0};const side=48;
+      for(const kind of ['arrow','toward','away']) {
+        const pixels=new Uint8Array(side*side*4);
+        for(let y=0;y<side;y++) for(let x=0;x<side;x++) {
+          const d=signedDistance((x+.5)/side-.5,(y+.5)/side-.5,kind);
+          const value=Math.round(16+239*clamp(.5-d*side));const p=(y*side+x)*4;
+          pixels[p]=value;pixels[p+1]=value;pixels[p+2]=value;pixels[p+3]=Math.round(255*clamp(.5-(d-.068)*side));
+        }
+        const texture=new THREE.DataTexture(pixels,side,side,THREE.RGBAFormat);
+        texture.minFilter=texture.magFilter=THREE.LinearFilter;texture.needsUpdate=true;
+        obj[kind]=texture;
+      }
+      iconSets.set(THREE,obj);
+    }
+    obj.count++;return obj;
+  }
+  function releaseIcons(THREE,obj) {
+    if(--obj.count)return;
+    for(const kind of ['arrow','toward','away'])obj[kind].dispose();
+    iconSets.delete(THREE);
+  }
+
+  function create({THREE,scene,camera,renderer,route,size,style}) {
+    if(!root.OrangMesinFlow)throw Error('Pustaka flow-ribbons harus dimuat sebelum visual aliran.');
+    const points=[],heat=[],dist=[0];
+    const diary=Array.isArray(route.heat)?route.heat:[];
+    (route.points||[]).forEach((p,index)=>{
+      if(!Array.isArray(p)||p.length!==3||!p.every(Number.isFinite))throw Error('Titik aliran tidak valid pada '+route.id);
+      const point=new THREE.Vector3(...p);
+      if(points.length) {
+        const step=point.distanceTo(points[points.length-1]);
+        if(step<1e-8)return;
+        dist.push(dist[dist.length-1]+step);
+      }
+      points.push(point);heat.push(Number.isFinite(diary[index])?clamp(diary[index]):null);
+    });
+    if(points.length<2)throw Error('Rute '+route.id+' memerlukan dua titik yang berbeda.');
+    const length=dist[dist.length-1],dimension=Number.isFinite(size)&&size>0?size:length;
+    const id=route.id, key=family[route.medium]||'unknown', mediumColor=mediaColor(route.medium,style);
+    const group=new THREE.Group();group.name='R04-flow:'+id;
+    const radius=Math.min(dimension*.0058,length*.042);
+    const link={medium:key, geometry_basis:route.geometryBasis||'ESTIMATED',status:route.geometryStatus||'partial',spans:[{points:points.map(p=>p.toArray()),polyline:true,kind:'hidden'}]};
+    const media={...(style?.media||{})};media[key]={...(root.OrangMesinFlow.MEDIA[key]||{}),...(media[key]||{}),color:mediumColor};const official=root.OrangMesinFlow.create(THREE,{routes:{links:{[id]:link}},radius,style:{...style,media},mobile:(renderer.domElement||renderer.canvas)?.clientWidth<720});
+    group.add(official.group);scene.add(group);group.visible=false;
+    official.start({fillSeconds:0});official.setXray(true);official.pause();
+    const ribbons=official.group.children;
+    const styleSpeed=style?.media?.[key]?.speed || root.OrangMesinFlow.MEDIA[key].speed;
+    const speed=Math.min(length*.56,Math.max(length*.15,dimension*.133*clamp(styleSpeed,.55,1.7)));
+    const cssColor=new THREE.Color();
+    const segmentVertices=[],segmentColors=[],segmentEnds=[],segmentHeats=[];let warmup=1;
+    const initialHeat=heat.find(Number.isFinite)??0;const variableHeat=heat.every(Number.isFinite)&&Math.max(...heat)-Math.min(...heat)>.035;
+    const effectiveHeat=h=>initialHeat+(h-initialHeat)*warmup;
+    function sampleAt(f,out) {
+      const d=clamp(f)*length;
+      let i=0;while(i<dist.length-2&&d>dist[i+1])i++;
+      const u=(d-dist[i])/(dist[i+1]-dist[i]);
+      if(out)out.copy(points[i]).lerp(points[i+1],u);
+      return heat[i]===null||heat[i+1]===null?null:effectiveHeat(heat[i]+u*(heat[i+1]-heat[i]));
+    }
+    for(let i=1;i<points.length;i++) {
+      if(heat[i]===null||heat[i-1]===null)continue;
+      const n=Math.max(1,Math.ceil(Math.abs(heat[i]-heat[i-1])*12),Math.ceil((dist[i]-dist[i-1])/length*32));
+      for(let j=0;j<n;j++) {
+        for(const u of [j/n,(j+1)/n]) {
+          const p=points[i-1].clone().lerp(points[i],u);
+          segmentHeats.push(heat[i-1]+(heat[i]-heat[i-1])*u);segmentVertices.push(p.x,p.y,p.z);cssColor.set(heatColor(heat[i-1]+(heat[i]-heat[i-1])*u)).convertSRGBToLinear();
+          segmentColors.push(cssColor.r,cssColor.g,cssColor.b);
+        }
+        segmentEnds.push((dist[i-1]+(dist[i]-dist[i-1])*(j+1)/n)/length);
+      }
+    }
+    let rail;
+    if(variableHeat&&segmentVertices.length) {
+      const geo=new THREE.BufferGeometry();
+      geo.setAttribute('position',new THREE.Float32BufferAttribute(segmentVertices,3));
+      geo.setAttribute('color',new THREE.Float32BufferAttribute(segmentColors,3));
+      rail=new THREE.LineSegments(geo,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,depthTest:false,depthWrite:false,toneMapped:false}));
+      rail.renderOrder=65;rail.name='R04-temperature:'+id;group.add(rail);
+    }
+    const maxMarkers=5,icons=acquireIcons(THREE);
+    const markers=Array.from({length:maxMarkers},()=>{
+      const material=new THREE.SpriteMaterial({map:icons.arrow,transparent:true,depthTest:false,depthWrite:false,toneMapped:false});
+      const sprite=new THREE.Sprite(material);sprite.name='R04-direction:'+id;sprite.renderOrder=70;
+      sprite.frustumCulled=false;group.add(sprite);
+      return {sprite,world:new THREE.Vector3(),f:0,x:0,y:0,theta:0,pixels:0,color:mediumColor,kind:'arrow',visible:false};
+    });
+    const last={active:false,t:0,emphasis:false,opacity:1,progress:1};
+    const el=renderer.domElement||renderer.canvas;
+    const ndc=new THREE.Vector3(),before=new THREE.Vector3(),after=new THREE.Vector3();
+    const projected=points.map(()=>new THREE.Vector3());
+    let effectiveAlpha=1;
+    function computeMarkers(w,h) {
+      camera.updateWorldMatrix(true,false);
+      points.forEach((p,i)=>projected[i].copy(p).project(camera));
+      let visibleLength=0;
+      for(let i=1;i<points.length;i++) {
+        const a=projected[i-1],b=projected[i];
+        if(a.z < -1||b.z < -1||a.z>1||b.z>1)continue;
+        visibleLength+=Math.hypot((b.x-a.x)*w*.5,(b.y-a.y)*h*.5);
+      }
+      const n=clamp(Math.floor(visibleLength/66)+1,1,maxMarkers),cycle=last.t*speed/length;
+      const paletteOpacity=effectiveAlpha;
+      for(let i=0;i<maxMarkers;i++) {
+        const m=markers[i];m.visible=m.sprite.visible=false;
+        if(i>=n)continue;
+        const f=unit(cycle+(i+.36)/n);
+        if(f>last.progress)continue;
+        const hx=sampleAt(f,m.world);
+        ndc.copy(m.world).project(camera);
+        if(ndc.z< -1||ndc.z>1||Math.abs(ndc.x)>1.1||Math.abs(ndc.y)>1.1)continue;
+        const depth=-before.copy(m.world).applyMatrix4(camera.matrixWorldInverse).z;
+        if(depth<camera.near)continue;
+        const localWindow=Math.min(.045,Math.max(.004,3/Math.max(1,visibleLength)));
+        sampleAt(Math.max(0,f-localWindow),before);sampleAt(Math.min(1,f+localWindow),after);
+        before.project(camera);after.project(camera);
+        const tx=(after.x-before.x)*w*.5,ty=(after.y-before.y)*h*.5;
+        const kind=Math.hypot(tx,ty)<.65?(after.z<before.z?'toward':'away'):'arrow';
+        const theta=kind==='arrow'?Math.atan2(ty,tx):0;
+        const px=clamp(Math.min(w,h)*.035,12,19)*(last.emphasis?1.13:1);
+        const scaleWorld=2*(camera.isOrthographicCamera?1:depth)/(Math.max(1,h)*camera.projectionMatrix.elements[5])*px;
+        const color=mediumColor; // heat rail remains separate from medium identification
+        m.visible=m.sprite.visible=true;m.f=f;m.x=(ndc.x+1)*w*.5;m.y=(1-ndc.y)*h*.5;m.pixels=px;m.theta=theta;m.color=color;m.kind=kind;
+        m.sprite.position.copy(m.world);m.sprite.scale.set(scaleWorld,scaleWorld,1);
+        m.sprite.material.rotation=theta;m.sprite.material.opacity=paletteOpacity;
+        m.sprite.material.map=icons[kind];m.sprite.material.color.set(color).convertSRGBToLinear();
+      }
+    }
+    function set({active=false,t=0,emphasis=false,opacity=1,progress=1,warmup:amount=1}={}) {
+      if(rail&&Math.abs(warmup-clamp(amount))>.001){
+        warmup=clamp(amount);const a=rail.geometry.attributes.color;
+        segmentHeats.forEach((h,i)=>{cssColor.set(heatColor(effectiveHeat(h))).convertSRGBToLinear();a.setXYZ(i,cssColor.r,cssColor.g,cssColor.b);});a.needsUpdate=true;
+      }
+      Object.assign(last,{active:!!active,t:Number.isFinite(t)?Math.max(0,t):0,emphasis:!!emphasis,opacity:clamp(opacity),progress:clamp(progress)});
+      group.visible=last.active&&last.opacity>0&&last.progress>0;if(!group.visible)return;
+      effectiveAlpha=last.opacity;
+      for(const mesh of ribbons) {
+        const m=mesh.material;
+        // Drive the original shader directly with the absolute common clock.
+        // Seeking backward, pausing, and reopening a panel all preserve the same pose.
+        m.userData.phase=speed*last.t;
+        m.uniforms.uPhase.value=m.userData.phase;m.uniforms.uFill.value=length*last.progress+.000001;
+        m.uniforms.uOpacity.value=last.opacity*(last.emphasis?1:.88);
+        m.uniforms.uVisible.value=1;
+      }
+      if(rail) {
+        let end=0;while(end<segmentEnds.length&&segmentEnds[end]<=last.progress+.000001)end++;
+        rail.geometry.setDrawRange(0,end*2);rail.material.opacity=last.opacity*.48;
+      }
+      computeMarkers(el?.clientWidth||el?.width||640,el?.clientHeight||el?.height||480);
+    }
+    function drawIcon(ctx,m,zoom) {
+      ctx.save();ctx.translate(m.x,m.y);ctx.rotate(-m.theta);
+      const px=m.pixels*zoom;
+      ctx.lineJoin='round';ctx.lineCap='round';
+      if(m.kind==='arrow') {
+        ctx.beginPath();outline.forEach((p,i)=>{const x=p[0]*px,y=-p[1]*px;if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y)});ctx.closePath();
+        ctx.strokeStyle='#122123';ctx.lineWidth=px*.12;ctx.stroke();ctx.fillStyle=m.color;ctx.fill();
+      } else {
+        const trace=()=>{ctx.beginPath();ctx.arc(0,0,px*.31,0,Math.PI*2);
+          if(m.kind==='toward'){ctx.moveTo(.055*px,0);ctx.arc(0,0,px*.055,0,Math.PI*2);}
+          else {ctx.moveTo(-px*.1,-px*.1);ctx.lineTo(px*.1,px*.1);ctx.moveTo(-px*.1,px*.1);ctx.lineTo(px*.1,-px*.1);}};
+        trace();ctx.strokeStyle='#122123';ctx.lineWidth=px*.17;ctx.stroke();ctx.strokeStyle=m.color;ctx.lineWidth=px*.07;ctx.stroke();
+      }
+      ctx.restore();
+    }
+    const endpoint=new THREE.Vector3();
+    function draw2D(ctx,width,height) {
+      if(!group.visible||width<=0||height<=0)return;
+      const cssWidth=el?.clientWidth||width,cssHeight=el?.clientHeight||height;
+      const zoom=width/cssWidth;
+      computeMarkers(cssWidth,cssHeight);
+      ctx.save();ctx.scale(zoom,height/cssHeight);ctx.lineCap='round';ctx.lineJoin='round';ctx.globalAlpha=last.opacity;
+      for(let i=1;i<projected.length;i++) {
+        if(dist[i-1]>=last.progress*length)break;
+        const u=clamp((last.progress*length-dist[i-1])/(dist[i]-dist[i-1]));
+        const a=projected[i-1],b=u>=1?projected[i]:endpoint.copy(points[i-1]).lerp(points[i],u).project(camera);
+        if(a.z< -1||b.z< -1||a.z>1||b.z>1)continue;
+        const ax=(a.x+1)*cssWidth/2,ay=(1-a.y)*cssHeight/2,bx=(b.x+1)*cssWidth/2,by=(1-b.y)*cssHeight/2;
+        ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(bx,by);
+        ctx.setLineDash(!/^(OBSERVED|DOCUMENTED)$/i.test(route.geometryBasis||'')||/partial|unverified/i.test(route.geometryStatus||'partial')?[8,4]:[]);ctx.strokeStyle='rgba(15,28,36,.81)';ctx.lineWidth=last.emphasis?6:4.7;ctx.stroke();
+        ctx.strokeStyle=mediumColor;ctx.lineWidth=last.emphasis?4.6:3.3;ctx.stroke();
+        if(variableHeat&&heat[i]!==null&&heat[i-1]!==null&&Math.hypot(bx-ax,by-ay)>.2) {
+          const begin=effectiveHeat(heat[i-1]),end=begin+(effectiveHeat(heat[i])-begin)*u;
+          const grad=ctx.createLinearGradient(ax,ay,bx,by);grad.addColorStop(0,heatColor(begin));
+          for(const s of (begin<=end?heatStops:[...heatStops].reverse())) {
+            const at=(s.at-begin)/(end-begin);if(at>0&&at<1)grad.addColorStop(at,s.color);
+          }
+          grad.addColorStop(1,heatColor(end));ctx.strokeStyle=grad;ctx.lineWidth=last.emphasis?2.2:1.55;ctx.stroke();
+        }
+      }
+      ctx.setLineDash([]);for(const m of markers)if(m.visible)drawIcon(ctx,m,1);
+      ctx.restore();
+    }
+    function probe() {
+      if(!group.visible)return {id,active:false,medium:route.medium};
+      return {id,active:true,t:last.t,phaseMetres:last.t*speed,medium:route.medium,mediumColor,
+        markers:markers.filter(m=>m.visible).map(m=>({world:m.world.toArray(),fraction:m.f,relative:sampleAt(m.f),direction:m.kind,color:m.color}))};
+    }
+    return {group,set,draw2D,probe,dispose(){
+      scene.remove(group);official.dispose();if(rail){rail.geometry.dispose();rail.material.dispose();}
+      for(const m of markers)m.sprite.material.dispose();releaseIcons(THREE,icons);group.clear();
+    }};
+  }
+  return {create,mediaColor,heatColor,heatStops};
+});
+</script><script>@@OM_BASE_10@@</script><script>@@OM_BASE_11@@</script><!-- The MIT License
+
+Copyright © 2010-2021 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+ --><!-- MIT License
+
+Copyright (c) 2020 Arjun Barrett
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ --><script>'use strict';
+
+function installR05Model(T,root,data,model){
+  const specs={
+    'shinko-gj-sim':{motor:'GJ_MOTOR',driver:'GJ_ROTOR_DATUM',y:.34,z:0,core:[.639,.807],r:.085,shaft:.016,bear:[.603,.860],shaftSpan:[.586,.904],shellFaces:3520,fan:false},
+    'tanabe-h74':{motor:'TH74-MOTOR',driver:'TH74-CRANK',y:.432,z:0,core:[.216,.582],r:.176,shaft:.027,bear:[.158,.632],shaftSpan:[.104,.741],shellFaces:1280,fan:true},
+    'alfa-laval-mab206s':{motor:'motor_stator',driver:'Drive_group_horizontal',y:.3,z:.15,core:[-.508,-.352],r:.092,shaft:.022,bear:[-.545,-.310],shaftSpan:[-.566,-.467],shellFaces:1680,fan:true}
+  };
+  const s=specs[data.id];if(!s)throw Error('Model motor belum tersedia');
+  const parts=data.catalog.parts,by=new Map(parts.map(p=>[p.node,p])),parent=root.getObjectByName(s.motor),driver=root.getObjectByName(s.driver);
+  if(!parent||!driver)throw Error('Datum motor R04 tidak cocok');
+  root.updateMatrixWorld(true);
+  const basePart=by.get(s.motor),prefix=s.motor+'__R05-',newIds=[],spinners=[];
+  const evidence='ESTIMATED / ILLUSTRATIVE — ukuran internal dan jenis bantalan motor unit belum dikonfirmasi. Datum mengikuti GLB R04; konstruksi umum motor induksi, bukan parts book OEM.';
+  function register(o,id,label,description,cover=false,physical=true,basis=evidence,shift=[0,0,0]){
+    o.name=id;const p={node:id,label,group:basePart.group,description,evidence:basis,cover,explode:shift,partNumber:null,catalogPosition:null,modelQuantity:null,physicalPart:physical};
+    parts.push(p);by.set(id,p);newIds.push(id);return o;
+  }
+  function group(p,id,label,description,pivot=null,basis=evidence){const g=new T.Group();p.add(g);p.updateWorldMatrix(true,false);if(pivot)g.position.copy(p.worldToLocal(new T.Vector3(...pivot)));g.updateWorldMatrix(true,false);return register(g,id,label,description,false,false,basis);}
+  const mat=(name,color,metalness,roughness)=>{const m=new T.MeshStandardMaterial({color,metalness,roughness});m.name=name;return m;};
+  const steel=mat('R05 baja hasil machining',0x8e9ca4,.78,.37),iron=mat('R05 laminasi baja',0x43515a,.68,.58),copper=mat('R05 lilitan tembaga ilustratif',0xb36a32,.66,.47),cage=mat('R05 cage ilustratif',0xc6a16c,.48,.53),fanMat=mat('R05 kipas ilustratif',0x303f44,.13,.64);
+  function meshWorld(p,id,label,geometry,material,description,cover=false,physical=true,basis=evidence,shift=[0,0,0]){
+    p.updateWorldMatrix(true,false);geometry.applyMatrix4(p.matrixWorld.clone().invert());geometry.computeBoundingBox();geometry.computeBoundingSphere();const m=new T.Mesh(geometry,material);p.add(m);return register(m,id,label,description,cover,physical,basis,shift);
+  }
+  function profile(points){const g=new T.LatheGeometry(points.map(([x,r])=>new T.Vector2(r,x)),64);g.rotateZ(-Math.PI/2);g.translate(0,s.y,s.z);return g;}
+  function ring(a,b,ri,ro){return profile([[a,ri],[a,ro],[b,ro],[b,ri],[a,ri]]);}
+  function cyl(a,b,r){const g=new T.CylinderGeometry(r,r,b-a,48,1,false);g.rotateZ(-Math.PI/2);g.translate((a+b)/2,s.y,s.z);return g;}
+  function torus(x,r,t){const g=new T.TorusGeometry(r,t,8,64);g.rotateY(Math.PI/2);g.translate(x,s.y,s.z);return g;}
+  function box(x,y,z,a,b,c,angle=0){const g=new T.BoxGeometry(a,b,c);g.rotateX(angle);g.translate(x,y,z);return g;}
+  function merge(gs){const pos=[],nor=[];for(const gg of gs){const g=gg.index?gg.toNonIndexed():gg;pos.push(...g.attributes.position.array);nor.push(...g.attributes.normal.array);if(g!==gg)g.dispose();gg.dispose();}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('normal',new T.Float32BufferAttribute(nor,3));return g;}
+  function prim(p,i){const arr=p.isMesh?[p]:p.children.filter(o=>o.isMesh);const o=arr[i];if(!o||!o.geometry.index)throw Error('Primitif R04 tidak sesuai: '+p.name);return o;}
+  function subset(g,ranges){const src=g.index.array,ids=[],map=new Map(),old=[];for(const [a,b] of ranges){if(a<0||b*3>src.length||b<=a)throw Error('Rentang mesh R04 tidak sesuai');for(let i=a*3;i<b*3;i++){const k=src[i];if(!map.has(k)){map.set(k,old.length);old.push(k);}ids.push(map.get(k));}}
+    const out=new T.BufferGeometry();for(const [k,attr] of Object.entries(g.attributes)){const n=attr.itemSize,values=new Float32Array(old.length*n);for(let i=0;i<old.length;i++)for(let j=0;j<n;j++)values[i*n+j]=attr.array[old[i]*n+j];out.setAttribute(k,new T.BufferAttribute(values,n,attr.normalized));}out.setIndex(ids);out.computeBoundingBox();out.computeBoundingSphere();return out;}
+  function preserve(p,o,ranges,id,label,description,cover=false,physical=true){o.updateWorldMatrix(true,false);const g=subset(o.geometry,ranges);g.applyMatrix4(o.matrixWorld);return meshWorld(p,id,label,g,o.material,description,cover,physical,'OBSERVED MODEL R04 — mesh dipisah tanpa perubahan permukaan; bukan verifikasi OEM.');}
+  const shell=prim(parent,0),paint=shell.material,tri=shell.geometry.index.count/3;if(tri<s.shellFaces)throw Error('Mesh motor tidak cocok');
+  if(data.id==='shinko-gj-sim'){
+    preserve(parent,shell,[[0,3520]],prefix+'FRAME','Rumah motor berongga','Badan dan end shield pada geometri R04.',true);
+    preserve(parent,shell,[[3520,4752]],prefix+'FINS','Sirip pendingin integral','Fitur coran, bukan jumlah suku cadang.',true,false);
+    preserve(parent,shell,[[4752,5184]],prefix+'FEET','Kaki dudukan motor','Geometri dudukan asli R04.',false,false);
+    parent.remove(shell);
+  }else{
+    const keep=subset(shell.geometry,[[s.shellFaces,tri]]);shell.geometry=keep;
+    const p=(id,label,pts,desc)=>meshWorld(parent,prefix+id,label,profile(pts),paint,desc,true);
+    if(data.id==='tanabe-h74'){
+      p('FRAME','Rumah stator berongga',[[.171,.176],[.171,.203],[.620,.203],[.620,.176],[.171,.176]],'Profil luar R04; rongga internal estimasi.');
+      p('END-D','End shield sisi penggerak',[[.104,.0275],[.104,.125],[.123,.165],[.148,.197],[.171,.203],[.171,.176],[.157,.13],[.145,.064],[.177,.064],[.177,.0275],[.104,.0275]],'Dudukan bantalan depan, bentuk dalam ilustratif.');
+      p('END-N','End shield sisi kipas',[[.620,.0275],[.620,.203],[.643,.211],[.643,.064],[.65,.064],[.65,.0275],[.620,.0275]],'Dudukan bantalan belakang, bentuk dalam ilustratif.');
+      p('COWL','Tudung kipas',[[.643,.2],[.643,.211],[.719,.211],[.742,.196],[.764,.146],[.779,.131],[.775,.122],[.758,.137],[.737,.187],[.718,.2],[.643,.2]],'Profil luar R04, dinding berongga untuk inspeksi.');
+    }else{
+      p('FRAME','Rumah stator berongga',[[ -.513,.092],[-.513,.107],[-.347,.107],[-.347,.092],[-.513,.092]],'Profil luar mengikuti motor R04; rongga estimasi.');
+      p('END-D','End shield sisi kopling',[[-.347,.0225],[-.347,.107],[-.337,.104],[-.325,.087],[-.301,.081],[-.290,.106],[-.280,.111],[-.274,.109],[-.274,.0225],[-.347,.0225]],'Flensa dan dudukan poros ilustratif.');
+      p('END-N','End shield sisi kipas',[[-.525,.0225],[-.525,.111],[-.513,.107],[-.513,.0225],[-.525,.0225]],'Dudukan belakang ilustratif.');
+      p('COWL','Tudung kipas',[[-.590,.080],[-.590,.086],[-.575,.108],[-.562,.116],[-.524,.118],[-.524,.108],[-.562,.106],[-.575,.098],[-.585,.08],[-.590,.08]],'Profil luar R04; bagian dalam estimasi.');
+    }
+  }
+  const [a,b]=s.core,len=b-a,r=s.r,mid=(a+b)/2,rotR=r*.59,slotR=r*.65;
+  const stator=group(parent,prefix+'STATOR','Rakitan stator','Stator stasioner; detail internal berupa rekonstruksi edukatif.');
+  meshWorld(stator,prefix+'STATOR-CORE','Inti laminasi stator',ring(a,b,r*.73,r*.98),iron,'Inti berbentuk cincin, menyisakan ruang rotor dan lilitan.');
+  const coil=[];for(let i=0;i<18;i++){const ang=i*2*Math.PI/18;coil.push(box(mid,s.y+slotR*Math.cos(ang),s.z+slotR*Math.sin(ang),len*.98,r*.10,r*.09,ang));}
+  coil.push(torus(a-r*.05,slotR,r*.046),torus(b+r*.05,slotR,r*.046));
+  meshWorld(stator,prefix+'WINDING','Paket lilitan stator',merge(coil),copper,'Representasi lilitan, bukan jumlah slot atau skema sambungan OEM.');
+  const rotor=group(parent,prefix+'ROTOR','Rakitan rotor','Berputar mengikuti driver R04.',[mid,s.y,s.z]);spinners.push([rotor,1]);
+  meshWorld(rotor,prefix+'ROTOR-CORE','Inti rotor',ring(a+r*.025,b-r*.025,s.shaft+.0002,rotR*.91),iron,'Rotor berinti laminasi dengan celah udara terhadap stator.');
+  const bars=[];for(let i=0;i<18;i++){const ang=i*2*Math.PI/18;bars.push(box(mid,s.y+rotR*.94*Math.cos(ang),s.z+rotR*.94*Math.sin(ang),len*.93,r*.035,r*.042,ang));}
+  meshWorld(rotor,prefix+'CAGE-BARS','Paket batang sangkar rotor',merge(bars),cage,'Batang sangkar ilustratif; jumlah dan bahan aktual belum diketahui.');
+  for(const [i,x] of [a,b].entries())meshWorld(rotor,prefix+'END-RING-'+i,'Cincin ujung rotor '+(i+1),ring(x-r*.022,x+r*.022,s.shaft+.0002,rotR),cage,'Menghubungkan batang sangkar secara ilustratif.');
+  meshWorld(rotor,prefix+'SHAFT','Poros internal motor',cyl(s.shaftSpan[0],s.shaftSpan[1],s.shaft),steel,'Perpanjangan poros R04 di dalam motor; panjang dan diameter estimasi.');
+  for(const [i,x] of s.bear.entries()){
+    const br=Math.max(s.shaft*2.05,r*.35),inner=s.shaft+(br-s.shaft)*.21,outer=br-(br-s.shaft)*.19,rr=(inner+outer)/2,ball=(outer-inner)*.46,half=ball*1.22;
+    const gb=group(parent,prefix+'BEARING-'+i,'Rakitan bantalan motor '+(i+1),'Jenis, ukuran dan jumlah bola belum dikonfirmasi.');
+    meshWorld(gb,prefix+'OUTER-'+i,'Cincin luar bantalan '+(i+1),ring(x-half,x+half,outer,br),steel,'Cincin luar tetap pada rumah.');
+    const gi=group(gb,prefix+'INNER-DRIVE-'+i,'Bagian berputar bantalan '+(i+1),'Cincin dalam mengikuti poros.',[x,s.y,s.z]);spinners.push([gi,1]);
+    meshWorld(gi,prefix+'INNER-'+i,'Cincin dalam bantalan '+(i+1),ring(x-half,x+half,s.shaft+.0001,inner),steel,'Cincin dalam mengikuti rotor.');
+    const gc=group(gb,prefix+'ROLLERS-'+i,'Paket elemen gelinding '+(i+1),'Gerak orbit ilustratif, bukan rasio bearing OEM.',[x,s.y,s.z]);spinners.push([gc,.4]);
+    const balls=[];for(let j=0;j<10;j++){const ang=j*2*Math.PI/10;const g=new T.SphereGeometry(ball,12,8);g.translate(x,s.y+rr*Math.cos(ang),s.z+rr*Math.sin(ang));balls.push(g);}
+    meshWorld(gc,prefix+'BALLS-'+i,'Bola bantalan '+(i+1),merge(balls),steel,'Sepuluh bola pada ilustrasi, bukan jumlah OEM.');
+    meshWorld(gc,prefix+'RETAINER-'+i,'Cage bantalan '+(i+1),merge([ring(x-half,x-half*.86,inner,outer),ring(x+half*.86,x+half,inner,outer)]),cage,'Cage sederhana untuk menunjukkan pemisah bola.');
+  }
+  if(s.fan){const fx=data.id==='tanabe-h74'?.704:-.560,fr=r*.78,blades=[];for(let i=0;i<8;i++){const ang=i*2*Math.PI/8;blades.push(box(fx,s.y+fr*.61*Math.cos(ang),s.z+fr*.61*Math.sin(ang),r*.075,fr*.70,r*.07,ang));}meshWorld(rotor,prefix+'FAN','Kipas pendingin internal',merge([ring(fx-r*.05,fx+r*.05,s.shaft,fr*.25),...blades]),fanMat,'Kipas ilustratif berputar dengan rotor; jumlah bilah tidak terverifikasi.');}
+  if(data.id==='shinko-gj-sim'){
+    const terminal=root.getObjectByName('GJ_TERMINAL'),cowl=root.getObjectByName('GJ_FAN_COWL');parent.attach(terminal);parent.attach(cowl);
+    // Keep animated shaft and fan under the existing driver; their semantic parent is motor.
+    for(const id of ['GJ_MOTORSHAFT','GJ_FAN_ROTOR'])by.get(id).logicalParent=s.motor;
+    const t0=prim(terminal,0),t1=prim(terminal,1),t2=prim(terminal,2),t3=prim(terminal,3),tp='GJ_TERMINAL__R05-';
+    preserve(terminal,t0,[[0,108]],tp+'BASE','Dudukan kotak terminal','Bentuk asli R04.');
+    preserve(terminal,t0,[[108,192]],tp+'LID','Tutup kotak terminal','Tutup asli R04, dapat dipilih terpisah.',true);
+    const dark=t1.material,wall=.004,xc=.733,yc=.487;
+    meshWorld(terminal,tp+'BOX','Rumah terminal berongga',merge([box(xc,.462,0,.132,.004,.114),box(xc,.487,-.055,.132,.05,wall),box(xc,.487,.055,.132,.05,wall),box(.669,.487,0,wall,.05,.106),box(.797,.487,0,wall,.05,.106)]),dark,'Rongga estimasi mengikuti dimensi luar kotak R04.',true);
+    meshWorld(terminal,tp+'BOARD','Papan isolator terminal',box(xc,.470,0,.104,.008,.084),fanMat,'Papan terminal ilustratif, bukan skema kelistrikan pabrikan.');
+    for(let i=0;i<6;i++){const x=.699+(i%3)*.034,z=i<3?-.025:.025;const g=new T.CylinderGeometry(.0038,.0038,.015,16);g.translate(x,.4815,z);meshWorld(terminal,tp+'STUD-'+i,'Terminal stud '+(i+1),g,copper,'Enam stud merupakan ilustrasi motor tiga fase, susunan aktual belum diketahui.');const nut=new T.CylinderGeometry(.006,.006,.004,6);nut.translate(x,.488,z);meshWorld(terminal,tp+'NUT-'+i,'Mur terminal '+(i+1),nut,steel,'Bentuk dan ukuran ilustratif.');}
+    preserve(terminal,t2,[[0,1184]],tp+'SCREWS','Set pengikat tutup','Pengikat asli R04.');preserve(terminal,t2,[[1184,1232]],tp+'GLANDS','Rakor kabel','Rakor asli R04.');preserve(terminal,t3,[[0,96]],tp+'SEALS','Bagian ujung rakor','Geometri asli R04.');
+    for(const o of [t0,t1,t2,t3])terminal.remove(o);
+  }
+  if(data.id==='shinko-gj-sim'){
+    const pipes=root.getObjectByName('GJ_PIPES'),pipePart=by.get('GJ_PIPES');if(!pipes||!pipePart)throw Error('Datum pipa R04 tidak cocok');
+    const original=pipes.children.filter(o=>o.isMesh);if(original.length!==6)throw Error('Primitif pipa berubah');
+    const ga=group(pipes,'GJ_PIPES__R05-SUCTION','Jalur manometer isap','Pipa impuls dan sambungan asli R04; posisi tapping masih estimasi.',null,'ESTIMATED R04 — jalur tekanan, bukan aliran kontinu.');
+    const gb=group(pipes,'GJ_PIPES__R05-DISCHARGE','Jalur manometer tekan','Pipa impuls dan sambungan asli R04; posisi tapping masih estimasi.',null,'ESTIMATED R04 — jalur tekanan, bukan aliran kontinu.');
+    const ranges=[[[[0,508]],[[508,856]]],[[[0,128]],[[128,256]]],[[[0,24],[48,160]],[[24,48],[160,272]]],[[[0,48]],[[48,96]]],[[[0,44]],[[44,88]]],[[[0,48]],[[48,96]]]];
+    const names=['Tubing tembaga','Boss tapping','Rakor dan katup isolasi','Pengikat rakor','Batang katup','Pegangan katup'];
+    original.forEach((o,i)=>{for(const [j,g] of [ga,gb].entries()){const m=preserve(g,o,ranges[i][j],g.name+'-'+i,names[i],'Geometri asli dipisahkan untuk inspeksi, jumlah dan detail bukan BOM OEM.');by.get(m.name).group=pipePart.group;}pipes.remove(o);});
+    by.get(ga.name).group=by.get(gb.name).group=pipePart.group;
+  }
+  data.catalog.notes=[...(Array.isArray(data.catalog.notes)?data.catalog.notes:[data.catalog.notes]),'R05 menambah geometri motor edukatif sesuai datum R04, bukan BOM OEM lengkap. Potongan bidang memperlihatkan mesh yang ada; belum ada penutup bidang potong. Jalur instrumen Shinko dipisah dari mesh R04, bukan pipa baru yang telah diverifikasi.'];
+  root.updateMatrixWorld(true);const bind=driver.getWorldQuaternion(new T.Quaternion()).invert();
+  const q=new T.Quaternion();function update(){driver.getWorldQuaternion(q);q.multiply(bind);const angle=2*Math.atan2(q.x,q.w);for(const [g,f] of spinners)g.rotation.x=angle*f;root.updateMatrixWorld(true);}
+  return {newIds,update};
+}
+
+
+function installR06Details(T,root,data,r05){
+ const parts=data.catalog.parts,by=new Map(parts.map(p=>[p.node,p])),ids=[],metrics=[];
+ const estimate='ESTIMATED — geometri edukatif, bukan detail atau ukuran OEM terverifikasi.';
+ const preserved='OBSERVED MODEL — permukaan R04/R05 dipertahankan; bukan validasi OEM.';
+ function node(id){const o=root.getObjectByName(id);if(!o)throw Error('R06 missing datum '+id);return o;}
+ function register(o,parent,id,label,desc,cover=false,basis=preserved,physical=true){const meta=by.get(parent.name);if(!meta||by.has(id))throw Error('R06 invalid identity '+id);o.name=id;const p={node:id,label,group:meta.group,description:desc,evidence:basis,cover,explode:[...(meta.explode||[0,0,0])],physicalPart:physical,partNumber:null,catalogPosition:null,modelQuantity:null};parts.push(p);by.set(id,p);ids.push(id);return o;}
+ function group(p,suffix,label,desc){const o=new T.Group();p.add(o);return register(o,p,p.name+'__R06-'+suffix,label,desc,false,preserved,false);}
+ function sourceMeshes(p){return p.isMesh?[p]:p.children.filter(o=>o.isMesh);}
+ function take(g,ranges){const index=g.index?.array;if(!index)throw Error('R06 expects indexed baseline');const out=new T.BufferGeometry(),old=[],ix=[],map=new Map();for(const [a,b] of ranges){if(a<0||b*3>index.length||a>=b)throw Error('R06 face range');for(let i=a*3;i<b*3;i++){const k=index[i];if(!map.has(k)){map.set(k,old.length);old.push(k);}ix.push(map.get(k));}}for(const [key,attr] of Object.entries(g.attributes)){const values=new Float32Array(old.length*attr.itemSize);for(let i=0;i<old.length;i++)for(let j=0;j<attr.itemSize;j++)values[i*attr.itemSize+j]=attr.array[old[i]*attr.itemSize+j];out.setAttribute(key,new T.BufferAttribute(values,attr.itemSize,attr.normalized));}out.setIndex(ix);out.computeBoundingBox();return out;}
+ // Recover ordered cross sections from original face strips, not a hand-drawn route.
+ function hollow(g,n,startCap,endCap,ratio,label){
+  const pos=g.attributes.position,nor=g.attributes.normal,ix=g.index.array,F=ix.length/3,side=F-startCap-endCap;
+  if(side<=0||side%(2*n))throw Error('R06 tube strip count '+label);
+  const key=i=>[pos.getX(i),pos.getY(i),pos.getZ(i)].map(v=>Math.round(v*1e7)).join(',');
+  const vec=i=>new T.Vector3(pos.getX(i),pos.getY(i),pos.getZ(i));
+  const strips=[],vertices=new Map();
+  for(let a=startCap;a<F-endCap;a+=2*n){const set=new Set();for(let j=a*3;j<(a+2*n)*3;j++){const i=ix[j],k=key(i);set.add(k);vertices.set(k,vec(i));}if(set.size!==2*n)throw Error('R06 tube strip topology '+label+' '+set.size);strips.push(set);}
+  if(strips.length<2)throw Error('R06 tube needs >1 strip');
+  const intersect=(a,b)=>new Set([...a].filter(k=>b.has(k))),subtract=(a,b)=>new Set([...a].filter(k=>!b.has(k)));
+  const rings=[subtract(strips[0],strips[1]),...strips.slice(1).map((s,i)=>intersect(strips[i],s)),subtract(strips.at(-1),strips.at(-2))];
+  const inner=new Map(),centers=[];let minWall=Infinity,maxWall=0;
+  for(const ring of rings){if(ring.size!==n)throw Error('R06 tube cross section '+label);const c=new T.Vector3();for(const k of ring)c.add(vertices.get(k));c.multiplyScalar(1/n);centers.push(c.toArray());for(const k of ring){if(inner.has(k))throw Error('R06 duplicated ring '+label);const v=vertices.get(k),w=v.distanceTo(c)*(1-ratio);minWall=Math.min(w,minWall);maxWall=Math.max(w,maxWall);inner.set(k,c.clone().lerp(v,ratio));}}
+  const points=[],normals=[],edges=new Map();
+  function put(v,n){points.push(v.x,v.y,v.z);normals.push(n.x,n.y,n.z);}
+  function normal(i){return new T.Vector3(nor.getX(i),nor.getY(i),nor.getZ(i));}
+  for(let f=startCap;f<F-endCap;f++){const a=[ix[3*f],ix[3*f+1],ix[3*f+2]];for(const i of a)put(vec(i),normal(i));for(const i of [...a].reverse())put(inner.get(key(i)),normal(i).negate());for(let j=0;j<3;j++){const x=key(a[j]),y=key(a[(j+1)%3]),k=[x,y].sort().join('|'),e=edges.get(k);if(e)e.count++;else edges.set(k,{x,y,count:1});}}
+  const boundary=[...edges.values()].filter(e=>e.count===1);if(boundary.length!==2*n||[...edges.values()].some(e=>e.count>2))throw Error('R06 non-manifold source '+label);
+  for(const {x,y} of boundary){const a=vertices.get(x),b=vertices.get(y),c=inner.get(y),d=inner.get(x);for(const vs of [[b,a,d],[b,d,c]]){const normal=vs[1].clone().sub(vs[0]).cross(vs[2].clone().sub(vs[0])).normalize();for(const v of vs)put(v,normal);}}
+  const out=new T.BufferGeometry();out.setAttribute('position',new T.Float32BufferAttribute(points,3));out.setAttribute('normal',new T.Float32BufferAttribute(normals,3));out.computeBoundingBox();out.computeBoundingSphere();
+  metrics.push({id:label,sourceFaces:F,outerFaces:side,resultFaces:points.length/9,sections:rings.length,openEnds:2,wallMm:[minWall*1000,maxWall*1000],centers,outerSurfacePreserved:true});return out;
+ }
+ // Each recipe covers the complete primitive. Reject any overlaps or missing triangles.
+ function split(id,defs){let p=node(id);if(p.isMesh){const old=p,parent=old.parent,g=new T.Group();g.name=id;g.position.copy(old.position);g.quaternion.copy(old.quaternion);g.scale.copy(old.scale);g.userData={...old.userData};parent.add(g);old.position.set(0,0,0);old.quaternion.identity();old.scale.set(1,1,1);old.name=id+'-source-primitive';g.add(old);g.updateMatrixWorld(true);p=g;}const orig=sourceMeshes(p),cover=orig.map(m=>new Uint8Array(m.geometry.index.count/3));
+  for(const def of defs){const [suffix,label,desc,segments,opts={}]=def;const dest=group(p,suffix,label,desc);by.get(dest.name).cover=Boolean(opts.cover);if(opts.tube)by.get(dest.name).evidence=estimate+' Permukaan luar mengikuti mesh sumber.';
+   for(const [j,ranges] of segments){const m=orig[j];if(!m)throw Error('R06 primitive missing '+id);for(const [a,b] of ranges){if(b>cover[j].length)throw Error('R06 range overflow '+id);for(let f=a;f<b;f++)if(cover[j][f]++)throw Error('R06 duplicate face '+id);}let g=take(m.geometry,ranges);if(opts.tube){g=hollow(g,...opts.tube,dest.name);}m.updateWorldMatrix(true,false);dest.updateWorldMatrix(true,false);g.applyMatrix4(dest.matrixWorld.clone().invert().multiply(m.matrixWorld));const obj=new T.Mesh(g,m.material);dest.add(obj);}
+  }
+  if(cover.some(c=>c.some(n=>n!==1)))throw Error('R06 incomplete source coverage '+id);for(const o of orig)p.remove(o);
+ }
+ const d=(suffix,label,segments,desc='Permukaan model sumber dipisahkan tanpa menambah klaim jumlah OEM.',opts={})=>[suffix,label,desc,segments,opts];
+ const all=(p,n)=>[p,[[0,n]]];const seg=(p,a,b)=>[p,[[a,b]]];const tube=(suffix,label,j,a,b,n,cap1,cap2,ratio=.74)=>d(suffix,label,[seg(j,a,b)],'Tabung berdinding dan berongga; tebal dinding estimasi, permukaan luar dipertahankan.',{tube:[n,cap1,cap2,ratio]});
+ if(data.id==='tanabe-h74'){
+  split('TH74-AIR-OUT',[
+   tube('PIPE','Pipa keluaran udara berongga',0,0,572,24,0,44,.80),
+   d('FLANGE-A','Flens sisi pendingin',[seg(1,0,320),seg(2,0,384),seg(3,0,288)]),d('FLANGE-B','Flens batas JIS 30K-40A',[seg(1,320,640),seg(2,384,768),seg(3,288,576)]),d('CHECK-BODY','Badan check valve',[seg(1,640,928)],'Badan check valve sumber. Internal masih belum direkonstruksi.')]);
+  split('TH74-WATER-OUT',[tube('PIPE','Pipa air pendingin berongga',0,0,572,24,0,44,.78),d('FLANGE','Flens JIS 5K-25A',[seg(0,572,892),all(1,256),all(2,192)]),d('CHECKER','Badan water checker',[all(3,288)])]);
+  split('TH74-DRAIN',[tube('INLET','Pipa kondensat berongga',0,0,284,12,0,20,.70),d('TRAP','Badan drain trap',[seg(1,0,540)],'Rongga dan mekanisme trap belum diketahui.'),tube('OUTLET','Pipa keluar drain berongga',1,540,824,12,0,20,.70)]);
+  split('TH74-SAFETIES',[d('LP','Katup pengaman tingkat I',[seg(0,0,456),seg(1,0,48)]),d('HP','Katup pengaman tingkat II',[seg(0,456,912),seg(1,48,96)])]);
+  const inst=[d('PANEL','Panel, kanopi dan penyangga',[all(0,180),seg(1,0,240),seg(2,0,48)])];
+  for(let i=0;i<4;i++){const off=240+i*352;inst.push(d('GAUGE-'+i,['Manometer tingkat I','Manometer tingkat II','Manometer oli','Manometer air'][i],[seg(1,240+i*128,368+i*128),seg(2,48+i*48,96+i*48),seg(2,off,off+352),seg(3,i*176,(i+1)*176),seg(4,i*256,(i+1)*256),seg(5,i*20,(i+1)*20)],'Fungsi instrumen dari G2-8673; urutan, skala dan jarum masih ilustratif.'));inst.push(tube('IMPULSE-'+i,'Pipa impuls '+(i+1)+' berongga',6,i*268,(i+1)*268,8,0,12,.65));}
+  split('TH74-INSTRUMENTS',inst);
+ }else if(data.id==='alfa-laval-mab206s'){
+  for(const [id,F,n] of [['pump_suction',240,20],['pump_pressure',200,20]]){const name=id==='pump_suction'?'isap 201.1':'tekan 201.2';split(id,[tube('PIPE','Pipa '+name+' berongga',0,0,F,n,n,n,.72),d('FLANGE','Flens dan pengikat',[all(1,480),seg(2,0,480)]),d('UNION','Rakor sambungan',[seg(2,480,768)])]);}
+  split('fed201',[tube('PIPE','Pipa umpan 201.3 berongga',0,0,320,16,16,16,.70),d('UNION','Rakor 201.3',[seg(0,320,464)])]);
+  split('seal206',[tube('PIPE','Pipa air perapat 206 berongga',0,0,196,14,14,14,.70),d('UNION','Rakor 206',[all(1,144)]),d('STEM','Batang needle valve',[all(2,48)]),d('HANDLE','Handwheel valve',[all(3,464)])]);
+  split('oil220',[tube('PIPE','Pipa minyak bersih 220 berongga',0,0,252,18,18,18,.69),d('UNION','Rakor keluaran 220',[seg(0,252,396)]),d('TAPPING','Tapping manometer',[seg(0,396,444)]),d('GAUGE','Manometer minyak bersih',[seg(0,444,732),all(1,288),all(2,260),all(3,36)])]);
+  split('water221',[tube('INLET','Saluran masuk kaca intip berongga',0,0,108,18,18,18,.72),d('BODY','Rumah kaca intip',[all(1,520)],'Rongga internal belum direkonstruksi.',{cover:true}),d('RIM','Bingkai kaca intip',[seg(2,0,432)]),d('GLASS','Kaca intip',[all(3,288)],'Jendela visual sumber.'),tube('OUTLET','Pipa air keluar berongga',4,0,128,16,16,16,.70),d('UNION','Rakor keluaran air',[seg(2,432,672)])]);
+ }else if(data.id==='shinko-gj-sim'){
+  for(const [id,n,cap] of [['GJ_PIPES__R05-SUCTION-0',16,28],['GJ_PIPES__R05-DISCHARGE-0',16,28]]){const o=node(id);o.geometry=hollow(o.geometry,n,0,cap,.65,id);const p=by.get(id);p.label+=' berongga';p.description='Tubing tekanan berongga; tebal dinding estimasi. Bukan jalur aliran kontinu.';p.evidence=estimate+' Permukaan luar asli dipertahankan.';}
+  split('GJ_FLUSH',[tube('PIPE','Tubing air perapat berongga',0,0,212,12,0,20,.65),d('BOSS','Boss tapping',[all(1,96)]),d('UNION-A','Rakor sisi tekan',[seg(2,0,24)]),d('UNION-B','Rakor sisi lantern bush',[seg(2,24,48)])]);
+  split('GJ_VENT_DRAIN',[d('VENT','Sumbat vent',[seg(0,0,72)]),d('DRAIN','Sumbat drain',[seg(0,72,96)])]);
+  for(const id of ['GJ_GAUGE_1','GJ_GAUGE_2'])split(id,[d('CASE','Badan manometer',[all(0,864)],'Badan manometer sumber.',{cover:true}),d('RIM','Cincin muka',[all(1,576)]),d('DIAL','Pelat skala dan tanda',[all(2,288),seg(3,0,740)],'Skala ilustratif.'),d('POINTER','Jarum dan pusat jarum',[seg(3,740,832)],'Jarum statis; bukan pengukuran tekanan.'),d('CONNECTION','Sambungan tekanan',[all(4,88)])]);
+ }
+ // Retain the audited R05 motor envelope; add a physical removable terminal lid and hollow box where the source had a solid box.
+ const motorId=data.id==='tanabe-h74'?'TH74-MOTOR':data.id==='alfa-laval-mab206s'?'motor_stator':null;
+ if(motorId){const m=node(motorId),orig=sourceMeshes(m); // R05 keeps original primitive 0 after removing the closed shell
+  const term=group(m,'TERMINAL','Rakitan kotak terminal','Kotak, tutup, isolator dan stud ilustratif, mengikuti batas luar sumber.');
+  const graphite=orig[0].material;const src=orig[0];const g=src.geometry;const tan=data.id==='tanabe-h74';
+  const remove=tan?[0,60]:[360,880];const F=g.index.count/3;
+  if(remove[1]>F)throw Error('R06 motor terminal contract');const remainder=[];if(remove[0])remainder.push([0,remove[0]]);if(remove[1]<F)remainder.push([remove[1],F]);
+  const original=take(g,[remove]);original.applyMatrix4(src.matrixWorld);original.computeBoundingBox();const bb=original.boundingBox;const v=bb.getSize(new T.Vector3()),c=bb.getCenter(new T.Vector3());if(v.x<.1||v.y<.04||v.y>.09||v.z<.09)throw Error('R06 terminal bounds mismatch');if(remainder.length)src.geometry=take(g,remainder);else m.remove(src);
+  const wall=Math.min(.004,v.y*.10),lid=tan?Math.max(0,bb.max.y-.7225):wall*1.4;
+  function box(suffix,label,x,y,z,w,h,dep,material,cover=false){const geo=new T.BoxGeometry(w,h,dep);geo.translate(x,y,z);const owner=(suffix==='BASE'||suffix.startsWith('SIDE-'))?body:term;owner.updateWorldMatrix(true,false);geo.applyMatrix4(owner.matrixWorld.clone().invert());const mesh=new T.Mesh(geo,material);owner.add(mesh);if(owner===term)register(mesh,term,term.name+'-'+suffix,label,estimate,cover,estimate);}
+  const y=bb.min.y+(v.y-lid)/2;
+  const body=group(term,'BODY','Rumah terminal berongga','Badan integral; dinding tidak dihitung sebagai suku cadang tersendiri.');by.get(body.name).evidence=estimate;by.get(body.name).cover=true;
+  box('BASE','Dasar terminal',c.x,bb.min.y+wall/2,c.z,v.x,wall,v.z,graphite,true);
+  box('SIDE-A','Dinding terminal A',c.x,y,bb.min.z+wall/2,v.x,v.y-lid,wall,graphite,true);
+  box('SIDE-B','Dinding terminal B',c.x,y,bb.max.z-wall/2,v.x,v.y-lid,wall,graphite,true);
+  box('SIDE-C','Dinding terminal C',bb.min.x+wall/2,y,c.z,wall,v.y-lid,v.z-2*wall,graphite,true);
+  box('SIDE-D','Dinding terminal D',bb.max.x-wall/2,y,c.z,wall,v.y-lid,v.z-2*wall,graphite,true);
+  if(tan){const cover=orig[1],cg=take(cover.geometry,[[1036,1096]]);cover.updateWorldMatrix(true,false);term.updateWorldMatrix(true,false);cg.applyMatrix4(term.matrixWorld.clone().invert().multiply(cover.matrixWorld));const o=new T.Mesh(cg,cover.material);term.add(o);register(o,term,term.name+'-LID','Tutup terminal','Tutup asli R04 dipisah.',true);cover.geometry=take(cover.geometry,[[0,1036],[1096,4408]]);}else box('LID','Tutup terminal',c.x,bb.max.y-lid/2,c.z,v.x,lid,v.z,graphite,true);
+  const ins=new T.MeshStandardMaterial({color:0x302923,roughness:.78,metalness:0}),cu=new T.MeshStandardMaterial({color:0xb07442,roughness:.45,metalness:.7}),steel=new T.MeshStandardMaterial({color:0x919ca3,roughness:.42,metalness:.75});
+  box('BOARD','Isolator terminal',c.x,bb.min.y+wall*2,c.z,v.x*.75,wall*2,v.z*.7,ins);
+  for(let i=0;i<6;i++){const x=c.x+(i%3-1)*v.x*.24,z=c.z+(i<3?-1:1)*v.z*.20;for(const [key,r,h,yy,mat,n] of [['STUD',wall*.80,wall*3,bb.min.y+wall*4,cu,16],['NUT',wall*1.25,wall,bb.min.y+wall*5,steel,6]]){const geo=new T.CylinderGeometry(r,r,h,n);geo.translate(x,yy,z);term.updateWorldMatrix(true,false);geo.applyMatrix4(term.matrixWorld.clone().invert());const mesh=new T.Mesh(geo,mat);term.add(mesh);register(mesh,term,term.name+'-'+key+'-'+i,(key==='STUD'?'Stud terminal ':'Mur terminal ')+(i+1),estimate,false,estimate);}}
+ }
+ r05.newIds.push(...ids);data.catalog.notes.push('R06: pemisahan pipa/instrumen dari mesh sumber dan rekonstruksi lumen. Lumen/terminal estimasi; belum validasi kontinuitas semua port.');root.updateMatrixWorld(true);return {ids,metrics};
+}
+
+(async function boot(){
+  const $=id=>document.getElementById(id);
+  const data=JSON.parse($('payload').textContent), db=data.catalog, parts=db.parts;
+  const T=THREE,stage=$('stage'), sim=$('simroot'), scene=new T.Scene();
+  let canvas=stage.querySelector('canvas'), renderer;
+  try{
+    const opts={alpha:true,antialias:true};
+    const context=canvas.getContext('webgl2',opts)||canvas.getContext('webgl',opts);
+    if(!context)throw Error('WebGL');
+    renderer=new T.WebGLRenderer({canvas,context,...opts});
+    renderer.outputEncoding=T.sRGBEncoding;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.76;
+    const env=new T.PMREMGenerator(renderer);scene.environment=env.fromScene(new T.RoomEnvironment(),.045).texture;env.dispose();
+  }catch(err){
+    const fresh=canvas.cloneNode(false);canvas.replaceWith(fresh);canvas=fresh;
+    renderer=new ValveSoftwareRenderer({canvas});
+  }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.65));renderer.setClearColor(0,0);
+  scene.add(new T.HemisphereLight(0xfff9ee,0x74848c,.60));
+  for(const [color,n,position] of [[0xfff2df,1.35,[3,5,4]],[0xcbe6ff,.65,[-4,2,-4]]]){
+    const light=new T.DirectionalLight(color,n);light.position.set(...position);scene.add(light);
+  }
+  const camera=new T.PerspectiveCamera(36,1,.001,120),controls=new T.OrbitControls(camera,canvas);
+  controls.screenSpacePanning=true;
+  const bytes=fflate.gunzipSync(Uint8Array.from(atob(data.glb),c=>c.charCodeAt(0)));
+  // Embedded PNGs use the image element loader so the private iframe needs only img-src blob:.
+  const loader=new T.GLTFLoader();
+  loader.register(parser=>{parser.textureLoader=new T.TextureLoader(parser.options.manager);return {name:'OrangMesin_embedded_images'};});
+  const model=await new Promise((ok,no)=>loader.parse(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'',ok,no));
+  const root=model.scene;scene.add(root);root.updateMatrixWorld(true);const r05=installR05Model(T,root,data,model);const r06=installR06Details(T,root,data,r05);
+  const bounds=new T.Box3().setFromObject(root),center=bounds.getCenter(new T.Vector3()),dims=bounds.getSize(new T.Vector3());
+  const size=Math.max(dims.x,dims.y,dims.z),cameraDir=new T.Vector3(...data.camera).normalize();
+  const objects=new Map(),catalog=new Map(parts.map(p=>[p.node,p])),owners=new Map(),meshes=[],moved=[];
+  root.traverse(o=>{const id=model.parser.associations.get(o)?.nodes;
+    if(id!==undefined)objects.set(model.parser.json.nodes[id].name,o);objects.set(o.name,o);});
+  for(const p of parts){const o=objects.get(p.node);if(o)owners.set(o,p);}
+  root.traverse(o=>{
+    if(!o.isMesh)return;
+    let parent=o,ancestry=[];
+    while(parent){if(owners.has(parent))ancestry.push(owners.get(parent));parent=parent.parent;}
+    const p=ancestry[0];if(p?.logicalParent){const lp=catalog.get(p.logicalParent);if(lp&&!ancestry.includes(lp))ancestry.push(lp);}o.userData.partEntry=p||true;
+    const mats=(Array.isArray(o.material)?o.material:[o.material]).map(source=>{const m=source.clone();if(m.isMeshStandardMaterial){m.envMapIntensity=m.metalness>.5?.85:.55;if(m.roughness>=.98)m.roughness=m.metalness>.5?.44:.72;}return m;});
+    o.material=mats.length===1?mats[0]:mats;
+    meshes.push({o,p,ancestry,mats,orig:mats.map(m=>({e:m.emissive?.clone(),c:m.color?.clone(),op:m.opacity,tr:m.transparent,z:m.depthWrite,side:m.side}))});
+  });
+  const mixer=new T.AnimationMixer(root);model.animations.forEach(c=>mixer.clipAction(c).play());
+  let dirty=true,last=0,initial=true,mode='',selected=null,solo=null,group=null,unmap=null;
+  let playing=false,started=false,t=0,speed=1,xray=false,xrayTouched=false,spread=0,rememberSpread=.5,highlight='';
+  let tourActive=false,tourSaved=null,tourHighlights=new Set(),tourFault=null,tourStep=null,tourFinished=false;
+  let panelCamera=null,lastPhase='',lastSecond=-1,activeKey='',hudRoutes=[];
+  const R11_TERMS={"alfa-laval-mab206s":{"sludge_basket":["Sludge basket","Menampung sludge hasil pemisahan di dalam bowl purifier. Cleaning bowl dilakukan setelah putaran berhenti total dan tenaga diisolasi."],"disc_stack":["Disc stack","Susunan bowl disc yang memperpendek jarak pemisahan minyak, air, dan sludge saat bowl berputar."],"bowl_body":["Bowl body","Badan bowl menampung rakitan disc dan sludge. Pada tipe MAB ini, sludge dibersihkan secara manual."],"bowl_hood":["Bowl hood","Tutup bowl ikut berputar bersama bowl body. Berbeda dengan collecting cover yang diam."],"distributor":["Distributor","Mendistribusikan feed oil dari inlet menuju celah antar-disc di dalam bowl."],"gravity_disc":["Gravity disc","Membantu menentukan posisi batas minyak dan air dalam bowl. Pemilihannya mengikuti manual dan kondisi feed oil."],"paring":["Oil paring disc","Mengalirkan clean oil keluar dari bowl menggunakan energi cairan yang berputar. Paring disc sendiri tidak ikut berputar."],"top_disc":["Top disc","Memisahkan jalur fase berat dari jalur clean oil pada bagian atas disc stack."],"level_ring":["Level ring","Membantu menentukan level cairan pada ruang paring disc sesuai konfigurasi purifier."],"spindle":["Bowl spindle","Meneruskan putaran penggerak ke bowl pada sumbu vertikal."],"large_lockring":["Large lock ring","Mengikat bowl hood dengan bowl body dan menjaga rakitan disc stack tetap rapat."],"small_lockring":["Small lock ring","Menahan gravity disc pada bagian leher bowl hood."],"collecting_cover":["Collecting cover","Penutup stasioner yang mengelilingi bagian atas bowl dan sambungan inlet-outlet."],"gear_pump":["Feed pump","Pompa roda gigi yang mengalirkan feed oil pada unit MAB dengan pompa terpasang."],"pump_suction":["Feed pump suction · 201.1","Jalur masuk minyak menuju feed pump."],"pump_pressure":["Feed pump discharge · 201.2","Jalur tekan feed pump menuju sistem pemanasan sesuai instalasi kapal."],"fed201":["Feed oil inlet · 201.3","Sambungan masuk feed oil ke purifier setelah pemanasan eksternal, bila dipasang."],"seal206":["Sealing water inlet · 206","Sambungan air untuk pembentukan water seal sebelum proses pemurnian pada konfigurasi purifier."],"oil220":["Clean oil outlet · 220","Jalur keluar clean oil menuju sistem minyak kapal sesuai konfigurasi instalasi."],"water221":["Water outlet · 221","Jalur keluaran fase air. Pantau apakah minyak ikut keluar saat purifier beroperasi."],"oil_level_glass":["L.O. sight glass","Gelas duga untuk melihat level lube oil pada rumah transmisi."],"friction_drum":["Friction clutch drum","Bagian kopling gesek yang meneruskan putaran motor selama akselerasi bowl."],"wheel":["Worm wheel","Bagian transmisi worm gear yang meneruskan putaran ke bowl spindle."],"revolution_counter":["Revolution counter","Indikator putaran mekanis. Pastikan bowl benar-benar berhenti sebelum pekerjaan pembongkaran."]},"shinko-gj-sim":{"GJ_CASING_01":["Volute casing","Menampung aliran dari impeller dan mengarahkan air menuju discharge. Sebagian energi kecepatan berubah menjadi tekanan."],"GJ_SUCT":["Suction flange","Sambungan pipa hisap menuju mata impeller."],"GJ_DISCH":["Discharge flange","Sambungan pipa tekan yang mengalirkan air keluar dari pompa."],"GJ_IMPELLER_16":["Impeller","Sudu impeller memberi energi pada air saat poros berputar, mendorong aliran menuju volute."],"GJ_SHAFT_18":["Pump shaft","Meneruskan torsi dari coupling ke impeller."],"GJ_SLEEVE_22":["Shaft sleeve","Melindungi permukaan shaft pada area gland packing dari keausan."],"GJ_COVER_02":["Casing cover / stuffing box","Menutup rumah pompa dan menyediakan ruang untuk gland packing di sekeliling shaft."],"GJ_PACK_1":["Gland packing 1","Ring packing membatasi kebocoran sepanjang shaft sleeve. Ini bukan mechanical seal."],"GJ_PACK_2":["Gland packing 2","Ring packing membatasi kebocoran sepanjang shaft sleeve. Ini bukan mechanical seal."],"GJ_PACK_3":["Gland packing 3","Ring packing membatasi kebocoran sepanjang shaft sleeve. Ini bukan mechanical seal."],"GJ_PACK_4":["Gland packing 4","Ring packing membatasi kebocoran sepanjang shaft sleeve. Ini bukan mechanical seal."],"GJ_GLAND_47":["Gland follower","Menekan gland packing di stuffing box. Pengaturan mengikuti manual pompa dan kondisi operasi."],"GJ_LANTERN_46":["Lantern bush","Mendistribusikan sealing water ke area packing melalui alur dan lubang radial."],"GJ_RING_A":["Mouth ring depan","Membatasi kebocoran balik internal di sekitar impeller eye."],"GJ_RING_B":["Mouth ring belakang","Membatasi aliran balik internal pada sisi belakang impeller."],"GJ_HOUSING_07":["Bearing housing","Menopang bearing agar shaft tetap pada posisi dan alignment yang sesuai."],"GJ_COUP_49":["Coupling hub · pump side","Menerima torsi dari coupling motor dan meneruskannya ke pump shaft."],"GJ_COUP_50":["Coupling hub · motor side","Meneruskan torsi dari motor menuju coupling sisi pompa."],"GJ_GUARD":["Coupling guard","Pelindung bagian coupling yang berputar. Harus terpasang saat operasi."],"GJ_GAUGE_1":["Suction pressure gauge","Menunjukkan tekanan sisi hisap. Nilai aktual dibaca dari gauge kapal."],"GJ_GAUGE_2":["Discharge pressure gauge","Menunjukkan tekanan sisi tekan. Nilai aktual dibaca dari gauge kapal."],"GJ_FLUSH":["Sealing water line","Menyalurkan air perapat menuju lantern bush sesuai susunan perpipaan pompa."],"GJ_VENT_DRAIN":["Vent & drain plug","Sambungan vent untuk udara terjebak dan drain untuk pengurasan sesuai prosedur kapal."]},"tanabe-h74":{"TH74-CRANK":["Crankshaft","Mengubah putaran penggerak menjadi gerak piston melalui connecting rod."],"TH74-ROD":["Connecting rod","Menghubungkan crankshaft dan piston untuk meneruskan gaya serta gerak bolak-balik."],"TH74-PISTON":["Stepped piston","Piston bertingkat membentuk ruang LP dan HP pada kompresor dua tingkat H-74."],"TH74-RING-LP":["LP piston rings","Ring pada tahap low pressure membantu membatasi kebocoran udara melewati piston."],"TH74-RING-HP":["HP piston rings","Ring pada tahap high pressure membantu mempertahankan kompresi."],"TH74-SCRAPER":["Oil scraper rings","Membantu mengontrol oli pada dinding silinder."],"TH74-CASE":["Crankcase","Rumah crankshaft dan area pelumasan kompresor."],"TH74-BLOCK":["Cylinder block & water jacket","Menopang silinder dan jalur cooling water untuk membuang panas kompresi."],"TH74-HEAD":["Cylinder head","Menutup ruang silinder dan menempatkan rakitan katup LP."],"TH74-LP-VALVE":["LP combined valve","Mengatur aliran suction dan discharge pada tingkat low pressure."],"TH74-CARTRIDGE-LP":["HP suction valve","Memasukkan udara dari jalur antar-tingkat menuju ruang HP."],"TH74-CARTRIDGE-HP":["HP discharge valve","Mengalirkan udara terkompresi dari ruang HP menuju jalur discharge."],"TH74-COOL-LP":["Intercooler","Mendinginkan udara setelah kompresi LP sebelum masuk tahap HP."],"TH74-COOL-HP":["Aftercooler","Mendinginkan udara setelah kompresi HP sebelum menuju sistem starting air."],"TH74-FILTER":["Suction air filter","Menyaring udara masuk sebelum kompresi tingkat pertama."],"TH74-SEPARATOR":["Moisture separator","Memisahkan kondensat dari udara yang didinginkan pada jalur antar-tingkat."],"TH74-AIR-OUT":["Air discharge & check valve","Jalur udara tekan keluar; check valve membantu mencegah aliran balik."],"TH74-WATER-PUMP":["Cooling water pump","Mensirkulasikan cooling water untuk membawa panas keluar dari kompresor."],"TH74-DRAIN":["Condensate drain","Jalur pembuangan kondensat sesuai sistem drain dan prosedur kapal."],"TH74-SAFETIES":["Safety valves","Melindungi masing-masing tingkat dari tekanan berlebih. Set pressure harus mengacu pada manual dan sertifikat unit."],"TH74-OIL":["L.O. pump & sight glass","Rakitan sirkulasi oli pelumas, saringan, dan indikasi level oli."],"TH74-UNLOADER":["Unloader","Membantu kondisi start tanpa beban sesuai rangkaian kontrol kompresor."],"TH74-OIL-SWITCH":["L.O. pressure switch","Mendeteksi kondisi tekanan pelumasan untuk rangkaian kontrol atau proteksi sesuai konfigurasi unit."],"TH74-THERMO-SWITCH":["Air temperature switch","Mendeteksi kondisi temperatur udara sesuai rangkaian proteksi kompresor."]}};
+  // Display copy is separate from the pinned OEM evidence/catalogue.
+  let r11Hit=null,r11Occlusion=null; const r11Ray=new T.Raycaster();
+  function r11Copy(p){
+    if(!p)return null;const instrument=r12GaugeCopy(p);if(instrument)return instrument;
+    const text=R11_TERMS[data.id]?.[p.node];
+    if(text)return {title:text[0],description:text[1],status:'Penjelasan edukatif · cek manual unit'};
+    const desc=String(p.description||'Fungsi belum terdata.').replace(/\s+/g,' ').trim();
+    // Do not rewrite unreviewed component identity or silently invent missing details.
+    const short=desc.length<=240?desc:desc.slice(0,237).replace(/\s+\S*$/,'')+'…';
+    return {title:p.label,description:short,status:'Keterangan model · terminologi belum diaudit'};
+  }
+  function r11Name(p){return r11Copy(p)?.title||'';}
+  function r11Sync(){
+    const card=$('om-part-caption');
+    const show=!!selected&&!tourActive&&$('shop').hidden;
+    card.hidden=!show;sim.classList.toggle('om-label-open',show);
+    if(!show){$('om-part-leader').setAttribute('hidden','');return;}
+    const c=r11Copy(selected);$('om-label-name').textContent=c.title;$('om-label-desc').textContent=c.description;$('om-label-status').textContent=c.status;
+    if(!r11Hit||r11Hit.id!==selected.node){
+      const obj=objects.get(selected.node);root.updateMatrixWorld(true);
+      const b=new T.Box3();for(const e of meshes){if(!e.ancestry.includes(selected))continue;if(!e.o.geometry.boundingBox)e.o.geometry.computeBoundingBox();b.union(e.o.geometry.boundingBox.clone().applyMatrix4(e.o.matrixWorld));}
+      r11Hit=obj&&!b.isEmpty()?{id:selected.node,obj,point:b.getCenter(new T.Vector3()).applyMatrix4(obj.matrixWorld.clone().invert())}:null;
+    }
+    r11Occlusion=null;dirty=true;
+  }
+  function r11Leader(){
+    const svg=$('om-part-leader');if($('om-part-caption').hidden||!r11Hit||!selected||r11Hit.id!==selected.node){svg.setAttribute('hidden','');return;}
+    const pt=r11Hit.point.clone().applyMatrix4(r11Hit.obj.matrixWorld);const plane=r11Hit.obj.userData.r05Clip;
+    if(plane&&plane.distanceToPoint(pt)<0){svg.setAttribute('hidden','');return;}
+    // Only point to a part when the projected anchor is not hidden behind an opaque part.
+    // Cache the ray test during motion; selection changes invalidate it.
+    const now=performance.now(),key=selected.node+'|'+xray+'|'+cutState.enabled;
+    if(!r11Occlusion||r11Occlusion.key!==key||now-r11Occlusion.when>200){
+      const direction=pt.clone().sub(camera.position),distance=direction.length();
+      r11Ray.set(camera.position,direction.normalize());r11Ray.far=distance;
+      const targets=meshes.filter(e=>e.o.userData.inspectVisible!==false&&e.mats.some(m=>m.visible!==false&&m.opacity>=.85));
+      const hits=r11Ray.intersectObjects(targets.map(e=>e.o),false).filter(hit=>!hit.object.userData.r05Clip||hit.object.userData.r05Clip.distanceToPoint(hit.point)>=0);
+      const first=hits[0],entry=first?targets.find(e=>e.o===first.object):null;
+      r11Occlusion={key,when:now,blocked:!!entry&&!entry.ancestry.includes(selected)};
+    }
+    const msg=r11Copy(selected).status+(r11Occlusion.blocked?' · di balik penutup, gunakan X-ray':'');if($('om-label-status').textContent!==msg)$('om-label-status').textContent=msg;
+    if(r11Occlusion.blocked){svg.setAttribute('hidden','');return;}
+    const v=pt.project(camera),w=stage.clientWidth,h=stage.clientHeight;
+    if(![v.x,v.y,v.z].every(Number.isFinite)||v.z < -1||v.z>1||Math.abs(v.x)>1||Math.abs(v.y)>1){svg.setAttribute('hidden','');return;}
+    const x=(v.x+1)*w/2,y=(1-v.y)*h/2;const a=stage.getBoundingClientRect(),b=$('om-part-caption').getBoundingClientRect();const mobile=b.top>=a.bottom-1;
+    const end=mobile?[Math.max(10,Math.min(w-10,b.left+b.width/2-a.left)),h]:[w,Math.max(10,Math.min(h-10,b.top+b.height/2-a.top))];
+    svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.querySelector('polyline').setAttribute('points',`${x},${y} ${mobile?x:end[0]-14},${mobile?end[1]-14:end[1]} ${end[0]},${end[1]}`);
+    const dot=svg.querySelector('circle');dot.setAttribute('cx',String(x));dot.setAttribute('cy',String(y));svg.removeAttribute('hidden');
+  }
+  function r11Init(){
+    $('om-label-close').onclick=()=>{r11Hit=null;choose(null);};
+    $('om-label-more').onclick=()=>{if(selected){panel('parts');list();}};
+    // Use actual metadata and state for tests, not simulated QA agent execution.
+    window.__omR11={probe:()=>({part:selected?.node||null,mode,solo:solo?.node||null,label:!$('om-part-caption').hidden,shop:!$('shop').hidden,title:$('om-label-name').textContent,description:$('om-label-desc').textContent,reviewed:Object.keys(R11_TERMS[data.id]||{}).length,renderer:renderer.isSoftware?'CPU':'WebGL'}),project:()=>{root.updateMatrixWorld(true);camera.updateMatrixWorld();return meshes.filter(e=>e.p&&e.o.userData.inspectVisible&&!isInspectionOccluder(e.p)).slice(0,35).map(e=>{if(!e.o.geometry.boundingBox)e.o.geometry.computeBoundingBox();const v=e.o.geometry.boundingBox.getCenter(new T.Vector3()).applyMatrix4(e.o.matrixWorld).project(camera);return {id:e.p.node,x:(v.x+1)*stage.clientWidth/2,y:(1-v.y)*stage.clientHeight/2,z:v.z};});}};
+  }
+
+  const operation=R04Cycle.plans[data.id];
+  const routes=data.system.routes,sty=data.style;
+  const motion=window.R04Motion?.create({THREE:T,root,scene,camera,stage,product:data.id,objects});
+  const flows=routes.map(route=>OrangMesinR04Flow.create({THREE:T,scene,camera,renderer,route,size,style:sty}));
+  
+  const parents=new Map(),children=new Map(parts.map(p=>[p,[]]));
+  for(const p of parts){let o=objects.get(p.node)?.parent;while(o&&!owners.has(o))o=o.parent;const a=p.logicalParent?catalog.get(p.logicalParent):o?owners.get(o):null;parents.set(p,a);if(a)children.get(a).push(p);}
+  const roots=parts.filter(p=>!parents.get(p));
+  function navigatePart(p){closeAssembly();resetOffsets();spread=0;$('search').value='';r11Hit=null;panel('');choose(p);}
+  function treeDetail(p,el){if(!p)return;
+    const nav=element('nav','','r05-crumb'),anc=[];for(let a=parents.get(p);a;a=parents.get(a))anc.unshift(a);
+    for(const [label,part] of [['Mesin',null],...anc.map(a=>[a.label,a])]){const b=element('button',label);b.type='button';b.onclick=()=>navigatePart(part);nav.append(b);}nav.append(element('span',p.label));el.prepend(nav);
+    el.append(element('p','ID: '+p.node+' · Posisi: '+(p.catalogPosition??'belum terisi')+' · PN: '+(p.partNumber??'belum terisi')+' · Qty: '+(p.modelQuantity??p.quantity??'belum terisi'),'r05-meta'));
+    const kids=children.get(p);if(kids.length){el.append(element('strong','Subkomponen ('+kids.length+')'));const row=element('div','','r05-tree');for(const k of kids){const b=element('button',k.label);b.type='button';b.dataset.detailChild=k.node;const count=children.get(k).length;if(count)b.append(element('small',count+' anak ›'));b.onclick=()=>navigatePart(k);row.append(b);}el.append(row);}else el.append(element('p','Tidak ada anak terdaftar; bukan bukti seluruh bagian OEM telah lengkap.','quiet'));
+  }
+  $('detail-summary').textContent=parts.length+' pilihan model · '+r05.newIds.length+' node tambahan (termasuk kelompok dan fitur)';
+
+
+  const R08_FOCUS={"shinko-gj-sim":[{"focus":["GJ_CASING_01"],"context":["GJ_SUCT","GJ_DISCH"],"direction":[-0.85,0.22,1.05],"note":"Fokus lokal · Model belum mensimulasikan pengisian rongga atau udara terjebak.","flow":false},{"focus":["GJ_IMPELLER_16"],"context":[],"direction":[-0.85,0.22,1.05],"note":"Fokus lokal · Lihat impeller utuh di balik casing dan arah geraknya. Penutup sekitar disembunyikan untuk inspeksi lokal; bukan potongan fisik.","flow":true},{"focus":["GJ_SUCT"],"context":["GJ_IMPELLER_16"],"direction":[-0.85,0.22,1.05],"note":"Fokus lokal · Ikuti awal jalur biru dari flensa. Penutup sekitar disembunyikan untuk inspeksi lokal; bukan potongan fisik.","flow":true},{"focus":["GJ_IMPELLER_16"],"context":["GJ_SHAFT_18"],"direction":[-1,0.15,0.45],"note":"Fokus lokal · Pandangan edukatif: shroud depan disembunyikan sementara; tujuh sudu dari mesh sumber tetap utuh. Jumlah/bentuk OEM belum dikonfirmasi.","flow":false},{"focus":["GJ_CASING_01"],"context":["GJ_IMPELLER_16","GJ_DISCH"],"direction":[-0.85,0.22,1.05],"note":"Fokus lokal · Perhatikan hubungan volute dan outlet; rongga estimasi tidak setara CFD.","flow":true},{"focus":["GJ_DISCH"],"context":[],"direction":[-0.85,0.22,1.05],"note":"Fokus lokal · Lihat akhir jalur menuju batas instalasi kapal. Penutup sekitar disembunyikan untuk inspeksi lokal; bukan potongan fisik.","flow":true}],"tanabe-h74":[{"focus":["TH74-UNLOADER"],"context":["TH74-DRAIN"],"direction":[-0.32,0.22,1.2],"note":"Fokus lokal · Tidak ada simulasi aktuasi solenoid terverifikasi. Penutup sekitar disembunyikan untuk inspeksi lokal; bukan potongan fisik.","flow":false},{"focus":["TH74-CRANK"],"context":["TH74-OIL"],"direction":[-0.32,0.22,1.2],"note":"Fokus lokal · Lihat pita oli relatif dan engkol yang berputar. Penutup sekitar disembunyikan untuk inspeksi lokal; bukan potongan fisik.","flow":true},{"focus":["TH74-WATER-PUMP"],"context":["TH74-WATER-OUT"],"direction":[-0.32,0.22,1.2],"note":"Fokus lokal · Warna termal merupakan gambaran relatif. Penutup sekitar disembunyikan untuk inspeksi lokal; bukan potongan fisik.","flow":true},{"focus":["TH74-PISTON"],"context":["TH74-LP-VALVE","TH74-ROD"],"direction":[-0.32,0.22,1.2],"note":"Fokus lokal · Saat turun, panel fase menunjukkan isap LP; HP sedang kompresi. Penutup sekitar disembunyikan untuk inspeksi lokal; bukan potongan fisik.","flow":true},{"focus":["TH74-PISTON"],"context":["TH74-ROD"],"direction":[-0.32,0.22,1.2],"note":"Fokus lokal · Saat naik, HP berada pada fase isap anular. Penutup sekitar disembunyikan untuk inspeksi lokal; bukan potongan fisik.","flow":true},{"focus":["TH74-COOL-LP"],"context":[],"direction":[-0.32,0.22,1.2],"note":"Fokus lokal · Potongan membuka cooler; lihat bundel, bukan sekadar pipa luar. Penutup sekitar disembunyikan untuk inspeksi lokal; bukan potongan fisik.","flow":true},{"focus":["TH74-PISTON"],"context":["TH74-CARTRIDGE-HP","TH74-ROD"],"direction":[-0.32,0.22,1.2],"note":"Fokus lokal · Fase turun: LP isap, HP kompresi. Penutup sekitar disembunyikan untuk inspeksi lokal; bukan potongan fisik.","flow":true},{"focus":["TH74-COOL-HP"],"context":["TH74-AIR-OUT"],"direction":[-0.32,0.22,1.2],"note":"Fokus lokal · Bandingkan bagian masuk yang lebih panas dengan bagian keluar. Penutup sekitar disembunyikan untuk inspeksi lokal; bukan potongan fisik.","flow":true},{"focus":["TH74-AIR-OUT"],"context":["TH74-COOL-HP"],"direction":[-0.32,0.22,1.2],"note":"Fokus lokal · Receiver dan katup instalasi lanjutan berada di luar model.","flow":true}],"alfa-laval-mab206s":[{"focus":["gearcase"],"context":["wheel","spindle","shaft_bearings"],"direction":[0.7,0.22,1.2],"note":"Fokus lokal · Ikuti jalur oli oranye di rumah yang dipotong.","flow":true},{"focus":["pump_suction"],"context":[],"direction":[0.7,0.22,1.2],"note":"Fokus lokal · Lihat awal jalur sirkulasi minyak. Penutup sekitar disembunyikan untuk inspeksi lokal; bukan potongan fisik.","flow":true},{"focus":["pump_pressure","fed201"],"context":[],"direction":[0.7,0.22,1.2],"note":"Fokus lokal · Lihat dua batas sistem, bukan lintasan fisik pemanas.","flow":true},{"focus":["seal206"],"context":["inlet_head"],"direction":[0.7,0.22,1.2],"note":"Fokus lokal · Pita biru muncul pada fase sealing, bukan umpan minyak. Penutup sekitar disembunyikan untuk inspeksi lokal; bukan potongan fisik.","flow":true},{"focus":["water221"],"context":["gravity_disc","bowl_body"],"direction":[0.7,0.22,1.2],"note":"Fokus lokal · Ikuti pita air menuju keluaran; durasi aktual tidak ditentukan.","flow":true},{"focus":["fed201"],"context":["inlet_head","inlet_tube"],"direction":[0.7,0.22,1.2],"note":"Fokus lokal · Pita umpan cokelat mengikuti jalur yang terdaftar.","flow":true},{"focus":["disc_stack"],"context":["paring","top_disc"],"direction":[0.7,0.22,1.2],"note":"Fokus lokal · Sorot jalur fase ringan menuju sumbu.","flow":true},{"focus":["disc_stack"],"context":["gravity_disc"],"direction":[0.7,0.22,1.2],"note":"Fokus lokal · Sorot jalur fase berat menuju radius lebih besar. Penutup sekitar disembunyikan untuk inspeksi lokal; bukan potongan fisik.","flow":true},{"focus":["water221"],"context":["gravity_disc"],"direction":[0.7,0.22,1.2],"note":"Fokus lokal · Lihat outlet air dan kaca intip.","flow":true}]};
+  // R08: keep section planes on exterior enclosures, not their internal descendants.
+  const bowlEnvelopes=new Set(['bowl_body','bowl_hood']);
+  const bowlOccluders=new Set(['bowl_body','bowl_hood','large_lockring','small_lockring']);
+  function isInspectionShell(p){return !!p&&(p.cover===true||(data.id==='alfa-laval-mab206s'&&bowlEnvelopes.has(p.node)));}
+  function isInspectionOccluder(p){return isInspectionShell(p)||(data.id==='alfa-laval-mab206s'&&bowlOccluders.has(p?.node));}
+  function inspectionGhost(p){return r12Ghost(p);}
+  const r08Recipe=R08_FOCUS[data.id];
+  let tourManualFocus=null;
+  // R12 operator, functional instruments, moderate X-ray and named assembly inspection.
+  // All values use the existing DEMONSTRATION clock; no measured or OEM pressure is asserted.
+  let r12Xray=45,r12Assembly=null,r12Gauges=[],r12Drops=[];
+  const r12Clamp=v=>Math.max(0,Math.min(1,v));
+  function r12Ghost(p){const amount=r12Xray/100;return Math.max(.12,1-amount*(data.id==='alfa-laval-mab206s'&&bowlOccluders.has(p?.node)?.96:.87));}
+  function r12SetXray(v){r12Xray=Math.max(0,Math.min(100,Number(v)||0));xray=r12Xray>0;xrayTouched=true;r11Occlusion=null;visual();}
+  function r12XrayHUD(){const value=xray?r12Xray:0;$('r12-xray').value=String(value);$('r12-xray-value').textContent=value+'%';}
+  const r12Specs={
+    'shinko-gj-sim':[['GJ_GAUGE_1__R06-POINTER','GJ_GAUGE_1__R06-DIAL',92,288,'Suction','suction'],['GJ_GAUGE_2__R06-POINTER','GJ_GAUGE_2__R06-DIAL',92,288,'Discharge','discharge']],
+    'tanabe-h74':[0,1,2,3].map((i)=>['TH74-INSTRUMENTS__R06-GAUGE-'+i,'TH74-INSTRUMENTS__R06-GAUGE-'+i,20,176,['LP','HP','LO','CW'][i],['lp','hp','lo','cw'][i]]),
+    'alfa-laval-mab206s':[['oil220__R06-GAUGE','oil220__R06-GAUGE',36,288,'Clean oil','clean']]
+  };
+  function r12GaugeCopy(p){
+    if(!p)return null;
+    const spec=r12Specs[data.id]?.find(([id,dial])=>p.node===id||p.node===dial||(data.id==='shinko-gj-sim'&&p.node===id.split('__R06-')[0]));
+    if(!spec)return null;
+    const original=R11_TERMS[data.id]?.[p.node];const name=p.node===spec[0]&&data.id==='shinko-gj-sim'?'Jarum manometer '+spec[4]:original?.[0]||p.label;
+    return {title:name,description:'Manometer '+spec[4]+': jarum mengikuti respons tekanan relatif dalam skenario operasi. Skala dan persentase demonstrasi bukan pembacaan bar/MPa aktual.',status:'Indikasi edukatif · verifikasi manual dan instrumen unit'};
+  }
+  function r12InitGauges(){
+    root.updateMatrixWorld(true);
+    for(const [needle,dial,nf,df,label,kind] of r12Specs[data.id]){
+      const candidates=meshes.filter(e=>e.p?.node===needle&&e.o.geometry.index?.count===nf*3);
+      const faces=meshes.filter(e=>e.p?.node===dial&&e.o.geometry.index?.count===df*3);
+      if(candidates.length!==1||!faces.length)throw Error('R12 instrument mesh contract '+needle);
+      const e=candidates[0],o=e.o;
+      // The actual circular dial (light-coloured face) fixes the pivot and normal.
+      const face=faces.reduce((a,b)=>(b.mats[0].color?.getHSL({}).l||0)>(a.mats[0].color?.getHSL({}).l||0)?b:a);
+      face.o.geometry.computeBoundingBox();const db=face.o.geometry.boundingBox.clone().applyMatrix4(face.o.matrixWorld),ext=db.getSize(new T.Vector3()),pivot=db.getCenter(new T.Vector3());
+      const axis=['x','y','z'].sort((a,b)=>ext[a]-ext[b])[0];o.geometry.computeBoundingBox();const nb=o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld);const normal=new T.Vector3();normal[axis]=nb.getCenter(new T.Vector3())[axis]>pivot[axis]?1:-1;pivot[axis]=nb.getCenter(new T.Vector3())[axis];
+      const pos=o.geometry.attributes.position;let tip=null,max=-1;for(let i=0;i<pos.count;i++){const v=new T.Vector3().fromBufferAttribute(pos,i).applyMatrix4(o.matrixWorld).sub(pivot);v[axis]=0;if(v.lengthSq()>max){max=v.lengthSq();tip=v;}}
+      if(!tip||max<1e-8||ext[axis]>Math.max(ext.x,ext.y,ext.z)*.25)throw Error('R12 dial/needle geometry '+needle);
+      const inv=o.parent.matrixWorld.clone().invert(),parentPivot=pivot.clone().applyMatrix4(inv),parentAxis=normal.clone().transformDirection(inv),up=new T.Vector3(0,1,0);const right=new T.Vector3().crossVectors(up,normal).normalize();
+      const initial=Math.atan2(tip.dot(right),tip.dot(up));
+      const row=element('button',label+' · 0%','r12-gauge');row.type='button';row.title='Indikasi relatif demo; bukan bar/MPa';row.onclick=()=>{if(!tourActive){if(r12Assembly)r12CloseAssembly();panel('');choose(catalog.get(needle));}};$('r12-gauges').append(row);
+      r12Gauges.push({e,o,label,kind,id:needle,pivot:parentPivot,axis:parentAxis,basePos:o.position.clone(),baseQ:o.quaternion.clone(),initial,row,value:0,angle:0});
+    }
+  }
+  function r12Pressure(kind){
+    if(!started)return 0;
+    const drive=r12Clamp(t/2),load=r12Clamp((t-2)/2),process=r12Clamp((t-8)/2),cycle=R04Cycle.mechanicalTime(t)*2*Math.PI/3;
+    // Qualitative illustrative responses, NOT pump curves or rated pressure settings.
+    if(kind==='suction')return .22*drive;if(kind==='discharge')return .72*drive;
+    if(kind==='lp')return load*(.42+.05*Math.sin(cycle));if(kind==='hp')return load*(.78-.06*Math.sin(cycle));
+    if(kind==='lo')return .46*drive;if(kind==='cw')return .35*drive;if(kind==='clean')return .65*process;return 0;
+  }
+  function r12UpdateGauges(){
+    for(const g of r12Gauges){const v=r12Pressure(g.kind),sweep=g.kind==='suction'?-Math.PI*.24*v:Math.PI*1.5*v;
+      // Direction and pivot come from the actual dial plane; zero/sweep are demonstration only.
+      const theta=-Math.PI*.75+sweep,delta=g.initial-theta,q=new T.Quaternion().setFromAxisAngle(g.axis,delta);
+      g.o.position.copy(g.basePos).sub(g.pivot).applyQuaternion(q).add(g.pivot);g.o.quaternion.copy(q).multiply(g.baseQ);g.value=v;g.angle=delta;
+      const label=g.label+' · '+Math.round(v*100)+'%';if(g.row.textContent!==label)g.row.textContent=label;
+    }
+  }
+  function r12InitSplash(){
+    // Add a small set of oil droplets to the existing sourced/inferred splash path.
+    // Never invent an extra oil route or oil level. CPU and WebGL use the same geometry.
+    if(data.id!=='alfa-laval-mab206s')return;const route=routes.find(r=>r.id==='splash');if(!route)throw Error('R12 splash route missing');
+    const path=route.points.map(p=>new T.Vector3(...p)),dist=[0];for(let i=1;i<path.length;i++)dist.push(dist[i-1]+path[i].distanceTo(path[i-1]));
+    const geo=new T.SphereGeometry(size*.0026,8,6),mat=new T.MeshBasicMaterial({color:'#e7a44b',transparent:false,opacity:1,depthWrite:true});
+    for(let i=0;i<16;i++){const o=new T.Mesh(geo,mat);o.name='R12-LO-splash-'+i;o.userData.partEntry=true;o.visible=false;scene.add(o);r12Drops.push({o,path,dist,phase:i/16});}
+  }
+  function r12Splash(){const enabled=started&&!(solo||group||spread>0)&&((xray&&r12Xray>0)||cutState.enabled)&&showTourFlows();
+    for(const d of r12Drops){d.o.visible=enabled;if(!enabled)continue;const len=d.dist.at(-1),s=((R04Cycle.mechanicalTime(t)*.72+d.phase)%1)*len;let i=0;while(i<d.dist.length-2&&s>d.dist[i+1])i++;d.o.position.copy(d.path[i]).lerp(d.path[i+1],(s-d.dist[i])/(d.dist[i+1]-d.dist[i]));}}
+  function r12Mcc(){const running=started&&playing,paused=started&&!playing;const state=running?'RUN':paused?'JEDA':'STOP';$('r12-mcc-state').textContent=state;$('r12-mcc').dataset.state=state;
+    $('r12-run-lamp').classList.toggle('lit',running);$('r12-stop-lamp').classList.toggle('lit',!started);$('main-play').disabled=!!tourActive||started;$('r12-stop').disabled=!started&&!tourActive;$('r12-pause').disabled=!started&&!tourActive;
+    $('r12-pause').textContent=tourActive?(engine.playing?'JEDA':'LANJUT'):(paused?'LANJUT':'JEDA');
+    $('r12-phase').textContent=started?R04Cycle.phase(data.id,t)[1]:'Siap · motor berhenti';r12XrayHUD();
+  }
+  function r12Stop(){if(tourActive)tourExit();if(r12Assembly)r12CloseAssembly();started=false;playing=false;t=0;last=performance.now();visual();showTime();dirty=true;}
+  function r12Start(){if(tourActive||started)return;if(r12Assembly)r12CloseAssembly();if(!playing)pressStart();}
+  function r12Pause(){if(tourActive){$('tour-play').click();return;}if(started){playing=!playing;last=performance.now();dirty=true;showTime();}}
+  function r12ScopeEntries(seed){const parent=children.get(seed)?.length?seed:parents.get(seed);if(parent&&children.get(parent)?.length)return {parent,members:children.get(parent),group:null,title:r11Name(parent)};const members=parts.filter(p=>p.group===seed.group&&(!parents.get(p)||parents.get(p).group!==seed.group));return {parent:null,members:members.length?members:[seed],group:seed.group,title:seed.group};}
+  function r12FitAssembly(){root.updateMatrixWorld(true);const box=new T.Box3();for(const e of meshes){if(!e.o.userData.inspectVisible)continue;e.o.geometry.computeBoundingBox();box.union(e.o.geometry.boundingBox.clone().applyMatrix4(e.o.matrixWorld));}if(box.isEmpty())return;const target=box.getCenter(new T.Vector3()),v=box.getSize(new T.Vector3()),dir=camera.position.clone().sub(controls.target).normalize();const angle=Math.atan(Math.tan(T.MathUtils.degToRad(camera.fov/2))*Math.min(1,camera.aspect));controls.target.copy(target);camera.position.copy(target).addScaledVector(dir,Math.max(size*.05,v.length()*.60/Math.sin(angle)));controls.update();dirty=true;}
+  function r12AssemblyList(){const a=r12Assembly;const el=$('r12-assembly-list');el.replaceChildren();if(!a)return;for(const part of a.members){const b=element('button',r11Name(part),'r12-assembly-name');b.type='button';b.dataset.part=part.node;b.setAttribute('aria-pressed',String(part===selected));b.onclick=()=>{r11Hit=null;choose(part);r12AssemblyList();};el.append(b);} $('r12-assembly-title').textContent=a.title+' · '+a.members.length+' bagian model';$('r12-assembly-spread').value=String(Math.round(spread*100));$('r12-assembly-up').hidden=!a.parent||!parents.get(a.parent);}
+  function r12OpenAssembly(seed){if(!seed||tourActive)return;const saved=r12Assembly?.saved||{camera:snapshotCamera(),started,playing,t,speed,spread,xray,xrayTouched,selected,solo,group,cut:{...cutState}};if(r12Assembly)r12CloseAssembly(false);else closeAssembly();resetOffsets();playing=false;const scope=r12ScopeEntries(seed);r12Assembly={...scope,saved};solo=scope.parent;group=scope.group;spread=.45;xray=false;cutState.enabled=false;panel('');r11Hit=null;choose(scope.members.includes(seed)?seed:scope.members[0]);$('r12-assembly-panel').hidden=false;sim.classList.add('r12-assembly-open');r12AssemblyList();visual();resetOffsets();place();r12FitAssembly();dirty=true;}
+  function r12CloseAssembly(restore=true){if(!r12Assembly)return;const saved=r12Assembly.saved;r12Assembly=null;resetOffsets();solo=null;group=null;spread=0;sim.classList.remove('r12-assembly-open');$('r12-assembly-panel').hidden=true;$('r12-assembly-list').replaceChildren();if(restore){({started,playing,t,speed,spread,xray,xrayTouched,solo,group}=saved);Object.assign(cutState,saved.cut);controls.target.copy(saved.camera[0]);camera.position.copy(saved.camera[1]);controls.minDistance=saved.camera[2];camera.near=saved.camera[3];camera.updateProjectionMatrix();controls.update();r11Hit=null;choose(saved.selected);last=performance.now();}visual();dirty=true;}
+  function r12AssemblyPlace(){const a=r12Assembly;if(!a)return false;root.updateMatrixWorld(true);const n=a.members.length;if(n<2||spread<=0)return true;const nodes=a.members.map(p=>objects.get(p.node));const box=new T.Box3();for(const e of meshes)if(e.o.userData.inspectVisible){e.o.geometry.computeBoundingBox();box.union(e.o.geometry.boundingBox.clone().applyMatrix4(e.o.matrixWorld));}const span=Math.max(size*.16,box.getSize(new T.Vector3()).length()*.46);for(let i=0;i<n;i++){const o=nodes[i];if(!o)continue;const v=new T.Vector3(...(a.members[i].explode||[0,0,0]));if(v.lengthSq()<1e-8)v.set(0,1,0);v.normalize().multiplyScalar((i/(n-1)-.5)*span*spread);const inv=o.parent.matrixWorld.clone().invert(),delta=v.applyMatrix4(inv).sub(new T.Vector3().applyMatrix4(inv));moved.push([o,o.position.clone()]);o.position.add(delta);}root.updateMatrixWorld(true);return true;}
+  function r12Init(){
+    r12InitGauges();r12InitSplash();$('r12-xray').oninput=e=>{if(r12Assembly)r12CloseAssembly();r12SetXray(e.target.value);};$('r12-stop').onclick=r12Stop;$('r12-pause').onclick=r12Pause;$('main-play').onclick=r12Start;
+    $('om-label-more').textContent='Eksplor rakitan';$('om-label-more').onclick=()=>{if(selected)r12OpenAssembly(selected);};$('assembly').onclick=()=>{if(selected)r12OpenAssembly(selected);};
+    $('r12-assembly-close').onclick=()=>r12CloseAssembly();$('r12-assembly-up').onclick=()=>{if(r12Assembly?.parent&&parents.get(r12Assembly.parent))r12OpenAssembly(parents.get(r12Assembly.parent));};$('r12-assembly-spread').oninput=e=>{spread=Number(e.target.value)/100;dirty=true;};$('r12-assembly-zoom').onclick=()=>{resetOffsets();place();r12FitAssembly();};
+    $('r12-assembly-deeper').onclick=()=>{if(selected&&children.get(selected)?.length)r12OpenAssembly(selected);};
+    $('om-label-close').onclick=()=>{if(r12Assembly)r12CloseAssembly();r11Hit=null;choose(null);};
+    $('tour-launch').querySelector('small').textContent=tourData.steps.length+' langkah';
+    window.__omR12={probe:()=>({renderer:renderer.isSoftware?'CPU':'WebGL',started,playing,time:t,xray,opacity:r12Xray,coverOpacity:meshes.find(e=>isInspectionOccluder(e.p))?.mats[0].opacity,cut:cutState.enabled,assembly:r12Assembly?{title:r12Assembly.title,names:r12Assembly.members.map(p=>r11Name(p)),spread}:null,gauges:r12Gauges.map(g=>({id:g.id,value:g.value,angle:g.angle,rotation:g.o.quaternion.toArray()})),drops:r12Drops.filter(d=>d.o.visible).length,dropPositions:r12Drops.filter(d=>d.o.visible).map(d=>d.o.position.toArray()),routes:routes.filter(r=>started&&R04Cycle.active(r,t)).map(r=>({id:r.id,color:color(r)})),tourSteps:tourData.steps.length,duration:tourTotal})};
+  }
+  // R10: a lesson is not an isolation command. Keep the installed machine visible.
+  let tourView='context';
+  function r10Ids(){return tourManualFocus?[tourManualFocus]:(activeView()?.focus||[]);}
+  function r10Relation(ancestry){const ids=r10Ids();if(ancestry.some(p=>ids.includes(p.node)))return 'focus';const context=activeView()?.context||[];return ancestry.some(p=>context.includes(p.node))?'related':'surroundings';}
+  function r10ContextOpacity(entry){
+    if(!tourActive||!tourStep||tourView==='isolate'||!r10Ids().length||!(xray||cutState.enabled))return null;
+    // Ghost potentially obstructing context rather than removing it. The focused parts stay solid;
+    // the existing shell/section logic still takes precedence for actual enclosure meshes.
+    return null; // R12: surrounding solids stay opaque, only documented enclosures use X-ray.
+  }
+  function r10ShowEntry(entry){if(!tourActive||!tourStep||tourView!=='isolate')return true;const ids=r10Ids();return !ids.length||entry.ancestry.some(p=>ids.includes(p.node));}
+  function r10SetView(view,manual=null){
+    if(!tourActive||!tourStep)return;
+    if(!['context','detail','isolate'].includes(view))return;
+    if(manual&&!catalog.has(manual))return;
+    tourView=view;tourManualFocus=view==='context'?null:manual;
+    if(!r10Ids().length&&view!=='context')tourView='context';
+    tourReveal(tourStep);tourJumpCamera();tourFocusNote();r10Live();tourHUD();dirty=true;
+  }
+  function r10Text(id,value){const e=$(id);if(e.textContent!==value)e.textContent=value;}
+  function r10Live(){
+    if(!tourActive||!tourStep)return;
+    const s=tourStep,l=s.lesson,ids=r10Ids(),chapter=tourData.chapters[l.chapter];
+    r10Text('tour-live-count','Langkah '+(engine.stepIndex+1)+'/'+tourData.steps.length);
+    r10Text('tour-live-target',ids.length?'Sorotan: '+ids.map(id=>r11Name(catalog.get(id))||id).join(' · '):'Sorotan: seluruh rakitan');
+    r10Text('tour-live-mode',(tourFault?'ILUSTRASI GANGGUAN · aliran contoh normal':started?(engine.playing?'DEMONSTRASI BERJALAN':'DEMONSTRASI DIJEDA'):'INSPEKSI DIAM')+(academyOpen?' · shroud depan dibuka sementara':''));
+    r10Text('tour-live-chapter',chapter.title);
+    r10Text('tour-live-view',tourView==='context'?(xray||cutState.enabled?'Mesin utuh · penutup/konteks tembus pandang':'Mesin utuh · komponen disorot'):tourView==='detail'?'Close-up · rakitan lain tetap ada':'Isolasi dipilih pengguna');
+    for(const b of $('tour-view-controls').querySelectorAll('button')){const pressed=String(b.dataset.tourView===tourView),disabled=b.dataset.tourView!=='context'&&!ids.length;if(b.getAttribute('aria-pressed')!==pressed)b.setAttribute('aria-pressed',pressed);if(b.disabled!==disabled)b.disabled=disabled;}
+    if(!l.route){$('academy-route').hidden=false;r10Text('academy-route',started?'Aliran: rute aktif mengikuti siklus mesin.':'Aliran: tidak berjalan (inspeksi).');}
+    else {$('academy-route').hidden=false;const r=routes.find(r=>r.id===s.viewer_binding.route_id);const active=!!r&&started&&R04Cycle.active(r,t);r10Text('academy-route','Jalur: '+l.route.from+' → '+l.route.to+' · '+(tourView==='isolate'?'overlay disembunyikan saat isolasi':active?'disorot':'belum aktif pada fase ini'));}
+  }
+  function r10Init(){
+    $('tour-view-controls').addEventListener('click',e=>{const b=e.target.closest('button[data-tour-view]');if(b&&!b.disabled)r10SetView(b.dataset.tourView,tourManualFocus);});
+  }
+  // The probe reports actual material/visibility state, not merely the desired recipe.
+  function r10Probe(){root.updateMatrixWorld(true);camera.updateMatrixWorld();const ids=r10Ids();let l=Infinity,r=-Infinity,b=Infinity,u=-Infinity;const box=tourBoxFor([]);
+    visitFocusPoints([],box,p=>{const q=p.clone().project(camera);l=Math.min(l,q.x);r=Math.max(r,q.x);b=Math.min(b,q.y);u=Math.max(u,q.y);},false);
+    const shown=meshes.filter(e=>e.o.userData.inspectVisible!==false&&e.mats.some(m=>m.visible!==false));
+    return {view:tourView,visible:shown.length,total:meshes.length,hidden:meshes.length-shown.length,contextGhosts:shown.filter(e=>r10ContextOpacity(e)!=null).length,focus:ids,clippedInternals:shown.filter(e=>e.o.userData.r05Clip&&!isInspectionShell(e.p)).length,modelProjected:{left:l,right:r,bottom:b,top:u},stage:[stage.clientWidth,stage.clientHeight],route:tourStep?.viewer_binding.route_id||null,renderer:renderer.isSoftware?'CPU':'WebGL'};
+  }
+
+  function activeView(){return tourActive&&tourStep?r08Recipe[engine.stepIndex]:null;}
+  function focusRecipeIds(){return tourManualFocus?[tourManualFocus]:(activeView()?.focus||[]);}
+  function tourShowsEntry(entry){return r10ShowEntry(entry);}
+  function showTourFlows(){return !tourActive||tourView!=='isolate';}
+  const cutPlane=new T.Plane(),cutState={enabled:false,axis:'z',side:-1,percent:50,scope:'machine',mode:'housing'};
+  renderer.localClippingEnabled=true;
+  function updateCut(){
+    let box=bounds;if(cutState.scope==='part'&&selected){box=new T.Box3();root.updateMatrixWorld(true);for(const e of meshes)if(matches(e,selected)){if(!e.o.geometry.boundingBox)e.o.geometry.computeBoundingBox();box.union(e.o.geometry.boundingBox.clone().applyMatrix4(e.o.matrixWorld));}if(box.isEmpty())box=bounds;}
+    const axis=cutState.axis,point=box.min[axis]+(box.max[axis]-box.min[axis])*cutState.percent/100;
+    cutPlane.normal.set(0,0,0);cutPlane.normal[axis]=cutState.side;cutPlane.constant=-cutState.side*point;
+    $('cut-value').textContent=cutState.percent+'%';$('cut-toggle').setAttribute('aria-pressed',String(cutState.enabled));
+  }
+  $('cut-toggle').onclick=()=>{if(cutState.enabled){$('cut-panel').hidden=!$('cut-panel').hidden;return;}cutState.enabled=true;cutState.side=camera.position[cutState.axis]>=controls.target[cutState.axis]?-1:1;$('cut-panel').hidden=false;xray=false;xrayTouched=true;visual();};
+  $('cut-hide').onclick=()=>{$('cut-panel').hidden=true;};
+  $('cut-axis').onchange=e=>{cutState.axis=e.target.value;visual();};
+  $('cut-scope').onchange=e=>{cutState.scope=e.target.value;if(cutState.scope==='part'&&!selected){cutState.scope='machine';e.target.value='machine';}visual();};
+  $('cut-kind').onchange=e=>{cutState.mode=e.target.value==='all'?'all':'housing';visual();};
+  $('cut-position').oninput=e=>{cutState.percent=Number(e.target.value);visual();};
+  $('cut-reverse').onclick=()=>{cutState.side*=-1;visual();};
+  $('cut-off').onclick=()=>{cutState.enabled=false;$('cut-panel').hidden=true;visual();};
+
+  const labels={cooling_water:'Air pendingin',charge_air:'Compressed air',lube_oil:'LO (pelumasan)',process_oil:'Feed oil (skenario LO)',light_phase:'Clean oil',heavy_phase:'Separated water',seal_water:'Sealing water',pumped_water:'Air pompa (skenario FW)'};
+  const marks=['A','B','C','D','E','F','G','H','J','K','L','M','N','P','Q','R','S','T','U','V','W','X','Y','Z'];
+  const color=r=>OrangMesinR04Flow.mediaColor(r.medium,sty);
+  const mediumLabel=r=>labels[r.medium]||r.medium;
+  const temperature=r=>Array.isArray(r.heat)&&r.heat.some(n=>typeof n==='number');
+  function element(tag,text,className){const n=document.createElement(tag);n.textContent=text;if(className)n.className=className;return n;}
+  function home(){
+    const up=new T.Vector3(0,1,0),right=new T.Vector3().crossVectors(up,cameraDir).normalize();
+    const vertical=new T.Vector3().crossVectors(cameraDir,right), tangent=Math.tan(T.MathUtils.degToRad(camera.fov/2));
+    let distance=0;
+    for(const x of [bounds.min.x,bounds.max.x])for(const y of [bounds.min.y,bounds.max.y])for(const z of [bounds.min.z,bounds.max.z]){
+      const d=new T.Vector3(x,y,z).sub(center);
+      distance=Math.max(distance,d.dot(cameraDir)+Math.max(Math.abs(d.dot(right))/(tangent*camera.aspect),Math.abs(d.dot(vertical))/tangent));
+    }
+    controls.target.copy(center);camera.position.copy(center).addScaledVector(cameraDir,distance*1.055);
+    controls.minDistance=size*.045;controls.maxDistance=size*9;camera.near=size*.001;camera.far=size*40;
+    camera.updateProjectionMatrix();controls.update();dirty=true;
+  }
+  function resize(){
+    const w=stage.clientWidth,h=stage.clientHeight;if(w<2||h<2)return;
+    camera.aspect=w/h;renderer.setSize(w,h,false);camera.updateProjectionMatrix();
+    if(initial){home();initial=false;}dirty=true;
+  }
+  new ResizeObserver(resize).observe(stage);resize();
+  function matches(entry,part){return !part||entry.ancestry.includes(part);}
+  function visual(){
+    updateCut();
+    for(const {o,p,ancestry,mats,orig} of meshes){
+      // A glTF node can carry geometry AND parent selectable children.
+      // Hide this mesh's material only, so visibility still propagates to its children.
+      const shown=(!group||ancestry.some(x=>x.group===group))&&(!solo||ancestry.includes(solo))&&tourShowsEntry({o,p,ancestry});
+      o.userData.inspectVisible=shown;const clipped=Boolean(cutState.enabled&&(cutState.mode==='all'||isInspectionShell(p))&&(cutState.scope==='machine'||(selected&&ancestry.includes(selected))));o.userData.r05Clip=clipped?cutPlane:null;
+      mats.forEach((m,i)=>{
+        m.visible=shown;const nextSide=clipped?T.DoubleSide:orig[i].side;if(m.side!==nextSide||Boolean(m.clippingPlanes)!==clipped)m.needsUpdate=true;m.clippingPlanes=clipped?[cutPlane]:null;m.side=nextSide;const cover=isInspectionOccluder(p),ghost=xray&&cover&&(!solo||p!==solo),contextOpacity=r10ContextOpacity({o,p,ancestry});
+        const opacity=ghost?inspectionGhost(p):contextOpacity==null?orig[i].op:Math.min(orig[i].op,contextOpacity);m.opacity=opacity;m.transparent=opacity<orig[i].op||orig[i].tr;m.depthWrite=opacity<orig[i].op?false:orig[i].z;
+        if(m.color&&orig[i].c){m.color.copy(orig[i].c);if(tourActive&&r10Ids().length&&r10Relation(ancestry)==='focus'&&!ghost)m.color.lerp(new T.Color('#70dcb4'),.30);}
+        if(m.emissive){if(tourActive&&ancestry.some(a=>tourHighlights.has(a.node)))m.emissive.setRGB(.018,.07,.045);else if(selected&&ancestry.includes(selected))m.emissive.setRGB(.012,.065,.039);else m.emissive.copy(orig[i].e);}
+      });
+    }
+    $('xray').setAttribute('aria-pressed',String(xray));r12XrayHUD();$('r08-inner-focus').hidden=!(xray||cutState.enabled);$('r08-inspect-tools').hidden=!(xray||cutState.enabled||started);dirty=true;
+  }
+  function resetOffsets(){while(moved.length){const [obj,pos]=moved.pop();obj.position.copy(pos);}}
+  function place(){
+    if(r12AssemblyPlace())return;
+    if(spread<=0)return;
+    root.updateMatrixWorld(true);
+    const shifts=new Map([...owners].map(([obj,p])=>[obj,new T.Vector3(...(p.explode||[0,0,0])).multiplyScalar(spread)]));
+    for(const [obj,v] of shifts){
+      let a=obj.parent;while(a&&!shifts.has(a))a=a.parent;
+      const inv=obj.parent.matrixWorld.clone().invert();
+      const delta=v.clone().sub(shifts.get(a)||new T.Vector3()).applyMatrix4(inv).sub(new T.Vector3().applyMatrix4(inv));
+      moved.push([obj,obj.position.clone()]);obj.position.add(delta);
+    }
+    root.updateMatrixWorld(true);
+  }
+  function focus(p){
+    const box=new T.Box3();root.updateMatrixWorld(true);
+    meshes.filter(m=>matches(m,p)).forEach(({o})=>{if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();box.union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld));});
+    if(box.isEmpty())return;
+    const target=box.getCenter(new T.Vector3()),extent=box.getSize(new T.Vector3()).length();
+    const dir=camera.position.clone().sub(controls.target).normalize();
+    const half=Math.atan(Math.tan(T.MathUtils.degToRad(camera.fov/2))*Math.min(1,camera.aspect));
+    controls.minDistance=Math.max(size*.001,extent*.024);camera.near=Math.max(size*.00003,extent*.0008);
+    controls.target.copy(target);camera.position.copy(target).addScaledVector(dir,Math.max(size*.006,extent*.62/Math.sin(half)));
+    camera.updateProjectionMatrix();controls.update();dirty=true;
+  }
+  function snapshotCamera(){return [controls.target.clone(),camera.position.clone(),controls.minDistance,camera.near];}
+  function restoreCamera(){
+    if(!panelCamera)return;
+    controls.target.copy(panelCamera[0]);camera.position.copy(panelCamera[1]);controls.minDistance=panelCamera[2];camera.near=panelCamera[3];
+    camera.updateProjectionMatrix();controls.update();panelCamera=null;
+  }
+  function closeAssembly(){if(r12Assembly)r12CloseAssembly();if(unmap)unmap();unmap=null;group=null;solo=null;$('restore-focus').hidden=true;restoreCamera();visual();}
+  function choose(p){
+    selected=p||null;list();const el=$('detail');el.replaceChildren();
+    if(p){el.append(element('small',p.group),element('strong',p.label),element('p',p.description||''));
+      const qty=p.modelQuantity??p.quantity;
+      if(qty!=null)el.append(element('small','Jumlah pada model · '+qty));
+      if(p.partNumber)el.append(element('small','Referensi bagian · '+p.partNumber));
+      if(p.evidence)el.append(element('small',p.evidence));
+    }
+    treeDetail(p,el);for(const name of ['focus','solo','assembly'])$(name).disabled=!p;visual();r11Sync();$('r12-assembly-deeper').disabled=!p||!children.get(p)?.length;
+  }
+  function list(){
+    const q=$('search').value.toLocaleLowerCase('id').trim(),el=$('part'),items=q?parts.filter(p=>[p.label,p.group,p.partNumber,p.catalogPosition,p.node].join(' ').toLocaleLowerCase('id').includes(q)):roots;
+    el.replaceChildren(new Option(q?'Hasil pencarian…':'Pilih rakitan utama…',''));const groups=new Map();for(const p of items){if(!groups.has(p.group)){const g=document.createElement('optgroup');g.label=p.group;groups.set(p.group,g);el.append(g);}groups.get(p.group).append(new Option(p.label+(children.get(p).length?' · '+children.get(p).length+' anak':''),p.node));}if(selected&&!items.includes(selected))el.add(new Option('Dipilih: '+selected.label,selected.node));el.value=selected?.node||'';
+  }
+  function panel(value){
+    mode=value;sim.classList.toggle('studio-overview',value==='explore');$('spread-panel').hidden=value!=='explore';
+    $('shop').hidden=!['system','operation','parts'].includes(value);
+    for(const k of ['system','operation','parts'])$(k+'-pane').hidden=value!==k;
+    document.querySelectorAll('[data-mode]').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.mode===value));});
+    r11Sync();dirty=true;
+  }
+  function open(value){
+    closeAssembly();resetOffsets();spread=0;
+    if(mode===value){panel('');return;}
+    if(value==='explore'){choose(null);spread=rememberSpread;home();}
+    panel(value);
+  }
+  $('close').onclick=()=>{closeAssembly();resetOffsets();spread=0;panel('');};
+  $('parts').onclick=()=>open('parts');$('search').oninput=list;
+  $('part').onchange=()=>navigatePart(catalog.get($('part').value)||null);
+  $('focus').onclick=()=>{if(!selected)return;panelCamera??=snapshotCamera();focus(selected);$('restore-focus').hidden=false;if(innerWidth<720)panel('');};
+  $('solo').onclick=()=>{if(!selected)return;closeAssembly();panelCamera=snapshotCamera();solo=selected;focus(solo);visual();$('restore-focus').hidden=false;if(innerWidth<720)panel('');};
+  $('restore-focus').onclick=()=>{closeAssembly();choose(null);};
+  $('assembly').onclick=()=>{
+    if(!selected)return;const seed=selected;closeAssembly();resetOffsets();spread=0;panelCamera=snapshotCamera();
+    group=seed.group;visual();const rows=[],buttons=[],tagged=[];
+    const entries=parts.filter(p=>p.group===group);
+    entries.forEach((p,i)=>{
+      const qty=p.modelQuantity??p.quantity??'—';rows.push([String(i+1),p.label,String(qty)]);
+      const b=element('button',p.label);b.onclick=()=>choose(p);buttons.push(b);
+      meshes.filter(e=>e.p===p).forEach(({o})=>{
+        o.userData.no=String(i+1);o.userData.ws=o.position.clone();
+        const inv=o.parent.matrixWorld.clone().invert();
+        o.userData.ev=new T.Vector3(...(p.explode||[0,0,0])).multiplyScalar(.6).applyMatrix4(inv).sub(new T.Vector3().applyMatrix4(inv));
+        tagged.push(o);
+      });
+    });
+    unmap=openAssemblyDiagram({camera,axis:'y',rowStatus:(part,row)=>({nomor:'model',jumlah:row[2]==='—'?'belum':'model'})},{group:root,rows,meshes:tagged,trows:buttons,idn:group},stage,$('pbody'));
+    $('restore-focus').hidden=false;dirty=true;
+  };
+  $('notes').textContent=[...(Array.isArray(db.notes)?db.notes:[db.notes]),...(data.system.notes||[])].filter(Boolean).join(' ');
+  (db.sources||[]).forEach(s=>{const li=element('li','');if(/^https?:\/\//.test(s.url)){const a=element('a',s.label);a.href=s.url;a.target='_blank';a.rel='noopener';li.append(a);}else li.textContent=s.label;$('sources').append(li);});
+  const pathButtons=[],tags=[];
+  routes.forEach((r,i)=>{
+    const b=element('button','','route');b.style.setProperty('--swatch',color(r));b.setAttribute('aria-pressed','false');
+    b.append(element('b',(marks[i]||String(i+1))+' · '+r.label),element('span',r.from+' → '+r.to),element('small',typeof r.thermal==='string'?r.thermal:''),element('small','Diam','route-state'));
+    b.onclick=()=>setHighlight(highlight===r.id?'':r.id);
+    $('route-list').append(b);pathButtons.push(b);
+    const tag=element('span',marks[i]||String(i+1),'flow-tag');tag.hidden=true;tag.style.setProperty('--swatch',color(r));$('callouts').append(tag);tags.push(tag);
+  });
+  function setHighlight(id){highlight=id;pathButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(id===routes[i].id)));$('unhighlight').hidden=!id;dirty=true;}
+  $('unhighlight').onclick=()=>setHighlight('');
+  for(const [at,name] of operation){const row=element('div',name,'stage-row');row.dataset.at=at;$('phase-list').append(row);}
+  const thermalStops=OrangMesinR04Flow.heatStops;
+  if(thermalStops?.length)$('temp-key').querySelector('i').style.background='linear-gradient(90deg,'+thermalStops.map(s=>s.color).join(',')+')';
+  function showTime(){
+    $('r08-inspect-tools').hidden=!(xray||cutState.enabled||started);const current=R04Cycle.phase(data.id,t),key=started?(playing?'Berjalan':'Jeda')+' · '+current[1]:'Siap';
+    if(lastPhase!==key){
+      $('headsup').hidden=!started;$('run-title').textContent=key;$('phase-note').textContent=current[2];
+      $('stage-description').textContent=started?current[2]:'Tekan Start untuk menjalankan urutan operasi.';
+      document.querySelectorAll('.stage-row').forEach(el=>el.setAttribute('aria-current',Number(el.dataset.at)===current[0]&&started?'step':'false'));
+      lastPhase=key;
+    }
+    $('play-label').textContent='START';r12Mcc();
+    if(lastSecond!==Math.floor(t*10)){lastSecond=Math.floor(t*10);$('time').textContent=t.toLocaleString('id',{minimumFractionDigits:1,maximumFractionDigits:1})+' dtk';$('phase').max=Math.max(16,Math.ceil(t/8)*8);$('phase').value=t;}
+    const active=routes.map(r=>started&&R04Cycle.active(r,t));const signature=active.join('+');
+    if(signature!==activeKey){
+      const seen=new Set();$('mediums').replaceChildren();hudRoutes=[];
+      for(let i=0;i<routes.length;i++){const r=routes[i],isOn=active[i];pathButtons[i].querySelector('.route-state').textContent=isOn?'Aktif':started?'Di luar fase':'Diam';
+        if(isOn){const key=mediumLabel(r);if(!seen.has(key)){const item=element('span',''),sw=element('i','');sw.style.background=color(r);item.append(sw,document.createTextNode((marks[i]||i+1)+' '+key));$('mediums').append(item);seen.add(key);hudRoutes.push(i);}}
+      }
+      $('key').hidden=!seen.size;$('temp-key').hidden=!routes.some((r,i)=>active[i]&&temperature(r));
+      activeKey=signature;
+    }
+    return active;
+  }
+  function clockFrame(){
+    resetOffsets();mixer.setTime(R04Cycle.mechanicalTime(t));r05.update();r12UpdateGauges();place();root.updateMatrixWorld(true);r12Splash();
+    motion?.update({started,mechanicalTime:R04Cycle.mechanicalTime(t),t,visible:!solo&&!group&&spread===0&&showTourFlows()});
+    const active=showTime();
+    if(data.id==='tanabe-h74'&&started&&t>=2){
+      const down=R04Cycle.mechanicalTime(t)%3<1.5;
+      $('phase-note').textContent=down?'Piston turun · isap LP dan kompresi anular HP.':'Piston naik · kompresi LP dan isap HP.';
+    }
+    const exclusions=[];const w=stage.clientWidth,h=stage.clientHeight;
+    const showRoutes=!solo&&!group&&spread===0&&showTourFlows();
+    $('key').hidden=!started||!showRoutes||!active.some(Boolean);
+    if(started&&spread>0)$('phase-note').textContent='Simulasi tetap berjalan. Pada jarak urai 0%, jalur kembali terlihat di dalam mesin.';
+    else if(started&&(data.id!=='tanabe-h74'||t<2))$('phase-note').textContent=R04Cycle.phase(data.id,t)[2];
+    routes.forEach((r,i)=>{
+      const show=!!active[i]&&showRoutes&&academyRouteVisible(r.id);
+      const start=r.startAt??0, activeTime=Math.max(0,t-start);
+      const mt=R04Cycle.mechanicalTime(t),m0=R04Cycle.mechanicalTime(start);
+      const streamTime=r.stroke?Math.max(0,2*(R04Cycle.strokeSeconds(mt,r.stroke)-R04Cycle.strokeSeconds(m0,r.stroke))):Math.max(0,mt-m0);
+      const strokeMatches=!r.stroke||r.stroke===(mt%3<1.5?'down':'up');
+      flows[i].set({active:show,t:streamTime,emphasis:highlight===r.id,opacity:(highlight&&highlight!==r.id?.52:1)*(strokeMatches?1:.45),progress:Math.min(1,.63+activeTime*1.2),warmup:data.id==='tanabe-h74'&&r.id==='cw'?Math.min(1,Math.max(0,(t-2)/2)):1});
+      const tag=tags[i];tag.hidden=true;
+      if(!show||spread>0||(highlight?r.id!==highlight:!hudRoutes.includes(i)))return;
+      const anchor=r.points[Math.min(r.points.length-1,Math.floor(r.points.length*.65))],v=new T.Vector3(...anchor).project(camera),x=(v.x+1)*w*.5,y=(1-v.y)*h*.5;
+      if(v.z>1||x<15||x>w-20||y<50||y>h-40||exclusions.some(p=>Math.hypot(p.x-x,p.y-y)<24))return;
+      tag.hidden=false;tag.style.left=x+'px';tag.style.top=y+'px';exclusions.push({x,y});
+    });
+  }
+  function pressStart(){
+    if(!started){
+      if(!cutState.enabled){closeAssembly();resetOffsets();spread=0;choose(null);panel('');home();}
+      if(!xrayTouched&&!cutState.enabled)xray=true;
+      visual();started=true;playing=true;t=0;
+    }else playing=!playing;
+    last=performance.now();dirty=true;showTime();
+  }
+  $('main-play').onclick=pressStart;$('main-play').disabled=false;
+  $('stop').onclick=()=>{started=false;playing=false;t=0;dirty=true;};
+  $('reset').onclick=()=>{started=false;playing=false;t=0;if(!xrayTouched)xray=false;visual();dirty=true;};
+  $('phase').oninput=()=>{started=true;playing=false;t=Number($('phase').value);if(!xrayTouched)xray=true;visual();dirty=true;};
+  $('speed').onchange=()=>speed=Number($('speed').value);
+  $('home').onclick=home;
+  const innerFocusId={'shinko-gj-sim':'GJ_IMPELLER_16','tanabe-h74':'TH74-PISTON','alfa-laval-mab206s':'disc_stack'}[data.id];$('r08-inner-focus').textContent={'shinko-gj-sim':'Fokus impeller','tanabe-h74':'Fokus piston','alfa-laval-mab206s':'Fokus disc stack'}[data.id];$('r08-inner-focus').onclick=()=>{cutState.mode='housing';$('cut-kind').value='housing';navigatePart(catalog.get(innerFocusId));};$('r08-labels').onclick=()=>{const on=sim.classList.toggle('r08-show-labels');$('r08-labels').setAttribute('aria-pressed',String(on));$('r08-labels').textContent=on?'Sembunyikan label aliran':'Tampilkan label aliran';};
+  $('xray').onclick=()=>{xrayTouched=true;xray=!xray;visual();};
+  document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>open(b.dataset.mode));
+  $('spread').oninput=()=>{rememberSpread=Number($('spread').value)/100;spread=rememberSpread;$('distance').textContent=$('spread').value+'%';dirty=true;};
+  const ray=new T.Raycaster(),point=new T.Vector2();let down=[];
+  canvas.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];});
+  canvas.addEventListener('pointerup',e=>{
+    if(tourActive)return;
+    if(!down.length||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return;
+    const box=canvas.getBoundingClientRect();point.set((e.clientX-box.left)/box.width*2-1,1-2*(e.clientY-box.top)/box.height);
+    ray.setFromCamera(point,camera);
+    const allowed=meshes.filter(m=>m.o.userData.inspectVisible&&m.p&&!(xray&&isInspectionOccluder(m.p)));const hits=ray.intersectObjects(allowed.map(x=>x.o),false).filter(hit=>!hit.object.userData.r05Clip||hit.object.userData.r05Clip.distanceToPoint(hit.point)>=0);
+    if(hits.length){const hit=hits[0],pick=allowed.find(m=>m.o===hit.object).p;const local=hit.point.clone().applyMatrix4(hit.object.matrixWorld.clone().invert());if(r12Assembly){r11Hit={id:pick.node,obj:hit.object,point:local};choose(pick);r12AssemblyList();return;}closeAssembly();resetOffsets();spread=0;r11Hit={id:pick.node,obj:hit.object,point:local};panel('');choose(pick);}else if(!unmap&&!r12Assembly&&selected){r11Hit=null;choose(null);}
+  });
+  // The parent Alur panel owns navigation when this self-contained page is sandboxed.
+  if(window.self!==window.top){
+    $('back').setAttribute('aria-label','Kembali ke daftar mesin');$('back').title='Kembali ke daftar mesin';
+    $('back').onclick=e=>{e.preventDefault();window.parent.postMessage({type:'orangmesin:close-review'},'*');};
+  }
+  controls.addEventListener('change',()=>dirty=true);stage.addEventListener('click',()=>dirty=true);$('pbody').addEventListener('click',()=>dirty=true);
+  r11Init();$('status').textContent='';list();choose(null);panel('');resize();home();showTime();document.querySelector('.brand small').append(renderer.isSoftware?' · grafis ringan':' · WebGL');window.__omR05={pipeGeometry:r06.metrics,get count(){return parts.length},newIds:r05.newIds,probe:()=>({time:t,playing,started,cut:cutState.enabled,renderer:renderer.isSoftware?'CPU':'WebGL',active:routes.filter(r=>started&&R04Cycle.active(r,t)).length,rotor:root.getObjectByName(parts.find(p=>p.node.endsWith('__R05-ROTOR')).node).quaternion.toArray()})};
+  // R07 bridge to the immutable guided-tour engine and the existing R04 cycle.
+  // The tours never invent a new machine clock or an OEM fault trajectory.
+  const tourData=JSON.parse($('om-tour-data').textContent);
+  const tourTotal=tourData.steps.reduce((n,s)=>n+s.duration_sec,0);
+  const academyOffsets=[0];for(const s of tourData.steps)academyOffsets.push(academyOffsets.at(-1)+s.duration_sec);
+  const tourCallouts=$('tour-pins'),tourBox=$('tour-box'),tourAnchors=new Map();
+  function tourBoxFor(ids){
+    if(!ids.length)return bounds.clone();
+    const box=new T.Box3();root.updateMatrixWorld(true);
+    for(const id of ids){const p=catalog.get(id);if(!p)throw Error('Tur: ID tidak ditemukan '+id);
+      for(const e of meshes)if(matches(e,p)){if(!e.o.geometry.boundingBox)e.o.geometry.computeBoundingBox();box.union(e.o.geometry.boundingBox.clone().applyMatrix4(e.o.matrixWorld));}}
+    if(box.isEmpty())throw Error('Tur: rakitan tanpa geometri');return box;
+  }
+  // Validate bindings against the actual runtime-generated nodes, not just the JSON schema.
+  for(const step of tourData.steps){
+    if(step.visual_state.cutaway_plane!== 'none'&&step.visual_state.cutaway_plane!=='half_z')throw Error('Tur: bidang tidak didukung');
+    tourBoxFor(step.viewer_binding.focus_ids);
+    for(const call of step.callouts){const node=objects.get(call.node_id);if(!node)throw Error('Tur: anchor tidak ditemukan');const anchor=tourBoxFor([call.node_id]).getCenter(new T.Vector3()).applyMatrix4(node.matrixWorld.clone().invert());tourAnchors.set(call.node_id,anchor);}
+    if(step.viewer_binding.route_id&&!routes.some(r=>r.id===step.viewer_binding.route_id))throw Error('Tur: rute tidak ditemukan');
+  }
+  // Fit actual subject bounds rather than the entire surrounding machine.
+  for(const v of r08Recipe){if(v)tourBoxFor([...v.focus,...v.context]);}
+  function visitFocusPoints(ids,box,visit,exact){
+    if(exact){const wanted=new Set(ids),v=new T.Vector3();root.updateMatrixWorld(true);
+      for(const e of meshes)if(e.ancestry.some(p=>wanted.has(p.node))){const a=e.o.geometry.attributes.position;if(!a)continue;
+        for(let i=0;i<a.count;i++){v.fromBufferAttribute(a,i).applyMatrix4(e.o.matrixWorld);visit(v);}}return;}
+    for(const x of [box.min.x,box.max.x])for(const y of [box.min.y,box.max.y])for(const z of [box.min.z,box.max.z])visit(new T.Vector3(x,y,z));
+  }
+  function academyPose(time){resetOffsets();mixer.setTime(R04Cycle.mechanicalTime(time));r05.update();place();root.updateMatrixWorld(true);}
+  function academyMoving(ids){return !!tourStep?.visual_state.flow_active&&ids.some(id=>/TH74-(PISTON|ROD|CRANK|RING)|ROTOR|SHAFT|COUP_|IMPELLER|GJ_NUT_27|GJ_INNER_|GJ_SLEEVE|^spindle$|^disc_stack$|^Lamella_|^bowl_|^wheel$|^drive_shaft$|^friction_drum$|^clutch_shoes$|^pump_.*gear$|^distributor$|^gravity_disc$|^top_disc$|^large_lockring$|^small_lockring$|^sludge_basket$|^cap_nut$|^level_ring$/.test(id));}
+  function academyTracking(ids){return ids.length===1&&/^TH74-(PISTON|RING-LP|RING-HP)(?:__.*)?$/.test(ids[0]);}
+  function exactTourFit(ids){return ids.length>0&&(!academyMoving(ids)||academyTracking(ids));}
+  function academyRouteVisible(id){return !tourActive||tourView!=='isolate';}
+  function academyFollow(){if(!tourActive||tourView==='context'||!tourStep||!academyTracking(focusRecipeIds()))return;if(engine.playing&&engine.elapsedInStep<engine._camDuration)return;const target=tourBoxFor(focusRecipeIds()).getCenter(new T.Vector3());camera.position.add(target.clone().sub(controls.target));controls.target.copy(target);controls.update();camera.updateMatrixWorld();}
+
+  function academyFocusBounds(ids){const box=tourBoxFor(ids);if(!academyMoving(ids)||academyTracking(ids))return box;const now=t;for(const d of [.75,1.5,2.25,3]){academyPose(now+d);box.union(tourBoxFor(ids));}academyPose(now);return box;}
+
+  function tourCamera(step){
+    const ids=tourView==='context'?[]:focusRecipeIds(),box=academyFocusBounds(ids),target=box.getCenter(new T.Vector3()),extent=box.getSize(new T.Vector3());
+    const v=activeView();let dir=v?.direction||new T.Vector3(...step.camera.position).sub(new T.Vector3(...step.camera.target)).toArray();
+    // Look from a useful service angle for manually chosen small components.
+    if(tourManualFocus){dir=tourManualFocus==='GJ_IMPELLER_16'?[-1,.22,.9]:[.65,.25,1.2];}
+    const direction=new T.Vector3(...dir).normalize(),right=new T.Vector3().crossVectors(new T.Vector3(0,1,0),direction).normalize();
+    const up=new T.Vector3().crossVectors(direction,right).normalize(),fov=ids.length?34:36,tan=Math.tan(T.MathUtils.degToRad(fov/2));
+    let distance=0;const measure=point=>{const d=point.clone().sub(target);distance=Math.max(distance,d.dot(direction)+Math.max(Math.abs(d.dot(right))/(tan*Math.max(.15,camera.aspect)),Math.abs(d.dot(up))/tan));};
+    visitFocusPoints(ids,box,measure,ids.length>0);if(academyMoving(ids)&&!academyTracking(ids)){const now=t;for(const off of [.75,1.5,2.25,3]){academyPose(now+off);visitFocusPoints(ids,box,measure,true);}academyPose(now);}
+    distance=Math.max(extent.length()*.025,distance*(ids.length?1.10:1.13),1e-5);
+    return {position:target.clone().addScaledVector(direction,distance).toArray(),target:target.toArray(),fov,transition_sec:step.camera.transition_sec,extent:extent.length(),distance};
+  }
+  function tourReveal(step){
+    const vs=step.visual_state,v=activeView();xray=tourView!=='isolate'&&vs.xray_opacity>0;
+    cutState.enabled=tourView!=='isolate'&&vs.cutaway_plane!=='none';cutState.mode='housing';cutState.scope='machine';cutState.axis=step.viewer_binding.cut_axis||'z';
+    cutState.side=(v?.direction?.[2]??1)>=0?-1:1;cutState.percent=50;
+    if(cutState.enabled&&v){const box=tourBoxFor(v.focus),a=cutState.axis,span=bounds.max[a]-bounds.min[a];cutState.percent=span>0?Math.max(0,Math.min(100,(box.getCenter(new T.Vector3())[a]-bounds.min[a])/span*100)):50;}
+    syncCutControls();visual();
+  }
+  function setTourLens(fit){controls.minDistance=Math.max(1e-5,fit.extent*.018);camera.near=Math.max(1e-6,Math.min(fit.distance*.002,fit.extent*.001));camera.updateProjectionMatrix();}
+  const engine=new window.OrangMesinTourEngine({camera,controls,
+    // Facade is private to the tour engine; OrangMesinFlow API is not replaced.
+    flowApi:{resume:()=>{if(tourActive){tourFinished=false;dirty=true;}},pause:()=>{if(tourActive){playing=false;dirty=true;}},setXray:()=>{},setRpm:()=>{}},
+    onCutaway:()=>{}, // applied with current recipe after the step identity changes
+    onHighlight:ids=>{tourHighlights=new Set(ids);visual();},
+    onFaultMode:fault=>{tourFault=fault;},
+    onStepChange:({index,total,step})=>{
+      tourStep=step;tourManualFocus=null;tourView='context';const b=step.viewer_binding;
+      started=step.visual_state.flow_active;playing=false;t=b.phase_start;speed=step.visual_state.rpm_scale;
+      setHighlight(b.route_id||'');academyPose(t);tourReveal(step);
+      // Keep authored data stable and recompute the camera from actual bounds on each screen size.
+      const fit=tourCamera(step);engine._camEnd={pos:fit.position,target:fit.target,fov:fit.fov};
+      setTourLens(fit);
+      $('tour-count').textContent=(index+1)+' / '+total+' · '+step.duration_sec+' dtk';
+      $('tour-head').textContent=step.headline;$('tour-copy').textContent=step.subtitle;
+      $('tour-badges').replaceChildren(...step.badges.map(v=>element('span',v)));
+      $('tour-bullets').replaceChildren(...(step.hud_card?.bullets||[]).map(v=>element('li',v)));
+      $('tour-bullets').hidden=!(step.hud_card?.bullets||[]).length;
+      $('tour-fault').hidden=!tourFault; $('tour-fault').textContent=tourFault?'Normal → gangguan (ilustrasi kualitatif)':'';
+      tourCallouts.replaceChildren(...step.callouts.map((c,i)=>{const e=element('button',(i+1)+' · '+(R11_TERMS[data.id]?.[c.node_id]?.[0]||c.label),'tour-pin');e.type='button';e.dataset.node=c.node_id;e.style.setProperty('--pin',c.accent_hex||'#D6EFE7');e.setAttribute('aria-pressed','false');e.onclick=()=>tourPick(c.node_id);return e;}));tourFocusNote();
+      $('tour-prev').disabled=index===0;$('tour-next').disabled=index===total-1;
+      academyUpdateStep(index,step);
+      dirty=true;
+    }
+  });
+  function syncCutControls(){ $('cut-axis').value=cutState.axis;$('cut-scope').value=cutState.scope;$('cut-kind').value=cutState.mode;$('cut-position').value=cutState.percent;$('cut-panel').hidden=true; }
+  function tourElapsed(){return tourData.steps.slice(0,Math.max(0,engine.stepIndex)).reduce((n,s)=>n+s.duration_sec,0)+Math.min(tourStep?.duration_sec||0,engine.elapsedInStep);}
+  let academyVoice=false,academySpeech=null,academySpeechBusy=false,academySpoken=-1,academySpeechEpoch=0;
+  function academyCancelSpeech(){academySpeechEpoch++;if(window.speechSynthesis&&academySpeech)window.speechSynthesis.cancel();academySpeech=null;academySpeechBusy=false;}
+  function academyVoiceChoice(){return window.speechSynthesis?.getVoices().find(v=>v.localService&&/^id(?:[-_]|$)/i.test(v.lang));}
+  function academySpeak(){if(!academyVoice||!tourActive||!tourStep||!engine.playing||academySpoken===engine.stepIndex)return;const voice=academyVoiceChoice();if(!voice){academyVoice=false;$('academy-voice').textContent='Suara lokal tidak tersedia';return;}academyCancelSpeech();academySpoken=engine.stepIndex;const u=new SpeechSynthesisUtterance(tourStep.subtitle);u.voice=voice;u.lang=voice.lang;u.rate=1;academySpeech=u;academySpeechBusy=true;const epoch=academySpeechEpoch;u.onend=u.onerror=()=>{if(epoch===academySpeechEpoch){academySpeechBusy=false;academySpeech=null;dirty=true;}};window.speechSynthesis.speak(u);}
+  let academyImpeller=null,academyOriginal=null,academyOpenGeometry=null,academyOpen=false;
+  if(data.id==='shinko-gj-sim'){const e=meshes.filter(x=>x.p?.node==='GJ_IMPELLER_16');if(e.length!==1||!e[0].o.geometry.index||e[0].o.geometry.index.count!==16116||e[0].o.geometry.attributes.position.count!==5436)throw Error('R09 impeller mesh contract');academyImpeller=e[0].o;academyOriginal=academyImpeller.geometry;academyOpenGeometry=academyOriginal.clone();academyOpenGeometry.setIndex(new T.BufferAttribute(academyOriginal.index.array.slice(5760),1));academyOpenGeometry.clearGroups();academyOpenGeometry.setDrawRange(0,10356);}
+  function academyRevealImpeller(on){academyOpen=!!on&&!!academyImpeller;if(academyImpeller)academyImpeller.geometry=academyOpen?academyOpenGeometry:academyOriginal;$('academy-shroud').hidden=!(tourActive&&tourStep?.lesson.reveal_front_shroud);$('academy-shroud').textContent=academyOpen?'Pulihkan shroud depan':'Lihat sudu (sembunyikan shroud)';dirty=true;}
+  function academyInit(){const ch=$('academy-chapter');tourData.chapters.forEach((c,i)=>{const o=element('option',(i+1)+'. '+c.title);o.value=String(i);ch.append(o);});ch.onchange=()=>tourSeek(academyOffsets[tourData.chapters[Number(ch.value)].first]);$('academy-step').onchange=e=>tourSeek(academyOffsets[Number(e.target.value)]);$('academy-repeat').onclick=()=>{tourSeek(academyOffsets[Math.max(0,engine.stepIndex)]);engine.play();academySpeak();};$('academy-voice').onclick=()=>{if(academyVoice){academyVoice=false;academyCancelSpeech();$('academy-voice').textContent='Narasi suara';return;}if(!window.SpeechSynthesisUtterance||!academyVoiceChoice()){$('academy-voice').textContent='Suara lokal ID tidak tersedia';return;}academyVoice=true;academySpoken=-1;$('academy-voice').textContent='Matikan narasi';academySpeak();};$('academy-source').textContent='Visualisasi edukatif · bukan pengukuran atau simulasi fisik gangguan';$('academy-shroud').onclick=()=>academyRevealImpeller(!academyOpen);}
+  function academyUpdateStep(index,step){academyCancelSpeech();academySpoken=-1;const l=step.lesson;academyRevealImpeller(l.reveal_front_shroud);const c=tourData.chapters[l.chapter],sel=$('academy-step');$('academy-chapter').value=String(l.chapter);sel.replaceChildren(...tourData.steps.slice(c.first,c.first+c.count).map((s,i)=>{const o=element('option',(i+1)+'. '+s.headline);o.value=String(c.first+i);return o;}));sel.value=String(index);$('academy-phase').textContent='';$('academy-route').hidden=!l.route;$('academy-route').textContent=l.route?l.route.from+' → '+l.route.to+' · '+(l.visible_routes.length?'fokus visual jalur':'jalur tidak ditampilkan pada inspeksi lokal'):'';$('academy-observe').textContent=l.observation.replace('Penutup sekitar disembunyikan untuk inspeksi lokal; bukan potongan fisik.','Penutup sekitar dibuat tembus pandang; bukan pembongkaran fisik.');
+    const concept=$('academy-concept');concept.hidden=!l.concept_stages;concept.replaceChildren(...(l.concept_stages||[]).map(v=>element('span',v)));const quiz=$('academy-quiz');quiz.hidden=!l.quiz;quiz.replaceChildren();if(l.quiz){quiz.append(element('strong','Cek pemahaman: '+l.quiz.question));const fb=element('p','');fb.setAttribute('aria-live','polite');for(let i=0;i<l.quiz.choices.length;i++){const b=element('button',l.quiz.choices[i]);b.type='button';b.onclick=()=>{engine.pause();fb.textContent=(i===l.quiz.correct?'Benar. ':'Coba lagi. ')+(i===l.quiz.correct?l.quiz.feedback:'Baca kembali penjelasan tahap ini.');tourHUD();dirty=true;};quiz.append(b);}quiz.append(fb);} $('tour-content').scrollTop=0;r10Live();academySpeak();}
+  function academyHUD(){if(!tourStep)return;const l=tourStep.lesson,phase=R04Cycle.phase(data.id,t);let desc=started?phase[1]:'Mesin diam · inspeksi';if(started&&data.id==='tanabe-h74'&&t>=2)desc+=' · '+(R04Cycle.mechanicalTime(t)%3<1.5?'Piston turun: LP isap / HP kompresi':'Piston naik: LP kompresi / HP isap');if(tourStep.viewer_binding.phase_end!=null)desc+=' · pengulangan fase demonstrasi';$('academy-phase').textContent='Fase: '+desc;r10Live();
+    if(l.concept_stages){const i=Math.min(2,Math.floor(engine.elapsedInStep/tourStep.duration_sec*3));Array.from($('academy-concept').children).forEach((e,k)=>e.classList.toggle('academy-current',k===i));}
+    $('academy-chapter-count').textContent='Alur sistem';
+    if(academyVoice&&academySpeech&&window.speechSynthesis){if(engine.playing&&window.speechSynthesis.paused)window.speechSynthesis.resume();else if(!engine.playing&&!window.speechSynthesis.paused)window.speechSynthesis.pause();}if(engine.playing)academySpeak();
+  }
+  function tourHUD(){
+    const elapsed=tourElapsed();$('tour-progress').value=elapsed;$('tour-time').textContent=Math.floor(elapsed)+' / '+tourTotal+' dtk';
+    $('tour-play').textContent=tourFinished?'Ulangi':engine.playing?'Jeda':'Lanjut';
+    if(tourFault){$('tour-fault').textContent='Skema sebab → akibat (ILUSTRASI) · aliran 3D tetap contoh normal';$('tour-fault').classList.add('fault-active');}else $('tour-fault').classList.remove('fault-active');academyHUD();
+  }
+  function tourJumpCamera(){const fit=tourCamera(tourStep);setTourLens(fit);camera.position.set(...fit.position);controls.target.set(...fit.target);camera.fov=fit.fov;camera.updateProjectionMatrix();controls.update();engine._camStart={pos:fit.position,target:fit.target,fov:fit.fov};engine._camEnd={...engine._camStart};dirty=true;}
+  function tourRefit(){if(!tourActive||!tourStep)return;tourJumpCamera();}
+  // Labels are now ordinary buttons outside the canvas, never projected over the machine.
+  function tourPins(){}
+  function tourFocusNote(){
+    $('tour-focus-note').textContent=tourView==='isolate'?'Isolasi atas pilihan pengguna. Kembali ke Mesin utuh untuk melihat hubungan rakitan.':tourView==='detail'?'Kamera mendekat; rakitan lain tetap ada.':'Seluruh mesin tetap dirakit; sorotan dan X-ray membantu mengikuti proses.';
+    $('tour-focus-back').hidden=tourView==='context';
+    for(const b of tourCallouts.children)b.setAttribute('aria-pressed',String(b.dataset.node===tourManualFocus));
+  }
+  function tourPick(id){if(!tourActive||!catalog.has(id))return;engine.pause();r10SetView('detail',id);}
+  $('tour-focus-back').onclick=()=>r10SetView('context');$('tour-focus-back').textContent='Kembali ke mesin utuh';
+  $('tour-label-toggle').onclick=()=>{const hidden=!tourCallouts.hidden;tourCallouts.hidden=hidden;$('tour-label-toggle').textContent=hidden?'Tampilkan label':'Sembunyikan label';$('tour-label-toggle').setAttribute('aria-expanded',String(!hidden));};
+  function tourBegin(){
+    if(tourActive)return;if(r12Assembly)r12CloseAssembly();
+    if(unmap){$('tour-launch').title='Tutup eksplor rakitan sebelum membuka tur';return;}
+    tourSaved={r12Xray,camera:snapshotCamera(),fov:camera.fov,controlsEnabled:controls.enabled,started,playing,t,speed,xray,xrayTouched,spread,rememberSpread,selected,solo,group,mode,highlight,cut:{...cutState},cutPanel:$('cut-panel').hidden,panelCamera};
+    closeAssembly();resetOffsets();spread=0;choose(null);panel('');$('cut-panel').hidden=true;
+    tourActive=true;tourFinished=false;sim.classList.add('tour-active');r11Sync();tourBox.hidden=false;$('tour-live').hidden=false;$('tour-view-row').append($('r12-xray-box'));$('tour-launch').hidden=true;$('tour-media').append($('key'));tourManualFocus=null;
+    controls.enabled=false;$('main-play').disabled=true;$('parts').disabled=true;
+    engine.load(tourData);tourJumpCamera();engine.play();last=performance.now();tourHUD();dirty=true;
+  }
+  function tourExit(){
+    if(!tourActive)return;academyCancelSpeech();academySpoken=-1;engine.pause();tourActive=false;academyRevealImpeller(false);tourFinished=false;tourStep=null;tourFault=null;tourManualFocus=null;tourHighlights.clear();stage.insertBefore($('key'),$('restore-focus'));
+    sim.classList.remove('tour-active');tourBox.hidden=true;$('tour-live').hidden=true;tourView='context';$('tour-launch').hidden=false;tourCallouts.replaceChildren();tourCallouts.classList.remove('fault-active');
+    $('main-play').disabled=false;$('parts').disabled=false;const s=tourSaved;tourSaved=null;r12Xray=s.r12Xray;document.querySelector('.studio-dock').append($('r12-xray-box'));
+    ({started,playing,t,speed,xray,xrayTouched,spread,rememberSpread,selected,solo,group,mode,highlight,panelCamera}=s);
+    Object.assign(cutState,s.cut);syncCutControls();$('cut-panel').hidden=s.cutPanel;
+    camera.fov=s.fov;controls.target.copy(s.camera[0]);camera.position.copy(s.camera[1]);controls.minDistance=s.camera[2];camera.near=s.camera[3];camera.updateProjectionMatrix();controls.enabled=s.controlsEnabled;controls.update();
+    $('speed').value=String(speed);setHighlight(highlight);choose(selected);panel(mode);$('restore-focus').hidden=!panelCamera;visual();showTime();last=performance.now();dirty=true;
+  }
+  function tourSeek(sec){
+    if(!tourActive)return;engine.pause();tourFinished=false;let left=Math.max(0,Math.min(tourTotal,Number(sec))),i=0;
+    while(i<tourData.steps.length-1&&left>=tourData.steps[i].duration_sec){left-=tourData.steps[i].duration_sec;i++;}
+    engine.goTo(i);engine.elapsedInStep=Math.min(left,tourStep.duration_sec);tourFinished=Number(sec)>=tourTotal;tourJumpCamera();tourTick(0);dirty=true;
+  }
+  function tourTick(dt){
+    if(!tourActive)return;
+    const was=engine.playing,previous=engine.stepIndex;
+    if(was){const left=tourStep.duration_sec-engine.elapsedInStep;if(academySpeechBusy&&left<=dt)engine.update(Math.max(0,left-.02));else engine.update(dt);}
+    if(engine.stepIndex!==previous&&$('academy-step-pause').checked){engine.pause();academyCancelSpeech();academySpoken=-1;tourJumpCamera();}
+
+    if(was&&!engine.playing&&engine.stepIndex===tourData.steps.length-1){engine.elapsedInStep=tourStep.duration_sec;tourFinished=true;}
+    started=tourStep.visual_state.flow_active;playing=engine.playing&&started;
+    const b=tourStep.viewer_binding,elapsed=started?Math.min(tourStep.duration_sec,engine.elapsedInStep)*tourStep.visual_state.rpm_scale:0;
+    t=b.phase_start+(b.phase_end!=null?elapsed%Math.max(.01,b.phase_end-b.phase_start):elapsed);
+    // No independent physics clock, and no claim of a calculated failure state.
+    tourHUD();dirty=true;
+  }
+  $('tour-launch').onclick=tourBegin;$('tour-close').onclick=tourExit;
+  $('tour-play').onclick=()=>{if(tourView==='isolate')r10SetView('context');if(tourFinished){tourSeek(0);engine.play();}else if(engine.playing)engine.pause();else engine.play();last=performance.now();tourHUD();dirty=true;};
+  $('tour-prev').onclick=()=>{if(engine.stepIndex>0)tourSeek(tourData.steps.slice(0,engine.stepIndex-1).reduce((n,s)=>n+s.duration_sec,0));};
+  $('tour-next').onclick=()=>{if(engine.stepIndex<tourData.steps.length-1)tourSeek(tourData.steps.slice(0,engine.stepIndex+1).reduce((n,s)=>n+s.duration_sec,0));};
+  $('tour-progress').max=tourTotal;$('tour-progress').oninput=e=>tourSeek(e.target.value);
+  academyInit();r10Init();window.__omR10={probe:r10Probe};
+  document.addEventListener('keydown',e=>{if(tourActive&&e.key==='Escape')tourExit();});
+  new ResizeObserver(()=>tourRefit()).observe(stage);
+  $('tour-launch').disabled=false;
+  r12Init();$('tour-launch').querySelector('small').textContent=tourData.steps.length+' langkah';
+  window.__omTour={probe:()=>({active:tourActive,step:engine.stepIndex,playing:engine.playing,time:tourElapsed(),simTime:t,simPlaying:playing,started,cut:{...cutState},fault:tourFault,renderer:renderer.isSoftware?'CPU':'WebGL',position:camera.position.toArray(),target:controls.target.toArray(),fov:camera.fov,ids:parts.length,activeRoutes:routes.filter(r=>started&&R04Cycle.active(r,t)).length,palette:routes.map(r=>({id:r.id,medium:r.medium,color:color(r)}))})};
+  window.__omAcademy={probe:()=>({chapters:tourData.chapters.length,steps:tourData.steps.length,duration:tourTotal,current:tourStep?.step_id||null,chapter:tourStep?.lesson.chapter??null,route:tourStep?.viewer_binding.route_id||null,phase:tourStep?$('academy-phase').textContent:'',voice:academyVoice,shroudOpen:academyOpen,impellerTriangles:academyImpeller?academyImpeller.geometry.index.count/3:null,quiz:!!tourStep?.lesson.quiz}),seek:sec=>tourSeek(sec)};
+  window.__omR08={probe:()=>{root.updateMatrixWorld(true);camera.updateMatrixWorld();const ids=focusRecipeIds();const box=tourBoxFor(ids);let left=Infinity,right=-Infinity,bottom=Infinity,top=-Infinity;visitFocusPoints(ids,box,point=>{const q=point.clone().project(camera);left=Math.min(left,q.x);right=Math.max(right,q.x);bottom=Math.min(bottom,q.y);top=Math.max(top,q.y);},ids.length>0);return {focus:ids,manual:tourManualFocus,view:activeView()?.note||'',stage:[stage.clientWidth,stage.clientHeight],projected:{left,right,bottom,top},fitBasis:ids.length?(academyMoving(ids)&&!academyTracking(ids)?'sampled_motion_vertices':'mesh_vertices'):'overview_bbox',labelOverlays:stage.querySelectorAll('.tour-pin').length,cutKind:cutState.mode,showFlow:showTourFlows(),parts:parts.length,renderer:renderer.isSoftware?'CPU':'WebGL'};},inspect:ids=>Object.fromEntries(ids.map(id=>[id,meshes.filter(e=>e.ancestry.some(p=>p.node===id)).map(e=>({node:e.o.name,part:e.p?.node,visible:e.o.userData.inspectVisible,clipped:!!e.o.userData.r05Clip,opacity:e.mats[0].opacity,depthWrite:e.mats[0].depthWrite}))]))};
+
+  function frame(now){
+    requestAnimationFrame(frame);
+    if(!playing&&!dirty&&!(tourActive&&engine.playing)){last=now;return;}
+    if((playing||(tourActive&&engine.playing))&&!dirty&&renderer.isSoftware&&now-last<48)return;
+    const dt=last?Math.max(0,Math.min(.25,(now-last)/1000)):0;last=now;
+    if(tourActive)tourTick(dt);else if(playing)t+=dt*speed;
+    camera.updateMatrixWorld();clockFrame();academyFollow();renderer.render(scene,camera);
+    if(renderer.isSoftware){for(const flow of flows)flow.draw2D(renderer.ctx,canvas.width,canvas.height);}
+    tourPins();r11Leader();dirty=false;
+  }
+  requestAnimationFrame(frame);
+})().catch(err=>{document.getElementById('status').textContent='Model belum dapat dibuka. '+err.message;console.error(err);});
+</script></body></html>

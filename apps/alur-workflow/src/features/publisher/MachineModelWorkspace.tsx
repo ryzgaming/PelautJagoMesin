@@ -31,6 +31,7 @@ import {
 import "../artifacts/artifacts.css";
 import "./machine-model-workspace.css";
 import OwnerMachinePreview from "./OwnerMachinePreview";
+import {isReviewProduct} from "./review-runtime/assemble";
 
 type Props = {
   id: string;
@@ -280,7 +281,7 @@ export default function MachineModelWorkspace(props: Props) {
         </p>
       )}
       <div hidden={tab !== "preview"}>
-        <div className="artifact-compare-controls">
+        {!isReviewProduct(product?.id || "") && <div className="artifact-compare-controls">
           <button disabled aria-describedby={"compare-note-" + id}>
             <Columns2 size={16} />
             Bandingkan versi
@@ -303,13 +304,13 @@ export default function MachineModelWorkspace(props: Props) {
               </select>
             </label>
           )}
-        </div>
+        </div>}
         <p id={"compare-note-" + id} className="artifact-inline-note">
-          Perbandingan memerlukan dua versi model dengan preview yang terikat ke
-          sumbernya. Snapshot repositori saja belum menjadi dua versi model.
+          {isReviewProduct(product?.id || "") ? "Satu preview privat R12 melalui runtime bersama. Revisi lama tidak dijalankan." : "Perbandingan memerlukan dua versi model dengan preview yang terikat ke sumbernya. Snapshot repositori saja belum menjadi dua versi model."}
         </p>
         {product?.sourceReady ? (
           <OwnerMachinePreview
+            key={product.id}
             productId={product.id}
             title={title}
             template={chosenTemplate}
@@ -341,7 +342,7 @@ export default function MachineModelWorkspace(props: Props) {
         )}
         <p className="artifact-inline-note">
           {product
-            ? "Preview memakai workspace aktif dan pilihan template di panel ini. Pilihan template preview tidak mengubah draf publikasi atau geometri mesin."
+            ? isReviewProduct(product.id) ? "R12 review privat: panel MCC, eksplor rakitan bernama, X-ray geser, tekanan relatif dan tur sistem. QA independen/OEM belum terverifikasi. Tidak mengubah katalog." : "Preview memakai workspace aktif dan pilihan template di panel ini. Pilihan template preview tidak mengubah draf publikasi atau geometri mesin."
             : "Status review dan publikasi tidak berubah saat membuka panel ini."}
         </p>
       </div>

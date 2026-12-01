@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Box, Maximize2, Minimize2, Play, RefreshCw } from "lucide-react";
 import { alurBase } from "../../paths";
+import { isReviewProduct } from "./review-runtime/assemble";
 import {
   preparePremiumWorkspace,
   prepareShinkoWorkspace,
@@ -39,14 +40,18 @@ export default function OwnerMachinePreview({
   templateRef.current = template;
   useEffect(() => () => controller.current?.abort(), []);
   useEffect(() => {
+    if(isReviewProduct(productId))return;
     frame.current?.contentWindow?.postMessage(
       { channel, version: 1, type: "preference", templateId: template },
       "*",
     );
-  }, [template]);
+  }, [template,productId]);
   useEffect(() => {
     const message = (event: MessageEvent) => {
       const data = event.data;
+      if(event.source===frame.current?.contentWindow&&event.origin==="null"&&data?.type==="orangmesin:close-review") {
+        closePreview(); return;
+      }
       if (
         event.source !== frame.current?.contentWindow ||
         event.origin !== "null" ||
@@ -94,6 +99,12 @@ export default function OwnerMachinePreview({
     setError("");
     setHtml("");
     try {
+      if(isReviewProduct(productId)) {
+        const {loadReview}=await import("./review-runtime/load");
+        const prepared=await loadReview(alurBase,productId,current.signal);
+        if(!current.signal.aborted)setHtml(prepared);
+        return;
+      }
       if (!legacyProducts.has(productId))
         throw Error(
           "Preview model ini menunggu paket versi yang terdaftar di Artefak.",
@@ -158,6 +169,11 @@ export default function OwnerMachinePreview({
       if (!current.signal.aborted) setLoading(false);
     }
   }
+  function closePreview(){
+    controller.current?.abort();
+    if(document.fullscreenElement===container.current)void document.exitFullscreen?.().catch(()=>{});
+    setExpanded(false);setNativeFullscreen(false);setHtml("");setLoading(false);setError("");
+  }
   async function fullscreen() {
     if (nativeFullscreen) {
       await document.exitFullscreen?.();
@@ -184,7 +200,7 @@ export default function OwnerMachinePreview({
       }
     >
       <div>
-        <strong>{title} · workspace aktif</strong>
+        <strong>{title} · {isReviewProduct(productId) ? "R12 review privat" : "workspace aktif"}</strong>
         {html && (
           <button
             onClick={() => void fullscreen()}
@@ -202,6 +218,7 @@ export default function OwnerMachinePreview({
             {expanded || nativeFullscreen ? "Tutup layar penuh" : "Layar penuh"}
           </button>
         )}
+        {html && <button onClick={closePreview}>Tutup preview</button>}
       </div>
       {html ? (
         <iframe

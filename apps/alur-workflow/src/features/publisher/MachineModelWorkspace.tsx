@@ -308,7 +308,7 @@ export default function MachineModelWorkspace(props: Props) {
           )}
         </div>
         <p id={"compare-note-" + id} className="artifact-inline-note">
-          {hasReview ? "R10 mempertahankan 119 langkah pembelajaran tiga mesin. Mesin utuh adalah tampilan bawaan, dengan label proses dan fase selalu terlihat; pilih Dekatkan atau Isolasi secara manual. Kandidat dapat dibuka layar penuh tanpa memuat ulang." : "Perbandingan memerlukan dua versi model dengan preview yang terikat ke sumbernya. Snapshot repositori saja belum menjadi dua versi model."}
+          {hasReview ? "R11: klik komponen untuk satu label ringkas. Daftar dan referensi lengkap tersedia atas permintaan. 119 langkah pembelajaran dan layar penuh R10 tetap dipertahankan." : "Perbandingan memerlukan dua versi model dengan preview yang terikat ke sumbernya. Snapshot repositori saja belum menjadi dua versi model."}
         </p>
         <div className={hasReview && compareReview ? "review-model-compare" : undefined}>
         {product && hasReview && <ModelReview key={product.id} productId={product.id} title={title}/>}
@@ -352,7 +352,7 @@ export default function MachineModelWorkspace(props: Props) {
       </div>
       {tab === "source" && (
         <div className="artifact-source">
-          {hasReview && <p className="artifact-inline-note">R10 menggunakan geometri R06 dan kurikulum R09. X-ray memperlihatkan hubungan rakitan, bukan otomatis mengisolasi mesh. Shroud depan impeller dapat disembunyikan sementara pada pelajaran sudu. Gangguan hanya ilustrasi; QA independen, OEM, audio lokal dan WebGL belum terverifikasi. Revisi lama diarsipkan privat. Panel Komponen memuat sumber dan batas pengukuran tiap revisi.</p>}
+          {hasReview && <p className="artifact-inline-note">R11 menambahkan 71 keterangan pilihan dengan istilah kamar mesin; sisanya mempertahankan keterangan sumber dan status belum diaudit. Geometri R06, tur R09 dan akses R10 tetap. Gangguan ilustratif. Realisme rotasi disc, QA independen, OEM dan WebGL belum terverifikasi.</p>}
           <div className="artifact-source-summary">
             <h3>{versionLabel}</h3>
             <p>

@@ -15,6 +15,11 @@
       "responsibility": "Compare actual render images with reference and baseline using same camera/phase. Inspect brightness, geometry readability, material separation, shader compilation, section clipping and operation. Test WebGL and fallback separately; desktop and 390×844 emulation; no physical-device performance claim without evidence. Remain independent of producer."
     },
     {
+      "id": "om_qa_learning_completeness",
+      "path": ".codex/agents/om_qa_learning_completeness.toml",
+      "responsibility": "Audit independen kelengkapan mekanisme, bukti OEM, tujuan belajar, perbedaan ilustrasi/fisika, keterbacaan, state entry, transisi dan kuis; kembalikan bukti render dan hash."
+    },
+    {
       "id": "om_qa_motor_cut_piping",
       "path": ".codex/agents/om_qa_motor_cut_piping.toml",
       "responsibility": "Never create or repair the model you audit. Open actual mesh and source, inspect motor internals, rotor/stator/shaft/bearing clearance and motion, section planes and resets, instrument line continuity and source status. Return concrete findings with source, screenshot/mesh/pose evidence and hash. Report UNVERIFIED when OEM/GPU/independent launcher unavailable. No fabricated execution receipts."
@@ -30,6 +35,11 @@
       "responsibility": "Responsible for preventing text and callout occlusion of the model. Use outside-stage label rails, accessible optional label toggle and local focus controls; inspect actual desktop/mobile render, focus order, scrolling and labels during motion. Coordinate with om-camera-choreographer. Reject text covering the focused mesh. Preserve simulation and route data."
     },
     {
+      "id": "om_sp_curriculum_decomposition",
+      "path": ".codex/agents/om_sp_curriculum_decomposition.toml",
+      "responsibility": "Urai setiap sistem menjadi tujuan belajar atomik, bab, langkah, fase, penjelasan sebab-proses-akibat, pengamatan dan kuis; cocokkan inventaris aktual dan referensi."
+    },
+    {
       "id": "om_sp_electric_motor_detail",
       "path": ".codex/agents/om_sp_electric_motor_detail.toml",
       "responsibility": "Identify actual motor frame/type, separate housing/end shields, fan/cowl, terminal, shaft, stator/rotor, bearing/retainer/fastener. Use model-specific section and spare-parts evidence. Where evidence is missing, preserve exact exterior datum and mark internal geometry ESTIMATED. Check annular clearances, shaft continuity, component hierarchy and static/moving classification. Never claim a generic rotor or six terminals is an exact OEM part list."
@@ -43,6 +53,16 @@
       "id": "om_sp_instrument_pipe_detail",
       "path": ".codex/agents/om_sp_instrument_pipe_detail.toml",
       "responsibility": "Map every existing instrument tapping, fitting, union, valve, support and physical pipe to evidence and port IDs. Pressure impulse tubing is not continuous through-flow. Measure continuity and gaps, protect casting when boring ports; do not infer a physical pipe from a schematic centerline."
+    },
+    {
+      "id": "om_sp_merchant_marine_engineering",
+      "path": ".codex/agents/om_sp_merchant_marine_engineering.toml",
+      "responsibility": "Review component captions, learning narration, maintenance and fault terminology for merchant-vessel engine-room use. Preserve exact OEM names, variant, identifiers and evidence; distinguish maker terms, familiar aliases and unsupported details. Use clear Indonesian with customary English maritime terms, define abbreviations, and enforce safe maintenance wording. Hand off to distinct learning and visual QA."
+    },
+    {
+      "id": "om_sp_narration_sync",
+      "path": ".codex/agents/om_sp_narration_sync.toml",
+      "responsibility": "Sinkronkan narasi Indonesia opsional, teks, fase gerak, dan transisi; uji suara lokal serta fallback, tanpa klaim audio yang tidak teruji."
     },
     {
       "id": "om_sp_section_cut_interaction",
@@ -123,21 +143,6 @@
       "id": "spesialis_turbo_udara_gas",
       "path": ".codex/agents/spesialis_turbo_udara_gas.toml",
       "responsibility": "Spesialis Turbo, udara masuk dan gas buang untuk bukti bentuk, identitas subkomponen dan kelengkapan internal."
-    },
-    {
-      "id": "om_sp_curriculum_decomposition",
-      "path": ".codex/agents/om_sp_curriculum_decomposition.toml",
-      "responsibility": "Urai setiap sistem menjadi tujuan belajar atomik, bab, langkah, fase, penjelasan sebab-proses-akibat, pengamatan dan kuis; cocokkan inventaris aktual dan referensi."
-    },
-    {
-      "id": "om_sp_narration_sync",
-      "path": ".codex/agents/om_sp_narration_sync.toml",
-      "responsibility": "Sinkronkan narasi Indonesia opsional, teks, fase gerak, dan transisi; uji suara lokal serta fallback, tanpa klaim audio yang tidak teruji."
-    },
-    {
-      "id": "om_qa_learning_completeness",
-      "path": ".codex/agents/om_qa_learning_completeness.toml",
-      "responsibility": "Audit independen kelengkapan mekanisme, bukti OEM, tujuan belajar, perbedaan ilustrasi/fisika, keterbacaan, state entry, transisi dan kuis; kembalikan bukti render dan hash."
     }
   ],
   "skills": [
@@ -161,6 +166,13 @@
       "entrypoint": ".agents/skills/lookdev-efek-mesin/SKILL.md",
       "claude_alias": ".claude/skills/lookdev-efek-mesin",
       "responsibility": "Poles shader dan gaya efek bersama dengan bukti sebelum/sesudah."
+    },
+    {
+      "id": "orangmesin-maritime-terminology",
+      "path": ".agents/skills/orangmesin-maritime-terminology",
+      "entrypoint": ".agents/skills/orangmesin-maritime-terminology/SKILL.md",
+      "claude_alias": ".claude/skills/orangmesin-maritime-terminology",
+      "responsibility": "Standar istilah maritim niaga, label komponen, penjelasan kerja dan keselamatan berdasarkan OEM."
     }
   ],
   "toolkit": {

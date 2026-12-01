@@ -13,3 +13,7 @@
 ## Mandatory visibility gate (R08)
 
 R08 owner gate: use actual node IDs and vertex projection for local focus, conservative motion bounds for moving mechanisms; no full-machine framing of a microcomponent. All callout text outside the model canvas, label buttons focus one part and allow return. Preserve inner components when cutting shells; verify actual desktop/HP frames, including all animated phases. Follow qa/VISIBILITY-GATE.md.
+
+## Mandatory Academy gate (R09)
+
+Untuk Academy, fokus setiap langkah ke vertex aktual, nilai occlusion visual, ikuti komponen bergerak bila diperlukan dan uji seluruh state entry desktop/mobile. Ikuti PEDAGOGY-GATE.md.

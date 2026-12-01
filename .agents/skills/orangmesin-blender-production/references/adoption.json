@@ -165,6 +165,13 @@
         "Orang Mesin owner R07 findings; Gemini guided tour & visual forensics packages"
       ],
       "rule": "# Mandatory inspection visibility gate — R08\n\nOwner findings: labels covered machine; section plane cut impeller; bowl concealed disc stack in X-ray; camera framed too much context. Apply to all machines and all guided tours, not just these three.\n\n- Annotation layout: no text callout overlays on the machine during a tour. Use a separate rail/dock with hide/show, and actionable component labels. On phone, labels and playback controls must be usable without obscuring the canvas. Manual route labels are optional and default hidden; do not remove underlying route data.\n- Internal reveal: classify each mesh by its nearest actual part owner; do not propagate shell flags to internal descendants. Maintain independent shell-only clipping (default) and explicit all-mesh technical section modes. Check each axis, side, position, cut reset and moving internals. X-ray must reveal nested enclosures (including rotating bowl body/hood) while keeping intended inner mesh geometry complete. Distinguish hiding/ghosting for educational inspection from actual sectioning. Verify real cavity visibility; no invented OEM count.\n- Camera: choose one meaningful focal subject per detail beat using actual node IDs and projected mesh vertices or a conservative swept envelope for moving parts. Never include whole-machine bounds for a micro-part shot. Reject empty or clipped focal bounds; aim for at least 60% of the relevant viewport span on the dominant axis (test actual rendered mesh and readability; a geometric bound alone is not proof). Hide unrelated context only in a labeled focus mode. Provide a component-focus action and chapter-return action; preserve existing camera, clock, phase and cut state on exit. Sample moving states and automatic transitions, not just a static screenshot.\n- QA: run the actual viewer on desktop and 390x844 emulated phone; take screenshots of every beat, manual X-ray, internal focus and optional true section. Check critical internal mesh visibility/clipping/material opacity (e.g., impeller, rotor, piston and all modeled discs). Check no label in the stage, no horizontal overflow, focal frame, start/pause/seek/replay/restore and visual baseline from identical camera and phase. Use tools/test_r08_viewer.py and tools/test_r08_regression.py against authorized private fixture HTML for these machines; extend assertions for new machines. Do not publish premium files in public CI. CPU and WebGL results must be separate; physical-device and independent auditor claims require separate evidence. Reject candidate when any critical visibility test fails. Preserve screenshot/hash and correction loop.\n\nProducer: om_sp_annotation_layout, om_sp_section_cut_interaction, om-camera-choreographer (focus), relevant machine specialist. Independent reviewer: om_qa_tour_visibility with om-tour-qa-auditor and om-visual-forensics-qa. Do not claim invocation from a profile or prepared packet. Reconcile PR #53 when integrating into production."
+    },
+    "academy-pedagogy": {
+      "title": "Academy curriculum, causal lessons and learning completeness",
+      "source": [
+        "Orang Mesin owner R08 feedback; R09 Academy; Guided Tour Suite"
+      ],
+      "rule": "Follow agensi/subagents/om-guided-tour-suite/qa/PEDAGOGY-GATE.md. Decompose actual inventory and routes into atomic learning objectives, causal explanations, observed mechanism phases, and quizzes. Keep visibility gate. Verify state entry at desktop/mobile, playback, narration fallback and matched-state regression. Mark conceptual faults, inferred data and unavailable OEM evidence. Independent QA requires distinct actual execution."
     }
   },
   "role_modules": {
@@ -221,7 +228,8 @@
       "motion",
       "cinematic",
       "export-runtime",
-      "tour-visibility"
+      "tour-visibility",
+      "academy-pedagogy"
     ],
     "qa": [
       "execution-safety",
@@ -231,7 +239,8 @@
       "material-lookdev",
       "motion",
       "export-runtime",
-      "tour-visibility"
+      "tour-visibility",
+      "academy-pedagogy"
     ]
   },
   "profile_modules": {
@@ -671,6 +680,37 @@
       "reference-fit",
       "export-runtime",
       "tour-visibility"
+    ],
+    "om_sp_curriculum_decomposition": [
+      "execution-safety",
+      "director",
+      "material-lookdev",
+      "motion",
+      "cinematic",
+      "export-runtime",
+      "tour-visibility",
+      "academy-pedagogy"
+    ],
+    "om_sp_narration_sync": [
+      "execution-safety",
+      "director",
+      "material-lookdev",
+      "motion",
+      "cinematic",
+      "export-runtime",
+      "tour-visibility",
+      "academy-pedagogy"
+    ],
+    "om_qa_learning_completeness": [
+      "execution-safety",
+      "independent-qa",
+      "reference-fit",
+      "geometry",
+      "material-lookdev",
+      "motion",
+      "export-runtime",
+      "tour-visibility",
+      "academy-pedagogy"
     ]
   },
   "profile_basis": {

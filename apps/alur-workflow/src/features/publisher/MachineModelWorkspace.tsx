@@ -308,7 +308,7 @@ export default function MachineModelWorkspace(props: Props) {
           )}
         </div>
         <p id={"compare-note-" + id} className="artifact-inline-note">
-          {hasReview ? "R08 memperjelas tur dengan label di panel terpisah, fokus lokal, dan potongan rumah yang mempertahankan komponen dalam. Gunakan X-ray untuk melihat bagian internal; tombol Fokus internal membuka bagian utama. Revisi lama tetap diarsipkan." : "Perbandingan memerlukan dua versi model dengan preview yang terikat ke sumbernya. Snapshot repositori saja belum menjadi dua versi model."}
+          {hasReview ? "R09 memperdalam pembelajaran menjadi bab dan langkah mekanisme. Pilih Tur pembelajaran, ulangi langkah atau jeda tiap langkah. Label tetap di luar kanvas; X-ray dan potongan rumah menjaga internal. Revisi lama tetap diarsipkan." : "Perbandingan memerlukan dua versi model dengan preview yang terikat ke sumbernya. Snapshot repositori saja belum menjadi dua versi model."}
         </p>
         <div className={hasReview && compareReview ? "review-model-compare" : undefined}>
         {product && hasReview && <ModelReview key={product.id} productId={product.id} title={title}/>}
@@ -352,7 +352,7 @@ export default function MachineModelWorkspace(props: Props) {
       </div>
       {tab === "source" && (
         <div className="artifact-source">
-          {hasReview && <p className="artifact-inline-note">R08 memperbaiki keterbacaan tur, X-ray dan potongan tanpa mengubah geometri R06. Ketebalan dan detail estimasi tetap berlabel; gangguan hanya ilustrasi. QA independen dan WebGL belum terverifikasi. Revisi lama diarsipkan privat. Panel Komponen memuat sumber dan batas pengukuran tiap revisi.</p>}
+          {hasReview && <p className="artifact-inline-note">R09 menggunakan geometri R06 dan inspeksi R08. Shroud depan impeller Shinko dapat disembunyikan sementara untuk melihat sudu asli mesh; jumlah/bentuk OEM belum terkonfirmasi. Gangguan hanya skema edukatif, bukan simulasi fisik. QA independen, audio lokal dan WebGL belum terverifikasi. Revisi lama diarsipkan privat. Panel Komponen memuat sumber dan batas pengukuran tiap revisi.</p>}
           <div className="artifact-source-summary">
             <h3>{versionLabel}</h3>
             <p>

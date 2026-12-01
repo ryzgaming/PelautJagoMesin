@@ -8,3 +8,7 @@
   - Setiap babak `fault_simulation` wajib mencantumkan lencana `ILUSTRASI`.
   - Dilarang mengubah API publik `OrangMesinFlow` / `OrangMesinFire`; efek gangguan hanya memanggil parameter yang sah atau overlay HUD ringan.
 - **Handoff Berikutnya:** Menyerahkan `tour_<machine_id>.json` ke `om-tour-qa-auditor`.
+
+## Mandatory Academy gate (R09)
+
+Untuk Academy, jelaskan kegagalan dalam tahapan penyebab, perubahan dan akibat. Overlay kualitatif tidak boleh disebut simulasi fisik. Ikuti PEDAGOGY-GATE.md.

@@ -13,3 +13,7 @@
 ## Mandatory visibility gate (R08)
 
 R08 owner gate: schema is not enough. Require actual screenshots for each beat and manual X-ray/cut, protected inner mesh flags, focal frame coverage/readability, no on-stage text callouts, mobile label controls, playback and restoration. Follow qa/VISIBILITY-GATE.md and Visual Forensics. No independent PASS without a distinct auditor.
+
+## Mandatory Academy gate (R09)
+
+Untuk Academy, audit bab, langkah atomik, fase/route, kuis, narasi lokal/fallback, actual frame dan restore. Durasi/subtitle mengikuti schema Academy, bukan batas tur ringkas. Ikuti PEDAGOGY-GATE.md.

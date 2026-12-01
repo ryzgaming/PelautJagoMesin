@@ -308,7 +308,7 @@ export default function MachineModelWorkspace(props: Props) {
           )}
         </div>
         <p id={"compare-note-" + id} className="artifact-inline-note">
-          {hasReview ? "R09 memperdalam pembelajaran menjadi bab dan langkah mekanisme. Pilih Tur pembelajaran, ulangi langkah atau jeda tiap langkah. Label tetap di luar kanvas; X-ray dan potongan rumah menjaga internal. Revisi lama tetap diarsipkan." : "Perbandingan memerlukan dua versi model dengan preview yang terikat ke sumbernya. Snapshot repositori saja belum menjadi dua versi model."}
+          {hasReview ? "R10 mempertahankan 119 langkah pembelajaran tiga mesin. Mesin utuh adalah tampilan bawaan, dengan label proses dan fase selalu terlihat; pilih Dekatkan atau Isolasi secara manual. Kandidat dapat dibuka layar penuh tanpa memuat ulang." : "Perbandingan memerlukan dua versi model dengan preview yang terikat ke sumbernya. Snapshot repositori saja belum menjadi dua versi model."}
         </p>
         <div className={hasReview && compareReview ? "review-model-compare" : undefined}>
         {product && hasReview && <ModelReview key={product.id} productId={product.id} title={title}/>}
@@ -352,7 +352,7 @@ export default function MachineModelWorkspace(props: Props) {
       </div>
       {tab === "source" && (
         <div className="artifact-source">
-          {hasReview && <p className="artifact-inline-note">R09 menggunakan geometri R06 dan inspeksi R08. Shroud depan impeller Shinko dapat disembunyikan sementara untuk melihat sudu asli mesh; jumlah/bentuk OEM belum terkonfirmasi. Gangguan hanya skema edukatif, bukan simulasi fisik. QA independen, audio lokal dan WebGL belum terverifikasi. Revisi lama diarsipkan privat. Panel Komponen memuat sumber dan batas pengukuran tiap revisi.</p>}
+          {hasReview && <p className="artifact-inline-note">R10 menggunakan geometri R06 dan kurikulum R09. X-ray memperlihatkan hubungan rakitan, bukan otomatis mengisolasi mesh. Shroud depan impeller dapat disembunyikan sementara pada pelajaran sudu. Gangguan hanya ilustrasi; QA independen, OEM, audio lokal dan WebGL belum terverifikasi. Revisi lama diarsipkan privat. Panel Komponen memuat sumber dan batas pengukuran tiap revisi.</p>}
           <div className="artifact-source-summary">
             <h3>{versionLabel}</h3>
             <p>

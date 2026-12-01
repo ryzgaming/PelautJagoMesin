@@ -1,0 +1,143 @@
+{
+  "base": "331647683a6899f434097ec1c7ccc2a8290213a5",
+  "scope": "CPU browser fixture tests on pinned R09 compositions; not independent QA",
+  "cases": [
+    {
+      "machine": "alfa-laval-mab206s",
+      "viewport": [
+        1100,
+        760
+      ],
+      "renderer": "CPU",
+      "steps": 49,
+      "all_mesh_flags_visible": true,
+      "persistent_caption": true,
+      "housing_cut_preserved": true,
+      "min_stage_height": 499.27,
+      "manual_detail_no_hide": true,
+      "explicit_isolate_resets": true,
+      "restore": true,
+      "screenshot_samples": 2,
+      "errors": []
+    },
+    {
+      "machine": "alfa-laval-mab206s",
+      "viewport": [
+        390,
+        844
+      ],
+      "renderer": "CPU",
+      "steps": 49,
+      "all_mesh_flags_visible": true,
+      "persistent_caption": true,
+      "housing_cut_preserved": true,
+      "min_stage_height": 309.02,
+      "manual_detail_no_hide": true,
+      "explicit_isolate_resets": true,
+      "restore": true,
+      "screenshot_samples": 2,
+      "errors": []
+    },
+    {
+      "machine": "shinko-gj-sim",
+      "viewport": [
+        1100,
+        760
+      ],
+      "renderer": "CPU",
+      "steps": 28,
+      "all_mesh_flags_visible": true,
+      "persistent_caption": true,
+      "housing_cut_preserved": true,
+      "min_stage_height": 499.27,
+      "manual_detail_no_hide": true,
+      "explicit_isolate_resets": true,
+      "restore": true,
+      "screenshot_samples": 2,
+      "errors": []
+    },
+    {
+      "machine": "shinko-gj-sim",
+      "viewport": [
+        390,
+        844
+      ],
+      "renderer": "CPU",
+      "steps": 28,
+      "all_mesh_flags_visible": true,
+      "persistent_caption": true,
+      "housing_cut_preserved": true,
+      "min_stage_height": 306.12,
+      "manual_detail_no_hide": true,
+      "explicit_isolate_resets": true,
+      "restore": true,
+      "screenshot_samples": 2,
+      "errors": []
+    },
+    {
+      "machine": "tanabe-h74",
+      "viewport": [
+        1100,
+        760
+      ],
+      "renderer": "CPU",
+      "steps": 42,
+      "all_mesh_flags_visible": true,
+      "persistent_caption": true,
+      "housing_cut_preserved": true,
+      "min_stage_height": 499.27,
+      "manual_detail_no_hide": true,
+      "explicit_isolate_resets": true,
+      "restore": true,
+      "screenshot_samples": 2,
+      "errors": []
+    },
+    {
+      "machine": "tanabe-h74",
+      "viewport": [
+        390,
+        844
+      ],
+      "renderer": "CPU",
+      "steps": 42,
+      "all_mesh_flags_visible": true,
+      "persistent_caption": true,
+      "housing_cut_preserved": true,
+      "min_stage_height": 309.02,
+      "manual_detail_no_hide": true,
+      "explicit_isolate_resets": true,
+      "restore": true,
+      "screenshot_samples": 2,
+      "errors": []
+    }
+  ],
+  "entry_checks": 238,
+  "fullscreen": {
+    "scope": "ACTUAL_HELPER_AND_CSS_CHROMIUM_FIXTURE",
+    "initial_mode": "native",
+    "forced_denial_fallback": true,
+    "iframe_identity_preserved": true,
+    "exit": true,
+    "page_errors": [],
+    "authenticated_parent_ui": "UNVERIFIED"
+  },
+  "source_sha256": {
+    "apps/alur-workflow/functions/_shared/review-r10.ts": "5a0d229ea6e98f23ccaf0be559144199f2e8810bf0bc3945bc4f6cecf4801195",
+    "apps/alur-workflow/functions/_shared/review-r10-data.ts": "1b633ce443aaabcecc65bb433134c8cfb1c66a85c9aa6bbbbb6850647b513601",
+    "agensi/subagents/om-guided-tour-suite/runtime/r10/context.js": "747068c2c2f8b3b846bb208d6d163ed911a9b18269026e71afc7440624076f0e",
+    "agensi/subagents/om-guided-tour-suite/runtime/r10/live.html": "aa3a65a119e1bf68df702f59a5d836c25a06a854eeac64d368d2dd9dfed6ac01",
+    "agensi/subagents/om-guided-tour-suite/runtime/r10/tour.css": "c8744471336b8096c21f239a1183423629d5c5ec2cdff802aacd8beadc06b9f4",
+    "agensi/subagents/om-guided-tour-suite/tools/generate_r10_data.py": "6205db02b98c80f1cba278586cd15131511829de6c6ef4b365a6a158fccdd789",
+    "agensi/subagents/om-guided-tour-suite/tools/test_r10_viewer.py": "e3ee41ccd39c52c1db1416176c481708b8f4883d238da649b7a075c5d7ce9225",
+    "agensi/subagents/om-guided-tour-suite/tools/test_r10_fullscreen.py": "4c1fa8595f16635187fe674d1e124720772cf94e6a5c800d0230ae57f119e9a4",
+    "apps/alur-workflow/src/features/publisher/ModelReview.tsx": "36503773f15d38524ec5248092a1978de7619c61b1539a6f92ece386405edc0b",
+    "apps/alur-workflow/src/features/publisher/candidateFullscreen.ts": "988fcaa227665fb228d901adb361f3fd0c581e333742db1518149c9b1c97209b",
+    "agensi/subagents/om-guided-tour-suite/qa/r10-fullscreen-css-reference.css": "fdea574493d6898a306f6692466af4e365df836f209faa3b720394346813932e"
+  },
+  "limitations": [
+    "Entry-state checks and representative screenshots, not full continuous animation validation.",
+    "Full model remains present by mesh visibility; X-ray ghosts context and may obscure details in some angles.",
+    "Actual helper/CSS tested in Chromium, authenticated React host not tested locally.",
+    "GPU, independent AI QA, OEM and complete app CI unverified."
+  ]
+}

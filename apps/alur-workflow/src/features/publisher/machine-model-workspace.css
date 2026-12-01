@@ -131,3 +131,10 @@
 
 .review-model-compare {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr)); gap:14px;}
 .review-model-compare > * {min-width:0;}
+
+/* R10 owner review: fullscreen/fallback keeps the same authorized iframe mounted. */
+.publisher-studio .candidate-review>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;flex:0 0 auto}
+.publisher-studio .candidate-review-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.publisher-studio .candidate-review.is-expanded,.publisher-studio .candidate-review:fullscreen{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;max-width:none;max-height:none;display:flex;flex-direction:column;z-index:2147483000;margin:0;border:0;border-radius:0;background:#171f22;box-sizing:border-box;overflow:hidden;padding:6px;}
+.publisher-studio .candidate-review.is-expanded iframe,.publisher-studio .candidate-review:fullscreen iframe{flex:1 1 0;min-width:0;min-height:0;width:100%;height:auto;max-height:none;display:block;border:0}
+.publisher-studio .candidate-review.is-expanded>div:first-child,.publisher-studio .candidate-review:fullscreen>div:first-child{padding:3px 6px}

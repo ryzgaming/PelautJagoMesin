@@ -88,3 +88,7 @@ Dashboard ada di `dist/index.html`. `dist/shinko-gj-sim.html` memuat simulator S
 ## Academy R09 — kurikulum dan QA
 
 Untuk tur panjang gunakan [PEDAGOGY-GATE.md](agensi/subagents/om-guided-tour-suite/qa/PEDAGOGY-GATE.md), delegasikan dekomposisi kurikulum, sinkronisasi narasi dan audit kelengkapan kepada profil Academy yang terdaftar. Jangan menggantikan audit independen dengan bundle instruksi. Gate visibilitas R08 tetap berlaku.
+
+## R10 review context, caption and fullscreen
+
+Follow the updated Guided Tour Suite visibility and pedagogy gates: assembled context is default; close-up must not hide other meshes; explicit isolation resets on the next step. Current process caption stays outside the model and outside the scrollable detail pane. Native fullscreen or viewport fallback must retain the same authorized opaque iframe. Assign existing annotation-layout, camera choreographer and tour visibility QA roles; actual independent execution and evidence remain mandatory.

@@ -1,0 +1,400 @@
+{
+  "schema_version": 1,
+  "kind": "revision_briefs_not_dispatched",
+  "status": "BLOCKED_WAITING_REAL_AGENT_LAUNCHER",
+  "baseline_commit": "7cbb8eab7ba74ea4ff616143888aa7d815454fbd",
+  "agency_commit": "9f89a4bdc74a7e67fb0928408a6291aeb0fbb36c",
+  "scope": "R05 engineering reconstruction and independent QA. R04 DETAIL is an inspection improvement only, not a new model.",
+  "machines": [
+    {
+      "id": "tanabe-h74",
+      "name": "Tanabe H-74",
+      "variant": "G2-8673 / S-1444; S4-8422, kompresor dua tingkat satu silinder",
+      "sha": "9166ac65084ef7f0959122483a161d91a173c822dee5f56628904ee3accc619f",
+      "count": 71,
+      "meshes": 68,
+      "parents": 8,
+      "children": 35,
+      "missing": {
+        "partNumber": 47,
+        "catalogPosition": 61,
+        "modelQuantity": 35
+      },
+      "routes": 7,
+      "source": "Register R03: G2-8673, manual No.1057 Fig.26 serta S4-8422 PDF halaman 61, 62, 65, 66, 72; foto Steel Marine sebagai pembanding bentuk.",
+      "tasks": [
+        {
+          "profile": "om_sp_compressor",
+          "auditor": "om_qa_coverage",
+          "brief": "Rekonsiliasi rakitan valve LP/HP, cooler, piston bertingkat, connecting rod, bearing dan lubrication terhadap S4-8422. Pecah leaf fisik yang benar-benar dibuktikan; jangan menambah jumlah tabung, baut, pegas atau reed berdasarkan tebakan.",
+          "owner_check_ids": [
+            "OM_SP_COMPRESSOR-01",
+            "OM_SP_COMPRESSOR-02",
+            "OM_SP_COMPRESSOR-03"
+          ],
+          "state": "NOT_DISPATCHED"
+        },
+        {
+          "profile": "om_sp_casting_ribs",
+          "auditor": "om_qa_geometry",
+          "brief": "Cocokkan housing, kepala, boss, kaki cor, water jacket, akses valve, dan jalur internal dari tampak ortogonal serta penampang. Pertahankan stroke 100 mm pada baseline; audit kembali ukuran OEM sebelum memberi status verified.",
+          "owner_check_ids": [
+            "OM_SP_CASTING_RIBS-01",
+            "OM_SP_CASTING_RIBS-02",
+            "OM_SP_CASTING_RIBS-03"
+          ],
+          "state": "NOT_DISPATCHED"
+        },
+        {
+          "profile": "om_sp_bearing_seals",
+          "auditor": "om_qa_coverage",
+          "brief": "Buka cakupan cranktrain, ring dan seal dari gambar/parts list. Ring LP/HP dan scraper yang sudah punya mesh bukan alasan menyatakan seluruh bearing, shell dan locking lengkap.",
+          "owner_check_ids": [
+            "OM_SP_BEARING_SEALS-01",
+            "OM_SP_BEARING_SEALS-02",
+            "OM_SP_BEARING_SEALS-03"
+          ],
+          "state": "NOT_DISPATCHED"
+        },
+        {
+          "profile": "om_sp_gas_vfx",
+          "auditor": "om_qa_lookdev",
+          "brief": "Pakai pustaka flow-ribbons; perjelas isap/tekan dua tingkat, perubahan suhu relatif saat kompresi dan pendinginan, dengan clock yang sama. Uji semua fase; tidak ada pembakaran.",
+          "owner_check_ids": [
+            "OM_SP_GAS_VFX-01",
+            "OM_SP_GAS_VFX-02",
+            "OM_SP_GAS_VFX-03"
+          ],
+          "state": "NOT_DISPATCHED"
+        },
+        {
+          "profile": "om_sp_linear_actuation",
+          "auditor": "om_qa_motion",
+          "brief": "Periksa piston dan valve yang terdokumentasi terhadap urutan operasi; gerakkan valve hanya jika bentuk, fase dan batas geraknya didukung. Uji benturan dan reset.",
+          "owner_check_ids": [
+            "OM_SP_LINEAR_ACTUATION-01",
+            "OM_SP_LINEAR_ACTUATION-02",
+            "OM_SP_LINEAR_ACTUATION-03"
+          ],
+          "state": "NOT_DISPATCHED"
+        },
+        {
+          "profile": "om_master_inventory",
+          "auditor": "om_qa_coverage",
+          "brief": "Tetapkan BOM harapan independen dari mesh per FIG/rakitan. Seluruh gap, opsi, terminal fisik, kuantitas, PN, locator dan status bukti dilaporkan.",
+          "owner_check_ids": [
+            "OM_MASTER_INVENTORY-01",
+            "OM_MASTER_INVENTORY-02",
+            "OM_MASTER_INVENTORY-03"
+          ],
+          "state": "NOT_DISPATCHED"
+        },
+        {
+          "profile": "om_sp_metal_pbr",
+          "auditor": "om_qa_lookdev",
+          "brief": "Periksa material PBR yang sudah ada sebelum mengganti; bedakan logam machining, cat cor, seal, kaca sesuai bukti. Tampilkan render material netral dan berwarna dari sudut yang sama.",
+          "owner_check_ids": [
+            "OM_SP_METAL_PBR-01",
+            "OM_SP_METAL_PBR-02",
+            "OM_SP_METAL_PBR-03"
+          ],
+          "state": "NOT_DISPATCHED"
+        },
+        {
+          "profile": "om_sp_lighting_camera",
+          "auditor": "om_qa_lookdev",
+          "brief": "Bandingkan enam sudut, close-up, X-ray dan fase operasi pada kamera sama. Tangkap aktual WebGL; jangan menyebut fallback CPU sebagai bukti shader realistis.",
+          "owner_check_ids": [
+            "OM_SP_LIGHTING_CAMERA-01",
+            "OM_SP_LIGHTING_CAMERA-02",
+            "OM_SP_LIGHTING_CAMERA-03"
+          ],
+          "state": "NOT_DISPATCHED"
+        },
+        {
+          "profile": "om_sp_nested_explorer",
+          "auditor": "qa_visual_viewer",
+          "brief": "Pertahankan fungsi pemilihan bertingkat R04 DETAIL dan seluruh ID lama; petakan BOM fisik baru ke model, bukan hanya ke node transform.",
+          "owner_check_ids": [
+            "OM_SP_NESTED_EXPLORER-01",
+            "OM_SP_NESTED_EXPLORER-02",
+            "OM_SP_NESTED_EXPLORER-03"
+          ],
+          "state": "NOT_DISPATCHED"
+        },
+        {
+          "profile": "om_sp_cloud_review",
+          "auditor": "om_qa_web_release",
+          "brief": "Paket privat Alur terikat hash, owner-only, no-download, versi lama utuh. Simpan master, runtime, UI dan QA terpisah. Tidak publish katalog.",
+          "owner_check_ids": [
+            "OM_SP_CLOUD_REVIEW-01",
+            "OM_SP_CLOUD_REVIEW-02",
+            "OM_SP_CLOUD_REVIEW-03"
+          ],
+          "state": "NOT_DISPATCHED"
+        }
+      ],
+      "release_gate": "Apply all schema-5 universal and applicable conditional checks; independent Master QA, no PASS without real receipts and evidence."
+    },
+    {
+      "id": "alfa-laval-mab206s",
+      "name": "Alfa Laval MAB 206S-24",
+      "variant": "881240-22-15/1, 50 Hz, purifier dengan gear pump opsional",
+      "sha": "4b8c4f8604467503c2aef2feed72c824af62a6a581dd899338d52bbf0fc09384",
+      "count": 118,
+      "meshes": 112,
+      "parents": 7,
+      "children": 60,
+      "missing": {
+        "partNumber": 118,
+        "catalogPosition": 93,
+        "modelQuantity": 57
+      },
+      "routes": 7,
+      "source": "Register R03: Alfa Laval 9033314-02 rev.3, gambar urai hlm.102–105, 114–115, 126–129, 136–140, 166–167; brosur model/keluarga dibedakan.",
+      "tasks": [
+        {
+          "profile": "om_sp_separator",
+          "auditor": "om_qa_coverage",
+          "brief": "Telusuri bowl/distributor, paring disc, gravity disc, lock ring, spindle, kopling, rem, bearing dan gear pump hingga leaf sesuai figure. 22 cakram serta enam bukaan per cakram pada R04 adalah ilustrasi, bukan jumlah OEM.",
+          "owner_check_ids": [
+            "OM_SP_SEPARATOR-01",
+            "OM_SP_SEPARATOR-02",
+            "OM_SP_SEPARATOR-03"
+          ],
+          "state": "NOT_DISPATCHED"
+        },
+        {
+          "profile": "om_sp_bom_recursive",
+          "auditor": "om_qa_coverage",
+          "brief": "Isi posisi katalog, PN dan quantity hanya dari daftar yang cocok dengan varian. Bedakan part number, callout dan jumlah mesh. Seluruh 118 isian PN pada baseline kosong, sehingga tidak boleh otomatis dinaikkan ke verified.",
+          "owner_check_ids": [
+            "OM_SP_BOM_RECURSIVE-01",
+            "OM_SP_BOM_RECURSIVE-02",
+            "OM_SP_BOM_RECURSIVE-03"
+          ],
+          "state": "NOT_DISPATCHED"
+        },
+        {
+          "profile": "om_sp_internal_cavities",
+          "auditor": "om_qa_geometry",
+          "brief": "Periksa geometri bowl, disc, saluran masuk/keluar, mating, poros dan transmisi; audit dinding, celah, akses inspeksi, dan fitting. Gunakan potongan manual varian, bukan bentuk generic.",
+          "owner_check_ids": [
+            "OM_SP_INTERNAL_CAVITIES-01",
+            "OM_SP_INTERNAL_CAVITIES-02",
+            "OM_SP_INTERNAL_CAVITIES-03"
+          ],
+          "state": "NOT_DISPATCHED"
+        },
+        {
+          "profile": "om_sp_separation_vfx",
+          "auditor": "om_qa_lookdev",
+          "brief": "Buat visual zona fase minyak dan air pada bowl, water seal/feed/clean output menurut state. MAB adalah konfigurasi solids-retaining; jangan tambahkan sludge discharge otomatis tanpa bukti. Label separasi kualitatif, bukan CFD.",
+          "owner_check_ids": [
+            "OM_SP_SEPARATION_VFX-01",
+            "OM_SP_SEPARATION_VFX-02",
+            "OM_SP_SEPARATION_VFX-03"
+          ],
+          "state": "NOT_DISPATCHED"
+        },
+        {
+          "profile": "om_sp_rotating_drive",
+          "auditor": "om_qa_motion",
+          "brief": "Uji putaran bowl, spindle, worm drive, gear pump dan kopling sesuai data 50 Hz; pertahankan batas edukasi dari register. Jangan mengarang tekanan buka katup relief.",
+          "owner_check_ids": [
+            "OM_SP_ROTATING_DRIVE-01",
+            "OM_SP_ROTATING_DRIVE-02",
+            "OM_SP_ROTATING_DRIVE-03"
+          ],
+          "state": "NOT_DISPATCHED"
+        },
+        {
+          "profile": "om_master_inventory",
+          "auditor": "om_qa_coverage",
+          "brief": "Tetapkan BOM harapan independen dari mesh per FIG/rakitan. Seluruh gap, opsi, terminal fisik, kuantitas, PN, locator dan status bukti dilaporkan.",
+          "owner_check_ids": [
+            "OM_MASTER_INVENTORY-01",
+            "OM_MASTER_INVENTORY-02",
+            "OM_MASTER_INVENTORY-03"
+          ],
+          "state": "NOT_DISPATCHED"
+        },
+        {
+          "profile": "om_sp_metal_pbr",
+          "auditor": "om_qa_lookdev",
+          "brief": "Periksa material PBR yang sudah ada sebelum mengganti; bedakan logam machining, cat cor, seal, kaca sesuai bukti. Tampilkan render material netral dan berwarna dari sudut yang sama.",
+          "owner_check_ids": [
+            "OM_SP_METAL_PBR-01",
+            "OM_SP_METAL_PBR-02",
+            "OM_SP_METAL_PBR-03"
+          ],
+          "state": "NOT_DISPATCHED"
+        },
+        {
+          "profile": "om_sp_lighting_camera",
+          "auditor": "om_qa_lookdev",
+          "brief": "Bandingkan enam sudut, close-up, X-ray dan fase operasi pada kamera sama. Tangkap aktual WebGL; jangan menyebut fallback CPU sebagai bukti shader realistis.",
+          "owner_check_ids": [
+            "OM_SP_LIGHTING_CAMERA-01",
+            "OM_SP_LIGHTING_CAMERA-02",
+            "OM_SP_LIGHTING_CAMERA-03"
+          ],
+          "state": "NOT_DISPATCHED"
+        },
+        {
+          "profile": "om_sp_nested_explorer",
+          "auditor": "qa_visual_viewer",
+          "brief": "Pertahankan fungsi pemilihan bertingkat R04 DETAIL dan seluruh ID lama; petakan BOM fisik baru ke model, bukan hanya ke node transform.",
+          "owner_check_ids": [
+            "OM_SP_NESTED_EXPLORER-01",
+            "OM_SP_NESTED_EXPLORER-02",
+            "OM_SP_NESTED_EXPLORER-03"
+          ],
+          "state": "NOT_DISPATCHED"
+        },
+        {
+          "profile": "om_sp_cloud_review",
+          "auditor": "om_qa_web_release",
+          "brief": "Paket privat Alur terikat hash, owner-only, no-download, versi lama utuh. Simpan master, runtime, UI dan QA terpisah. Tidak publish katalog.",
+          "owner_check_ids": [
+            "OM_SP_CLOUD_REVIEW-01",
+            "OM_SP_CLOUD_REVIEW-02",
+            "OM_SP_CLOUD_REVIEW-03"
+          ],
+          "state": "NOT_DISPATCHED"
+        }
+      ],
+      "release_gate": "Apply all schema-5 universal and applicable conditional checks; independent Master QA, no PASS without real receipts and evidence."
+    },
+    {
+      "id": "shinko-gj-sim",
+      "name": "Shinko GJ 80-25",
+      "variant": "motor 132M, gland packing; bukan 160L atau opsi mechanical seal",
+      "sha": "fcf81c0186c3a36eb694d26a932522af3d2a51685912da5bf7c35aa2521eb9b0",
+      "count": 93,
+      "meshes": 87,
+      "parents": 6,
+      "children": 46,
+      "missing": {
+        "partNumber": 93,
+        "catalogPosition": 58,
+        "modelQuantity": 47
+      },
+      "routes": 1,
+      "source": "Register R03: katalog GJ 2026 bentang 23–24, CL-114B/CL-114JB, penampang keluarga; datum 132M.",
+      "tasks": [
+        {
+          "profile": "om_sp_centrifugal_pump",
+          "auditor": "om_qa_coverage",
+          "brief": "Telusuri impeller, volute, shaft, sleeve, mouth ring 38A/38B, gland packing 54, lantern bush 46, gland 47, coupling 49/50 dan hardware yang disebut penampang. Posisi katalog bukan otomatis PN.",
+          "owner_check_ids": [
+            "OM_SP_CENTRIFUGAL_PUMP-01",
+            "OM_SP_CENTRIFUGAL_PUMP-02",
+            "OM_SP_CENTRIFUGAL_PUMP-03"
+          ],
+          "state": "NOT_DISPATCHED"
+        },
+        {
+          "profile": "om_sp_bearing_seals",
+          "auditor": "om_qa_coverage",
+          "brief": "Audit bearing 34/35, inner/outer ring, cage, balls dan penutup sesuai tipe bearing yang dibuktikan; jumlah bola dan geometri cage tetap unresolved sampai sumber cocok. Empat ring packing pada model adalah estimasi.",
+          "owner_check_ids": [
+            "OM_SP_BEARING_SEALS-01",
+            "OM_SP_BEARING_SEALS-02",
+            "OM_SP_BEARING_SEALS-03"
+          ],
+          "state": "NOT_DISPATCHED"
+        },
+        {
+          "profile": "om_sp_machined_features",
+          "auditor": "om_qa_geometry",
+          "brief": "Cocokkan seal seats, grooves, keyway, bore, volute passage dan mating dengan potongan. Pertahankan datum 132M, posisi flange dan sumbu; uji clearance impeller/wear ring hanya dengan bukti.",
+          "owner_check_ids": [
+            "OM_SP_MACHINED_FEATURES-01",
+            "OM_SP_MACHINED_FEATURES-02",
+            "OM_SP_MACHINED_FEATURES-03"
+          ],
+          "state": "NOT_DISPATCHED"
+        },
+        {
+          "profile": "om_sp_liquid_vfx",
+          "auditor": "om_qa_lookdev",
+          "brief": "Visual air dari suction ke eye/impeller/volute/discharge; arah dan state mengikuti driver. Jangan memberi gradien temperatur atau cavitation fiktif. Uji aliran di lumen dan X-ray dengan frame pembanding.",
+          "owner_check_ids": [
+            "OM_SP_LIQUID_VFX-01",
+            "OM_SP_LIQUID_VFX-02",
+            "OM_SP_LIQUID_VFX-03"
+          ],
+          "state": "NOT_DISPATCHED"
+        },
+        {
+          "profile": "om_sp_rotating_drive",
+          "auditor": "om_qa_motion",
+          "brief": "Periksa hubungan poros, impeller, key, coupling, bearing ring dan motor; bagian stasioner tidak ikut berputar. Uji pose, benturan dan reset.",
+          "owner_check_ids": [
+            "OM_SP_ROTATING_DRIVE-01",
+            "OM_SP_ROTATING_DRIVE-02",
+            "OM_SP_ROTATING_DRIVE-03"
+          ],
+          "state": "NOT_DISPATCHED"
+        },
+        {
+          "profile": "om_master_inventory",
+          "auditor": "om_qa_coverage",
+          "brief": "Tetapkan BOM harapan independen dari mesh per FIG/rakitan. Seluruh gap, opsi, terminal fisik, kuantitas, PN, locator dan status bukti dilaporkan.",
+          "owner_check_ids": [
+            "OM_MASTER_INVENTORY-01",
+            "OM_MASTER_INVENTORY-02",
+            "OM_MASTER_INVENTORY-03"
+          ],
+          "state": "NOT_DISPATCHED"
+        },
+        {
+          "profile": "om_sp_metal_pbr",
+          "auditor": "om_qa_lookdev",
+          "brief": "Periksa material PBR yang sudah ada sebelum mengganti; bedakan logam machining, cat cor, seal, kaca sesuai bukti. Tampilkan render material netral dan berwarna dari sudut yang sama.",
+          "owner_check_ids": [
+            "OM_SP_METAL_PBR-01",
+            "OM_SP_METAL_PBR-02",
+            "OM_SP_METAL_PBR-03"
+          ],
+          "state": "NOT_DISPATCHED"
+        },
+        {
+          "profile": "om_sp_lighting_camera",
+          "auditor": "om_qa_lookdev",
+          "brief": "Bandingkan enam sudut, close-up, X-ray dan fase operasi pada kamera sama. Tangkap aktual WebGL; jangan menyebut fallback CPU sebagai bukti shader realistis.",
+          "owner_check_ids": [
+            "OM_SP_LIGHTING_CAMERA-01",
+            "OM_SP_LIGHTING_CAMERA-02",
+            "OM_SP_LIGHTING_CAMERA-03"
+          ],
+          "state": "NOT_DISPATCHED"
+        },
+        {
+          "profile": "om_sp_nested_explorer",
+          "auditor": "qa_visual_viewer",
+          "brief": "Pertahankan fungsi pemilihan bertingkat R04 DETAIL dan seluruh ID lama; petakan BOM fisik baru ke model, bukan hanya ke node transform.",
+          "owner_check_ids": [
+            "OM_SP_NESTED_EXPLORER-01",
+            "OM_SP_NESTED_EXPLORER-02",
+            "OM_SP_NESTED_EXPLORER-03"
+          ],
+          "state": "NOT_DISPATCHED"
+        },
+        {
+          "profile": "om_sp_cloud_review",
+          "auditor": "om_qa_web_release",
+          "brief": "Paket privat Alur terikat hash, owner-only, no-download, versi lama utuh. Simpan master, runtime, UI dan QA terpisah. Tidak publish katalog.",
+          "owner_check_ids": [
+            "OM_SP_CLOUD_REVIEW-01",
+            "OM_SP_CLOUD_REVIEW-02",
+            "OM_SP_CLOUD_REVIEW-03"
+          ],
+          "state": "NOT_DISPATCHED"
+        }
+      ],
+      "release_gate": "Apply all schema-5 universal and applicable conditional checks; independent Master QA, no PASS without real receipts and evidence."
+    }
+  ]
+}

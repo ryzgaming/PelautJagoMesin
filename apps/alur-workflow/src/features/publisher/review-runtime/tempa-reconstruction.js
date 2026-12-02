@@ -4,6 +4,13 @@
  */
 (function(root){
  'use strict';
+ // RAF timestamps refer to the start of a frame; after a costly synchronous
+ // fit or a UI event, an already queued callback may predate performance.now().
+ // Never rewind the demonstration clock or accumulate the stale interval twice.
+ function advanceFrameClock(now,previous){
+   if(!Number.isFinite(now))return {dt:0,last:previous};
+   return {dt:previous?Math.min(.05,Math.max(0,(now-previous)/1000)):0,last:Math.max(previous,now)};
+ }
  async function mount({T,stage,sim,scene,renderer,canvas,camera,controls,tourLabelPlacement,chooseTourCamera}){
    const $=id=>document.getElementById(id),def=root.TempaModel?.machines.shinko_gj_80_25;
    if(!def||!root.__omTempaReconstruction)throw Error('Definisi model Tempa tidak tersedia.');
@@ -268,7 +275,7 @@
    sync();cameraView('tigaperempat');$('status').textContent='';
    root.__omTempaReconstructionProbe=()=>({source:'canonical-sdf-pack',model:def.id,mode,quality,groups:Object.keys(model.groups),parts:Object.keys(def.bagian),bakedMeshes:Object.keys(pack.meta),running,paused,spin,renderer:'WebGL',flow:flow?'partial-estimated-installation':'not-integrated',flowVisible:!!flow?.group.visible,flowProbe:flow?.probe('suction_demo')||null,dischargeProbe:flow?.probe('discharge_demo')||null,framing:binding.framing(T,camera,fitBox),qa:'UNVERIFIED',look:stageRig?.probe()||{active:false,look:'standard-lighting',warning:stageWarning},triangles:renderer.info.render.triangles,drawCalls:renderer.info.render.calls});
    function frame(now){
-     requestAnimationFrame(frame);const dt=last?Math.min(.05,(now-last)/1000):0;last=now;
+     requestAnimationFrame(frame);const tick=advanceFrameClock(now,last),dt=tick.dt;last=tick.last;
      if(tourActive&&tourEngine.playing){
        const was=tourEngine.playing;tourEngine.update(dt);
        if(was&&!tourEngine.playing&&tourEngine.stepIndex===tourData.steps.length-1){tourEngine.elapsedInStep=stepAt().duration_sec;tourFinished=true;}
@@ -291,5 +298,5 @@
    }
    requestAnimationFrame(frame);
  }
- root.TempaReconstruction={mount};
+ root.TempaReconstruction={mount,advanceFrameClock};
 })(typeof window!=='undefined'?window:globalThis);

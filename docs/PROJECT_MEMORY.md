@@ -111,3 +111,8 @@ Penyelesaian integrasi ALUR-UI-004: PR #43 merged pada 79a2581; #41 juga tercata
 ## AG-KEAHLIAN-001 · 2 Desember 2026 · pusat keahlian lintas AI
 
 Pemilik meminta membaca Tempa dan menyusun semua keahlian di repo. Baseline `94c645e8bcdfc2183edac8a8a922d5dbca88ebac`; Tempa dan spesialis material sudah ada. [Pusat keahlian](../agensi/KEAHLIAN.md) memetakan perangkat kanonis, skill presisi diaktifkan melalui adapter sumber modular beku, penjaga konteks diadaptasi dari aturan repo karena ekspor aslinya tidak ditemukan, dan metode Blender dari PR #57 diadopsi tanpa menjalankan kode upstream. Checklist Ultra 175 dan dokumen pengetahuan Gemini dipertahankan dari commit sumber; PR #53/#56/#57/#58/#59 tetap dicatat sebagai kandidat, bukan merge runtime/profil massal. Registri menjadi sumber paket panduan worker lintas penyedia. Perubahan tidak memigrasikan mesin, mengubah aset/katalog, atau mengesahkan QA. Status CI dan kelulusan visual dilaporkan terpisah.
+
+
+## SHINKO-TEMPA-001 · 2 Desember 2026 · persiapan revisi pompa
+
+Pemilik meminta memakai pusat keahlian terbaru untuk revisi pompa sentrifugal; dipilih Shinko GJ 80-25. [Brief revisi](SHINKO-TEMPA-REVISION.md) dan bridge privat menggunakan source manifest aktif, Tempa B2 kanonis, guard hash, serta verifikasi bahwa GLB tidak berubah selain AUX/preset. Sumber R04 privat dan tambahan runtime R05/R06 dipertahankan. Belum ada hasil bake aktual, subagen atau QA visual independen; jangan klaim viewer berubah. Tidak ada perubahan katalog, database atau aset model.

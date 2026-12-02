@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import subprocess
 import tempfile
+import time
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -15,6 +16,20 @@ OUT.mkdir(parents=True, exist_ok=True)
 
 def probe(frame):
     return frame.evaluate("()=>window.__omTempaReconstructionProbe?.()||null")
+
+def wait_until(frame, condition, timeout, label):
+    # Poll via Playwright's direct CDP evaluation, not wait_for_function's
+    # string evaluator. Keep the actual viewer CSP (no unsafe-eval).
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        q = probe(frame)
+        status = frame.locator("#status").text_content(timeout=5000)
+        if status and status.startswith("Model belum dapat dibuka"):
+            raise AssertionError((label, status, q))
+        if q and condition(q):
+            return q
+        time.sleep(0.25)
+    raise AssertionError((label, "render timeout", probe(frame)))
 
 def run(p, name, width, height, mobile, fallback=False):
     with tempfile.TemporaryDirectory(prefix="om-tempa-preview-") as work:
@@ -43,9 +58,7 @@ def run(p, name, width, height, mobile, fallback=False):
             page.wait_for_function("""()=>{const f=document.querySelector('iframe');return !!f}""")
             # Opaque sandbox: inspect via Playwright frame, not parent contentDocument.
             f = page.frames[1]
-            f.wait_for_function("""()=>window.__omTempaReconstructionProbe?.().renderedFrames>0 ||
-                 document.querySelector('#status')?.textContent.startsWith('Model belum dapat dibuka')""", timeout=180000)
-            initial = probe(f)
+            initial = wait_until(f, lambda q: q["renderedFrames"] > 0, 180, name)
             status = f.locator("#status").text_content()
             assert initial and initial["renderedFrames"] > 0 and initial["triangles"] > 0, (name, status, errors, initial)
             assert initial["renderer"] == "WebGL" and initial["mode"] == "rakitan", initial
@@ -58,9 +71,7 @@ def run(p, name, width, height, mobile, fallback=False):
                 for mode, selector in [("urai", "[data-mode=explore]"), ("rakitan", "[data-mode=explore]"), ("potongan", "[data-mode=system]")]:
                     prev = probe(f)["renderedFrames"]
                     frame.locator(selector).click()
-                    f.wait_for_function("([m,n])=>{const q=window.__omTempaReconstructionProbe();return q.lastRenderedMode===m&&q.renderedFrames>n}",
-                                        arg=[mode, prev], timeout=120000)
-                    q = probe(f)
+                    q = wait_until(f, lambda q: q["lastRenderedMode"] == mode and q["renderedFrames"] > prev, 120, name + ":" + mode)
                     assert q["triangles"]>0 and q["look"]["active"], (name,q)
                     cases.append(q)
                     if mode != "rakitan":

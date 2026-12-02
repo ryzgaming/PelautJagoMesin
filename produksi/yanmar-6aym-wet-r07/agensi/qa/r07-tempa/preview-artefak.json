@@ -18,5 +18,19 @@
   "detik": 34,
   "canvas": 1,
   "galat": []
+ },
+ "probe": {
+  "metode": "import runtime/engine-session.js di halaman preview, load(), lalu snapshot()",
+  "r06-review-5d9576f": {
+   "ready": true,
+   "tempaSurfaces": null,
+   "pustakaTempa": false
+  },
+  "r07-tempa-candidate": {
+   "ready": true,
+   "tempaSurfaces": 1368,
+   "pustakaTempa": true
+  },
+  "catatan": "1.368 mesh R07 memakai TempaMaterial; R06 tidak memuat pustaka Tempa. Perbedaan visual tetap halus karena cat R06 gelap dan rata."
  }
 }

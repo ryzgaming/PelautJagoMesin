@@ -36,7 +36,11 @@ Menjalankan: `python tools/serve.py` dari folder ini (lihat README R06). `node t
 bertingkat hasil build (`/alur/artifacts/yanmar-6aym-wet-r06/<versi>/package/ui-workspace/index.html`),
 kamera dan pose awal sama. Keduanya memuat satu kanvas 3D hidup tanpa galat konsol; rincian di
 `preview-artefak.json`. Aset preview R07 disajikan utuh (exterior.glb 25.196.272 byte, SHA-256 cocok
-dengan manifest). Panel pemilik **Alur → Mesin → Model & versi → Preview** memakai jalur autentikasi admin
+dengan manifest). Probe runtime pada halaman preview yang sama: R07 memakai **TempaMaterial pada 1.368 mesh**, R06 tidak
+memuat pustaka Tempa sama sekali (`preview-artefak.json` bagian `probe`). Jadi material memang terpasang;
+perbedaan visualnya halus karena cat R06 gelap dan rata.
+
+Panel pemilik **Alur → Mesin → Model & versi → Preview** memakai jalur autentikasi admin
 dan belum dapat diverifikasi dari lingkungan ini.
 
 ## Temuan terbuka

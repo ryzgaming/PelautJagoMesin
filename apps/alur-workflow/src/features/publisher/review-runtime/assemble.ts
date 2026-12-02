@@ -32,10 +32,10 @@ export function assembleReview(product:ReviewProduct,source:string,template:stri
  if(n!==13)throw Error('Template bersama tidak lengkap.');
  if(!html.startsWith('<!doctype html><html lang="id"><head>'))throw Error('Template viewer tidak valid.');
  let extra='';
- if(product==='shinko-gj-sim'&&tempa){
+ if(tempa){
   if(!tempa.source||/<\/script/i.test(tempa.source)||!tempa.presets)throw Error('Pustaka material Tempa tidak valid.');
   extra='<script>'+tempa.source+'</script><script>window.__omTempaPresets='+JSON.stringify(tempa.presets).replace(/</g,'\\u003c')+';window.__omTempaEnvironment='+JSON.stringify(tempa.environment??null).replace(/</g,'\\u003c')+';</script>';
-  if(tempa.reconstruction)extra+='<script type="application/json" id="om-tempa-model">'+JSON.stringify(tempa.reconstruction).replace(/</g,'\\u003c')+'</script><script>window.__omTempaReconstruction=JSON.parse(document.getElementById("om-tempa-model").textContent);</script>';
+  if(product==='shinko-gj-sim'&&tempa.reconstruction)extra+='<script type="application/json" id="om-tempa-model">'+JSON.stringify(tempa.reconstruction).replace(/</g,'\\u003c')+'</script><script>window.__omTempaReconstruction=JSON.parse(document.getElementById("om-tempa-model").textContent);</script>';
  }
  return html.replace('<head>',()=>'<head>'+policy+extra);
 }

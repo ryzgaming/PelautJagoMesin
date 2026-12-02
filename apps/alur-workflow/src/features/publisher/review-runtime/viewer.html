@@ -885,7 +885,7 @@ function installR05Model(T,root,data,model){
     parent.remove(shell);
   }else{
     const keep=subset(shell.geometry,[[s.shellFaces,tri]]);shell.geometry=keep;
-    const p=(id,label,pts,desc)=>meshWorld(parent,prefix+id,label,profile(pts),paint,desc,true);
+    const p=(id,label,pts,desc)=>{const shaped=window.TempaCasting?.roundProfile(pts,Math.min(.0025,s.r*.018),s.r*.55)||pts;return meshWorld(parent,prefix+id,label,profile(shaped),paint,desc+' Fillet luar pada profil estimasi; datum poros tetap.',true);};
     if(data.id==='tanabe-h74'){
       p('FRAME','Rumah stator berongga',[[.171,.176],[.171,.203],[.620,.203],[.620,.176],[.171,.176]],'Profil luar R04; rongga internal estimasi.');
       p('END-D','End shield sisi penggerak',[[.104,.0275],[.104,.125],[.123,.165],[.148,.197],[.171,.203],[.171,.176],[.157,.13],[.145,.064],[.177,.064],[.177,.0275],[.104,.0275]],'Dudukan bantalan depan, bentuk dalam ilustratif.');
@@ -1023,16 +1023,40 @@ function installR06Details(T,root,data,r05){
   const remove=tan?[0,60]:[360,880];const F=g.index.count/3;
   if(remove[1]>F)throw Error('R06 motor terminal contract');const remainder=[];if(remove[0])remainder.push([0,remove[0]]);if(remove[1]<F)remainder.push([remove[1],F]);
   const original=take(g,[remove]);original.applyMatrix4(src.matrixWorld);original.computeBoundingBox();const bb=original.boundingBox;const v=bb.getSize(new T.Vector3()),c=bb.getCenter(new T.Vector3());if(v.x<.1||v.y<.04||v.y>.09||v.z<.09)throw Error('R06 terminal bounds mismatch');if(remainder.length)src.geometry=take(g,remainder);else m.remove(src);
-  const wall=Math.min(.004,v.y*.10),lid=tan?Math.max(0,bb.max.y-.7225):wall*1.4;
+  const wall=Math.min(.004,v.y*.10,v.x*.10,v.z*.10),lid=tan?Math.max(0,bb.max.y-.7225):wall*1.4;
   function box(suffix,label,x,y,z,w,h,dep,material,cover=false){const geo=new T.BoxGeometry(w,h,dep);geo.translate(x,y,z);const owner=(suffix==='BASE'||suffix.startsWith('SIDE-'))?body:term;owner.updateWorldMatrix(true,false);geo.applyMatrix4(owner.matrixWorld.clone().invert());const mesh=new T.Mesh(geo,material);owner.add(mesh);if(owner===term)register(mesh,term,term.name+'-'+suffix,label,estimate,cover,estimate);}
   const y=bb.min.y+(v.y-lid)/2;
   const body=group(term,'BODY','Rumah terminal berongga','Badan integral; dinding tidak dihitung sebagai suku cadang tersendiri.');by.get(body.name).evidence=estimate;by.get(body.name).cover=true;
-  box('BASE','Dasar terminal',c.x,bb.min.y+wall/2,c.z,v.x,wall,v.z,graphite,true);
-  box('SIDE-A','Dinding terminal A',c.x,y,bb.min.z+wall/2,v.x,v.y-lid,wall,graphite,true);
-  box('SIDE-B','Dinding terminal B',c.x,y,bb.max.z-wall/2,v.x,v.y-lid,wall,graphite,true);
-  box('SIDE-C','Dinding terminal C',bb.min.x+wall/2,y,c.z,wall,v.y-lid,v.z-2*wall,graphite,true);
-  box('SIDE-D','Dinding terminal D',bb.max.x-wall/2,y,c.z,wall,v.y-lid,v.z-2*wall,graphite,true);
-  if(tan){const cover=orig[1],cg=take(cover.geometry,[[1036,1096]]);cover.updateWorldMatrix(true,false);term.updateWorldMatrix(true,false);cg.applyMatrix4(term.matrixWorld.clone().invert().multiply(cover.matrixWorld));const o=new T.Mesh(cg,cover.material);term.add(o);register(o,term,term.name+'-LID','Tutup terminal','Tutup asli R04 dipisah.',true);cover.geometry=take(cover.geometry,[[0,1036],[1096,4408]]);}else box('LID','Tutup terminal',c.x,bb.max.y-lid/2,c.z,v.x,lid,v.z,graphite,true);
+  const bodyHeight=v.y-lid,gasketH=Math.min(wall*.3,bodyHeight*.045);
+  const canRound=!!window.TempaCasting&&bodyHeight-gasketH>wall*1.5&&lid>0;
+  let castBody=null,castGasket=null,castLid=null;
+  if(canRound){
+   try{
+    const build=(kind,height)=>window.TempaCasting.rounded(T,{width:v.x,height,depth:v.z,wall,kind});
+    castBody=build('body',bodyHeight-gasketH);castGasket=build('gasket',gasketH);if(!tan)castLid=build('lid',lid);
+   }catch(err){castBody?.dispose();castGasket?.dispose();castLid?.dispose();castBody=castGasket=castLid=null;console.warn('Tempa terminal: use preserved R06 geometry',err);}
+  }
+  function mountCasting(geo,owner,baseY,material){
+    geo.translate(c.x,baseY,c.z);owner.updateWorldMatrix(true,false);geo.applyMatrix4(owner.matrixWorld.clone().invert());
+    const mesh=new T.Mesh(geo,material);owner.add(mesh);return mesh;
+  }
+  if(castBody){
+   mountCasting(castBody,body,bb.min.y,graphite);
+   const seal=new T.MeshStandardMaterial({color:0x2a302b,roughness:.89,metalness:0});
+   const g=mountCasting(castGasket,term,bb.min.y+bodyHeight-gasketH,seal);
+   register(g,term,term.name+'-GASKET','Gasket tutup terminal','Perapat berbentuk bingkai; ketebalan dan bahan estimasi visual, bukan spesifikasi motor.',false,estimate);
+   by.get(body.name).description='Rumah cor berongga dengan fillet luar, rongga dan bidang perapat; ukuran mengikuti envelope R04, fillet estimasi.';
+   metrics.push({id:term.name,tempaCasting:true,terminalBodyHeight:bodyHeight-gasketH,gasketH,lid,datum:bb.min.toArray(),envelope:v.toArray(),sourceLidPreserved:tan});
+  }else{
+   box('BASE','Dasar terminal',c.x,bb.min.y+wall/2,c.z,v.x,wall,v.z,graphite,true);
+   box('SIDE-A','Dinding terminal A',c.x,y,bb.min.z+wall/2,v.x,v.y-lid,wall,graphite,true);
+   box('SIDE-B','Dinding terminal B',c.x,y,bb.max.z-wall/2,v.x,v.y-lid,wall,graphite,true);
+   box('SIDE-C','Dinding terminal C',bb.min.x+wall/2,y,c.z,wall,v.y-lid,v.z-2*wall,graphite,true);
+   box('SIDE-D','Dinding terminal D',bb.max.x-wall/2,y,c.z,wall,v.y-lid,v.z-2*wall,graphite,true);
+  }
+  if(tan){const cover=orig[1],cg=take(cover.geometry,[[1036,1096]]);cover.updateWorldMatrix(true,false);term.updateWorldMatrix(true,false);cg.applyMatrix4(term.matrixWorld.clone().invert().multiply(cover.matrixWorld));const o=new T.Mesh(cg,cover.material);term.add(o);register(o,term,term.name+'-LID','Tutup terminal','Tutup asli R04 dipisah.',true);cover.geometry=take(cover.geometry,[[0,1036],[1096,4408]]);}else if(castLid){
+   const o=mountCasting(castLid,term,bb.max.y-lid,graphite);register(o,term,term.name+'-LID','Tutup terminal berfillet','Tutup cor visual sesuai envelope R04; fillet estimasi.',true,estimate);
+  }else box('LID','Tutup terminal',c.x,bb.max.y-lid/2,c.z,v.x,lid,v.z,graphite,true);
   const ins=new T.MeshStandardMaterial({color:0x302923,roughness:.78,metalness:0}),cu=new T.MeshStandardMaterial({color:0xb07442,roughness:.45,metalness:.7}),steel=new T.MeshStandardMaterial({color:0x919ca3,roughness:.42,metalness:.75});
   box('BOARD','Isolator terminal',c.x,bb.min.y+wall*2,c.z,v.x*.75,wall*2,v.z*.7,ins);
   for(let i=0;i<6;i++){const x=c.x+(i%3-1)*v.x*.24,z=c.z+(i<3?-1:1)*v.z*.20;for(const [key,r,h,yy,mat,n] of [['STUD',wall*.80,wall*3,bb.min.y+wall*4,cu,16],['NUT',wall*1.25,wall,bb.min.y+wall*5,steel,6]]){const geo=new T.CylinderGeometry(r,r,h,n);geo.translate(x,yy,z);term.updateWorldMatrix(true,false);geo.applyMatrix4(term.matrixWorld.clone().invert());const mesh=new T.Mesh(geo,mat);term.add(mesh);register(mesh,term,term.name+'-'+key+'-'+i,(key==='STUD'?'Stud terminal ':'Mur terminal ')+(i+1),estimate,false,estimate);}}
@@ -1116,7 +1140,7 @@ function tempaMaterialSnapshot(mats){
   root.traverse(o=>{const id=model.parser.associations.get(o)?.nodes;
     if(id!==undefined)objects.set(model.parser.json.nodes[id].name,o);objects.set(o.name,o);});
   for(const p of parts){const o=objects.get(p.node);if(o)owners.set(o,p);}
-  const tempaAvailable=data.id==='shinko-gj-sim'&&!!window.TempaMaterial&&!!window.__omTempaPresets;
+  const tempaAvailable=!!window.TempaMaterial&&!!window.__omTempaPresets;
   const tempaQuality=renderer.isSoftware?'cpu':window.matchMedia?.('(max-width: 760px), (pointer: coarse)').matches?'hemat':'tinggi';
   let tempaCount=0,tempaSkipped=0,tempaFailed=false,tempaContact=null,tempaContactState={status:'unavailable',done:true,completedVertices:0};
   root.traverse(o=>{
@@ -1440,7 +1464,7 @@ function tempaMaterialSnapshot(mats){
     tempaButton();visual();dirty=true;
   }
   function initTempaSurface(){
-    if(data.id!=='shinko-gj-sim'||!window.__omTempaPresets)return;
+    if(!window.__omTempaPresets)return;
     const b=$('tempa-material-toggle');b.hidden=false;b.onclick=()=>setTempaSurface(!tempaActive);
     if(tempaAvailable&&tempaCount&&!tempaFailed&&window.TempaContactAO){
       try{
@@ -1460,7 +1484,7 @@ function tempaMaterialSnapshot(mats){
     setTempaSurface(true);
     window.__omTempaPreview={probe:()=>({active:tempaActive,eligible:tempaCount,skipped:tempaSkipped,
       renderer:renderer.isSoftware?'CPU':'WebGL',failed:tempaFailed,quality:tempaQuality,
-      bakedAO:false,contactAO:{...tempaContactState},look:tempaStage?.probe()||null,geometryChanged:false,exposure:renderer.toneMappingExposure??null,
+      bakedAO:false,contactAO:{...tempaContactState},look:tempaStage?.probe()||null,geometryChanged:r06.metrics.some(m=>m.tempaCasting===true),casting:r06.metrics.filter(m=>m.tempaCasting===true),exposure:renderer.toneMappingExposure??null,
       materialEntries:meshes.length,parts:parts.length,time:t,started,playing})};
   }
   function tickTempaContact(){

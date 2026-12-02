@@ -65,3 +65,7 @@ Terminal box memiliki recess (tanpa klaim detail wiring) dan gasket berbentuk bi
 ### Perbaikan build PR #68
 
 Log verify sebelumnya: NumPy 2.2.6 tidak mempunyai wheel untuk Python default runner yang baru. Log evidence: Playwright 1.52.0 tidak mendukung Ubuntu 26.04. Pin kedua job ke `ubuntu-24.04`, setup Python 3.12 secara eksplisit pada verify (evidence sudah memakai 3.12); pertahankan tes dan versi pustaka. Tambah batas verify menjadi 20 menit untuk bake kanonis. Tidak menonaktifkan QA atau mengubah akses. Pemilik mengizinkan merge langsung setelah pemeriksaan berhasil; status aktual tetap dipisahkan dari QA visual independen.
+
+### Perbaikan QA pose diam dan realisme dua mesin lain
+
+Run 46877641047: verify lulus, Pages preview lulus, bake baseline dan kandidat + GLB berhasil. Enam frame baseline tersedia; screenshot urai melewati timeout 30 detik. Tambah metode QA `modeQA` untuk menuju pose akhir urai/potongan dan kamera yang sama tanpa tween (mode interaktif tetap), timeout capture 120 detik. Tidak menurunkan kualitas, menghapus sudut, atau menandai lulus jika ada galat. Lihat [revisi dua mesin](workspace/TEMPA-REVISI-TANABE-MAB.md) untuk perubahan fisik terminal dan material pada Tanabe dan Alfa Laval. MAN dan Yanmar tidak berubah. Status visual tetap UNVERIFIED sampai bukti benar-benar dinilai.

@@ -641,7 +641,7 @@ def render_qa(pw, base, m, tujuan, args, tambahan='', daftar=None):
         page.wait_for_function('window.__tempa.tenang()', timeout=120000, polling=100)
         page.wait_for_timeout(250)
         f = tujuan / f'{nama}.png'
-        page.screenshot(path=str(f))
+        page.screenshot(path=str(f), timeout=120000, animations='disabled')
         gambar.append({'nama': nama, 'berkas': f.name, 'sha256': sha256(f)})
         say('  ', f.name)
 
@@ -653,7 +653,7 @@ def render_qa(pw, base, m, tujuan, args, tambahan='', daftar=None):
             potret(nama)
     for mode in ('urai', 'potongan'):
         if not pilih or mode in pilih:
-            page.evaluate('(m) => window.__tempa.mode(m)', mode)
+            page.evaluate('(m) => window.__tempa.modeQA(m)', mode)
             page.wait_for_timeout(300)
             potret(mode)
     info = page.evaluate('window.__tempa.info()')

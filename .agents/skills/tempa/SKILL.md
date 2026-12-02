@@ -159,3 +159,7 @@ pemilik dan melalui pemilik runtime yang ada.
 ### Rig visual bersama lab dan preview
 
 `scripts/tempa-stage.js` menyimpan generator tekstur lantai pelat berlian dan rig refleksi kamar mesin dari lab asli. Lab dan owner preview Shinko memakai sumber sama; preview membingkai lantai dan lampu dari bounds mesin dan mengatur shadow map sesuai kualitas. Lantai/lighting tidak menjadi komponen inventaris. Saat revisi visual, pertahankan identitas, bentuk dan fungsi asli; warna/preset tetap visual dan data OEM tidak dinaikkan. Gunakan render pembanding dari sudut yang sama dan QA independen sebelum klaim realisme tercapai. Tidak perlu Blender untuk look-dev runtime ini.
+
+### Revisi analitik bagian yang sudah prosedural
+
+`scripts/tempa-casting.js` membuat mesh tertutup rumah terminal, rongga, fillet, tutup dan gasket dari envelope sumber terpasang serta meround-over sudut convex luar profil motor tanpa memindahkan bore. Ini metode geometri analitik untuk revisi bagian estimasi R05/R06, bukan pengganti bake SDF penuh B1 atau bake GLB B2. Uji manifold, volume, aperture dan datum menggunakan three r128. Gunakan pada runtime bersama dengan penanda estimasi; jangan menerapkan pada komponen OEM terverifikasi tanpa bukti. Lab `modeQA` mengatur pose urai/potongan akhir untuk screenshot deterministik; UI pengguna tetap memakai animasi transisi.

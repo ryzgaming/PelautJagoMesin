@@ -3,6 +3,7 @@ import tours from './tours.json';
 import tempaSource from '../../../../../../.agents/skills/tempa/scripts/tempa-material.js?raw';
 import tempaContactSource from '../../../../../../.agents/skills/tempa/scripts/contact-ao.js?raw';
 import tempaStageSource from '../../../../../../.agents/skills/tempa/scripts/tempa-stage.js?raw';
+import tempaCastingSource from '../../../../../../.agents/skills/tempa/scripts/tempa-casting.js?raw';
 import tempaPresets from '../../../../../../.agents/skills/tempa/references/preset-material.json';
 import tempaModelSource from '../../../../../../.agents/skills/tempa/scripts/tempa-model.js?raw';
 import shinkoDefinition from '../../../../../../.agents/skills/tempa/scripts/mesin/shinko_gj_80_25.js?raw';
@@ -37,6 +38,6 @@ export async function loadReview(base:string,product:string,signal:AbortSignal,v
  const shinko=product==='shinko-gj-sim';
  const reconstruction=shinko&&variant==='tempa'?await loadTempaPack(base,signal):undefined;
  signal.throwIfAborted();
- const libraries=tempaSource+'\n'+tempaContactSource+'\n'+tempaStageSource+(reconstruction?'\n'+tempaModelSource+'\n'+shinkoDefinition+'\n'+reconstructionSource:'');
- return assembleReview(product,source,template,tours,shinko?{source:libraries,presets:tempaPresets.preset,environment:tempaPresets.lingkungan,reconstruction}:undefined);
+ const libraries=tempaSource+'\n'+tempaContactSource+'\n'+tempaStageSource+'\n'+tempaCastingSource+(reconstruction?'\n'+tempaModelSource+'\n'+shinkoDefinition+'\n'+reconstructionSource:'');
+ return assembleReview(product,source,template,tours,{source:libraries,presets:tempaPresets.preset,environment:tempaPresets.lingkungan,reconstruction});
 }

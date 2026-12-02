@@ -141,3 +141,7 @@ Pemilik menyetujui konsep bentuk fisik realistis dan meminta model di web. Kandi
 ### SHINKO-TEMPA-003 — PR bagian B1
 
 Permintaan pemilik: baca AGENTS dan Tempa B; buat pompa sentrifugal lebih realistis, serahkan melalui PR. Revisi sumber aktif Tempa memisah cover/gasket terminal, memperbaiki batas grid coaming/bed, ujung pipa discharge dan zona muka mesin. Memperbaiki TS2339 yang memblokir build kandidat sebelumnya. R04/simulator lama dan akses katalog tetap. Status bake, render, QA independen dan PR harus dibuktikan terpisah; [detail](SHINKO-TEMPA-REVISION.md).
+
+### TEMPA-AKTIF-003 — lanjutkan selain MAN/Yanmar
+
+Pemilik meminta melanjutkan revisi realisme dan merge setelah berhasil, mengecualikan MAN L23/30H dan Yanmar 6AYM. Shinko PR #68: pin runner Ubuntu 24.04 + Python 3.12, bake lulus; perbaiki capture urai dengan pose QA langsung. Tambahkan revisi fisik terbatas terminal motor/fillet untuk Tanabe H-74 dan Alfa Laval MAB 206S-24 di runtime bersama, geometri teruji fixture Three r128; material Tempa juga tersedia pada kedua preview. Ini bukan rekonstruksi penuh atau QA independen. HATLAPA dan mesin arsip belum dikerjakan; katalog, akses dan dua mesin yang dikecualikan tidak diubah. Lihat docs/workspace/TEMPA-REVISI-TANABE-MAB.md.

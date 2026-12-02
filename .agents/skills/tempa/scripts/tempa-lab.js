@@ -607,6 +607,18 @@
     // API untuk QA otomatis (tempa.py cek) dan agen lain
     root.__tempa = {
       siap: true, mode: (m) => setMode(m), pilih: (p) => select(p),
+      // Deterministic still capture: identical final pose and camera, no costly
+      // interpolated explosion or camera flight on CPU render runners.
+      modeQA: (m) => {
+        if (!['rakitan', 'urai', 'potongan'].includes(m)) throw Error('Mode QA tidak valid');
+        select(null); setMode(m, false); camTween = null;
+        st.running = false; st.speed = 0; st.explodeT = st.explodeTarget;
+        for (const [n, off] of Object.entries(def.urai)) if (groups[n]) groups[n].position.set(...off.map(v => v * st.explodeT));
+        if (m === 'rakitan') def.sembunyiRakitan.forEach(n => { if (groups[n]) groups[n].visible = false; });
+        const v = fitView(VIEWS[m]);
+        camera.position.copy(v.p); controls.target.copy(v.t); controls.update();
+        motionScale = 1; setDPR(dprStatic()); shadowDirty();
+      },
       view: (p, t, fit) => {
         camTween = null;
         const v = fit ? fitView({ p, t }) : { p: new THREE.Vector3(...p), t: new THREE.Vector3(...t) };

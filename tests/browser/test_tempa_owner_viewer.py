@@ -63,11 +63,17 @@ def run(browser, width, height, pack, fallback=False):
     page.on("console", lambda m: errors.append(m.text) if m.type=="error" else None)
     page.route("**/*", lambda r:r.abort())
     try:
-        page.set_content('<meta charset=utf-8><style>html,body{margin:0;height:100%;width:100%}iframe{border:0;width:100%;height:100%;display:block}</style><iframe id="model" sandbox="allow-scripts"></iframe>')
+        # Match the real Alur host: without a parent viewport meta, mobile Chromium
+        # lays out the iframe at 980 CSS px even with a 390 px device viewport.
+        page.set_content('<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>html,body{margin:0;height:100%;width:100%}iframe{border:0;width:100%;height:100%;display:block}</style><iframe id="model" sandbox="allow-scripts"></iframe>')
         page.evaluate('h=>document.querySelector("#model").srcdoc=h', html)
         f = page.frames[1]
         wait_eval(f, "()=>typeof window.__omTempaReconstructionProbe==='function'", timeout=180000)
         wait_eval(f, "()=>window.__omTempaReconstructionProbe().triangles>1000", timeout=120000)
+        layout = f.evaluate("()=>({width:innerWidth,height:innerHeight,stageWidth:document.querySelector('#stage').clientWidth,stageHeight:document.querySelector('#stage').clientHeight})")
+        assert page.evaluate("()=>innerWidth")==width, layout
+        assert layout["width"]==width and layout["height"]==height, layout
+        assert 0<layout["stageWidth"]<=width and 0<layout["stageHeight"]<=height, layout
         probe = f.evaluate("()=>window.__omTempaReconstructionProbe()")
         assert probe["renderer"]=="WebGL" and probe["source"]=="canonical-sdf-pack", probe
         assert probe["framing"]["allInFrame"], probe
@@ -114,6 +120,7 @@ def run(browser, width, height, pack, fallback=False):
                 wait_eval(f, "(i)=>{const p=window.__omTempaTourProbe();return p?.index===i&&p.rendered?.index===i&&p.rendered.elapsed===i*6+2&&!p.rendered.playing&&p.rendered.triangles>1000}", arg=i, timeout=120000)
                 info=f.evaluate("()=>window.__omTempaTourProbe()")
                 assert len(info["candidates"])==16 and info["qa"]=="UNVERIFIED",info
+                assert 0<info["rendered"]["stage"][0]<=width and 0<info["rendered"]["stage"][1]<=height,info
                 if info["selected"]:
                     choice=info["selected"]
                     picked=next(c for c in info["candidates"] if all(c[k]==choice[k] for k in ("az","el","zoom")))
@@ -143,7 +150,7 @@ def run(browser, width, height, pack, fallback=False):
         # Capture actual iframe output, not a generated illustration.
         page.locator("#model").screenshot(path=str(OUT/f"{name}.png"), timeout=120000, animations="disabled")
         assert not errors, errors
-        (OUT/f"{name}.json").write_text(json.dumps({"probe":probe,"errors":errors,"qa":"technical smoke only; not independent OEM/visual approval"},indent=2))
+        (OUT/f"{name}.json").write_text(json.dumps({"probe":probe,"layout":layout,"errors":errors,"qa":"technical smoke only; not independent OEM/visual approval"},indent=2))
         print("TEMPA_OWNER_VIEWER_PASS",name,probe["triangles"],probe["look"],flush=True)
     finally:
         ctx.close()

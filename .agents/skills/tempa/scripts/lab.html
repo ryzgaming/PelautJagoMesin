@@ -11,6 +11,9 @@
   Parameter URL:
     ?mesin=<id>          definisi mesin/<id>.js + paket out/<id>.json (bawaan shinko_gj_80_25)
     ?def=/path/<id>.js   definisi mesin di luar skill (mis. produksi/<mesin>/agensi/produksi/tempa/), path same-origin
+    ?impor=/path/<id>.impor.json   REVISI model yang sudah ada (GLB) hasil `tempa.py impor` + `tempa.py buat`
+    ?versi=<label>       revisi: muat versi lama dari out/riwayat/<label>/ (pembanding sebelum/sesudah)
+    ?asli                revisi GLB: tampilkan GLB sumber dengan material aslinya (pembanding)
     ?kualitas=tinggi|hemat
     ?three=<url three.min.js>   ganti pustaka UMD (bawaan: three r128 milik repo, cadangan CDN r128)
     ?three=esm@0.170.0   uji dengan three versi baru (ES module dari CDN)
@@ -136,23 +139,34 @@ dt{color:var(--muted)}dd{margin:0}
       if (window.__tempaESM) {
         var T = await import('three');
         var OC = await import('three/addons/controls/OrbitControls.js');
-        var GL = q.get('sumber') === 'glb' ? await import('three/addons/loaders/GLTFLoader.js') : {};
+        var GL = (q.get('sumber') === 'glb' || q.get('impor')) ? await import('three/addons/loaders/GLTFLoader.js') : {};
         window.THREE = Object.assign({}, T, { OrbitControls: OC.OrbitControls, GLTFLoader: GL.GLTFLoader });
       } else {
         var custom = q.get('three');
         await firstOf(custom ? [custom] : ['../../../../dist/assets/three.min.js', R128 + 'build/three.min.js']);
         await firstOf(['../../../../dist/assets/OrbitControls.js', R128 + 'examples/js/controls/OrbitControls.js']);
-        if (q.get('sumber') === 'glb') await firstOf([q.get('gltf') || R128 + 'examples/js/loaders/GLTFLoader.js']);
+        if (q.get('sumber') === 'glb' || q.get('impor')) {
+          await firstOf(q.get('gltf') ? [q.get('gltf')] : ['vendor/GLTFLoader-r128.js', R128 + 'examples/js/loaders/GLTFLoader.js']);
+        }
       }
       if (!window.THREE || !THREE.OrbitControls) throw new Error('three.js atau OrbitControls tidak tersedia');
       await load('tempa-material.js');
       await load('tempa-lab.js');
-      var defPath = q.get('def');
-      if (defPath && !/^\/(?!\/)[^:]*\.js$/.test(defPath)) throw new Error('?def harus path .js di server ini, mis. /produksi/x/agensi/produksi/tempa/x.js');
-      var src = defPath || 'mesin/' + id + '.js';
-      try { await load(src); } catch (e) { throw new Error('definisi lab ' + src + ' belum ada'); }
-      var def = defPath ? TempaLab.terakhir : TempaLab.mesin[id];
-      if (!def) throw new Error(src + ' tidak memanggil TempaLab.daftar()');
+      var def, imporPath = q.get('impor'), defPath = q.get('def');
+      if (imporPath) {
+        if (!/^\/(?!\/)[^:]*\.impor\.json$/.test(imporPath)) throw new Error('?impor harus path .impor.json di server ini');
+        var r = await fetch(imporPath);
+        if (!r.ok) throw new Error('definisi ' + imporPath + ' tidak ditemukan');
+        def = TempaLab.defImpor(await r.json(), new URL(imporPath, location.href).href);
+      } else {
+        if (defPath && !/^\/(?!\/)[^:]*\.js$/.test(defPath)) throw new Error('?def harus path .js di server ini, mis. /produksi/x/agensi/produksi/tempa/x.js');
+        var src = defPath || 'mesin/' + id + '.js';
+        try { await load(src); } catch (e) { throw new Error('definisi lab ' + src + ' belum ada'); }
+        def = defPath ? TempaLab.terakhir : TempaLab.mesin[id];
+        if (!def) throw new Error(src + ' tidak memanggil TempaLab.daftar()');
+      }
+      if (q.get('versi')) def.catatan = 'Versi lama: ' + q.get('versi') + ' · ' + (def.catatan || '');
+      if (q.has('asli')) def.catatan = 'SEBELUM: GLB sumber dengan material asli · ' + (def.catatan || '');
       document.title = def.judul + ' · Tempa';
       await TempaLab.start(def);
     } catch (e) {

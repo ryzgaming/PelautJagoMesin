@@ -1,126 +1,153 @@
 ---
 name: tempa
-description: Tempa — membuat model 3D mesin kapal yang tampak nyata (pompa, motor listrik, mesin diesel, kompresor, penukar panas) dari bentuk cor SDF dengan fillet, rongga, muka mesin, bayangan celah (AO), kotoran, cat/besi cor/logam mesin dan muka potong merah, lalu lab QA enam sudut serta GLB untuk runtime three.js r128. Pakai saat membuat, memperbaiki, atau menilai realisme bentuk dan material model mesin. Jangan dipakai untuk animasi fluida/pembakaran (animasi-aliran-mesin), gerak mekanisme (blender-animasi-mesin), atau mengubah website/runtime produksi tanpa permintaan pemilik.
+description: Tempa — membuat dan merevisi model 3D mesin kapal yang tampak nyata (pompa, motor listrik, mesin diesel, kompresor, penukar panas). Mesin baru dibentuk sebagai coran SDF (fillet, rongga, muka mesin) lalu dibake dengan bayangan celah (AO), kotoran, cat/besi cor/logam mesin dan muka potong merah; model lama berformat GLB direvisi tanpa mengubah bentuknya. Ada riwayat versi, banding sebelum/sesudah, lab QA enam sudut dan GLB untuk runtime three.js r128. Pakai saat membuat mesin baru, merevisi mesin, atau menilai realisme model. Jangan dipakai untuk animasi fluida/pembakaran (animasi-aliran-mesin), gerak mekanisme (blender-animasi-mesin), atau mengubah website/runtime produksi tanpa permintaan pemilik.
 ---
 
 # Tempa — penempa model mesin kapal yang realistis
 
-Tujuan: model mesin terlihat seperti benda cor dan mesin sungguhan di kamar mesin, tetap ringan di HP,
-dan tetap jujur: ukuran dari katalog dicatat sumbernya, sisanya ditandai **estimasi**.
-Contoh lengkap: pompa sentrifugal Shinko GJ 80-25 (`scripts/mesin/shinko_gj_80_25.py` + `.js`).
+Dua pekerjaan utama: **membuat mesin baru** dan **merevisi mesin** (definisi Tempa maupun model GLB
+yang sudah ada di repo). Hasilnya tampak seperti benda cor dan mesin sungguhan di kamar mesin, tetap ringan
+di HP, dan tetap jujur: ukuran dari katalog dicatat sumbernya, sisanya ditandai **estimasi**.
+Contoh lengkap: pompa Shinko GJ 80-25 (`scripts/mesin/shinko_gj_80_25.py` + `.js`).
 
 ## Mulai cepat
 
 | Cara | Perintah |
 |---|---|
-| Panel berjendela (Windows) | klik dua kali `scripts/Tempa.bat` — panel terbuka di browser, server lokal jalan di latar dan berhenti sendiri ±2 menit setelah panel ditutup |
+| Panel berjendela (Windows) | klik dua kali `scripts/Tempa.bat`; panel terbuka di browser, proses jalan di latar dan berhenti sendiri ±2 menit setelah panel ditutup |
 | Panel (Mac/Linux/AI) | `python3 .agents/skills/tempa/scripts/tempa.py` |
 | Pasang pustaka sekali | `python3 tempa.py siap --pasang` (numpy, scikit-image, pyfqmr); alat QA: `--pasang --qa` |
-| Daftar mesin | `python3 tempa.py mesin` |
-| Bake | `python3 tempa.py buat <id> --glb` (contoh pompa ±50 detik di CPU awan) |
-| Lihat 3D | `python3 tempa.py lihat <id>` (mode: `--mode urai/potongan/animasi`) |
-| QA otomatis | `python3 tempa.py cek <id>` lalu `--hp`, `--glb`, `--three esm@0.170.0`; hasil `out/qa/<id>*/lembar.png` + `qa.json` |
+| Daftar mesin | `python3 tempa.py mesin` (jenis `sdf`/`impor`, asal, versi lama tersimpan) |
 
-Semua lokal, gratis, tanpa layanan berbayar. Butuh Python 3.9+; Cek QA butuh Playwright + Chromium/Chrome/Edge.
-`fetch` tidak jalan dari `file://`, jadi lab selalu dibuka lewat `tempa.py`.
+Prompt siap tempel untuk menugaskan AI lain (mesin baru atau revisi) ada di `agensi/ADOPSI-AI.md`, bagian Tempa.
+
+Semua lokal dan gratis. Butuh Python 3.9+; Cek QA dan Banding butuh Playwright + Chromium/Chrome/Edge.
+Lab selalu dibuka lewat `tempa.py` (`fetch` tidak jalan dari `file://`). Perintah di bawah dijalankan dari
+`.agents/skills/tempa/scripts/`.
+
+## A. Membuat mesin baru
+
+| Langkah | Perintah / panel |
+|---|---|
+| 1. Buat kerangka | `python3 tempa.py baru <id> --judul "..." --paket <paket-baru>` (panel: **+ Mesin baru**) |
+| 2. Isi bukti dan bentuk | `<id>.py`: docstring bukti (katalog vs estimasi), `PARTS`, `CUT_PLANE`, rongga, muka mesin; pola di `references/metode.md` |
+| 3. Isi lab | `<id>.js`: teks komponen (`k: true` hanya bila ada data katalog), urai, label, `sudutQA` sesuai sudut foto |
+| 4. Tempa | `python3 tempa.py buat <id> --glb` |
+| 5. Lihat dan QA | `python3 tempa.py lihat <id>`, `python3 tempa.py cek <id>` (+ `--hp`, `--glb`) |
+
+- Tanpa `--dari`: templat **dasar** (rumah cor bersirip, flens berbaut, boss inspeksi bertutup, kaki, bed). Bake ±5 detik,
+  semua mode lab langsung jalan, lalu ganti bentuknya.
+- `--dari <mesin>`: **turunan** dari mesin Tempa yang mirip (varian seri). ID/judul diganti, semua penanda
+  katalog `k` direset ke `false`, dan docstring diberi peringatan bahwa bukti wajib diperiksa ulang.
+- Tanpa `--paket`: latihan lokal di `scripts/mesin-lokal/` (tidak ikut Git). Dengan `--paket <nama>`: dibuat di
+  `produksi/<nama>/agensi/produksi/tempa/` (ditemukan otomatis oleh panel/CLI).
+
+## B. Merevisi mesin
+
+**B1. Mesin yang dibuat dengan Tempa** (punya `<id>.py`):
+
+1. Ubah definisinya (bentuk, bukti, preset warna `PRESET_TAMBAHAN`, teks lab).
+2. `python3 tempa.py buat <id>`. Versi sebelumnya **otomatis** dipindah ke `out/riwayat/<waktu>/` (5 versi terakhir).
+   Revisi satu bagian: `--hanya casing`. Hanya bagian itu dibake ulang; bagian lain disalin dari paket sebelumnya.
+   GLB selalu dibuat dari bake penuh.
+3. `python3 tempa.py banding <id>` (panel: **Banding**): render versi lama dan versi baru dari kamera yang sama ke
+   `out/qa/<id>-banding/banding.png`, ditambah ringkasan perubahan (segitiga per bagian, berkas yang berubah).
+   `--versi <label>` untuk versi tertentu; `python3 tempa.py riwayat <id>` untuk daftar versi.
+4. Lab bisa membuka versi lama langsung: `lab.html?...&versi=<label>`.
+
+**B2. Model yang sudah ada, berformat GLB** (mis. `produksi/yanmar-6aym-wet-r06/model/assets/exterior.glb`):
+
+1. Pastikan GLB benar-benar terunduh: `git lfs pull --include="<path>"`. File 133 byte adalah pointer LFS.
+2. `python3 tempa.py impor <path.glb> --id <id> --paket <paket-revisi-baru>` (panel: **Revisi model yang sudah ada**).
+   Hasilnya `<id>.impor.json` yang merujuk GLB sumber (hanya dibaca, tidak diubah).
+3. `python3 tempa.py buat <id>` menjalankan `realisme_glb.py`. Bentuk, node, nama, UV, material asli, dan animasi
+   tidak diubah. Tempa hanya menambah atribut `_AUX` (AO dunia, zona) dan preset per primitive. Preset diturunkan
+   dari material asli: warna dipertahankan, metalness ≥ 0,45 dianggap logam. Aturan `peta` di JSON dapat memaksa
+   preset/zona per nama node, mesh, atau material, mis. `{"cocok": "(?i)bolt|nut", "preset": "baja_seng"}`.
+   Contoh: Yanmar eksterior (±1 juta segitiga) selesai ±15 detik.
+4. `python3 tempa.py banding <id>` membandingkan **GLB asli** dan **hasil Tempa** dari kamera yang sama;
+   `python3 tempa.py cek <id>` untuk enam sudut. Lab: `lab.html?impor=/<path>/<id>.impor.json` (`&asli` = material asli).
+5. Viewer lama tetap bisa membuka GLB hasil (material asli masih ada); runtime yang memakai `TempaMaterial`
+   mendapat realismenya.
+
+**B3. Model prosedural** (Hatlapa `casting.json`, simulator HTML): ekspor dulu adegan runtime ke GLB
+(GLTFExporter di runtime aslinya) lalu ikuti B2, atau bentuk ulang sebagai mesin Tempa (A) di paket revisi baru.
+
+**Aturan paket revisi:** `produksi/<mesin>-rNN/` yang sudah ada adalah **arsip beku**. Tempa menolak menulis ke paket
+lama tanpa folder `tempa/`; buat paket revisi baru (mis. `yanmar-6aym-wet-r07`). Koordinator melengkapi
+`model/`, `runtime/`, `ui-workspace/`, manifest, SHA-256, dan `produksi/REGISTRY.json`.
 
 ## Lokasi alat (relatif ke `.agents/skills/tempa/`)
 
 | Alat | Path | Fungsi |
 |---|---|---|
-| Peluncur + panel | `scripts/tempa.py`, `scripts/panel.html`, `scripts/Tempa.bat` | CLI, server lokal (127.0.0.1, token, tolak Host asing), proses latar bake/QA/pasang |
-| Pembentuk | `scripts/sdf.py` | Kit SDF numpy: `smin/smax` (fillet), `box/boxb`, `cyl/cyl2/cone2/torus2`, `polar_holes`, `tube_path`, `bezier`, `cut_by_plane`, dataclass `Part` |
-| Bake | `scripts/bake.py` | marching cubes → QEM → proyeksi ke permukaan → normal dari gradien → AO → zona → paket JSON penuh/lite + GLB + `laporan.json` (SHA-256) |
-| Material | `scripts/tempa-material.js` | `TempaMaterial.create(THREE, preset, {aux, kualitas, potong})` — r128 sampai three terbaru |
-| Lab QA | `scripts/lab.html`, `scripts/tempa-lab.js` | Rakitan / Urai / Potongan / Animasi, pilih komponen, label, kualitas, `window.__tempa` |
-| Contoh mesin | `scripts/mesin/shinko_gj_80_25.py` (bentuk + bukti), `.js` (lab: penjelasan, urai, label, sudut QA, baut/seal/bantalan) |
-| Preset | `references/preset-material.json` | Satu sumber nilai material + lingkungan cahaya; ikut dibake ke paket dan GLB |
-| Otak metode | `references/metode.md`, `references/material-cahaya.md`, `references/jebakan.md` | Cara membentuk, membake, menyalakan, dan semua jebakan yang sudah ditemui |
-| Hasil | `scripts/out/` (contoh) atau `out/` di samping file mesin | Folder kerja, otomatis diabaikan Git (`out/.gitignore`) |
+| Peluncur + panel | `scripts/tempa.py`, `scripts/panel.html`, `scripts/Tempa.bat` | CLI dan panel (127.0.0.1, token, tolak Host asing); bake/QA/banding/pasang di latar |
+| Pembentuk | `scripts/sdf.py` | Kit SDF numpy: `smin/smax` (fillet), `box/boxb`, `cyl/cyl2/cone2/torus2`, `polar_holes`, `tube_path`, `bezier`, `cut_by_plane`, `Part` |
+| Bake SDF | `scripts/bake.py` | mesh → QEM → proyeksi ke permukaan → normal gradien → AO → zona → paket penuh/lite + GLB + `laporan.json`; `--hanya` digabung ke paket lama |
+| Revisi GLB | `scripts/realisme_glb.py` | AO dunia (pohon-KD sampel permukaan), preset dari material asli + `peta`, tulis GLB baru dengan `_AUX` |
+| Riwayat | `scripts/riwayat.py` | arsip versi `out/riwayat/`, hash sumber + commit Git di laporan |
+| Templat | `scripts/templat/dasar.py`, `dasar.js` | kerangka mesin baru yang langsung bisa dibake |
+| Material | `scripts/tempa-material.js` | `TempaMaterial.create(THREE, preset, {aux, kualitas, potong})`, r128 sampai three terbaru |
+| Lab QA | `scripts/lab.html`, `scripts/tempa-lab.js`, `scripts/vendor/GLTFLoader-r128.js` | Rakitan/Urai/Potongan/Animasi, kartu komponen; `?def=`, `?impor=`, `?versi=`, `?asli`, `?sumber=glb`; skala adegan otomatis |
+| Contoh mesin | `scripts/mesin/shinko_gj_80_25.py` + `.js` | pompa lengkap dengan bukti, baut, seal, bantalan, manometer |
+| Preset | `references/preset-material.json` | satu sumber nilai material dan cahaya; ikut dibake ke paket/GLB |
+| Otak metode | `references/metode.md`, `material-cahaya.md`, `jebakan.md` | cara membentuk, merevisi, menyalakan, dan semua jebakan yang pernah ditemui |
+| Hasil | `out/` di samping definisi (`scripts/out/` untuk contoh) | folder kerja, otomatis diabaikan Git |
 
 ## Kenapa hasilnya terlihat nyata
 
-1. **Satu coran utuh.** Bentuk ditulis sebagai fungsi jarak (SDF) dan disatukan dengan `smin` sehingga
-   setiap nozzle, flens, rusuk dan kaki punya fillet seperti hasil cor, bukan tabung yang ditempel.
-2. **Bayangan celah dibake.** AO dihitung dari SDF di sepanjang normal, lalu dipakai ulang sebagai
-   kotoran/oli di sudut yang sulit dibersihkan dan untuk meredam pantulan (specular occlusion).
-3. **Zona material per vertex.** Cat di luar, besi cor kasar di rongga basah, logam mesin di muka flens
-   dan dudukan, merah di muka potong. Muka potong dideteksi per fragmen di shader supaya tepinya tajam.
-4. **Variasi mikro tanpa UV.** Noise triplanar memberi bintik cat, kilap tidak rata, dan bump halus.
-5. **Cahaya kamar mesin.** Pantulan lampu tabung (PMREM), matahari + isi, bayangan, lantai pelat
-   berlian, kabut yang menyatu dengan latar.
+1. **Satu coran utuh.** SDF disatukan dengan `smin`, jadi setiap nozzle, flens, rusuk, dan kaki punya fillet.
+2. **Bayangan celah dibake** dan dipakai ulang sebagai kotoran/oli serta peredam pantulan di celah.
+3. **Zona material per vertex.** Cat di luar, besi cor kasar di rongga basah, logam mesin di flens/dudukan,
+   merah di muka potong (dideteksi per fragmen).
+4. **Variasi mikro tanpa UV.** Noise triplanar untuk bintik cat, kilap tidak rata, dan bump halus.
+5. **Cahaya kamar mesin.** Pantulan lampu tabung, matahari + isi, bayangan, lantai pelat berlian, kabut.
 6. **Detail kecil yang dicari mata.** Baut, mur, ring, gasket, pelat nama, sumbat, nipel gemuk, kabel.
 
-Rinciannya ada di `references/metode.md` dan `references/material-cahaya.md`.
+## Peran agen (multi-agen wajib untuk produksi)
 
-## Alur kerja mesin baru (multi-agen wajib untuk produksi)
-
-Aturan pemilik di `AGENTS.md`: setiap mesin produksi dikerjakan subagen nyata per peran dan QA
-independen boleh menolak. Tempa adalah alat bersama untuk peran-peran berikut, bukan pengganti mereka.
-
-1. **Koordinator** — verifikasi branch/commit, buat job, tetapkan folder:
-   `produksi/<mesin>/agensi/produksi/tempa/<id>.py` + `<id>.js` (ditemukan otomatis oleh panel/CLI).
-   Folder `scripts/mesin/` di skill hanya untuk contoh dan latihan.
-2. **`referensi_visual`** (paralel dengan riset dokumen) — foto produk seri itu, video POV, gambar
-   potongan, tabel dimensi; tetapkan enam sudut pembanding (depan, belakang, kiri, kanan, atas, 3/4) dan
-   warna cat dari foto.
-3. **`pemodel_eksterior`** dan **spesialis rakitan** (mis. `spesialis_pendingin_pompa_katup` untuk
-   internal pompa) — tulis `<id>.py`: `PARTS`, `CUT_PLANE`, rongga, pengenal muka mesin, dan docstring
-   bukti (katalog vs estimasi). Pola bentuk: `references/metode.md`.
-4. **`spesialis_material_realisme`** — preset dari foto (`PRESET_TAMBAHAN` di `<id>.py`), parameter AO
-   dan zona, anggaran segitiga; jalankan `tempa.py buat <id> --glb`; simpan render sebelum/sesudah.
-5. **Lab** — `<id>.js`: penjelasan komponen (`k: true` hanya jika ada data katalog), posisi urai, label,
-   `sudutQA` sesuai sudut foto referensi, bagian kecil buatan viewer. Lihat dengan `tempa.py lihat <id>`.
-6. **`qa_visual_viewer`** (bukan pembuat) — `tempa.py cek <id>`, `--hp`, `--glb`; bandingkan dengan foto
-   dari sudut yang sama; catat temuan; berhak menolak.
-7. **Aliran dan gerak** — rute dari `spesialis_jalur_fluida` dan animasi lewat skill
-   `animasi-aliran-mesin`; bagian bergerak diperiksa `spesialis_kinematika_benturan`. Titik biru di mode
-   Animasi lab hanya penanda arah untuk QA, bukan animasi produksi.
-8. **Serah terima** — GLB + `laporan.json` + `qa.json` dikirim ke integrator. Integrator memindahkan
-   hasil terpilih ke `produksi/<mesin>/model/`, cek SHA-256 agar tidak ada byte duplikat, dan mendaftarkan
-   versi lewat jalur yang ada (Alur → Mesin → Model & versi → Preview). Tidak membuat website, runtime,
-   atau branch review baru; tidak menerbitkan ke katalog.
+Tempa adalah alat bersama; perannya tetap dijalankan subagen nyata sesuai `AGENTS.md`:
+koordinator (branch, paket revisi, job) → `referensi_visual` (foto, enam sudut, warna cat) →
+`pemodel_eksterior` + spesialis rakitan (bentuk `<id>.py`) → `spesialis_material_realisme` (preset, AO, zona,
+bake/realisme GLB, render sebelum/sesudah) → `qa_visual_viewer` (bukan pembuat: `cek`, `--hp`, `--glb`, `banding`
+terhadap foto dari sudut sama; berhak menolak) → integrator (pindahkan hasil terpilih ke `model/` dengan SHA-256,
+daftarkan versi lewat Alur → Mesin → Model & versi → Preview). Aliran fluida tetap lewat `animasi-aliran-mesin`
+dan rute `spesialis_jalur_fluida`; bagian bergerak diperiksa `spesialis_kinematika_benturan`.
 
 ## Gerbang sebelum serah terima
 
-- [ ] Bukti: setiap ukuran katalog tercatat di docstring `<id>.py`; selebihnya bertanda estimasi; pelat
-      nama dan kartu komponen tidak menyajikan estimasi sebagai data resmi.
-- [ ] Bentuk: siluet enam sudut cocok dengan foto pembanding menurut QA independen.
-- [ ] Potongan: merah hanya di bidang potong, rongga dalam tampak besi cor, tidak ada baut melayang di
-      depan potongan, bagian di belakang bidang tetap utuh.
-- [ ] Material: cat hanya di luar; muka flens/dudukan logam mesin; tidak ada bercak hitam besar dari AO
-      yang salah (biasanya AO_EXTRA/stand-in salah posisi).
-- [ ] Anggaran (acuan contoh pompa): ±290 ribu segitiga dan ±70 draw call di desktop, paket lite 2,5 MB
-      untuk HP, bake < 1 menit. Mesin besar boleh lebih, asal HP tetap lancar di mode hemat.
-- [ ] `tempa.py cek` keluar dengan kode 0 (tanpa galat konsol) di three r128 repo, `--hp`, dan `--glb`.
-- [ ] `laporan.json` dan `qa.json` disimpan bersama hash keluaran.
+- [ ] Bukti tercatat di definisi; estimasi ditandai; turunan sudah diperiksa ulang (tidak ada `k: true` warisan).
+- [ ] Siluet enam sudut cocok dengan foto pembanding menurut QA independen.
+- [ ] Revisi: `banding.png` dinilai; perubahan sesuai brief; tidak ada regresi di sudut lain.
+- [ ] Potongan: merah hanya di bidang potong, rongga besi cor, tanpa baut melayang (model GLB: bidang klip).
+- [ ] Material: cat hanya di luar, muka mesin logam, tanpa bercak AO salah.
+- [ ] Anggaran (acuan pompa): ±290 ribu segitiga, ±70 draw call desktop, paket lite 2,5 MB untuk HP.
+- [ ] `tempa.py cek` dan `banding` keluar dengan kode 0 (tanpa galat konsol) di three r128 repo, `--hp`, `--glb`.
+- [ ] `laporan.json`, `qa.json`, `banding.json` disimpan bersama hash keluaran.
 
 ## Memakai hasil di runtime (three r128)
 
 ```js
-// GLB dari bake.py --glb dimuat GLTFLoader r128 (runtime tunggal sudah memakainya)
+// GLB dari bake.py --glb atau realisme_glb.py, dimuat GLTFLoader r128 (runtime tunggal sudah memakainya)
 const T = gltf.userData.tempa;                       // id, cut_plane, aux, preset yang ikut dibake
-gltf.scenes[0].traverse((o) => {                      // scenes[0] = rakitan, scenes[1] = potongan
+gltf.scene.traverse((o) => {
   if (!o.isMesh || !o.geometry.attributes._aux) return;   // GLTFLoader menamai _AUX sebagai _aux
-  o.material = TempaMaterial.create(THREE, T.preset[o.userData.preset], {
-    aux: '_aux', kualitas: isPhone ? 'hemat' : 'tinggi',
-    potong: { n: T.cut_plane[0], w: T.cut_plane[1] },
+  const nama = o.geometry.userData.tempa_preset || o.userData.preset;   // per primitive (GLB revisi) atau per node
+  o.material = TempaMaterial.create(THREE, T.preset[nama], {
+    aux: '_aux', kualitas: isPhone ? 'hemat' : 'tinggi', potong: { n: T.cut_plane[0], w: T.cut_plane[1] },
   });
 });
-// mode potongan: tampilkan scenes[1] dan TempaMaterial.setCut(mat, true)
-// sorotan pilih komponen: TempaMaterial.setHighlight(mat, r, g, b); kualitas: TempaMaterial.setQuality(mat, 'hemat')
+// potongan: GLB SDF punya scenes[1] 'potongan' + TempaMaterial.setCut(mat, true); GLB revisi: bidang klip
 ```
 
 Material butuh `scene.environment` (PMREM) agar logam tidak hitam, renderer sRGB, dan di r128
-`physicallyCorrectLights = true` + ACES (eksposur 1.0). Warna hex dikonversi otomatis oleh
-`TempaMaterial.warna()` sesuai versi three. Integrasi ke runtime produksi hanya atas permintaan pemilik
-dan melalui pemilik runtime yang ada.
+`physicallyCorrectLights = true` + ACES (eksposur 1,0). Integrasi ke runtime produksi hanya atas permintaan
+pemilik dan melalui pemilik runtime yang ada.
 
 ## Batas dan kejujuran
 
 - Lab adalah alat kerja/QA, bukan website atau runtime kedua. Jangan menyalinnya ke `dist/`.
-- Render `tempa.py cek` adalah bahan QA, bukan bukti lulus. Status lulus hanya dari QA independen.
-- Contoh Shinko dibuat oleh satu agen (Claude) tanpa subagen dan belum diperiksa QA independen; ia
-  contoh metode, bukan mesin produksi yang lulus gerbang.
-- Jangan mengarang data pabrikan, jumlah komponen, atau master model. Bagian tersembunyi yang
-  diestimasi tetap punya status bukti sendiri.
+- Render `cek`/`banding` adalah bahan QA, bukan bukti lulus. Status lulus hanya dari QA independen.
+- Contoh Shinko dibuat satu agen (Claude) tanpa subagen dan belum diperiksa QA independen.
+- Jangan mengarang data pabrikan, jumlah komponen, atau master model. Revisi GLB tidak menambah akurasi bentuk;
+  ia hanya menambah realisme permukaan.

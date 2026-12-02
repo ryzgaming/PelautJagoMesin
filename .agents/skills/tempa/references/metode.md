@@ -114,9 +114,38 @@ Instance yang berada di sisi yang dibuang bidang potong otomatis disembunyikan d
 
 ## 8. Menambah mesin
 
-1. Salin pasangan contoh ke `produksi/<mesin>/agensi/produksi/tempa/<id>.py` dan `<id>.js`.
+1. `tempa.py baru <id> --judul "..." --paket <paket-baru>` membuat `<id>.py` + `<id>.js` dari templat dasar
+   (atau `--dari <mesin>` untuk turunan varian) di `produksi/<paket>/agensi/produksi/tempa/`.
 2. Ganti `ID`, `TITLE`, frame, `CUT_PLANE`, docstring bukti, lalu bentuk per rakitan.
-3. Preset khusus seri: `PRESET_TAMBAHAN = {'cat_<seri>': {...}}` di `<id>.py`; ikut dibake.
+3. Preset khusus seri: `PRESET_TAMBAHAN = {'cat_<seri>': {...}}` di `<id>.py`; ikut dibake ke paket/GLB.
 4. Di `<id>.js`: `data` relatif terhadap file itu (`out/<id>.json`), `potong` = `CUT_PLANE`, `mesh`
-   (grup urai per bagian), `bagian` (teks kartu), `urai`, `labels`, `sudutQA`, `build(c)`.
+   (grup urai per bagian), `bagian` (teks kartu), `urai`, `labels`, `sudutQA`, `build(c)`. `views` boleh
+   dihilangkan: lab menghitung kamera dan skala adegan dari ukuran model.
 5. `tempa.py buat <id> --glb` → `tempa.py lihat <id>` → `tempa.py cek <id>` (+ `--hp`, `--glb`).
+
+## 9. Revisi
+
+**Mesin Tempa.** Setiap `buat` memindahkan hasil lama ke `out/riwayat/<waktu>/` (5 terakhir, `--riwayat N`).
+`laporan.json` mencatat SHA-256 `<id>.py`/`.js` dan commit Git, jadi setiap versi bisa ditelusuri.
+`--hanya a,b` membake ulang bagian itu saja; paket lama dibaca (`Pack.baca`), entri bagian lain disalin byte
+demi byte, entri yang direvisi diganti (`Pack.gabung`). AO bagian lain tidak dihitung ulang, jadi untuk hasil
+final jalankan bake penuh. `tempa.py banding` merender versi lama (`lab.html?versi=<label>`) dan versi baru
+dari kamera yang sama, lalu meringkas perubahan segitiga per bagian dan berkas definisi yang berubah.
+
+**Model GLB yang sudah ada** (`realisme_glb.py`, dipanggil `tempa.py buat` untuk `<id>.impor.json`):
+
+1. Baca GLB (chunk JSON + BIN), tolak pointer LFS, kompresi Draco/meshopt, dan buffer eksternal.
+2. Hitung matriks dunia setiap node (TRS/matrix), ubah posisi dan normal (invers-transpos) ke dunia.
+3. Ambil sampel permukaan berbobot luas (otomatis 1–6 juta titik, jarak antar-sampel ≤ 0,4× jarak AO
+   terkecil) + semua vertex, lalu bangun pohon-KD (`scipy.spatial.cKDTree`).
+4. AO = rumus yang sama dengan bake SDF, tetapi memakai jarak tak bertanda ke sampel terdekat dan lantai di
+   titik terendah model. Jarak AO diskalakan dengan diagonal model (`skala = diag/1,6`, 0,6–8).
+5. AO dirata-rata per mesh bila satu mesh dipakai beberapa node, lalu diratakan Laplacian 3×.
+6. Preset per primitive: aturan `peta` (regex ke nama node/mesh/material) atau turunan material asli
+   (warna linear → hex sRGB, metalness ≥ 0,45 = logam, kasar > 0,75 tanpa clearcoat).
+7. Tulis GLB baru: accessor `_AUX` (u8 ternormalisasi) ditambahkan di akhir BIN, `extras.tempa_preset` per
+   primitive, `extras.preset` per node, `extras.tempa` di akar (preset, cut_plane, SHA-256 sumber). Semua
+   isi lain (material, UV, tekstur, animasi) tidak disentuh.
+
+Contoh Yanmar 6AYM-WET eksterior: 663 primitive, 0,99 juta segitiga, 60 m², 6 juta sampel, AO 8–109 mm,
+selesai ±15 detik; lab menskalakan kabut, bayangan, lantai, dan kamera otomatis untuk mesin sepanjang 2,8 m.

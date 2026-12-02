@@ -33,6 +33,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 from sdf import Part, cut_by_plane  # noqa: E402
+from riwayat import arsipkan, info_sumber  # noqa: E402
 
 try:
     from skimage.measure import marching_cubes
@@ -247,6 +248,41 @@ class Pack:
         ent['idx'] = self.put(idx)
         self.manifest['meshes'].append(ent)
 
+    @staticmethod
+    def baca(path):
+        """Muat paket yang sudah ada (untuk bake sebagian: bagian lain disalin apa adanya)."""
+        with open(path, encoding='utf-8') as fh:
+            man = json.load(fh)
+        p = Pack()
+        p.blob = bytearray(zlib.decompress(base64.b64decode(man['z'])))
+        p.manifest = {'meshes': man['meshes']}
+        return p
+
+    def salin(self, src, e):
+        n = {'pos': e['v'] * 6, 'nrm': e['v'] * 4, 'aux': e['v'] * 4, 'idx': e['i'] * (4 if e['i32'] else 2)}
+        ent = {k: v for k, v in e.items() if k not in n}
+        for k in ('pos', 'nrm', 'aux', 'idx'):
+            ent[k] = self.put(np.frombuffer(bytes(src.blob[e[k]:e[k] + n[k]]), np.uint8))
+        self.manifest['meshes'].append(ent)
+
+    def gabung(self, baru, hanya):
+        """Paket lama + bagian `hanya` dari paket baru (urutan bagian dipertahankan)."""
+        out, dipakai = Pack(), set()
+        dasar = lambda nm: nm[:-4] if nm.endswith('_cut') else nm  # noqa: E731
+        for e in self.manifest['meshes']:
+            if dasar(e['name']) not in hanya:
+                out.salin(self, e)
+                continue
+            for b in baru.manifest['meshes']:
+                if b['name'] == e['name'] and b['name'] not in dipakai:
+                    out.salin(baru, b)
+                    dipakai.add(b['name'])
+        for b in baru.manifest['meshes']:
+            if b['name'] not in dipakai:
+                out.salin(baru, b)
+                dipakai.add(b['name'])
+        return out
+
     def write(self, path, header):
         raw = bytes(self.blob)
         z = zlib.compress(raw, 9)
@@ -391,7 +427,8 @@ def main():
     ap.add_argument('--out', default='', help='folder keluaran (bawaan: scripts/out/, atau out/ di samping file .py)')
     ap.add_argument('--glb', action='store_true', help='tulis juga <id>.glb')
     ap.add_argument('--tanpa-lite', action='store_true', help='lewati paket lite (HP)')
-    ap.add_argument('--hanya', default='', help='daftar bagian dipisah koma untuk iterasi cepat')
+    ap.add_argument('--hanya', default='', help='bagian dipisah koma: hanya bagian ini dibake ulang, sisanya disalin dari paket sebelumnya')
+    ap.add_argument('--riwayat', type=int, default=5, help='jumlah versi lama yang disimpan di out/riwayat (0 = tanpa arsip)')
     args = ap.parse_args()
 
     mod = muat_mesin(args.mesin)
@@ -460,12 +497,29 @@ def main():
     header = {'id': mod.ID, 'judul': getattr(mod, 'TITLE', mod.ID), 'cut_plane': [list(plane[0]), plane[1]],
               'aux': ['ao', 'kasar', 'mesin', 'potong'], 'preset': {k: presets[k] for k in used if k in presets}}
     outputs = {}
-    for pk, pack in packs.items():
-        fn = os.path.join(args.out, mod.ID + ('.json' if pk == 'full' else '-lite.json'))
+    nama = {pk: os.path.join(args.out, mod.ID + ('.json' if pk == 'full' else '-lite.json')) for pk in ('full', 'lite')}
+    lama = {pk: Pack.baca(fn) for pk, fn in nama.items() if only and os.path.exists(fn)}
+    if only and 'full' not in lama:
+        sys.exit('Bake sebagian (--hanya) butuh paket penuh sebelumnya. Jalankan bake penuh dulu.')
+    sebelumnya = arsipkan(args.out, mod.ID, args.riwayat)
+    if sebelumnya:
+        print(f'versi lama disimpan: riwayat/{sebelumnya}', flush=True)
+    for pk in ('full', 'lite'):
+        pack = packs.get(pk)
+        if pack is None and pk in lama:
+            pack = lama[pk]  # --hanya --tanpa-lite: paket HP lama dipertahankan (bagian yang direvisi belum ikut)
+            print('peringatan: paket lite tidak dibake ulang; bagian yang direvisi masih versi lama di HP', flush=True)
+        elif pack is not None and pk in lama:
+            pack = lama[pk].gabung(pack, only)
+        if pack is None:
+            continue
+        fn = nama[pk]
         size = pack.write(fn, header)
         outputs[os.path.basename(fn)] = {'bytes': size, 'sha256': sha256(fn)}
         print(f'{pk}: {fn} ({size} byte)', flush=True)
-    if args.glb and glb_entries:
+    if only and args.glb:
+        print('GLB hanya dibuat dari bake penuh; jalankan lagi tanpa --hanya untuk GLB yang cocok', flush=True)
+    if args.glb and glb_entries and not only:
         names_full = [e['name'] for e in glb_entries if not e['name'].endswith('_cut')]
         cut_parts = {p.name for p in mod.PARTS if p.cut}
         hidden = {p.name for p in mod.PARTS if not p.in_cut_scene}
@@ -482,6 +536,8 @@ def main():
            'alat': {'python': platform.python_version(), 'numpy': np.__version__, 'scikit-image': skimage.__version__,
                     'pyfqmr': getattr(pyfqmr, '__version__', '?')},
            'lite_rasio': LITE, 'mesh': report, 'keluaran': outputs,
+           'waktu': time.strftime('%Y-%m-%d %H:%M:%S'), 'hanya': sorted(only) or None, 'versi_sebelumnya': sebelumnya,
+           'sumber': info_sumber(mod.__file__, os.path.splitext(mod.__file__)[0] + '.js'),
            'catatan': 'Rekonstruksi visual; status bukti per bagian ada di modul mesin dan viewer.'}
     with open(os.path.join(args.out, mod.ID + '.laporan.json'), 'w') as fh:
         json.dump(rep, fh, indent=1, ensure_ascii=False)

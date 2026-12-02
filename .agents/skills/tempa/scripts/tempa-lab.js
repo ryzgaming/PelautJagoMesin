@@ -302,12 +302,14 @@
     scene.add(fill);
 
     // lantai
+    let lantai = null;
     {
       const t = floorTextures(THREE);
       [t.normal, t.rough].forEach((x) => x.repeat.set(49, 49));
       const m = new THREE.MeshStandardMaterial({ color: C(0x5e6466), metalness: 0.6, roughness: 1.0, roughnessMap: t.rough, normalMap: t.normal, normalScale: new THREE.Vector2(0.9, 0.9), envMapIntensity: ENV.intensitas_lingkungan });
       const f = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), m);
       f.rotation.x = -PI / 2; f.position.set(0.15, 0, 0); f.receiveShadow = true; scene.add(f);
+      lantai = { mesh: f, tex: t };
       const sh = canvasTex(THREE, 256, 256, (g, W) => {
         const lg = g.createRadialGradient(W / 2, W / 2, 10, W / 2, W / 2, W / 2);
         lg.addColorStop(0, 'rgba(0,0,0,0.55)'); lg.addColorStop(0.55, 'rgba(0,0,0,0.35)'); lg.addColorStop(1, 'rgba(0,0,0,0)');
@@ -315,11 +317,12 @@
       }, false);
       const cs = new THREE.Mesh(new THREE.PlaneGeometry(def.bayangan ? def.bayangan[0] : 1.25, def.bayangan ? def.bayangan[1] : 0.72), new THREE.MeshBasicMaterial({ map: sh, transparent: true, depthWrite: false }));
       cs.rotation.x = -PI / 2; cs.position.set(def.bayanganX ?? 0.41, 0.0015, 0); scene.add(cs);
+      lantai.kontak = cs;
     }
 
     // ------------------------------------------------ registri material & objek
     const G = makeGeo(THREE);
-    const potong = def.potong || { n: [0, 0, 1], w: 0 };
+    let potong = def.potong || { n: [0, 0, 1], w: 0 };
     const clipPlane = new THREE.Plane(new THREE.Vector3(...potong.n), potong.w);
     const mats = [];
     const matOpts = { zona: P.zona_bawaan, kualitas: quality, env: ENV.intensitas_lingkungan, potong };
@@ -384,32 +387,118 @@
     } catch (e) { /* fon opsional, offline pakai fon sistem */ }
     // data relatif terhadap file definisi mesin (TempaLab.daftar mencatatnya), bukan terhadap lab.html
     const dasar = def.__dasar ? new URL(def.__dasar) : base;
-    const dataBase = new URL(def.data.penuh, dasar);
+    const qs = new URLSearchParams(location.search);
+    const versi = qs.get('versi');      // revisi: muat versi lama dari out/riwayat/<versi>/
+    const asli = qs.has('asli');        // revisi GLB: tampilkan GLB sumber dengan material aslinya
+    const dataUrl = (rel) => {
+      const u = new URL(rel, dasar);
+      return versi ? new URL('riwayat/' + encodeURIComponent(versi) + '/' + u.pathname.split('/').pop(), new URL('.', u)) : u;
+    };
     const packs = {};
-    const fromGlb = new URLSearchParams(location.search).get('sumber') === 'glb';
-    const glbUrl = new URL(def.data.glb || def.data.penuh.replace(/\.json$/, '.glb'), dasar).href;
+    const fromGlb = qs.get('sumber') === 'glb';
+    const glbUrl = def.data ? dataUrl(def.data.glb || def.data.penuh.replace(/\.json$/, '.glb')).href : null;
     async function ensurePack(which, onP) {
       if (fromGlb) which = 'glb';
       if (!packs[which]) {
         packs[which] = fromGlb ? await loadGlb(THREE, glbUrl, onP || (() => {}))
-          : await loadPack(THREE, new URL(which === 'lite' ? def.data.lite : def.data.penuh, dasar).href, onP || (() => {}), 0);
+          : await loadPack(THREE, dataUrl(which === 'lite' ? def.data.lite : def.data.penuh).href, onP || (() => {}), 0);
       }
       return packs[which];
     }
-    let pack;
-    try {
-      pack = await ensurePack(quality === 'tinggi' ? 'penuh' : 'lite', (f) => { pct.textContent = Math.round(f * 100) + '%'; });
-    } catch (e) {
+    function gagalData(nama, e, saran) {
       $('#load').className = 'load err';
-      $('#load').textContent = 'Paket ' + dataBase.pathname.split('/').pop() + ' belum ada atau gagal dibaca. Buat dulu lewat panel Tempa atau: python3 tempa.py buat ' + def.id + ' (' + e.message + ')';
+      $('#load').textContent = nama + ' belum ada atau gagal dibaca. ' + saran + ' (' + e.message + ')';
       throw e;
+    }
+    const partMat = {}, imporMats = [], imporHilite = {};
+    let pack = { meta: {}, header: {} };
+    if (def.impor) {
+      // ---- REVISI MODEL YANG SUDAH ADA: GLB hasil realisme_glb.py (atau GLB asli untuk pembanding)
+      const url = asli ? new URL(def.impor.asli, dasar).href : dataUrl(def.impor.glb).href;
+      let gltf;
+      try {
+        gltf = await new Promise((ok, no) => new THREE.GLTFLoader().load(url, ok, (e) => { if (e.total) pct.textContent = Math.round((e.loaded / e.total) * 100) + '%'; }, no));
+      } catch (e) {
+        gagalData(url.split('/').pop(), e, asli ? 'Pastikan GLB sumber bukan pointer Git LFS (git lfs pull).' : 'Jalankan: python3 tempa.py buat ' + def.id);
+      }
+      const ex = (gltf.userData && gltf.userData.tempa) || {};
+      Object.assign(P.preset, ex.preset || {});
+      const root = gltf.scene;
+      root.updateMatrixWorld(true);
+      const b0 = new THREE.Box3().setFromObject(root), c0 = b0.getCenter(new THREE.Vector3());
+      root.position.set(-c0.x, -b0.min.y, -c0.z); // berdiri di lantai, pusat di sumbu Y
+      scene.add(root);
+      root.updateMatrixWorld(true);
+      if (!def.potong) {
+        const cp = ex.cut_plane || [[0, 0, 1], -c0.z];
+        const n = new THREE.Vector3(...cp[0]);
+        potong = { n: cp[0], w: cp[1] - n.dot(root.position) };
+      }
+      clipPlane.set(new THREE.Vector3(...potong.n), potong.w);
+      matOpts.potong = potong;
+      // rakitan urai = node tingkat atas dikelompokkan menurut nama tanpa nomor urut (EXT-BLOCK-01 -> EXT-BLOCK)
+      let top = root;
+      while (top.children.length === 1 && top.children[0].children.length) top = top.children[0];
+      const kunci = (o) => (o.name || 'bagian').replace(/([._ -]?\d+)+$/, '') || o.name || 'bagian';
+      for (const child of top.children.slice()) {
+        const k = kunci(child);
+        let g = groups[k];
+        if (!g) { g = new THREE.Group(); g.name = k; top.add(g); groups[k] = g; }
+        g.add(child);
+      }
+      const box = new THREE.Box3().setFromObject(root), cM = box.getCenter(new THREE.Vector3());
+      const R = box.getSize(new THREE.Vector3()).length() / 2;
+      def.urai = {};
+      for (const [k, g] of Object.entries(groups)) {
+        const bg = new THREE.Box3().setFromObject(g);
+        if (bg.isEmpty()) continue;
+        const cg = bg.getCenter(new THREE.Vector3()), d = cg.clone().sub(cM);
+        d.y *= 0.5;
+        if (d.length() < 1e-6) d.set(0, 1, 0);
+        d.normalize().multiplyScalar(R * 0.45);
+        const a = top.worldToLocal(cg.clone()), b = top.worldToLocal(cg.clone().add(d));
+        def.urai[k] = [b.x - a.x, b.y - a.y, b.z - a.z];
+      }
+      const matKey = {};
+      root.traverse((o) => {
+        if (!o.isMesh) return;
+        o.castShadow = true; o.receiveShadow = true;
+        let g = o;
+        while (g.parent && g.parent !== top) g = g.parent;
+        const part = g.name;
+        if (!def.bagian[part]) def.bagian[part] = { n: part, f: 'Rakitan dari model sumber (dikelompokkan menurut nama node).', m: '', e: def.catatan || 'Bentuk dari paket sumber; realisme Tempa adalah estimasi visual.', k: false, _n: 0 };
+        def.bagian[part]._n++;
+        if (!asli && o.geometry.attributes._aux) {
+          const pname = (o.geometry.userData && o.geometry.userData.tempa_preset) || o.userData.preset || 'cat_mesin';
+          const key = part + '|' + pname;
+          let m = matKey[key];
+          if (!m) {
+            m = TempaMaterial.create(THREE, Object.assign({}, P.preset[pname] || P.preset.cat_mesin), Object.assign({}, matOpts, { aux: '_aux' }));
+            matKey[key] = m; mats.push(m); imporMats.push(m);
+            (imporHilite[part] = imporHilite[part] || []).push(m);
+            if (!def.bagian[part].m.includes(pname)) def.bagian[part].m += (def.bagian[part].m ? ', ' : 'Preset: ') + pname;
+          }
+          if (o.material && o.material.map && !m.map) { m.map = o.material.map; m.needsUpdate = true; }
+          o.material = m;
+        } else if (o.material) {
+          o.material.envMapIntensity = ENV.intensitas_lingkungan;
+          imporMats.push(o.material);
+        }
+        tag(o, part);
+      });
+      for (const b of Object.values(def.bagian)) if (b._n) { b.f = 'Rakitan dari model sumber (' + b._n + ' objek, dikelompokkan menurut nama node).'; delete b._n; }
+    } else {
+      try {
+        pack = await ensurePack(quality === 'tinggi' ? 'penuh' : 'lite', (f) => { pct.textContent = Math.round(f * 100) + '%'; });
+      } catch (e) {
+        gagalData('Paket ' + dataUrl(def.data.penuh).pathname.split('/').pop() + (versi ? ' versi ' + versi : ''), e, 'Buat dulu lewat panel Tempa atau: python3 tempa.py buat ' + def.id);
+      }
     }
 
     // preset yang ikut dibake (termasuk PRESET_TAMBAHAN mesin) menimpa preset bersama
     Object.assign(P.preset, pack.header.preset || {});
 
     // mesh SDF: satu material per bagian (sorotan terpisah); varian _cut berbagi material bagian induk
-    const partMat = {};
     for (const name of Object.keys(pack.meta)) {
       const meta = pack.meta[name];
       const baseName = name.replace(/_cut$/, '');
@@ -435,14 +524,49 @@
       addInst, polarPlaces, placeMatrix, canvasTex: (w, h, d, s) => canvasTex(THREE, w, h, d, s), nameplate: (l, w, h) => nameplate(THREE, l, w, h),
       partMat, rotorOf, st, clipPlane, warna: C, aktif: wake, bayanganUlang: shadowDirty };
     const extra = def.build ? def.build(ctx) || {} : {};
-    const HILITE = Object.assign({}, extra.hilite || {});
+    const HILITE = Object.assign({}, imporHilite, extra.hilite || {});
     for (const [name, m] of Object.entries(partMat)) {
       const part = (def.mesh[name] && def.mesh[name].bagian) || name;
       (HILITE[part] = HILITE[part] || []).includes(m) || HILITE[part].push(m);
     }
 
+    // ------------------------------------------------ ukuran adegan (pompa 1 m sampai mesin induk beberapa meter)
+    const kotak = new THREE.Box3();
+    pickables.forEach((o) => { if (o.visible) kotak.expandByObject(o); });
+    const pusat = kotak.getCenter(new THREE.Vector3()), ukuran = kotak.getSize(new THREE.Vector3());
+    const jari = ukuran.length() / 2;
+    function viewsOtomatis() {
+      const D = (jari / Math.tan((30 * PI) / 360)) * 1.02, t = [pusat.x, pusat.y, pusat.z];
+      const V = (x, y, z, k) => { const d = new THREE.Vector3(x, y, z).normalize().multiplyScalar(D * k); return { p: [pusat.x + d.x, pusat.y + d.y, pusat.z + d.z], t }; };
+      return { rakitan: V(-0.45, 0.42, -0.79, 0.95), urai: Object.assign(V(-0.4, 0.55, -0.8, 1.35), { fit: 1.15 }), potongan: V(-0.25, 0.3, -0.92, 0.95) };
+    }
+    const VIEWS = def.views || viewsOtomatis();
+    {
+      const k = Math.max(1, jari / 1.0);
+      if (k > 1.001 && (def.impor || !def.views)) { // mesin dengan views manual (mis. contoh pompa) tidak diubah
+        const dv = new THREE.Vector3(...VIEWS.rakitan.p).distanceTo(new THREE.Vector3(...VIEWS.rakitan.t));
+        scene.fog.near = Math.max(2.6, dv + 0.6 * jari);
+        scene.fog.far = scene.fog.near + 3.6 * k;
+        camera.far = 40 * k; camera.updateProjectionMatrix();
+        controls.minDistance = 0.35 * k; controls.maxDistance = Math.max(4.5, dv * 2.4);
+        sky.scale.setScalar(k);
+        lantai.mesh.scale.setScalar(k);
+        [lantai.tex.normal, lantai.tex.rough].forEach((x) => x.repeat.set(49 * k, 49 * k));
+        sun.position.set(...ENV.matahari.posisi).multiplyScalar(k).add(pusat);
+        const r = jari * 1.15;
+        Object.assign(sun.shadow.camera, { left: -r, right: r, top: r, bottom: -r, near: 0.2 * k, far: 6 * k + 2 * jari });
+        sun.shadow.camera.updateProjectionMatrix();
+        sun.shadow.normalBias = 0.012 * k;
+      }
+      if (def.impor) {
+        sun.target.position.copy(pusat);
+        lantai.mesh.position.set(pusat.x, 0, pusat.z);
+        lantai.kontak.scale.set((ukuran.x * 1.12) / lantai.kontak.geometry.parameters.width, (ukuran.z * 1.5) / lantai.kontak.geometry.parameters.height, 1);
+        lantai.kontak.position.set(pusat.x, 0.0015, pusat.z);
+      }
+    }
+
     // ------------------------------------------------ mode
-    const VIEWS = def.views;
     let camTween = null;
     function fitView(v) {
       const a = camera.aspect || 1.5;
@@ -454,6 +578,12 @@
     function applyCut(on) {
       shadowDirty();
       cutMats.forEach((m) => TempaMaterial.setCut(m, on));
+      imporMats.forEach((m) => {   // model impor: potong dengan bidang klip (tanpa muka tutup)
+        const want = on ? THREE.DoubleSide : THREE.FrontSide;
+        if (m.side !== want || !!(m.clippingPlanes && m.clippingPlanes.length) !== on) {
+          m.clippingPlanes = on ? [clipPlane] : []; m.clipShadows = on; m.side = want; m.needsUpdate = true;
+        }
+      });
       full.forEach((o) => { o.visible = !on; });
       cut.forEach((o) => { o.visible = on; });
       hideInCut.forEach((o) => { if (o) o.visible = !on; });
@@ -590,7 +720,7 @@
     $('#qbtn').addEventListener('click', async () => {
       st.quality = st.quality === 'tinggi' ? 'hemat' : 'tinggi';
       applyQuality();
-      try { usePack(await ensurePack(st.quality === 'tinggi' ? 'penuh' : 'lite')); } catch (e) { /* tetap paket lama */ }
+      if (!def.impor) try { usePack(await ensurePack(st.quality === 'tinggi' ? 'penuh' : 'lite')); } catch (e) { /* tetap paket lama */ }
     });
     document.querySelectorAll('.modes button').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
     $('#reset').addEventListener('click', () => setMode(st.mode));
@@ -662,7 +792,7 @@
     $('#load').hidden = true;
     wrap.classList.add('ready');
     shadowDirty();
-    if (st.quality !== 'tinggi') ensurePack('penuh').catch(() => {});
+    if (st.quality !== 'tinggi' && !def.impor) ensurePack('penuh').catch(() => {});
     let gpu = null;
     try { const gl = renderer.getContext(); const ext = gl.getExtension('WEBGL_debug_renderer_info'); gpu = String(ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)); } catch (e) { /* tidak tersedia */ }
     // API untuk QA otomatis (tempa.py cek) dan agen lain
@@ -684,9 +814,25 @@
         const P = (x, y, z) => ({ p: [c.x + x * D, c.y + y * D, c.z + z * D], t });
         return { depan: P(-1, 0.12, 0), belakang: P(1, 0.12, 0), kiri: P(0, 0.12, -1), kanan: P(0, 0.12, 1), atas: P(0, 1, -0.001), tigaperempat: P(-0.45, 0.45, -0.77) };
       },
-      info: () => ({ calls: renderer.info.render.calls, tris: renderer.info.render.triangles, dpr: renderer.getPixelRatio(), q: st.quality, three: THREE.REVISION, gpu, sumber: fromGlb ? 'glb' : 'paket' }),
+      info: () => ({ calls: renderer.info.render.calls, tris: renderer.info.render.triangles, dpr: renderer.getPixelRatio(), q: st.quality, three: THREE.REVISION, gpu,
+        sumber: def.impor ? (asli ? 'glb asli' : 'glb impor + Tempa') : fromGlb ? 'glb' : 'paket', versi: versi || 'terbaru' }),
     };
     frame();
+  }
+
+  /** Definisi lab untuk revisi model yang sudah ada (<id>.impor.json dari tempa.py impor). */
+  function defImpor(j, url) {
+    return {
+      id: j.id, judul: j.judul || j.id, catatan: j.catatan || 'Revisi model yang sudah ada: bentuk dari sumber, realisme dari Tempa.',
+      impor: { glb: 'out/' + j.id + '.glb', asli: j.sumber }, potong: j.potong && j.potong.w != null ? j.potong : null,
+      views: j.views || null, sudutQA: j.sudutQA || null, __dasar: new URL('.', url).href,
+      catatanMode: {
+        rakitan: 'Model sumber dengan realisme Tempa (bayangan celah, kotoran, variasi cat). Bentuk tidak diubah.',
+        urai: 'Rakitan dikelompokkan menurut nama node dan ditarik menjauhi pusat.',
+        potongan: 'Bidang potong melalui pusat model (tanpa muka tutup merah pada model impor).',
+        animasi: 'Model impor belum punya data gerak di lab.',
+      },
+    };
   }
 
   const mesin = {};
@@ -696,5 +842,5 @@
     mesin[def.id] = def;
     TempaLab.terakhir = def;
   }
-  root.TempaLab = { start, loadPack, loadGlb, makeGeo, daftar, mesin };
+  root.TempaLab = { start, loadPack, loadGlb, makeGeo, daftar, defImpor, mesin };
 })(typeof window !== 'undefined' ? window : globalThis);

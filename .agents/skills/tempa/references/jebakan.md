@@ -40,6 +40,17 @@ Baca sebelum mengubah Tempa atau membuat mesin baru. Setiap butir pernah terjadi
 | Atribut aux hilang dari GLB | GLTFLoader menurunkan huruf `_AUX` → `_aux` | `TempaMaterial.create(…, { aux: '_aux' })` atau ganti nama atribut |
 | `three.module.min.js` / UMD tidak ada di CDN | r160+ tanpa UMD; r171+ memecah `three.core.js` | ES module + import map (`?three=esm@<versi>`) |
 
+## Revisi
+
+| Gejala | Penyebab | Perbaikan |
+|---|---|---|
+| GLB sumber 133 byte, "bukan GLB" | pointer Git LFS belum diunduh | `git lfs pull --include="<path>"` |
+| `tempa.py baru/impor` menolak paket | paket `produksi/<mesin>-rNN` lama adalah arsip beku | buat paket revisi baru (mis. `-r07`) |
+| Bake `--hanya` menghapus bagian lain | (versi lama Tempa) paket ditimpa sebagian | sekarang digabung ke paket lama; GLB tetap dari bake penuh |
+| Turunan membawa klaim katalog mesin asal | teks/penanda `k: true` ikut tersalin | `--dari` mereset `k` ke false + peringatan di docstring; periksa ulang bukti |
+| Revisi GLB tampak hampir sama | cat asli sangat gelap/seragam | aturan `peta` (preset cat dari foto seri), naikkan `grime`/`mottle`; nilai di render banding |
+| Mesin besar terpotong kabut/bayangan | rig cahaya dibuat untuk pompa ±1 m | lab menskalakan otomatis bila `views` tidak diisi atau model impor |
+
 ## Alat dan lingkungan
 
 | Gejala | Penyebab | Perbaikan |

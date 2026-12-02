@@ -46,7 +46,7 @@ Profil menentukan tugas yang dapat diberikan. Agen tetap harus benar-benar dijal
 | [animasi-aliran-mesin](../.agents/skills/animasi-aliran-mesin/SKILL.md) | Pustaka dan QA animasi fluida serta pembakaran; rute dan timing mengikuti data mesin. |
 | [blender-animasi-mesin](../.agents/skills/blender-animasi-mesin/SKILL.md) | Rig mekanisme Blender serta render strip untuk memeriksa gerak. |
 | [lookdev-efek-mesin](../.agents/skills/lookdev-efek-mesin/SKILL.md) | Poles shader dan gaya efek bersama dengan bukti sebelum/sesudah. |
-| [tempa](../.agents/skills/tempa/SKILL.md) | Penempa model mesin realistis: bentuk cor SDF, bake AO dan zona material, lab QA enam sudut, GLB untuk runtime r128. |
+| [tempa](../.agents/skills/tempa/SKILL.md) | Penempa model mesin realistis untuk mesin baru dan revisi: bentuk cor SDF atau GLB yang sudah ada, bake AO/zona material, riwayat versi, banding sebelum/sesudah, lab QA enam sudut, GLB untuk runtime r128. |
 
 Jangan mengubah symlink Claude menjadi salinan: pembaruan harus tetap berasal dari satu skill kanonis. Pada checkout yang tidak mendukung symlink, agen dapat membaca SKILL.md di `.agents/skills/` langsung; konfigurasi lingkungan harus diperiksa sebelum mengandalkan penemuan otomatis.
 

@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+"""Regression: real generated Shinko mesh in the production iframe and r128 WebGL.
+No private R04 payloads, credentials, external CDN or database changes.
+The unused simulation-only slots have empty fixtures; actual Tempa model, shader,
+composer, shell, controls and WebGL renderer are executed.
+"""
+import json
+import os
+from pathlib import Path
+import subprocess
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "tempa-viewer-smoke"
+OUT.mkdir(exist_ok=True)
+COMPOSE = r"""
+import fs from 'node:fs';
+import {transformSync} from 'esbuild';
+const root='apps/alur-workflow/src/features/publisher/review-runtime/';
+const t='.agents/skills/tempa/scripts/';
+const read=p=>fs.readFileSync(p,'utf8');
+const m={exports:{}};
+new Function('module','exports',transformSync(read(root+'assemble.ts'),{loader:'ts',format:'cjs'}).code)(m,m.exports);
+const libs=Array(12).fill('');
+libs[0]=read('dist/assets/three.min.js');
+libs[1]=read('dist/assets/OrbitControls.js');
+const room='node_modules/three/examples/js/environments/RoomEnvironment.js';
+if(fs.existsSync(room))libs[2]=read(room);
+const payload='<script type="application/json" id="payload">'+JSON.stringify({id:'shinko-gj-sim',catalog:{parts:[]}})+'</script>';
+const source=payload+libs.map(s=>'<script>'+s+'</script>').join('');
+const p=JSON.parse(read('.agents/skills/tempa/references/preset-material.json'));
+const pack=JSON.parse(read('dist/alur/tempa/shinko/'+(process.argv[1]==='full'?'shinko_gj_80_25.json':'shinko_gj_80_25-lite.json')));
+let libraries=['tempa-material.js','contact-ao.js','tempa-stage.js','tempa-casting.js','tempa-model.js','mesin/shinko_gj_80_25.js'].map(x=>read(t+x)).join('\n')+'\n'+read(root+'tempa-reconstruction.js');
+if(process.argv[2]==='fallback')libraries+='\nwindow.TempaStage.create=()=>{throw Error("fixture stage init failure")};';
+process.stdout.write(m.exports.assembleReview('shinko-gj-sim',source,read(root+'viewer.html'),JSON.parse(read(root+'tours.json')),{source:libraries,presets:p.preset,environment:p.lingkungan,reconstruction:pack}));
+"""
+
+def run(browser, width, height, pack, fallback=False):
+    name = f"{width}x{height}" + ("-fallback" if fallback else "")
+    html = subprocess.check_output(["node", "--input-type=module", "-e", COMPOSE, pack, "fallback" if fallback else "normal"], cwd=ROOT, text=True)
+    ctx = browser.new_context(viewport={"width": width, "height": height}, device_scale_factor=1, is_mobile=width<500, has_touch=width<500)
+    page = ctx.new_page()
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.on("console", lambda m: errors.append(m.text) if m.type=="error" else None)
+    page.route("**/*", lambda r:r.abort())
+    try:
+        page.set_content('<meta charset=utf-8><style>html,body{margin:0;height:100%;width:100%}iframe{border:0;width:100%;height:100%;display:block}</style><iframe id="model" sandbox="allow-scripts"></iframe>')
+        page.evaluate('h=>document.querySelector("#model").srcdoc=h', html)
+        f = page.frames[1]
+        f.wait_for_function("()=>typeof __omTempaReconstructionProbe==='function' || document.querySelector('#status')?.textContent.startsWith('Model belum dapat dibuka')", timeout=180000)
+        assert f.evaluate("typeof __omTempaReconstructionProbe==='function'"), f.locator("#status").text_content()
+        f.wait_for_function("()=>__omTempaReconstructionProbe().triangles>1000", timeout=120000)
+        probe = f.evaluate("__omTempaReconstructionProbe()")
+        assert probe["renderer"]=="WebGL" and probe["source"]=="canonical-sdf-pack", probe
+        assert probe["look"]["active"] is (not fallback), probe
+        assert "casing" in probe["bakedMeshes"] and "motor_terminal_gasket" in probe["bakedMeshes"], probe
+        assert f.locator("#status").text_content()==""
+        assert f.evaluate("THREE.REVISION")== "128"
+        if fallback:
+            assert "Pencahayaan standar" in f.locator("#r12-instrument-strip small").text_content()
+        else:
+            for selector, mode in [('[data-mode=explore]', 'urai'), ('[data-mode=system]', 'potongan'), ('[data-mode=system]', 'rakitan')]:
+                f.locator(selector).click(timeout=60000)
+                f.wait_for_function("(m)=>__omTempaReconstructionProbe().mode===m && __omTempaReconstructionProbe().triangles>1000", arg=mode, timeout=120000)
+        # Capture actual iframe output, not a generated illustration.
+        page.locator("#model").screenshot(path=str(OUT/f"{name}.png"), timeout=120000, animations="disabled")
+        assert not errors, errors
+        (OUT/f"{name}.json").write_text(json.dumps({"probe":probe,"errors":errors,"qa":"technical smoke only; not independent OEM/visual approval"},indent=2))
+        print("TEMPA_OWNER_VIEWER_PASS",name,probe["triangles"],probe["look"],flush=True)
+    finally:
+        ctx.close()
+
+with sync_playwright() as pw:
+    opts = {"headless":True,"args":["--use-angle=swiftshader","--enable-unsafe-swiftshader","--ignore-gpu-blocklist","--disable-dev-shm-usage"]}
+    if os.environ.get("TEMPA_CHROME"):
+        opts["executable_path"]=os.environ["TEMPA_CHROME"]
+    browser=pw.chromium.launch(**opts)
+    try:
+        run(browser, 1180, 720, "full")
+        run(browser, 390, 844, "lite")
+        run(browser, 800, 600, "lite", True)
+    finally:
+        browser.close()

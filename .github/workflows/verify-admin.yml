@@ -12,7 +12,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -46,6 +46,20 @@ jobs:
         run: python3 -m unittest discover -s tools/gpt-production/tests
       - name: Build verification
         run: npm run build
+      - name: Install viewer smoke browser
+        run: |
+          python -m pip install --disable-pip-version-check playwright==1.52.0
+          python -m playwright install --with-deps chromium
+      - name: Actual Tempa owner viewer (desktop, phone and lighting fallback)
+        run: python tests/browser/test_tempa_owner_viewer.py
+      - name: Upload actual viewer smoke evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tempa-owner-viewer-smoke
+          retention-days: 7
+          if-no-files-found: warn
+          path: tempa-viewer-smoke/
 
   mirror-default:
     if: github.event_name == 'push' && github.ref == 'refs/heads/cloudflare-store'

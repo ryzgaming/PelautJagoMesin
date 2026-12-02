@@ -61,3 +61,7 @@ Base `3d7e847fb617f62c88026f164af9810b385e15c5`. Pemilik secara eksplisit memint
 ### Bukti B1 di PR
 
 Terminal box memiliki recess (tanpa klaim detail wiring) dan gasket berbentuk bingkai, bukan pelat solid; sekrup cover mengikuti cover ketika diurai. Uji numerik mengecek rongga, aperture, datum dan zona. Job `tempa-b1-evidence` pada PR ini menjalankan bake baseline dengan definisi dari base SHA, `tempa.py buat --glb`, `banding` delapan sudut/mode, `cek` desktop/HP dan `cek --glb` dua sudut. Bukti foto render, hash dan laporan (bukan mesh/GLB privat) diunggah sebagai artifact CI selama 7 hari; repo sumber contoh SDF bersifat publik. Perbandingan memakai definisi kamera yang sama dan pemuat detail dengan fallback baseline. Job ini bukan agen QA independen, dan tidak boleh menandai PASS visual/OEM. Runner standar repo gratis; tidak ada perubahan akses atau deploy tambahan. Artefak tidak tersedia bila job gagal; status selalu dicatat dari hasil job aktual.
+
+### Perbaikan build PR #68
+
+Log verify sebelumnya: NumPy 2.2.6 tidak mempunyai wheel untuk Python default runner yang baru. Log evidence: Playwright 1.52.0 tidak mendukung Ubuntu 26.04. Pin kedua job ke `ubuntu-24.04`, setup Python 3.12 secara eksplisit pada verify (evidence sudah memakai 3.12); pertahankan tes dan versi pustaka. Tambah batas verify menjadi 20 menit untuk bake kanonis. Tidak menonaktifkan QA atau mengubah akses. Pemilik mengizinkan merge langsung setelah pemeriksaan berhasil; status aktual tetap dipisahkan dari QA visual independen.

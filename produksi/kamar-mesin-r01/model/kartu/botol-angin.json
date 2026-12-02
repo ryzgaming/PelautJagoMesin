@@ -1,0 +1,58 @@
+{
+  "schema": "kamar-mesin/kartu@1",
+  "id": "botol-angin",
+  "nama": "Botol angin start (bentuk perwakilan)",
+  "peran": [
+    "botol-angin"
+  ],
+  "status": "BENTUK_PERWAKILAN",
+  "basis": "Bejana tekan tegak dengan kepala katup; ukuran estimasi.",
+  "kotak": {
+    "min": [
+      -0.32,
+      0.0,
+      -0.32
+    ],
+    "max": [
+      0.32,
+      2.3,
+      0.32
+    ]
+  },
+  "bentuk": {
+    "jenis": "botol-angin",
+    "warna": "#93a0a8"
+  },
+  "port": [
+    {
+      "id": "masuk",
+      "pos": [
+        -0.12,
+        2.3,
+        0.0
+      ],
+      "normal": [
+        0,
+        1,
+        0
+      ],
+      "dn": 32,
+      "basis": "ESTIMASI"
+    },
+    {
+      "id": "keluar",
+      "pos": [
+        0.12,
+        2.3,
+        0.0
+      ],
+      "normal": [
+        0,
+        1,
+        0
+      ],
+      "dn": 40,
+      "basis": "ESTIMASI"
+    }
+  ]
+}

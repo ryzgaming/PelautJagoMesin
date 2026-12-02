@@ -1,0 +1,131 @@
+{
+  "schema": "kamar-mesin/kartu@1",
+  "id": "man-l23-30h",
+  "nama": "MAN L23/30H (bentuk perwakilan genset)",
+  "peran": [
+    "generator"
+  ],
+  "status": "BENTUK_PERWAKILAN",
+  "basis": "Model premium belum dimuat di dunia (akses premium dan versi ringan belum ada). Ukuran kelas genset 6 silinder, estimasi.",
+  "kotak": {
+    "min": [
+      -2.6,
+      0.0,
+      -0.9
+    ],
+    "max": [
+      2.6,
+      2.7,
+      0.9
+    ]
+  },
+  "bentuk": {
+    "jenis": "diesel-genset",
+    "silinder": 6,
+    "ujung_generator": "-x",
+    "tinggi_poros": 0.85,
+    "warna": "#9aa7a0"
+  },
+  "port": [
+    {
+      "id": "sw_masuk",
+      "pos": [
+        1.9,
+        0.55,
+        0.9
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "dn": 65,
+      "sistem": "air-laut",
+      "basis": "ESTIMASI"
+    },
+    {
+      "id": "sw_keluar",
+      "pos": [
+        1.5,
+        0.55,
+        0.9
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "dn": 65,
+      "sistem": "air-laut",
+      "basis": "ESTIMASI"
+    },
+    {
+      "id": "udara_start",
+      "pos": [
+        0.3,
+        1.0,
+        0.9
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "dn": 32,
+      "sistem": "udara-start",
+      "basis": "ESTIMASI"
+    },
+    {
+      "id": "bb_masuk",
+      "pos": [
+        0.8,
+        1.2,
+        0.9
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "dn": 20,
+      "sistem": "bahan-bakar",
+      "fase": 2,
+      "basis": "ESTIMASI"
+    },
+    {
+      "id": "bb_kembali",
+      "pos": [
+        1.05,
+        1.2,
+        0.9
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "dn": 20,
+      "sistem": "bahan-bakar",
+      "fase": 2,
+      "basis": "ESTIMASI"
+    },
+    {
+      "id": "gas_buang",
+      "pos": [
+        2.1,
+        2.7,
+        0.0
+      ],
+      "normal": [
+        0,
+        1,
+        0
+      ],
+      "dn": 250,
+      "sistem": "gas-buang",
+      "fase": 2,
+      "basis": "ESTIMASI"
+    }
+  ],
+  "catatan": "Di kapal nyata genset sering memakai pendinginan sentral (air tawar HT/LT). Di R01 disederhanakan menjadi cooler genset berpendingin air laut; periksa manual sebelum dipakai sebagai materi resmi."
+}

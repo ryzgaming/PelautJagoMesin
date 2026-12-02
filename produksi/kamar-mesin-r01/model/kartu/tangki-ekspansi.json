@@ -1,0 +1,44 @@
+{
+  "schema": "kamar-mesin/kartu@1",
+  "id": "tangki-ekspansi",
+  "nama": "Tangki ekspansi (bentuk perwakilan)",
+  "peran": [
+    "tangki-ekspansi"
+  ],
+  "status": "BENTUK_PERWAKILAN",
+  "basis": "Tangki di atas titik tertinggi sistem air tawar; ukuran estimasi.",
+  "kotak": {
+    "min": [
+      -0.5,
+      0.0,
+      -0.4
+    ],
+    "max": [
+      0.5,
+      1.4,
+      0.4
+    ]
+  },
+  "bentuk": {
+    "jenis": "tangki-ekspansi",
+    "tinggi_kaki": 0.4,
+    "warna": "#b4bcb4"
+  },
+  "port": [
+    {
+      "id": "keluar",
+      "pos": [
+        0.0,
+        0.4,
+        0.0
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "dn": 40,
+      "basis": "ESTIMASI"
+    }
+  ]
+}

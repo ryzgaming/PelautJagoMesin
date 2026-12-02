@@ -1,0 +1,59 @@
+{
+  "schema": "kamar-mesin/kartu@1",
+  "id": "alfa-laval-mab-206s-24",
+  "nama": "Alfa Laval MAB 206S-24 (bentuk perwakilan)",
+  "peran": [
+    "separator"
+  ],
+  "status": "BENTUK_PERWAKILAN",
+  "basis": "Model premium belum dimuat di dunia. Bentuk umum separator sentrifugal; ukuran dan posisi sambungan estimasi.",
+  "kotak": {
+    "min": [
+      -0.5,
+      0.0,
+      -0.4
+    ],
+    "max": [
+      0.5,
+      1.35,
+      0.4
+    ]
+  },
+  "bentuk": {
+    "jenis": "separator",
+    "warna": "#c9ccc6"
+  },
+  "port": [
+    {
+      "id": "masuk",
+      "pos": [
+        0.25,
+        1.35,
+        0.15
+      ],
+      "normal": [
+        0,
+        1,
+        0
+      ],
+      "dn": 25,
+      "basis": "ESTIMASI"
+    },
+    {
+      "id": "keluar",
+      "pos": [
+        -0.1,
+        1.35,
+        0.15
+      ],
+      "normal": [
+        0,
+        1,
+        0
+      ],
+      "dn": 25,
+      "basis": "ESTIMASI"
+    }
+  ],
+  "catatan": "Pompa umpan dan pemanas oli belum dimodelkan; perlu sumber manual."
+}

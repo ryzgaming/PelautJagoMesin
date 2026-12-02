@@ -1,0 +1,59 @@
+{
+  "schema": "kamar-mesin/kartu@1",
+  "id": "shinko-gj-80-25",
+  "nama": "Shinko GJ 80-25 (model Tempa)",
+  "peran": [
+    "pompa-sentrifugal"
+  ],
+  "status": "MODEL_TEMPA",
+  "basis": "Geometri dari .agents/skills/tempa/scripts/mesin/shinko_gj_80_25.py; ujung pipa instalasi contoh menjadi port. Bore isap 100 mm dan buang 80 mm dari definisi model.",
+  "kotak": {
+    "min": [
+      -0.577,
+      -0.125,
+      -0.233
+    ],
+    "max": [
+      0.988,
+      1.51,
+      0.233
+    ]
+  },
+  "bentuk": {
+    "jenis": "tempa-lod",
+    "aset": "aset/shinko_gj_80_25-dunia.json",
+    "cadangan": "pompa-sentrifugal"
+  },
+  "port": [
+    {
+      "id": "isap",
+      "pos": [
+        -0.512,
+        -0.05,
+        0.0
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "dn": 100,
+      "basis": "MODEL_TEMPA"
+    },
+    {
+      "id": "tekan",
+      "pos": [
+        0.0,
+        1.51,
+        0.0
+      ],
+      "normal": [
+        0,
+        1,
+        0
+      ],
+      "dn": 80,
+      "basis": "MODEL_TEMPA"
+    }
+  ]
+}

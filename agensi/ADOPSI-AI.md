@@ -202,3 +202,15 @@ Sebelum memberi label “siap review”, tuntaskan gerbang yang berlaku, verifik
 Pengarsipan, penerbitan review, dan persetujuan katalog adalah tindakan terpisah. Ikuti izin tujuan untuk order tersebut. Katalog/penjualan memerlukan persetujuan pemilik atas revisi/hash yang sama dan hak penggunaan materi; rujukan pihak ketiga tidak otomatis menjadi aset jual. Tambahkan model baru ke indeks sumber sesuai statusnya, bukan otomatis ke katalog website.
 
 Perbarui memori proyek dan daftar revisi: apa yang selesai, bukti yang masih berlaku, temuan, file/commit, langkah berikut dan batas alat. Beri laporan singkat kepada pemilik: identitas mesin/varian, hasil QA menurut cakupan, link hasil, serta pekerjaan yang masih terbuka.
+
+## Prompt siap tempel: mesin untuk kamar mesin
+
+```text
+Repo: ryzgaming/PelautJagoMesin, branch dasar cloudflare-store. Baca AGENTS.md, skill .agents/skills/kamar-mesin/SKILL.md
+dan docs/kamar-mesin/DAFTAR-MESIN.md. Buat model <NAMA MESIN> untuk slot <ID SLOT> lewat jalur produksi biasa
+(referensi, pemodel, QA independen). Tambahkan kartu sambungan produksi/kamar-mesin-r01/model/kartu/<id>.json dengan
+ID port persis seperti tabel daftar mesin, posisi = pusat lubang flens, basis jujur (MANUAL/GAMBAR/ESTIMASI).
+Siapkan LOD dunia dengan lod_dunia.py bila model Tempa, daftarkan kartu di runtime/manifest.json, jalankan
+node .agents/skills/kamar-mesin/scripts/bangun.mjs (harus exit 0) dan rekam.py, lalu buka PR di branch tugas.
+Jangan mengubah tata letak, sistem, atau pustaka bersama tanpa alasan; jangan menyatakan lulus QA tanpa penilai independen.
+```

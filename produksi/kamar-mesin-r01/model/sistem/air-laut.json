@@ -1,0 +1,271 @@
+{
+  "schema": "kamar-mesin/sistem@1",
+  "id": "air-laut",
+  "nama": "Air laut pendingin",
+  "media": "sea_water",
+  "varian": "konvensional, seri: LO cooler lalu JW cooler",
+  "kolektor": [
+    "hdr-sw-isap",
+    "hdr-sw-tekan",
+    "hdr-sw-dg",
+    "hdr-sw-buang-kiri"
+  ],
+  "link": [
+    {
+      "id": "sw-01",
+      "dari": "sc-rendah.keluar",
+      "ke": "saringan-1.masuk",
+      "dn": 200,
+      "label": "Sea chest rendah ke saringan No.1",
+      "katup": [
+        {
+          "di": "awal",
+          "jenis": "katup-laut",
+          "jarak_m": 0.3
+        }
+      ]
+    },
+    {
+      "id": "sw-02",
+      "dari": "sc-tinggi.keluar",
+      "ke": "saringan-2.masuk",
+      "dn": 200,
+      "label": "Sea chest tinggi ke saringan No.2",
+      "katup": [
+        {
+          "di": "awal",
+          "jenis": "katup-laut",
+          "jarak_m": 0.22
+        }
+      ]
+    },
+    {
+      "id": "sw-03",
+      "dari": "saringan-1.keluar",
+      "ke": "hdr-sw-isap.str1",
+      "dn": 200,
+      "label": "Saringan No.1 ke kolektor isap"
+    },
+    {
+      "id": "sw-04",
+      "dari": "saringan-2.keluar",
+      "ke": "hdr-sw-isap.xo",
+      "dn": 200,
+      "label": "Pipa silang (cross-over) dari sisi kiri"
+    },
+    {
+      "id": "sw-05",
+      "dari": "hdr-sw-isap.p1",
+      "ke": "pompa-air-laut-1.isap",
+      "dn": 100,
+      "label": "Suction pompa air laut No.1",
+      "katup": [
+        {
+          "di": "awal",
+          "jenis": "kupu-kupu",
+          "jarak_m": 0.35
+        }
+      ]
+    },
+    {
+      "id": "sw-06",
+      "dari": "hdr-sw-isap.p2",
+      "ke": "pompa-air-laut-2.isap",
+      "dn": 100,
+      "label": "Suction pompa air laut No.2",
+      "katup": [
+        {
+          "di": "awal",
+          "jenis": "kupu-kupu",
+          "jarak_m": 0.35
+        }
+      ]
+    },
+    {
+      "id": "sw-07",
+      "dari": "pompa-air-laut-1.tekan",
+      "ke": "hdr-sw-tekan.p1",
+      "dn": 80,
+      "label": "Discharge pompa air laut No.1",
+      "katup": [
+        {
+          "di": "akhir",
+          "jenis": "searah",
+          "jarak_m": 0.3
+        }
+      ]
+    },
+    {
+      "id": "sw-08",
+      "dari": "pompa-air-laut-2.tekan",
+      "ke": "hdr-sw-tekan.p2",
+      "dn": 80,
+      "label": "Discharge pompa air laut No.2",
+      "katup": [
+        {
+          "di": "akhir",
+          "jenis": "searah",
+          "jarak_m": 0.3
+        }
+      ]
+    },
+    {
+      "id": "sw-09",
+      "dari": "hdr-sw-tekan.cooler",
+      "ke": "cooler-lo.tabung_masuk",
+      "dn": 150,
+      "label": "Ke LO cooler",
+      "katup": [
+        {
+          "di": "akhir",
+          "jenis": "kupu-kupu",
+          "jarak_m": 0.35
+        }
+      ]
+    },
+    {
+      "id": "sw-10",
+      "dari": "cooler-lo.tabung_keluar",
+      "ke": "cooler-jw.tabung_masuk",
+      "dn": 150,
+      "label": "LO cooler ke JW cooler"
+    },
+    {
+      "id": "sw-11",
+      "dari": "cooler-jw.tabung_keluar",
+      "ke": "ob-kanan.masuk",
+      "dn": 150,
+      "label": "Ke overboard kanan",
+      "katup": [
+        {
+          "di": "akhir",
+          "jenis": "overboard",
+          "jarak_m": 0.3
+        }
+      ]
+    },
+    {
+      "id": "sw-12",
+      "dari": "hdr-sw-tekan.dg",
+      "ke": "hdr-sw-dg.masuk",
+      "dn": 80,
+      "label": "Cabang ke cooler genset"
+    },
+    {
+      "id": "sw-13",
+      "dari": "hdr-sw-dg.dg1",
+      "ke": "generator-1.sw_masuk",
+      "dn": 65,
+      "label": "Masuk cooler generator No.1",
+      "katup": [
+        {
+          "di": "akhir",
+          "jenis": "kupu-kupu",
+          "jarak_m": 0.3
+        }
+      ]
+    },
+    {
+      "id": "sw-14",
+      "dari": "hdr-sw-dg.dg2",
+      "ke": "generator-2.sw_masuk",
+      "dn": 65,
+      "label": "Masuk cooler generator No.2",
+      "katup": [
+        {
+          "di": "akhir",
+          "jenis": "kupu-kupu",
+          "jarak_m": 0.3
+        }
+      ]
+    },
+    {
+      "id": "sw-15",
+      "dari": "generator-1.sw_keluar",
+      "ke": "hdr-sw-buang-kiri.dg1",
+      "dn": 65,
+      "label": "Keluar cooler generator No.1"
+    },
+    {
+      "id": "sw-16",
+      "dari": "generator-2.sw_keluar",
+      "ke": "hdr-sw-buang-kiri.dg2",
+      "dn": 65,
+      "label": "Keluar cooler generator No.2"
+    },
+    {
+      "id": "sw-17",
+      "dari": "hdr-sw-buang-kiri.ob",
+      "ke": "ob-kiri.masuk",
+      "dn": 100,
+      "label": "Ke overboard kiri",
+      "katup": [
+        {
+          "di": "akhir",
+          "jenis": "overboard",
+          "jarak_m": 0.3
+        }
+      ]
+    }
+  ],
+  "tur": [
+    {
+      "target": {
+        "jenis": "alat",
+        "id": "sc-rendah"
+      },
+      "teks": "Air laut masuk dari sea chest rendah lewat katup laut."
+    },
+    {
+      "target": {
+        "jenis": "alat",
+        "id": "saringan-1"
+      },
+      "teks": "Saringan menahan kotoran laut sebelum air masuk ke suction pompa."
+    },
+    {
+      "target": {
+        "jenis": "alat",
+        "id": "hdr-sw-isap"
+      },
+      "teks": "Kolektor isap membagi air laut ke pompa yang sedang jalan."
+    },
+    {
+      "target": {
+        "jenis": "alat",
+        "id": "pompa-air-laut-1"
+      },
+      "teks": "Pompa sentrifugal menaikkan tekanan, air laut keluar lewat discharge."
+    },
+    {
+      "target": {
+        "jenis": "alat",
+        "id": "cooler-lo"
+      },
+      "teks": "Air laut lebih dulu mendinginkan minyak lumas di LO cooler."
+    },
+    {
+      "target": {
+        "jenis": "alat",
+        "id": "cooler-jw"
+      },
+      "teks": "Lalu menyerap panas air tawar jacket di JW cooler."
+    },
+    {
+      "target": {
+        "jenis": "alat",
+        "id": "ob-kanan"
+      },
+      "teks": "Air laut yang sudah hangat dibuang overboard lewat katup lambung."
+    },
+    {
+      "target": {
+        "jenis": "alat",
+        "id": "generator-1"
+      },
+      "teks": "Cabang lain mendinginkan cooler genset, lalu dibuang di sisi kiri."
+    }
+  ],
+  "status": "REPRESENTATIF",
+  "basis": "Topologi buku ajar sistem konvensional; urutan peralatan dan ukuran pipa estimasi. Cocokkan dengan diagram pipa kapal dan manual pabrikan sebelum dipakai sebagai materi resmi."
+}

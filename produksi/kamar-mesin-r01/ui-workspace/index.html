@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kamar mesin R01 — Orang Mesin</title>
+<link rel="stylesheet" href="kamar-mesin.css">
+</head>
+<body>
+<div id="km-panggung"><canvas id="km-kanvas" aria-label="Kamar mesin 3D interaktif"></canvas></div>
+<div id="km-label"></div>
+<div id="km-anotasi"></div>
+<div class="km-atas"><button class="km-judul" id="km-judul" aria-label="Tentang kamar mesin R01"><b>Kamar mesin</b> R01 <span class="km-lencana">representatif</span></button></div>
+<div class="km-sudut"><button class="km-btn" id="km-btn-sudut">Sudut</button></div>
+<nav class="km-nav" aria-label="Kontrol kamar mesin">
+  <button class="km-btn" id="km-btn-sistem" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 7h6v10h6V7h6"/><circle cx="3" cy="7" r="1.5"/><circle cx="21" cy="7" r="1.5"/></svg>Sistem</button>
+  <button class="km-btn" id="km-btn-tur" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 19V5l14 7z"/></svg>Telusuri</button>
+  <button class="km-btn" id="km-btn-slot" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="8" height="10" rx="1.5"/><rect x="13" y="7" width="8" height="10" rx="1.5"/><path d="M11 12h2"/></svg>Slot</button>
+  <button class="km-btn" id="km-btn-label" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 6h16v9H9l-5 4z"/></svg>Label</button>
+  <button class="km-btn" id="km-btn-xray" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 2"/><circle cx="12" cy="12" r="3"/></svg>X-ray</button>
+</nav>
+<div class="km-tur" id="km-tur" role="group" aria-label="Kontrol telusuri">
+  <button class="km-btn" id="km-tur-mundur" aria-label="Langkah sebelumnya">‹</button>
+  <span class="km-tur-no" id="km-tur-no"></span>
+  <button class="km-btn" id="km-tur-maju" aria-label="Langkah berikutnya">›</button>
+  <button class="km-btn" id="km-tur-detail" aria-expanded="false">Detail</button>
+  <button class="km-btn" id="km-tur-tutup" aria-label="Keluar telusuri">✕</button>
+</div>
+<section class="km-sheet" id="km-sheet-sistem" aria-label="Sistem"></section>
+<section class="km-sheet" id="km-sheet-slot" aria-label="Slot"></section>
+<section class="km-sheet" id="km-sheet-info" aria-label="Info"></section>
+<section class="km-sheet" id="km-sheet-sudut" aria-label="Sudut"></section>
+<section class="km-sheet" id="km-sheet-tentang" aria-label="Tentang"></section>
+<section class="km-sheet" id="km-sheet-tur" aria-label="Detail telusuri"></section>
+<div class="km-memuat" id="km-memuat">Memuat kamar mesin…</div>
+<!-- pustaka bersama (tidak disalin ke paket): lihat runtime/manifest.json -->
+<script src="../../../dist/assets/three.min.js"></script>
+<script src="../../../dist/assets/OrbitControls.js"></script>
+<script src="../../../.agents/skills/tempa/scripts/tempa-material.js"></script>
+<script src="../../../.agents/skills/tempa/scripts/tempa-model.js"></script>
+<script src="../../../.agents/skills/tempa/scripts/tempa-stage.js"></script>
+<script src="../../../.agents/skills/animasi-aliran-mesin/scripts/flow-ribbons.js"></script>
+<script src="../../../.agents/skills/kamar-mesin/scripts/rute.js"></script>
+<script src="../../../.agents/skills/kamar-mesin/scripts/dunia.js"></script>
+<script src="kamar-mesin-ui.js"></script>
+</body>
+</html>

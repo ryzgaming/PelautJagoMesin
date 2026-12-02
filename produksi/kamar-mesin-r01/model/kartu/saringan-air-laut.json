@@ -1,0 +1,58 @@
+{
+  "schema": "kamar-mesin/kartu@1",
+  "id": "saringan-air-laut",
+  "nama": "Saringan air laut / sea strainer (bentuk perwakilan)",
+  "peran": [
+    "saringan-air-laut"
+  ],
+  "status": "BENTUK_PERWAKILAN",
+  "basis": "Saringan tegak bertutup baut; ukuran estimasi.",
+  "kotak": {
+    "min": [
+      -0.36,
+      0.0,
+      -0.3
+    ],
+    "max": [
+      0.36,
+      1.3,
+      0.3
+    ]
+  },
+  "bentuk": {
+    "jenis": "saringan",
+    "warna": "#7f8f86"
+  },
+  "port": [
+    {
+      "id": "masuk",
+      "pos": [
+        -0.36,
+        0.55,
+        0.0
+      ],
+      "normal": [
+        -1,
+        0,
+        0
+      ],
+      "dn": 200,
+      "basis": "ESTIMASI"
+    },
+    {
+      "id": "keluar",
+      "pos": [
+        0.36,
+        0.55,
+        0.0
+      ],
+      "normal": [
+        1,
+        0,
+        0
+      ],
+      "dn": 200,
+      "basis": "ESTIMASI"
+    }
+  ]
+}

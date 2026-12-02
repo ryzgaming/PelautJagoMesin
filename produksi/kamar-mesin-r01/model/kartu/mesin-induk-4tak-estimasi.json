@@ -1,0 +1,146 @@
+{
+  "schema": "kamar-mesin/kartu@1",
+  "id": "mesin-induk-4tak-estimasi",
+  "nama": "Mesin induk 4-tak putaran menengah (bentuk perwakilan)",
+  "peran": [
+    "mesin-induk"
+  ],
+  "status": "BENTUK_PERWAKILAN",
+  "basis": "Bentuk dan port estimasi untuk kapal kargo umum; belum mewakili merek atau tipe tertentu.",
+  "kotak": {
+    "min": [
+      -3.0,
+      0.0,
+      -1.0
+    ],
+    "max": [
+      3.0,
+      3.6,
+      1.0
+    ]
+  },
+  "bentuk": {
+    "jenis": "diesel-inline",
+    "silinder": 6,
+    "ujung_turbo": "+x",
+    "tinggi_poros": 1.0,
+    "warna": "#8fa39a"
+  },
+  "port": [
+    {
+      "id": "jw_masuk",
+      "pos": [
+        2.6,
+        0.9,
+        1.0
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "dn": 100,
+      "sistem": "air-tawar-jacket",
+      "basis": "ESTIMASI"
+    },
+    {
+      "id": "jw_keluar",
+      "pos": [
+        2.2,
+        3.35,
+        0.55
+      ],
+      "normal": [
+        0,
+        1,
+        0
+      ],
+      "dn": 100,
+      "sistem": "air-tawar-jacket",
+      "basis": "ESTIMASI"
+    },
+    {
+      "id": "lo_masuk",
+      "pos": [
+        0.0,
+        1.1,
+        1.0
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "dn": 80,
+      "sistem": "minyak-lumas",
+      "basis": "ESTIMASI"
+    },
+    {
+      "id": "udara_start",
+      "pos": [
+        1.2,
+        1.7,
+        -1.0
+      ],
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "dn": 50,
+      "sistem": "udara-start",
+      "basis": "ESTIMASI"
+    },
+    {
+      "id": "bb_masuk",
+      "pos": [
+        -0.6,
+        1.9,
+        -1.0
+      ],
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "dn": 25,
+      "sistem": "bahan-bakar",
+      "fase": 2,
+      "basis": "ESTIMASI"
+    },
+    {
+      "id": "bb_kembali",
+      "pos": [
+        -1.0,
+        1.9,
+        -1.0
+      ],
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "dn": 25,
+      "sistem": "bahan-bakar",
+      "fase": 2,
+      "basis": "ESTIMASI"
+    },
+    {
+      "id": "gas_buang",
+      "pos": [
+        2.55,
+        3.6,
+        0.0
+      ],
+      "normal": [
+        0,
+        1,
+        0
+      ],
+      "dn": 350,
+      "sistem": "gas-buang",
+      "fase": 2,
+      "basis": "ESTIMASI"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "schema": "kamar-mesin/kartu@1",
+  "id": "katup-termostatik-3-arah",
+  "nama": "Katup termostatik 3-arah (bentuk perwakilan)",
+  "peran": [
+    "katup-termostatik"
+  ],
+  "status": "BENTUK_PERWAKILAN",
+  "basis": "Katup pencampur/pembagi 3-arah dengan aktuator; ukuran estimasi.",
+  "kotak": {
+    "min": [
+      -0.25,
+      0.0,
+      -0.35
+    ],
+    "max": [
+      0.25,
+      1.65,
+      0.2
+    ]
+  },
+  "bentuk": {
+    "jenis": "katup-3-arah",
+    "tinggi_badan": 1.4,
+    "warna": "#6f7d86"
+  },
+  "port": [
+    {
+      "id": "masuk",
+      "pos": [
+        -0.25,
+        1.4,
+        0.0
+      ],
+      "normal": [
+        -1,
+        0,
+        0
+      ],
+      "dn": 100,
+      "basis": "ESTIMASI"
+    },
+    {
+      "id": "ke_cooler",
+      "pos": [
+        0.25,
+        1.4,
+        0.0
+      ],
+      "normal": [
+        1,
+        0,
+        0
+      ],
+      "dn": 100,
+      "basis": "ESTIMASI"
+    },
+    {
+      "id": "bypass",
+      "pos": [
+        0.0,
+        1.15,
+        0.0
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "dn": 80,
+      "basis": "ESTIMASI"
+    }
+  ]
+}

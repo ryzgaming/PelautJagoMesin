@@ -1,0 +1,477 @@
+{
+  "schema": "kamar-mesin/laporan-rute@1",
+  "rute_sha256": "e86aa31e3f690719ded365f1ae3eed2a9a8a5a84d5db18eb12d2defc95413601",
+  "konfigurasi": "standar",
+  "ringkasan": {
+    "ok": 46,
+    "bentrok": 0,
+    "putus": 0,
+    "panjang_m": 157.312188,
+    "link": 46
+  },
+  "data_salah": [],
+  "port_bebas": [
+    {
+      "port": "mesin-induk.bb_masuk",
+      "sistem": "bahan-bakar",
+      "fase": 2
+    },
+    {
+      "port": "mesin-induk.bb_kembali",
+      "sistem": "bahan-bakar",
+      "fase": 2
+    },
+    {
+      "port": "mesin-induk.gas_buang",
+      "sistem": "gas-buang",
+      "fase": 2
+    },
+    {
+      "port": "generator-1.bb_masuk",
+      "sistem": "bahan-bakar",
+      "fase": 2
+    },
+    {
+      "port": "generator-1.bb_kembali",
+      "sistem": "bahan-bakar",
+      "fase": 2
+    },
+    {
+      "port": "generator-1.gas_buang",
+      "sistem": "gas-buang",
+      "fase": 2
+    },
+    {
+      "port": "generator-2.bb_masuk",
+      "sistem": "bahan-bakar",
+      "fase": 2
+    },
+    {
+      "port": "generator-2.bb_kembali",
+      "sistem": "bahan-bakar",
+      "fase": 2
+    },
+    {
+      "port": "generator-2.gas_buang",
+      "sistem": "gas-buang",
+      "fase": 2
+    }
+  ],
+  "waktu_ms": 71,
+  "link": [
+    {
+      "id": "fw-01",
+      "status": "ok",
+      "panjang_m": 3.839807,
+      "belokan": 4,
+      "penetrasi": 0,
+      "bentrok": [],
+      "alasan": null
+    },
+    {
+      "id": "fw-02",
+      "status": "ok",
+      "panjang_m": 2.251289,
+      "belokan": 2,
+      "penetrasi": 0,
+      "bentrok": [],
+      "alasan": null
+    },
+    {
+      "id": "fw-03",
+      "status": "ok",
+      "panjang_m": 4.481439,
+      "belokan": 2,
+      "penetrasi": 1,
+      "bentrok": [],
+      "alasan": null
+    },
+    {
+      "id": "fw-04",
+      "status": "ok",
+      "panjang_m": 8.014486,
+      "belokan": 2,
+      "penetrasi": 1,
+      "bentrok": [],
+      "alasan": null
+    },
+    {
+      "id": "fw-05",
+      "status": "ok",
+      "panjang_m": 7.123329,
+      "belokan": 2,
+      "penetrasi": 2,
+      "bentrok": [],
+      "alasan": null
+    },
+    {
+      "id": "fw-06",
+      "status": "ok",
+      "panjang_m": 0.33015,
+      "belokan": 0,
+      "penetrasi": 0,
+      "bentrok": [],
+      "alasan": null
+    },
+    {
+      "id": "fw-07",
+      "status": "ok",
+      "panjang_m": 0.33015,
+      "belokan": 0,
+      "penetrasi": 0,
+      "bentrok": [],
+      "alasan": null
+    },
+    {
+      "id": "fw-08",
+      "status": "ok",
+      "panjang_m": 0.69285,
+      "belokan": 0,
+      "penetrasi": 0,
+      "bentrok": [],
+      "alasan": null
+    },
+    {
+      "id": "fw-09",
+      "status": "ok",
+      "panjang_m": 0.69285,
+      "belokan": 0,
+      "penetrasi": 0,
+      "bentrok": [],
+      "alasan": null
+    },
+    {
+      "id": "fw-10",
+      "status": "ok",
+      "panjang_m": 11.318386,
+      "belokan": 5,
+      "penetrasi": 0,
+      "bentrok": [],
+      "alasan": null
+    },
+    {
+      "id": "lo-01",
+      "status": "ok",
+      "panjang_m": 4.136613,
+      "belokan": 2,
+      "penetrasi": 0,
+      "bentrok": [],
+      "alasan": null
+    },
+    {
+      "id": "lo-02",
+      "status": "ok",
+      "panjang_m": 0.34285,
+      "belokan": 0,
+      "penetrasi": 0,
+      "bentrok": [],
+      "alasan": null
+    },
+    {
+      "id": "lo-03",
+      "status": "ok",
+      "panjang_m": 0.34285,
+      "belokan": 0,
+      "penetrasi": 0,
+      "bentrok": [],
+      "alasan": null
+    },
+    {
+      "id": "lo-04",
+      "status": "ok",
+      "panjang_m": 0.60555,
+      "belokan": 0,
+      "penetrasi": 0,
+      "bentrok": [],
+      "alasan": null
+    },
+    {
+      "id": "lo-05",
+      "status": "ok",
+      "panjang_m": 0.60555,
+      "belokan": 0,
+      "penetrasi": 0,
+      "bentrok": [],
+      "alasan": null
+    },
+    {
+      "id": "lo-06",
+      "status": "ok",
+      "panjang_m": 3.925789,
+      "belokan": 4,
+      "penetrasi": 0,
+      "bentrok": [],
+      "alasan": null
+    },
+    {
+      "id": "lo-07",
+      "status": "ok",
+      "panjang_m": 4.723863,
+      "belokan": 4,
+      "penetrasi": 2,
+      "bentrok": [],
+      "alasan": null
+    },
+    {
+      "id": "lo-08",
+      "status": "ok",
+      "panjang_m": 5.54723,
+      "belokan": 4,
+      "penetrasi": 0,
+      "bentrok": [],
+      "alasan": null
+    },
+    {
+      "id": "lo-09",
+      "status": "ok",
+      "panjang_m": 12.384232,
+      "belokan": 3,
+      "penetrasi": 1,
+      "bentrok": [],
+      "alasan": null
+    },
+    {
+      "id": "lo-10",
+      "status": "ok",
+      "panjang_m": 13.634232,
+      "belokan": 3,
+      "penetrasi": 1,
+      "bentrok": [],
+      "alasan": null
+    },
+    {
+      "id": "sw-01",
+      "status": "ok",
+      "panjang_m": 0.984614,
+      "belokan": 1,
+      "penetrasi": 0,
+      "bentrok": [],
+      "alasan": null
+    },
+    {
+      "id": "sw-02",
+      "status": "ok",
+      "panjang_m": 0.54,
+      "belokan": 0,
+      "penetrasi": 0,
+      "bentrok": [],
+      "alasan": null
+    },
+    {
+      "id": "sw-03",
+      "status": "ok",
+      "panjang_m": 0.34,
+      "belokan": 0,
+      "penetrasi": 0,
+      "bentrok": [],
+      "alasan": null
+    },
+    {
+      "id": "sw-04",
+      "status": "ok",
+      "panjang_m": 9.83045,
+      "belokan": 0,
+      "penetrasi": 0,
+      "bentrok": [],
+      "alasan": null
+    },
+    {
+      "id": "sw-05",
+      "status": "ok",
+      "panjang_m": 0.29045,
+      "belokan": 0,
+      "penetrasi": 0,
+      "bentrok": [],
+      "alasan": null
+    },
+    {
+      "id": "sw-06",
+      "status": "ok",
+      "panjang_m": 0.29045,
+      "belokan": 0,
+      "penetrasi": 0,
+      "bentrok": [],
+      "alasan": null
+    },
+    {
+      "id": "sw-07",
+      "status": "ok",
+      "panjang_m": 0.40585,
+      "belokan": 0,
+      "penetrasi": 0,
+      "bentrok": [],
+      "alasan": null
+    },
+    {
+      "id": "sw-08",
+      "status": "ok",
+      "panjang_m": 0.40585,
+      "belokan": 0,
+      "penetrasi": 0,
+      "bentrok": [],
+      "alasan": null
+    },
+    {
+      "id": "sw-09",
+      "status": "ok",
+      "panjang_m": 6.275537,
+      "belokan": 3,
+      "penetrasi": 0,
+      "bentrok": [],
+      "alasan": null
+    },
+    {
+      "id": "sw-10",
+      "status": "ok",
+      "panjang_m": 0.84,
+      "belokan": 0,
+      "penetrasi": 0,
+      "bentrok": [],
+      "alasan": null
+    },
+    {
+      "id": "sw-11",
+      "status": "ok",
+      "panjang_m": 5.492102,
+      "belokan": 3,
+      "penetrasi": 0,
+      "bentrok": [],
+      "alasan": null
+    },
+    {
+      "id": "sw-12",
+      "status": "ok",
+      "panjang_m": 10.370912,
+      "belokan": 3,
+      "penetrasi": 0,
+      "bentrok": [],
+      "alasan": null
+    },
+    {
+      "id": "sw-13",
+      "status": "ok",
+      "panjang_m": 2.756045,
+      "belokan": 1,
+      "penetrasi": 0,
+      "bentrok": [],
+      "alasan": null
+    },
+    {
+      "id": "sw-14",
+      "status": "ok",
+      "panjang_m": 2.756045,
+      "belokan": 1,
+      "penetrasi": 0,
+      "bentrok": [],
+      "alasan": null
+    },
+    {
+      "id": "sw-15",
+      "status": "ok",
+      "panjang_m": 4.807645,
+      "belokan": 1,
+      "penetrasi": 0,
+      "bentrok": [],
+      "alasan": null
+    },
+    {
+      "id": "sw-16",
+      "status": "ok",
+      "panjang_m": 4.807645,
+      "belokan": 1,
+      "penetrasi": 0,
+      "bentrok": [],
+      "alasan": null
+    },
+    {
+      "id": "sw-17",
+      "status": "ok",
+      "panjang_m": 2.142664,
+      "belokan": 3,
+      "penetrasi": 0,
+      "bentrok": [],
+      "alasan": null
+    },
+    {
+      "id": "ud-01",
+      "status": "ok",
+      "panjang_m": 3.398268,
+      "belokan": 1,
+      "penetrasi": 0,
+      "bentrok": [],
+      "alasan": null
+    },
+    {
+      "id": "ud-02",
+      "status": "ok",
+      "panjang_m": 3.398268,
+      "belokan": 1,
+      "penetrasi": 0,
+      "bentrok": [],
+      "alasan": null
+    },
+    {
+      "id": "ud-03",
+      "status": "ok",
+      "panjang_m": 0.87585,
+      "belokan": 0,
+      "penetrasi": 0,
+      "bentrok": [],
+      "alasan": null
+    },
+    {
+      "id": "ud-04",
+      "status": "ok",
+      "panjang_m": 0.87585,
+      "belokan": 0,
+      "penetrasi": 0,
+      "bentrok": [],
+      "alasan": null
+    },
+    {
+      "id": "ud-05",
+      "status": "ok",
+      "panjang_m": 1.309156,
+      "belokan": 2,
+      "penetrasi": 0,
+      "bentrok": [],
+      "alasan": null
+    },
+    {
+      "id": "ud-06",
+      "status": "ok",
+      "panjang_m": 1.309156,
+      "belokan": 2,
+      "penetrasi": 0,
+      "bentrok": [],
+      "alasan": null
+    },
+    {
+      "id": "ud-07",
+      "status": "ok",
+      "panjang_m": 2.20135,
+      "belokan": 2,
+      "penetrasi": 0,
+      "bentrok": [],
+      "alasan": null
+    },
+    {
+      "id": "ud-08",
+      "status": "ok",
+      "panjang_m": 2.642268,
+      "belokan": 1,
+      "penetrasi": 0,
+      "bentrok": [],
+      "alasan": null
+    },
+    {
+      "id": "ud-09",
+      "status": "ok",
+      "panjang_m": 2.642268,
+      "belokan": 1,
+      "penetrasi": 0,
+      "bentrok": [],
+      "alasan": null
+    }
+  ]
+}

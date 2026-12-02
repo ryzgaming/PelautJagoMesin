@@ -1,0 +1,30 @@
+{
+  "schema": "kamar-mesin/kartu@1",
+  "id": "yanmar-6aym-wet",
+  "nama": "Yanmar 6AYM-WET (kotak dimensi dari GLB R07)",
+  "peran": [
+    "mesin-induk"
+  ],
+  "status": "DIMENSI_DARI_GLB",
+  "basis": "Ukuran 2,003 × 1,541 × 1,303 m dari bbox produksi/yanmar-6aym-wet-r07/model/assets/exterior.glb. Port sistem belum diverifikasi dari manual, jadi belum bisa disambung.",
+  "sumber_model": "produksi/yanmar-6aym-wet-r07/model/assets/exterior.glb",
+  "kotak": {
+    "min": [
+      -1.002,
+      0.3,
+      -0.652
+    ],
+    "max": [
+      1.002,
+      1.841,
+      0.652
+    ]
+  },
+  "bentuk": {
+    "jenis": "kotak-dimensi",
+    "warna": "#c7b07a",
+    "teks": "Yanmar 6AYM-WET — model ringan dunia belum dibuat"
+  },
+  "port": [],
+  "catatan": "Mesin kapal kecil; jauh lebih kecil dari amplop slot mesin induk kapal kargo ini. Dipakai untuk menunjukkan pemeriksaan kecocokan slot."
+}

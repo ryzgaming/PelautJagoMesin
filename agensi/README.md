@@ -31,6 +31,7 @@ Profil menentukan tugas yang dapat diberikan. Agen tetap harus benar-benar dijal
 | [spesialis_jalur_fluida](../.codex/agents/spesialis_jalur_fluida.toml) | Merekonstruksi sambungan port, jalur pipa dan lorong cor serta gerak fluida dalam posisi mesin terpasang. |
 | [spesialis_kepala_katup](../.codex/agents/spesialis_kepala_katup.toml) | Spesialis Cylinder head dan mekanisme katup untuk bukti bentuk, identitas subkomponen dan kelengkapan internal. |
 | [spesialis_kinematika_benturan](../.codex/agents/spesialis_kinematika_benturan.toml) | Menelusuri rantai penggerak dan memeriksa interferensi pada posisi terpasang selama seluruh siklus operasi. |
+| [spesialis_material_realisme](../.codex/agents/spesialis_material_realisme.toml) | Spesialis realisme permukaan model mesin: preset cat, besi cor, logam mesin dan karet, bayangan celah (AO), zona material, potongan dan cahaya uji memakai skill Tempa; bukan pembentuk geometri dan bukan QA. |
 | [spesialis_pelumasan_pompa](../.codex/agents/spesialis_pelumasan_pompa.toml) | Spesialis Pelumasan, pompa oli dan filter untuk bukti bentuk, identitas subkomponen dan kelengkapan internal. |
 | [spesialis_pendingin_penukar_panas](../.codex/agents/spesialis_pendingin_penukar_panas.toml) | Spesialis Air cooler dan penukar panas untuk bukti bentuk, identitas subkomponen dan kelengkapan internal. |
 | [spesialis_pendingin_pompa_katup](../.codex/agents/spesialis_pendingin_pompa_katup.toml) | Spesialis Pompa dan katup air tawar serta air laut untuk bukti bentuk, identitas subkomponen dan kelengkapan internal. |
@@ -45,6 +46,7 @@ Profil menentukan tugas yang dapat diberikan. Agen tetap harus benar-benar dijal
 | [animasi-aliran-mesin](../.agents/skills/animasi-aliran-mesin/SKILL.md) | Pustaka dan QA animasi fluida serta pembakaran; rute dan timing mengikuti data mesin. |
 | [blender-animasi-mesin](../.agents/skills/blender-animasi-mesin/SKILL.md) | Rig mekanisme Blender serta render strip untuk memeriksa gerak. |
 | [lookdev-efek-mesin](../.agents/skills/lookdev-efek-mesin/SKILL.md) | Poles shader dan gaya efek bersama dengan bukti sebelum/sesudah. |
+| [tempa](../.agents/skills/tempa/SKILL.md) | Penempa model mesin realistis: bentuk cor SDF, bake AO dan zona material, lab QA enam sudut, GLB untuk runtime r128. |
 
 Jangan mengubah symlink Claude menjadi salinan: pembaruan harus tetap berasal dari satu skill kanonis. Pada checkout yang tidak mendukung symlink, agen dapat membaca SKILL.md di `.agents/skills/` langsung; konfigurasi lingkungan harus diperiksa sebelum mengandalkan penemuan otomatis.
 

@@ -10,6 +10,8 @@ Untuk produksi atau revisi bentuk, tugaskan A2 kepada `referensi_visual`, A6 kep
 
 Codex membaca profil dari `.codex/agents/` pada proyek. Bila alat delegasi hanya menerima instruksi teks, baca TOML peran yang bersangkutan, sertakan `developer_instructions` dalam penugasan subagen nyata beserta instruksi A2, A6 atau A9 di bawah. Pada worker, teks TOML tersedia dalam `production-guide.json` dengan kunci `.codex/agents/<nama>.toml`. Pertahankan ID peran, ketentuan model pesanan, dan pemisahan QA dari pembuat.
 
+Untuk realisme permukaan (preset cat dari foto, besi cor, logam mesin, AO, potongan), tugaskan `spesialis_material_realisme` dengan skill `.agents/skills/tempa/` setelah bentuk A6 stabil. Ia tidak mengubah bentuk; render `tempa.py cek` dikirim ke A9 sebagai bahan QA.
+
 Untuk simulasi mekanisme, tugaskan `spesialis_kinematika_benturan` memetakan tiap mesh ke bagian diam/bergerak per kondisi operasi. Gunakan [register gerak dan pemeriksaan benturan](MOTION-QA.md) hingga pengujian viewer.
 
 Untuk perpipaan, lorong cor dan animasi fluida, aktifkan agen lintas rakitan `spesialis_jalur_fluida` sesuai [petunjuk registrasi dan uji rute](FLOW-ROUTING.md).

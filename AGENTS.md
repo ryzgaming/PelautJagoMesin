@@ -71,6 +71,8 @@ Pada produksi dan revisi model mesin, koordinator juga [menugaskan spesialis tia
 
 Untuk tugas pemodelan atau revisi bentuk mesin, gunakan agen proyek `referensi_visual` (foto), `pemodel_eksterior` (eksterior), dan `qa_visual_viewer` (QA independen). Ikuti [cara menjalankan agen](tools/gpt-production/docs/ROLE-PROMPTS.md#agen-proyek-untuk-kemiripan-dan-viewer). Koordinator meneruskan foto dan penanda, model dan hash, lalu temuan QA di antara tiga peran ini.
 
+Untuk realisme bentuk cor dan permukaan (fillet, bayangan celah/AO, cat, besi cor, logam mesin, muka potong) gunakan skill **`tempa`** ([SKILL.md](.agents/skills/tempa/SKILL.md); panel `scripts/Tempa.bat` atau `python3 .agents/skills/tempa/scripts/tempa.py`) dan profil `spesialis_material_realisme`. Definisi mesin produksi berada di `produksi/<mesin>/agensi/produksi/tempa/`; lab Tempa adalah alat QA, bukan website atau runtime kedua, dan render `tempa.py cek` tetap harus dinilai `qa_visual_viewer`.
+
 Dashboard ada di `dist/index.html`. `dist/shinko-gj-sim.html` memuat simulator Shinko yang akses langsungnya diperiksa middleware sesuai publikasi pemilik. Berkas premium ada di `premium-source/`; jangan menyalinnya ke `dist/` sebelum autentikasi dan pemeriksaan akses server siap. Build aktif memakai `scripts/check-build.mjs` dan `scripts/build-alur.mjs`; daftar perintah tersedia di README akar.
 
 ## MUTLAK — Free-tier, satu website, satu runtime (keputusan pemilik 2 Desember 2026 WIB)

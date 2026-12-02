@@ -136,3 +136,8 @@ Pemilik menunjukkan lembar QA Tempa contoh Shinko sebagai acuan tampilan, bukan 
 ### SHINKO-TEMPA-002 — rekonstruksi geometri, bukan shader
 
 Pemilik menyetujui konsep bentuk fisik realistis dan meminta model di web. Kandidat actual Tempa SDF dibangun dari definisi contoh yang menghasilkan visual Claude melalui build kanonis, dengan full/lite dan AO bake, detail procedural asli, mode urai/potongan dan enam sudut dalam viewer Alur yang sama. Simulasi R12 tetap terpisah karena mechanical seal pada kandidat berbeda dari gland packing R04. Tur/rute belum dipetakan ulang. Status QA dan OEM UNVERIFIED; lihat [revisi Shinko](SHINKO-TEMPA-REVISION.md).
+
+
+### SHINKO-TEMPA-003 — PR bagian B1
+
+Permintaan pemilik: baca AGENTS dan Tempa B; buat pompa sentrifugal lebih realistis, serahkan melalui PR. Revisi sumber aktif Tempa memisah cover/gasket terminal, memperbaiki batas grid coaming/bed, ujung pipa discharge dan zona muka mesin. Memperbaiki TS2339 yang memblokir build kandidat sebelumnya. R04/simulator lama dan akses katalog tetap. Status bake, render, QA independen dan PR harus dibuktikan terpisah; [detail](SHINKO-TEMPA-REVISION.md).

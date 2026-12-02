@@ -14,17 +14,17 @@ async function loadTempaPack(base:string,signal:AbortSignal){
  const options={credentials:'same-origin' as const,cache:'no-store' as const,signal};
  const manifestResponse=await fetch(prefix+'manifest.json',options);
  if(!manifestResponse.ok)throw Error('Paket geometri Tempa belum tersedia. Pilih Simulasi lama atau periksa build.');
- const manifest=await manifestResponse.json();
+ const manifest=await manifestResponse.json() as {id?:unknown,packs?:Record<string,{name?:unknown,bytes?:unknown,sha256?:unknown}>};
  const key=matchMedia('(pointer:coarse), (max-width:760px)').matches?'lite':'full';
  const entry=manifest?.packs?.[key];
  const expectedName=key==='lite'?'shinko_gj_80_25-lite.json':'shinko_gj_80_25.json';
- if(manifest?.id!=='shinko_gj_80_25'||entry?.name!==expectedName||!Number.isSafeInteger(entry.bytes)||entry.bytes<=0||entry.bytes>12*1024*1024||!(/^[a-f0-9]{64}$/).test(entry.sha256))throw Error('Manifest geometri Tempa tidak valid.');
+ if(manifest?.id!=='shinko_gj_80_25'||entry?.name!==expectedName||typeof entry.bytes!=='number'||!Number.isSafeInteger(entry.bytes)||entry.bytes<=0||entry.bytes>12*1024*1024||typeof entry.sha256!=='string'||!(/^[a-f0-9]{64}$/).test(entry.sha256))throw Error('Manifest geometri Tempa tidak valid.');
  const r=await fetch(prefix+expectedName,options);
  if(!r.ok)throw Error('Paket mesh Tempa belum tersedia.');
  const bytes=await r.arrayBuffer();
  if(bytes.byteLength!==entry.bytes||await sha256(bytes)!==entry.sha256)throw Error('Checksum geometri Tempa tidak cocok.');
- const pack=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
- if(pack.id!==manifest.id||!Array.isArray(pack.meshes))throw Error('Identitas model Tempa tidak cocok.');
+ const pack=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes)) as {id?:unknown,meshes?:unknown};
+ if(!pack||pack.id!==manifest.id||!Array.isArray(pack.meshes))throw Error('Identitas model Tempa tidak cocok.');
  return pack;
 }
 export async function loadReview(base:string,product:string,signal:AbortSignal,variant:ReviewVariant='simulation'){

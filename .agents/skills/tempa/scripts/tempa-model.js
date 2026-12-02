@@ -285,7 +285,7 @@
       modelRoot.updateMatrixWorld(true);shadowDirty();
     }
     setMode('rakitan');
-    return {groups,rotors,pickables,partMat,coreBounds,setMode,st,materials:mats,meshByName};
+    return {groups,rotors,pickables,partMat,coreBounds,setMode,st,materials:mats,meshByName,extra};
  }
  const machines={};
  function daftar(def){if(!def?.id||machines[def.id])throw Error('Definisi Tempa duplikat/tidak valid');machines[def.id]=def;}

@@ -6,7 +6,7 @@
  * yang hanya tampil saat X-ray. Tanpa partikel CPU: satu ShaderMaterial per media, ringan di HP.
  *
  * Pemakaian (script biasa, THREE global):
- *   <script src="flow-ribbons.js"></script>
+ *   Load flow-ribbons.js as a classic script before initializing the viewer.
  *   const flow = OrangMesinFlow.create(THREE, {routes, scope});
  *   scene.add(flow.group); flow.start();            // isi pipa lalu mengalir
  *   // di loop render: flow.update(dt, camera)

@@ -155,7 +155,7 @@ test('Shinko reconstruction is a baked geometry candidate and never reuses R04 r
  const shell=fs.readFileSync(root+'viewer.html','utf8'),adapter=fs.readFileSync(root+'tempa-reconstruction.js','utf8');
  const loader=fs.readFileSync(root+'load.ts','utf8'),build=fs.readFileSync('scripts/build-tempa.mjs','utf8');
  assert.match(shell,/await window\.TempaReconstruction\.mount\(\{T,stage,sim,scene,renderer,canvas,camera,controls\}\);return;/);
- assert.match(adapter,/TempaModel\.decodePack/);assert.match(adapter,/TempaModel\.buildReconstruction/);assert.match(adapter,/flow:'not-integrated'/);
+ assert.match(adapter,/TempaModel\.decodePack/);assert.match(adapter,/TempaModel\.buildReconstruction/);assert.match(adapter,/partial-estimated-installation/);
  assert.match(loader,/await sha256\(bytes\)!==entry.sha256/);
  assert.match(build,/bake\.py/);assert.match(build,/TEMPA_SHINKO_BAKE_VERIFIED/);
  assert.match(build,/dist\/alur\/tempa\/shinko/);
@@ -209,4 +209,47 @@ test('Tempa accepts the actual r128 WebGLRenderer prototype without relying on a
  renderer.isSoftware=true;assert(!stage.supportsWebGL(T,renderer));
  const adapter=fs.readFileSync('apps/alur-workflow/src/features/publisher/review-runtime/tempa-reconstruction.js','utf8');
  assert.match(adapter,/catch\(err\)\{restoreStandardLighting\(err\);\}/);
+});
+
+
+test('Tempa fits the core envelope in landscape and portrait and keeps partial source routes explicit',async()=>{
+ const T=await import('three');
+ const api=new Function('window',fs.readFileSync('apps/alur-workflow/src/features/publisher/review-runtime/tempa-review-bindings.js','utf8')+';return window.TempaReviewBindings;')({});
+ for(const [w,h] of [[1180,500],[390,720],[320,560],[844,300]])for(const spread of [0,.4]){
+  const box=new T.Box3(new T.Vector3(-.601-spread,-.056,-.239),new T.Vector3(.992+spread,1.516,.239));
+  for(const v of [{p:[-.78,.98,-1.72],t:[.17,.37,0]},{p:[.2,2.35,-.001],t:[.2,.25,0]},{p:[-1.95,.42,0],t:[.2,.32,0]}]){
+   const c=new T.PerspectiveCamera(30,w/h,.005,100),f=api.fitView(T,box,v,w/h,30);
+   c.position.copy(f.position);c.lookAt(f.target);c.updateMatrixWorld(true);
+   assert(api.framing(T,c,box).allInFrame);
+  }
+ }
+ const links=api.pipeRoutes().links;
+ assert.deepEqual(Object.keys(links),['suction_demo','discharge_demo']);
+ for(const l of Object.values(links)){assert.equal(l.status,'partial');assert.equal(l.geometry_basis,'UNVERIFIED');assert(l.spans.every(s=>s.polyline&&s.radius_m===.008));}
+ assert(links.suction_demo.spans.at(-1).points.at(-1)[0]<-.066);
+ assert.deepEqual(links.suction_demo.spans[0].points.at(-1),[-.128,.34,0]);
+ assert.deepEqual(links.suction_demo.spans[1].points.at(-1),[-.125,.34,0]);
+ assert.equal(links.discharge_demo.spans[1].passage,'fixed_open_butterfly');
+ for(const l of Object.values(links))for(let i=1;i<l.spans.length;i++)assert.deepEqual(l.spans[i-1].points.at(-1),l.spans[i].points[0]);
+ for(const s of links.discharge_demo.spans)for(const [x,y,z] of s.points){assert(Math.hypot(x,z)+s.radius_m+.002<.04);assert(x-s.radius_m-.002>.003);}
+});
+
+
+test('actual Tempa libraries compose safely before expensive bake and browser checks',()=>{
+ const root='apps/alur-workflow/src/features/publisher/review-runtime/';
+ const t='.agents/skills/tempa/scripts/';
+ const flow='.agents/skills/animasi-aliran-mesin/';
+ const read=p=>fs.readFileSync(p,'utf8');
+ const mod={exports:{}};
+ new Function('module','exports',transformSync(read(root+'assemble.ts'),{loader:'ts',format:'cjs'}).code)(mod,mod.exports);
+ const libs=['tempa-material.js','contact-ao.js','tempa-stage.js','tempa-casting.js','tempa-model.js','mesin/shinko_gj_80_25.js'].map(p=>read(t+p)).join('\n')+'\n'+read(flow+'scripts/flow-ribbons.js')+'\nwindow.__omTempaFlowStyle='+JSON.stringify(JSON.parse(read(flow+'references/gaya-efek.json'))).replace(/</g,'\\u003c')+';\n'+read(root+'tempa-review-bindings.js')+'\n'+read(root+'tempa-reconstruction.js');
+ assert.doesNotMatch(libs,/<\/script/i);
+ assert.doesNotThrow(()=>new Function(libs));
+ const source='<script type="application/json" id="payload">{"id":"shinko-gj-sim","catalog":{}}</script>'+'<script>/* fixture */</script>'.repeat(12);
+ const preset=JSON.parse(read('.agents/skills/tempa/references/preset-material.json'));
+ const html=mod.exports.assembleReview('shinko-gj-sim',source,read(root+'viewer.html'),JSON.parse(read(root+'tours.json')),{source:libs,presets:preset.preset,environment:preset.lingkungan,reconstruction:{id:'shinko_gj_80_25'}});
+ assert(html.includes(libs));
+ assert.match(html,/Content-Security-Policy/);
+ assert.match(html,/id="om-tempa-model"/);
+ assert.throws(()=>mod.exports.assembleReview('shinko-gj-sim',source,read(root+'viewer.html'),JSON.parse(read(root+'tours.json')),{source:libs+'</script><script>unexpected()',presets:preset.preset}),/Pustaka material Tempa tidak valid/);
 });

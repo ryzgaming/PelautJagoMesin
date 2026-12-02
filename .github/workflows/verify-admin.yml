@@ -48,7 +48,7 @@ jobs:
         run: npm run build
       - name: Install viewer smoke browser
         run: |
-          python -m pip install --disable-pip-version-check playwright==1.52.0
+          python -m pip install --disable-pip-version-check playwright==1.52.0 pillow==11.2.1
           python -m playwright install --with-deps chromium
       - name: Actual Tempa owner viewer (desktop, phone and lighting fallback)
         run: python tests/browser/test_tempa_owner_viewer.py

@@ -4,7 +4,9 @@ No private R04 payloads, credentials, external CDN or database changes.
 The unused simulation-only slots have empty fixtures; actual Tempa model, shader,
 composer, shell, controls and WebGL renderer are executed.
 """
+import io
 import json
+from PIL import Image, ImageChops
 import os
 from pathlib import Path
 import subprocess
@@ -51,6 +53,70 @@ def wait_eval(frame, predicate, timeout, arg=None):
                 raise AssertionError(msg)
         time.sleep(0.25)
     raise AssertionError("Timed out waiting for actual viewer: " + predicate)
+
+
+def pixel_difference(a, b):
+    """Max absolute RGB-channel difference, not a perceptual/OEM pass metric."""
+    left = Image.open(io.BytesIO(a)).convert("RGB")
+    right = Image.open(io.BytesIO(b)).convert("RGB")
+    assert left.size == right.size
+    diff = ImageChops.difference(left, right)
+    r, g, b = diff.split()
+    peak = ImageChops.lighter(ImageChops.lighter(r, g), b)
+    hist = peak.histogram()
+    return {"size": list(left.size), "changed_gt_0": sum(hist[1:]),
+            "changed_gt_8": sum(hist[9:]), "changed_gt_24": sum(hist[25:]),
+            "max_channel_delta": max(i for i, n in enumerate(hist) if n),
+            "bounds": peak.getbbox()}
+
+
+def capture_flow_pixels(page, frame, name, index, info):
+    # Diagnostic only: compare identical paused poses with the existing effect
+    # group drawn/not drawn. Never modify production shader, route or clock.
+    toggle = frame.locator("#tour-label-switch")
+    assert toggle.get_attribute("aria-pressed") == "true"
+    toggle.click(timeout=60000)
+    wait_eval(frame, "()=>!window.__omTempaTourProbe().label", timeout=120000)
+    stage = frame.locator("#stage")
+    opts = {"timeout": 120000, "animations": "disabled"}
+    stem = f"{name}-tour-{index+1}-flow"
+    on = stage.screenshot(path=str(OUT/(stem+"-on.png")), **opts)
+    # Toggle the group's visibility only inside this smoke fixture. The existing
+    # label control requests a real render without changing the camera or clock.
+    # Keep labels off in captured images; verify that a new render occurred via
+    # triangle count, not a sleep or the visibility flag alone.
+    full = info["rendered"]["triangles"]
+    before = frame.evaluate("()=>window.__omTempaReconstructionProbe()")
+    try:
+        frame.evaluate("()=>{window.__flow.group.visible=false}")
+        toggle.click(timeout=60000)
+        wait_eval(frame, "(n)=>window.__omTempaTourProbe().rendered.triangles<n",
+                  arg=full, timeout=120000)
+        toggle.click(timeout=60000)
+        wait_eval(frame, "()=>!window.__omTempaTourProbe().label", timeout=120000)
+        off = stage.screenshot(path=str(OUT/(stem+"-off.png")), **opts)
+    finally:
+        frame.evaluate("()=>{window.__flow.group.visible=true}")
+        # A real render after restoring, with the same label state as on/off.
+        toggle.click(timeout=60000)
+        wait_eval(frame, "(n)=>window.__omTempaTourProbe().rendered.triangles===n",
+                  arg=full, timeout=120000)
+        toggle.click(timeout=60000)
+        wait_eval(frame, "()=>!window.__omTempaTourProbe().label", timeout=120000)
+    again = stage.screenshot(path=str(OUT/(stem+"-restored.png")), **opts)
+    after = frame.evaluate("()=>window.__omTempaReconstructionProbe()")
+    assert before["paused"] and after["paused"] and before["spin"] == after["spin"]
+    for key in ("flowProbe", "dischargeProbe"):
+        assert before[key]["phase_m"] == after[key]["phase_m"]
+    pose = frame.evaluate("()=>window.__omTempaTourProbe()")
+    assert pose["rendered"]["elapsed"] == info["rendered"]["elapsed"]
+    assert pose["rendered"]["index"] == index
+    result = {"step": info["step"], "flow_on_off": pixel_difference(on, off),
+              "repeat_noise_on_on": pixel_difference(on, again),
+              "qa": "diagnostic only; not a contrast, direction, or OEM pass"}
+    (OUT/(stem+".json")).write_text(json.dumps(result, indent=2))
+    toggle.click(timeout=60000)
+    print("TEMPA_FLOW_PIXELS", name, json.dumps(result), flush=True)
 
 
 def run(browser, width, height, pack, fallback=False):
@@ -130,6 +196,8 @@ def run(browser, width, height, pack, fallback=False):
                     assert label["leaderLength"]>=49 and label["copy"] and len(label["copy"])<=84, label
                 page.locator("#model").screenshot(path=str(OUT/f"{name}-tour-{i+1}.png"), timeout=120000, animations="disabled")
                 (OUT/f"{name}-tour-{i+1}.json").write_text(json.dumps(info,indent=2))
+                if i in (2,5):
+                    capture_flow_pixels(page, f, name, i, info)
             f.locator("#tour-close").click(timeout=60000)
             assert f.evaluate("()=>window.__omTempaTourProbe()===null")
             restored=f.evaluate("()=>window.__omTempaReconstructionProbe()")

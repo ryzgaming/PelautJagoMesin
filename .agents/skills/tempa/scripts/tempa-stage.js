@@ -68,7 +68,11 @@
     return e.o.userData.inspectVisible!==false&&e.o.visible&&e.mats.some(m=>m.visible!==false&&!m.transparent&&m.opacity>=.99&&m.depthWrite!==false);
   }
   function create(T,renderer,scene,bounds,entries,ENV,quality){
-    if(!renderer.isWebGLRenderer||!ENV||!root.TempaMaterial)throw Error('Tempa stage membutuhkan WebGL dan preset');
+    // three r128, runtime tunggal repo, belum punya renderer.isWebGLRenderer; properti itu baru ada di three
+    // versi baru, sehingga penjaga lama selalu gagal di produksi. Panggung butuh renderer WebGL sungguhan
+    // (shadowMap, capabilities, PMREMGenerator), bukan penggambar 2D cadangan viewer yang menandai isSoftware.
+    const webgl=!!renderer&&renderer.isSoftware!==true&&!!renderer.shadowMap&&!!renderer.capabilities;
+    if(!webgl||!ENV||!root.TempaMaterial)throw Error('Tempa stage membutuhkan WebGL dan preset');
     const L=layout(T,bounds),C=c=>root.TempaMaterial.warna(T,c),group=new T.Group();
     group.name='__tempa_presentation_only';
     group.visible=false;

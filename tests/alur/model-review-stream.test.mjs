@@ -57,7 +57,7 @@ test('automatic tour camera chooses visibility, context, route and readable labe
 });
 
 
-test('Tempa candidate is only composed into the Shinko owner preview',()=>{
+test('Tempa material and casting library are available in all three authorized owner previews',()=>{
  const root='apps/alur-workflow/src/features/publisher/review-runtime/';
  const mod={exports:{}};
  new Function('module','exports',transformSync(fs.readFileSync(root+'assemble.ts','utf8'),{loader:'ts',format:'cjs'}).code)(mod,mod.exports);
@@ -67,7 +67,7 @@ test('Tempa candidate is only composed into the Shinko owner preview',()=>{
  for(const id of ['shinko-gj-sim','tanabe-h74','alfa-laval-mab206s']){
   const fixture='<script type="application/json" id="payload">'+JSON.stringify({id,catalog:{}})+'</script>'+'<script>/* fixture */</script>'.repeat(12);
   const html=assembleReview(id,fixture,template,tours,assets);
-  assert.equal(html.includes(assets.source),id==='shinko-gj-sim');
+  assert(html.includes(assets.source));
   assert(!html.includes('@@OM_'));
   assert.match(html,/Content-Security-Policy/);
  }
@@ -170,4 +170,29 @@ test('candidate composer injects mesh payload only for Shinko review',()=>{
   const html=mod.exports.assembleReview(id,fixture,template,tours,{source:'window.TempaMaterial={};',presets:{},reconstruction:{id:'shinko_gj_80_25',label:'</script><script>bad</script>'}});
   assert.equal(html.includes('id="om-tempa-model"'),id==='shinko-gj-sim');assert(!html.includes('</script><script>bad</script>'));
  }
+});
+
+
+test('Tempa cast terminal meshes are closed with a true recess, separate gasket and cover',async()=>{
+ const T=await import('three'),api=new Function('window',fs.readFileSync('.agents/skills/tempa/scripts/tempa-casting.js','utf8')+';return window.TempaCasting;')({});
+ for(const [width,depth] of [[.18,.12],[.30,.25]])for(const kind of ['body','lid','gasket']){
+  const wall=.004,height=kind==='body'?.06:kind==='lid'?.0056:.0012;
+  const g=api.rounded(T,{width,height,depth,wall,kind}),a=g.attributes.position,n=g.attributes.normal,ind=g.index.array;
+  const edges=new Map();let volume=0;
+  for(let j=0;j<ind.length;j+=3){
+   const ids=Array.from(ind.slice(j,j+3));for(let e=0;e<3;e++){const key=[ids[e],ids[(e+1)%3]].sort((x,y)=>x-y).join(',');edges.set(key,(edges.get(key)||0)+1);}
+   const [v,w,z]=ids.map(i=>new T.Vector3().fromBufferAttribute(a,i));volume+=v.dot(w.clone().cross(z))/6;
+   assert(w.clone().sub(v).cross(z.clone().sub(v)).length()*.5>1e-13);
+  }
+  assert([...edges.values()].every(n=>n===2));assert(volume>0);assert(Array.from(n.array).every(Number.isFinite));
+  const size=g.boundingBox.getSize(new T.Vector3());assert(size.distanceTo(new T.Vector3(width,height,depth))<1e-6);
+  const m=new T.Mesh(g,new T.MeshBasicMaterial()),ray=new T.Raycaster(new T.Vector3(0,height+.1,0),new T.Vector3(0,-1,0));m.updateMatrixWorld(true);
+  const hits=ray.intersectObject(m,false);
+  if(kind==='gasket')assert.equal(hits.length,0);
+  else assert(Math.abs(hits[0].point.y-(kind==='body'?wall:height))<1e-6);
+  g.dispose();m.material.dispose();
+ }
+ const orig=[[0,.02],[0,.1],[.1,.1],[.1,.02],[0,.02]],p=api.roundProfile(orig,.002,.04);
+ assert(p.length>orig.length);assert(p.some(v=>v[0]===0&&v[1]===.02));assert(p.some(v=>v[0]===.1&&v[1]===.02));
+ assert(p.every(v=>v[0]>=0&&v[0]<=.1&&v[1]>=.02&&v[1]<=.1+1e-8));
 });

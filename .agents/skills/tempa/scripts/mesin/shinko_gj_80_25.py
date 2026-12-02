@@ -9,6 +9,12 @@ Semua bentuk dan ukuran lain ESTIMASI: bentuk volute, flens buang di atas sumbu,
 
 Frame dunia (meter): X = sumbu poros (pompa di -X, motor di +X), Y ke atas (lantai y = 0),
 Z = sisi buang/belakang; kamera bawaan di sisi -Z. Mode potongan mempertahankan z >= 0.
+
+Revisi B1 2026-12-02: mempertahankan datum, diameter bore, impeller dan antarmuka
+rakitan. Memisahkan tutup/gasket terminal yang sebelumnya menyatu dengan coran motor;
+memperbaiki batas grid coaming suction dan boss drain bed, serta ujung pipa buang
+agar tidak dibentuk oleh clamp marching-cubes. Semua detail baru adalah ESTIMASI
+rekonstruksi, bukan tambahan bukti OEM. Warna dasar mengikuti preset sumber.
 """
 import numpy as np
 from sdf import *
@@ -143,7 +149,8 @@ def casing_machined(x, y, z, nx, ny, nz):
     yr, rho, phi = _polar(x, y, z)
     m = (x < -0.1243) & (nx < -0.8)
     m |= (yr > Y_DF - 0.0007) & (ny > 0.8)
-    m |= (x > 0.0293) & (x < 0.034) & (nx > 0.8) & (rho > 0.13)
+    # Rear joint flange mates the cover at x=.048, not the shoulder at .030.
+    m |= (x > 0.0473) & (x < 0.0488) & (nx > 0.8) & (rho > 0.135)
     m |= (yr < -0.2193) & (ny < -0.8)
     m |= (yr < -0.2063) & (ny < -0.8) & (np.abs(z) < 0.03)
     m |= (z < -0.0673) & (nz < -0.8)
@@ -181,6 +188,7 @@ def cover_cav(x, y, z):
 def cover_machined(x, y, z, nx, ny, nz):
     yr, rho, phi = _polar(x, y, z)
     m = (x < 0.0263) & (nx < -0.8)
+    m |= (np.abs(x - 0.048) < 0.0008) & (nx < -0.8) & (rho > 0.135)
     m |= (x > 0.1047) & (nx > 0.8)
     m |= (rho < 0.1352) & (rho > 0.1335) & (np.abs(nx) < 0.3) & (x < 0.049)
     return m
@@ -296,10 +304,9 @@ def motor(x, y, z):
         pad = boxb(x, yr, z * sz, 0.522, 0.752, -0.132, -0.114, 0.083, 0.134, 0.003)
         web = boxb(x, yr, z * sz, 0.53, 0.744, -0.122, -0.06, 0.06, 0.095, 0.004)
         d = smin(d, smin(pad, web, 0.01), 0.014)
-    # terminal box + lid + gland boss
-    tb = boxb(x, yr, z, 0.612, 0.738, 0.09, 0.172, -0.062, 0.062, 0.008)
+    # Cast terminal housing only. Lid and gasket are independent physical meshes.
+    tb = boxb(x, yr, z, 0.612, 0.738, 0.09, 0.168, -0.062, 0.062, 0.008)
     d = smin(d, tb, 0.008)
-    d = smin(d, boxb(x, yr, z, 0.606, 0.744, 0.168, 0.19, -0.068, 0.068, 0.006), 0.003)
     d = smin(d, cyl(z, x - 0.675, yr - 0.13, 0.017, -0.086, -0.06, 0.002), 0.005)
     # eyebolt
     eb = np.sqrt((np.sqrt((x - 0.54) ** 2 + (yr - 0.168) ** 2) - 0.021) ** 2 + z * z) - 0.0062
@@ -314,7 +321,23 @@ def motor(x, y, z):
             holes = np.minimum(holes, cyl(yr, x - hx, z - hz, 0.0065, -0.2, -0.1))
     holes = np.minimum(holes, cyl(x, yr, z, 0.0195, 0.43, 0.47))
     d = sub(d, holes, 0.001)
+    # Recess terminal housing above the motor frame; not a reconstructed wiring diagram.
+    recess = boxb(x, yr, z, 0.622, 0.728, 0.115, 0.175, -0.050, 0.050, 0.004)
+    d = sub(d, recess, 0.001)
     return d
+
+
+def motor_terminal_gasket(x, y, z):
+    # Thin joint visibly separates the removable cover from the cast housing.
+    # Layout/thickness illustrative, not OEM; no invented electrical details.
+    yr=y-HS
+    outer = boxb(x, yr, z, 0.609, 0.741, 0.168, 0.170, -0.065, 0.065, 0.00045)
+    inner = boxb(x, yr, z, 0.622, 0.728, 0.165, 0.174, -0.050, 0.050, 0.002)
+    return sub(outer, inner)
+
+
+def motor_terminal_lid(x, y, z):
+    return boxb(x, y - HS, z, 0.606, 0.744, 0.170, 0.190, -0.068, 0.068, 0.003)
 
 
 def motor_machined(x, y, z, nx, ny, nz):
@@ -423,6 +446,7 @@ def suction_cav(x, y, z):
 
 
 DY0 = HS + Y_DF  # discharge flange face (world y)
+DISCHARGE_END = DY0 + 0.9  # preserve visible original installation length; explicit open annular end
 
 
 def discharge_pipe(x, y, z):
@@ -446,7 +470,7 @@ def discharge_pipe(x, y, z):
     f3 = vb0 + 0.049
     d = np.minimum(d, cyl2(rho, y, 0.0925, f3, f3 + 0.018, 0.002))
     d = smin(d, cyl2(rho, y, 0.052, f3 + 0.012, f3 + 0.034, 0.002), 0.004)
-    d = np.minimum(d, cyl2(rho, y, 0.0445, f3 + 0.02, DY0 + 1.2))
+    d = np.minimum(d, cyl2(rho, y, 0.0445, f3 + 0.02, DISCHARGE_END, 0.0006))
     d = np.minimum(d, torus2(rho, y - (y0 + 0.0345), 0.0447, 0.0036))
     d = np.minimum(d, torus2(rho, y - (f3 + 0.0345), 0.0447, 0.0036))
     d = np.minimum(d, torus2(rho, y - (f2 - 0.0125), 0.0447, 0.0036))
@@ -455,6 +479,16 @@ def discharge_pipe(x, y, z):
     holes = np.minimum(holes, polar_holes(x, z, y, 8, 0.075, 0.0095, f2 - 0.01, f3 + 0.03, np.pi / 8))
     d = sub(d, holes)
     return d
+
+
+def suction_machined(x, y, z, nx, ny, nz):
+    rho = np.sqrt((y-HS)**2 + z*z)
+    return (np.abs(x + 0.128) < 0.001) & (nx > 0.8) & (rho > 0.052)
+
+
+def discharge_machined(x, y, z, nx, ny, nz):
+    rho = np.sqrt(x*x + z*z)
+    return ((np.abs(y - (DY0+0.003)) < 0.001) & (ny < -0.8) & (rho > 0.041)) | ((np.abs(y-DISCHARGE_END)<0.001) & (ny>0.8) & (rho>0.04))
 
 
 def discharge_cav(x, y, z):
@@ -487,15 +521,17 @@ PARTS = [
          cavity=cover_cav, machined=cover_machined, cut=True, cut_target=10000),
     Part('bracket', bracket, (0.058, HS - 0.224, -0.2), (0.336, HS + 0.2, 0.2), 0.002, 32000, 'cat_mesin',
          cavity=bracket_cav, machined=bracket_machined, cut=True, cut_target=20000),
-    Part('motor', motor, (0.442, HS - 0.136, -0.14), (0.992, HS + 0.198, 0.14), 0.0016, 50000, 'cat_motor',
+    Part('motor', motor, (0.442, HS - 0.138, -0.14), (0.992, HS + 0.202, 0.14), 0.0015, 50000, 'cat_motor',
          machined=motor_machined),
+    Part('motor_terminal_gasket', motor_terminal_gasket, (0.606, HS+0.165, -0.068), (0.744, HS+0.173, 0.068), 0.00065, 2400, 'gasket'),
+    Part('motor_terminal_lid', motor_terminal_lid, (0.602, HS+0.166, -0.072), (0.748, HS+0.194, 0.072), 0.001, 6000, 'cat_motor'),
     Part('guard', guard, (0.343, HS - 0.222, -0.123), (0.447, HS + 0.1, 0.123), 0.001, 20000, 'cat_pelindung',
          in_cut_scene=False),
-    Part('bed', bed, (-0.06, -0.002, -0.236), (0.88, 0.212, 0.236), 0.0018, 40000, 'cat_bed'),
-    Part('suction', suction_pipe, (-0.575, -0.052, -0.11), (-0.124, HS + 0.11, 0.11), 0.002, 42000, 'cat_pipa',
-         cavity=suction_cav, cut=True, cut_target=26000),
-    Part('discharge', discharge_pipe, (-0.10, DY0 + 0.001, -0.132), (0.10, DY0 + 0.9, 0.10), 0.002, 42000, 'cat_pipa',
-         cavity=discharge_cav, cut=True, cut_target=26000),
+    Part('bed', bed, (-0.071, -0.005, -0.239), (0.884, 0.215, 0.239), 0.0018, 40000, 'cat_bed'),
+    Part('suction', suction_pipe, (-0.601, -0.056, -0.112), (-0.122, HS + 0.112, 0.112), 0.002, 42000, 'cat_pipa',
+         cavity=suction_cav, machined=suction_machined, cut=True, cut_target=26000),
+    Part('discharge', discharge_pipe, (-0.10, DY0 - 0.003, -0.135), (0.10, DISCHARGE_END+0.006, 0.10), 0.002, 42000, 'cat_pipa',
+         cavity=discharge_cav, machined=discharge_machined, cut=True, cut_target=26000),
     Part('impeller', impeller_local, (-0.066, -0.128, -0.128), (0.02, 0.128, 0.128), 0.001, 32000, 'perunggu',
          frame='local', origin=(0.0, HS, 0.0), ao='self', self_extra=_imp_self_extra),
 ]

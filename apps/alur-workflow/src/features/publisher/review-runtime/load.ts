@@ -3,6 +3,7 @@ import tours from './tours.json';
 import tempaSource from '../../../../../../.agents/skills/tempa/scripts/tempa-material.js?raw';
 import tempaContactSource from '../../../../../../.agents/skills/tempa/scripts/contact-ao.js?raw';
 import tempaStageSource from '../../../../../../.agents/skills/tempa/scripts/tempa-stage.js?raw';
+import tempaCastingSource from '../../../../../../.agents/skills/tempa/scripts/tempa-casting.js?raw';
 import tempaPresets from '../../../../../../.agents/skills/tempa/references/preset-material.json';
 import tempaModelSource from '../../../../../../.agents/skills/tempa/scripts/tempa-model.js?raw';
 import shinkoDefinition from '../../../../../../.agents/skills/tempa/scripts/mesin/shinko_gj_80_25.js?raw';
@@ -14,17 +15,17 @@ async function loadTempaPack(base:string,signal:AbortSignal){
  const options={credentials:'same-origin' as const,cache:'no-store' as const,signal};
  const manifestResponse=await fetch(prefix+'manifest.json',options);
  if(!manifestResponse.ok)throw Error('Paket geometri Tempa belum tersedia. Pilih Simulasi lama atau periksa build.');
- const manifest=await manifestResponse.json();
+ const manifest=await manifestResponse.json() as {id?:unknown,packs?:Record<string,{name?:unknown,bytes?:unknown,sha256?:unknown}>};
  const key=matchMedia('(pointer:coarse), (max-width:760px)').matches?'lite':'full';
  const entry=manifest?.packs?.[key];
  const expectedName=key==='lite'?'shinko_gj_80_25-lite.json':'shinko_gj_80_25.json';
- if(manifest?.id!=='shinko_gj_80_25'||entry?.name!==expectedName||!Number.isSafeInteger(entry.bytes)||entry.bytes<=0||entry.bytes>12*1024*1024||!(/^[a-f0-9]{64}$/).test(entry.sha256))throw Error('Manifest geometri Tempa tidak valid.');
+ if(manifest?.id!=='shinko_gj_80_25'||entry?.name!==expectedName||typeof entry.bytes!=='number'||!Number.isSafeInteger(entry.bytes)||entry.bytes<=0||entry.bytes>12*1024*1024||typeof entry.sha256!=='string'||!(/^[a-f0-9]{64}$/).test(entry.sha256))throw Error('Manifest geometri Tempa tidak valid.');
  const r=await fetch(prefix+expectedName,options);
  if(!r.ok)throw Error('Paket mesh Tempa belum tersedia.');
  const bytes=await r.arrayBuffer();
  if(bytes.byteLength!==entry.bytes||await sha256(bytes)!==entry.sha256)throw Error('Checksum geometri Tempa tidak cocok.');
- const pack=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
- if(pack.id!==manifest.id||!Array.isArray(pack.meshes))throw Error('Identitas model Tempa tidak cocok.');
+ const pack=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes)) as {id?:unknown,meshes?:unknown};
+ if(!pack||pack.id!==manifest.id||!Array.isArray(pack.meshes))throw Error('Identitas model Tempa tidak cocok.');
  return pack;
 }
 export async function loadReview(base:string,product:string,signal:AbortSignal,variant:ReviewVariant='simulation'){
@@ -37,6 +38,6 @@ export async function loadReview(base:string,product:string,signal:AbortSignal,v
  const shinko=product==='shinko-gj-sim';
  const reconstruction=shinko&&variant==='tempa'?await loadTempaPack(base,signal):undefined;
  signal.throwIfAborted();
- const libraries=tempaSource+'\n'+tempaContactSource+'\n'+tempaStageSource+(reconstruction?'\n'+tempaModelSource+'\n'+shinkoDefinition+'\n'+reconstructionSource:'');
- return assembleReview(product,source,template,tours,shinko?{source:libraries,presets:tempaPresets.preset,environment:tempaPresets.lingkungan,reconstruction}:undefined);
+ const libraries=tempaSource+'\n'+tempaContactSource+'\n'+tempaStageSource+'\n'+tempaCastingSource+(reconstruction?'\n'+tempaModelSource+'\n'+shinkoDefinition+'\n'+reconstructionSource:'');
+ return assembleReview(product,source,template,tours,{source:libraries,presets:tempaPresets.preset,environment:tempaPresets.lingkungan,reconstruction});
 }

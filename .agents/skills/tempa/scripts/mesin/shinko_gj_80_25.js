@@ -23,6 +23,8 @@
     coupling: { n: 'Kopling fleksibel', f: 'Menyambung poros pompa dan motor. Bus karet meredam getaran dan sedikit ketidaksejajaran.', m: 'Besi/baja + bus karet (estimasi)', e: 'Estimasi.', k: false },
     guard: { n: 'Tutup kopling', f: 'Pelindung bagian yang berputar.', m: 'Pelat baja dicat (warna estimasi)', e: 'Katalog: tutup kopling hanya untuk pompa horizontal.', k: true },
     motor: { n: 'Motor induksi rangka 132M', f: 'Penggerak pompa. Sirip pendingin di rangka dan kipas di balik tutup belakang.', m: 'Rangka besi cor (estimasi)', e: 'Rangka 132M dibaca dari tabel dimensi katalog yang tata letaknya kurang jelas, jadi perlu dicek; daya dan putaran estimasi.', k: true },
+    motor_terminal_lid: { n: 'Terminal box cover', f: 'Menutup kotak terminal motor dan melindungi sambungan kabel.', m: 'Cat mesin (estimasi)', e: 'Tutup terpisah pada rekonstruksi visual; bentuk, ukuran dan fastener belum diverifikasi OEM.', k: false },
+    motor_terminal_gasket: { n: 'Terminal box gasket', f: 'Merapatkan sambungan cover dengan terminal box.', m: 'Gasket elastomer (estimasi)', e: 'Lapisan sambungan ilustratif; jenis bahan dan ketebalan aktual belum diketahui.', k: false },
     bed: { n: 'Common bed', f: 'Dudukan bersama pompa dan motor dengan 4 lubang baut jangkar Ø19.', m: 'Baja fabrikasi (estimasi)', e: 'Empat lubang Ø19 dari katalog; ukuran bed mengikuti baris tabel yang terbaca (perlu dicek).', k: true },
     pipe: { n: 'Pipa isap DN100 & pipa buang DN80', f: 'Instalasi kapal, bukan bagian pompa. Ditambahkan supaya tampil seperti di kamar mesin, lengkap dengan katup kupu-kupu.', m: 'Baja dicat (estimasi)', e: 'Ukuran mengikuti bore pompa 100/80 mm; sisanya estimasi.', k: false },
     gauge: { n: 'Manometer tekanan buang', f: 'Menunjukkan tekanan di sisi buang. Jarum naik saat pompa jalan.', m: 'Rumah krom, kaca (estimasi)', e: 'Estimasi.', k: false },
@@ -146,14 +148,14 @@
     mesh: {
       casing: { grup: 'casing' }, cover: { grup: 'cover' }, bracket: { grup: 'bracket' },
       suction: { grup: 'suction', bagian: 'pipe' }, discharge: { grup: 'discharge', bagian: 'pipe' },
-      motor: { grup: 'motor' }, guard: { grup: 'guard', sembunyiPotong: true }, bed: { grup: 'bed' },
+      motor: { grup: 'motor' }, motor_terminal_lid: { grup: 'motor_terminal_lid' }, motor_terminal_gasket: { grup: 'motor_terminal_gasket' }, guard: { grup: 'guard', sembunyiPotong: true }, bed: { grup: 'bed' },
       impeller: { grup: 'impeller' },
     },
     bagian: PART,
     urai: {
       suction: [-0.44, 0, 0], casing: [-0.28, 0, 0], discharge: [-0.28, 0.24, 0], impeller: [-0.14, 0, 0],
       cover: [-0.05, 0, 0], sealRot: [0, 0, 0], bracket: [0, 0, 0], bcover: [0.03, 0, 0], shaft: [0, 0, 0],
-      hubP: [0.075, 0, 0], hubM: [0.15, 0, 0], motor: [0.22, 0, 0], guard: [0, 0.22, 0], bed: [0, 0, 0],
+      hubP: [0.075, 0, 0], hubM: [0.15, 0, 0], motor: [0.22, 0, 0], motor_terminal_lid: [0.22, 0.075, 0], motor_terminal_gasket: [0.22, 0.035, 0], guard: [0, 0.22, 0], bed: [0, 0, 0],
     },
     sembunyiRakitan: ['impeller'],
     putaranVisual: 0.9, arahPutar: -1,
@@ -342,7 +344,8 @@
       np2.position.set(0.805, HS, -0.1358); np2.rotation.y = PI; gMotor.add(np2); tag(np2, 'motor');
       const tbs = [];
       for (const x of [0.614, 0.736]) for (const z of [-0.062, 0.062]) tbs.push({ p: [x, HS + 0.19, z], d: [0, 1, 0] });
-      addInst(gMotor, G.withAux(G.cylY(0.0045, 0.003, 16)), M.zinc, tbs, false);
+      // On B1 the lid is separately removable. Baseline packs have no lid group.
+      addInst(c.groups.motor_terminal_lid || gMotor, G.withAux(G.cylY(0.0045, 0.003, 16)), M.zinc, tbs, false);
       const glandNut = new THREE.Mesh(G.withAux(zf(G.hexPrism(0.03, 0.014))), M.brass); glandNut.position.set(0.675, HS + 0.13, -0.086); gMotor.add(glandNut);
       const cablePath = new THREE.CatmullRomCurve3([new THREE.Vector3(0.675, HS + 0.13, -0.098), new THREE.Vector3(0.675, HS + 0.13, -0.15), new THREE.Vector3(0.672, HS + 0.21, -0.2), new THREE.Vector3(0.668, HS + 0.45, -0.225), new THREE.Vector3(0.665, 2.2, -0.23)]);
       const cable = new THREE.Mesh(G.withAux(new THREE.TubeGeometry(cablePath, 80, 0.0105, 12, false)), M.rubber);

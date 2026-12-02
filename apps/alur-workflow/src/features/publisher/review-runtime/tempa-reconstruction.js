@@ -4,7 +4,7 @@
  */
 (function(root){
  'use strict';
- async function mount({T,stage,sim,scene,renderer,canvas,camera,controls}){
+ async function mount({T,stage,sim,scene,renderer,canvas,camera,controls,tourLabelPlacement,chooseTourCamera}){
    const $=id=>document.getElementById(id),def=root.TempaModel?.machines.shinko_gj_80_25;
    if(!def||!root.__omTempaReconstruction)throw Error('Definisi model Tempa tidak tersedia.');
    if(renderer.isSoftware)throw Error('Model Tempa ini membutuhkan WebGL. Pilih Simulasi lama untuk mode ringan.');
@@ -40,6 +40,7 @@
    const binding=root.TempaReviewBindings;
    if(!binding)throw Error('Pengikat model Tempa tidak tersedia.');
    let mode='rakitan',running=false,paused=false,spin=0,last=0,dirty=true,selected=null,currentView='tigaperempat',viewReady=false,autoView=true,fitBox=model.coreBounds.clone();
+   let tourActive=false,tourSaved=null,tourPlan=null,tourView='detail',tourFinished=false,tourLabels=true,tourLabelProbe=null,tourEngine=null,lastLabelCheck=-Infinity;
    // Actual SDF geometry, not old GLB coordinates. Discharge follows the open
    // side of the fixed valve disc. Rotating impeller/volute remains unverified.
    let flow=null,flowWarning='';
@@ -56,7 +57,7 @@
      renderer.setSize(stage.clientWidth,stage.clientHeight,false);
      const aspect=stage.clientWidth/stage.clientHeight,changed=Math.abs(camera.aspect-aspect)>1e-4;
      camera.aspect=aspect;camera.updateProjectionMatrix();
-     if(changed&&viewReady&&autoView)cameraView(currentView);
+     if(changed&&viewReady&&autoView){if(tourActive&&tourEngine?.stepIndex>=0)fitTour();else cameraView(currentView);}
      dirty=true;
    }};
    function cameraView(name){
@@ -84,7 +85,7 @@
    showStageNote();
    $('r12-phase').textContent='Draf Tempa · model geometri';
    document.querySelector('.brand small span').textContent=' / TEMPA SDF DRAF';
-   $('tour-launch').hidden=true;$('r12-xray-box').hidden=true;
+   $('tour-launch').hidden=false;$('tour-launch').disabled=false;$('tour-launch').querySelector('small').textContent='6 langkah · ilustrasi';$('r12-xray-box').hidden=true;
    $('r08-inspect-tools').hidden=true;$('cut-panel').hidden=true;
    $('om-label-more').hidden=true;
    $('solo').hidden=true;$('assembly').hidden=true;$('focus').hidden=true;
@@ -94,11 +95,11 @@
    $('back').onclick=e=>{e.preventDefault();parent.postMessage({type:'orangmesin:close-review'},'*');};
    const explore=document.querySelector('[data-mode=explore]'),system=document.querySelector('[data-mode=system]');
    explore.textContent='Urai rakitan';system.textContent='Potongan';
-   function setMode(next){
+   function setMode(next,refit=true){
      mode=next;model.setMode(next);syncFlowVisibility();explore.setAttribute('aria-pressed',String(next==='urai'));system.setAttribute('aria-pressed',String(next==='potongan'));
      selected=null;$('om-part-caption').hidden=true;sim.classList.remove('om-label-open');
      $('r12-phase').textContent=next==='potongan'?'Potongan SDF · aliran pipa parsial (ilustrasi)':next==='urai'?'Urai rakitan · ilustrasi':'Draf Tempa · model geometri';
-     viewSelect.value='default';cameraView('default');
+     viewSelect.value='default';if(refit)cameraView('default');
    }
    explore.onclick=()=>setMode(mode==='urai'?'rakitan':'urai');
    system.onclick=()=>setMode(mode==='potongan'?'rakitan':'potongan');
@@ -128,35 +129,162 @@
      if(hit)selection(hit.object.userData.part);
    });
    function sync(){
-     $('main-play').disabled=running;$('r12-stop').disabled=!running&&!paused;$('r12-pause').disabled=!running&&!paused;
+     $('main-play').disabled=tourActive||running;$('r12-stop').disabled=tourActive||(!running&&!paused);$('r12-pause').disabled=tourActive||(!running&&!paused);
      $('r12-pause').textContent=paused?'LANJUT':'JEDA';
      $('r12-mcc-state').textContent=running?'PUTAR':paused?'JEDA':'STOP';
      $('r12-mcc').querySelector('small').textContent='GERAK LAMBAT';
    }
    $('play-label').textContent='START';
    function start(){
-     if(running)return;
+     if(tourActive||running)return;
      if(paused)flow?.resume();else flow?.start({fillSeconds:0});
      running=true;paused=false;syncFlowVisibility();model.extra?.setDemoLoad?.(.30);sync();dirty=true;
    }
    $('main-play').onclick=start;
-   $('r12-pause').onclick=()=>{if(running){running=false;paused=true;flow?.pause();sync();dirty=true;}else if(paused)start();};
-   $('r12-stop').onclick=()=>{running=false;paused=false;spin=0;flow?.stop();syncFlowVisibility();model.extra?.setDemoLoad?.(0);model.rotors.forEach(r=>r.rotation.x=0);sync();dirty=true;};
-   controls.addEventListener('change',()=>dirty=true);
+   $('r12-pause').onclick=()=>{if(tourActive)return;if(running){running=false;paused=true;flow?.pause();sync();dirty=true;}else if(paused)start();};
+   $('r12-stop').onclick=()=>{if(tourActive)return;running=false;paused=false;spin=0;flow?.stop();syncFlowVisibility();model.extra?.setDemoLoad?.(0);model.rotors.forEach(r=>r.rotation.x=0);sync();dirty=true;};
+   // Existing shared tour engine, transport, CSS, label placement and camera scorer.
+   // This adapter supplies only Tempa's actual geometry/operation bindings.
+   const tourData={steps:binding.tourSteps},tourTotal=tourData.steps.reduce((n,s)=>n+s.duration_sec,0);
+   const stepAt=()=>tourData.steps[tourEngine.stepIndex];
+   const elapsed=()=>tourData.steps.slice(0,tourEngine.stepIndex).reduce((n,s)=>n+s.duration_sec,0)+Math.min(stepAt().duration_sec,tourEngine.elapsedInStep);
+   function hideTourLabel(){
+     $('tour-live').hidden=true;$('tour-live').dataset.positioned='false';$('tour-step-leader').setAttribute('hidden','');tourLabelProbe=null;
+   }
+   function setTourDetails(on){
+     on=!!on&&tourActive;$('tour-box').hidden=!on;sim.classList.toggle('tour-details-open',on);
+     $('tour-details-toggle').setAttribute('aria-expanded',String(on));$('tour-details-toggle').textContent=on?'Tutup detail':'Alur & detail';dirty=true;
+   }
+   function applyFit(fit){
+     controls.maxDistance=Math.max(8,fit.distance*2);camera.far=Math.max(40,fit.distance*4);camera.updateProjectionMatrix();
+     controls.target.copy(fit.target);camera.position.copy(fit.position);controls.update();autoView=true;viewReady=true;dirty=true;
+   }
+   function fitTour(){
+     if(!tourActive||tourEngine.stepIndex<0||stage.clientWidth<2||stage.clientHeight<2)return;
+     modelRoot.updateMatrixWorld(true);const step=stepAt();
+     const view=def.views[step.mode]||def.views.rakitan,w=stage.clientWidth,h=stage.clientHeight;
+     fitBox=binding.visibleCoreBounds(T,model);
+     if(tourView==='context'){
+       tourPlan=null;applyFit(binding.fitView(T,fitBox,view,camera.aspect,camera.fov));
+     }else{
+       tourPlan=binding.planTour(T,model,entries,camera,step,w,h,view,chooseTourCamera,tourLabelPlacement);
+       applyFit(tourPlan.fit);
+     }
+     $('tour-focus-note').textContent=tourPlan?.quality==='needs-visual-review'?'Target belum jelas dari kandidat kamera. Perlu pemeriksaan visual.':tourView==='isolate'?'Isolasi dipilih pengguna.':'Rakitan tetap terpasang; potongan hanya membuka bagian yang dijelaskan.';
+     lastLabelCheck=-Infinity;hideTourLabel();
+   }
+   function setTourView(next){
+     if(!tourActive)return;
+     tourView=next;model.setMode(stepAt().mode);mode=stepAt().mode;
+     if(next==='isolate')for(const [id,g] of Object.entries(model.groups))if(!stepAt().groups.includes(id))g.visible=false;
+     for(const b of $('tour-view-controls').querySelectorAll('[data-tour-view]'))b.setAttribute('aria-pressed',String(b.dataset.tourView===next));
+     syncFlowVisibility();if(flow&&next==='isolate')flow.group.visible=false;fitTour();
+   }
+   function drawTourLabel(now){
+     if(!tourActive||!tourLabels){hideTourLabel();return;}
+     // At most 8 surface checks/sec while rotating. On a camera change the
+     // next frame checks again; a missing/occluded target never gets a substitute.
+     if(now-lastLabelCheck<125)return;
+     lastLabelCheck=now;const step=stepAt(),w=stage.clientWidth,h=stage.clientHeight;
+     const targets=binding.targetMeshes(model,step.target),box=binding.boxOf(T,targets);
+     const anchor=binding.visibleSurface(T,targets,entries,camera.position,box);
+     const q=anchor&&binding.project(T,camera,anchor.point,w,h);
+     if(!q?.on){hideTourLabel();return;}
+     const label=$('tour-live'),svg=$('tour-step-leader');
+     label.hidden=false;
+     const lw=label.offsetWidth,lh=label.offsetHeight;
+     const layout=tourLabelPlacement(w,h,lw,lh,q.x,q.y,binding.screenRect(T,camera,box,w,h));
+     if(!layout){hideTourLabel();return;}
+     label.style.transform='translate('+layout.x+'px,'+layout.y+'px)';label.dataset.positioned='true';
+     svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.removeAttribute('hidden');
+     for(const line of svg.querySelectorAll('line')){line.setAttribute('x1',layout.sx);line.setAttribute('y1',layout.sy);line.setAttribute('x2',q.x);line.setAttribute('y2',q.y);}
+     for(const dot of svg.querySelectorAll('circle')){dot.setAttribute('cx',q.x);dot.setAttribute('cy',q.y);}
+     tourLabelProbe={step:step.step_id,target:step.target,copy:step.label,anchor:[q.x,q.y],world:anchor.point.toArray(),leaderStart:[layout.sx,layout.sy],leaderLength:layout.length-3,rect:[layout.x,layout.y,lw,lh],stage:[w,h]};
+   }
+   function poseTour(){
+     const sec=elapsed();
+     spin=sec*2*Math.PI*(def.putaranVisual||.9);model.rotors.forEach(r=>r.rotation.x=(def.arahPutar||-1)*spin);
+     flow?.seekDemoSeconds(sec);
+     running=tourEngine.playing;paused=!running;
+     if(running)flow?.resume();else flow?.pause();
+     model.extra?.setDemoLoad?.(.30);syncFlowVisibility();if(flow&&tourView==='isolate')flow.group.visible=false;
+     controls.enabled=!running;
+     $('tour-progress').value=String(sec);$('tour-time').textContent=Math.floor(sec)+' / '+tourTotal+' dtk';
+     $('tour-play').textContent=tourFinished?'Ulangi':running?'Jeda':'Lanjut';
+     $('tour-prev').disabled=tourEngine.stepIndex===0;$('tour-next').disabled=tourEngine.stepIndex===tourData.steps.length-1;
+     sync();dirty=true;
+   }
+   tourEngine=new root.OrangMesinTourEngine({flowApi:{},onStepChange:({step,index,total})=>{
+     $('tour-count').textContent=(index+1)+' / '+total+' · Ilustrasi';
+     $('tour-live-count').textContent='Langkah '+(index+1)+'/'+total;$('tour-head').textContent=step.label;
+     $('tour-detail-summary').textContent=step.detail;$('academy-source').textContent='Sumber: definisi Tempa Shinko · rekonstruksi; bukan prosedur OEM.';
+     $('tour-focus-back').hidden=true;$('tour-label-toggle').hidden=true;$('tour-pins').replaceChildren();
+     $('academy-step').value=String(index);
+     setMode(step.mode,false);setTourView('detail');lastLabelCheck=-Infinity;
+   }});
+   const stepMenu=$('academy-step');
+   stepMenu.replaceChildren(...tourData.steps.map((s,i)=>{const e=document.createElement('option');e.value=String(i);e.textContent=(i+1)+'. '+s.label;return e;}));
+   function seekTour(sec){
+     if(!tourActive)return;
+     const value=Math.max(0,Math.min(tourTotal,Number(sec)||0));let left=value,i=0;
+     tourEngine.pause();
+     while(i<tourData.steps.length-1&&left>=tourData.steps[i].duration_sec){left-=tourData.steps[i].duration_sec;i++;}
+     tourEngine.goTo(i);tourEngine.elapsedInStep=Math.min(left,stepAt().duration_sec);tourFinished=value>=tourTotal;poseTour();fitTour();
+   }
+   function beginTour(){
+     if(tourActive)return;
+     tourSaved={mode,running,paused,spin,clock:flow?.saveClock(),position:camera.position.clone(),target:controls.target.clone(),fov:camera.fov,near:camera.near,far:camera.far,maxDistance:controls.maxDistance,enabled:controls.enabled,autoView,currentView,fitBox:fitBox.clone(),shop:$('shop').hidden,partsPane:$('parts-pane').hidden,selected};
+     tourActive=true;tourFinished=false;sim.classList.add('tour-active');
+     $('shop').hidden=true;$('parts-pane').hidden=true;sim.classList.remove('studio-panel-open');$('parts').disabled=true;
+     $('om-part-caption').hidden=true;sim.classList.remove('om-label-open');
+     $('tour-transport').hidden=false;$('tour-view-row').hidden=false;$('tour-launch').hidden=true;setTourDetails(false);
+     $('tour-progress').max=String(tourTotal);
+     flow?.start({fillSeconds:0});tourEngine.load(tourData);tourEngine.play();resize();poseTour();fitTour();last=performance.now();
+   }
+   function exitTour(){
+     if(!tourActive)return;
+     tourEngine.pause();const s=tourSaved;tourActive=false;tourSaved=null;tourFinished=false;tourPlan=null;hideTourLabel();
+     sim.classList.remove('tour-active');setTourDetails(false);$('tour-transport').hidden=true;$('tour-view-row').hidden=true;$('tour-launch').hidden=false;
+     $('parts').disabled=false;$('shop').hidden=s.shop;$('parts-pane').hidden=s.partsPane;sim.classList.toggle('studio-panel-open',!s.shop);
+     setMode(s.mode,false);running=s.running;paused=s.paused;spin=s.spin;
+     model.rotors.forEach(r=>r.rotation.x=(def.arahPutar||-1)*spin);if(flow&&s.clock)flow.restoreClock(s.clock);
+     model.extra?.setDemoLoad?.((running||paused)?.30:0);syncFlowVisibility();
+     autoView=false;resize();camera.fov=s.fov;camera.near=s.near;camera.far=s.far;controls.maxDistance=s.maxDistance;
+     camera.updateProjectionMatrix();controls.target.copy(s.target);camera.position.copy(s.position);controls.enabled=s.enabled;controls.update();
+     currentView=s.currentView;viewSelect.value=s.currentView;fitBox=s.fitBox;autoView=s.autoView;
+     if(s.selected)selection(s.selected);sync();last=performance.now();dirty=true;
+   }
+   $('tour-launch').onclick=beginTour;$('tour-close').onclick=exitTour;
+   $('tour-play').onclick=()=>{if(!tourActive)return;if(tourFinished)seekTour(0);if(tourEngine.playing)tourEngine.pause();else tourEngine.play();last=performance.now();poseTour();};
+   $('tour-progress').oninput=e=>seekTour(e.target.value);
+   $('tour-prev').onclick=()=>seekTour(tourData.steps.slice(0,Math.max(0,tourEngine.stepIndex-1)).reduce((n,s)=>n+s.duration_sec,0));
+   $('tour-next').onclick=()=>seekTour(tourData.steps.slice(0,Math.min(tourData.steps.length-1,tourEngine.stepIndex+1)).reduce((n,s)=>n+s.duration_sec,0));
+   stepMenu.onchange=()=>seekTour(tourData.steps.slice(0,Number(stepMenu.value)).reduce((n,s)=>n+s.duration_sec,0));
+   $('tour-details-toggle').onclick=()=>setTourDetails($('tour-box').hidden);
+   $('tour-label-switch').onclick=()=>{tourLabels=!tourLabels;$('tour-label-switch').setAttribute('aria-pressed',String(tourLabels));lastLabelCheck=-Infinity;dirty=true;};
+   for(const b of $('tour-view-controls').querySelectorAll('[data-tour-view]'))b.onclick=()=>setTourView(b.dataset.tourView);
+   root.__omTempaTourProbe=()=>tourActive?{step:stepAt().step_id,index:tourEngine.stepIndex,playing:tourEngine.playing,elapsed:elapsed(),total:tourTotal,view:tourView,quality:tourPlan?.quality||'context',candidates:tourPlan?.candidates||[],selected:tourPlan?.selected||null,label:tourLabelProbe,flowStatus:'PARTIAL',qa:'UNVERIFIED'}:null;
+   controls.addEventListener('change',()=>{dirty=true;lastLabelCheck=-Infinity;});
    sync();cameraView('tigaperempat');$('status').textContent='';
    root.__omTempaReconstructionProbe=()=>({source:'canonical-sdf-pack',model:def.id,mode,quality,groups:Object.keys(model.groups),parts:Object.keys(def.bagian),bakedMeshes:Object.keys(pack.meta),running,paused,spin,renderer:'WebGL',flow:flow?'partial-estimated-installation':'not-integrated',flowVisible:!!flow?.group.visible,flowProbe:flow?.probe('suction_demo')||null,dischargeProbe:flow?.probe('discharge_demo')||null,framing:binding.framing(T,camera,fitBox),qa:'UNVERIFIED',look:stageRig?.probe()||{active:false,look:'standard-lighting',warning:stageWarning},triangles:renderer.info.render.triangles,drawCalls:renderer.info.render.calls});
    function frame(now){
      requestAnimationFrame(frame);const dt=last?Math.min(.05,(now-last)/1000):0;last=now;
+     if(tourActive&&tourEngine.playing){
+       const was=tourEngine.playing;tourEngine.update(dt);
+       if(was&&!tourEngine.playing&&tourEngine.stepIndex===tourData.steps.length-1){tourEngine.elapsedInStep=stepAt().duration_sec;tourFinished=true;}
+       poseTour();
+     }
      if(!dirty&&!running)return;
-     if(running){spin+=dt*2*Math.PI*(def.putaranVisual||.9);model.rotors.forEach(r=>r.rotation.x=(def.arahPutar||-1)*spin);flow?.update(dt);}
+     if(!tourActive&&running){spin+=dt*2*Math.PI*(def.putaranVisual||.9);model.rotors.forEach(r=>r.rotation.x=(def.arahPutar||-1)*spin);flow?.update(dt);}
      modelRoot.updateMatrixWorld(true);camera.updateMatrixWorld();
+     if(tourActive)drawTourLabel(now);
      try{
-       stageRig?.beforeRender(camera,{now,dirty,playing:running,spread:mode==='urai'?1:0,isolated:false,cut:mode==='potongan',xray:false});
+       stageRig?.beforeRender(camera,{now,dirty,playing:running,spread:mode==='urai'?1:0,isolated:tourActive&&tourView==='isolate',cut:mode==='potongan',xray:false});
        renderer.render(scene,camera);
      }catch(err){
-       if(!stageRig){$('status').textContent='Render model gagal: '+err.message;running=false;flow?.pause();sync();dirty=false;return;}
+       if(!stageRig){$('status').textContent='Render model gagal: '+err.message;tourEngine?.pause();running=false;flow?.pause();sync();dirty=false;return;}
        restoreStandardLighting(err);showStageNote();
-       try{renderer.render(scene,camera);}catch(renderError){$('status').textContent='Render model gagal: '+renderError.message;running=false;flow?.pause();sync();dirty=false;return;}
+       try{renderer.render(scene,camera);}catch(renderError){$('status').textContent='Render model gagal: '+renderError.message;tourEngine?.pause();running=false;flow?.pause();sync();dirty=false;return;}
      }
      dirty=false;
    }

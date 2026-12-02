@@ -60,5 +60,90 @@
        span('discharge','upper_bore',[[.021,.835,0],[.021,1.49,0]])])
    }};
  }
- root.TempaReviewBindings={fitView,visibleCoreBounds,framing,pipeRoutes};
+ // Describes this actual Tempa reconstruction, not the legacy R04 gland packing.
+ const tourSteps=[
+   {step_id:'tempa-motor',target:'motor',groups:['motor'],context:['guard','bracket'],mode:'rakitan',duration_sec:6,label:'Motor memutar poros penggerak pompa.',detail:'Motor dan poros dimodelkan secara visual; putaran diperlihatkan dalam gerak lambat.'},
+   {step_id:'tempa-coupling',target:'coupling',groups:['hubP','hubM'],context:['motor','bracket'],mode:'potongan',duration_sec:6,label:'Kopling meneruskan putaran motor ke pompa.',detail:'Pelindung kopling dibuka melalui mode potongan. Putaran mengikuti poros, bukan simulasi beban.'},
+   {step_id:'tempa-suction',target:'suction',groups:['suction'],context:['casing'],mode:'potongan',duration_sec:6,label:'Air masuk melalui suction menuju impeller.',detail:'Pita netral menandai jalur pipa instalasi estimasi. Jenis air dan lintasan mata impeller belum terverifikasi.'},
+   {step_id:'tempa-impeller',target:'impeller',groups:['impeller'],context:['casing','cover'],mode:'potongan',duration_sec:6,label:'Impeller menambah energi pada aliran air.',detail:'Putaran impeller ditampilkan. Lintasan di antara sudu belum diverifikasi, sehingga tidak digambar.'},
+   {step_id:'tempa-volute',target:'casing',groups:['casing'],context:['impeller','discharge'],mode:'potongan',duration_sec:6,label:'Volute mengarahkan air menuju discharge.',detail:'Bentuk spiral merupakan rekonstruksi; aliran internal dan konversi tekanan tidak disimulasikan secara kuantitatif.'},
+   {step_id:'tempa-discharge',target:'discharge',groups:['discharge'],context:['casing'],mode:'potongan',duration_sec:6,label:'Air keluar melalui discharge menuju sistem.',detail:'Pita aliran melewati sisi butterfly valve yang dimodelkan tetap terbuka. Sambungan ke sistem kapal tidak dimodelkan.'}
+ ];
+ function targetMeshes(model,id){
+   const baked=[...(model.meshByName[id]||[]),...(model.meshByName[id+'_cut']||[])];
+   return (baked.length?baked:model.pickables.filter(o=>o.userData.part===id)).filter(o=>!o.isInstancedMesh&&isVisible(o));
+ }
+ function boxOf(T,objects){const box=new T.Box3();for(const o of objects)box.expandByObject(o);return box;}
+ function project(T,camera,point,w,h){
+   const p=point.clone().project(camera);
+   if(![p.x,p.y,p.z].every(Number.isFinite)||p.z < -1||p.z>1)return null;
+   return {x:(p.x+1)*w/2,y:(1-p.y)*h/2,on:Math.abs(p.x)<.94&&Math.abs(p.y)<.94};
+ }
+ function screenRect(T,camera,box,w,h){
+   if(box.isEmpty())return null;
+   const pts=corners(T,box).map(p=>project(T,camera,p,w,h)).filter(Boolean);
+   if(!pts.length)return null;
+   return {left:Math.max(0,Math.min(...pts.map(p=>p.x))),right:Math.min(w,Math.max(...pts.map(p=>p.x))),top:Math.max(0,Math.min(...pts.map(p=>p.y))),bottom:Math.min(h,Math.max(...pts.map(p=>p.y)))};
+ }
+ // Ignore hidden meshes and surfaces clipped away by the actual material.
+ function allowedHit(hit){
+   const mat=Array.isArray(hit.object.material)?hit.object.material[hit.face?.materialIndex||0]:hit.object.material;
+   return !!mat&&mat.visible!==false&&(!mat.transparent||mat.opacity>=.85)&&
+     !(mat.clippingPlanes||[]).some(p=>p.distanceToPoint(hit.point)<-1e-5);
+ }
+ function visibleSurface(T,targets,entries,position,box){
+   if(box.isEmpty()||!targets.length)return null;
+   const ray=new T.Raycaster(),center=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3());
+   const samples=[center,...[0,1,2].flatMap(axis=>[-.23,.23].map(k=>{const p=center.clone();p.setComponent(axis,p.getComponent(axis)+k*size.getComponent(axis));return p;}))];
+   for(const sample of samples){
+     const delta=sample.clone().sub(position),len=delta.length();
+     if(len<1e-6)continue;
+     ray.set(position,delta.normalize());ray.near=.001;ray.far=len+size.length();
+     const hit=ray.intersectObjects(targets,false).find(allowedHit);
+     if(!hit)continue;
+     ray.far=Math.max(.001,hit.distance-.001);
+     const blockers=entries.filter(e=>!targets.includes(e.o)&&isVisible(e.o)&&e.mats.some(m=>m.visible!==false&&(!m.transparent||m.opacity>=.85))).map(e=>e.o);
+     if(ray.intersectObjects(blockers,false).some(allowedHit))continue;
+     return {object:hit.object,local:hit.object.worldToLocal(hit.point.clone()),point:hit.point.clone()};
+   }
+   return null;
+ }
+ function planTour(T,model,entries,camera,step,w,h,view,choose,place){
+   const targets=targetMeshes(model,step.target),box=boxOf(T,targets);
+   const context=step.context.flatMap(id=>targetMeshes(model,id));
+   const core=visibleCoreBounds(T,model);
+   const focus=box.isEmpty()?core.clone():box.clone();
+   // Keep a little installed context, without stretching a motor shot to
+   // include the full vertical installation cable or discharge extension.
+   const extent=focus.getSize(new T.Vector3()).length();
+   focus.expandByScalar(Math.max(.045,extent*.20));
+   const pref=new T.Vector3(...view.p).sub(new T.Vector3(...view.t)).normalize();
+   const yaw=Math.atan2(pref.x,pref.z),pitch=Math.asin(pref.y),rad=Math.PI/180;
+   const c=new T.PerspectiveCamera(camera.fov,Math.max(.15,w/h),camera.near,Math.max(camera.far,80));
+   const candidates=[];
+   for(const [az,el] of [[0,0],[35,0],[-35,0],[75,0],[-75,0],[180,0],[0,20],[0,-20]]){
+     const a=yaw+az*rad,e=Math.max(-.50,Math.min(.82,pitch+el*rad));
+     const dir=new T.Vector3(Math.sin(a)*Math.cos(e),Math.sin(e),Math.cos(a)*Math.cos(e));
+     for(const zoom of [1,1.32]){
+       const fit=fitView(T,focus,{p:dir.toArray(),t:[0,0,0]},c.aspect,c.fov);
+       fit.position.copy(fit.target).addScaledVector(dir,fit.distance*zoom);fit.distance*=zoom;
+       c.position.copy(fit.position);c.lookAt(fit.target);c.updateMatrixWorld(true);
+       const anchor=visibleSurface(T,targets,entries,c.position,box),q=anchor&&project(T,c,anchor.point,w,h);
+       const rect=screenRect(T,c,box,w,h),lw=Math.min(w-16,w<=600?176:220),lh=65;
+       const layout=q?.on?place(w,h,lw,lh,q.x,q.y,rect):null;
+       const cover=layout&&rect?Math.max(0,Math.min(layout.x+lw,rect.right)-Math.max(layout.x,rect.left))*Math.max(0,Math.min(layout.y+lh,rect.bottom)-Math.max(layout.y,rect.top))/(lw*lh):1;
+       const contextVisible=context.length?context.filter(o=>project(T,c,new T.Box3().setFromObject(o).getCenter(new T.Vector3()),w,h)?.on).length/context.length:1;
+       const focusSpan=rect?Math.max((rect.right-rect.left)/w,(rect.bottom-rect.top)/h):0;
+       const inside=entries.some(e=>isVisible(e.o)&&!e.o.isInstancedMesh&&new T.Box3().setFromObject(e.o).containsPoint(c.position));
+       const turn=camera.position.clone().sub(fit.target).normalize().angleTo(dir)/Math.PI;
+       candidates.push({fit,anchor,az,el,zoom,metrics:{anchorClear:!!anchor,anchorOnscreen:!!q?.on,labelFits:!!layout,contextVisible,routeVisible:0,focusSpan,labelCover:cover,cameraInside:inside,turn}});
+     }
+   }
+   const best=choose(candidates);
+   const valid=best&&best.metrics.anchorClear&&best.metrics.anchorOnscreen&&best.metrics.labelFits&&!best.metrics.cameraInside;
+   const fit=best?.fit||fitView(T,core,view,c.aspect,c.fov);
+   return {fit,box,targets,anchor:valid?best.anchor:null,quality:valid?'candidate-clear':'needs-visual-review',
+     candidates:candidates.map(x=>({az:x.az,el:x.el,zoom:x.zoom,...x.metrics})),selected:best?{az:best.az,el:best.el,zoom:best.zoom,score:best.score}:null};
+ }
+ root.TempaReviewBindings={fitView,visibleCoreBounds,framing,pipeRoutes,tourSteps,targetMeshes,boxOf,project,screenRect,visibleSurface,planTour};
 })(typeof window!=='undefined'?window:globalThis);

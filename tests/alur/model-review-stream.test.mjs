@@ -154,7 +154,7 @@ test('Shinko reconstruction is a baked geometry candidate and never reuses R04 r
  const root='apps/alur-workflow/src/features/publisher/review-runtime/';
  const shell=fs.readFileSync(root+'viewer.html','utf8'),adapter=fs.readFileSync(root+'tempa-reconstruction.js','utf8');
  const loader=fs.readFileSync(root+'load.ts','utf8'),build=fs.readFileSync('scripts/build-tempa.mjs','utf8');
- assert.match(shell,/await window\.TempaReconstruction\.mount\(\{T,stage,sim,scene,renderer,canvas,camera,controls\}\);return;/);
+ assert.match(shell,/await window\.TempaReconstruction\.mount\(\{T,stage,sim,scene,renderer,canvas,camera,controls,tourLabelPlacement,chooseTourCamera\}\);return;/);
  assert.match(adapter,/TempaModel\.decodePack/);assert.match(adapter,/TempaModel\.buildReconstruction/);assert.match(adapter,/partial-estimated-installation/);
  assert.match(loader,/await sha256\(bytes\)!==entry.sha256/);
  assert.match(build,/bake\.py/);assert.match(build,/TEMPA_SHINKO_BAKE_VERIFIED/);
@@ -252,4 +252,27 @@ test('actual Tempa libraries compose safely before expensive bake and browser ch
  assert.match(html,/Content-Security-Policy/);
  assert.match(html,/id="om-tempa-model"/);
  assert.throws(()=>mod.exports.assembleReview('shinko-gj-sim',source,read(root+'viewer.html'),JSON.parse(read(root+'tours.json')),{source:libs+'</script><script>unexpected()',presets:preset.preset}),/Pustaka material Tempa tidak valid/);
+});
+
+
+test('Tempa tutorial binds real target ids and shares camera scoring and flow clock',async()=>{
+ const T=await import('three'),root='apps/alur-workflow/src/features/publisher/review-runtime/';
+ const read=p=>fs.readFileSync(p,'utf8');
+ const binding=new Function('window',read(root+'tempa-review-bindings.js')+';return window.TempaReviewBindings;')({});
+ const shell=read(root+'viewer.html');
+ const choose=new Function(shell.match(/function tourCameraQuality\([\s\S]*?(?=\n  let tourCameraPlan)/)[0]+';return chooseTourCamera;')();
+ const place=new Function(shell.match(/function tourLabelPlacement\([\s\S]*?(?=\n  function tourPins\()/)[0]+';return tourLabelPlacement;')();
+ assert.equal(binding.tourSteps.length,6);
+ for(const s of binding.tourSteps){assert(s.label.split(/\s+/).length<=12);assert(s.label.length<=84);}
+ const target=new T.Mesh(new T.BoxGeometry(.3,.3,.3),new T.MeshBasicMaterial()),ctx=new T.Mesh(new T.BoxGeometry(.3,.3,.3),new T.MeshBasicMaterial());
+ ctx.position.x=.4;target.updateMatrixWorld(true);ctx.updateMatrixWorld(true);
+ const model={meshByName:{motor:[target],guard:[ctx]},pickables:[]},entries=[target,ctx].map(o=>({o,mats:[o.material]}));
+ const camera=new T.PerspectiveCamera(30,1,.005,40);camera.position.set(1,1,-2);camera.lookAt(0,0,0);camera.updateMatrixWorld(true);
+ const plan=binding.planTour(T,model,entries,camera,binding.tourSteps[0],1000,600,{p:[1,.5,-2],t:[0,0,0]},choose,place);
+ assert.equal(plan.candidates.length,16);assert.equal(plan.quality,'candidate-clear');assert(plan.anchor.object===target);
+ const flow=new Function('module','exports',read('.agents/skills/animasi-aliran-mesin/scripts/flow-ribbons.js')+';return module.exports;')({exports:{}},{});
+ const f=flow.create(T,{routes:binding.pipeRoutes()});f.start({fillSeconds:0});f.update(.05);f.pause();
+ const p=f.probe('suction_demo').phase_m,token=f.saveClock();f.resume();f.seekDemoSeconds(20);
+ assert(f.probe('suction_demo').phase_m>p);f.restoreClock(token);assert.equal(f.probe('suction_demo').phase_m,p);assert(!f.running);
+ assert.throws(()=>f.restoreClock(token),/consumed/);f.dispose();
 });

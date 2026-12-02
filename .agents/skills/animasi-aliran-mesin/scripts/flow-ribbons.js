@@ -140,7 +140,7 @@
     const scopeLinks = (opt.scope && opt.scope.links) || {};
     let rpm = opt.ratedRpm, running = false, xray = false, filled = Infinity, fillRate = 0;
     const hiddenFade = {value: 0};
-    const tracked = new Map();
+    const tracked = new Map(), clockSnapshots = new WeakMap();
 
     function material(key, hidden, estimated) {
       const id = key + (hidden ? ":h" : "") + (estimated ? ":e" : "");
@@ -256,6 +256,33 @@
       pause() { running = false; },
       resume() { running = true; },
       get running() { return running; },
+      /** Preserve the exact live clock when a guided demonstration borrows it. */
+      saveClock() {
+        const token = {};
+        clockSnapshots.set(token,{rpm,ratedRpm:opt.ratedRpm,running,xray,filled,fillRate,fade:hiddenFade.value,
+          tracked:[...tracked],uniforms:[...materials.values()].map(m=>[m.userData.phase,m.uniforms.uFill.value])});
+        return token;
+      },
+      restoreClock(token) {
+        const s=clockSnapshots.get(token);
+        if(!s)throw Error("Invalid or consumed flow clock");
+        clockSnapshots.delete(token);
+        ({rpm,running,xray,filled,fillRate}=s);opt.ratedRpm=s.ratedRpm;hiddenFade.value=s.fade;
+        tracked.clear();for(const [k,v] of s.tracked)tracked.set(k,v);
+        let i=0;for(const m of materials.values()){
+          const [phase,fill]=s.uniforms[i++];m.userData.phase=phase;m.uniforms.uPhase.value=phase;m.uniforms.uFill.value=fill;
+        }
+      },
+      /** Absolute demonstration time: already-filled pipes, not a priming calculation. */
+      seekDemoSeconds(seconds) {
+        if(!Number.isFinite(seconds)||seconds<0||seconds>3600)throw Error("Invalid demonstration time");
+        filled=Infinity;fillRate=0;setUniform("uFill",1e9);
+        for(const m of materials.values()){
+          const phase=speedOf(m.userData.key)*seconds;
+          if(phase<m.userData.phase)tracked.clear();
+          m.userData.phase=phase;m.uniforms.uPhase.value=phase;
+        }
+      },
       setRpm(value, rated) { rpm = Math.max(0, value); if (rated) opt.ratedRpm = rated; },
       /** X-ray: lintasan tersembunyi (di dalam coran/housing) memudar masuk; tidak tertutup benda padat. */
       setXray(on) { xray = !!on; },

@@ -100,6 +100,26 @@ def run(browser, width, height, pack, fallback=False):
             assert not stopped["running"] and not stopped["flowVisible"] and stopped["spin"]==0
             f.locator('[data-mode=system]').click(timeout=60000)
             wait_eval(f, "()=>window.__omTempaReconstructionProbe().mode==='rakitan'", timeout=120000)
+            # Same actual iframe: shared transport and geometry-aware tour.
+            saved=f.evaluate("()=>window.__omTempaReconstructionProbe()")
+            f.locator("#tour-launch").click(timeout=60000)
+            wait_eval(f, "()=>window.__omTempaTourProbe()?.candidates.length===16", timeout=120000)
+            f.locator("#tour-play").click(timeout=60000)
+            for i in range(6):
+                f.locator("#tour-progress").evaluate("(e,v)=>{e.value=String(v);e.dispatchEvent(new Event('input',{bubbles:true}));}", i*6+2)
+                wait_eval(f, "(i)=>window.__omTempaTourProbe()?.index===i", arg=i, timeout=120000)
+                info=f.evaluate("()=>window.__omTempaTourProbe()")
+                assert len(info["candidates"])==16 and info["qa"]=="UNVERIFIED",info
+                if info["label"]:
+                    label=info["label"]
+                    assert label["leaderLength"]>=49 and label["copy"] and len(label["copy"])<=84, label
+                page.locator("#model").screenshot(path=str(OUT/f"{name}-tour-{i+1}.png"), timeout=120000, animations="disabled")
+                (OUT/f"{name}-tour-{i+1}.json").write_text(json.dumps(info,indent=2))
+            f.locator("#tour-close").click(timeout=60000)
+            assert f.evaluate("()=>window.__omTempaTourProbe()===null")
+            restored=f.evaluate("()=>window.__omTempaReconstructionProbe()")
+            assert restored["mode"]==saved["mode"] and restored["spin"]==saved["spin"] and restored["running"]==saved["running"]
+            assert restored["flowProbe"]["phase_m"]==saved["flowProbe"]["phase_m"]
         # Capture actual iframe output, not a generated illustration.
         page.locator("#model").screenshot(path=str(OUT/f"{name}.png"), timeout=120000, animations="disabled")
         assert not errors, errors

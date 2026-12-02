@@ -48,6 +48,38 @@ sebagai izin menerbitkan seluruh aset order baru.
 
 Saat dokumen ini dibuat, paket dan penataan tersedia di branch `feat/yanmar-r06-paket-terpisah` melalui PR #42; target produksi adalah `cloudflare-store`. Periksa status merge terbaru, lalu gunakan commit yang memuat berkas ini. Branch `main` masih merupakan pratinjau historis. Jangan bergantung pada ingatan percakapan sebelumnya.
 
+### Prompt siap tempel: Tempa (mesin baru atau revisi realisme)
+
+Skill [`tempa`](../.agents/skills/tempa/SKILL.md) menyimpan metode, alat dan peran untuk model mesin yang tampak
+nyata. Tempel salah satu prompt ini ke AI lain (GPT/Codex, Gemini, Claude, dll.) dan isi bagian dalam kurung.
+
+```text
+Repo: https://github.com/ryzgaming/PelautJagoMesin, base cloudflare-store, branch tugas baru.
+Baca AGENTS.md, agensi/ADOPSI-AI.md dan .agents/skills/tempa/SKILL.md (bagian A) beserta referensinya.
+Tugas: MESIN BARU [MEREK DAN TIPE] dengan Tempa.
+- Buat kerangka: python3 .agents/skills/tempa/scripts/tempa.py baru [id] --judul "[judul]" --paket [paket-baru]
+  (atau --dari [mesin mirip] untuk varian; semua klaim katalog warisan wajib diperiksa ulang).
+- Jalankan peran nyata: referensi_visual, pemodel_eksterior + spesialis rakitan, spesialis_material_realisme,
+  qa_visual_viewer independen. Isi bukti (katalog vs estimasi) di [id].py, teks komponen di [id].js.
+- tempa.py buat [id] --glb, lalu tempa.py cek [id] (+ --hp, --glb). QA menilai enam sudut terhadap foto.
+- Jangan mengubah website/dist/runtime produksi tanpa izin pemilik; jangan menerbitkan ke katalog.
+Serahkan PR, laporan.json, qa.json, daftar estimasi dan temuan terbuka.
+```
+
+```text
+Repo: https://github.com/ryzgaming/PelautJagoMesin, base cloudflare-store, branch tugas baru.
+Baca AGENTS.md, agensi/ADOPSI-AI.md dan .agents/skills/tempa/SKILL.md (bagian B) beserta referensinya.
+Tugas: REVISI [mesin/paket sumber], brief: [apa yang harus berubah].
+- Paket lama adalah arsip beku: kerjakan di paket revisi baru produksi/[paket]-rNN.
+- Bila mesin dibuat dengan Tempa: ubah definisinya, tempa.py buat [id] (versi lama otomatis tersimpan,
+  --hanya [bagian] untuk satu bagian), lalu tempa.py banding [id].
+- Bila model berupa GLB yang sudah ada: git lfs pull GLB sumber, tempa.py impor [path.glb] --id [id]
+  --paket [paket]-rNN, tempa.py buat [id], tempa.py banding [id] (GLB asli | hasil Tempa). Bentuk tidak diubah.
+- QA independen (qa_visual_viewer) menilai banding.png dan enam sudut; pembuat tidak meluluskan sendiri.
+- Jangan mengubah website/dist/runtime produksi tanpa izin pemilik; jangan menerbitkan ke katalog.
+Serahkan PR, laporan.json, banding.json, qa.json dan temuan terbuka.
+```
+
 ## 2. Pulihkan konteks dan buktikan kemampuan
 
 Baca dalam urutan berikut, lalu buka modul yang relevan—jangan berhenti pada daftar tautan:

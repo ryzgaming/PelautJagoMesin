@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Tempa · lab model mesin</title>
+<!--
+  TEMPA LAB — alat kerja/QA untuk menilai realisme model hasil bake (bukan runtime produksi, bukan website).
+  Jalankan lewat server lokal (fetch tidak jalan di file://):  python3 tempa.py lihat <mesin>
+  Parameter URL:
+    ?mesin=<id>          definisi mesin/<id>.js + paket out/<id>.json (bawaan shinko_gj_80_25)
+    ?def=/path/<id>.js   definisi mesin di luar skill (mis. produksi/<mesin>/agensi/produksi/tempa/), path same-origin
+    ?impor=/path/<id>.impor.json   REVISI model yang sudah ada (GLB) hasil `tempa.py impor` + `tempa.py buat`
+    ?versi=<label>       revisi: muat versi lama dari out/riwayat/<label>/ (pembanding sebelum/sesudah)
+    ?asli                revisi GLB: tampilkan GLB sumber dengan material aslinya (pembanding)
+    ?kualitas=tinggi|hemat
+    ?three=<url three.min.js>   ganti pustaka UMD (bawaan: three r128 milik repo, cadangan CDN r128)
+    ?three=esm@0.170.0   uji dengan three versi baru (ES module dari CDN)
+    ?bersih              sembunyikan UI (untuk render QA enam sudut)
+    ?sumber=glb          muat out/<id>.glb lewat GLTFLoader r128 (CDN, atau ?gltf=<url>) untuk cek GLB produksi
+    #rakitan | #urai | #potongan | #animasi
+  window.__tempa (siap, mode, pilih, view, info) dan window.__fps tersedia untuk QA otomatis.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<script>
+  (function () {
+    var t = new URLSearchParams(location.search).get('three') || '';
+    var m = /^esm@([0-9.]+)$/.exec(t);
+    if (m) {
+      var base = 'https://cdn.jsdelivr.net/npm/three@' + m[1];
+      document.write('<script type="importmap">' + JSON.stringify({ imports: { three: base + '/build/three.module.js', 'three/addons/': base + '/examples/jsm/' } }) + '<\/script>');
+      window.__tempaESM = m[1];
+    }
+  })();
+</script>
+<style>
+:root{--stage:#15191c;--ink:#e7ecea;--muted:#9ba7a9;--line:rgba(255,255,255,.14);--panel:rgba(18,23,26,.86);--paint:#9cb0a6;--accent:#f2c230}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--stage);color:var(--ink);font:15px/1.5 "Barlow",system-ui,sans-serif;overflow:hidden}
+.viewer{position:fixed;inset:0;touch-action:none;overflow:hidden}
+.viewer canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none}
+.load{position:absolute;inset:0;display:grid;place-content:center;gap:6px;padding:24px;text-align:center;font:600 20px "Barlow Condensed","Arial Narrow",sans-serif;color:#cfd8d4;background:var(--stage);z-index:5}
+.load span{font:500 15px "Barlow",sans-serif;color:#97a5a0}
+.load.err{color:#ffb4a8;font:500 16px/1.5 "Barlow",sans-serif;max-width:720px;margin:auto}
+.head{position:absolute;left:14px;top:12px;max-width:min(520px,calc(100vw - 230px));pointer-events:none;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.head h1{margin:0;font:700 clamp(22px,3vw,30px)/1.05 "Barlow Condensed","Arial Narrow",sans-serif}
+.head p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.tools{position:absolute;top:12px;right:12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 24px)}
+button{font:600 15px "Barlow",sans-serif;min-height:44px;border-radius:10px;cursor:pointer;color:var(--ink);background:rgba(20,25,28,.72);border:1px solid var(--line);padding:0 14px;backdrop-filter:blur(6px)}
+button:hover{border-color:rgba(255,255,255,.4)}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.labels{position:absolute;inset:0;pointer-events:none}
+.tag{position:absolute;left:0;top:0;pointer-events:auto;font:600 14px "Barlow",sans-serif;color:#13181a;background:#e9eeec;border:0;border-radius:999px;padding:6px 11px;min-height:32px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.tag::after{content:"";position:absolute;left:50%;bottom:-4px;width:9px;height:9px;background:inherit;transform:translateX(-50%) rotate(45deg)}
+.tag.below::after{bottom:auto;top:-4px}
+.dock{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:min(760px,calc(100vw - 24px));display:grid;gap:6px}
+.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:6px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.modes button{background:#20272a;border-color:#33403f;padding:0 8px}
+.modes button[aria-pressed=true]{background:var(--accent);color:#16130a;border-color:var(--accent)}
+.note{margin:0;padding:0 6px;color:#c8d2ce;font-size:14px;text-align:center;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.card{position:absolute;left:12px;bottom:118px;width:min(380px,calc(100vw - 24px));background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;backdrop-filter:blur(8px)}
+.card h2{margin:0;font:700 22px/1.1 "Barlow Condensed","Arial Narrow",sans-serif}
+.cardhead{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.card p{margin:8px 0 10px}
+.card .x{min-height:36px;padding:0 10px;font-size:14px}
+dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:14px}
+dt{color:var(--muted)}dd{margin:0}
+.badge{display:inline-block;margin-top:6px;font:600 13px "Barlow",sans-serif;border-radius:999px;padding:2px 10px}
+.badge.k{background:var(--paint);color:#122019}
+.badge.e{border:1.5px solid var(--accent)}
+.parts{position:absolute;top:66px;right:12px;width:min(300px,calc(100vw - 24px));max-height:calc(100vh - 220px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px}
+.parts button{display:block;width:100%;text-align:left;margin:2px 0;min-height:40px;background:transparent;border-color:transparent;font-weight:500}
+.parts button:hover,.parts button[aria-current=true]{background:#20272a;border-color:#33403f}
+.bersih .head,.bersih .tools,.bersih .dock,.bersih .card,.bersih .parts,.bersih .labels{display:none!important}
+@media (max-width:600px){
+  .head{max-width:calc(100vw - 24px);top:64px}
+  .modes button{font-size:14px}
+  .tools button{font-size:14px;padding:0 10px}
+  .card{bottom:132px}
+  .tag{font-size:13px;padding:4px 9px;min-height:28px}
+}
+</style>
+</head>
+<body>
+<div id="viewer" class="viewer">
+  <canvas id="c" aria-label="Model 3D interaktif" tabindex="0"></canvas>
+  <div id="labels" class="labels" hidden></div>
+  <header class="head"><h1 id="judul">Tempa</h1><p id="catatan"></p></header>
+  <div class="tools">
+    <button id="pbtn" type="button" aria-expanded="false" aria-controls="plist">Komponen</button>
+    <button id="reset" type="button">Atur ulang kamera</button>
+    <button id="qbtn" type="button">Kualitas</button>
+  </div>
+  <nav id="plist" class="parts" hidden aria-label="Daftar komponen"></nav>
+  <article id="info" class="card" hidden aria-live="polite">
+    <div class="cardhead"><h2 id="iName"></h2><button id="iClose" class="x" type="button" aria-label="Tutup penjelasan">Tutup</button></div>
+    <span id="iBadge" class="badge"></span>
+    <p id="iFunc"></p>
+    <dl><dt>Material</dt><dd id="iMat"></dd><dt>Sumber data</dt><dd id="iEv"></dd></dl>
+  </article>
+  <div class="dock">
+    <p id="modeNote" class="note"></p>
+    <div class="modes" role="group" aria-label="Mode tampilan">
+      <button type="button" data-mode="rakitan" aria-pressed="true">Rakitan</button>
+      <button type="button" data-mode="urai" aria-pressed="false">Urai</button>
+      <button type="button" data-mode="potongan" aria-pressed="false">Potongan</button>
+      <button type="button" data-mode="animasi" aria-pressed="false">Animasi</button>
+    </div>
+  </div>
+  <div id="load" class="load">Memuat model 3D<span id="pct">0%</span></div>
+</div>
+<script>
+(function () {
+  'use strict';
+  var q = new URLSearchParams(location.search);
+  var id = (q.get('mesin') || 'shinko_gj_80_25').replace(/[^a-zA-Z0-9_-]/g, '');
+  if (q.has('bersih')) document.body.classList.add('bersih');
+  var box = document.getElementById('load');
+  function fail(msg) { box.hidden = false; box.className = 'load err'; box.textContent = msg; window.__tempa = { siap: false, galat: msg }; }
+  window.addEventListener('error', function (e) { if (!(window.__tempa && window.__tempa.siap)) fail('Galat: ' + (e.message || e.type)); });
+  function load(src) {
+    return new Promise(function (ok, no) {
+      var s = document.createElement('script'); s.src = src; s.async = false;
+      s.onload = ok; s.onerror = function () { no(new Error(src)); };
+      document.head.appendChild(s);
+    });
+  }
+  async function firstOf(list) {
+    for (var i = 0; i < list.length; i++) { try { await load(list[i]); return list[i]; } catch (e) { console.warn('Tempa: gagal memuat', list[i]); } }
+    throw new Error('tidak bisa memuat ' + list.join(' / '));
+  }
+  var R128 = 'https://cdn.jsdelivr.net/npm/three@0.128.0/';
+  (async function () {
+    try {
+      if (window.__tempaESM) {
+        var T = await import('three');
+        var OC = await import('three/addons/controls/OrbitControls.js');
+        var GL = (q.get('sumber') === 'glb' || q.get('impor')) ? await import('three/addons/loaders/GLTFLoader.js') : {};
+        window.THREE = Object.assign({}, T, { OrbitControls: OC.OrbitControls, GLTFLoader: GL.GLTFLoader });
+      } else {
+        var custom = q.get('three');
+        await firstOf(custom ? [custom] : ['../../../../dist/assets/three.min.js', R128 + 'build/three.min.js']);
+        await firstOf(['../../../../dist/assets/OrbitControls.js', R128 + 'examples/js/controls/OrbitControls.js']);
+        if (q.get('sumber') === 'glb' || q.get('impor')) {
+          await firstOf(q.get('gltf') ? [q.get('gltf')] : ['vendor/GLTFLoader-r128.js', R128 + 'examples/js/loaders/GLTFLoader.js']);
+        }
+      }
+      if (!window.THREE || !THREE.OrbitControls) throw new Error('three.js atau OrbitControls tidak tersedia');
+      await load('tempa-material.js');
+      await load('tempa-lab.js');
+      var def, imporPath = q.get('impor'), defPath = q.get('def');
+      if (imporPath) {
+        if (!/^\/(?!\/)[^:]*\.impor\.json$/.test(imporPath)) throw new Error('?impor harus path .impor.json di server ini');
+        var r = await fetch(imporPath);
+        if (!r.ok) throw new Error('definisi ' + imporPath + ' tidak ditemukan');
+        def = TempaLab.defImpor(await r.json(), new URL(imporPath, location.href).href);
+      } else {
+        if (defPath && !/^\/(?!\/)[^:]*\.js$/.test(defPath)) throw new Error('?def harus path .js di server ini, mis. /produksi/x/agensi/produksi/tempa/x.js');
+        var src = defPath || 'mesin/' + id + '.js';
+        try { await load(src); } catch (e) { throw new Error('definisi lab ' + src + ' belum ada'); }
+        def = defPath ? TempaLab.terakhir : TempaLab.mesin[id];
+        if (!def) throw new Error(src + ' tidak memanggil TempaLab.daftar()');
+      }
+      if (q.get('versi')) def.catatan = 'Versi lama: ' + q.get('versi') + ' · ' + (def.catatan || '');
+      if (q.has('asli')) def.catatan = 'SEBELUM: GLB sumber dengan material asli · ' + (def.catatan || '');
+      document.title = def.judul + ' · Tempa';
+      await TempaLab.start(def);
+    } catch (e) {
+      console.error(e);
+      if (!(window.__tempa && window.__tempa.siap)) fail(box.textContent && box.className === 'load err' ? box.textContent : 'Lab tidak bisa dibuka: ' + e.message);
+    }
+  })();
+})();
+</script>
+</body>
+</html>

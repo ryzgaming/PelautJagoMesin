@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Tempa · panel</title>
+<!-- Panel lokal Tempa. Dibuka oleh `python3 tempa.py` (atau Tempa.bat); butuh token di #t=… dari server lokal. -->
+<style>
+:root{--bg:#0f1214;--panel:#161a1d;--panel2:#1c2125;--line:#2a3136;--ink:#e8eceb;--muted:#9aa5a8;--lime:#c5ef3a;--warn:#f2c230;--bad:#ff8f80;--ok:#a6e36f}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--lime)}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px clamp(14px,3vw,28px);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:var(--lime);color:#14180a;font:800 22px/1 system-ui,sans-serif}
+h1{margin:0;font-size:22px;letter-spacing:.2px}
+h2{margin:0 0 10px;font-size:16px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.6px}
+h3{margin:0;font-size:18px}
+header p{margin:0;color:var(--muted);font-size:14px}
+.status{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:13px;color:var(--muted);white-space:nowrap}
+.pill.ok{color:var(--ok);border-color:#35502a}.pill.run{color:var(--warn);border-color:#5a4a1a}.pill.bad{color:var(--bad);border-color:#5a2a25}
+.pill.ok::before,.pill.run::before,.pill.bad::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.pill.run::before{animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+button,.btn{font:600 14px/1 system-ui,sans-serif;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+button:hover:not(:disabled),.btn:hover{border-color:#4a565d}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--lime);border-color:var(--lime);color:#14180a}
+button:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(14px,2.4vw,24px);padding:clamp(14px,3vw,28px);align-items:start}
+.banner{border:1px solid #5a4a1a;background:#221d0e;border-radius:14px;padding:14px 16px;margin-bottom:16px}
+.banner p{margin:0 0 10px}
+.cards{display:grid;gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.cardtop{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+code{font:13px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted)}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:12px 0 14px;font-size:14px}
+dt{color:var(--muted)}dd{margin:0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chk{display:inline-flex;gap:6px;align-items:center;color:var(--muted);font-size:14px;margin-right:4px}
+.chk input{width:18px;height:18px;accent-color:var(--lime)}
+aside{position:sticky;top:16px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.acthead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.acthead h2{margin:0}
+pre{margin:0;background:#0b0e10;border:1px solid var(--line);border-radius:12px;padding:12px;height:min(60vh,520px);overflow:auto;font:12.5px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:#c9d3d0;white-space:pre-wrap;word-break:break-word}
+.help{margin-top:16px;color:var(--muted)}
+.help summary{cursor:pointer;color:var(--ink);font-weight:600}
+.help ol{padding-left:1.2em}.help li{margin:4px 0}
+footer{padding:0 clamp(14px,3vw,28px) 24px;color:var(--muted);font-size:13px}
+.off{position:fixed;inset:0;background:rgba(10,12,14,.88);display:grid;place-content:center;text-align:center;padding:24px;z-index:9}
+.off p{max-width:520px}
+.aksi{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:18px 20px;width:min(520px,calc(100vw - 24px))}
+dialog::backdrop{background:rgba(5,7,8,.7)}
+dialog h2{color:var(--ink);text-transform:none;letter-spacing:0;font-size:19px}
+.f{display:grid;gap:4px;margin:10px 0}
+.f span{color:var(--muted);font-size:13px}
+.f input,.f select{font:inherit;color:var(--ink);background:#0b0e10;border:1px solid var(--line);border-radius:10px;min-height:40px;padding:0 10px}
+.f small{color:var(--muted)}
+.galat{color:var(--bad);min-height:1.4em;margin:6px 0 0}
+.jenis{font:600 12px system-ui,sans-serif;color:#14180a;background:var(--lime);border-radius:6px;padding:1px 7px;margin-left:6px}
+.jenis.impor{background:#8fd0ff;color:#071823}
+@media (max-width:860px){main{grid-template-columns:minmax(0,1fr)}aside{position:static}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo" aria-hidden="true">T</span><div><h1>Tempa</h1><p>Penempa model mesin kapal realistis · Orang Mesin</p></div></div>
+  <div class="status"><span id="srv" class="pill">Menghubungkan…</span><button id="off" type="button">Matikan Tempa</button></div>
+</header>
+<main>
+  <section>
+    <div id="libs" class="banner" hidden></div>
+    <div class="aksi">
+      <button id="bBaru" class="primary" type="button">+ Mesin baru</button>
+      <button id="bImpor" type="button">Revisi model yang sudah ada (GLB)</button>
+    </div>
+    <h2>Mesin</h2>
+    <div id="list" class="cards"><p class="pill">Memuat daftar mesin…</p></div>
+    <details class="help">
+      <summary>Cara kerja: mesin baru dan revisi</summary>
+      <ol>
+        <li><b>Mesin baru:</b> tekan <b>+ Mesin baru</b>, pilih templat dasar atau turunan mesin yang mirip. Isi bukti dan bentuk di berkas <code>.py</code>, teks komponen di <code>.js</code>, lalu <b>Tempa</b>, <b>Lihat 3D</b>, <b>Cek QA</b>.</li>
+        <li><b>Revisi mesin Tempa:</b> ubah definisinya, tekan <b>Tempa ulang</b> (versi lama otomatis tersimpan), lalu <b>Banding</b> untuk melihat sebelum | sesudah dari kamera yang sama.</li>
+        <li><b>Revisi model yang sudah ada (GLB):</b> tekan <b>Revisi model yang sudah ada</b>, isi path GLB. Bentuk tidak diubah; Tempa menambah bayangan celah, kotoran dan material. <b>Banding</b> membandingkan dengan GLB asli.</li>
+        <li>Mesin produksi disimpan di paket revisi baru <code>produksi/&lt;paket&gt;</code>; paket lama adalah arsip beku.</li>
+      </ol>
+      <p>Aturan lengkap (agen, gerbang QA, estimasi) ada di <a id="skillLink" href="#" target="_blank" rel="noopener">SKILL.md</a>.</p>
+    </details>
+  </section>
+  <aside aria-label="Aktivitas">
+    <div class="acthead"><h2>Aktivitas</h2><span id="job" class="pill">Diam</span></div>
+    <pre id="log" aria-live="polite">Belum ada proses. Tekan Tempa pada salah satu mesin.</pre>
+  </aside>
+</main>
+<footer>Proses berjalan di latar belakang. Server berhenti sendiri sekitar 2 menit setelah panel ditutup. Hasil ada di folder <code>scripts/out/</code> (tidak ikut Git).</footer>
+<dialog id="dBaru" aria-labelledby="dBaruJ"><form method="dialog" id="fBaru">
+  <h2 id="dBaruJ">Mesin baru</h2>
+  <label class="f"><span>ID mesin</span><input name="id" required pattern="[a-z][a-z0-9_]{2,47}" placeholder="mis. tanabe_h74_r02"><small>huruf kecil, angka, garis bawah</small></label>
+  <label class="f"><span>Judul</span><input name="judul" placeholder="mis. Kompresor udara Tanabe H-74"></label>
+  <label class="f"><span>Mulai dari</span><select name="dari"></select></label>
+  <label class="f"><span>Simpan di</span><select name="paket"></select></label>
+  <label class="f" hidden><span>Nama paket baru</span><input name="paketBaru" placeholder="mis. tanabe-h74-r02"><small>membuat produksi/&lt;paket&gt;/agensi/produksi/tempa/</small></label>
+  <p class="galat" aria-live="polite"></p>
+  <div class="actions"><button value="batal" type="button" data-tutup>Batal</button><button class="primary" type="submit">Buat</button></div>
+</form></dialog>
+<dialog id="dImpor" aria-labelledby="dImporJ"><form method="dialog" id="fImpor">
+  <h2 id="dImporJ">Revisi model yang sudah ada</h2>
+  <label class="f"><span>Path GLB sumber</span><input name="glb" required placeholder="produksi/yanmar-6aym-wet-r06/model/assets/exterior.glb"><small>relatif ke akar repo atau path lengkap; GLB dari Git LFS harus sudah diunduh</small></label>
+  <label class="f"><span>ID revisi</span><input name="id" required pattern="[a-z][a-z0-9_]{2,47}" placeholder="mis. yanmar_6aym_wet_r07"></label>
+  <label class="f"><span>Judul</span><input name="judul" placeholder="mis. Yanmar 6AYM-WET R07 (realisme Tempa)"></label>
+  <label class="f"><span>Simpan di</span><select name="paket"></select></label>
+  <label class="f" hidden><span>Nama paket revisi baru</span><input name="paketBaru" placeholder="mis. yanmar-6aym-wet-r07"></label>
+  <p class="galat" aria-live="polite"></p>
+  <div class="actions"><button value="batal" type="button" data-tutup>Batal</button><button class="primary" type="submit">Daftarkan dan tempa</button></div>
+</form></dialog>
+<div id="offline" class="off" hidden><h2>Tempa sudah berhenti</h2><p>Jalankan lagi lewat Tempa.bat (Windows) atau <code>python3 tempa.py</code>, lalu buka tautan barunya.</p></div>
+<script>
+(function () {
+  'use strict';
+  const $ = (s) => document.querySelector(s);
+  const TOKEN = new URLSearchParams(location.hash.slice(1)).get('t') || '';
+  let state = { mesin: [], paket: [], job: null, siap: null }, lastEnd = null, timer = null, dead = false;
+
+  async function api(nama, body) {
+    const r = await fetch('/api/tempa/' + nama, {
+      method: body ? 'POST' : 'GET',
+      headers: { 'X-Tempa-Token': TOKEN, 'Content-Type': 'application/json' },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.galat || 'HTTP ' + r.status);
+    return d;
+  }
+  const mb = (n) => (n / 1e6).toLocaleString('id-ID', { maximumFractionDigits: 1 }) + ' MB';
+  const when = (s) => new Date(s * 1000).toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  const el = (tag, attrs, ...kids) => {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) { if (k === 'class') e.className = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (v !== false && v != null) e.setAttribute(k, v === true ? '' : v); }
+    for (const k of kids) if (k != null) e.append(k);
+    return e;
+  };
+  function busy() { return !!(state.job && state.job.jalan); }
+
+  function renderList() {
+    const box = $('#list');
+    box.replaceChildren();
+    if (!state.mesin.length) { box.append(el('p', null, 'Belum ada mesin di folder mesin/.')); return; }
+    for (const m of state.mesin) {
+      const b = m.berkas || {};
+      const siap = !!(b.penuh || b.lite);
+      const fileRow = (label, f, extra) => [el('dt', null, label), el('dd', null, f ? mb(f.byte) + ' · ' + when(f.waktu) : '—', extra || null)];
+      const glbLink = b.glb ? el('span', null, ' · ', el('a', { href: b.glb.url, download: m.id + '.glb' }, 'Unduh')) : null;
+      const qaLink = b.qa ? el('span', null, ' · ', el('a', { href: b.qa.url, target: '_blank', rel: 'noopener' }, 'Buka lembar')) : null;
+      const qaHpLink = b.qa_hp ? el('span', null, ' · ', el('a', { href: b.qa_hp.url, target: '_blank', rel: 'noopener' }, 'lembar HP')) : null;
+      const glb = el('input', { type: 'checkbox', checked: true, 'aria-label': 'Sertakan GLB' });
+      const impor = m.jenis === 'impor';
+      const dis = busy() || !(state.siap && state.siap.bake_siap);
+      const siapLihat = impor ? !!b.glb : siap;
+      const qaOk = !busy() && siapLihat && m.lab && !!(state.siap && state.siap.qa_siap);
+      const bisaBanding = qaOk && (impor ? m.sumber_ada : (m.riwayat || []).length > 0);
+      const bLink = b.banding ? el('span', null, ' · ', el('a', { href: b.banding.url, target: '_blank', rel: 'noopener' }, 'lembar banding')) : null;
+      const rv = (m.riwayat || []).length;
+      const card = el('article', { class: 'card' },
+        el('div', { class: 'cardtop' },
+          el('div', null, el('h3', null, m.judul, el('span', { class: 'jenis' + (impor ? ' impor' : '') }, impor ? 'revisi GLB' : 'SDF')), el('code', null, m.modul + ' · ' + m.asal)),
+          el('span', { class: 'pill ' + (siapLihat ? 'ok' : '') }, siapLihat ? 'Siap dilihat' : 'Belum ditempa')),
+        el('dl', null,
+          ...(impor ? fileRow('GLB hasil', b.glb, glbLink) : [...fileRow('Paket desktop', b.penuh), ...fileRow('Paket HP', b.lite), ...fileRow('GLB', b.glb, glbLink)]),
+          el('dt', null, 'Riwayat'), el('dd', null, rv ? rv + ' versi lama tersimpan' : 'belum ada versi lama', bLink),
+          el('dt', null, 'QA'), el('dd', null, b.qa ? when(b.qa.waktu) : '—', qaLink, qaHpLink)),
+        el('div', { class: 'actions' },
+          el('button', { class: 'primary', type: 'button', disabled: dis || (impor && !m.sumber_ada), title: impor ? 'Tambah bayangan celah, kotoran dan material Tempa ke GLB (bentuk tidak diubah)' : 'Bake mesh, bayangan celah dan zona material',
+            onclick: () => jalankan('buat', { mesin: m.modul, glb: !impor && glb.checked }) }, siapLihat ? 'Tempa ulang' : 'Tempa'),
+          impor ? null : el('label', { class: 'chk' }, glb, '+ GLB'),
+          el(siapLihat && m.lab ? 'a' : 'button', siapLihat && m.lab ? { class: 'btn', href: m.lab_url, target: '_blank', rel: 'noopener' } : { type: 'button', disabled: true, title: m.lab ? 'Tempa dulu' : 'Belum ada ' + m.modul + '.js' }, 'Lihat 3D'),
+          el('button', { type: 'button', disabled: !qaOk, title: 'Render 6 sudut + urai + potongan', onclick: () => jalankan('cek', { mesin: m.modul }) }, 'Cek QA'),
+          el('button', { type: 'button', disabled: !qaOk, onclick: () => jalankan('cek', { mesin: m.modul, hp: true }) }, 'QA HP'),
+          el('button', { type: 'button', disabled: !bisaBanding, title: impor ? 'GLB asli | hasil Tempa dari kamera yang sama' : 'Versi lama | versi terbaru dari kamera yang sama', onclick: () => jalankan('banding', { mesin: m.modul }) }, 'Banding'),
+          el('button', { type: 'button', title: 'Buka folder hasil mesin ini', onclick: () => api('folder', { mesin: m.modul }).catch(show) }, 'Folder')));
+      box.append(card);
+    }
+  }
+
+  function renderLibs() {
+    const s = state.siap, box = $('#libs');
+    if (!s) return;
+    const kurang = (keys) => keys.filter((k) => !s.pustaka[k]);
+    const bk = kurang(['numpy', 'skimage', 'pyfqmr']), qk = kurang(['playwright', 'PIL']);
+    box.replaceChildren();
+    if (!bk.length && !qk.length) { box.hidden = true; return; }
+    box.hidden = false;
+    if (bk.length) box.append(el('p', null, el('b', null, 'Pustaka untuk menempa belum lengkap: '), bk.join(', ') + '. Pasang sekali saja (butuh internet).'),
+      el('div', { class: 'actions' }, el('button', { class: 'primary', type: 'button', disabled: busy(), onclick: () => jalankan('pasang', {}) }, 'Pasang pustaka')));
+    if (qk.length) box.append(el('p', { style: bk.length ? 'margin-top:12px' : '' }, 'Alat Cek QA (opsional) belum ada: ' + qk.join(', ') + '.'),
+      el('div', { class: 'actions' }, el('button', { type: 'button', disabled: busy(), onclick: () => jalankan('pasang', { qa: true }) }, 'Pasang alat QA')));
+  }
+
+  function renderJob() {
+    const j = state.job, pill = $('#job'), log = $('#log');
+    if (!j || !j.mulai) { pill.className = 'pill'; pill.textContent = 'Diam'; return; }
+    const nama = { buat: 'Menempa', cek: 'Cek QA', banding: 'Banding', pasang: 'Memasang pustaka' }[j.jenis] || j.jenis;
+    const dur = Math.round(((j.selesai || Date.now() / 1000) - j.mulai));
+    if (j.jalan) { pill.className = 'pill run'; pill.textContent = nama + (j.mesin ? ' ' + j.mesin : '') + ' · ' + dur + ' dtk'; }
+    else if (j.kode === 0) { pill.className = 'pill ok'; pill.textContent = 'Selesai · ' + dur + ' dtk'; }
+    else { pill.className = 'pill bad'; pill.textContent = 'Gagal'; }
+    const atBottom = log.scrollTop + log.clientHeight >= log.scrollHeight - 30;
+    log.textContent = j.log.join('\n') || '…';
+    if (atBottom) log.scrollTop = log.scrollHeight;
+  }
+
+  function show(e) { $('#log').textContent += '\n' + (e && e.message ? e.message : e); }
+
+  async function jalankan(nama, body) {
+    try { await api(nama, body); state.job = { jalan: true, mulai: Date.now() / 1000, jenis: nama, log: ['Memulai…'] }; renderJob(); renderList(); renderLibs(); poll(300); }
+    catch (e) { show(e); }
+  }
+
+  async function refresh() {
+    const [m, s] = await Promise.all([api('mesin'), api('siap')]);
+    state.mesin = m.mesin; state.paket = m.paket || []; state.siap = s;
+    $('#skillLink').href = m.repo ? '/.agents/skills/tempa/SKILL.md' : '../SKILL.md';
+    renderLibs(); renderList();
+  }
+
+  async function poll(delay) {
+    clearTimeout(timer);
+    timer = setTimeout(async () => {
+      if (dead) return;
+      try {
+        const j = await api('status');
+        const wasBusy = busy();
+        state.job = j; renderJob();
+        if (j.selesai && j.selesai !== lastEnd) { lastEnd = j.selesai; await refresh(); }
+        else if (wasBusy !== busy()) { renderList(); renderLibs(); }
+        poll(j.jalan ? 700 : 4000);
+      } catch (e) { offline(); }
+    }, delay);
+  }
+
+  function offline() {
+    dead = true;
+    $('#srv').className = 'pill bad'; $('#srv').textContent = 'Server berhenti';
+    $('#offline').hidden = false;
+  }
+
+  function isiPaket(sel) {
+    sel.replaceChildren(el('option', { value: '' }, 'Lokal (latihan, tidak ikut Git)'));
+    for (const p of state.paket) if (p.tempa) sel.append(el('option', { value: p.nama }, 'produksi/' + p.nama));
+    sel.append(el('option', { value: '__baru' }, 'Paket produksi/revisi baru…'));
+    const baru = sel.form.querySelector('[name=paketBaru]').closest('label');
+    sel.onchange = () => { baru.hidden = sel.value !== '__baru'; };
+    baru.hidden = true;
+  }
+  function bukaDialog(d) { d.querySelector('.galat').textContent = ''; d.showModal(); }
+  document.querySelectorAll('[data-tutup]').forEach((b) => b.addEventListener('click', () => b.closest('dialog').close()));
+  $('#bBaru').addEventListener('click', () => {
+    const f = $('#fBaru'), dari = f.elements.dari;
+    dari.replaceChildren(el('option', { value: '' }, 'Templat dasar (rumah cor bersirip + bed)'));
+    for (const m of state.mesin) dari.append(el('option', { value: m.modul }, 'Turunan dari ' + m.judul));
+    isiPaket(f.elements.paket);
+    bukaDialog($('#dBaru'));
+  });
+  $('#bImpor').addEventListener('click', () => { isiPaket($('#fImpor').elements.paket); bukaDialog($('#dImpor')); });
+  async function kirim(form, nama, ambil, lanjut) {
+    const d = form.closest('dialog'), e = form.elements;
+    const paket = e.paket.value === '__baru' ? e.paketBaru.value.trim() : e.paket.value;
+    try {
+      const r = await api(nama, Object.assign(ambil(e), { paket }));
+      d.close();
+      $('#log').textContent = 'Dibuat:\n' + r.berkas.join('\n');
+      await refresh();
+      if (lanjut) lanjut(e);
+    } catch (err) { d.querySelector('.galat').textContent = err.message; }
+  }
+  $('#fBaru').addEventListener('submit', (ev) => { ev.preventDefault(); kirim(ev.target, 'baru', (e) => ({ id: e.id.value.trim(), judul: e.judul.value.trim(), dari: e.dari.value })); });
+  $('#fImpor').addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    kirim(ev.target, 'impor', (e) => ({ glb: e.glb.value.trim(), id: e.id.value.trim(), judul: e.judul.value.trim() }),
+      (e) => jalankan('buat', { mesin: e.id.value.trim() }));
+  });
+
+  $('#off').addEventListener('click', async () => {
+    if (busy() && !confirm('Masih ada proses berjalan. Tetap matikan Tempa?')) return;
+    try { await api('matikan', {}); } catch (e) { /* sudah mati */ }
+    offline();
+  });
+
+  (async function start() {
+    if (!TOKEN) { $('#list').replaceChildren(el('p', null, 'Buka panel dari tautan yang dicetak Tempa (berisi #t=…).')); offline(); return; }
+    try {
+      await refresh();
+      $('#srv').className = 'pill ok'; $('#srv').textContent = 'Server lokal aktif';
+      const j = await api('status'); state.job = j; lastEnd = j.selesai; renderJob();
+      poll(j.jalan ? 500 : 4000);
+      setInterval(() => { if (!dead) api('denyut', {}).catch(offline); }, 15000);
+      api('denyut', {}).catch(() => {});
+    } catch (e) { $('#list').replaceChildren(el('p', null, 'Gagal terhubung: ' + e.message)); offline(); }
+  })();
+})();
+</script>
+</body>
+</html>

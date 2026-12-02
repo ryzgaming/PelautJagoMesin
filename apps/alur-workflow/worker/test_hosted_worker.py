@@ -98,9 +98,9 @@ class HostedWorkerTests(unittest.TestCase):
         specialists = json.loads(data["specialists.json"])
         self.assertIn("pendingin_penukar_panas", specialists)
         for profile in ["referensi_visual", "pemodel_eksterior", "qa_visual_viewer", "spesialis_jalur_fluida", "spesialis_kinematika_benturan",
-                        *(row["profile"] for row in specialists.values())]:
+                        "spesialis_material_realisme", *(row["profile"] for row in specialists.values())]:
             self.assertIn("developer_instructions", data[f".codex/agents/{profile}.toml"])
-        for skill in ("animasi-aliran-mesin", "blender-animasi-mesin"):
+        for skill in ("animasi-aliran-mesin", "blender-animasi-mesin", "tempa"):
             self.assertIn("## Lokasi alat", data[f".agents/skills/{skill}/SKILL.md"])
         self.assertNotIn("not-for-workers", guide.read_text())
         for role in worker.ROLES:

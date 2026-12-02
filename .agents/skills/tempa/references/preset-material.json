@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "catatan": "Satu sumber nilai material untuk GLB (bake.py --glb) dan viewer (scripts/tempa-material.js). Warna dalam hex sRGB. Nilai cat mesin adalah estimasi visual sampai ada foto produk varian; ganti per mesin lewat preset baru, jangan menimpa preset yang sudah dipakai mesin lain.",
+  "zona_bawaan": { "raw": "#4f4c48", "mach": "#aeb2b5", "cut": "#b32a20" },
+  "lingkungan": {
+    "latar": "#15191c",
+    "kabut": [2.6, 6.2],
+    "eksposur_r128_aces": 1.0,
+    "eksposur_agx": 1.2,
+    "intensitas_lingkungan": 0.95,
+    "matahari": { "warna": "#fff3e6", "intensitas": 2.3, "posisi": [-0.75, 2.6, -1.35] },
+    "isi": { "warna": "#cfe0ff", "intensitas": 0.35, "posisi": [1.6, 1.2, 1.4] }
+  },
+  "preset": {
+    "cat_mesin":      { "warna": "#9cb0a6", "rough": 0.34, "metal": 0.0, "cc": 0.35, "ccr": 0.2, "grime": 0.5, "bump": 0.16, "mottle": 0.035, "rvar": 0.2 },
+    "cat_motor":      { "warna": "#9cb0a6", "rough": 0.34, "metal": 0.0, "cc": 0.35, "ccr": 0.2, "grime": 0.38, "bump": 0.16, "mottle": 0.03, "rvar": 0.2 },
+    "cat_bed":        { "warna": "#8ea199", "rough": 0.42, "metal": 0.0, "cc": 0.22, "ccr": 0.3, "grime": 0.6, "bump": 0.2, "mottle": 0.045, "rvar": 0.25 },
+    "cat_pelindung":  { "warna": "#d6aa22", "rough": 0.34, "metal": 0.0, "cc": 0.35, "ccr": 0.2, "grime": 0.22, "bump": 0.14, "mottle": 0.025, "rvar": 0.15 },
+    "cat_pipa":       { "warna": "#8b98a1", "rough": 0.4, "metal": 0.0, "cc": 0.3, "ccr": 0.25, "grime": 0.4, "bump": 0.14, "mottle": 0.035, "rvar": 0.18, "raw": "#55524f" },
+    "cat_baut":       { "warna": "#9cb0a6", "rough": 0.34, "metal": 0.0, "cc": 0.35, "ccr": 0.3, "grime": 0.3, "bump": 0.12, "rvar": 0.15 },
+    "cat_merah":      { "warna": "#b3261e", "rough": 0.38, "metal": 0.0, "cc": 0.3, "ccr": 0.3, "grime": 0.3 },
+    "perunggu":       { "warna": "#b58c52", "rough": 0.38, "metal": 1.0, "grime": 0.12, "bump": 0.6, "mottle": 0.08 },
+    "kuningan":       { "warna": "#c9a55c", "rough": 0.3, "metal": 1.0, "grime": 0.2, "bump": 0.3 },
+    "baja_seng":      { "warna": "#bfc3c6", "rough": 0.36, "metal": 1.0, "grime": 0.2, "bump": 0.2, "spangle": 0.15, "rvar": 0.15 },
+    "baja_tahan_karat": { "warna": "#c8ccce", "rough": 0.24, "metal": 1.0, "grime": 0.15, "bump": 0.15 },
+    "baja_poros":     { "warna": "#c8ccce", "rough": 0.22, "metal": 1.0, "grime": 0.12, "bump": 0.12 },
+    "sleeve_sus304":  { "warna": "#d2d5d6", "rough": 0.2, "metal": 1.0, "grime": 0.1, "bump": 0.1 },
+    "baja_seal":      { "warna": "#c3c7ca", "rough": 0.26, "metal": 1.0, "grime": 0.1, "bump": 0.12 },
+    "baja_bantalan":  { "warna": "#a7abae", "rough": 0.28, "metal": 1.0, "grime": 0.1, "bump": 0.15 },
+    "baja_gelap":     { "warna": "#5b6064", "rough": 0.4, "metal": 1.0, "grime": 0.3, "bump": 0.4 },
+    "sumbat":         { "warna": "#5b6064", "rough": 0.45, "metal": 1.0, "grime": 0.6, "bump": 0.5 },
+    "rumah_manometer": { "warna": "#2f3336", "rough": 0.35, "metal": 0.6, "grime": 0.1, "bump": 0.2 },
+    "karet":          { "warna": "#18191a", "rough": 0.86, "metal": 0.0, "grime": 0.0, "bump": 0.6 },
+    "karbon":         { "warna": "#232323", "rough": 0.3, "metal": 0.2, "grime": 0.0, "bump": 0.2 },
+    "keramik":        { "warna": "#ece9e1", "rough": 0.22, "metal": 0.0, "grime": 0.0, "bump": 0.1 },
+    "gasket":         { "warna": "#2c2b29", "rough": 0.8, "metal": 0.0, "grime": 0.0, "bump": 0.8 },
+    "plastik_kipas":  { "warna": "#2a2d2f", "rough": 0.55, "metal": 0.0, "grime": 0.0 }
+  }
+}

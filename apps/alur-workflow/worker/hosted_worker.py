@@ -328,11 +328,11 @@ def prepare(root, packet):
         guide_root = Path(__file__).resolve().parents[3] / "tools/gpt-production"
         guide = {name: (guide_root / name).read_text() for name in ("PROMPT-GPT.md", "docs/ROLE-PROMPTS.md", "README.md", "docs/SPECIALISTS.md", "specialists.json", "docs/FLOW-ROUTING.md", "docs/MOTION-QA.md")}
         profiles = [row["profile"] for row in json.loads(guide["specialists.json"]).values()]
-        for profile in ["referensi_visual", "pemodel_eksterior", "qa_visual_viewer", "spesialis_jalur_fluida", "spesialis_kinematika_benturan", *profiles]:
+        for profile in ["referensi_visual", "pemodel_eksterior", "qa_visual_viewer", "spesialis_jalur_fluida", "spesialis_kinematika_benturan", "spesialis_material_realisme", *profiles]:
             relative = f".codex/agents/{profile}.toml"
             guide[relative] = (guide_root.parents[1] / relative).read_text()
-        # Skill animasi ikut dikirim agar subagen tanpa akses skill repo tetap tahu alat dan lokasinya.
-        for skill in ("animasi-aliran-mesin", "blender-animasi-mesin"):
+        # Skill animasi dan Tempa ikut dikirim agar subagen tanpa akses skill repo tetap tahu alat dan lokasinya.
+        for skill in ("animasi-aliran-mesin", "blender-animasi-mesin", "tempa"):
             relative = f".agents/skills/{skill}/SKILL.md"
             guide[relative] = (guide_root.parents[1] / relative).read_text()
         save(dest / "production-guide.json", guide)

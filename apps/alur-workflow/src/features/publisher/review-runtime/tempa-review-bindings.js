@@ -143,6 +143,14 @@
    const context=step.context.flatMap(id=>targetMeshes(model,id));
    const core=visibleCoreBounds(T,model);
    const focus=box.isEmpty()?core.clone():box.clone();
+   // For installation-flow shots, retain the pump casing/nozzle connection
+   // and the complete known link. A visible pipe alone is not installed context.
+   // Do not enlarge unrelated component or isolated shots.
+   const routeLink=showRoutes&&step.route?pipeRoutes().links[step.route]:null;
+   if(routeLink){
+     focus.union(boxOf(T,context));
+     for(const span of routeLink.spans)for(const p of span.points)focus.expandByPoint(new T.Vector3(...p));
+   }
    // Keep a little installed context, without stretching a motor shot to
    // include the full vertical installation cable or discharge extension.
    const extent=focus.getSize(new T.Vector3()).length();
@@ -150,7 +158,7 @@
    const pref=new T.Vector3(...view.p).sub(new T.Vector3(...view.t)).normalize();
    const yaw=Math.atan2(pref.x,pref.z),pitch=Math.asin(pref.y),rad=Math.PI/180;
    const c=new T.PerspectiveCamera(camera.fov,Math.max(.15,w/h),camera.near,Math.max(camera.far,80));
-   const samples=showRoutes&&step.route?routeSamplePoints(T,pipeRoutes().links[step.route]):[];
+   const samples=routeSamplePoints(T,routeLink);
    const candidates=[];
    for(const [az,el] of [[0,0],[35,0],[-35,0],[75,0],[-75,0],[180,0],[0,20],[0,-20]]){
      const a=yaw+az*rad,e=Math.max(-.50,Math.min(.82,pitch+el*rad));

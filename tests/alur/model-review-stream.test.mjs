@@ -317,3 +317,27 @@ test('Tempa flow-camera metric samples only real partial links and rejects block
  for(const step of b.tourSteps){if(step.route)assert.equal(b.routeSamplePoints(T,routes[step.route]).length,7);}
  assert.deepEqual(b.tourSteps.filter(s=>s.route).map(s=>s.step_id),['tempa-suction','tempa-discharge']);
 });
+
+
+test('Tempa discharge focus includes the attached casing and full partial link in landscape and portrait',async()=>{
+ const T=await import('three'),root='apps/alur-workflow/src/features/publisher/review-runtime/';
+ const read=p=>fs.readFileSync(p,'utf8');
+ const b=new Function('window',read(root+'tempa-review-bindings.js')+';return window.TempaReviewBindings;')({});
+ const shell=read(root+'viewer.html');
+ const choose=new Function(shell.match(/function tourCameraQuality\([\s\S]*?(?=\n  let tourCameraPlan)/)[0]+';return chooseTourCamera;')();
+ const place=new Function(shell.match(/function tourLabelPlacement\([\s\S]*?(?=\n  function tourPins\()/)[0]+';return tourLabelPlacement;')();
+ // Synthetic envelope reproduces the clipped connection, not OEM dimensions.
+ const pipe=new T.Mesh(new T.BoxGeometry(.09,.86,.09),new T.MeshBasicMaterial());pipe.position.set(.021,1.06,0);
+ const casing=new T.Mesh(new T.BoxGeometry(.44,.60,.32),new T.MeshBasicMaterial());casing.position.set(.04,.29,0);
+ for(const o of [pipe,casing])o.updateMatrixWorld(true);
+ const model={meshByName:{discharge:[pipe],casing:[casing]},pickables:[]},entries=[pipe,casing].map(o=>({o,mats:[o.material]}));
+ const extent=new T.Box3().setFromObject(pipe).union(new T.Box3().setFromObject(casing));
+ for(const span of b.pipeRoutes().links.discharge_demo.spans)for(const p of span.points)extent.expandByPoint(new T.Vector3(...p));
+ for(const [w,h] of [[1180,576],[390,630],[320,520]]){
+   const camera=new T.PerspectiveCamera(30,w/h,.005,40);camera.position.set(0,1,-3);camera.lookAt(0,.6,0);camera.updateMatrixWorld(true);
+   const plan=b.planTour(T,model,entries,camera,b.tourSteps[5],w,h,{p:[0,1,-3],t:[0,.6,0]},choose,place,true);
+   assert.equal(plan.candidates.length,16);assert(plan.selected);
+   camera.position.copy(plan.fit.position);camera.lookAt(plan.fit.target);camera.updateMatrixWorld(true);
+   assert(b.framing(T,camera,extent).allInFrame,'flow focus must include casing and complete known link');
+ }
+});

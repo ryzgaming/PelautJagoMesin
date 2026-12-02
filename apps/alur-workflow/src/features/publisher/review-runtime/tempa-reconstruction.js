@@ -22,8 +22,17 @@
    const bounds=model.coreBounds.clone();
    // Datum lantai model sumber = 0, not the lower end of the connected pipe.
    bounds.min.y=Math.max(0,bounds.min.y);
-   const stageRig=root.TempaStage.create(T,renderer,scene,bounds,entries,root.__omTempaEnvironment,quality);
-   stageRig.setEnabled(true);
+   let stageRig=null,stageWarning='';
+   function restoreStandardLighting(err){
+     // This optional look-dev layer must never prevent the baked model from opening.
+     if(stageRig){try{stageRig.dispose();}catch(disposeError){console.warn('Tempa stage cleanup',disposeError);}stageRig=null;}
+     stageWarning='Pencahayaan standar · efek studio tidak tersedia';
+     console.warn('Tempa stage fallback:',err);
+   }
+   try{
+     stageRig=root.TempaStage.create(T,renderer,scene,bounds,entries,root.__omTempaEnvironment,quality);
+     stageRig.setEnabled(true);
+   }catch(err){restoreStandardLighting(err);}
    // Same shared viewport and controls; only model-specific data and review modes differ.
    camera.fov=30;camera.near=.005;camera.far=40;camera.updateProjectionMatrix();
    controls.minDistance=.13;controls.maxDistance=8;controls.screenSpacePanning=true;
@@ -45,7 +54,10 @@
    }
    viewSelect.onchange=()=>cameraView(viewSelect.value);
    $('r12-instrument-strip').append(viewSelect);
-   $('r12-instrument-strip').querySelector('small').textContent='Rekonstruksi visual · mechanical seal · bukan ukuran OEM';
+   function showStageNote(){
+     $('r12-instrument-strip').querySelector('small').textContent='Rekonstruksi visual · mechanical seal · bukan ukuran OEM'+(stageWarning?' · '+stageWarning:'');
+   }
+   showStageNote();
    $('r12-phase').textContent='Draf Tempa · model geometri';
    document.querySelector('.brand small span').textContent=' / TEMPA SDF DRAF';
    $('tour-launch').hidden=true;$('r12-xray-box').hidden=true;
@@ -103,14 +115,21 @@
    $('r12-stop').onclick=()=>{running=false;paused=false;spin=0;model.rotors.forEach(r=>r.rotation.x=0);sync();dirty=true;};
    controls.addEventListener('change',()=>dirty=true);
    sync();cameraView('tigaperempat');$('status').textContent='';
-   root.__omTempaReconstructionProbe=()=>({source:'canonical-sdf-pack',model:def.id,mode,quality,groups:Object.keys(model.groups),parts:Object.keys(def.bagian),bakedMeshes:Object.keys(pack.meta),running,spin,renderer:'WebGL',flow:'not-integrated',qa:'UNVERIFIED',look:stageRig.probe(),triangles:renderer.info.render.triangles,drawCalls:renderer.info.render.calls});
+   root.__omTempaReconstructionProbe=()=>({source:'canonical-sdf-pack',model:def.id,mode,quality,groups:Object.keys(model.groups),parts:Object.keys(def.bagian),bakedMeshes:Object.keys(pack.meta),running,spin,renderer:'WebGL',flow:'not-integrated',qa:'UNVERIFIED',look:stageRig?.probe()||{active:false,look:'standard-lighting',warning:stageWarning},triangles:renderer.info.render.triangles,drawCalls:renderer.info.render.calls});
    function frame(now){
      requestAnimationFrame(frame);const dt=last?Math.min(.05,(now-last)/1000):0;last=now;
      if(!dirty&&!running)return;
      if(running){spin+=dt*2*Math.PI*(def.putaranVisual||.9);model.rotors.forEach(r=>r.rotation.x=(def.arahPutar||-1)*spin);}
      modelRoot.updateMatrixWorld(true);camera.updateMatrixWorld();
-     stageRig.beforeRender(camera,{now,dirty,playing:running,spread:mode==='urai'?1:0,isolated:false,cut:mode==='potongan',xray:false});
-     renderer.render(scene,camera);dirty=false;
+     try{
+       stageRig?.beforeRender(camera,{now,dirty,playing:running,spread:mode==='urai'?1:0,isolated:false,cut:mode==='potongan',xray:false});
+       renderer.render(scene,camera);
+     }catch(err){
+       if(!stageRig){$('status').textContent='Render model gagal: '+err.message;running=false;dirty=false;return;}
+       restoreStandardLighting(err);showStageNote();
+       try{renderer.render(scene,camera);}catch(renderError){$('status').textContent='Render model gagal: '+renderError.message;running=false;dirty=false;return;}
+     }
+     dirty=false;
    }
    requestAnimationFrame(frame);
  }

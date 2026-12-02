@@ -1113,10 +1113,17 @@ function tempaMaterialSnapshot(mats){
     if(!context)throw Error('WebGL');
     renderer=new T.WebGLRenderer({canvas,context,...opts});
     renderer.outputEncoding=T.sRGBEncoding;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.76;
-    const env=new T.PMREMGenerator(renderer);scene.environment=env.fromScene(new T.RoomEnvironment(),.045).texture;env.dispose();
   }catch(err){
     const fresh=canvas.cloneNode(false);canvas.replaceWith(fresh);canvas=fresh;
     renderer=new ValveSoftwareRenderer({canvas});
+  }
+  // Reflection generation is optional; a valid WebGL context must not be
+  // discarded because RoomEnvironment or PMREM could not initialize.
+  if(!renderer.isSoftware&&typeof T.RoomEnvironment==='function'){
+    let env=null;
+    try{env=new T.PMREMGenerator(renderer);scene.environment=env.fromScene(new T.RoomEnvironment(),.045).texture;}
+    catch(err){console.warn('Pantulan dasar tidak tersedia; gunakan lampu standar.',err);}
+    finally{env?.dispose();}
   }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.65));renderer.setClearColor(0,0);
   scene.add(new T.HemisphereLight(0xfff9ee,0x74848c,.60));

@@ -67,12 +67,14 @@
   function shadowEligible(e){
     return e.o.userData.inspectVisible!==false&&e.o.visible&&e.mats.some(m=>m.visible!==false&&!m.transparent&&m.opacity>=.99&&m.depthWrite!==false);
   }
+  // Three r128 does not expose isWebGLRenderer. Use the actual constructor
+  // belonging to this scene, plus the required API, rather than a newer flag.
+  function supportsWebGL(T,renderer){
+    return !!(renderer&&!renderer.isSoftware&&typeof T?.WebGLRenderer==='function'&&renderer instanceof T.WebGLRenderer&&typeof renderer.getContext==='function'&&typeof renderer.render==='function'&&renderer.shadowMap&&renderer.capabilities);
+  }
   function create(T,renderer,scene,bounds,entries,ENV,quality){
-    // three r128, runtime tunggal repo, belum punya renderer.isWebGLRenderer; properti itu baru ada di three
-    // versi baru, sehingga penjaga lama selalu gagal di produksi. Panggung butuh renderer WebGL sungguhan
-    // (shadowMap, capabilities, PMREMGenerator), bukan penggambar 2D cadangan viewer yang menandai isSoftware.
-    const webgl=!!renderer&&renderer.isSoftware!==true&&!!renderer.shadowMap&&!!renderer.capabilities;
-    if(!webgl||!ENV||!root.TempaMaterial)throw Error('Tempa stage membutuhkan WebGL dan preset');
+    if(!supportsWebGL(T,renderer))throw Error('Tempa stage: renderer WebGL tidak tersedia');
+    if(!ENV?.matahari||!ENV?.isi||!Array.isArray(ENV.kabut)||!root.TempaMaterial)throw Error('Tempa stage: preset pencahayaan tidak tersedia');
     const L=layout(T,bounds),C=c=>root.TempaMaterial.warna(T,c),group=new T.Group();
     group.name='__tempa_presentation_only';
     group.visible=false;
@@ -150,5 +152,5 @@
       physicalLights:renderer.physicallyCorrectLights,exposure:renderer.toneMappingExposure}),
       dispose(){setEnabled(false);dispose();}};
   }
-  root.TempaStage={floorTextures,environment,layout,shadowEligible,create};
+  root.TempaStage={floorTextures,environment,layout,shadowEligible,supportsWebGL,create};
 })(typeof window!=='undefined'?window:globalThis);

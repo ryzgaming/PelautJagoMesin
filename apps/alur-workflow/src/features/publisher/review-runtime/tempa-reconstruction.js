@@ -40,8 +40,8 @@
    const binding=root.TempaReviewBindings;
    if(!binding)throw Error('Pengikat model Tempa tidak tersedia.');
    let mode='rakitan',running=false,paused=false,spin=0,last=0,dirty=true,selected=null,currentView='tigaperempat',viewReady=false,autoView=true,fitBox=model.coreBounds.clone();
-   // Actual SDF geometry, not the old GLB coordinates. No flow through the
-   // unverified rotating impeller or the butterfly valve; keep the gaps explicit.
+   // Actual SDF geometry, not old GLB coordinates. Discharge follows the open
+   // side of the fixed valve disc. Rotating impeller/volute remains unverified.
    let flow=null,flowWarning='';
    try{
      if(!root.OrangMesinFlow)throw Error('Pustaka aliran tidak tersedia');
@@ -89,7 +89,7 @@
    $('om-label-more').hidden=true;
    $('solo').hidden=true;$('assembly').hidden=true;$('focus').hidden=true;
    $('r05-inspect-note').textContent='Rekonstruksi visual sumber Tempa. Varian mechanical seal; tidak mewarisi BOM gland packing dari simulator lama.';
-   $('notes').textContent=def.catatan+' '+$('r05-inspect-note').textContent+' Aliran pada potongan hanya segmen pipa instalasi estimasi. Media belum dikonfirmasi; jalur impeller, volute dan katup belum dipetakan. Indikasi manometer hanya demonstrasi, bukan tekanan kerja atau setpoint.';
+   $('notes').textContent=def.catatan+' '+$('r05-inspect-note').textContent+' Aliran pada potongan hanya segmen pipa instalasi estimasi. Media belum dikonfirmasi; jalur buang melalui sisi butterfly valve yang dimodelkan terbuka; jalur impeller dan volute belum dipetakan. Indikasi manometer hanya demonstrasi, bukan tekanan kerja atau setpoint.';
    $('detail-summary').textContent=Object.keys(def.bagian).length+' kelompok bagian pada definisi Tempa (bukan jumlah suku cadang OEM).';
    $('back').onclick=e=>{e.preventDefault();parent.postMessage({type:'orangmesin:close-review'},'*');};
    const explore=document.querySelector('[data-mode=explore]'),system=document.querySelector('[data-mode=system]');
@@ -144,7 +144,7 @@
    $('r12-stop').onclick=()=>{running=false;paused=false;spin=0;flow?.stop();syncFlowVisibility();model.extra?.setDemoLoad?.(0);model.rotors.forEach(r=>r.rotation.x=0);sync();dirty=true;};
    controls.addEventListener('change',()=>dirty=true);
    sync();cameraView('tigaperempat');$('status').textContent='';
-   root.__omTempaReconstructionProbe=()=>({source:'canonical-sdf-pack',model:def.id,mode,quality,groups:Object.keys(model.groups),parts:Object.keys(def.bagian),bakedMeshes:Object.keys(pack.meta),running,paused,spin,renderer:'WebGL',flow:flow?'partial-estimated-installation':'not-integrated',flowVisible:!!flow?.group.visible,flowProbe:flow?.probe('suction_demo')||null,framing:binding.framing(T,camera,fitBox),qa:'UNVERIFIED',look:stageRig?.probe()||{active:false,look:'standard-lighting',warning:stageWarning},triangles:renderer.info.render.triangles,drawCalls:renderer.info.render.calls});
+   root.__omTempaReconstructionProbe=()=>({source:'canonical-sdf-pack',model:def.id,mode,quality,groups:Object.keys(model.groups),parts:Object.keys(def.bagian),bakedMeshes:Object.keys(pack.meta),running,paused,spin,renderer:'WebGL',flow:flow?'partial-estimated-installation':'not-integrated',flowVisible:!!flow?.group.visible,flowProbe:flow?.probe('suction_demo')||null,dischargeProbe:flow?.probe('discharge_demo')||null,framing:binding.framing(T,camera,fitBox),qa:'UNVERIFIED',look:stageRig?.probe()||{active:false,look:'standard-lighting',warning:stageWarning},triangles:renderer.info.render.triangles,drawCalls:renderer.info.render.calls});
    function frame(now){
      requestAnimationFrame(frame);const dt=last?Math.min(.05,(now-last)/1000):0;last=now;
      if(!dirty&&!running)return;

@@ -224,11 +224,14 @@ test('Tempa fits the core envelope in landscape and portrait and keeps partial s
   }
  }
  const links=api.pipeRoutes().links;
- assert.equal(Object.keys(links).length,3);
+ assert.deepEqual(Object.keys(links),['suction_demo','discharge_demo']);
  for(const l of Object.values(links)){assert.equal(l.status,'partial');assert.equal(l.geometry_basis,'UNVERIFIED');assert(l.spans.every(s=>s.polyline&&s.radius_m===.008));}
  assert(links.suction_demo.spans.at(-1).points.at(-1)[0]<-.066);
- assert(links.discharge_lower_demo.spans[0].points.at(-1)[1]<.759);
- assert(links.discharge_upper_demo.spans[0].points[0][1]>.818);
+ assert.deepEqual(links.suction_demo.spans[0].points.at(-1),[-.128,.34,0]);
+ assert.deepEqual(links.suction_demo.spans[1].points.at(-1),[-.125,.34,0]);
+ assert.equal(links.discharge_demo.spans[1].passage,'fixed_open_butterfly');
+ for(const l of Object.values(links))for(let i=1;i<l.spans.length;i++)assert.deepEqual(l.spans[i-1].points.at(-1),l.spans[i].points[0]);
+ for(const s of links.discharge_demo.spans)for(const [x,y,z] of s.points){assert(Math.hypot(x,z)+s.radius_m+.002<.04);assert(x-s.radius_m-.002>.003);}
 });
 
 

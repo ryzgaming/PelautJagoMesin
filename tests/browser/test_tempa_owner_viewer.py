@@ -84,13 +84,14 @@ def run(browser, width, height, pack, fallback=False):
                 wait_eval(f, "(m)=>window.__omTempaReconstructionProbe().mode===m && window.__omTempaReconstructionProbe().triangles>1000", arg=mode, timeout=120000)
                 assert f.evaluate("()=>window.__omTempaReconstructionProbe().framing.allInFrame")
             f.locator("#main-play").click(timeout=60000)
-            wait_eval(f, "()=>{const p=window.__omTempaReconstructionProbe();return p.running&&p.flowVisible&&p.flowProbe.phase_m>0.001}", timeout=120000)
+            wait_eval(f, "()=>{const p=window.__omTempaReconstructionProbe();return p.running&&p.flowVisible&&p.flowProbe.phase_m>0.001&&p.dischargeProbe.phase_m>0.001}", timeout=120000)
             f.locator("#r12-pause").click(timeout=60000)
             before=f.evaluate("()=>window.__omTempaReconstructionProbe()")
             time.sleep(.3)
             after=f.evaluate("()=>window.__omTempaReconstructionProbe()")
             assert before["paused"] and not after["running"] and before["spin"]==after["spin"]
             assert before["flowProbe"]["phase_m"]==after["flowProbe"]["phase_m"]
+            assert before["dischargeProbe"]["phase_m"]==after["dischargeProbe"]["phase_m"]
             page.locator("#model").screenshot(path=str(OUT/f"{name}-cut-flow.png"), timeout=120000, animations="disabled")
             f.locator("#r12-pause").click(timeout=60000)
             wait_eval(f, "(phase)=>window.__omTempaReconstructionProbe().flowProbe.phase_m>phase", arg=after["flowProbe"]["phase_m"], timeout=120000)

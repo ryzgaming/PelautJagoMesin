@@ -38,18 +38,26 @@
    return {maxX,maxY,allInFrame:pts.every(p=>Math.abs(p.x)<=.99&&Math.abs(p.y)<=.99&&p.z>=-1&&p.z<=1)};
  }
  // Source: shinko_gj_80_25.py suction_pipe/suction_cav, discharge_pipe/discharge_cav.
- // Intentional gaps: no fictional continuous route through spinning vanes or valve disc.
- // Each span is an installation segment, visibly labeled PARTIAL / illustrative.
+ // Intentional gap: no fictional continuous route through spinning vanes or volute.
+ // Discharge follows the side of the explicitly modeled fixed-open valve disc.
+ // Route status remains PARTIAL / illustrative until mesh and independent QA.
  function pipeRoutes(){
    const suction=[[-.512,-.035,0],[-.512,.19,0]];
    for(let i=1;i<=24;i++){const a=Math.PI*.5*i/24;suction.push([-.362-.15*Math.cos(a),.19+.15*Math.sin(a),0]);}
-   suction.push([-.145,.34,0],[-.082,.34,0]);
+   // Source flange faces: suction end -.128, gasket -.128..-.125, casing starts -.125.
+   suction.push([-.128,.34,0]);
    const span=(carrier,passage,points)=>({carrier,passage,kind:'exposed',polyline:true,points,radius_m:.008});
    const link=(id,from,to,spans)=>({from,to,medium:'unknown',status:'partial',geometry_basis:'UNVERIFIED',spans,source_refs:[{path:'.agents/skills/tempa/scripts/mesin/shinko_gj_80_25.py',locator:id}]});
    return {links:{
-     suction_demo:link('suction_pipe / suction_cav','installation_suction','before_impeller_eye',[span('suction','suction_bore',suction.slice(0,-1)),span('casing','suction_nozzle',[suction.at(-2),suction.at(-1)])]),
-     discharge_lower_demo:link('discharge_pipe / discharge_cav','discharge_lower','before_valve',[span('discharge','lower_bore',[[.021,.626,0],[.021,.733,0]])]),
-     discharge_upper_demo:link('discharge_pipe / discharge_cav','after_valve','installation_discharge',[span('discharge','upper_bore',[[.021,.835,0],[.021,1.49,0]])])
+     suction_demo:link('suction_pipe / suction_cav / casing_cav','installation_suction','before_impeller_eye',[
+       span('suction','suction_bore',suction),
+       span('suction','flange_gasket_aperture',[[-.128,.34,0],[-.125,.34,0]]),
+       span('casing','suction_nozzle',[[-.125,.34,0],[-.082,.34,0]])]),
+     discharge_demo:link('discharge_pipe / discharge_cav; JS fixed-open butterfly disc','discharge_lower','installation_discharge',[
+       span('discharge','lower_bore',[[.021,.626,0],[.021,.733,0]]),
+       // Disc axis is X, half-thickness .003 m; stay in the same open side of the DN80 bore.
+       span('discharge','fixed_open_butterfly',[[.021,.733,0],[.021,.835,0]]),
+       span('discharge','upper_bore',[[.021,.835,0],[.021,1.49,0]])])
    }};
  }
  root.TempaReviewBindings={fitView,visibleCoreBounds,framing,pipeRoutes};

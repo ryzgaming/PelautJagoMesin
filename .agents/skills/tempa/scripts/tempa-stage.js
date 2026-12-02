@@ -132,7 +132,7 @@
       floor.visible=!isolated&&camera.position.y>L.floorY+L.diameter*.012;
       const useShadow=floor.visible&&spread<=.001&&!cut&&!xray;
       const context=[useShadow,isolated,cut,xray].join(':');
-      if(context!==lastContext||dirty||playing&&now-lastShadow>125){
+      if(context!==lastContext||(!playing&&dirty)||(playing&&now-lastShadow>=125)){
         sun.castShadow=useShadow;
         for(const e of entries){
           e.o.castShadow=useShadow&&shadowEligible(e);

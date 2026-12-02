@@ -1984,8 +1984,13 @@ function tempaMaterialSnapshot(mats){
     const dt=last?Math.max(0,Math.min(.25,(now-last)/1000)):0;last=now;
     if(tourActive){tourTick(dt);controls.enabled=!engine.playing;}else if(playing)t+=dt*speed;
     camera.updateMatrixWorld();clockFrame();academyFollow();
-    tempaStage?.beforeRender(camera,{now,dirty,playing:playing||(tourActive&&engine.playing),spread,isolated:!!(solo||group),cut:cutState.enabled,xray});
-    renderer.render(scene,camera);
+    try{
+      tempaStage?.beforeRender(camera,{now,dirty,playing:playing||(tourActive&&engine.playing),spread,isolated:!!(solo||group),cut:cutState.enabled,xray});
+      renderer.render(scene,camera);
+    }catch(err){
+      if(!tempaActive)throw err;
+      console.warn('Tempa render fallback',err);tempaFailed=true;setTempaSurface(false);renderer.render(scene,camera);
+    }
     // r128 exposes failed linked programs in diagnostics; keep the original visible on failure.
     if(tempaActive&&renderer.info?.programs?.some(p=>p.diagnostics?.runnable===false&&String(p.cacheKey).includes('tempa-1-'))){tempaFailed=true;setTempaSurface(false);renderer.render(scene,camera);}
     if(renderer.isSoftware){for(const flow of flows)flow.draw2D(renderer.ctx,canvas.width,canvas.height);}

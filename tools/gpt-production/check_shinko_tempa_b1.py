@@ -16,10 +16,12 @@ parts = {p.name: p for p in m.PARTS}
 assert len(parts) == len(m.PARTS)
 assert {"motor_terminal_gasket", "motor_terminal_lid"} <= parts.keys()
 # Cover at its own datum, gasket at the joint, cast housing below:
-x, z = .68, 0.
+x, z = .68, .058
 for y, expected in [(m.HS+.160, "motor"),(m.HS+.169, "motor_terminal_gasket"),(m.HS+.180, "motor_terminal_lid")]:
     hits = [name for name in ("motor","motor_terminal_gasket","motor_terminal_lid") if distance(parts[name].sdf,(x,y,z))<-.0001]
     assert hits == [expected], (y,hits,expected)
+assert distance(m.motor,(.68,m.HS+.150,0.))>0, 'terminal recess must be open'
+assert distance(m.motor_terminal_gasket,(.68,m.HS+.169,0.))>0, 'gasket must have an aperture'
 # Coaming/boss were truncated by old grid; verify actual occupied samples are retained.
 for name,p in [("suction",(-.588,.01,0)),("bed",(-.062,.06,.14))]:
     part=parts[name]

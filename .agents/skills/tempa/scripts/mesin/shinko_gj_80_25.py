@@ -321,13 +321,19 @@ def motor(x, y, z):
             holes = np.minimum(holes, cyl(yr, x - hx, z - hz, 0.0065, -0.2, -0.1))
     holes = np.minimum(holes, cyl(x, yr, z, 0.0195, 0.43, 0.47))
     d = sub(d, holes, 0.001)
+    # Recess terminal housing above the motor frame; not a reconstructed wiring diagram.
+    recess = boxb(x, yr, z, 0.622, 0.728, 0.115, 0.175, -0.050, 0.050, 0.004)
+    d = sub(d, recess, 0.001)
     return d
 
 
 def motor_terminal_gasket(x, y, z):
     # Thin joint visibly separates the removable cover from the cast housing.
     # Layout/thickness illustrative, not OEM; no invented electrical details.
-    return boxb(x, y - HS, z, 0.609, 0.741, 0.168, 0.170, -0.065, 0.065, 0.00045)
+    yr=y-HS
+    outer = boxb(x, yr, z, 0.609, 0.741, 0.168, 0.170, -0.065, 0.065, 0.00045)
+    inner = boxb(x, yr, z, 0.622, 0.728, 0.165, 0.174, -0.050, 0.050, 0.002)
+    return sub(outer, inner)
 
 
 def motor_terminal_lid(x, y, z):

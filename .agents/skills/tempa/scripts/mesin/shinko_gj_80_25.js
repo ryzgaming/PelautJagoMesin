@@ -344,7 +344,8 @@
       np2.position.set(0.805, HS, -0.1358); np2.rotation.y = PI; gMotor.add(np2); tag(np2, 'motor');
       const tbs = [];
       for (const x of [0.614, 0.736]) for (const z of [-0.062, 0.062]) tbs.push({ p: [x, HS + 0.19, z], d: [0, 1, 0] });
-      addInst(gMotor, G.withAux(G.cylY(0.0045, 0.003, 16)), M.zinc, tbs, false);
+      // On B1 the lid is separately removable. Baseline packs have no lid group.
+      addInst(c.groups.motor_terminal_lid || gMotor, G.withAux(G.cylY(0.0045, 0.003, 16)), M.zinc, tbs, false);
       const glandNut = new THREE.Mesh(G.withAux(zf(G.hexPrism(0.03, 0.014))), M.brass); glandNut.position.set(0.675, HS + 0.13, -0.086); gMotor.add(glandNut);
       const cablePath = new THREE.CatmullRomCurve3([new THREE.Vector3(0.675, HS + 0.13, -0.098), new THREE.Vector3(0.675, HS + 0.13, -0.15), new THREE.Vector3(0.672, HS + 0.21, -0.2), new THREE.Vector3(0.668, HS + 0.45, -0.225), new THREE.Vector3(0.665, 2.2, -0.23)]);
       const cable = new THREE.Mesh(G.withAux(new THREE.TubeGeometry(cablePath, 80, 0.0105, 12, false)), M.rubber);

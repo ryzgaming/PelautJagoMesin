@@ -61,3 +61,45 @@ jobs:
           git fetch origin main
           git merge-base --is-ancestor origin/main HEAD
           git push origin HEAD:main
+
+
+  tempa-b1-evidence:
+    # Existing GitHub-hosted standard Linux runner; no paid runner/service or private model.
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'chatgpt/shinko-tempa-b1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    env:
+      OM_TEMPA_QA_BASE: ${{ github.event.pull_request.base.sha }}
+      PYTHONDONTWRITEBYTECODE: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned Tempa and render dependencies
+        run: |
+          python -m pip install --disable-pip-version-check --only-binary=:all: numpy==2.2.6 scikit-image==0.25.2 pyfqmr==0.5.0 playwright==1.52.0 pillow==11.2.1
+          python -m playwright install --with-deps chromium
+      - name: Bake baseline and candidate; compare same cameras and capture QA
+        run: |
+          git cat-file -e "$OM_TEMPA_QA_BASE^{commit}" || git fetch --depth=1 origin "$OM_TEMPA_QA_BASE"
+          python tools/gpt-production/render_shinko_tempa_b1.py
+      - name: Upload render evidence only (no GLB, mesh pack or private R04)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shinko-tempa-b1-render-evidence
+          retention-days: 7
+          if-no-files-found: warn
+          path: |
+            .agents/skills/tempa/scripts/out/qa/**/*.png
+            .agents/skills/tempa/scripts/out/qa/**/*.json
+            .agents/skills/tempa/scripts/out/shinko_gj_80_25.laporan.json
+            .agents/skills/tempa/scripts/out/riwayat/*/shinko_gj_80_25.laporan.json

@@ -1,6 +1,6 @@
 # Gemini di PelautJagoMesin: pemoles efek visual
 
-Baca [AGENTS.md](AGENTS.md) lebih dulu; aturan proyek di sana tetap berlaku. Berkas ini menetapkan
+Baca [AGENTS.md](AGENTS.md) dan [Pusat Keahlian Orang Mesin](agensi/KEAHLIAN.md) lebih dulu; aturan proyek di sana tetap berlaku. Berkas ini menetapkan
 peran khusus Gemini (Gemini CLI, Antigravity, atau Jules) yang ditetapkan pemilik.
 
 Bila pemilik menugaskan pembuatan mesin baru atau revisi model mesin (bukan efek), gunakan skill **Tempa**:

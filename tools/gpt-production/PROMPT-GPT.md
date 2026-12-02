@@ -5,7 +5,8 @@ Adaptasi lampiran pemilik pada 28 November 2026. Ini kontrak kerja agen, bukan j
 ## Perintah untuk memulai
 
 ```text
-Gunakan tools/gpt-production/PROMPT-GPT.md dan skill orang-mesin-3d-presisi.
+Gunakan AGENTS.md, agensi/KEAHLIAN.md, agensi/registri.json,
+tools/gpt-production/PROMPT-GPT.md dan skill aktif sesuai tahap.
 Mesin: <MEREK> <TIPE> <VARIAN>.
 Folder kerja privat: <PATH_ABSOLUT>.
 Model subagen: <ID_GPT_YANG_TERSEDIA>.
@@ -37,6 +38,8 @@ Untuk animasi, pakai skill repo `.agents/skills/animasi-aliran-mesin` (aliran ca
 Pada produksi dan revisi model mesin, koordinator juga [menugaskan spesialis tiap rakitan](docs/SPECIALISTS.md) sebelum memodelkan. Gunakan daftar dari `specialist-briefs`, teruskan subkomponen yang diharapkan kepada modeler, dan periksa komponen tersembunyi hingga dapat dipilih melalui viewer.
 
 Gunakan profil proyek `referensi_visual`, `pemodel_eksterior`, dan `qa_visual_viewer` sesuai [instruksi peran](docs/ROLE-PROMPTS.md#agen-proyek-untuk-kemiripan-dan-viewer).
+
+Baca [Pusat Keahlian Orang Mesin](../../agensi/KEAHLIAN.md) sebelum membagi tugas; gunakan skill presisi, penjaga konteks, Blender production, Tempa, animasi/efek sesuai cakupan dan spesialis tur/bahasa maritim. Packet worker mengikuti registri. Kandidat Ultra/Gemini tetap referensi sampai bagian yang unik diintegrasikan dan diuji; tidak mengaktifkan schema atau viewer ganda.
 
 ## Kontrak produksi
 

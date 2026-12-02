@@ -1,6 +1,6 @@
 # Panduan penyempurnaan simulator
 
-Untuk memulai mesin baru atau mengadopsi proyek dengan AI lain, baca [instruksi adopsi AI](agensi/ADOPSI-AI.md). Terapkan pemetaan jenis mesin, kelengkapan komponen dan gerbang QA-nya sebelum memakai contoh Yanmar sebagai acuan.
+Untuk memulai mesin baru atau mengadopsi proyek dengan AI lain, baca [Pusat Keahlian Orang Mesin](agensi/KEAHLIAN.md), [registri agensi aktif](agensi/registri.json), dan [instruksi adopsi AI](agensi/ADOPSI-AI.md). Terapkan pemetaan jenis mesin, kelengkapan komponen dan gerbang QA-nya sebelum memakai contoh Yanmar sebagai acuan.
 
 ## Arah produk terbaru — 29 November 2026
 
@@ -90,3 +90,7 @@ Gunakan profil `spesialis_bahasa_maritim` (`.codex/agents/spesialis_bahasa_marit
 ### Tur animasi: pemilihan sudut otomatis dan QA edukasi — wajib
 
 Setiap langkah tur harus memilih sudut yang paling menjelaskan proses dari beberapa kandidat kamera, bukan zoom ke koordinat tetap atau mengulang sudut yang sama. Aktifkan profil `spesialis_sinematografi_tur` (framing dan transisi), `spesialis_visibilitas_anotasi` (target, penghalang, X-ray, aliran, posisi label) serta `spesialis_bahasa_maritim` (narasi). Koordinator memakai spesialis kinematika/fluida yang ada untuk memverifikasi fungsi dan memisahkan QA `qa_visual_viewer` dari pembuat. Profil saja tidak membuktikan eksekusi agen. Lihat [kontrak tur otomatis](docs/workspace/TUR-OTOMATIS.md); simpan bukti kandidat kamera, frame aktual dari setiap langkah, dan hasil QA desktop/HP. Jika semua kandidat terhalang, tandai UNVERIFIED, perbaiki view/target yang nyata, jangan menjual atau menyatakan siap review seolah jelas. Periksa juga perubahan fase, fokus saat gerak, peralihan shot, seek, X-ray, label dan keluar tur. Semua mesin termasuk legacy memerlukan adaptasi runtime nyata sebelum status lulus; jangan menambah website, menyalin GLB, memakai API berbayar atau membuat profil QA duplikat.
+
+## Keahlian terpusat lintas AI — keputusan pemilik 2 Desember 2026
+
+Baca skill aktif `orang-mesin-3d-presisi` dan `penjaga-konteks-orangmesin` sebelum produksi/revisi. Skill presisi menunjuk sumber modular beku; penjaga konteks adalah adaptasi repo. Gunakan `orangmesin-blender-production` untuk metode Blender sesuai tahap, Tempa untuk realisme cor/material, skill animasi/efek sesuai pemiliknya, serta kontrak tur otomatis dan bahasa maritim. Semua profil/skill, dokumen dan modul packet didaftarkan di [registri agensi](agensi/registri.json); [Pusat Keahlian](agensi/KEAHLIAN.md) memetakan tanggung jawab dan sumber kandidat. Koordinator memilih subagen nyata sesuai kebutuhan, bukan mengaktifkan semua profil. Worker baru membaca daftar aktif dari registri; tidak menulis ulang packet lama. Arsip sumber kandidat dan model tetap utuh. Ultra checklist 175 butir dan metode Gemini kandidat dapat dirujuk dengan batas bukti; schema 5, agen kandidat dan runtime kedua tidak otomatis aktif. Jangan mengulang keahlian/alat, membuat instalasi berbayar, atau mengubah aset model tanpa permintaan. Setelah mendapat teknik baru, catat asal, status, konflik, pengujian dan masukkan ke sumber kanonis sebelum order berikutnya.

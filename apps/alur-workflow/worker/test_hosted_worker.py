@@ -107,6 +107,44 @@ class HostedWorkerTests(unittest.TestCase):
             context = json.loads((folder / "roles" / role / "context.json").read_text())
             self.assertEqual(context["production_guide"], {"file": "../../production-guide.json", "sha256": digest})
 
+    def test_production_guide_follows_registry_for_all_workers(self):
+        for provider, model in (("codex", "gpt-fixture"), ("claude", "claude-fixture")):
+            self.claim.update(worker=provider, ai_model=model, budget_usd=1)
+            root = self.root / provider
+            root.mkdir()
+            folder = worker.prepare(root, self.packet)
+            packet = folder / "production-guide.json"
+            data = json.loads(packet.read_text())
+            registry = json.loads(data["agensi/registri.json"])
+            for row in registry["agents"]:
+                self.assertIn(row["path"], data)
+            for row in registry["skills"]:
+                self.assertIn(row["entrypoint"], data)
+                for relative in row.get("packet_refs", []):
+                    self.assertIn(relative, data)
+            for relative in registry["packet_docs"]:
+                self.assertIn(relative, data)
+            self.assertIn("docs/workspace/TUR-OTOMATIS.md", data)
+            self.assertIn("docs/workspace/BAHASA-MARITIM.md", data)
+            self.assertNotIn("agensi/referensi/ultra-checklist-v1.json", data)
+            original = packet.read_bytes()
+            worker.prepare(root, self.packet)
+            self.assertEqual(packet.read_bytes(), original)
+
+    def test_production_guide_rejects_paths_outside_checkout(self):
+        repo = self.root / "repo"
+        (repo / "agensi").mkdir(parents=True)
+        (repo / "tools/gpt-production").mkdir(parents=True)
+        for name in ("PROMPT-GPT.md", "README.md", "specialists.json"):
+            (repo / "tools/gpt-production" / name).write_text("{}")
+        (self.root / "outside.md").write_text("not part of repo")
+        (repo / "agensi/registri.json").write_text(json.dumps({
+            "schema_version": 1, "toolkit": {"docs": []}, "packet_docs": ["../outside.md"],
+            "agents": [], "skills": []
+        }))
+        with self.assertRaisesRegex(ValueError, "di luar checkout"):
+            worker.production_guide(repo)
+
     def brief_parts(self, brief, size=40):
         """Tiru read_flow_brief: teks brief dipotong per bagian, digest dihitung server."""
         text = json.dumps(brief, ensure_ascii=False)

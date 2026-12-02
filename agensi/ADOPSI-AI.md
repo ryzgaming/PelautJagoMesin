@@ -12,7 +12,8 @@ Ganti identitas mesin; kolom lain boleh tetap “belum diketahui”.
 Kerjakan produksi model 3D edukasi mesin menggunakan repo
 https://github.com/ryzgaming/PelautJagoMesin.
 
-Baca dan terapkan agensi/ADOPSI-AI.md beserta berkas kanonis yang dirujuknya.
+Baca dan terapkan AGENTS.md, agensi/KEAHLIAN.md, agensi/registri.json,
+dan agensi/ADOPSI-AI.md beserta skill/profil kanonis sesuai pekerjaan.
 Gunakan cloudflare-store sebagai sumber produksi. main adalah mirror produksi
 terverifikasi; tetap cocokkan commit dan kemampuan alat sebelum bekerja.
 
@@ -26,6 +27,10 @@ Referensi tambahan: cari sendiri bila belum saya berikan.
 
 Adopsi proses dan arsitektur Yanmar R06, bukan bentuk atau parameter Yanmar.
 Aktifkan subagen spesialis nyata sesuai jenis mesin dan QA yang independen.
+Gunakan skill presisi, penjaga konteks, Tempa dan Blender production sesuai tahap;
+animasi aliran/rig/efek memakai pustaka bersama. Tur mengikuti kontrak kamera
+otomatis, visibilitas anotasi dan bahasa maritim. Terapkan hanya kandidat
+keahlian yang telah direkonsiliasi; tidak membuat runtime atau website kedua.
 Telusuri setiap komponen katalog hingga bagian terminal; cocokkan inventaris,
 mesh ekspor, hubungan rakitan, rute fluida dan fungsi geraknya.
 Semua komponen harus melakukan fungsi yang benar dalam kondisi yang relevan;
@@ -88,7 +93,7 @@ Baca dalam urutan berikut, lalu buka modul yang relevan—jangan berhenti pada d
 2. [Agensi aktif](README.md), [registri profil/skill](registri.json), serta [daftar model](../produksi/REGISTRY.json).
 3. [Prompt produksi GPT](../tools/gpt-production/PROMPT-GPT.md), [toolkit](../tools/gpt-production/README.md), [peran](../tools/gpt-production/docs/ROLE-PROMPTS.md), [spesialis rakitan](../tools/gpt-production/docs/SPECIALISTS.md), [fluida](../tools/gpt-production/docs/FLOW-ROUTING.md), dan [gerak/benturan](../tools/gpt-production/docs/MOTION-QA.md).
 4. Skill aktif yang sesuai di `.agents/skills/`; profil di `.codex/agents/` dan alias Claude di `.claude/skills/` adalah lokasi kanonis. Baca isinya jika runtime tidak melakukan penemuan otomatis.
-5. Skill `orang-mesin-3d-presisi` bila tersedia. Jika tidak, baca [ekspor mandirinya](../produksi/yanmar-6aym-wet-r06/agensi/skills-cloud/orang-mesin-3d-presisi/assets/portable-SKILL.md) sebagai snapshot panduan yang disertakan, bukan bukti skill sudah terpasang.
+5. Baca [Pusat Keahlian](KEAHLIAN.md), skill aktif [orang-mesin-3d-presisi](../.agents/skills/orang-mesin-3d-presisi/SKILL.md), [penjaga-konteks-orangmesin](../.agents/skills/penjaga-konteks-orangmesin/SKILL.md), [orangmesin-blender-production](../.agents/skills/orangmesin-blender-production/SKILL.md) dan [Tempa](../.agents/skills/tempa/SKILL.md) sesuai tahap. Sumber presisi modular tetap beku dan skill penjaga adalah adaptasi repo. Kandidat penuh tidak otomatis diaktifkan.
 6. [Sumber/build Yanmar](../produksi/yanmar-6aym-wet-r06/agensi/produksi/source/README.md), [kontrak runtime](../produksi/yanmar-6aym-wet-r06/runtime/README.md), [contoh UI pengganti](../produksi/yanmar-6aym-wet-r06/ui-workspace/minimal.js), dan [QA pemisahan](../produksi/yanmar-6aym-wet-r06/agensi/validasi-pemisahan/LAPORAN.md) sebagai contoh arsitektur dan bukti.
 
 Catat commit, branch, perubahan lokal yang sudah ada, versi Python/Blender/viewer, ketersediaan subagen, pembacaan PDF, akses sumber, kemampuan melihat gambar/render, browser dan lokasi hasil. Pastikan GLB/Blend/PDF yang dibutuhkan adalah berkas nyata setelah Git LFS diambil, bukan pointer teks. Uji satu render kecil serta ekspor/impor sederhana sebelum produksi besar.

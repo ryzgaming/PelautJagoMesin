@@ -238,6 +238,46 @@ def flow_brief(dest, claim, history_session):
     return brief, info["sha256"]
 
 
+def production_guide(repo_root):
+    """Read one shared instruction packet from the versioned agency registry."""
+    repo_root = repo_root.resolve()
+    guide = {}
+
+    def include(relative, key=None):
+        if not isinstance(relative, str) or not relative or Path(relative).is_absolute():
+            raise ValueError("Jalur panduan tidak valid.")
+        path = (repo_root / relative).resolve()
+        if not path.is_relative_to(repo_root) or path.suffix not in (".md", ".json", ".toml") or not path.is_file():
+            raise ValueError("Berkas panduan di luar checkout atau tidak tersedia: " + relative)
+        if path.stat().st_size > 256 * 1024:
+            raise ValueError("Berkas panduan terlalu besar: " + relative)
+        key = key or relative
+        if key not in guide:
+            guide[key] = path.read_text(encoding="utf-8")
+
+    include("agensi/registri.json")
+    registry = json.loads(guide["agensi/registri.json"])
+    if registry.get("schema_version") != 1:
+        raise ValueError("Versi registri agensi tidak dikenali.")
+    prefix = "tools/gpt-production/"
+    for name in ("PROMPT-GPT.md", "README.md", "specialists.json"):
+        include(prefix + name, name)
+    for relative in registry["toolkit"]["docs"]:
+        key = relative[len(prefix):] if relative.startswith(prefix) else relative
+        include(relative, key)
+    for relative in registry["packet_docs"]:
+        include(relative)
+    for row in registry["agents"]:
+        include(row["path"])
+    for row in registry["skills"]:
+        include(row["entrypoint"])
+        for relative in row.get("packet_refs", []):
+            include(relative)
+    # Historical candidates and executable scripts are not duplicated in the
+    # packet; consult the registered source from the checkout when relevant.
+    return guide
+
+
 def prepare(root, packet):
     """Create repeatable private handoffs for every role, including unconfirmed earlier work."""
     owner = str(UUID(packet["owner_id"]))
@@ -324,19 +364,15 @@ def prepare(root, packet):
     shared["previous_sessions"] = [{k: r[k] for k in ("id", "status", "updated_at") if k in r}
                                    for r in history["previous_sessions"]]
     shared.update(sections)
-    if claim.get("worker") == "codex" or str(claim.get("ai_model") or "").startswith("gpt-"):
-        guide_root = Path(__file__).resolve().parents[3] / "tools/gpt-production"
-        guide = {name: (guide_root / name).read_text() for name in ("PROMPT-GPT.md", "docs/ROLE-PROMPTS.md", "README.md", "docs/SPECIALISTS.md", "specialists.json", "docs/FLOW-ROUTING.md", "docs/MOTION-QA.md")}
-        profiles = [row["profile"] for row in json.loads(guide["specialists.json"]).values()]
-        for profile in ["referensi_visual", "pemodel_eksterior", "qa_visual_viewer", "spesialis_jalur_fluida", "spesialis_kinematika_benturan", "spesialis_material_realisme", *profiles]:
-            relative = f".codex/agents/{profile}.toml"
-            guide[relative] = (guide_root.parents[1] / relative).read_text()
-        # Skill animasi dan Tempa ikut dikirim agar subagen tanpa akses skill repo tetap tahu alat dan lokasinya.
-        for skill in ("animasi-aliran-mesin", "blender-animasi-mesin", "tempa"):
-            relative = f".agents/skills/{skill}/SKILL.md"
-            guide[relative] = (guide_root.parents[1] / relative).read_text()
-        save(dest / "production-guide.json", guide)
-        guide_hash = hashlib.sha256((dest / "production-guide.json").read_bytes()).hexdigest()
+    if claim.get("worker") in ("codex", "claude") or claim.get("ai_model"):
+        guide_path = dest / "production-guide.json"
+        if not guide_path.exists():
+            save(guide_path, production_guide(Path(__file__).resolve().parents[3]))
+        else:
+            # Resume preserves the instructions used in this attempt.
+            if not isinstance(json.loads(guide_path.read_text()), dict):
+                raise ValueError("Packet panduan tersimpan tidak valid.")
+        guide_hash = hashlib.sha256(guide_path.read_bytes()).hexdigest()
         shared["production_guide"] = {"file": "production-guide.json", "sha256": guide_hash}
     save(dest / "context.json", shared)
     for role in ROLES:

@@ -46,6 +46,20 @@ jobs:
         run: python3 -m unittest discover -s tools/gpt-production/tests
       - name: Build verification
         run: npm run build
+      - name: Install browser for baked owner viewer regression
+        run: |
+          python -m pip install --disable-pip-version-check playwright==1.52.0
+          python -m playwright install --with-deps chromium
+      - name: Open actual baked model in sandboxed owner viewer
+        run: python tests/browser/test_tempa_owner_preview.py
+      - name: Upload owner viewer regression evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tempa-owner-viewer-smoke
+          retention-days: 7
+          if-no-files-found: warn
+          path: .agents/skills/tempa/scripts/out/qa/owner-preview-smoke/
 
   mirror-default:
     if: github.event_name == 'push' && github.ref == 'refs/heads/cloudflare-store'

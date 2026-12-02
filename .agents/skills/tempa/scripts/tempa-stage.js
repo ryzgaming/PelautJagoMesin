@@ -67,8 +67,20 @@
   function shadowEligible(e){
     return e.o.userData.inspectVisible!==false&&e.o.visible&&e.mats.some(m=>m.visible!==false&&!m.transparent&&m.opacity>=.99&&m.depthWrite!==false);
   }
+  // r128 does NOT expose renderer.isWebGLRenderer. Check the real constructor and
+  // live context, not a flag that only exists in some Three releases.
+  function supportsWebGL(T,renderer){
+    if(!renderer||renderer.isSoftware||typeof T?.WebGLRenderer!=='function'||
+       !(renderer instanceof T.WebGLRenderer)||typeof renderer.getContext!=='function')return false;
+    try{
+      const gl=renderer.getContext();
+      return !!gl&&typeof gl.getParameter==='function'&&
+        (typeof gl.isContextLost!=='function'||!gl.isContextLost());
+    }catch{return false;}
+  }
   function create(T,renderer,scene,bounds,entries,ENV,quality){
-    if(!renderer.isWebGLRenderer||!ENV||!root.TempaMaterial)throw Error('Tempa stage membutuhkan WebGL dan preset');
+    if(!supportsWebGL(T,renderer))throw Error('Tempa stage: konteks WebGL tidak tersedia atau terputus');
+    if(!ENV||!root.TempaMaterial)throw Error('Tempa stage: preset material atau cahaya belum tersedia');
     const L=layout(T,bounds),C=c=>root.TempaMaterial.warna(T,c),group=new T.Group();
     group.name='__tempa_presentation_only';
     group.visible=false;
@@ -146,5 +158,5 @@
       physicalLights:renderer.physicallyCorrectLights,exposure:renderer.toneMappingExposure}),
       dispose(){setEnabled(false);dispose();}};
   }
-  root.TempaStage={floorTextures,environment,layout,shadowEligible,create};
+  root.TempaStage={floorTextures,environment,layout,shadowEligible,supportsWebGL,create};
 })(typeof window!=='undefined'?window:globalThis);

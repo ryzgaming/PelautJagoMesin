@@ -148,3 +148,26 @@ test('shared Tempa look-dev uses installed bounds and excludes hidden/transparen
  assert.match(html,/TempaStage\.create\(T,renderer,scene,bounds,meshes/);
  assert.match(html,/tempaStage\?\.beforeRender/);assert.match(html,/tempaStage\.setEnabled\(tempaActive\)/);
 });
+
+
+test('Shinko reconstruction is a baked geometry candidate and never reuses R04 route bindings',()=>{
+ const root='apps/alur-workflow/src/features/publisher/review-runtime/';
+ const shell=fs.readFileSync(root+'viewer.html','utf8'),adapter=fs.readFileSync(root+'tempa-reconstruction.js','utf8');
+ const loader=fs.readFileSync(root+'load.ts','utf8'),build=fs.readFileSync('scripts/build-tempa.mjs','utf8');
+ assert.match(shell,/await window\.TempaReconstruction\.mount\(\{T,stage,sim,scene,renderer,canvas,camera,controls\}\);return;/);
+ assert.match(adapter,/TempaModel\.decodePack/);assert.match(adapter,/TempaModel\.buildReconstruction/);assert.match(adapter,/flow:'not-integrated'/);
+ assert.match(loader,/await sha256\(bytes\)!==entry.sha256/);
+ assert.match(build,/bake\.py/);assert.match(build,/TEMPA_SHINKO_BAKE_VERIFIED/);
+ assert.match(build,/dist\/alur\/tempa\/shinko/);
+});
+test('candidate composer injects mesh payload only for Shinko review',()=>{
+ const root='apps/alur-workflow/src/features/publisher/review-runtime/';
+ const mod={exports:{}};
+ new Function('module','exports',transformSync(fs.readFileSync(root+'assemble.ts','utf8'),{loader:'ts',format:'cjs'}).code)(mod,mod.exports);
+ const template=fs.readFileSync(root+'viewer.html','utf8'),tours=JSON.parse(fs.readFileSync(root+'tours.json','utf8'));
+ for(const id of ['shinko-gj-sim','tanabe-h74']){
+  const fixture='<script type="application/json" id="payload">'+JSON.stringify({id,catalog:{}})+'</script>'+'<script>/* fixture */</script>'.repeat(12);
+  const html=mod.exports.assembleReview(id,fixture,template,tours,{source:'window.TempaMaterial={};',presets:{},reconstruction:{id:'shinko_gj_80_25',label:'</script><script>bad</script>'}});
+  assert.equal(html.includes('id="om-tempa-model"'),id==='shinko-gj-sim');assert(!html.includes('</script><script>bad</script>'));
+ }
+});

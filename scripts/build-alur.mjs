@@ -17,3 +17,6 @@ await copyFile(new URL('index.html', output), new URL('form/index.html', output)
 
 // Publish verified artifact packages under the same admin-protected /alur route.
 await import('./build-artifacts.mjs');
+
+// Bake the owner-only Tempa geometry candidate on the existing free build worker.
+await import('./build-tempa.mjs');

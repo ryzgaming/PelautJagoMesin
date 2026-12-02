@@ -33,6 +33,7 @@ export default function OwnerMachinePreview({
     [error, setError] = useState(""),
     [expanded, setExpanded] = useState(false),
     [nativeFullscreen, setNativeFullscreen] = useState(false);
+  const [variant,setVariant]=useState<"tempa"|"simulation">("tempa");
   const frame = useRef<HTMLIFrameElement>(null),
     container = useRef<HTMLDivElement>(null),
     controller = useRef<AbortController | null>(null),
@@ -101,7 +102,7 @@ export default function OwnerMachinePreview({
     try {
       if(isReviewProduct(productId)) {
         const {loadReview}=await import("./review-runtime/load");
-        const prepared=await loadReview(alurBase,productId,current.signal);
+        const prepared=await loadReview(alurBase,productId,current.signal,productId==='shinko-gj-sim'?variant:'simulation');
         if(!current.signal.aborted)setHtml(prepared);
         return;
       }
@@ -200,7 +201,8 @@ export default function OwnerMachinePreview({
       }
     >
       <div>
-        <strong>{title} · {isReviewProduct(productId) ? "R12 review privat" : "workspace aktif"}</strong>
+        <strong>{title} · {productId==="shinko-gj-sim"&&variant==="tempa"?"Draf model Tempa":isReviewProduct(productId) ? "R12 review privat" : "workspace aktif"}</strong>
+        {productId==="shinko-gj-sim"&&<select aria-label="Model Shinko" value={variant} onChange={e=>{closePreview();setVariant(e.target.value==="simulation"?"simulation":"tempa");}}><option value="tempa">Model Tempa (draf)</option><option value="simulation">Simulasi lama (R12)</option></select>}
         {html && (
           <button
             onClick={() => void fullscreen()}
@@ -241,7 +243,7 @@ export default function OwnerMachinePreview({
           </h3>
           <p>
             {error ||
-              "Model dimuat saat Anda membukanya. Akses pemilik diperiksa melalui sesi admin Alur."}
+              (productId==="shinko-gj-sim"&&variant==="tempa"?"Model cor Tempa, urai dan potongan. Varian mechanical seal; tur/aliran lama belum dipetakan ke geometri ini.":"Model dimuat saat Anda membukanya. Akses pemilik diperiksa melalui sesi admin Alur.")}
           </p>
           {error && (
             <span className="owner-preview-error" role="alert">

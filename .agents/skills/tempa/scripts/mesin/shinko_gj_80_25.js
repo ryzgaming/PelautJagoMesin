@@ -365,6 +365,8 @@
       addInst(gBed, G.washerGeom(0.0095, 0.017, 0.003), M.zinc, anc, false);
       addInst(gBed, G.nutGeom(0.024, 0.013, 0.008, 0.012), M.zinc, anc.map((q) => ({ p: [q.p[0], 0.023, q.p[2]], d: q.d })), false);
 
+      // Production geometry review uses the same physical details but no lab-only flow markers.
+      if(c.visualOnly)return {};
       // penanda arah air (lab saja, bukan animasi aliran produksi)
       const coarse = matchMedia('(pointer:coarse)').matches, NW = coarse ? 320 : 560, wp = [];
       const wm = new THREE.InstancedMesh(G.withAux(new THREE.SphereGeometry(0.0034, 8, 6), 1.0),

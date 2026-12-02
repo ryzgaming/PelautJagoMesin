@@ -131,3 +131,8 @@ CI dan Pages commit 127e6bb lulus; kendala transfer aset privat/worker independe
 ### SHINKO-TEMPA-001 — acuan render Claude
 
 Pemilik menunjukkan lembar QA Tempa contoh Shinko sebagai acuan tampilan, bukan permintaan fitur baru. Gunakan rig asli Tempa bersama (refleksi lampu kamar mesin, ACES, lighting, diamond plate dan shadow) dalam owner preview pada model yang sama. Pertahankan bentuk/komponen R04, gerak, aliran dan tur; jangan mengimpor varian contoh tanpa audit. Material/lighting dapat dibandingkan dengan asli. Lihat [revisi visual](SHINKO-TEMPA-REVISION.md); QA visual aktual masih diperlukan.
+
+
+### SHINKO-TEMPA-002 — rekonstruksi geometri, bukan shader
+
+Pemilik menyetujui konsep bentuk fisik realistis dan meminta model di web. Kandidat actual Tempa SDF dibangun dari definisi contoh yang menghasilkan visual Claude melalui build kanonis, dengan full/lite dan AO bake, detail procedural asli, mode urai/potongan dan enam sudut dalam viewer Alur yang sama. Simulasi R12 tetap terpisah karena mechanical seal pada kandidat berbeda dari gland packing R04. Tur/rute belum dipetakan ulang. Status QA dan OEM UNVERIFIED; lihat [revisi Shinko](SHINKO-TEMPA-REVISION.md).

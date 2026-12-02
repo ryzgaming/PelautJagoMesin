@@ -124,19 +124,34 @@
      return s.a.clone().lerp(s.b,(d-s.start)/s.length);
    });
  }
- function routeVisibility(T,points,entries,camera,w,h){
-   if(!points.length)return 0;
+ function visibleRoutePoints(T,points,entries,camera,w,h){
+   if(!points.length)return [];
    const ray=new T.Raycaster();
    const blockers=entries.filter(e=>isVisible(e.o)&&e.mats.some(m=>m.visible!==false&&(!m.transparent||m.opacity>=.85))).map(e=>e.o);
-   let clear=0;
+   const clear=[];
    for(const p of points){
      if(!project(T,camera,p,w,h)?.on)continue;
      const d=p.clone().sub(camera.position),length=d.length();
      if(length<=.002)continue;
      ray.set(camera.position,d.normalize());ray.near=.001;ray.far=length-.001;
-     if(!ray.intersectObjects(blockers,false).some(allowedHit))clear++;
+     if(!ray.intersectObjects(blockers,false).some(allowedHit))clear.push(p);
    }
-   return clear/points.length;
+   return clear;
+ }
+ function routeVisibility(T,points,entries,camera,w,h){
+   return points.length?visibleRoutePoints(T,points,entries,camera,w,h).length/points.length:0;
+ }
+ // Select the visible centerline sample nearest the route's arc-length midpoint.
+ // A flow label must not silently fall back to an unrelated opaque pipe wall.
+ function routeAnchor(points,clear){
+   if(!clear.length)return null;
+   const mid=(points.length-1)/2;
+   let best=null,dist=Infinity;
+   for(const p of clear){
+     const i=points.indexOf(p);
+     if(i>=0&&Math.abs(i-mid)<dist){best=p;dist=Math.abs(i-mid);}
+   }
+   return best?{point:best.clone(),kind:'route'}:null;
  }
  function planTour(T,model,entries,camera,step,w,h,view,choose,place,showRoutes=true){
    const targets=targetMeshes(model,step.target),box=boxOf(T,targets);
@@ -167,7 +182,8 @@
        const fit=fitView(T,focus,{p:dir.toArray(),t:[0,0,0]},c.aspect,c.fov);
        fit.position.copy(fit.target).addScaledVector(dir,fit.distance*zoom);fit.distance*=zoom;
        c.position.copy(fit.position);c.lookAt(fit.target);c.updateMatrixWorld(true);
-       const anchor=visibleSurface(T,targets,entries,c.position,box),q=anchor&&project(T,c,anchor.point,w,h);
+       const clear=visibleRoutePoints(T,samples,entries,c,w,h);
+       const anchor=routeLink?routeAnchor(samples,clear):visibleSurface(T,targets,entries,c.position,box),q=anchor&&project(T,c,anchor.point,w,h);
        const rect=screenRect(T,c,box,w,h),lw=Math.min(w-16,w<=600?176:220),lh=65;
        const layout=q?.on?place(w,h,lw,lh,q.x,q.y,rect):null;
        const cover=layout&&rect?Math.max(0,Math.min(layout.x+lw,rect.right)-Math.max(layout.x,rect.left))*Math.max(0,Math.min(layout.y+lh,rect.bottom)-Math.max(layout.y,rect.top))/(lw*lh):1;
@@ -175,7 +191,7 @@
        const focusSpan=rect?Math.max((rect.right-rect.left)/w,(rect.bottom-rect.top)/h):0;
        const inside=entries.some(e=>isVisible(e.o)&&!e.o.isInstancedMesh&&new T.Box3().setFromObject(e.o).containsPoint(c.position));
        const turn=camera.position.clone().sub(fit.target).normalize().angleTo(dir)/Math.PI;
-       const routeVisible=inside?0:routeVisibility(T,samples,entries,c,w,h);
+       const routeVisible=inside||!samples.length?0:clear.length/samples.length;
        candidates.push({fit,anchor,az,el,zoom,metrics:{anchorClear:!!anchor,anchorOnscreen:!!q?.on,labelFits:!!layout,contextVisible,routeVisible,routeSamples:samples.length,focusSpan,labelCover:cover,cameraInside:inside,turn}});
      }
    }
@@ -188,5 +204,5 @@
    return {fit,box,targets,anchor:valid?best.anchor:null,quality:valid?'candidate-clear':'needs-visual-review',
      candidates:candidates.map(x=>({az:x.az,el:x.el,zoom:x.zoom,...x.metrics})),selected:best?{az:best.az,el:best.el,zoom:best.zoom,score:best.score}:null};
  }
- root.TempaReviewBindings={fitView,visibleCoreBounds,framing,pipeRoutes,tourSteps,targetMeshes,boxOf,project,screenRect,visibleSurface,routeSamplePoints,routeVisibility,planTour};
+ root.TempaReviewBindings={fitView,visibleCoreBounds,framing,pipeRoutes,tourSteps,targetMeshes,boxOf,project,screenRect,visibleSurface,routeSamplePoints,visibleRoutePoints,routeAnchor,routeVisibility,planTour};
 })(typeof window!=='undefined'?window:globalThis);

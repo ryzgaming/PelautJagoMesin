@@ -194,7 +194,9 @@
      if(now-lastLabelCheck<125)return;
      lastLabelCheck=now;const step=stepAt(),w=stage.clientWidth,h=stage.clientHeight;
      const targets=binding.targetMeshes(model,step.target),box=binding.boxOf(T,targets);
-     const anchor=binding.visibleSurface(T,targets,entries,camera.position,box);
+     const link=step.route&&flow?.group.visible?binding.pipeRoutes().links[step.route]:null;
+     const samples=binding.routeSamplePoints(T,link);
+     const anchor=link?binding.routeAnchor(samples,binding.visibleRoutePoints(T,samples,entries,camera,w,h)):binding.visibleSurface(T,targets,entries,camera.position,box);
      const q=anchor&&binding.project(T,camera,anchor.point,w,h);
      if(!q?.on){hideTourLabel();return;}
      const label=$('tour-live'),svg=$('tour-step-leader');
@@ -206,7 +208,7 @@
      svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.removeAttribute('hidden');
      for(const line of svg.querySelectorAll('line')){line.setAttribute('x1',layout.sx);line.setAttribute('y1',layout.sy);line.setAttribute('x2',q.x);line.setAttribute('y2',q.y);}
      for(const dot of svg.querySelectorAll('circle')){dot.setAttribute('cx',q.x);dot.setAttribute('cy',q.y);}
-     tourLabelProbe={step:step.step_id,target:step.target,copy:step.label,anchor:[q.x,q.y],world:anchor.point.toArray(),leaderStart:[layout.sx,layout.sy],leaderLength:layout.length-3,rect:[layout.x,layout.y,lw,lh],stage:[w,h]};
+     tourLabelProbe={step:step.step_id,target:step.target,anchorKind:anchor.kind||'part',route:anchor.kind==='route'?step.route:null,copy:step.label,anchor:[q.x,q.y],world:anchor.point.toArray(),leaderStart:[layout.sx,layout.sy],leaderLength:layout.length-3,rect:[layout.x,layout.y,lw,lh],stage:[w,h]};
    }
    function poseTour(){
      const sec=elapsed();

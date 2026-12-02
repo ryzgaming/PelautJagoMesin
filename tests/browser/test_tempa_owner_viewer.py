@@ -194,6 +194,9 @@ def run(browser, width, height, pack, fallback=False):
                 if info["label"]:
                     label=info["label"]
                     assert label["leaderLength"]>=49 and label["copy"] and len(label["copy"])<=84, label
+                    if i in (2,5):
+                        assert label["anchorKind"]=="route",label
+                        assert label["route"]==("suction_demo" if i==2 else "discharge_demo"),label
                 page.locator("#model").screenshot(path=str(OUT/f"{name}-tour-{i+1}.png"), timeout=120000, animations="disabled")
                 (OUT/f"{name}-tour-{i+1}.json").write_text(json.dumps(info,indent=2))
                 if i in (2,5):

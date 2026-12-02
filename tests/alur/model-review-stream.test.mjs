@@ -341,3 +341,21 @@ test('Tempa discharge focus includes the attached casing and full partial link i
    assert(b.framing(T,camera,extent).allInFrame,'flow focus must include casing and complete known link');
  }
 });
+
+test('Tempa flow labels attach to an actually visible centerline sample, never a blocked wall',async()=>{
+ const T=await import('three');
+ const b=new Function('window',fs.readFileSync('apps/alur-workflow/src/features/publisher/review-runtime/tempa-review-bindings.js','utf8')+';return window.TempaReviewBindings;')({});
+ const samples=b.routeSamplePoints(T,{spans:[{points:[[0,0,0],[0,1,0]]}]},7);
+ const c=new T.PerspectiveCamera(45,1,.01,10);c.position.set(0,.5,2);c.lookAt(0,.5,0);c.updateMatrixWorld(true);
+ const blocker=new T.Mesh(new T.BoxGeometry(.4,.12,.1),new T.MeshBasicMaterial());
+ blocker.position.set(0,.5,1);blocker.updateMatrixWorld(true);
+ const entry={o:blocker,mats:[blocker.material]};
+ const clear=b.visibleRoutePoints(T,samples,[],c,600,600);
+ assert.equal(clear.length,7);assert(b.routeAnchor(samples,clear).point.equals(samples[3]));
+ const partial=b.visibleRoutePoints(T,samples,[entry],c,600,600);
+ assert(partial.length>0&&partial.length<7);
+ assert(!partial.includes(samples[3]));assert(partial.some(p=>p.equals(b.routeAnchor(samples,partial).point)));
+ blocker.scale.y=20;blocker.updateMatrixWorld(true);
+ assert.equal(b.routeAnchor(samples,b.visibleRoutePoints(T,samples,[entry],c,600,600)),null);
+ blocker.visible=false;assert(b.routeAnchor(samples,b.visibleRoutePoints(T,samples,[entry],c,600,600)).point.equals(samples[3]));
+});

@@ -96,3 +96,39 @@ test('Tempa surface variant uses original Three r128 and keeps textured and tran
  assert.equal(create(T,api,p,new T.Mesh(protectedGeometry,base),base,'hemat'),null);
  assert.equal(create(T,api,p,new T.Mesh(g,base),base,'hemat').defines.LOWQ,'');
 });
+
+
+test('bounded Tempa contact estimate darkens nearby real surfaces and preserves geometry',async()=>{
+ const T=await import('three'),scope={};
+ const api=new Function('window',fs.readFileSync('.agents/skills/tempa/scripts/contact-ao.js','utf8')+';return window.TempaContactAO;')(scope);
+ const materialApi=new Function('window',fs.readFileSync('.agents/skills/tempa/scripts/tempa-material.js','utf8')+';return window.TempaMaterial;')({});
+ function run(gap,shared=false){
+  const a=new T.PlaneGeometry(1,1,14,14),b=new T.PlaneGeometry(1,1,14,14);
+  materialApi.withAux(T,a,1);a.userData.omTempaNeutralAux=true;
+  const m=new T.Mesh(a),other=new T.Mesh(shared?a:b);other.position.z=gap;
+  m.updateMatrixWorld(true);other.updateMatrixWorld(true);
+  const pos=a.attributes.position,index=a.index,before=Array.from(pos.array);
+  let time=0;const bake=api.create(T,[{mesh:m,target:true,occluder:true},{mesh:other,occluder:true}],{samples:1400,vertices:1000,cpuMs:100000,clock:()=>++time*.001});
+  for(let i=0;i<10000&&!bake.probe().done;i++)bake.advance(20);
+  const p=bake.probe();assert(p.done);assert.equal(a.attributes.position,pos);assert.equal(a.index,index);assert.deepEqual(Array.from(pos.array),before);
+  const av=Array.from(a.attributes.aux.array).filter((_,i)=>i%4===0);return {p,av};
+ }
+ const near=run(.009),far=run(1),shared=run(.009,true);
+ assert(near.p.completedVertices>0&&near.p.samples<=1400&&near.p.bakedAO===false);
+ assert(Math.min(...near.av)<220);assert(Math.min(...far.av)>240);
+ assert.equal(shared.p.completedVertices,0);
+});
+test('Tempa contact preparation is bounded and does not run while operating',()=>{
+ const s=fs.readFileSync('apps/alur-workflow/src/features/publisher/review-runtime/viewer.html','utf8');
+ assert.match(s,/function tickTempaContact\(\)[\s\S]*?started\|\|tourActive/);
+ assert.match(s,/tempaContact\.advance\(4\)/);assert.match(s,/bakedAO:false,contactAO:/);
+});
+
+test('contact estimate obeys a forced CPU budget without changing unprocessed AUX',async()=>{
+ const T=await import('three'),api=new Function('window',fs.readFileSync('.agents/skills/tempa/scripts/contact-ao.js','utf8')+';return window.TempaContactAO;')({});
+ const g=new T.PlaneGeometry(1,1,12,12),m=new T.Mesh(g),a=new Uint8Array(g.attributes.position.count*4);
+ for(let i=0;i<a.length;i+=4)a[i]=255;
+ g.setAttribute('aux',new T.BufferAttribute(a,4,true));g.userData.omTempaNeutralAux=true;m.updateMatrixWorld(true);
+ let now=0;const bake=api.create(T,[{mesh:m,target:true,occluder:true}],{samples:300,vertices:500,cpuMs:20,clock:()=>now+=50});
+ assert(bake.advance(4).done);assert.equal(bake.probe().completedVertices,0);assert(a.every((v,i)=>v===(i%4===0?255:0)));
+});

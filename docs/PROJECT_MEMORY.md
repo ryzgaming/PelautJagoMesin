@@ -121,3 +121,8 @@ Pemilik meminta memakai pusat keahlian terbaru untuk revisi pompa sentrifugal; d
 ### SHINKO-TEMPA-001 — kandidat permukaan di viewer yang sama
 
 Pemilik meminta hasil yang dapat diperiksa. Aktifkan draf WebGL Shinko owner preview dari material Tempa kanonis dengan AUX netral (belum bake AO), perbandingan material asli dan fallback; warna, mesh, animasi, data tur dan hak akses tetap. Bukan pengganti GLB asli; bake offline serta QA independen masih terbuka. Lihat [brief/status](SHINKO-TEMPA-REVISION.md).
+
+
+### SHINKO-TEMPA-001 — alternatif AO kontak tanpa transfer
+
+CI dan Pages commit 127e6bb lulus; kendala transfer aset privat/worker independen tetap. Modul `contact-ao.js` dipakai pada Shinko owner preview dengan sampling mesh terpasang dan batas kerja CPU. Material asli tetap tersedia; tidak ada bake GLB penuh atau klaim QA. Rincian [brief](SHINKO-TEMPA-REVISION.md).

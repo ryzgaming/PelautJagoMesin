@@ -476,6 +476,8 @@ class ValveSoftwareRenderer {
     const n=this.normalMatrix.getNormalMatrix(mesh.matrixWorld).elements;
     const mat=Array.isArray(mesh.material)?mesh.material[0]:mesh.material; if (!mat || !mat.color || !normal) return;
     const selected=mat.emissive && mat.emissive.g > .035;
+    const aux=mat.userData.omTempaPreview&&geom.userData.omTempaNeutralAux?geom.attributes.aux:null;
+    const contact=aux?.array instanceof Uint8Array&&aux.count===pos.count?aux.array:null;
     const color=mat.color.clone(),clip=mesh.userData.r05Clip,wm=mesh.matrixWorld.elements,cp=data.plane;const rgb=selected?[color.r*.85+.025,color.g*.85+.08,color.b*.85+.045]:[color.r,color.g,color.b];
     for (let i=0;i<pos.count;i++) {
       const x=pos.getX(i), y=pos.getY(i), z=pos.getZ(i);
@@ -489,6 +491,7 @@ class ValveSoftwareRenderer {
       const rim=Math.max(0,.75*nx+.38*ny-.54*nz);
       const sheen=Math.max(0,-.29*nx+.48*ny+.83*nz);
       shade[i]=.24+.66*key+.18*rim+(mat.metalness>.5?.25:.09)*Math.pow(sheen,18);
+      if(contact)shade[i]*=.45+.55*contact[4*i]/255;
     }
     const ghost=mat.transparent&&mat.opacity<.999;const index=geom.index ? geom.index.array : null,colors=ghost?this.ghostColor:this.color,depths=ghost?this.ghostDepth:this.depth;
     const palette=new Uint32Array(256);
@@ -1038,7 +1041,7 @@ function installR06Details(T,root,data,r05){
 }
 
 // Tempa preview uses the existing material shader and original installed mesh.
-// Neutral AUX is intentional: this is NOT an offline AO bake or OEM material identification.
+// AUX begins neutral; the optional bounded contact estimate is not an offline AO bake or OEM material identification.
 function createTempaSurfaceCandidate(T,api,presets,mesh,base,quality){
   const g=mesh.geometry;
   if(!api||!presets||!base?.isMeshStandardMaterial||!g?.attributes?.position||
@@ -1052,13 +1055,13 @@ function createTempaSurfaceCandidate(T,api,presets,mesh,base,quality){
   if(!presets[key])return null;
   const p={...presets[key],metal:base.metalness,
     rough:Math.max(metal?.30:.48,Math.min(.92,base.roughness)),
-    cc:metal?0:.10,ccr:.36,grime:0,
+    cc:metal?0:.10,ccr:.36,grime:.18,
     bump:Math.min(metal?.19:.23,presets[key].bump??.16),
     mottle:metal?.025:.045,rvar:.18,spangle:metal?.06:0};
   // Never replace a pre-existing attribute; a neutral constant must not masquerade as baked AO.
   if(g.getAttribute('aux')&&!g.userData.omTempaNeutralAux)return null;
   if(!g.getAttribute('aux')){api.withAux(T,g,1);g.userData.omTempaNeutralAux=true;}
-  const m=api.create(T,p,{aux:'aux',kualitas:quality,side:base.side,env:Math.min(base.envMapIntensity??1,metal?.74:.54)});
+  const m=quality==='cpu'?base.clone():api.create(T,p,{aux:'aux',kualitas:quality,side:base.side,env:Math.min(base.envMapIntensity??1,metal?.74:.54)});
   m.name=base.name;m.color.copy(base.color);m.emissive.copy(base.emissive);
   for(const k of ['emissiveIntensity','opacity','transparent','depthWrite','depthTest','depthFunc','colorWrite','side',
       'alphaTest','blending','blendSrc','blendDst','blendEquation','blendSrcAlpha','blendDstAlpha','blendEquationAlpha',
@@ -1106,9 +1109,9 @@ function tempaMaterialSnapshot(mats){
   root.traverse(o=>{const id=model.parser.associations.get(o)?.nodes;
     if(id!==undefined)objects.set(model.parser.json.nodes[id].name,o);objects.set(o.name,o);});
   for(const p of parts){const o=objects.get(p.node);if(o)owners.set(o,p);}
-  const tempaAvailable=data.id==='shinko-gj-sim'&&!!window.TempaMaterial&&!!window.__omTempaPresets&&!renderer.isSoftware;
-  const tempaQuality=window.matchMedia?.('(max-width: 760px), (pointer: coarse)').matches?'hemat':'tinggi';
-  let tempaCount=0,tempaSkipped=0,tempaFailed=false;
+  const tempaAvailable=data.id==='shinko-gj-sim'&&!!window.TempaMaterial&&!!window.__omTempaPresets;
+  const tempaQuality=renderer.isSoftware?'cpu':window.matchMedia?.('(max-width: 760px), (pointer: coarse)').matches?'hemat':'tinggi';
+  let tempaCount=0,tempaSkipped=0,tempaFailed=false,tempaContact=null,tempaContactState={status:'unavailable',done:true,completedVertices:0};
   root.traverse(o=>{
     if(!o.isMesh)return;
     let parent=o,ancestry=[];
@@ -1410,6 +1413,14 @@ function tempaMaterialSnapshot(mats){
     $('xray').setAttribute('aria-pressed',String(xray));r12XrayHUD();$('r08-inner-focus').hidden=!(xray||cutState.enabled);$('r08-inspect-tools').hidden=!(xray||cutState.enabled||started);dirty=true;
   }
   let tempaActive=false;
+  function tempaButton(){
+    const b=$('tempa-material-toggle');
+    b.setAttribute('aria-pressed',String(tempaActive));
+    b.disabled=tempaFailed||!tempaCount;
+    const label=tempaContactState.completedVertices?'AO estimasi':tempaContactState.done?'draf':'siapkan AO';
+    b.textContent=tempaFailed?'Tempa tidak tersedia':!tempaCount?'Material asli':tempaActive?(renderer.isSoftware?'Tempa ringan · ':'Tempa · ')+label:'Material asli';
+    b.title=tempaFailed?'Shader gagal; material asli dipertahankan.':'Bandingkan material pada pose yang sama. AO kontak terpasang: '+tempaContactState.status+'; bukan bake penuh.';
+  }
   function setTempaSurface(on){
     tempaActive=Boolean(on&&tempaAvailable&&tempaCount&&!tempaFailed);
     for(const e of meshes){
@@ -1417,24 +1428,38 @@ function tempaMaterialSnapshot(mats){
       e.orig=tempaActive?e.candidateOrig:e.baseOrig;
       e.o.material=e.mats.length===1?e.mats[0]:e.mats;
     }
-    if(tempaAvailable)renderer.toneMappingExposure=tempaActive?.70:.76;
-    const b=$('tempa-material-toggle');
-    b.setAttribute('aria-pressed',String(tempaActive));
-    b.disabled=renderer.isSoftware||tempaFailed||!tempaCount;
-    b.textContent=tempaFailed?'Tempa tidak tersedia':renderer.isSoftware?'Tempa perlu WebGL':!tempaCount?'Material asli':tempaActive?'Tempa · draf':'Material asli';
-    b.title=tempaFailed?'Shader kandidat gagal. Material asli dipertahankan.':renderer.isSoftware?'Renderer CPU memakai material asli.':'Bandingkan tampilan; Tempa memakai AUX netral, AO belum dibake.';
-    visual();dirty=true;
+    if(tempaAvailable&&!renderer.isSoftware)renderer.toneMappingExposure=tempaActive?.70:.76;
+    tempaButton();visual();dirty=true;
   }
   function initTempaSurface(){
     if(data.id!=='shinko-gj-sim'||!window.__omTempaPresets)return;
-    const b=$('tempa-material-toggle');b.hidden=false;
-    b.onclick=()=>setTempaSurface(!tempaActive);
-    // All source meshes and original material objects remain available for comparison.
+    const b=$('tempa-material-toggle');b.hidden=false;b.onclick=()=>setTempaSurface(!tempaActive);
+    if(tempaAvailable&&tempaCount&&!tempaFailed&&window.TempaContactAO){
+      try{
+        root.updateMatrixWorld(true);
+        tempaContact=window.TempaContactAO.create(T,meshes.map(e=>({mesh:e.o,
+          occluder:e.baseMats.some(m=>m.isMeshStandardMaterial&&!m.transparent&&m.opacity>=.99),
+          target:e.candidateMats.some(m=>m.userData.omTempaPreview),
+          priority:/CASING|MOTOR|HOUSING|COVER|BED|DISCH|SUCT|IMPELLER|SHAFT/i.test(e.p?.node||'')?1:0
+        })),tempaQuality==='tinggi'?{samples:24000,vertices:36000,cpuMs:1600}:{samples:12000,vertices:16000,cpuMs:900});
+        tempaContactState=tempaContact.probe();
+      }catch(err){console.warn('Tempa contact estimate unavailable',err);}
+    }
     setTempaSurface(true);
     window.__omTempaPreview={probe:()=>({active:tempaActive,eligible:tempaCount,skipped:tempaSkipped,
       renderer:renderer.isSoftware?'CPU':'WebGL',failed:tempaFailed,quality:tempaQuality,
-      bakedAO:false,geometryChanged:false,exposure:renderer.toneMappingExposure??null,
+      bakedAO:false,contactAO:{...tempaContactState},geometryChanged:false,exposure:renderer.toneMappingExposure??null,
       materialEntries:meshes.length,parts:parts.length,time:t,started,playing})};
+  }
+  function tickTempaContact(){
+    if(!tempaContact||tempaContactState.done||started||tourActive||!tempaActive||tempaFailed||spread!==0||xray||cutState.enabled)return;
+    tempaContactState=tempaContact.advance(4);
+    if(tempaContactState.done){
+      // Shroud reveal uses the same vertex order with a subset of triangles.
+      if(academyOpenGeometry&&academyOriginal?.userData.omTempaNeutralAux&&academyOriginal.attributes.aux?.count===academyOpenGeometry.attributes.position.count)
+        academyOpenGeometry.setAttribute('aux',academyOriginal.attributes.aux);
+      tempaButton();dirty=true;
+    }
   }
   function resetOffsets(){while(moved.length){const [obj,pos]=moved.pop();obj.position.copy(pos);}}
   function place(){
@@ -1944,6 +1969,7 @@ function tempaMaterialSnapshot(mats){
 
   function frame(now){
     requestAnimationFrame(frame);
+    tickTempaContact();
     if(!playing&&!dirty&&!(tourActive&&engine.playing)){last=now;return;}
     if((playing||(tourActive&&engine.playing))&&!dirty&&renderer.isSoftware&&now-last<48)return;
     const dt=last?Math.max(0,Math.min(.25,(now-last)/1000)):0;last=now;

@@ -151,3 +151,7 @@ pemilik dan melalui pemilik runtime yang ada.
 - Contoh Shinko dibuat satu agen (Claude) tanpa subagen dan belum diperiksa QA independen.
 - Jangan mengarang data pabrikan, jumlah komponen, atau master model. Revisi GLB tidak menambah akurasi bentuk;
   ia hanya menambah realisme permukaan.
+
+## Alternatif preview ringan tanpa Blender/transfer GLB
+
+`scripts/contact-ao.js` menghitung estimasi AO kontak berbasis vertex/centroid pada scene terpasang dengan batas sampel, vertex dan waktu CPU. Hanya mengisi kanal AO dari AUX netral yang dibuat oleh material kandidat; tidak mengubah geometri/GLB, tidak mengunggah atau menjalankan bake setiap frame. Dipakai pada preview pemilik Shinko di runtime bersama, ketika mesin berhenti. Mode CPU hanya memperkirakan bayangan kontak, bukan shader WebGL. Hasil parsial dan keterbatasan dicatat. Ini bukan pengganti bake penuh `realisme_glb.py`, render pembanding atau QA independen. Untuk model lain integrasikan dan uji sesuai akses serta anggaran perangkat.

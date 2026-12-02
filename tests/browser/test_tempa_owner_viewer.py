@@ -101,15 +101,23 @@ def run(browser, width, height, pack, fallback=False):
             f.locator('[data-mode=system]').click(timeout=60000)
             wait_eval(f, "()=>window.__omTempaReconstructionProbe().mode==='rakitan'", timeout=120000)
             # Same actual iframe: shared transport and geometry-aware tour.
+            f.locator("#main-play").click(timeout=60000)
+            wait_eval(f, "()=>window.__omTempaReconstructionProbe().spin>0.01", timeout=120000)
+            f.locator("#r12-pause").click(timeout=60000)
             saved=f.evaluate("()=>window.__omTempaReconstructionProbe()")
+            assert saved["paused"] and saved["spin"]>0
             f.locator("#tour-launch").click(timeout=60000)
             wait_eval(f, "()=>window.__omTempaTourProbe()?.candidates.length===16", timeout=120000)
             f.locator("#tour-play").click(timeout=60000)
             for i in range(6):
                 f.locator("#tour-progress").evaluate("(e,v)=>{e.value=String(v);e.dispatchEvent(new Event('input',{bubbles:true}));}", i*6+2)
-                wait_eval(f, "(i)=>window.__omTempaTourProbe()?.index===i", arg=i, timeout=120000)
+                wait_eval(f, "(i)=>{const p=window.__omTempaTourProbe();return p?.index===i&&p.rendered?.index===i&&p.rendered.elapsed===i*6+2&&!p.rendered.playing&&p.rendered.triangles>1000}", arg=i, timeout=120000)
                 info=f.evaluate("()=>window.__omTempaTourProbe()")
                 assert len(info["candidates"])==16 and info["qa"]=="UNVERIFIED",info
+                if info["selected"]:
+                    choice=info["selected"]
+                    picked=next(c for c in info["candidates"] if all(c[k]==choice[k] for k in ("az","el","zoom")))
+                    assert not picked["cameraInside"],picked
                 if info["label"]:
                     label=info["label"]
                     assert label["leaderLength"]>=49 and label["copy"] and len(label["copy"])<=84, label
@@ -119,7 +127,19 @@ def run(browser, width, height, pack, fallback=False):
             assert f.evaluate("()=>window.__omTempaTourProbe()===null")
             restored=f.evaluate("()=>window.__omTempaReconstructionProbe()")
             assert restored["mode"]==saved["mode"] and restored["spin"]==saved["spin"] and restored["running"]==saved["running"]
+            assert restored["paused"]==saved["paused"]
             assert restored["flowProbe"]["phase_m"]==saved["flowProbe"]["phase_m"]
+            assert restored["dischargeProbe"]["phase_m"]==saved["dischargeProbe"]["phase_m"]
+            f.locator("#r12-stop").click(timeout=60000)
+        if fallback:
+            f.locator("#tour-launch").click(timeout=60000)
+            wait_eval(f, "()=>window.__omTempaTourProbe()?.rendered?.triangles>1000", timeout=120000)
+            f.locator("#tour-progress").evaluate("(e)=>{e.value='14';e.dispatchEvent(new Event('input',{bubbles:true}));}")
+            wait_eval(f, "()=>{const p=window.__omTempaTourProbe();return p?.rendered?.index===2&&p.rendered.elapsed===14&&!p.rendered.playing}", timeout=120000)
+            page.locator("#model").screenshot(path=str(OUT/f"{name}-tour-3.png"), timeout=120000, animations="disabled")
+            (OUT/f"{name}-tour-3.json").write_text(json.dumps(f.evaluate("()=>window.__omTempaTourProbe()"),indent=2))
+            f.locator("#tour-close").click(timeout=60000)
+            assert f.evaluate("()=>window.__omTempaTourProbe()===null")
         # Capture actual iframe output, not a generated illustration.
         page.locator("#model").screenshot(path=str(OUT/f"{name}.png"), timeout=120000, animations="disabled")
         assert not errors, errors

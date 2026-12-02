@@ -276,3 +276,24 @@ test('Tempa tutorial binds real target ids and shares camera scoring and flow cl
  assert(f.probe('suction_demo').phase_m>p);f.restoreClock(token);assert.equal(f.probe('suction_demo').phase_m,p);assert(!f.running);
  assert.throws(()=>f.restoreClock(token),/consumed/);f.dispose();
 });
+
+test('Tempa rejects inside-box camera candidates before scoring, including procedural-only isolation',async()=>{
+ const T=await import('three'),root='apps/alur-workflow/src/features/publisher/review-runtime/';
+ const read=p=>fs.readFileSync(p,'utf8');
+ const b=new Function('window',read(root+'tempa-review-bindings.js')+';return window.TempaReviewBindings;')({});
+ const shell=read(root+'viewer.html');
+ const choose=new Function(shell.match(/function tourCameraQuality\([\s\S]*?(?=\n  let tourCameraPlan)/)[0]+';return chooseTourCamera;')();
+ const place=new Function(shell.match(/function tourLabelPlacement\([\s\S]*?(?=\n  function tourPins\()/)[0]+';return tourLabelPlacement;')();
+ const target=new T.Mesh(new T.BoxGeometry(.1,.1,.1),new T.MeshBasicMaterial());
+ target.userData.part='coupling';target.updateMatrixWorld(true);
+ const camera=new T.PerspectiveCamera(30,1,.005,40);camera.position.set(0,0,1);camera.lookAt(0,0,0);camera.updateMatrixWorld(true);
+ const model={meshByName:{},pickables:[target],coreBounds:new T.Box3().setFromObject(target)};
+ const step=b.tourSteps[1],view={p:[0,0,1],t:[0,0,0]},entry=o=>({o,mats:[o.material]});
+ const initial=b.planTour(T,model,[entry(target)],camera,step,600,600,view,choose,place);
+ assert.equal(initial.candidates.length,16);
+ const obstacle=new T.Mesh(new T.BoxGeometry(4,4,4),new T.MeshBasicMaterial());obstacle.updateMatrixWorld(true);
+ const safe=b.planTour(T,model,[entry(target),entry(obstacle)],camera,step,600,600,view,cs=>{assert(cs.every(c=>!c.metrics.cameraInside));return choose(cs);},place);
+ assert(safe.candidates.every(c=>c.cameraInside));
+ assert.equal(safe.selected,null);assert.equal(safe.anchor,null);assert.equal(safe.quality,'needs-visual-review');
+ assert(!new T.Box3().setFromObject(obstacle).containsPoint(safe.fit.position));
+});

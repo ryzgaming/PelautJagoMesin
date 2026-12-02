@@ -55,3 +55,44 @@ test('automatic tour camera chooses visibility, context, route and readable labe
  assert.match(shell,/window\.__omTourCamera=\{probe:/);assert.match(shell,/ray\.intersectObjects\(candidates,false\)/);
  assert.match(shell,/for\(const zoom of \[1,1\.33\]\)/);
 });
+
+
+test('Tempa candidate is only composed into the Shinko owner preview',()=>{
+ const root='apps/alur-workflow/src/features/publisher/review-runtime/';
+ const mod={exports:{}};
+ new Function('module','exports',transformSync(fs.readFileSync(root+'assemble.ts','utf8'),{loader:'ts',format:'cjs'}).code)(mod,mod.exports);
+ const {assembleReview}=mod.exports;
+ const template=fs.readFileSync(root+'viewer.html','utf8'),tours=JSON.parse(fs.readFileSync(root+'tours.json','utf8'));
+ const assets={source:'window.TempaMaterial={fixture:true};',presets:{cat_mesin:{warna:'#123456'}}};
+ for(const id of ['shinko-gj-sim','tanabe-h74','alfa-laval-mab206s']){
+  const fixture='<script type="application/json" id="payload">'+JSON.stringify({id,catalog:{}})+'</script>'+'<script>/* fixture */</script>'.repeat(12);
+  const html=assembleReview(id,fixture,template,tours,assets);
+  assert.equal(html.includes(assets.source),id==='shinko-gj-sim');
+  assert(!html.includes('@@OM_'));
+  assert.match(html,/Content-Security-Policy/);
+ }
+});
+test('Tempa surface variant uses original Three r128 and keeps textured and transparent parts intact',async()=>{
+ const T=await import('three');
+ const api=new Function('window',fs.readFileSync('.agents/skills/tempa/scripts/tempa-material.js','utf8')+';return window.TempaMaterial;')({});
+ const p=JSON.parse(fs.readFileSync('.agents/skills/tempa/references/preset-material.json','utf8')).preset;
+ const shell=fs.readFileSync('apps/alur-workflow/src/features/publisher/review-runtime/viewer.html','utf8');
+ const code=/function createTempaSurfaceCandidate\([\s\S]*?(?=\nfunction tempaMaterialSnapshot)/.exec(shell);assert(code);
+ const create=new Function(code[0]+';return createTempaSurfaceCandidate;')();
+ const g=new T.BoxGeometry(1,2,3),pos=g.getAttribute('position'),idx=g.index;
+ const base=new T.MeshStandardMaterial({color:0x6b9688,metalness:.1,roughness:.2});
+ const original=base.color.clone();
+ const m=create(T,api,p,new T.Mesh(g,base),base,'tinggi');
+ assert(m?.isMeshPhysicalMaterial&&m.userData.omTempaPreview);assert(m.color.equals(original));assert(base.color.equals(original));
+ assert.equal(base.roughness,.2);assert.equal(m.roughness,.48);assert.equal(g.getAttribute('position'),pos);assert.equal(g.index,idx);
+ const aux=g.getAttribute('aux');assert.equal(aux.itemSize,4);assert.equal(aux.normalized,true);assert.equal(aux.count,pos.count);
+ for(let i=0;i<aux.array.length;i+=4)assert.deepEqual(Array.from(aux.array.slice(i,i+4)),[255,0,0,0]);
+ const sh={uniforms:{},vertexShader:T.ShaderLib.physical.vertexShader,fragmentShader:T.ShaderLib.physical.fragmentShader};m.onBeforeCompile(sh);
+ assert.match(sh.vertexShader,/attribute vec4 aux/);assert.match(sh.fragmentShader,/uMottle/);assert.match(sh.fragmentShader,/ambientOcclusion/);
+ const tex=new T.MeshStandardMaterial({map:new T.Texture()});
+ assert.equal(create(T,api,p,new T.Mesh(new T.BoxGeometry(),tex),tex,'hemat'),null);
+ const clear=new T.MeshStandardMaterial({transparent:true,opacity:.4});assert.equal(create(T,api,p,new T.Mesh(g,clear),clear,'hemat'),null);
+ const protectedGeometry=new T.BoxGeometry();protectedGeometry.setAttribute('aux',new T.BufferAttribute(new Float32Array(protectedGeometry.attributes.position.count*4),4));
+ assert.equal(create(T,api,p,new T.Mesh(protectedGeometry,base),base,'hemat'),null);
+ assert.equal(create(T,api,p,new T.Mesh(g,base),base,'hemat').defines.LOWQ,'');
+});

@@ -116,3 +116,8 @@ Pemilik meminta membaca Tempa dan menyusun semua keahlian di repo. Baseline `94c
 ## SHINKO-TEMPA-001 · 2 Desember 2026 · persiapan revisi pompa
 
 Pemilik meminta memakai pusat keahlian terbaru untuk revisi pompa sentrifugal; dipilih Shinko GJ 80-25. [Brief revisi](SHINKO-TEMPA-REVISION.md) dan bridge privat menggunakan source manifest aktif, Tempa B2 kanonis, guard hash, serta verifikasi bahwa GLB tidak berubah selain AUX/preset. Sumber R04 privat dan tambahan runtime R05/R06 dipertahankan. Belum ada hasil bake aktual, subagen atau QA visual independen; jangan klaim viewer berubah. Tidak ada perubahan katalog, database atau aset model.
+
+
+### SHINKO-TEMPA-001 — kandidat permukaan di viewer yang sama
+
+Pemilik meminta hasil yang dapat diperiksa. Aktifkan draf WebGL Shinko owner preview dari material Tempa kanonis dengan AUX netral (belum bake AO), perbandingan material asli dan fallback; warna, mesh, animasi, data tur dan hak akses tetap. Bukan pengganti GLB asli; bake offline serta QA independen masih terbuka. Lihat [brief/status](SHINKO-TEMPA-REVISION.md).

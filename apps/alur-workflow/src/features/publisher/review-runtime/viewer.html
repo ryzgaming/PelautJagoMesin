@@ -223,7 +223,7 @@
 .r12-lamp{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:800}.r12-lamp i{display:block;width:13px;height:13px;border-radius:100%;background:#354b3d;border:2px solid #38483e;box-shadow:inset 0 0 2px #111}.r12-lamp.stop i{background:#64282b}.r12-lamp.lit i{background:#68e991;box-shadow:0 0 5px #49d97c}.r12-lamp.stop.lit i{background:#fb7974;box-shadow:0 0 5px #ec6868}#r12-mcc-state{font-size:10px;font-weight:800}#r12-mcc small{font-size:9px}
 #r12-xray-box{display:flex;align-items:center;gap:6px;min-width:155px;padding:5px 9px;border:1px solid #53665f;border-radius:8px;background:#1d2b2c;font-size:12px}#r12-xray{width:clamp(80px,12vw,180px);height:24px}#r12-xray-value{min-width:34px;color:#bde2d2;font-variant-numeric:tabular-nums}
 #simroot .studio-dock [data-mode="operation"],#simroot #cut-toggle,#simroot #r08-inner-focus{display:none!important}#simroot:not(.tour-active) #r08-inspect-tools{padding:0!important}#simroot.tour-active #r12-xray-box{min-width:130px;padding:3px 6px}#simroot.tour-active #r12-xray{width:clamp(75px,10vw,125px)}
-#r12-instrument-strip{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:2px 6px;color:#b6cbc0;font-size:11px}#r12-gauges{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}.r12-gauge{font-size:11px!important;padding:3px 7px!important;min-height:27px!important;border-color:#556b61!important;color:#e3eee6!important}#r12-phase{font-weight:650;color:#bfdfd1}#r12-instrument-strip small{font-size:10px}
+#r12-instrument-strip{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:2px 6px;color:#b6cbc0;font-size:11px}#r12-gauges{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}.r12-gauge{font-size:11px!important;padding:3px 7px!important;min-height:27px!important;border-color:#556b61!important;color:#e3eee6!important}#r12-phase{font-weight:650;color:#bfdfd1}#r12-instrument-strip small{font-size:10px}#tempa-material-toggle{min-height:30px;padding:3px 8px;font-size:11px;border-color:#647d73}#tempa-material-toggle[aria-pressed=true]{background:#284137;color:#d4f4e2;border-color:#91bba8}
 #simroot.tour-active #r12-instrument-strip{display:none}#r12-assembly-panel{display:grid;gap:6px;border-top:1px solid #53665f;margin-top:6px;padding-top:6px}#r12-assembly-panel[hidden]{display:none!important}.r12-assembly-actions{display:flex;gap:4px;flex-wrap:wrap}.r12-assembly-actions button{min-height:29px;font-size:11px;padding:4px 7px}#r12-assembly-list{display:grid;grid-template-columns:1fr;gap:3px;max-height:clamp(88px,30vh,260px);overflow:auto}.r12-assembly-name{text-align:left!important;font-size:12px!important;padding:4px 6px!important;min-height:30px!important}.r12-assembly-name[aria-pressed=true]{border-color:#9ee6c6;background:#2c4a40}#r12-assembly-title{font-size:12px}#r12-assembly-panel label{font-size:11px}#r12-assembly-spread{width:100%}#simroot.r12-assembly-open #om-label-more{display:none}
 #academy-nav{grid-template-columns:1fr!important}#academy-nav label:first-child,#academy-chapter-count,#tour-options-details,#academy-quiz,#tour-bullets{display:none!important}#tour-box{gap:5px}#tour-content{min-height:0}#tour-live-meta #tour-live-chapter{display:none}#tour-box #tour-label-bar strong{font-size:12px}
 @media(max-width:760px){.topbar .actions{flex-wrap:wrap;justify-content:flex-end;gap:4px}#r12-mcc{padding:4px 5px;gap:4px}#r12-mcc button{min-height:32px;padding:3px 5px;font-size:10px}.r12-lamp{font-size:9px}.r12-lamp i{width:11px;height:11px}#r12-mcc small{display:none}#r12-instrument-strip{gap:3px}#r12-instrument-strip small{font-size:9px}#r12-gauges{gap:3px}#simroot.r12-assembly-open #om-part-caption{max-height:220px}#r12-assembly-list{max-height:82px;grid-template-columns:1fr 1fr}#r12-assembly-name{font-size:10px}#r12-xray-box{min-width:130px}#r12-xray{width:90px}.studio-dock{gap:4px!important}.studio-dock button{padding:4px 6px!important;font-size:11px!important}}
@@ -255,7 +255,7 @@
 <label for="speed">Kecepatan demonstrasi</label><select id="speed"><option value=".25">0,25×</option><option value=".5">0,5×</option><option selected value="1">1×</option></select><div class="row"><button id="stop">Stop</button><button id="reset">Kembali ke awal</button><button id="home">Kamera awal</button></div><div id="phase-list"></div></section>
 </div></aside>
 <section id="tour-box" hidden aria-label="Tur animasi terpandu"><div id="tour-meta"><span id="tour-count"></span><div id="academy-chapter-count"></div><div id="academy-nav"><label>Bab <select id="academy-chapter" aria-label="Pilih bab"></select></label><label>Alur <select id="academy-step" aria-label="Pilih langkah sistem"></select></label></div></div><div id="tour-content"><div id="tour-label-rail"><div id="tour-label-bar"><strong>Komponen disorot</strong><button id="tour-label-toggle" aria-expanded="true" aria-controls="tour-pins">Sembunyikan daftar</button></div><p id="tour-focus-note"></p><div id="tour-pins"></div><button id="tour-focus-back" hidden>Fokus babak</button></div><div id="tour-story"><p id="tour-detail-summary"></p><div hidden><span id="tour-live-mode"></span><span id="tour-live-chapter"></span><span id="tour-badges"></span><p id="tour-copy"></p><div id="academy-phase"></div><div id="academy-route"></div><div id="tour-live-target"></div></div><p id="academy-observe"></p><div id="academy-concept" hidden></div><div id="academy-quiz" hidden></div><small id="academy-source"></small><div id="tour-fault" hidden></div><ul id="tour-bullets" hidden></ul></div></div><div id="tour-media"></div><details id="tour-options-details"><summary>Opsi pembelajaran</summary><div id="academy-options"><label><input type="checkbox" id="academy-step-pause"> Jeda tiap langkah</label><button id="academy-repeat">Ulangi langkah</button><button id="academy-shroud" hidden>Lihat sudu</button><button id="academy-voice">Narasi suara</button></div></details></section>
-<footer class="studio-footer"><div id="r12-instrument-strip" aria-label="Indikasi instrumen demonstrasi"><span id="r12-phase">Siap · motor berhenti</span><div id="r12-gauges"></div><small>Indikasi relatif demo · bukan bar/MPa atau setpoint</small></div><div class="studio-spread" id="spread-panel" hidden><label for="spread">Jarak urai</label><output id="distance">50%</output><input id="spread" type="range" min="0" max="100" value="50"><small>Terpasang</small><small>Terurai</small></div><nav class="studio-dock" aria-label="Mode workspace"><button data-mode="explore" aria-pressed="false">Eksplor keseluruhan</button><button data-mode="system" aria-pressed="false">Sistem</button><button data-mode="operation" aria-pressed="false">Pengoperasian</button><div id="r12-xray-box"><label for="r12-xray">X-ray</label><input id="r12-xray" type="range" min="0" max="100" value="0" aria-label="Transparansi X-ray"><output id="r12-xray-value">0%</output><button id="xray" hidden aria-pressed="false">X-ray</button></div><button id="cut-toggle" aria-pressed="false">Potongan blok</button></nav><div id="r08-inspect-tools" hidden><button id="r08-inner-focus" hidden>Fokus internal</button><button id="r08-labels" aria-pressed="false">Tampilkan label aliran</button></div><div id="tour-view-row" hidden><div id="tour-view-controls" role="group" aria-label="Tampilan tur"><button data-tour-view="context" aria-pressed="true">Mesin utuh</button><button data-tour-view="detail" aria-pressed="false">Fokus alur</button><button data-tour-view="isolate" aria-pressed="false">Isolasi</button></div><small id="tour-live-view"></small><button id="tour-label-switch" aria-pressed="true" aria-controls="tour-live">Label alur</button></div><div id="tour-transport" hidden aria-label="Kontrol tur"><input id="tour-progress" type="range" min="0" step="0.1" value="0" aria-label="Waktu tur animasi"><div id="tour-controls"><button id="tour-prev" aria-label="Babak sebelumnya">‹</button><button id="tour-play">Jeda</button><button id="tour-next" aria-label="Babak berikutnya">›</button><output id="tour-time"></output><button id="tour-details-toggle" aria-expanded="false" aria-controls="tour-box">Alur &amp; detail</button><button id="tour-close">Keluar tur</button></div></div>
+<footer class="studio-footer"><div id="r12-instrument-strip" aria-label="Indikasi instrumen demonstrasi"><span id="r12-phase">Siap · motor berhenti</span><div id="r12-gauges"></div><button id="tempa-material-toggle" hidden aria-pressed="false" title="Bandingkan material Tempa dengan tampilan asli; AO belum dibake">Material asli</button><small>Indikasi relatif demo · bukan bar/MPa atau setpoint</small></div><div class="studio-spread" id="spread-panel" hidden><label for="spread">Jarak urai</label><output id="distance">50%</output><input id="spread" type="range" min="0" max="100" value="50"><small>Terpasang</small><small>Terurai</small></div><nav class="studio-dock" aria-label="Mode workspace"><button data-mode="explore" aria-pressed="false">Eksplor keseluruhan</button><button data-mode="system" aria-pressed="false">Sistem</button><button data-mode="operation" aria-pressed="false">Pengoperasian</button><div id="r12-xray-box"><label for="r12-xray">X-ray</label><input id="r12-xray" type="range" min="0" max="100" value="0" aria-label="Transparansi X-ray"><output id="r12-xray-value">0%</output><button id="xray" hidden aria-pressed="false">X-ray</button></div><button id="cut-toggle" aria-pressed="false">Potongan blok</button></nav><div id="r08-inspect-tools" hidden><button id="r08-inner-focus" hidden>Fokus internal</button><button id="r08-labels" aria-pressed="false">Tampilkan label aliran</button></div><div id="tour-view-row" hidden><div id="tour-view-controls" role="group" aria-label="Tampilan tur"><button data-tour-view="context" aria-pressed="true">Mesin utuh</button><button data-tour-view="detail" aria-pressed="false">Fokus alur</button><button data-tour-view="isolate" aria-pressed="false">Isolasi</button></div><small id="tour-live-view"></small><button id="tour-label-switch" aria-pressed="true" aria-controls="tour-live">Label alur</button></div><div id="tour-transport" hidden aria-label="Kontrol tur"><input id="tour-progress" type="range" min="0" step="0.1" value="0" aria-label="Waktu tur animasi"><div id="tour-controls"><button id="tour-prev" aria-label="Babak sebelumnya">‹</button><button id="tour-play">Jeda</button><button id="tour-next" aria-label="Babak berikutnya">›</button><output id="tour-time"></output><button id="tour-details-toggle" aria-expanded="false" aria-controls="tour-box">Alur &amp; detail</button><button id="tour-close">Keluar tur</button></div></div>
 </footer></main>
 <script type="application/json" id="om-tour-data">@@OM_TOUR@@</script><script>/**
  * om-tour-engine.js — Orang Mesin Universal Guided Animation Tour Engine (v1.0.0)
@@ -1037,6 +1037,40 @@ function installR06Details(T,root,data,r05){
  r05.newIds.push(...ids);data.catalog.notes.push('R06: pemisahan pipa/instrumen dari mesh sumber dan rekonstruksi lumen. Lumen/terminal estimasi; belum validasi kontinuitas semua port.');root.updateMatrixWorld(true);return {ids,metrics};
 }
 
+// Tempa preview uses the existing material shader and original installed mesh.
+// Neutral AUX is intentional: this is NOT an offline AO bake or OEM material identification.
+function createTempaSurfaceCandidate(T,api,presets,mesh,base,quality){
+  const g=mesh.geometry;
+  if(!api||!presets||!base?.isMeshStandardMaterial||!g?.attributes?.position||
+      base.transparent||base.opacity!==1||base.alphaTest>0||base.vertexColors||base.wireframe||
+      base.colorWrite===false||mesh.isSkinnedMesh||Object.keys(g.morphAttributes||{}).length||
+      (base.isMeshPhysicalMaterial&&(base.clearcoat>0||base.transmission>0||base.sheen>0))||
+      Object.keys(base).some(k=>base[k]?.isTexture)||
+      !base.color||!Number.isFinite(base.metalness)||!Number.isFinite(base.roughness))return null;
+  // Preserve authored color and metallic factor; choose visual treatment, not a material claim.
+  const metal=base.metalness>=.45,key=metal?'baja_seng':'cat_mesin';
+  if(!presets[key])return null;
+  const p={...presets[key],metal:base.metalness,
+    rough:Math.max(metal?.30:.48,Math.min(.92,base.roughness)),
+    cc:metal?0:.10,ccr:.36,grime:0,
+    bump:Math.min(metal?.19:.23,presets[key].bump??.16),
+    mottle:metal?.025:.045,rvar:.18,spangle:metal?.06:0};
+  // Never replace a pre-existing attribute; a neutral constant must not masquerade as baked AO.
+  if(g.getAttribute('aux')&&!g.userData.omTempaNeutralAux)return null;
+  if(!g.getAttribute('aux')){api.withAux(T,g,1);g.userData.omTempaNeutralAux=true;}
+  const m=api.create(T,p,{aux:'aux',kualitas:quality,side:base.side,env:Math.min(base.envMapIntensity??1,metal?.74:.54)});
+  m.name=base.name;m.color.copy(base.color);m.emissive.copy(base.emissive);
+  for(const k of ['emissiveIntensity','opacity','transparent','depthWrite','depthTest','depthFunc','colorWrite','side',
+      'alphaTest','blending','blendSrc','blendDst','blendEquation','blendSrcAlpha','blendDstAlpha','blendEquationAlpha',
+      'premultipliedAlpha','toneMapped','fog','polygonOffset','polygonOffsetFactor','polygonOffsetUnits',
+      'dithering','visible','flatShading'])if(k in base)m[k]=base[k];
+  m.userData.omTempaPreview=true;
+  return m;
+}
+function tempaMaterialSnapshot(mats){
+  return mats.map(m=>({e:m.emissive?.clone(),c:m.color?.clone(),op:m.opacity,tr:m.transparent,z:m.depthWrite,side:m.side}));
+}
+
 (async function boot(){
   const $=id=>document.getElementById(id);
   const data=JSON.parse($('payload').textContent), db=data.catalog, parts=db.parts;
@@ -1072,14 +1106,22 @@ function installR06Details(T,root,data,r05){
   root.traverse(o=>{const id=model.parser.associations.get(o)?.nodes;
     if(id!==undefined)objects.set(model.parser.json.nodes[id].name,o);objects.set(o.name,o);});
   for(const p of parts){const o=objects.get(p.node);if(o)owners.set(o,p);}
+  const tempaAvailable=data.id==='shinko-gj-sim'&&!!window.TempaMaterial&&!!window.__omTempaPresets&&!renderer.isSoftware;
+  const tempaQuality=window.matchMedia?.('(max-width: 760px), (pointer: coarse)').matches?'hemat':'tinggi';
+  let tempaCount=0,tempaSkipped=0,tempaFailed=false;
   root.traverse(o=>{
     if(!o.isMesh)return;
     let parent=o,ancestry=[];
     while(parent){if(owners.has(parent))ancestry.push(owners.get(parent));parent=parent.parent;}
     const p=ancestry[0];if(p?.logicalParent){const lp=catalog.get(p.logicalParent);if(lp&&!ancestry.includes(lp))ancestry.push(lp);}o.userData.partEntry=p||true;
-    const mats=(Array.isArray(o.material)?o.material:[o.material]).map(source=>{const m=source.clone();if(m.isMeshStandardMaterial){m.envMapIntensity=m.metalness>.5?.85:.55;if(m.roughness>=.98)m.roughness=m.metalness>.5?.44:.72;}return m;});
+    const baseMats=(Array.isArray(o.material)?o.material:[o.material]).map(source=>{const m=source.clone();if(m.isMeshStandardMaterial){m.envMapIntensity=m.metalness>.5?.85:.55;if(m.roughness>=.98)m.roughness=m.metalness>.5?.44:.72;}return m;});
+    const candidateMats=tempaAvailable?baseMats.map(m=>{
+      try{const c=createTempaSurfaceCandidate(T,window.TempaMaterial,window.__omTempaPresets,o,m,tempaQuality);if(c){tempaCount++;return c;}}catch(err){tempaFailed=true;console.warn('Tempa material preview fallback',err);}
+      tempaSkipped++;return m;
+    }):baseMats;
+    const mats=baseMats;
     o.material=mats.length===1?mats[0]:mats;
-    meshes.push({o,p,ancestry,mats,orig:mats.map(m=>({e:m.emissive?.clone(),c:m.color?.clone(),op:m.opacity,tr:m.transparent,z:m.depthWrite,side:m.side}))});
+    meshes.push({o,p,ancestry,mats,orig:tempaMaterialSnapshot(mats),baseMats,candidateMats,baseOrig:tempaMaterialSnapshot(baseMats),candidateOrig:tempaMaterialSnapshot(candidateMats)});
   });
   const mixer=new T.AnimationMixer(root);model.animations.forEach(c=>mixer.clipAction(c).play());
   let dirty=true,last=0,initial=true,mode='',selected=null,solo=null,group=null,unmap=null;
@@ -1366,6 +1408,33 @@ function installR06Details(T,root,data,r05){
       });
     }
     $('xray').setAttribute('aria-pressed',String(xray));r12XrayHUD();$('r08-inner-focus').hidden=!(xray||cutState.enabled);$('r08-inspect-tools').hidden=!(xray||cutState.enabled||started);dirty=true;
+  }
+  let tempaActive=false;
+  function setTempaSurface(on){
+    tempaActive=Boolean(on&&tempaAvailable&&tempaCount&&!tempaFailed);
+    for(const e of meshes){
+      e.mats=tempaActive?e.candidateMats:e.baseMats;
+      e.orig=tempaActive?e.candidateOrig:e.baseOrig;
+      e.o.material=e.mats.length===1?e.mats[0]:e.mats;
+    }
+    if(tempaAvailable)renderer.toneMappingExposure=tempaActive?.70:.76;
+    const b=$('tempa-material-toggle');
+    b.setAttribute('aria-pressed',String(tempaActive));
+    b.disabled=renderer.isSoftware||tempaFailed||!tempaCount;
+    b.textContent=tempaFailed?'Tempa tidak tersedia':renderer.isSoftware?'Tempa perlu WebGL':!tempaCount?'Material asli':tempaActive?'Tempa · draf':'Material asli';
+    b.title=tempaFailed?'Shader kandidat gagal. Material asli dipertahankan.':renderer.isSoftware?'Renderer CPU memakai material asli.':'Bandingkan tampilan; Tempa memakai AUX netral, AO belum dibake.';
+    visual();dirty=true;
+  }
+  function initTempaSurface(){
+    if(data.id!=='shinko-gj-sim'||!window.__omTempaPresets)return;
+    const b=$('tempa-material-toggle');b.hidden=false;
+    b.onclick=()=>setTempaSurface(!tempaActive);
+    // All source meshes and original material objects remain available for comparison.
+    setTempaSurface(true);
+    window.__omTempaPreview={probe:()=>({active:tempaActive,eligible:tempaCount,skipped:tempaSkipped,
+      renderer:renderer.isSoftware?'CPU':'WebGL',failed:tempaFailed,quality:tempaQuality,
+      bakedAO:false,geometryChanged:false,exposure:renderer.toneMappingExposure??null,
+      materialEntries:meshes.length,parts:parts.length,time:t,started,playing})};
   }
   function resetOffsets(){while(moved.length){const [obj,pos]=moved.pop();obj.position.copy(pos);}}
   function place(){
@@ -1868,7 +1937,7 @@ function installR06Details(T,root,data,r05){
   document.addEventListener('keydown',e=>{if(tourActive&&e.key==='Escape')tourExit();});
   new ResizeObserver(()=>tourRefit()).observe(stage);
   $('tour-launch').disabled=false;
-  r12Init();$('tour-launch').querySelector('small').textContent=tourData.steps.length+' langkah';
+  r12Init();initTempaSurface();$('tour-launch').querySelector('small').textContent=tourData.steps.length+' langkah';
   window.__omTour={probe:()=>({active:tourActive,step:engine.stepIndex,playing:engine.playing,time:tourElapsed(),simTime:t,simPlaying:playing,started,cut:{...cutState},fault:tourFault,renderer:renderer.isSoftware?'CPU':'WebGL',position:camera.position.toArray(),target:controls.target.toArray(),fov:camera.fov,ids:parts.length,activeRoutes:routes.filter(r=>started&&R04Cycle.active(r,t)).length,palette:routes.map(r=>({id:r.id,medium:r.medium,color:color(r)}))})};
   window.__omAcademy={probe:()=>({chapters:tourData.chapters.length,steps:tourData.steps.length,duration:tourTotal,current:tourStep?.step_id||null,chapter:tourStep?.lesson.chapter??null,route:tourStep?.viewer_binding.route_id||null,phase:tourStep?$('academy-phase').textContent:'',voice:academyVoice,shroudOpen:academyOpen,impellerTriangles:academyImpeller?academyImpeller.geometry.index.count/3:null,quiz:!!tourStep?.lesson.quiz}),seek:sec=>tourSeek(sec)};
   window.__omR08={probe:()=>{root.updateMatrixWorld(true);camera.updateMatrixWorld();const ids=focusRecipeIds();const box=tourBoxFor(ids);let left=Infinity,right=-Infinity,bottom=Infinity,top=-Infinity;visitFocusPoints(ids,box,point=>{const q=point.clone().project(camera);left=Math.min(left,q.x);right=Math.max(right,q.x);bottom=Math.min(bottom,q.y);top=Math.max(top,q.y);},ids.length>0);return {focus:ids,manual:tourManualFocus,view:activeView()?.note||'',stage:[stage.clientWidth,stage.clientHeight],projected:{left,right,bottom,top},fitBasis:ids.length?(academyMoving(ids)&&!academyTracking(ids)?'sampled_motion_vertices':'mesh_vertices'):'overview_bbox',labelOverlays:stage.querySelectorAll('.tour-pin').length,cutKind:cutState.mode,showFlow:showTourFlows(),parts:parts.length,renderer:renderer.isSoftware?'CPU':'WebGL'};},inspect:ids=>Object.fromEntries(ids.map(id=>[id,meshes.filter(e=>e.ancestry.some(p=>p.node===id)).map(e=>({node:e.o.name,part:e.p?.node,visible:e.o.userData.inspectVisible,clipped:!!e.o.userData.r05Clip,opacity:e.mats[0].opacity,depthWrite:e.mats[0].depthWrite}))]))};
@@ -1880,6 +1949,8 @@ function installR06Details(T,root,data,r05){
     const dt=last?Math.max(0,Math.min(.25,(now-last)/1000)):0;last=now;
     if(tourActive){tourTick(dt);controls.enabled=!engine.playing;}else if(playing)t+=dt*speed;
     camera.updateMatrixWorld();clockFrame();academyFollow();renderer.render(scene,camera);
+    // r128 exposes failed linked programs in diagnostics; keep the original visible on failure.
+    if(tempaActive&&renderer.info?.programs?.some(p=>p.diagnostics?.runnable===false&&String(p.cacheKey).includes('tempa-1-'))){tempaFailed=true;setTempaSurface(false);renderer.render(scene,camera);}
     if(renderer.isSoftware){for(const flow of flows)flow.draw2D(renderer.ctx,canvas.width,canvas.height);}
     tourPins();r11Leader();dirty=false;
   }

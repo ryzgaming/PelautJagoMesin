@@ -21,7 +21,7 @@ export async function unpackReview(product:ReviewProduct,row:unknown){
  return new TextDecoder('utf-8',{fatal:true}).decode(raw);
 }
 /** Only use source that passed unpackReview; one interpolation, no revision chain. */
-export function assembleReview(product:ReviewProduct,source:string,template:string,tours:Record<string,unknown>){
+export function assembleReview(product:ReviewProduct,source:string,template:string,tours:Record<string,unknown>,tempa?:{source:string,presets:unknown}){
  const spec=sourceManifest[product];
  const scripts=Array.from(source.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g));
  if(scripts.length!==13||scripts[0][1]!==' type="application/json" id="payload"'||!scripts[0][2].startsWith('{"id":"'+product+'","catalog":'))throw Error('Format sumber model tidak cocok.');
@@ -31,5 +31,10 @@ export function assembleReview(product:ReviewProduct,source:string,template:stri
  let n=0;const html=template.replace(/@@OM_([A-Z_0-9]+)@@/g,(_,key:string)=>{if(!Object.hasOwn(slots,key))throw Error('Slot runtime tidak dikenal.');n++;return slots[key]});
  if(n!==13)throw Error('Template bersama tidak lengkap.');
  if(!html.startsWith('<!doctype html><html lang="id"><head>'))throw Error('Template viewer tidak valid.');
- return html.replace('<head>','<head>'+policy);
+ let extra='';
+ if(product==='shinko-gj-sim'&&tempa){
+  if(!tempa.source||/<\/script/i.test(tempa.source)||!tempa.presets)throw Error('Pustaka material Tempa tidak valid.');
+  extra='<script>'+tempa.source+'</script><script>window.__omTempaPresets='+JSON.stringify(tempa.presets).replace(/</g,'\\u003c')+';</script>';
+ }
+ return html.replace('<head>',()=>'<head>'+policy+extra);
 }

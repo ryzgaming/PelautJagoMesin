@@ -1,5 +1,7 @@
 import template from './viewer.html?raw';
 import tours from './tours.json';
+import tempaSource from '../../../../../../.agents/skills/tempa/scripts/tempa-material.js?raw';
+import tempaPresets from '../../../../../../.agents/skills/tempa/references/preset-material.json';
 import {assembleReview,isReviewProduct,unpackReview} from './assemble';
 export async function loadReview(base:string,product:string,signal:AbortSignal){
  if(!isReviewProduct(product))throw Error('Model tidak terdaftar.');
@@ -8,5 +10,5 @@ export async function loadReview(base:string,product:string,signal:AbortSignal){
  if(!response.headers.get('content-type')?.includes('application/json'))throw Error('Server belum mengirim paket model yang sesuai.');
  const length=Number(response.headers.get('content-length')||0);if(length>13000000)throw Error('Paket model melampaui batas.');
  const source=await unpackReview(product,await response.json());signal.throwIfAborted();
- return assembleReview(product,source,template,tours);
+ return assembleReview(product,source,template,tours,product==='shinko-gj-sim'?{source:tempaSource,presets:tempaPresets.preset}:undefined);
 }

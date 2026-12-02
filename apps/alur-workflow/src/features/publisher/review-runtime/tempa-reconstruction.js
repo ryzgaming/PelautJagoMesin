@@ -174,7 +174,7 @@
      if(tourView==='context'){
        tourPlan=null;applyFit(binding.fitView(T,fitBox,view,camera.aspect,camera.fov));
      }else{
-       tourPlan=binding.planTour(T,model,entries,camera,step,w,h,view,chooseTourCamera,tourLabelPlacement);
+       tourPlan=binding.planTour(T,model,entries,camera,step,w,h,view,chooseTourCamera,tourLabelPlacement,!!flow&&tourView!=='isolate');
        applyFit(tourPlan.fit);
      }
      $('tour-focus-note').textContent=tourPlan?.quality==='needs-visual-review'?'Target belum jelas dari kandidat kamera. Perlu pemeriksaan visual.':tourView==='isolate'?'Isolasi dipilih pengguna.':'Rakitan tetap terpasang; potongan hanya membuka bagian yang dijelaskan.';

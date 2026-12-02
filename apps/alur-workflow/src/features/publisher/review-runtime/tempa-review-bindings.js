@@ -64,10 +64,10 @@
  const tourSteps=[
    {step_id:'tempa-motor',target:'motor',groups:['motor'],context:['guard','bracket'],mode:'rakitan',duration_sec:6,label:'Motor memutar poros penggerak pompa.',detail:'Motor dan poros dimodelkan secara visual; putaran diperlihatkan dalam gerak lambat.'},
    {step_id:'tempa-coupling',target:'coupling',groups:['hubP','hubM'],context:['motor','bracket'],mode:'potongan',duration_sec:6,label:'Kopling meneruskan putaran motor ke pompa.',detail:'Pelindung kopling dibuka melalui mode potongan. Putaran mengikuti poros, bukan simulasi beban.'},
-   {step_id:'tempa-suction',target:'suction',groups:['suction'],context:['casing'],mode:'potongan',duration_sec:6,label:'Fluida masuk melalui suction menuju impeller.',detail:'Pita netral menandai jalur pipa instalasi estimasi. Jenis fluida dan lintasan mata impeller belum terverifikasi.'},
+   {step_id:'tempa-suction',target:'suction',route:'suction_demo',groups:['suction'],context:['casing'],mode:'potongan',duration_sec:6,label:'Fluida masuk melalui suction menuju impeller.',detail:'Pita netral menandai jalur pipa instalasi estimasi. Jenis fluida dan lintasan mata impeller belum terverifikasi.'},
    {step_id:'tempa-impeller',target:'impeller',groups:['impeller'],context:['casing','cover'],mode:'potongan',duration_sec:6,label:'Impeller menambah energi pada fluida.',detail:'Putaran impeller ditampilkan. Lintasan di antara sudu belum diverifikasi, sehingga tidak digambar.'},
    {step_id:'tempa-volute',target:'casing',groups:['casing'],context:['impeller','discharge'],mode:'potongan',duration_sec:6,label:'Volute mengarahkan fluida menuju discharge.',detail:'Bentuk spiral merupakan rekonstruksi; aliran internal dan konversi tekanan tidak disimulasikan secara kuantitatif.'},
-   {step_id:'tempa-discharge',target:'discharge',groups:['discharge'],context:['casing'],mode:'potongan',duration_sec:6,label:'Fluida keluar melalui discharge menuju sistem.',detail:'Pita aliran melewati sisi butterfly valve yang dimodelkan tetap terbuka. Sambungan ke sistem kapal tidak dimodelkan.'}
+   {step_id:'tempa-discharge',target:'discharge',route:'discharge_demo',groups:['discharge'],context:['casing'],mode:'potongan',duration_sec:6,label:'Fluida keluar melalui discharge menuju sistem.',detail:'Pita aliran melewati sisi butterfly valve yang dimodelkan tetap terbuka. Sambungan ke sistem kapal tidak dimodelkan.'}
  ];
  function targetMeshes(model,id){
    const baked=[...(model.meshByName[id]||[]),...(model.meshByName[id+'_cut']||[])];
@@ -108,7 +108,37 @@
    }
    return null;
  }
- function planTour(T,model,entries,camera,step,w,h,view,choose,place){
+ // Bounded, equally spaced arc-length samples of the actual installation links.
+ // A centerline probe measures geometric line of sight, not shader contrast,
+ // full tube clearance or OEM accuracy. No samples for unverified internal links.
+ function routeSamplePoints(T,link,count=7){
+   if(!link||!Number.isInteger(count)||count<1)return [];
+   const segments=[];let total=0;
+   for(const span of link.spans)for(let i=1;i<span.points.length;i++){
+     const a=new T.Vector3(...span.points[i-1]),b=new T.Vector3(...span.points[i]),length=a.distanceTo(b);
+     if(length>1e-9){segments.push({a,b,start:total,length});total+=length;}
+   }
+   if(!total)return [];
+   return Array.from({length:count},(_,i)=>{
+     const d=total*(i+.5)/count,s=segments.find(s=>d<=s.start+s.length)||segments[segments.length-1];
+     return s.a.clone().lerp(s.b,(d-s.start)/s.length);
+   });
+ }
+ function routeVisibility(T,points,entries,camera,w,h){
+   if(!points.length)return 0;
+   const ray=new T.Raycaster();
+   const blockers=entries.filter(e=>isVisible(e.o)&&e.mats.some(m=>m.visible!==false&&(!m.transparent||m.opacity>=.85))).map(e=>e.o);
+   let clear=0;
+   for(const p of points){
+     if(!project(T,camera,p,w,h)?.on)continue;
+     const d=p.clone().sub(camera.position),length=d.length();
+     if(length<=.002)continue;
+     ray.set(camera.position,d.normalize());ray.near=.001;ray.far=length-.001;
+     if(!ray.intersectObjects(blockers,false).some(allowedHit))clear++;
+   }
+   return clear/points.length;
+ }
+ function planTour(T,model,entries,camera,step,w,h,view,choose,place,showRoutes=true){
    const targets=targetMeshes(model,step.target),box=boxOf(T,targets);
    const context=step.context.flatMap(id=>targetMeshes(model,id));
    const core=visibleCoreBounds(T,model);
@@ -120,6 +150,7 @@
    const pref=new T.Vector3(...view.p).sub(new T.Vector3(...view.t)).normalize();
    const yaw=Math.atan2(pref.x,pref.z),pitch=Math.asin(pref.y),rad=Math.PI/180;
    const c=new T.PerspectiveCamera(camera.fov,Math.max(.15,w/h),camera.near,Math.max(camera.far,80));
+   const samples=showRoutes&&step.route?routeSamplePoints(T,pipeRoutes().links[step.route]):[];
    const candidates=[];
    for(const [az,el] of [[0,0],[35,0],[-35,0],[75,0],[-75,0],[180,0],[0,20],[0,-20]]){
      const a=yaw+az*rad,e=Math.max(-.50,Math.min(.82,pitch+el*rad));
@@ -136,7 +167,8 @@
        const focusSpan=rect?Math.max((rect.right-rect.left)/w,(rect.bottom-rect.top)/h):0;
        const inside=entries.some(e=>isVisible(e.o)&&!e.o.isInstancedMesh&&new T.Box3().setFromObject(e.o).containsPoint(c.position));
        const turn=camera.position.clone().sub(fit.target).normalize().angleTo(dir)/Math.PI;
-       candidates.push({fit,anchor,az,el,zoom,metrics:{anchorClear:!!anchor,anchorOnscreen:!!q?.on,labelFits:!!layout,contextVisible,routeVisible:0,focusSpan,labelCover:cover,cameraInside:inside,turn}});
+       const routeVisible=inside?0:routeVisibility(T,samples,entries,c,w,h);
+       candidates.push({fit,anchor,az,el,zoom,metrics:{anchorClear:!!anchor,anchorOnscreen:!!q?.on,labelFits:!!layout,contextVisible,routeVisible,routeSamples:samples.length,focusSpan,labelCover:cover,cameraInside:inside,turn}});
      }
    }
    const best=choose(candidates.filter(x=>!x.metrics.cameraInside));
@@ -148,5 +180,5 @@
    return {fit,box,targets,anchor:valid?best.anchor:null,quality:valid?'candidate-clear':'needs-visual-review',
      candidates:candidates.map(x=>({az:x.az,el:x.el,zoom:x.zoom,...x.metrics})),selected:best?{az:best.az,el:best.el,zoom:best.zoom,score:best.score}:null};
  }
- root.TempaReviewBindings={fitView,visibleCoreBounds,framing,pipeRoutes,tourSteps,targetMeshes,boxOf,project,screenRect,visibleSurface,planTour};
+ root.TempaReviewBindings={fitView,visibleCoreBounds,framing,pipeRoutes,tourSteps,targetMeshes,boxOf,project,screenRect,visibleSurface,routeSamplePoints,routeVisibility,planTour};
 })(typeof window!=='undefined'?window:globalThis);

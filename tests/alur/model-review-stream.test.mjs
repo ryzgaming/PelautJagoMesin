@@ -297,3 +297,23 @@ test('Tempa rejects inside-box camera candidates before scoring, including proce
  assert.equal(safe.selected,null);assert.equal(safe.anchor,null);assert.equal(safe.quality,'needs-visual-review');
  assert(!new T.Box3().setFromObject(obstacle).containsPoint(safe.fit.position));
 });
+
+
+test('Tempa flow-camera metric samples only real partial links and rejects blocked/offscreen samples',async()=>{
+ const T=await import('three');
+ const b=new Function('window',fs.readFileSync('apps/alur-workflow/src/features/publisher/review-runtime/tempa-review-bindings.js','utf8')+';return window.TempaReviewBindings;')({});
+ const line={spans:[{points:[[0,0,0],[0,.1,0]]},{points:[[0,.1,0],[0,1,0]]}]};
+ const points=b.routeSamplePoints(T,line,5);
+ assert.deepEqual(points.map(p=>Math.round(p.y*100)),[10,30,50,70,90]);
+ assert.equal(b.routeSamplePoints(T,null).length,0);
+ const c=new T.PerspectiveCamera(45,1,.01,10);c.position.set(0,.5,2);c.lookAt(0,.5,0);c.updateMatrixWorld(true);
+ const blocker=new T.Mesh(new T.BoxGeometry(2,2,.2),new T.MeshBasicMaterial());blocker.position.set(0,.5,1);blocker.updateMatrixWorld(true);
+ const entry={o:blocker,mats:[blocker.material]};
+ assert.equal(b.routeVisibility(T,points,[],c,600,600),1);
+ assert.equal(b.routeVisibility(T,points,[entry],c,600,600),0);
+ blocker.visible=false;assert.equal(b.routeVisibility(T,points,[entry],c,600,600),1);
+ assert.equal(b.routeVisibility(T,[new T.Vector3(100,0,0)],[],c,600,600),0);
+ const routes=b.pipeRoutes().links;
+ for(const step of b.tourSteps){if(step.route)assert.equal(b.routeSamplePoints(T,routes[step.route]).length,7);}
+ assert.deepEqual(b.tourSteps.filter(s=>s.route).map(s=>s.step_id),['tempa-suction','tempa-discharge']);
+});

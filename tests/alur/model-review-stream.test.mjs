@@ -230,3 +230,23 @@ test('Tempa fits the core envelope in landscape and portrait and keeps partial s
  assert(links.discharge_lower_demo.spans[0].points.at(-1)[1]<.759);
  assert(links.discharge_upper_demo.spans[0].points[0][1]>.818);
 });
+
+
+test('actual Tempa libraries compose safely before expensive bake and browser checks',()=>{
+ const root='apps/alur-workflow/src/features/publisher/review-runtime/';
+ const t='.agents/skills/tempa/scripts/';
+ const flow='.agents/skills/animasi-aliran-mesin/';
+ const read=p=>fs.readFileSync(p,'utf8');
+ const mod={exports:{}};
+ new Function('module','exports',transformSync(read(root+'assemble.ts'),{loader:'ts',format:'cjs'}).code)(mod,mod.exports);
+ const libs=['tempa-material.js','contact-ao.js','tempa-stage.js','tempa-casting.js','tempa-model.js','mesin/shinko_gj_80_25.js'].map(p=>read(t+p)).join('\n')+'\n'+read(flow+'scripts/flow-ribbons.js')+'\nwindow.__omTempaFlowStyle='+JSON.stringify(JSON.parse(read(flow+'references/gaya-efek.json'))).replace(/</g,'\\u003c')+';\n'+read(root+'tempa-review-bindings.js')+'\n'+read(root+'tempa-reconstruction.js');
+ assert.doesNotMatch(libs,/<\/script/i);
+ assert.doesNotThrow(()=>new Function(libs));
+ const source='<script type="application/json" id="payload">{"id":"shinko-gj-sim","catalog":{}}</script>'+'<script>/* fixture */</script>'.repeat(12);
+ const preset=JSON.parse(read('.agents/skills/tempa/references/preset-material.json'));
+ const html=mod.exports.assembleReview('shinko-gj-sim',source,read(root+'viewer.html'),JSON.parse(read(root+'tours.json')),{source:libs,presets:preset.preset,environment:preset.lingkungan,reconstruction:{id:'shinko_gj_80_25'}});
+ assert(html.includes(libs));
+ assert.match(html,/Content-Security-Policy/);
+ assert.match(html,/id="om-tempa-model"/);
+ assert.throws(()=>mod.exports.assembleReview('shinko-gj-sim',source,read(root+'viewer.html'),JSON.parse(read(root+'tours.json')),{source:libs+'</script><script>unexpected()',presets:preset.preset}),/Pustaka material Tempa tidak valid/);
+});

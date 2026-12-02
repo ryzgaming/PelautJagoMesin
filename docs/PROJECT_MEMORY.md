@@ -145,3 +145,8 @@ Permintaan pemilik: baca AGENTS dan Tempa B; buat pompa sentrifugal lebih realis
 ### TEMPA-AKTIF-003 — lanjutkan selain MAN/Yanmar
 
 Pemilik meminta melanjutkan revisi realisme dan merge setelah berhasil, mengecualikan MAN L23/30H dan Yanmar 6AYM. Shinko PR #68: pin runner Ubuntu 24.04 + Python 3.12, bake lulus; perbaiki capture urai dengan pose QA langsung. Tambahkan revisi fisik terbatas terminal motor/fillet untuk Tanabe H-74 dan Alfa Laval MAB 206S-24 di runtime bersama, geometri teruji fixture Three r128; material Tempa juga tersedia pada kedua preview. Ini bukan rekonstruksi penuh atau QA independen. HATLAPA dan mesin arsip belum dikerjakan; katalog, akses dan dua mesin yang dikecualikan tidak diubah. Lihat docs/workspace/TEMPA-REVISI-TANABE-MAB.md.
+
+
+### TEMPA-ROADMAP-004 — kelanjutan delapan mesin
+
+Pemilik meminta menyelesaikan roadmap (Shinko, Tanabe H-74, Alfa Laval MAB 206S-24, HATLAPA V150, DESMI NSLH, Taiko HD-300B, Mitsubishi SJ-H, Alfa Laval JWP-26-C80). MAN dan Yanmar dikecualikan. Baseline PR #71 merge b734dea: Pages dan verify lulus; artefak aktual 15624467241. PR #73 head awal 4657a56 menambah framing dan animasi instalasi parsial; verify gagal karena komentar flow-ribbons memuat penutup script. Perbaiki komentar + regresi assembler tanpa melemahkan CSP. Jangan lanjutkan klaim siap produksi bila rute/varian/QA belum terbukti. Seluruh mesin tetap menunggu subagen nyata dan QA independen sesuai AGENTS.md; arsip historis tidak diaktifkan ke katalog secara otomatis. Worker terpisah masih gagal di baseline. Prioritas selanjutnya: selesaikan tes PR #73, ikat rute/gerak/tur ke geometri Tempa dan bukti teknis per varian, baru pindah mesin.

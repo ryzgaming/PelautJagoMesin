@@ -1,0 +1,49 @@
+{
+ "mesin": "yanmar_r07_internal",
+ "judul": "Yanmar 6AYM-WET R07 internal (realisme Tempa)",
+ "jenis": "impor-glb",
+ "durasi_s": 14.7,
+ "waktu": "2026-12-02 18:14:30",
+ "versi_sebelumnya": null,
+ "sumber": {
+  "yanmar_r07_internal.impor.json": "04b406ef0e06f1280fef17eba2cfc801d648c860c192a54d2b08fcf52b57b42d",
+  "git": "3d7e847",
+  "git_berubah": true,
+  "glb": "../../../../yanmar-6aym-wet-r06/model/assets/internal.glb",
+  "glb_sha256": "526ce37f126203eb288388dbd7922dd85749b19ddf8ef82ee5bfcf9d472ec8f5"
+ },
+ "statistik": {
+  "primitive": 620,
+  "vertex": 566532,
+  "luas_m2": 11.428,
+  "diag_m": 1.998,
+  "sampel": 2861853,
+  "jarak_sampel_mm": 2.0,
+  "ao_mm": [
+   5.0,
+   12.5,
+   25.0,
+   42.5,
+   68.7
+  ]
+ },
+ "preset_dipakai": {
+  "m00_machined_steel": 213,
+  "m01_forged_steel": 163,
+  "m02_bearing_alloy_appearance": 81,
+  "m03_machined_cast_iron": 27,
+  "m04_piston_metal_appearance": 18,
+  "m05_spring_steel": 67,
+  "m06_seal_appearance": 44,
+  "m07_injector_needle_and_spring_seats_display": 4,
+  "m08_injector_gasket_display_finish": 2,
+  "m09_precision_nozzle_steel_display_finish": 1
+ },
+ "keluaran": {
+  "yanmar_r07_internal.glb": {
+   "bytes": 14716660,
+   "sha256": "f3456b1c56c542aeb299aee38c566bfeb767835bfad7896fdacaa145c8281e74"
+  }
+ },
+ "catatan": "Bentuk tidak diubah; hanya atribut _AUX dan extras preset yang ditambahkan. Status bukti mengikuti paket sumber."
+}

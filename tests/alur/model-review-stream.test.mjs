@@ -202,7 +202,7 @@ test('Tempa accepts the actual r128 WebGLRenderer prototype without relying on a
  const T=await import('three');
  const stage=new Function('window',fs.readFileSync('.agents/skills/tempa/scripts/tempa-stage.js','utf8')+';return window.TempaStage;')({});
  const renderer=Object.create(T.WebGLRenderer.prototype);
- Object.assign(renderer,{getContext(){},render(){},shadowMap:{}});
+ Object.assign(renderer,{getContext(){},render(){},shadowMap:{},capabilities:{}});
  assert.equal(T.REVISION,'128');assert.equal(renderer.isWebGLRenderer,undefined);
  assert(stage.supportsWebGL(T,renderer));
  assert(!stage.supportsWebGL(T,{isWebGLRenderer:true,getContext(){},render(){},shadowMap:{}}));

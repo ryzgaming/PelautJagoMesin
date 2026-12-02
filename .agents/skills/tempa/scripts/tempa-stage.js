@@ -70,7 +70,7 @@
   // Three r128 does not expose isWebGLRenderer. Use the actual constructor
   // belonging to this scene, plus the required API, rather than a newer flag.
   function supportsWebGL(T,renderer){
-    return !!(renderer&&!renderer.isSoftware&&typeof T?.WebGLRenderer==='function'&&renderer instanceof T.WebGLRenderer&&typeof renderer.getContext==='function'&&typeof renderer.render==='function'&&renderer.shadowMap);
+    return !!(renderer&&!renderer.isSoftware&&typeof T?.WebGLRenderer==='function'&&renderer instanceof T.WebGLRenderer&&typeof renderer.getContext==='function'&&typeof renderer.render==='function'&&renderer.shadowMap&&renderer.capabilities);
   }
   function create(T,renderer,scene,bounds,entries,ENV,quality){
     if(!supportsWebGL(T,renderer))throw Error('Tempa stage: renderer WebGL tidak tersedia');

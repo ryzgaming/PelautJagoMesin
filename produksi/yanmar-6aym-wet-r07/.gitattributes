@@ -1,0 +1,6 @@
+# Kandidat R07 menyimpan GLB sebagai berkas Git biasa, bukan Git LFS (keputusan pemilik 2 Desember 2026).
+# Alasan: setiap build Pages menghidrasi LFS lewat media.githubusercontent.com dan memakai kuota bandwidth
+# LFS gratis; byte mentah di Git menghindari biaya itu. check-repository.mjs dan build-artifacts.mjs
+# sama-sama menerima pointer LFS maupun byte mentah, lalu memverifikasi SHA-256 dari manifest.
+model/assets/*.glb !filter !diff !merge -text
+runtime/vendor/three-bundle.js !filter !diff !merge -text

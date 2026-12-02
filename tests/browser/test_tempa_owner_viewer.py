@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import time
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -35,6 +36,23 @@ if(process.argv[2]==='fallback')libraries+='\nwindow.TempaStage.create=()=>{thro
 process.stdout.write(m.exports.assembleReview('shinko-gj-sim',source,read(root+'viewer.html'),JSON.parse(read(root+'tours.json')),{source:libraries,presets:p.preset,environment:p.lingkungan,reconstruction:pack}));
 """
 
+def wait_eval(frame, predicate, timeout, arg=None):
+    # Playwright wait_for_function uses an indirect eval in the page world.
+    # The production iframe intentionally forbids unsafe-eval; poll via CDP's
+    # direct evaluation of a function instead of weakening its CSP.
+    deadline = time.monotonic() + timeout / 1000
+    while time.monotonic() < deadline:
+        if frame.evaluate(predicate, arg):
+            return
+        status = frame.locator("#status")
+        if status.count():
+            msg = status.text_content() or ""
+            if msg.startswith(("Model belum dapat dibuka", "Render model gagal")):
+                raise AssertionError(msg)
+        time.sleep(0.25)
+    raise AssertionError("Timed out waiting for actual viewer: " + predicate)
+
+
 def run(browser, width, height, pack, fallback=False):
     name = f"{width}x{height}" + ("-fallback" if fallback else "")
     html = subprocess.check_output(["node", "--input-type=module", "-e", COMPOSE, pack, "fallback" if fallback else "normal"], cwd=ROOT, text=True)
@@ -48,21 +66,20 @@ def run(browser, width, height, pack, fallback=False):
         page.set_content('<meta charset=utf-8><style>html,body{margin:0;height:100%;width:100%}iframe{border:0;width:100%;height:100%;display:block}</style><iframe id="model" sandbox="allow-scripts"></iframe>')
         page.evaluate('h=>document.querySelector("#model").srcdoc=h', html)
         f = page.frames[1]
-        f.wait_for_function("()=>typeof __omTempaReconstructionProbe==='function' || document.querySelector('#status')?.textContent.startsWith('Model belum dapat dibuka')", timeout=180000)
-        assert f.evaluate("typeof __omTempaReconstructionProbe==='function'"), f.locator("#status").text_content()
-        f.wait_for_function("()=>__omTempaReconstructionProbe().triangles>1000", timeout=120000)
-        probe = f.evaluate("__omTempaReconstructionProbe()")
+        wait_eval(f, "()=>typeof window.__omTempaReconstructionProbe==='function'", timeout=180000)
+        wait_eval(f, "()=>window.__omTempaReconstructionProbe().triangles>1000", timeout=120000)
+        probe = f.evaluate("()=>window.__omTempaReconstructionProbe()")
         assert probe["renderer"]=="WebGL" and probe["source"]=="canonical-sdf-pack", probe
         assert probe["look"]["active"] is (not fallback), probe
         assert "casing" in probe["bakedMeshes"] and "motor_terminal_gasket" in probe["bakedMeshes"], probe
         assert f.locator("#status").text_content()==""
-        assert f.evaluate("THREE.REVISION")== "128"
+        assert f.evaluate("()=>THREE.REVISION")== "128"
         if fallback:
             assert "Pencahayaan standar" in f.locator("#r12-instrument-strip small").text_content()
         else:
             for selector, mode in [('[data-mode=explore]', 'urai'), ('[data-mode=system]', 'potongan'), ('[data-mode=system]', 'rakitan')]:
                 f.locator(selector).click(timeout=60000)
-                f.wait_for_function("(m)=>__omTempaReconstructionProbe().mode===m && __omTempaReconstructionProbe().triangles>1000", arg=mode, timeout=120000)
+                wait_eval(f, "(m)=>window.__omTempaReconstructionProbe().mode===m && window.__omTempaReconstructionProbe().triangles>1000", arg=mode, timeout=120000)
         # Capture actual iframe output, not a generated illustration.
         page.locator("#model").screenshot(path=str(OUT/f"{name}.png"), timeout=120000, animations="disabled")
         assert not errors, errors

@@ -31,7 +31,7 @@ const payload='<script type="application/json" id="payload">'+JSON.stringify({id
 const source=payload+libs.map(s=>'<script>'+s+'</script>').join('');
 const p=JSON.parse(read('.agents/skills/tempa/references/preset-material.json'));
 const pack=JSON.parse(read('dist/alur/tempa/shinko/'+(process.argv[1]==='full'?'shinko_gj_80_25.json':'shinko_gj_80_25-lite.json')));
-let libraries=['tempa-material.js','contact-ao.js','tempa-stage.js','tempa-casting.js','tempa-model.js','mesin/shinko_gj_80_25.js'].map(x=>read(t+x)).join('\n')+'\n'+read(root+'tempa-reconstruction.js');
+let libraries=['tempa-material.js','contact-ao.js','tempa-stage.js','tempa-casting.js','tempa-model.js','mesin/shinko_gj_80_25.js'].map(x=>read(t+x)).join('\n')+'\n'+read('.agents/skills/animasi-aliran-mesin/scripts/flow-ribbons.js')+'\nwindow.__omTempaFlowStyle='+read('.agents/skills/animasi-aliran-mesin/references/gaya-efek.json')+';\n'+read(root+'tempa-review-bindings.js')+'\n'+read(root+'tempa-reconstruction.js');
 if(process.argv[2]==='fallback')libraries+='\nwindow.TempaStage.create=()=>{throw Error("fixture stage init failure")};';
 process.stdout.write(m.exports.assembleReview('shinko-gj-sim',source,read(root+'viewer.html'),JSON.parse(read(root+'tours.json')),{source:libraries,presets:p.preset,environment:p.lingkungan,reconstruction:pack}));
 """
@@ -70,6 +70,8 @@ def run(browser, width, height, pack, fallback=False):
         wait_eval(f, "()=>window.__omTempaReconstructionProbe().triangles>1000", timeout=120000)
         probe = f.evaluate("()=>window.__omTempaReconstructionProbe()")
         assert probe["renderer"]=="WebGL" and probe["source"]=="canonical-sdf-pack", probe
+        assert probe["framing"]["allInFrame"], probe
+        assert probe["flow"]=="partial-estimated-installation" and not probe["flowVisible"], probe
         assert probe["look"]["active"] is (not fallback), probe
         assert "casing" in probe["bakedMeshes"] and "motor_terminal_gasket" in probe["bakedMeshes"], probe
         assert f.locator("#status").text_content()==""
@@ -77,9 +79,26 @@ def run(browser, width, height, pack, fallback=False):
         if fallback:
             assert "Pencahayaan standar" in f.locator("#r12-instrument-strip small").text_content()
         else:
-            for selector, mode in [('[data-mode=explore]', 'urai'), ('[data-mode=system]', 'potongan'), ('[data-mode=system]', 'rakitan')]:
+            for selector, mode in [('[data-mode=explore]', 'urai'), ('[data-mode=system]', 'potongan')]:
                 f.locator(selector).click(timeout=60000)
                 wait_eval(f, "(m)=>window.__omTempaReconstructionProbe().mode===m && window.__omTempaReconstructionProbe().triangles>1000", arg=mode, timeout=120000)
+                assert f.evaluate("()=>window.__omTempaReconstructionProbe().framing.allInFrame")
+            f.locator("#main-play").click(timeout=60000)
+            wait_eval(f, "()=>{const p=window.__omTempaReconstructionProbe();return p.running&&p.flowVisible&&p.flowProbe.phase_m>0.001}", timeout=120000)
+            f.locator("#r12-pause").click(timeout=60000)
+            before=f.evaluate("()=>window.__omTempaReconstructionProbe()")
+            time.sleep(.3)
+            after=f.evaluate("()=>window.__omTempaReconstructionProbe()")
+            assert before["paused"] and not after["running"] and before["spin"]==after["spin"]
+            assert before["flowProbe"]["phase_m"]==after["flowProbe"]["phase_m"]
+            page.locator("#model").screenshot(path=str(OUT/f"{name}-cut-flow.png"), timeout=120000, animations="disabled")
+            f.locator("#r12-pause").click(timeout=60000)
+            wait_eval(f, "(phase)=>window.__omTempaReconstructionProbe().flowProbe.phase_m>phase", arg=after["flowProbe"]["phase_m"], timeout=120000)
+            f.locator("#r12-stop").click(timeout=60000)
+            stopped=f.evaluate("()=>window.__omTempaReconstructionProbe()")
+            assert not stopped["running"] and not stopped["flowVisible"] and stopped["spin"]==0
+            f.locator('[data-mode=system]').click(timeout=60000)
+            wait_eval(f, "()=>window.__omTempaReconstructionProbe().mode==='rakitan'", timeout=120000)
         # Capture actual iframe output, not a generated illustration.
         page.locator("#model").screenshot(path=str(OUT/f"{name}.png"), timeout=120000, animations="disabled")
         assert not errors, errors

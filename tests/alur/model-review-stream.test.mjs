@@ -155,7 +155,7 @@ test('Shinko reconstruction is a baked geometry candidate and never reuses R04 r
  const shell=fs.readFileSync(root+'viewer.html','utf8'),adapter=fs.readFileSync(root+'tempa-reconstruction.js','utf8');
  const loader=fs.readFileSync(root+'load.ts','utf8'),build=fs.readFileSync('scripts/build-tempa.mjs','utf8');
  assert.match(shell,/await window\.TempaReconstruction\.mount\(\{T,stage,sim,scene,renderer,canvas,camera,controls\}\);return;/);
- assert.match(adapter,/TempaModel\.decodePack/);assert.match(adapter,/TempaModel\.buildReconstruction/);assert.match(adapter,/flow:'not-integrated'/);
+ assert.match(adapter,/TempaModel\.decodePack/);assert.match(adapter,/TempaModel\.buildReconstruction/);assert.match(adapter,/partial-estimated-installation/);
  assert.match(loader,/await sha256\(bytes\)!==entry.sha256/);
  assert.match(build,/bake\.py/);assert.match(build,/TEMPA_SHINKO_BAKE_VERIFIED/);
  assert.match(build,/dist\/alur\/tempa\/shinko/);
@@ -209,4 +209,24 @@ test('Tempa accepts the actual r128 WebGLRenderer prototype without relying on a
  renderer.isSoftware=true;assert(!stage.supportsWebGL(T,renderer));
  const adapter=fs.readFileSync('apps/alur-workflow/src/features/publisher/review-runtime/tempa-reconstruction.js','utf8');
  assert.match(adapter,/catch\(err\)\{restoreStandardLighting\(err\);\}/);
+});
+
+
+test('Tempa fits the core envelope in landscape and portrait and keeps partial source routes explicit',async()=>{
+ const T=await import('three');
+ const api=new Function('window',fs.readFileSync('apps/alur-workflow/src/features/publisher/review-runtime/tempa-review-bindings.js','utf8')+';return window.TempaReviewBindings;')({});
+ for(const [w,h] of [[1180,500],[390,720],[320,560],[844,300]])for(const spread of [0,.4]){
+  const box=new T.Box3(new T.Vector3(-.601-spread,-.056,-.239),new T.Vector3(.992+spread,1.516,.239));
+  for(const v of [{p:[-.78,.98,-1.72],t:[.17,.37,0]},{p:[.2,2.35,-.001],t:[.2,.25,0]},{p:[-1.95,.42,0],t:[.2,.32,0]}]){
+   const c=new T.PerspectiveCamera(30,w/h,.005,100),f=api.fitView(T,box,v,w/h,30);
+   c.position.copy(f.position);c.lookAt(f.target);c.updateMatrixWorld(true);
+   assert(api.framing(T,c,box).allInFrame);
+  }
+ }
+ const links=api.pipeRoutes().links;
+ assert.equal(Object.keys(links).length,3);
+ for(const l of Object.values(links)){assert.equal(l.status,'partial');assert.equal(l.geometry_basis,'UNVERIFIED');assert(l.spans.every(s=>s.polyline&&s.radius_m===.008));}
+ assert(links.suction_demo.spans.at(-1).points.at(-1)[0]<-.066);
+ assert(links.discharge_lower_demo.spans[0].points.at(-1)[1]<.759);
+ assert(links.discharge_upper_demo.spans[0].points[0][1]>.818);
 });

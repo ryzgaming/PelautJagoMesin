@@ -30,6 +30,15 @@ python3 realisme_glb.py ../../../../produksi/yanmar-6aym-wet-r07/agensi/produksi
 
 Menjalankan: `python tools/serve.py` dari folder ini (lihat README R06). `node tests/model-api.mjs` lulus.
 
+## Bukti preview artefak
+
+`agensi/qa/r07-tempa/banding-preview-{desktop,hp}.png` membandingkan preview artefak R06 dan R07 pada URL
+bertingkat hasil build (`/alur/artifacts/yanmar-6aym-wet-r06/<versi>/package/ui-workspace/index.html`),
+kamera dan pose awal sama. Keduanya memuat satu kanvas 3D hidup tanpa galat konsol; rincian di
+`preview-artefak.json`. Aset preview R07 disajikan utuh (exterior.glb 25.196.272 byte, SHA-256 cocok
+dengan manifest). Panel pemilik **Alur → Mesin → Model & versi → Preview** memakai jalur autentikasi admin
+dan belum dapat diverifikasi dari lingkungan ini.
+
 ## Temuan terbuka
 
 - QA independen (`qa_visual_viewer`) enam sudut, tur dan potongan pada desktop/HP: **belum dilakukan**.

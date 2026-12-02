@@ -37,6 +37,7 @@ Baca sebelum mengubah Tempa atau membuat mesin baru. Setiap butir pernah terjadi
 | Clearcoat salah deteksi | `USE_CLEARCOATMAP` juga mengandung `USE_CLEARCOAT` | cocokkan baris `#ifdef USE_CLEARCOAT` persis |
 | `dFdx` gagal di WebGL1 | butuh ekstensi derivatives | `material.extensions = { derivatives: true }` |
 | Peringatan `THREE.Clock` di three baru | Clock usang | pakai `THREE.Timer` bila ada |
+| Panggung Tempa menolak jalan di produksi ("membutuhkan WebGL dan preset") | `renderer.isWebGLRenderer` tidak ada di r128, hanya di three baru | kenali renderer WebGL dari `shadowMap` + `capabilities` dan `isSoftware!==true` |
 | Atribut aux hilang dari GLB | GLTFLoader menurunkan huruf `_AUX` → `_aux` | `TempaMaterial.create(…, { aux: '_aux' })` atau ganti nama atribut |
 | `three.module.min.js` / UMD tidak ada di CDN | r160+ tanpa UMD; r171+ memecah `three.core.js` | ES module + import map (`?three=esm@<versi>`) |
 

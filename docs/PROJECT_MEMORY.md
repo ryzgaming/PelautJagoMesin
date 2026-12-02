@@ -145,3 +145,7 @@ Permintaan pemilik: baca AGENTS dan Tempa B; buat pompa sentrifugal lebih realis
 ### TEMPA-AKTIF-003 — lanjutkan selain MAN/Yanmar
 
 Pemilik meminta melanjutkan revisi realisme dan merge setelah berhasil, mengecualikan MAN L23/30H dan Yanmar 6AYM. Shinko PR #68: pin runner Ubuntu 24.04 + Python 3.12, bake lulus; perbaiki capture urai dengan pose QA langsung. Tambahkan revisi fisik terbatas terminal motor/fillet untuk Tanabe H-74 dan Alfa Laval MAB 206S-24 di runtime bersama, geometri teruji fixture Three r128; material Tempa juga tersedia pada kedua preview. Ini bukan rekonstruksi penuh atau QA independen. HATLAPA dan mesin arsip belum dikerjakan; katalog, akses dan dua mesin yang dikecualikan tidak diubah. Lihat docs/workspace/TEMPA-REVISI-TANABE-MAB.md.
+
+### TEMPA-VIEWER-004 — kompatibilitas renderer r128
+
+Pemilik melaporkan gagal buka kandidat Shinko di preview 9a9c9934 meski bake/CI lab lulus. Three r128 tidak memiliki `isWebGLRenderer`; validasi berdasarkan constructor dan context aktif, fallback rig opsional mempertahankan mesh. Gerbang CI baru membuka model bake nyata di sandbox viewer owner (fixture publik) untuk desktop/HP dan mode, bukan hanya lab. QA akses privat dan independen tetap terpisah.

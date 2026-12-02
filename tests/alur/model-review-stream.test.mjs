@@ -196,3 +196,24 @@ test('Tempa cast terminal meshes are closed with a true recess, separate gasket 
  assert(p.length>orig.length);assert(p.some(v=>v[0]===0&&v[1]===.02));assert(p.some(v=>v[0]===.1&&v[1]===.02));
  assert(p.every(v=>v[0]>=0&&v[0]<=.1&&v[1]>=.02&&v[1]<=.1+1e-8));
 });
+
+
+test('Tempa stage accepts actual r128 renderer contract without a modern marker',async()=>{
+ const T=await import('three');
+ const src=fs.readFileSync('.agents/skills/tempa/scripts/tempa-stage.js','utf8');
+ const api=new Function('window',src+';return window.TempaStage;')({});
+ assert.equal(T.REVISION,'128');
+ const renderer=Object.create(T.WebGLRenderer.prototype);
+ // Prototype and callable context match r128, which has no isWebGLRenderer field.
+ const context={getParameter(){return 0},isContextLost:()=>false};
+ renderer.getContext=()=>context;
+ assert.equal(renderer.isWebGLRenderer,undefined);
+ assert(api.supportsWebGL(T,renderer));
+ context.isContextLost=()=>true;assert(!api.supportsWebGL(T,renderer));
+ renderer.getContext=()=>null;assert(!api.supportsWebGL(T,renderer));
+ assert(!api.supportsWebGL(T,{isSoftware:true,isWebGLRenderer:true,getContext:()=>context}));
+ assert(!api.supportsWebGL(T,{isWebGLRenderer:true,getContext:()=>context}));
+ const adapter=fs.readFileSync('apps/alur-workflow/src/features/publisher/review-runtime/tempa-reconstruction.js','utf8');
+ assert.match(adapter,/TempaStage\?\.supportsWebGL\(T,renderer\)/);
+ assert.match(adapter,/stageRig\?\.beforeRender/);assert.match(adapter,/pencahayaan dasar/);
+});

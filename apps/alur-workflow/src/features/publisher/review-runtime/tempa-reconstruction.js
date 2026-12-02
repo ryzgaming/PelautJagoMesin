@@ -7,7 +7,8 @@
  async function mount({T,stage,sim,scene,renderer,canvas,camera,controls}){
    const $=id=>document.getElementById(id),def=root.TempaModel?.machines.shinko_gj_80_25;
    if(!def||!root.__omTempaReconstruction)throw Error('Definisi model Tempa tidak tersedia.');
-   if(renderer.isSoftware)throw Error('Model Tempa ini membutuhkan WebGL. Pilih Simulasi lama untuk mode ringan.');
+   if(!root.TempaStage?.supportsWebGL(T,renderer))throw Error('Model Tempa memerlukan konteks WebGL aktif. Pilih Simulasi lama untuk mode ringan.');
+   if(!root.__omTempaPresets||!root.__omTempaEnvironment)throw Error('Preset Tempa belum tersedia; periksa build model.');
    $('status').textContent='Memuat geometri cor Tempa…';
    const quality=matchMedia('(pointer:coarse), (max-width:760px)').matches?'hemat':'tinggi';
    const pack=await root.TempaModel.decodePack(T,root.__omTempaReconstruction);
@@ -22,13 +23,22 @@
    const bounds=model.coreBounds.clone();
    // Datum lantai model sumber = 0, not the lower end of the connected pipe.
    bounds.min.y=Math.max(0,bounds.min.y);
-   const stageRig=root.TempaStage.create(T,renderer,scene,bounds,entries,root.__omTempaEnvironment,quality);
-   stageRig.setEnabled(true);
+   // The cast meshes are already installed. A failure of optional floor/shadow
+   // preparation must never prevent inspection of the actual geometry.
+   let stageRig=null,lookFailure=null;
+   try{
+     stageRig=root.TempaStage.create(T,renderer,scene,bounds,entries,root.__omTempaEnvironment,quality);
+     stageRig.setEnabled(true);
+   }catch(err){
+     lookFailure=String(err?.message||err);
+     if(stageRig){try{stageRig.dispose();}catch{}}
+     stageRig=null;console.warn('Tempa presentation fallback:',lookFailure);
+   }
    // Same shared viewport and controls; only model-specific data and review modes differ.
    camera.fov=30;camera.near=.005;camera.far=40;camera.updateProjectionMatrix();
    controls.minDistance=.13;controls.maxDistance=8;controls.screenSpacePanning=true;
    controls.maxPolarAngle=Math.PI*.70;
-   let mode='rakitan',running=false,paused=false,spin=0,last=0,dirty=true,selected=null,currentView='tigaperempat';
+   let mode='rakitan',running=false,paused=false,spin=0,last=0,dirty=true,selected=null,currentView='tigaperempat',renderedFrames=0,lastRenderedMode=null;
    const resize=()=>{if(stage.clientWidth&&stage.clientHeight){renderer.setSize(stage.clientWidth,stage.clientHeight,false);camera.aspect=stage.clientWidth/stage.clientHeight;camera.updateProjectionMatrix();dirty=true;}};
    function cameraView(name){
      currentView=name;
@@ -45,7 +55,9 @@
    }
    viewSelect.onchange=()=>cameraView(viewSelect.value);
    $('r12-instrument-strip').append(viewSelect);
-   $('r12-instrument-strip').querySelector('small').textContent='Rekonstruksi visual · mechanical seal · bukan ukuran OEM';
+   const lookNote=$('r12-instrument-strip').querySelector('small');
+   const explainLook=()=>{lookNote.textContent='Rekonstruksi visual · mechanical seal · bukan ukuran OEM'+(lookFailure?' · pencahayaan dasar':'');};
+   explainLook();
    $('r12-phase').textContent='Draf Tempa · model geometri';
    document.querySelector('.brand small span').textContent=' / TEMPA SDF DRAF';
    $('tour-launch').hidden=true;$('r12-xray-box').hidden=true;
@@ -103,14 +115,23 @@
    $('r12-stop').onclick=()=>{running=false;paused=false;spin=0;model.rotors.forEach(r=>r.rotation.x=0);sync();dirty=true;};
    controls.addEventListener('change',()=>dirty=true);
    sync();cameraView('tigaperempat');$('status').textContent='';
-   root.__omTempaReconstructionProbe=()=>({source:'canonical-sdf-pack',model:def.id,mode,quality,groups:Object.keys(model.groups),parts:Object.keys(def.bagian),bakedMeshes:Object.keys(pack.meta),running,spin,renderer:'WebGL',flow:'not-integrated',qa:'UNVERIFIED',look:stageRig.probe(),triangles:renderer.info.render.triangles,drawCalls:renderer.info.render.calls});
+   root.__omTempaReconstructionProbe=()=>({source:'canonical-sdf-pack',model:def.id,mode,quality,groups:Object.keys(model.groups),parts:Object.keys(def.bagian),bakedMeshes:Object.keys(pack.meta),running,spin,renderer:'WebGL',flow:'not-integrated',qa:'UNVERIFIED',look:stageRig?.probe()??{active:false,fallback:true,reason:lookFailure},renderedFrames,lastRenderedMode,triangles:renderer.info.render.triangles,drawCalls:renderer.info.render.calls});
    function frame(now){
      requestAnimationFrame(frame);const dt=last?Math.min(.05,(now-last)/1000):0;last=now;
      if(!dirty&&!running)return;
      if(running){spin+=dt*2*Math.PI*(def.putaranVisual||.9);model.rotors.forEach(r=>r.rotation.x=(def.arahPutar||-1)*spin);}
      modelRoot.updateMatrixWorld(true);camera.updateMatrixWorld();
-     stageRig.beforeRender(camera,{now,dirty,playing:running,spread:mode==='urai'?1:0,isolated:false,cut:mode==='potongan',xray:false});
-     renderer.render(scene,camera);dirty=false;
+     try{
+       stageRig?.beforeRender(camera,{now,dirty,playing:running,spread:mode==='urai'?1:0,isolated:false,cut:mode==='potongan',xray:false});
+       renderer.render(scene,camera);
+     }catch(err){
+       if(!stageRig)throw err;
+       lookFailure=String(err?.message||err);
+       console.warn('Tempa presentation fallback:',lookFailure);
+       try{stageRig.dispose();}catch{}
+       stageRig=null;explainLook();renderer.render(scene,camera);
+     }
+     renderedFrames++;lastRenderedMode=mode;dirty=false;
    }
    requestAnimationFrame(frame);
  }

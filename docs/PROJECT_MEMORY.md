@@ -126,3 +126,8 @@ Pemilik meminta hasil yang dapat diperiksa. Aktifkan draf WebGL Shinko owner pre
 ### SHINKO-TEMPA-001 — alternatif AO kontak tanpa transfer
 
 CI dan Pages commit 127e6bb lulus; kendala transfer aset privat/worker independen tetap. Modul `contact-ao.js` dipakai pada Shinko owner preview dengan sampling mesh terpasang dan batas kerja CPU. Material asli tetap tersedia; tidak ada bake GLB penuh atau klaim QA. Rincian [brief](SHINKO-TEMPA-REVISION.md).
+
+
+### SHINKO-TEMPA-001 — acuan render Claude
+
+Pemilik menunjukkan lembar QA Tempa contoh Shinko sebagai acuan tampilan, bukan permintaan fitur baru. Gunakan rig asli Tempa bersama (refleksi lampu kamar mesin, ACES, lighting, diamond plate dan shadow) dalam owner preview pada model yang sama. Pertahankan bentuk/komponen R04, gerak, aliran dan tur; jangan mengimpor varian contoh tanpa audit. Material/lighting dapat dibandingkan dengan asli. Lihat [revisi visual](SHINKO-TEMPA-REVISION.md); QA visual aktual masih diperlukan.

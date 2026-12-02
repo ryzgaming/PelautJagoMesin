@@ -84,7 +84,7 @@ test('Tempa surface variant uses original Three r128 and keeps textured and tran
  const original=base.color.clone();
  const m=create(T,api,p,new T.Mesh(g,base),base,'tinggi');
  assert(m?.isMeshPhysicalMaterial&&m.userData.omTempaPreview);assert(m.color.equals(original));assert(base.color.equals(original));
- assert.equal(base.roughness,.2);assert.equal(m.roughness,.48);assert.equal(g.getAttribute('position'),pos);assert.equal(g.index,idx);
+ assert.equal(base.roughness,.2);assert.equal(m.roughness,.38);assert.equal(g.getAttribute('position'),pos);assert.equal(g.index,idx);
  const aux=g.getAttribute('aux');assert.equal(aux.itemSize,4);assert.equal(aux.normalized,true);assert.equal(aux.count,pos.count);
  for(let i=0;i<aux.array.length;i+=4)assert.deepEqual(Array.from(aux.array.slice(i,i+4)),[255,0,0,0]);
  const sh={uniforms:{},vertexShader:T.ShaderLib.physical.vertexShader,fragmentShader:T.ShaderLib.physical.fragmentShader};m.onBeforeCompile(sh);
@@ -131,4 +131,20 @@ test('contact estimate obeys a forced CPU budget without changing unprocessed AU
  g.setAttribute('aux',new T.BufferAttribute(a,4,true));g.userData.omTempaNeutralAux=true;m.updateMatrixWorld(true);
  let now=0;const bake=api.create(T,[{mesh:m,target:true,occluder:true}],{samples:300,vertices:500,cpuMs:20,clock:()=>now+=50});
  assert(bake.advance(4).done);assert.equal(bake.probe().completedVertices,0);assert(a.every((v,i)=>v===(i%4===0?255:0)));
+});
+
+
+test('shared Tempa look-dev uses installed bounds and excludes hidden/transparent meshes from shadows',async()=>{
+ const T=await import('three');
+ const stage=new Function('window',fs.readFileSync('.agents/skills/tempa/scripts/tempa-stage.js','utf8')+';return window.TempaStage;')({});
+ const b=new T.Box3(new T.Vector3(-.7,.02,-.24),new T.Vector3(.95,1.05,.24));
+ const L=stage.layout(T,b);assert(L.floorY<b.min.y);assert(L.center.equals(b.getCenter(new T.Vector3())));assert(L.radius>0);
+ assert.throws(()=>stage.layout(T,new T.Box3()),/bounds/);
+ const m=new T.MeshStandardMaterial(),o=new T.Mesh(new T.BoxGeometry(),m),e={o,mats:[m]};
+ assert(stage.shadowEligible(e));m.transparent=true;m.opacity=.25;assert(!stage.shadowEligible(e));m.transparent=false;m.opacity=1;o.userData.inspectVisible=false;assert(!stage.shadowEligible(e));
+ const html=fs.readFileSync('apps/alur-workflow/src/features/publisher/review-runtime/viewer.html','utf8');
+ const lab=fs.readFileSync('.agents/skills/tempa/scripts/tempa-lab.js','utf8');
+ assert.match(lab,/TempaStage\.environment/);assert.match(lab,/TempaStage\.floorTextures/);
+ assert.match(html,/TempaStage\.create\(T,renderer,scene,bounds,meshes/);
+ assert.match(html,/tempaStage\?\.beforeRender/);assert.match(html,/tempaStage\.setEnabled\(tempaActive\)/);
 });

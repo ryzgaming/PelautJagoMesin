@@ -1042,7 +1042,7 @@ function installR06Details(T,root,data,r05){
 
 // Tempa preview uses the existing material shader and original installed mesh.
 // AUX begins neutral; the optional bounded contact estimate is not an offline AO bake or OEM material identification.
-function createTempaSurfaceCandidate(T,api,presets,mesh,base,quality){
+function createTempaSurfaceCandidate(T,api,presets,mesh,base,quality,partId=''){
   const g=mesh.geometry;
   if(!api||!presets||!base?.isMeshStandardMaterial||!g?.attributes?.position||
       base.transparent||base.opacity!==1||base.alphaTest>0||base.vertexColors||base.wireframe||
@@ -1051,17 +1051,21 @@ function createTempaSurfaceCandidate(T,api,presets,mesh,base,quality){
       Object.keys(base).some(k=>base[k]?.isTexture)||
       !base.color||!Number.isFinite(base.metalness)||!Number.isFinite(base.roughness))return null;
   // Preserve authored color and metallic factor; choose visual treatment, not a material claim.
-  const metal=base.metalness>=.45,key=metal?'baja_seng':'cat_mesin';
+  const metal=base.metalness>=.45;
+  const paintById=/^GJ_(?:MOTOR__R05-(?:FRAME|FINS|FEET)|FAN_COWL|TERMINAL__R05-(?:BASE|LID))$/.test(partId)?'cat_motor':/^GJ_(?:GUARD)$/.test(partId)?'cat_pelindung':/^GJ_(?:BED|BASE)$/.test(partId)?'cat_bed':/^GJ_(?:SUCTION_PIPE|DISCHARGE_PIPE)$/.test(partId)?'cat_pipa':null;
+  const key=metal?'baja_seng':paintById||'cat_mesin';
   if(!presets[key])return null;
+  // The material appearance follows Tempa's canonical presets, not OEM material assertions.
+  // Keep authored colors; do not paint all internals as the casing.
   const p={...presets[key],metal:base.metalness,
-    rough:Math.max(metal?.30:.48,Math.min(.92,base.roughness)),
-    cc:metal?0:.10,ccr:.36,grime:.18,
+    rough:Math.max(metal?.30:.38,Math.min(.92,base.roughness)),
+    cc:metal?0:Math.min(.24,presets[key].cc??.20),grime:.26,
     bump:Math.min(metal?.19:.23,presets[key].bump??.16),
-    mottle:metal?.025:.045,rvar:.18,spangle:metal?.06:0};
+    mottle:presets[key].mottle??.035,rvar:.20,spangle:metal?.06:0};
   // Never replace a pre-existing attribute; a neutral constant must not masquerade as baked AO.
   if(g.getAttribute('aux')&&!g.userData.omTempaNeutralAux)return null;
   if(!g.getAttribute('aux')){api.withAux(T,g,1);g.userData.omTempaNeutralAux=true;}
-  const m=quality==='cpu'?base.clone():api.create(T,p,{aux:'aux',kualitas:quality,side:base.side,env:Math.min(base.envMapIntensity??1,metal?.74:.54)});
+  const m=quality==='cpu'?base.clone():api.create(T,p,{aux:'aux',kualitas:quality,side:base.side,env:.95});
   m.name=base.name;m.color.copy(base.color);m.emissive.copy(base.emissive);
   for(const k of ['emissiveIntensity','opacity','transparent','depthWrite','depthTest','depthFunc','colorWrite','side',
       'alphaTest','blending','blendSrc','blendDst','blendEquation','blendSrcAlpha','blendDstAlpha','blendEquationAlpha',
@@ -1119,7 +1123,7 @@ function tempaMaterialSnapshot(mats){
     const p=ancestry[0];if(p?.logicalParent){const lp=catalog.get(p.logicalParent);if(lp&&!ancestry.includes(lp))ancestry.push(lp);}o.userData.partEntry=p||true;
     const baseMats=(Array.isArray(o.material)?o.material:[o.material]).map(source=>{const m=source.clone();if(m.isMeshStandardMaterial){m.envMapIntensity=m.metalness>.5?.85:.55;if(m.roughness>=.98)m.roughness=m.metalness>.5?.44:.72;}return m;});
     const candidateMats=tempaAvailable?baseMats.map(m=>{
-      try{const c=createTempaSurfaceCandidate(T,window.TempaMaterial,window.__omTempaPresets,o,m,tempaQuality);if(c){tempaCount++;return c;}}catch(err){tempaFailed=true;console.warn('Tempa material preview fallback',err);}
+      try{const c=createTempaSurfaceCandidate(T,window.TempaMaterial,window.__omTempaPresets,o,m,tempaQuality,p?.node||o.name);if(c){tempaCount++;return c;}}catch(err){tempaFailed=true;console.warn('Tempa material preview fallback',err);}
       tempaSkipped++;return m;
     }):baseMats;
     const mats=baseMats;
@@ -1412,7 +1416,7 @@ function tempaMaterialSnapshot(mats){
     }
     $('xray').setAttribute('aria-pressed',String(xray));r12XrayHUD();$('r08-inner-focus').hidden=!(xray||cutState.enabled);$('r08-inspect-tools').hidden=!(xray||cutState.enabled||started);dirty=true;
   }
-  let tempaActive=false;
+  let tempaActive=false,tempaStage=null;
   function tempaButton(){
     const b=$('tempa-material-toggle');
     b.setAttribute('aria-pressed',String(tempaActive));
@@ -1428,7 +1432,8 @@ function tempaMaterialSnapshot(mats){
       e.orig=tempaActive?e.candidateOrig:e.baseOrig;
       e.o.material=e.mats.length===1?e.mats[0]:e.mats;
     }
-    if(tempaAvailable&&!renderer.isSoftware)renderer.toneMappingExposure=tempaActive?.70:.76;
+    if(tempaStage)tempaStage.setEnabled(tempaActive);
+    else if(tempaAvailable&&!renderer.isSoftware)renderer.toneMappingExposure=tempaActive?.70:.76;
     tempaButton();visual();dirty=true;
   }
   function initTempaSurface(){
@@ -1445,10 +1450,14 @@ function tempaMaterialSnapshot(mats){
         tempaContactState=tempaContact.probe();
       }catch(err){console.warn('Tempa contact estimate unavailable',err);}
     }
+    if(tempaAvailable&&tempaCount&&!tempaFailed&&!renderer.isSoftware&&window.TempaStage&&window.__omTempaEnvironment){
+      try{tempaStage=window.TempaStage.create(T,renderer,scene,bounds,meshes,window.__omTempaEnvironment,tempaQuality);}
+      catch(err){console.warn('Tempa look-dev stage unavailable; keep material candidate',err);}
+    }
     setTempaSurface(true);
     window.__omTempaPreview={probe:()=>({active:tempaActive,eligible:tempaCount,skipped:tempaSkipped,
       renderer:renderer.isSoftware?'CPU':'WebGL',failed:tempaFailed,quality:tempaQuality,
-      bakedAO:false,contactAO:{...tempaContactState},geometryChanged:false,exposure:renderer.toneMappingExposure??null,
+      bakedAO:false,contactAO:{...tempaContactState},look:tempaStage?.probe()||null,geometryChanged:false,exposure:renderer.toneMappingExposure??null,
       materialEntries:meshes.length,parts:parts.length,time:t,started,playing})};
   }
   function tickTempaContact(){
@@ -1974,7 +1983,9 @@ function tempaMaterialSnapshot(mats){
     if((playing||(tourActive&&engine.playing))&&!dirty&&renderer.isSoftware&&now-last<48)return;
     const dt=last?Math.max(0,Math.min(.25,(now-last)/1000)):0;last=now;
     if(tourActive){tourTick(dt);controls.enabled=!engine.playing;}else if(playing)t+=dt*speed;
-    camera.updateMatrixWorld();clockFrame();academyFollow();renderer.render(scene,camera);
+    camera.updateMatrixWorld();clockFrame();academyFollow();
+    tempaStage?.beforeRender(camera,{now,dirty,playing:playing||(tourActive&&engine.playing),spread,isolated:!!(solo||group),cut:cutState.enabled,xray});
+    renderer.render(scene,camera);
     // r128 exposes failed linked programs in diagnostics; keep the original visible on failure.
     if(tempaActive&&renderer.info?.programs?.some(p=>p.diagnostics?.runnable===false&&String(p.cacheKey).includes('tempa-1-'))){tempaFailed=true;setTempaSurface(false);renderer.render(scene,camera);}
     if(renderer.isSoftware){for(const flow of flows)flow.draw2D(renderer.ctx,canvas.width,canvas.height);}

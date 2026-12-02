@@ -132,34 +132,7 @@
   }
 
   // ---------------------------------------------------------------- lantai pelat berlian
-  function floorTextures(THREE) {
-    const N = 512, cell = 64;
-    const hc = document.createElement('canvas'); hc.width = hc.height = N;
-    const g = hc.getContext('2d');
-    g.fillStyle = '#000'; g.fillRect(0, 0, N, N);
-    const lentil = (x, y, rot) => {
-      g.save(); g.translate(x, y); g.rotate(rot);
-      const lg = g.createRadialGradient(0, 0, 1, 0, 0, 26);
-      lg.addColorStop(0, '#fff'); lg.addColorStop(0.75, '#bbb'); lg.addColorStop(1, '#000');
-      g.fillStyle = lg; g.beginPath(); g.ellipse(0, 0, 25, 6.5, 0, 0, PI * 2); g.fill(); g.restore();
-    };
-    for (let j = -1; j <= N / cell; j++) for (let i = -1; i <= N / cell; i++) lentil(i * cell + cell / 2, j * cell + cell / 2, (i + j) % 2 === 0 ? PI / 4 : -PI / 4);
-    const hd = g.getImageData(0, 0, N, N).data;
-    const H = (x, y) => hd[((((y + N) % N) * N) + ((x + N) % N)) * 4] / 255;
-    const nd = new Uint8Array(N * N * 4), rd = new Uint8Array(N * N * 4);
-    const noise = TempaMaterial.noiseTexture(THREE).image.data;
-    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
-      const dx = (H(x + 1, y) - H(x - 1, y)) * 2.2, dy = (H(x, y + 1) - H(x, y - 1)) * 2.2;
-      const l = Math.hypot(dx, dy, 1), i = (y * N + x) * 4;
-      nd[i] = (-dx / l * 0.5 + 0.5) * 255; nd[i + 1] = (dy / l * 0.5 + 0.5) * 255; nd[i + 2] = (1 / l * 0.5 + 0.5) * 255; nd[i + 3] = 255;
-      const f = noise[(((y >> 1) & 255) * 256 + ((x >> 1) & 255)) * 4 + 1] / 255;
-      const r = 0.45 + 0.35 * f - 0.2 * H(x, y);
-      rd[i] = rd[i + 1] = rd[i + 2] = Math.max(0, Math.min(255, r * 255)); rd[i + 3] = 255;
-    }
-    const mk = (d) => { const t = new THREE.DataTexture(d, N, N, THREE.RGBAFormat); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.anisotropy = 8; t.needsUpdate = true; return t; };
-    return { normal: mk(nd), rough: mk(rd) };
-  }
-
+  // Shared diamond-plate texture generator lives in tempa-stage.js.
   // ---------------------------------------------------------------- paket data dari bake.py
   async function fetchBytes(url, onProgress, guess) {
     const res = await fetch(url);
@@ -269,26 +242,9 @@
     controls.minDistance = 0.35; controls.maxDistance = 4.5;
     controls.maxPolarAngle = PI * 0.53; controls.screenSpacePanning = true;
 
-    // lingkungan kamar mesin untuk pantulan (lampu tabung di plafon)
-    {
-      const s = new THREE.Scene();
-      const room = new THREE.Mesh(new THREE.BoxGeometry(11, 4.6, 11), new THREE.MeshBasicMaterial({ color: C(0x343a40), side: THREE.BackSide }));
-      room.position.y = 2.3; s.add(room);
-      const fl = new THREE.Mesh(new THREE.PlaneGeometry(11, 11), new THREE.MeshBasicMaterial({ color: C(0x1b1e21) }));
-      fl.rotation.x = -PI / 2; fl.position.y = 0.002; s.add(fl);
-      const tube = new THREE.MeshBasicMaterial({ color: new THREE.Color(1, 0.98, 0.95).multiplyScalar(11) });
-      for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) { const t = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.05, 0.1), tube); t.position.set(-2.6 + i * 1.75, 4.25, -2.6 + j * 2.6); s.add(t); }
-      const warm = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 1.4), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.0, 0.78, 0.52).multiplyScalar(1.5) }));
-      warm.position.set(-1.2, 1.7, -5.45); s.add(warm);
-      const cool = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.6), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.6, 0.75, 0.9).multiplyScalar(1.2) }));
-      cool.position.set(5.45, 1.8, 1.0); cool.rotation.y = -PI / 2; s.add(cool);
-      const dark = new THREE.MeshBasicMaterial({ color: C(0x15181a) });
-      for (let i = 0; i < 7; i++) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 4.6, 12), dark); p.position.set(-4.6 + i * 1.5, 2.3, 4.9 - (i % 2) * 0.5); s.add(p); }
-      const pm = new THREE.PMREMGenerator(renderer);
-      scene.environment = pm.fromScene(s, 0.04).texture;
-      pm.dispose();
-      if ('environmentIntensity' in scene) scene.environmentIntensity = ENV.intensitas_lingkungan; // three baru
-    }
+    // Shared engine-room reflection rig, also used in the owner preview.
+    scene.environment = TempaStage.environment(THREE,renderer).texture;
+    if ('environmentIntensity' in scene) scene.environmentIntensity = ENV.intensitas_lingkungan;
     const sun = new THREE.DirectionalLight(C(ENV.matahari.warna), ENV.matahari.intensitas);
     sun.position.set(...ENV.matahari.posisi);
     sun.target.position.set(0.18, 0.3, 0.05);
@@ -304,7 +260,7 @@
     // lantai
     let lantai = null;
     {
-      const t = floorTextures(THREE);
+      const t = TempaStage.floorTextures(THREE);
       [t.normal, t.rough].forEach((x) => x.repeat.set(49, 49));
       const m = new THREE.MeshStandardMaterial({ color: C(0x5e6466), metalness: 0.6, roughness: 1.0, roughnessMap: t.rough, normalMap: t.normal, normalScale: new THREE.Vector2(0.9, 0.9), envMapIntensity: ENV.intensitas_lingkungan });
       const f = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), m);

@@ -155,3 +155,7 @@ pemilik dan melalui pemilik runtime yang ada.
 ## Alternatif preview ringan tanpa Blender/transfer GLB
 
 `scripts/contact-ao.js` menghitung estimasi AO kontak berbasis vertex/centroid pada scene terpasang dengan batas sampel, vertex dan waktu CPU. Hanya mengisi kanal AO dari AUX netral yang dibuat oleh material kandidat; tidak mengubah geometri/GLB, tidak mengunggah atau menjalankan bake setiap frame. Dipakai pada preview pemilik Shinko di runtime bersama, ketika mesin berhenti. Mode CPU hanya memperkirakan bayangan kontak, bukan shader WebGL. Hasil parsial dan keterbatasan dicatat. Ini bukan pengganti bake penuh `realisme_glb.py`, render pembanding atau QA independen. Untuk model lain integrasikan dan uji sesuai akses serta anggaran perangkat.
+
+### Rig visual bersama lab dan preview
+
+`scripts/tempa-stage.js` menyimpan generator tekstur lantai pelat berlian dan rig refleksi kamar mesin dari lab asli. Lab dan owner preview Shinko memakai sumber sama; preview membingkai lantai dan lampu dari bounds mesin dan mengatur shadow map sesuai kualitas. Lantai/lighting tidak menjadi komponen inventaris. Saat revisi visual, pertahankan identitas, bentuk dan fungsi asli; warna/preset tetap visual dan data OEM tidak dinaikkan. Gunakan render pembanding dari sudut yang sama dan QA independen sebelum klaim realisme tercapai. Tidak perlu Blender untuk look-dev runtime ini.

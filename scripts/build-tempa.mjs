@@ -22,7 +22,10 @@ if(!enabled){
  const sha=b=>createHash('sha256').update(b).digest('hex');
  try{
   run(process.env.OM_TEMPA_PYTHON||'python3',['-m','venv',venv],60000);
-  run(py,['-m','pip','install','--disable-pip-version-check','--only-binary=:all:','numpy==2.2.6','scikit-image==0.25.2','pyfqmr==0.5.0'],180000);
+  // Pinned to versions that publish wheels for the runner interpreter (CPython 3.14 on the hosted
+  // runner): numpy from 2.3.2 and scikit-image only from 0.26.0 ship cp314. --only-binary keeps the
+  // build free of compilers, so an unavailable wheel fails the build instead of building from source.
+  run(py,['-m','pip','install','--disable-pip-version-check','--only-binary=:all:','numpy==2.5.5','scikit-image==0.26.0','pyfqmr==0.5.0'],300000);
   run(py,[join(dir,'bake.py'),'shinko_gj_80_25','--out',out,'--riwayat','0'],480000);
   const report=JSON.parse(await readFile(join(out,'shinko_gj_80_25.laporan.json'),'utf8'));
   if(report.mesin!=='shinko_gj_80_25'||!Array.isArray(report.mesh))throw Error('Tempa bake report invalid');

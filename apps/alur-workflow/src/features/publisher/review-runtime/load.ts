@@ -9,14 +9,17 @@ import shinkoDefinition from '../../../../../../.agents/skills/tempa/scripts/mes
 import reconstructionSource from './tempa-reconstruction.js?raw';
 import {assembleReview,isReviewProduct,unpackReview,sha256} from './assemble';
 export type ReviewVariant='simulation'|'tempa';
+type TempaPackEntry={name?:string;bytes:number;sha256:string};
 async function loadTempaPack(base:string,signal:AbortSignal){
  const prefix=base+'tempa/shinko/';
  const options={credentials:'same-origin' as const,cache:'no-store' as const,signal};
  const manifestResponse=await fetch(prefix+'manifest.json',options);
  if(!manifestResponse.ok)throw Error('Paket geometri Tempa belum tersedia. Pilih Simulasi lama atau periksa build.');
- const manifest=await manifestResponse.json();
+ // Response.json() resolves to {} under the Workers types, so the untrusted shape is declared before use.
+ // A missing entry falls back to values that fail the checks below, which remain the only gate.
+ const manifest=await manifestResponse.json() as {id?:string;packs?:Record<string,TempaPackEntry|undefined>};
  const key=matchMedia('(pointer:coarse), (max-width:760px)').matches?'lite':'full';
- const entry=manifest?.packs?.[key];
+ const entry=manifest?.packs?.[key]??{bytes:NaN,sha256:''};
  const expectedName=key==='lite'?'shinko_gj_80_25-lite.json':'shinko_gj_80_25.json';
  if(manifest?.id!=='shinko_gj_80_25'||entry?.name!==expectedName||!Number.isSafeInteger(entry.bytes)||entry.bytes<=0||entry.bytes>12*1024*1024||!(/^[a-f0-9]{64}$/).test(entry.sha256))throw Error('Manifest geometri Tempa tidak valid.');
  const r=await fetch(prefix+expectedName,options);

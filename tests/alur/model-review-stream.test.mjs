@@ -29,7 +29,7 @@ test('all shared tour steps have brief maritime copy tied to their actual focus'
 });
 test('label placement keeps leader outside card for desktop and phone',()=>{
  const shell=fs.readFileSync('apps/alur-workflow/src/features/publisher/review-runtime/viewer.html','utf8');
- const body=/function tourLabelPlacement\([\s\S]*?(?=\n  function tourPins\()/.exec(shell);assert(body);
+ const body=/function tourLabelPlacement\([\s\S]*?(?=\n\(async function boot\()/.exec(shell);assert(body);
  const place=new Function(body[0]+';return tourLabelPlacement;')();
  for(const [w,h] of [[1366,560],[390,500],[320,360],[844,330]])for(const lw of [128,Math.min(220,w-16)])for(const lh of [42,62])for(const ax of [12,w*.25,w*.5,w*.75,w-12])for(const ay of [12,h*.25,h*.5,h*.75,h-12]){
   const p=place(w,h,lw,lh,ax,ay,{left:ax-80,right:ax+80,top:ay-60,bottom:ay+60});if(!p)continue;
@@ -41,7 +41,7 @@ test('label placement keeps leader outside card for desktop and phone',()=>{
 
 test('automatic tour camera chooses visibility, context, route and readable labels before continuity',()=>{
  const shell=fs.readFileSync('apps/alur-workflow/src/features/publisher/review-runtime/viewer.html','utf8');
- const code=/function tourCameraQuality\([\s\S]*?(?=\n  let tourCameraPlan=null;)/.exec(shell);assert(code);
+ const code=/function tourCameraQuality\([\s\S]*?(?=\n  function tourLabelPlacement\()/.exec(shell);assert(code);
  const choose=new Function(code[0]+';return chooseTourCamera;')();
  const m={anchorClear:true,anchorOnscreen:true,labelFits:true,contextVisible:.5,routeVisible:.5,focusSpan:.8,labelCover:0,cameraInside:false,turn:.2};
  const pairs=[

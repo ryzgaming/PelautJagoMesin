@@ -378,6 +378,42 @@
     // ------------------------------------------------ mode
     let camTween = null;
     function fitView(v) {
+      if(def.fitVisibleBounds){
+        // Opt-in QA framing for long/expanded reconstructions. Use model meshes,
+        // not the room or deck; include actual instances and the final explode pose.
+        const box=new THREE.Box3(),seen=new Set(),matrix=new THREE.Matrix4(),world=new THREE.Matrix4(),delta=new THREE.Vector3();
+        scene.updateMatrixWorld(true);
+        for(const [id,g] of Object.entries(groups)){
+          const off=def.urai[id]||[0,0,0],k=st.explodeTarget-st.explodeT;
+          delta.set(...off).multiplyScalar(k);
+          g.traverseVisible(o=>{
+            if(!o.isMesh||seen.has(o))return;seen.add(o);
+            if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();
+            if(o.isInstancedMesh){
+              for(let i=0;i<o.count;i++){
+                o.getMatrixAt(i,matrix);if(Math.abs(matrix.determinant())<1e-12)continue;
+                world.multiplyMatrices(o.matrixWorld,matrix);
+                box.union(o.geometry.boundingBox.clone().applyMatrix4(world).translate(delta));
+              }
+            }else box.union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld).translate(delta));
+          });
+        }
+        if(!box.isEmpty()){
+          const t=box.getCenter(new THREE.Vector3()),dir=new THREE.Vector3(...v.p).sub(new THREE.Vector3(...v.t)).normalize();
+          if(Math.abs(dir.y)>.99999){dir.z+=.003;dir.normalize();}
+          const right=new THREE.Vector3().crossVectors(new THREE.Vector3(0,1,0),dir).normalize(),up=new THREE.Vector3().crossVectors(dir,right).normalize();
+          const tan=Math.tan(camera.fov*PI/360)*.86,a=Math.max(.15,camera.aspect);
+          let d=.1;
+          for(const x of [box.min.x,box.max.x])for(const y of [box.min.y,box.max.y])for(const z of [box.min.z,box.max.z]){
+            const q=new THREE.Vector3(x,y,z).sub(t);
+            d=Math.max(d,q.dot(dir)+Math.max(Math.abs(q.dot(right))/(tan*a),Math.abs(q.dot(up))/tan));
+          }
+          d*=1.035;controls.maxDistance=Math.max(controls.maxDistance,d*2);
+          camera.far=Math.max(camera.far,d*4);camera.updateProjectionMatrix();
+          if(scene.fog){const r=box.getSize(new THREE.Vector3()).length()/2;scene.fog.near=Math.max(2.6,d+1.3*r);scene.fog.far=scene.fog.near+3.6*Math.max(1,r);}
+          return {p:t.clone().addScaledVector(dir,d),t};
+        }
+      }
       const a = camera.aspect || 1.5;
       const k = (a < 1.4 ? Math.min(2.2, Math.pow(1.4 / a, 0.8)) : 1) * (a < 1 ? v.fit || 1 : 1);
       const t = new THREE.Vector3(...v.t), p = new THREE.Vector3(...v.p);

@@ -151,6 +151,16 @@
       "id": "studio-tests",
       "path": "agensi/engine-studio/tests",
       "kind": "tree"
+    },
+    {
+      "id": "preserved-camera-restore-tests",
+      "path": "tests/viewer/preserved-camera-restore.test.mjs",
+      "kind": "file"
+    },
+    {
+      "id": "preserved-look-tests",
+      "path": "tests/viewer/preserved-look.test.mjs",
+      "kind": "file"
     }
   ],
   "qualityReference": {
@@ -214,7 +224,7 @@
     "previousVersion": "1.1.1",
     "previousReleaseCommit": "29518d7e27c3c15dde02b19f94b9d22ad84f7a04",
     "policyBaseCommit": "8b782d823e584bdc9cfdd5e90e8f73b4767e04fe",
-    "migration": "Rilis 1.1.2 menambahkan guard pemulihan kamera MAN di atas rilis 1.1.1 yang mengintegrasikan Shinko/MAN. Riwayat sumber, order lama dan batas katalog tetap dipertahankan.",
+    "migration": "Rilis 1.1.2 menambahkan guard pemulihan kamera serta adapter material/stage MAN pada runtime kanonis di atas rilis produksi 1.1.1. Kandidat geometri MAN memiliki provenance dan QA tersendiri; tidak mengubah katalog atau order lama.",
     "integrationBaseCommit": "29518d7e27c3c15dde02b19f94b9d22ad84f7a04"
   },
   "releaseHistory": [

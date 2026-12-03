@@ -4,7 +4,10 @@
 
 - Mempertahankan kamera yang disimpan ketika keluar tur MAN meskipun perubahan footer memicu ResizeObserver berulang; resize/orientasi viewport nyata tetap menyesuaikan framing.
 - Merekonsiliasi perubahan ini dengan rilis produksi 1.1.1 `29518d7`; mempertahankan integrasi Shinko dan bukti sesi lain. Nomor patch kandidat lokal diperbarui agar tidak menimpa rilis tersebut.
-- Geometri, payload kandidat, recipe tur dan hak akses tidak berubah. Uji fokus pada loader `1842d55d` menunjukkan delta posisi/target kamera nol dan pemulihan fase aliran nonnol; kasus filled-sentinel bukan pengujian partial-fill.
+- Pada checkpoint kamera `1842d55d`, geometri/payload belum berubah: uji fokus menunjukkan delta posisi/target kamera nol dan pemulihan fase aliran nonnol; kasus filled-sentinel bukan pengujian partial-fill.
+- Menambahkan adapter MAN untuk node material dan stage dari Tempa kanonis, dengan pengelolaan bayangan desktop/HP serta disposal. Preset mesin lain dan pustaka bersama tetap dipertahankan. Revisi geometri MAN dicatat pada paket dan QA-nya sendiri, bukan dijadikan kelulusan perangkat generik.
+- Memperbaiki kontras teks MAN pada permukaan chrome gelap yang masih dipakai template terang; perbaikan dibatasi adapter MAN.
+- Memasukkan tes pemulihan kamera dan batas/lifecycle look ke resource lock. Hak akses dan persetujuan katalog tidak berubah.
 - Lock sebelumnya tetap di riwayat Git; order lama tidak diubah otomatis. Kelulusan perangkat/runtime bukan kelulusan seluruh model atau katalog.
 
 ## 1.1.1 — 3 Desember 2026

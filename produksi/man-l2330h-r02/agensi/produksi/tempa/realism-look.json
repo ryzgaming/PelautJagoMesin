@@ -1,0 +1,108 @@
+{
+  "id": "man-realism-material-candidate",
+  "status": "private look development; owner review and independent QA pending",
+  "scope": "MAN only; immutable geometry; no global presets",
+  "presetOverrides": {
+    "baja_poros": {
+      "warna": "#bec4c5",
+      "rough": 0.34,
+      "metal": 0.85,
+      "bump": 0.07,
+      "rvar": 0.12,
+      "env": 0.8
+    },
+    "man_insulasi": {
+      "warna": "#b9bcb9",
+      "rough": 0.58,
+      "metal": 0.72,
+      "bump": 0.04,
+      "mottle": 0.015,
+      "rvar": 0.1,
+      "env": 0.75
+    },
+    "man_cat_p20": {
+      "rough": 0.4,
+      "cc": 0.18,
+      "ccr": 0.3,
+      "grime": 0.12,
+      "bump": 0.1,
+      "mottle": 0.025,
+      "rvar": 0.14,
+      "env": 0.8
+    }
+  },
+  "nodeRules": [
+    {
+      "asset": "exterior",
+      "pattern": "^EXT_MAN_PANEL_CLAMP_",
+      "preset": {
+        "warna": "#454b48",
+        "rough": 0.56,
+        "metal": 0.45,
+        "cc": 0,
+        "bump": 0.05,
+        "grime": 0.08,
+        "mottle": 0.025,
+        "rvar": 0.14,
+        "env": 0.75
+      },
+      "basis": "Dark visible panel fasteners in P20 family photo; surface finish estimated, not OEM material specification."
+    },
+    {
+      "asset": "exterior",
+      "pattern": "^EXT_MAN_(DOOR_BOLT_|ROCKER_FASTENER_|ROCKER_WASHER_)",
+      "preset": {
+        "warna": "#858c8b",
+        "rough": 0.48,
+        "metal": 0.8,
+        "cc": 0,
+        "bump": 0.06,
+        "grime": 0.08,
+        "mottle": 0.02,
+        "rvar": 0.12,
+        "env": 0.8
+      },
+      "basis": "Illustrative satin service hardware, not polished shaft; exact plating unknown."
+    }
+  ],
+  "lightingOverrides": {
+    "eksposur_r128_aces": 0.9,
+    "intensitas_lingkungan": 0.8,
+    "matahari": {
+      "warna": "#fff3e6",
+      "intensitas": 1.8,
+      "posisi": [
+        -0.75,
+        2.6,
+        1.35
+      ]
+    },
+    "isi": {
+      "warna": "#dce7ef",
+      "intensitas": 0.9,
+      "posisi": [
+        1.6,
+        1.2,
+        1.4
+      ]
+    },
+    "ambient": {
+      "sky": "#e5eceb",
+      "ground": "#a5aaa8",
+      "intensity": 0.5
+    },
+    "floor": {
+      "color": "#454c4e",
+      "metalness": 0.25,
+      "roughness": 0.8,
+      "normalScale": 0.18,
+      "envMapIntensity": 0.4
+    }
+  },
+  "limitations": [
+    "No AO bake; neutral AUX remains.",
+    "Lighting is an illustrative engine-room look, not measured illumination.",
+    "Material changes cannot repair coarse geometry or missing casting fillets.",
+    "P20 is a family photo; Mk3 serial/finish unverified."
+  ]
+}

@@ -6,7 +6,7 @@ import numpy as np
 from PIL import Image
 
 
-def build_spec(JOB, REPO, baseline):
+def build_spec(JOB, REPO, baseline, exterior_glb=None, look_config=None, internal_glb=None):
     source=json.load(open(JOB/'doc/photos/evidence-foto.json'))
     p20=next(x for x in source['images'] if x['id']=='P20')
     im=np.array(Image.open(JOB/'doc/photos/P20.jpg'))
@@ -22,7 +22,7 @@ def build_spec(JOB, REPO, baseline):
     P['man_cat_p20']={**P['cat_mesin'],'warna':paint,'rough':.42,'cc':.22,'ccr':.3,'grime':.12,'bump':.12,'mottle':.025,'rvar':.14}
     P['man_besi_cor']={'warna':'#565b5c','rough':.78,'metal':.35,'cc':0,'grime':.12,'bump':.48,'mottle':.035,'rvar':.16}
     P['man_insulasi']={'warna':'#b9bcb9','rough':.48,'metal':.8,'cc':0,'grime':.08,'bump':.10,'mottle':.02,'rvar':.12}
-    assets={'baseline':baseline,'exterior':JOB/'model/patches/exterior/exterior-patch.glb','internal':JOB/'model/patches/internal/internal.glb','flow':JOB/'model/patches/flow/flow-patch.glb'}
+    assets={'baseline':baseline,'exterior':exterior_glb or JOB/'model/patches/exterior/exterior-patch.glb','internal':internal_glb or JOB/'model/patches/internal/internal.glb','flow':JOB/'model/patches/flow/flow-patch.glb'}
     paint_names=set(json.load(open(JOB/'package/model/manifest.json'))['materialOverrides'])
     rules=[];hashes={}
     for aid,path in assets.items():
@@ -43,6 +43,31 @@ def build_spec(JOB, REPO, baseline):
       rules.append({'asset':aid,'material':name,'preset':key})
     used={r['preset'] for r in rules}
     spec={'schemaVersion':1,'machine':'man-l2330h','status':'material candidate; independent QA pending','method':'Tempa material mapping only; no geometry modification or AO bake','sourceGeometryHashes':hashes,'presets':{k:v for k,v in P.items() if k in used},'rules':rules,'lighting':preset_source['lingkungan'],'provenance':{'paint':{'value':paint,'status':'ESTIMATED','sourceId':'P20','url':p20['url'],'sha256':p20['sha256'],'photoVariant':'STX MAN L23/30H family; Mk3/serial unverified','method':'Median of five manually selected mid-tone photo patches, then per-channel median of patches; no white-balance calibration','samples':samples,'notAnOemPaintCode':True}},'limitations':['Material interpretation does not improve geometry accuracy.','Photograph white balance, lighting and repaint history unknown; exact Mk3 colour unverified.','No AO bake or contact AO applied; AUX is neutral.','No per-face cavity/machined segmentation; whole primitive preserves original role.','Before/after is local material lab evidence, not final canonical viewer or independent QA.']}
+    if look_config is not None:
+     raw=look_config.read_bytes();look=json.loads(raw)
+     if look.get('id')!='man-realism-material-candidate':
+      raise ValueError('Only the reviewed MAN look configuration is supported')
+     # The matched capture changed only three presets and explicit node rules.
+     # Keep the previous environment strength on every other material.
+     for values in spec['presets'].values():values.setdefault('env',spec['lighting'].get('intensitas_lingkungan',1))
+     for key,values in look['presetOverrides'].items():
+      if key not in spec['presets']:
+       raise ValueError('Unknown material preset: '+key)
+      spec['presets'][key].update(values)
+     def merge_values(base,updates):
+      for key,value in updates.items():
+       if isinstance(value,dict) and isinstance(base.get(key),dict):merge_values(base[key],value)
+       else:base[key]=value
+     merge_values(spec['lighting'],look['lightingOverrides'])
+     spec['nodeRules']=look['nodeRules']
+     spec['stage']={'enabled':True}
+     spec['method']='Tempa MAN material mapping and shared stage lighting; no geometry changes or AO bake'
+     spec['status']='limited visual candidate; combined geometry and viewer QA required'
+     spec['provenance']['look']={'configId':look['id'],'configSha256':hashlib.sha256(raw).hexdigest(),
+      'basis':'P20 family-photo interpretation and matched two-camera look comparison; not measured OEM finishes or illumination.',
+      'scope':'MAN only; presets and node rules do not modify shared material defaults.',
+      'evidence':'qa/realism-material/config-provenance.json'}
+     spec['limitations'].extend(look['limitations'])
     return json.dumps(spec,indent=2)+'\n'
 
 
@@ -54,14 +79,25 @@ def main():
                         help='Repository checkout containing the canonical Tempa preset source')
     parser.add_argument('--baseline', type=Path, required=True,
                         help='Authorized historical baseline GLB; read only')
+    parser.add_argument('--exterior-glb', type=Path,
+                        help='Optional private candidate exterior; preserves the current model directory')
+    parser.add_argument('--internal-glb', type=Path,
+                        help='Optional private candidate internals; preserves the current model directory')
+    parser.add_argument('--look-config', type=Path,
+                        help='Reviewed MAN-only look data; omitted preserves the original material recipe')
+    parser.add_argument('--output', type=Path,
+                        help='Optional private output path for a candidate, instead of the current material JSON')
     parser.add_argument('--check', action='store_true',
                         help='Recompute in memory and compare existing private JSON without writing')
     args = parser.parse_args()
     job, repo, baseline = (p.expanduser().resolve() for p in
                            (args.workdir, args.repo, args.baseline))
-    target = job / 'agensi/produksi/tempa/man-materials.json'
+    target = args.output.expanduser().resolve() if args.output else job / 'agensi/produksi/tempa/man-materials.json'
     try:
-        payload = build_spec(job, repo, baseline).encode('utf-8')
+        payload = build_spec(job, repo, baseline,
+            args.exterior_glb.expanduser().resolve() if args.exterior_glb else None,
+            args.look_config.expanduser().resolve() if args.look_config else None,
+            args.internal_glb.expanduser().resolve() if args.internal_glb else None).encode('utf-8')
         if args.check:
             if target.read_bytes() != payload:
                 parser.exit(1, 'Material JSON differs from current inputs; no file written.\n')

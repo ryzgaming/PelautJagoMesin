@@ -1,0 +1,42 @@
+// Metadata only. Premium model bytes stay in the existing private review store.
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import {resolve} from 'node:path';
+
+export function validateManifest(m){
+ const sha=v=>typeof v==='string'&&/^[a-f0-9]{64}$/.test(v);
+ if(m?.schema!==1||m.id!=='man-l2330h-r02'||m.productId!=='man-l2330h'||m.entry!=='manifest.json'||m.catalogApproval!==null)throw Error('Invalid MAN candidate identity/approval metadata');
+ if(!m.refs||!m.blobs||!m.renderer)throw Error('Missing MAN candidate asset metadata');
+ let raw=0,packed=0;
+ for(const [key,b] of Object.entries(m.blobs)){
+  if(!sha(key)||!sha(b?.gzipSha256)||!Number.isSafeInteger(b.bytes)||b.bytes<=0||b.bytes>12*1024*1024||!Number.isSafeInteger(b.gzipBytes)||b.gzipBytes<16||b.gzipBytes>8*1024*1024||!['json','glb','javascript'].includes(b.type))throw Error('Invalid asset checksum or size');
+  if(Object.keys(b).some(k=>!['gzipSha256','bytes','gzipBytes','type'].includes(k)))throw Error('Metadata must not contain payload data');
+  raw+=b.bytes;packed+=b.gzipBytes;
+ }
+ if(raw>40*1024*1024||packed>12*1024*1024||raw!==m.totals?.rawBytes||packed!==m.totals?.gzipBytes)throw Error('MAN asset budget mismatch');
+ for(const [path,hash] of Object.entries(m.refs)){
+  if(path.startsWith('/')||path.includes('\\')||path.split('/').some(p=>!p||p==='.'||p==='..')||!sha(hash)||!m.blobs[hash]||!['json','glb'].includes(m.blobs[hash].type))throw Error('Invalid model reference');
+ }
+ if(m.blobs[m.refs[m.entry]]?.type!=='json')throw Error('Missing model manifest');
+ for(const key of ['three','orbit','gltf'])if(m.blobs[m.renderer[key]]?.type!=='javascript')throw Error('Missing pinned renderer');
+ return m;
+}
+
+export async function buildPreservedReview(root){
+ const source=resolve(root,'produksi/man-l2330h-r02/model/review-manifest.json');
+ let bytes;
+ try{bytes=await readFile(source);}catch(error){
+  if(error.code!=='ENOENT')throw error;
+  const registry=JSON.parse(await readFile(resolve(root,'agensi/artefak/registry.json'),'utf8'));
+  if(registry.artifacts.some(a=>a.id==='man-l2330h'))throw Error('Registered MAN review lacks its pinned manifest');
+  console.log('MAN preserved candidate metadata not yet frozen.');return;
+ }
+ const manifest=validateManifest(JSON.parse(bytes));
+ const sourceCommit=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
+ const destination=resolve(root,'dist/alur/preserved/man-l2330h-r02');
+ await mkdir(destination,{recursive:true});
+ await writeFile(resolve(destination,'manifest.json'),JSON.stringify({...manifest,sourceCommit})+'\n');
+ console.log('MAN review metadata verified; no private payload copied into build.');
+}
+if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))await buildPreservedReview(fileURLToPath(new URL('../',import.meta.url)));

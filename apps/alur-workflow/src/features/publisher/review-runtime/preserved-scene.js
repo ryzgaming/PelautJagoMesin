@@ -1,0 +1,148 @@
+/* Original geometry mounted into the canonical viewer DOM/renderer/clock.
+ * Scope is review only. Counts are selectable source nodes, never an OEM BOM.
+ */
+(function(root){
+'use strict';
+function placeDiagramMarkers(points,w,h){
+ const placed=[],margin=16,spacing=34;
+ if(w<margin*2||h<margin*2)return placed;
+ const clamp=(v,max)=>Math.max(margin,Math.min(max-margin,v));
+ for(const point of [...points].filter(p=>p.on).sort((a,b)=>a.y-b.y||a.x-b.x||a.id.localeCompare(b.id))){
+  let best=null;
+  for(let ring=0;ring<=7&&!best;ring++){
+   for(let dy=-ring;dy<=ring;dy++)for(let dx=-ring;dx<=ring;dx++){
+    if(Math.max(Math.abs(dx),Math.abs(dy))!==ring)continue;
+    const x=clamp(point.x+dx*spacing,w),y=clamp(point.y+dy*spacing,h);
+    if(placed.some(p=>Math.abs(p.x-x)<spacing&&Math.abs(p.y-y)<spacing))continue;
+    const cost=(point.x-x)**2+(point.y-y)**2;
+    if(!best||cost<best.cost)best={id:point.id,x,y,anchorX:point.x,anchorY:point.y,cost};
+   }
+  }
+  if(best)placed.push(best);
+ }
+ return placed;
+}
+async function mount(host){
+ const {T,stage,sim,scene,renderer,canvas,camera,controls}=host,$=id=>document.getElementById(id),payload=root.__omPreservedScene;
+ if(renderer.isSoftware)throw Error('Kandidat MAN memerlukan WebGL. Model tetap tersimpan; coba perangkat yang mendukung WebGL.');
+ sim.classList.add('preserved-scene');
+ $('notes').textContent=(payload.manifest.gaps||[]).join('\n');
+ const sources=payload.files[payload.manifest.inventory]?.hierarchy?.sources||[];
+ for(const source of sources){const li=document.createElement('li');li.textContent=[source.id,source.title,source.url].filter(Boolean).join(' · ');$('sources').append(li);}
+ // Source notes remain accessible even if a WebGL asset cannot be parsed.
+ $('parts').onclick=()=>{$('shop').hidden=false;$('parts-pane').hidden=false;sim.classList.add('studio-panel-open');};
+ $('close').onclick=()=>{$('shop').hidden=true;sim.classList.remove('studio-panel-open');};
+ let dirty=true;
+ const session=await root.OrangMesinPreservedCore.createSession({...host,payload,onChange:()=>{dirty=true;},onSelect:e=>select(e.id)});
+ root.__omPreservedSession=session;
+ const binding=root.TempaReviewBindings,entries=session.entries,byId=new Map(entries.map(e=>[e.id,e]));
+ let materialLook=null;
+ if(payload.manifest.materials&&root.ManMaterialLook){materialLook=root.ManMaterialLook.apply(T,entries.flatMap(e=>e.meshes.map(m=>({asset:m.mesh.userData.sourceAsset,mesh:m.mesh}))),payload.files[payload.manifest.materials],matchMedia('(pointer:coarse), (max-width:760px)').matches?'hemat':'tinggi');}
+
+ const assemblyMap=new Map((session.data.subassemblies||[]).map(a=>[a.id,a]));
+ const groups=session.data.hierarchy?.groups||[];
+ let assembly=null,assemblySaved=null,disposed=false,raf=0,last=performance.now(),tour=null,tourSaved=null,tourPlan=null,tourView='detail',tourLabels=true,labelProbe=null,lastLabel=0;
+ const model={meshByName:Object.fromEntries(entries.map(e=>[e.id,e.meshes.map(m=>m.mesh)])),pickables:entries.flatMap(e=>e.meshes.map(m=>m.mesh)),coreBounds:new T.Box3().setFromObject(session.root)};
+ model.cameraBoundary=model.coreBounds.clone();model.sampleSurfaceTriangles=true;
+ const meshEntries=entries.flatMap(e=>e.meshes.map(m=>({o:m.mesh,mats:[m.mesh.material]})));
+ const routes=payload.files[payload.manifest.effects?.routes]||{links:{}};
+ const tourData=payload.files[payload.manifest.tour||'tour.json'];
+ const element=(tag,copy)=>{const e=document.createElement(tag);e.textContent=copy;return e;};
+ function panel(name){$('shop').hidden=!name;for(const key of ['parts','system','operation'])$(key+'-pane').hidden=key!==name;sim.classList.toggle('studio-panel-open',!!name);}
+ function selectionClose(){$('om-part-caption').hidden=true;sim.classList.remove('om-label-open');session.select(null);}
+ function select(id){const e=byId.get(id);if(!e)return;session.select(id);$('part').value=id;$('om-label-name').textContent=e.name;$('om-label-desc').textContent=e.meta.description||e.meta.function||'';$('om-label-status').textContent=id+' · '+e.status+' · '+(e.source_refs||[]).map(s=>typeof s==='string'?s:s.source||s.id||s.locator||'').join(', ');$('detail').textContent=$('om-label-status').textContent;$('om-part-caption').hidden=false;sim.classList.add('om-label-open');if(assembly)for(const b of $('r12-assembly-list').children)b.setAttribute('aria-pressed',String(b.dataset.part===id));}
+ function list(){const q=$('search').value.trim().toLowerCase();$('part').replaceChildren(...entries.filter(e=>(e.id+' '+e.name).toLowerCase().includes(q)).map(e=>{const o=element('option',e.name+' · '+e.id);o.value=e.id;return o;}));}
+ list();$('search').oninput=list;$('part').onchange=()=>select($('part').value);
+ $('parts').onclick=()=>panel($('shop').hidden?'parts':'');$('close').onclick=()=>panel('');$('om-label-close').onclick=selectionClose;
+ function fitSelected(){const e=byId.get(session.state.selected);if(!e)return;const box=new T.Box3().setFromObject(e.obj),fit=binding.fitView(T,box,{p:[-.6,.32,.74],t:[0,0,0]},camera.aspect,camera.fov);camera.position.copy(fit.position);controls.target.copy(fit.target);controls.update();}
+ function findAssembly(id){return [...assemblyMap.values()].filter(a=>a.object_ids.includes(id)).sort((a,b)=>a.object_ids.length-b.object_ids.length)[0];}
+ function assemblyOpen(id){const e=byId.get(id);if(!e||tour)return;const a=findAssembly(id)||{id:e.group,name:groups.find(g=>g.id===e.group)?.name||e.group,object_ids:entries.filter(v=>v.group===e.group).map(v=>v.id)};
+  if(!assemblySaved)assemblySaved={session:session.save(),camera:camera.position.clone(),target:controls.target.clone()};session.pause();assembly=a;session.explore(a.id);session.setSpread(.45);session.frame();panel('');select(id);
+  sim.classList.add('r12-assembly-open');$('r12-assembly-panel').hidden=false;$('r12-assembly-title').textContent=(a.name||a.id)+' · '+a.object_ids.length+' bagian model';$('r12-assembly-spread').value='45';$('r12-assembly-up').hidden=true;$('r12-assembly-deeper').hidden=true;
+  $('callouts').replaceChildren(...a.object_ids.map((key,i)=>{const b=element('button',String(i+1));b.className='preserved-marker';b.dataset.part=key;b.title=byId.get(key)?.name||key;b.onclick=()=>select(key);return b;}));$('callouts').removeAttribute('aria-hidden');
+  const leaders=document.createElementNS('http://www.w3.org/2000/svg','svg');leaders.classList.add('preserved-marker-leaders');leaders.setAttribute('aria-hidden','true');
+  for(const key of a.object_ids){const line=document.createElementNS(leaders.namespaceURI,'line');line.dataset.part=key;leaders.append(line);}$('callouts').prepend(leaders);
+  $('r12-assembly-list').replaceChildren(...a.object_ids.map((key,i)=>{const e=byId.get(key);if(!e)throw Error('Anggota rakitan hilang: '+key);const b=element('button',(i+1)+'. '+e.name+' · '+key);b.className='r12-assembly-name';b.dataset.part=key;b.onclick=()=>select(key);return b;}));
+ }
+ function assemblyClose(){if(!assembly)return;assembly=null;$('callouts').replaceChildren();$('r12-assembly-panel').hidden=true;sim.classList.remove('r12-assembly-open');if(assemblySaved){session.restore(assemblySaved.session);camera.position.copy(assemblySaved.camera);controls.target.copy(assemblySaved.target);controls.update();assemblySaved=null;}selectionClose();}
+ $('om-label-more').onclick=()=>assemblyOpen(session.state.selected);$('assembly').onclick=()=>assemblyOpen(session.state.selected);$('r12-assembly-close').onclick=assemblyClose;$('r12-assembly-spread').oninput=e=>session.setSpread(Number(e.target.value)/100);$('r12-assembly-zoom').onclick=()=>session.frame();$('focus').onclick=fitSelected;
+ $('solo').hidden=true;$('r08-inspect-tools').hidden=true;$('cut-panel').hidden=true;$('cut-toggle').hidden=true;
+ $('r05-inspect-note').textContent='Bagian internal dan gerak tertentu masih ilustratif. Pilihan model bukan daftar suku cadang OEM lengkap.';
+ $('detail-summary').textContent=entries.length+' bagian dapat dipilih · sumber dan ketidakpastian tercatat';for(const [path,sha] of Object.entries(payload.sourceHashes||{})){const li=element('li',path+' · SHA-256 '+sha);li.style.overflowWrap='anywhere';$('sources').append(li);}
+ document.querySelector('.brand small span').textContent=' / MAN R02 DRAF';
+ $('r12-instrument-strip').querySelector('small').textContent='750 rpm nominal · gerak diperlambat · bukan simulasi tekanan';
+ function setXray(value){const n=Math.max(0,Math.min(100,Number(value)));session.setXray(n);$('r12-xray').value=String(n);$('r12-xray-value').textContent=n+'%';lastLabel=0;}
+ $('r12-xray').oninput=e=>setXray(e.target.value);$('r12-xray').onchange=()=>{if(tour)fitTour();};
+ function mode(next){if(tour)return;assemblyClose();session.setMode(next);for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',String(b.dataset.mode===next));$('spread-panel').hidden=next!=='explore';panel(next==='system'?'system':next==='operation'?'operation':'');}
+ for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>mode(session.state.mode===b.dataset.mode?'':b.dataset.mode);
+ $('spread').oninput=e=>{session.setOverviewSpread(Number(e.target.value)/100);$('distance').textContent=e.target.value+'%';};
+ $('stage-description').textContent='Start menjalankan prelubrikasi, engagement pinion, air starter, lalu pembakaran. Demo prelubrikasi 3 detik mewakili 120 detik; bukan prosedur operasi nyata.';
+ $('phase').max='720';$('phase').step='1';$('phase').previousElementSibling.querySelector('label').textContent='Sudut engkol ilustratif';
+ $('phase').oninput=e=>{session.pause();session.setCrank(Number(e.target.value));sync();};$('speed').onchange=e=>{session.operation.state.displayRpm=12*Number(e.target.value);};
+ const interlock=element('label',''),check=document.createElement('input');check.type='checkbox';check.id='preserved-turning-gear';check.onchange=()=>{if(!session.operation.setTurningGear(check.checked))check.checked=session.operation.state.turningGear;};interlock.append(check,document.createTextNode(' Turning gear terpasang'));$('operation-pane').append(interlock);
+ const mute=element('button','Suara aktif');mute.id='preserved-mute';mute.onclick=()=>{session.setMuted(!session.audioMuted);mute.textContent=session.audioMuted?'Suara mati':'Suara aktif';};$('r12-instrument-strip').append(mute);
+ function start(){const r=session.start();if(!r.ok)$('status').textContent=r.reason;else $('status').textContent='';sync();}
+ function stop(){session.stop();sync();}
+ function reset(){if(tour)exitTour();assemblyClose();session.reset();setXray(0);selectionClose();panel('');$('spread-panel').hidden=true;sync();}
+ $('main-play').onclick=start;$('r12-stop').onclick=stop;$('stop').onclick=stop;$('r12-pause').onclick=()=>{session.operation.state.paused?session.resume():session.pause();sync();};$('reset').onclick=reset;$('home').onclick=()=>session.frame();
+ function sync(){$('r12-xray').value=String(Number(session.state.xray));$('r12-xray-value').textContent=Number(session.state.xray)+'%';const op=session.operation.state,stopped=op.phase==='stopped';$('main-play').disabled=!!tour||!stopped;$('r12-stop').disabled=!!tour||stopped;$('r12-pause').disabled=!!tour||stopped;$('r12-pause').textContent=op.paused?'LANJUT':'JEDA';$('r12-mcc-state').textContent=op.paused?'JEDA':op.phase==='running'?'RUN':stopped?'STOP':'START';$('r12-phase').textContent=({stopped:'Siap',prelube:'Prelubrikasi · demo 3 dtk = 120 dtk',engaging:'Pinion masuk',cranking:'Air starter memutar poros',running:'Mesin berjalan · gerak lambat'})[op.phase];$('r12-run-lamp').classList.toggle('active',op.phase==='running'&&!op.paused);$('r12-stop-lamp').classList.toggle('active',stopped);$('time').textContent=(op.crank%720).toFixed(0)+'°';check.disabled=!stopped;}
+ $('system-intro').textContent='Aliran udara, gas buang dan tube LT bersifat ilustratif. Jalur LO, fuel, HT dan start belum lengkap; diagram logis bukan bukti lumen terhubung.';
+ for(const group of groups){const b=element('button',group.name||group.id);b.onclick=()=>{const e=entries.find(e=>e.group===group.id);if(e)select(e.id);};$('route-list').append(b);}
+ $('back').onclick=e=>{e.preventDefault();parent.postMessage({type:'orangmesin:close-review'},'*');};
+ // Templates change surface variables only; the same scene, camera, clock and renderer survive.
+ const channel='orangmesin:machine-template';
+ function applyTemplate(id){dirty=true;if(!['studio-dark','light','technical'].includes(id))return;sim.dataset.preservedTemplate=id;sim.style.setProperty('--bg',id==='light'?'#e9eeec':id==='technical'?'#111d2d':'#0c1315');scene.background=new T.Color(id==='light'?'#dbe5e2':id==='technical'?'#132238':'#16242a');}
+ const templateMessage=e=>{if(e.source!==parent||e.data?.channel!==channel||e.data?.version!==1||e.data?.type!=='preference')return;applyTemplate(e.data.templateId);};
+ root.addEventListener('message',templateMessage);parent.postMessage({channel,version:1,type:'request'},'*');applyTemplate('studio-dark');
+ function hideLabel(){$('tour-live').hidden=true;$('tour-step-leader').setAttribute('hidden','');labelProbe=null;}
+ const step=()=>tourData.steps[tour.stepIndex];
+ function tourDetails(on){hideLabel();sim.classList.toggle('tour-details-open',!!on);$('tour-box').hidden=!on;$('tour-details-toggle').setAttribute('aria-expanded',String(on));}
+ function applyTourPose(deferApply=false){const s=step(),sec=tour.elapsedInStep||0,phase=s.operation_phase||'running',moving=['cranking','running'].includes(phase);session.poseTour(phase,(s.crank_deg||0)+(moving?sec*session.operation.state.displayRpm*6:0),!tour.playing,deferApply,Math.min(1,sec/1.2));}
+ function fitTour(){if(!tour)return;session.root.updateMatrixWorld(true);const s=step(),view={p:s.view_hint||[-.6,.32,.74],t:[0,0,0]};
+  camera.fov=36;camera.updateProjectionMatrix();if(tourView==='context'){tourPlan=null;session.frame();return;}
+  camera.fov=36;camera.updateProjectionMatrix();const planStarted=performance.now();tourPlan=binding.planTour(T,model,meshEntries,camera,{...s,context:s.context||[]},stage.clientWidth,stage.clientHeight,view,chooseTourCamera,tourLabelPlacement,!!session.flow,routes);
+  tourPlan.evalDurationMs=performance.now()-planStarted;camera.fov=tourPlan.fit.fov||36;camera.updateProjectionMatrix();camera.position.copy(tourPlan.fit.position);controls.target.copy(tourPlan.fit.target);controls.update();lastLabel=0;
+ }
+ function setTourView(view){if(!tour)return;tourView=view;session.state.isolated=null;session.setSpread(0);if(view==='isolate'){const a=findAssembly(step().target);session.state.isolated=a?.id||byId.get(step().target)?.group;session.setSpread(0);}for(const b of $('tour-view-controls').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.tourView===view));fitTour();}
+ function changedStep({step:s,index,total}){if(!byId.has(s.target))throw Error('Target tur tidak ditemukan: '+s.target);$('tour-head').textContent=s.label;$('tour-live-count').textContent='Langkah '+(index+1)+'/'+total;$('tour-count').textContent=(index+1)+' / '+total;$('tour-detail-summary').textContent=s.detail;$('academy-source').textContent=(s.source_refs||[]).map(x=>typeof x==='string'?x:JSON.stringify(x)).join(' · ');$('academy-step').value=String(index);setXray(s.xray??session.state.xray);applyTourPose();setTourView('detail');}
+ function beginTour(){if(tour||!tourData?.steps?.length)return;assemblyClose();tourSaved={session:session.save(),camera:camera.position.clone(),target:controls.target.clone(),fov:camera.fov};const started=session.start();if(!started.ok){$('status').textContent=started.reason;tourSaved=null;return;}session.setMode('');panel('');selectionClose();sim.classList.add('tour-active');$('tour-launch').hidden=true;$('tour-transport').hidden=false;$('tour-view-row').hidden=false;$('tour-view-row').append($('r12-xray-box'));document.querySelector('.studio-dock').hidden=true;tourDetails(false);
+  tour=new root.OrangMesinTourEngine({flowApi:{},onStepChange:changedStep});tour.load(tourData);tour.play();changedStep({step:step(),index:0,total:tourData.steps.length});sync();last=performance.now();
+ }
+ function exitTour(){if(!tour)return;tour.pause();tour=null;session.restore(tourSaved.session);camera.fov=tourSaved.fov;camera.updateProjectionMatrix();camera.position.copy(tourSaved.camera);controls.target.copy(tourSaved.target);controls.update();tourSaved=null;tourPlan=null;hideLabel();sim.classList.remove('tour-active');tourDetails(false);$('tour-launch').hidden=false;$('tour-transport').hidden=true;$('tour-view-row').hidden=true;const dock=document.querySelector('.studio-dock');dock.append($('r12-xray-box'));dock.hidden=false;setXray(session.state.xray);sync();}
+ function seekTour(value){if(!tour)return;tour.pause();let left=Math.max(0,Math.min(total,Number(value))),i=0;while(i<tourData.steps.length-1&&left>=tourData.steps[i].duration_sec){left-=tourData.steps[i].duration_sec;i++;}tour.goTo(i);tour.elapsedInStep=left;applyTourPose();fitTour();}
+ const total=(tourData?.steps||[]).reduce((n,s)=>n+s.duration_sec,0),stepTime=i=>(tourData?.steps||[]).slice(0,i).reduce((n,s)=>n+s.duration_sec,0);
+ if(tourData?.steps?.length){for(const s of tourData.steps)if(!s.label||s.label.length>84||s.label.trim().split(/\s+/).length>12||!byId.has(s.target))throw Error('Kontrak langkah tur tidak valid.');$('tour-launch').disabled=false;$('tour-launch').onclick=beginTour;$('tour-close').onclick=exitTour;$('tour-progress').max=String(total);$('tour-progress').oninput=e=>seekTour(e.target.value);$('tour-play').onclick=()=>{if(!tour)return;tour.playing?tour.pause():tour.play();applyTourPose();};$('tour-next').onclick=()=>seekTour(stepTime(Math.min(tour.stepIndex+1,tourData.steps.length-1)));$('tour-prev').onclick=()=>seekTour(stepTime(Math.max(0,tour.stepIndex-1)));$('academy-step').replaceChildren(...tourData.steps.map((s,i)=>{const o=element('option',(i+1)+'. '+s.label);o.value=String(i);return o;}));$('academy-step').onchange=e=>seekTour(stepTime(Number(e.target.value)));$('tour-details-toggle').onclick=()=>tourDetails($('tour-box').hidden);$('tour-label-switch').onclick=()=>{tourLabels=!tourLabels;$('tour-label-switch').setAttribute('aria-pressed',String(tourLabels));hideLabel();};for(const b of $('tour-view-controls').querySelectorAll('button'))b.onclick=()=>setTourView(b.dataset.tourView);
+ }else{$('tour-launch').disabled=true;$('tour-launch').textContent='Tur belum tervalidasi';}
+ function drawLabel(now){if(!tour||!tourLabels){hideLabel();return;}if(now-lastLabel<150)return;lastLabel=now;const s=step(),w=stage.clientWidth,h=stage.clientHeight,targets=binding.targetMeshes(model,s.target),box=binding.boxOf(T,targets);
+  const link=s.route&&session.flow?.group.visible&&root.OrangMesinPreservedCore.routeEnabled(routes.links[s.route],session.operation.state)?routes.links[s.route]:null;
+  if(s.route&&!link){hideLabel();return;}const points=binding.routeSamplePoints(T,link),anchor=link?binding.routeAnchor(points,binding.visibleRoutePoints(T,points,meshEntries,camera,w,h)):binding.visibleSurface(T,targets,meshEntries,camera.position,box,true),q=anchor&&binding.project(T,camera,anchor.point,w,h);if(!q?.on){hideLabel();return;}
+  const label=$('tour-live');label.hidden=false;const rect=binding.screenRect(T,camera,link?new T.Box3().setFromPoints(points):box,w,h),layout=tourLabelPlacement(w,h,label.offsetWidth,label.offsetHeight,q.x,q.y,rect);if(!layout){hideLabel();return;}label.style.transform='translate('+layout.x+'px,'+layout.y+'px)';label.dataset.positioned='true';const svg=$('tour-step-leader');svg.removeAttribute('hidden');svg.setAttribute('viewBox','0 0 '+w+' '+h);for(const l of svg.querySelectorAll('line'))for(const [k,v] of Object.entries({x1:layout.sx,y1:layout.sy,x2:q.x,y2:q.y}))l.setAttribute(k,v);for(const c of svg.querySelectorAll('circle')){c.setAttribute('cx',q.x);c.setAttribute('cy',q.y);}labelProbe={target:s.target,route:s.route||null,anchor:[q.x,q.y],rect:[layout.x,layout.y,label.offsetWidth,label.offsetHeight]};
+ }
+ root.__omPreservedProbe=()=>({snapshot:session.snapshot(),assembly:assembly?.id||null,assemblyParts:assembly?.object_ids||[],sourceHashes:payload.sourceHashes,renderer:'WebGL',camera:{position:camera.position.toArray(),target:controls.target.toArray(),fov:camera.fov,aspect:camera.aspect,stage:[stage.clientWidth,stage.clientHeight]},tour:tour?{index:tour.stepIndex,playing:tour.playing,quality:tourPlan?.quality,candidates:tourPlan?.candidates,selected:tourPlan?.selected,evalDurationMs:tourPlan?.evalDurationMs,label:labelProbe}:null,qa:'UNVERIFIED'});
+ const hidden=()=>{if(document.hidden){session.pause();tour?.pause();}};document.addEventListener('visibilitychange',hidden);
+ root.addEventListener('pagehide',()=>{disposed=true;cancelAnimationFrame(raf);resizeTour.disconnect();materialLook?.dispose();session.dispose();document.removeEventListener('visibilitychange',hidden);root.removeEventListener('message',templateMessage);},{once:true});
+ const resizeTour=new ResizeObserver(()=>{dirty=true;hideLabel();if(tour)fitTour();else session.frame();});resizeTour.observe(stage);
+ controls.addEventListener('change',()=>{lastLabel=0;dirty=true;});for(const event of ['click','input','change'])document.addEventListener(event,()=>{dirty=true;},true);
+ function drawMarkers(){
+  if(!assembly)return;const w=stage.clientWidth,h=stage.clientHeight,buttons=[...$('callouts').querySelectorAll('button')],svg=$('callouts').querySelector('svg');
+  const points=buttons.map(b=>{const e=byId.get(b.dataset.part),point=new T.Box3().setFromObject(e.obj).getCenter(new T.Vector3()),q=binding.project(T,camera,point,w,h);return {id:b.dataset.part,...q,on:!!q?.on};});
+  const placed=new Map(placeDiagramMarkers(points,w,h).map(p=>[p.id,p]));svg.setAttribute('viewBox','0 0 '+w+' '+h);
+  for(let i=0;i<buttons.length;i++){const b=buttons[i],p=placed.get(b.dataset.part),line=svg.children[i];b.hidden=!p;line.style.display=p?'':'none';if(!p)continue;
+   b.style.left=p.x+'px';b.style.top=p.y+'px';const dx=p.anchorX-p.x,dy=p.anchorY-p.y,d=Math.hypot(dx,dy);
+   line.style.display=d>16?'':'none';line.setAttribute('x1',p.x+dx/Math.max(1,d)*14);line.setAttribute('y1',p.y+dy/Math.max(1,d)*14);line.setAttribute('x2',p.anchorX);line.setAttribute('y2',p.anchorY);
+  }
+ }
+
+ function frame(now){
+  if(disposed)return;raf=requestAnimationFrame(frame);const dt=Math.max(0,Math.min(1,(now-last)/1000));last=now;
+  const playing=tour?tour.playing:session.operation.state.phase!=='stopped'&&!session.operation.state.paused;
+  if(!dirty&&!playing)return;dirty=false;
+  if(tour&&tour.playing){tour.update(dt);applyTourPose(true);}
+  session.tick(now,!!tour);sync();
+  if(tour){$('tour-progress').value=String(stepTime(tour.stepIndex)+tour.elapsedInStep);$('tour-time').textContent=Math.floor(stepTime(tour.stepIndex)+tour.elapsedInStep)+' / '+total+' dtk';$('tour-play').textContent=tour.playing?'Jeda':'Lanjut';drawLabel(now);}
+  drawMarkers();renderer.render(scene,camera);
+ }
+ $('status').textContent='';sync();raf=requestAnimationFrame(frame);return session;
+}
+root.OrangMesinPreservedScene={mount,placeDiagramMarkers};
+})(globalThis);

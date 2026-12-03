@@ -42,6 +42,8 @@ Katalog awal sebelum pengaturan pemilik melalui Alur menampilkan satu simulator 
 
 ## Prioritas model 3D
 
+Keputusan pemilik 30 November 2026: kumpulkan perangkat produksi yang dapat digunakan ulang sebagai **OrangMesin Engine Studio**. Upgrade katalog dikerjakan satu per satu: MAN L23/30H Mk3, Tanabe H-74, Alfa Laval MAB 206S-24, kemudian Shinko GJ 80-25. Yanmar R06 tetap menjadi acuan mutu visual/detail/interaksi yang disukai pemilik dan tidak ikut dirombak. Acuan mutu bukan sumber dimensi atau bukti kelulusan OEM bagi mesin lain. Kandidat ditampilkan langsung dalam Mesin Alur, terpisah dari model aktif. Setelah pemilik menyetujui revisi/hash tertentu, ganti model aktif dan hapus versi lama dari daftar/penyajian website; pertahankan riwayat Git untuk pemulihan. Persetujuan memulai upgrade bukan persetujuan atas hasil yang belum dilihat. Jangan mengubah harga, hak akses pembeli atau menghapus seluruh produk saat mengganti versi model.
+
 Untuk produksi dengan GPT/Codex, baca [prompt produksi GPT](tools/gpt-production/PROMPT-GPT.md) dan [toolkit](tools/gpt-production/README.md). Panduan ini mengadopsi lampiran pemilik 28 November 2026; contoh Caterpillar dan hasil QA historis tidak menjadi bukti untuk mesin baru.
 
 1. Pakai rekaman POV atau vlog mesin nyata untuk bentuk yang terlihat, serta foto, gambar potongan, dimensi, dan dokumen pabrikan untuk ukuran dan varian tepat. Jangan gunakan animasi 3D sebagai acuan bentuk. Daftar awal dan tingkat kecocokannya ada di `dist/referensi.html`.

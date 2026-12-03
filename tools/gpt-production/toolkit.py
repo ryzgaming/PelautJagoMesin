@@ -104,23 +104,27 @@ def check_review(root):
     ids = []
     for role in ROLES:
         matching = [r for r in records if isinstance(r, dict) and r.get('role') == role]
-        require(len(matching) == 1, 'Missing/duplicate role: ' + role)
+        require(bool(matching), 'Missing role: ' + role)
+        require(len(matching) <= 1, 'Duplicate role: ' + role)
         if len(matching) != 1:
             continue
         record = matching[0]
         aid = record.get('agent_id')
         require(isinstance(aid, str) and bool(aid.strip()), 'Missing agent ID: ' + role)
-        if isinstance(aid, str):
-            ids.append(aid)
+        if isinstance(aid, str) and aid.strip():
+            ids.append(aid.strip())
         require(record.get('state') == 'completed' and record.get('revision') == job.get('revision'), 'Role incomplete/stale: ' + role)
         require(isinstance(record.get('evidence'), list) and bool(record['evidence']) and
                 all(p in verified for p in record['evidence']), 'Missing role evidence: ' + role)
         require((aid == qa_id) if role == 'qa' else (aid != qa_id), 'QA must be independent: ' + role)
-    require(len(set(ids)) == len(ROLES), 'Each production role must use a separate agent')
+    duplicate_ids = sorted(aid for aid in set(ids) if ids.count(aid) > 1)
+    require(not duplicate_ids, 'Duplicate agent IDs across production roles: ' + ', '.join(duplicate_ids))
     checks = report.get('checks', {})
     checks = checks if isinstance(checks, dict) else {}
     statuses = []
-    for name in CHECKS:
+    # Required legacy checks remain mandatory; declared newer gates must never
+    # disappear from the verdict merely because they are absent from CHECKS.
+    for name in dict.fromkeys((*CHECKS, *checks)):
         check = checks.get(name, {})
         check = check if isinstance(check, dict) else {}
         status = check.get('status', 'UNVERIFIED'); statuses.append(status)

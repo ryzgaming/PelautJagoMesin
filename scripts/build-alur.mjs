@@ -20,3 +20,7 @@ await import('./build-artifacts.mjs');
 
 // Bake the owner-only Tempa geometry candidate on the existing free build worker.
 await import('./build-tempa.mjs');
+
+// Publish hash metadata only; MAN payloads remain in the existing private store.
+const {buildPreservedReview}=await import('./build-preserved-review.mjs');
+await buildPreservedReview(new URL('../',import.meta.url).pathname);

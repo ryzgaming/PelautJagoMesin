@@ -312,6 +312,16 @@
       const lm = new THREE.Mesh(lg, matLampu); lm.name = 'lampu'; ruang.add(lm);
     }
 
+    // Tampilan panggung (bawaan): tanpa dinding lambung, gading dan lampu deckhead — mesin berdiri di lantai
+    // dengan latar gelap dan kabut yang memudarkan tepi, seperti panggung Tempa. o.ruang = 'tertutup' memunculkan lambung.
+    if ((o.ruang || 'panggung') === 'panggung') {
+      for (const nm of ['lambung', 'gading', 'lampu']) { const m = ruang.getObjectByName(nm); if (m) ruang.remove(m); }
+      scene.fog = new THREE.Fog(scene.background.clone(), 34, 78);
+      const lantaiLuas = new THREE.Mesh(new THREE.CircleGeometry(60, 64), new THREE.MeshStandardMaterial({color: C('#1c2124'), roughness: 0.95, metalness: 0}));
+      lantaiLuas.rotation.x = -Math.PI / 2; lantaiLuas.position.set(L / 2, -1.25, 0); lantaiLuas.receiveShadow = true; lantaiLuas.name = 'lantai-panggung';
+      ruang.add(lantaiLuas);
+    }
+
     // ------------------------------------------------------------------ peralatan
     const PAINT = (hex) => matT('cat_mesin', {warna: hex}, [0, 0]);
     const BAJA = () => matT('cat_bed', {warna: '#5c6366'}, [0, 0]);
@@ -752,6 +762,35 @@
       return infoAO;
     }
 
+    // tiang penyangga flat, dipasang setelah perutean: tiang yang menabrak peralatan atau pipa dilewati
+    let tiangGrp = null;
+    function bangunTiang() {
+      if ((o.ruang || 'panggung') !== 'panggung') return;
+      if (tiangGrp) ruang.remove(tiangGrp);
+      tiangGrp = new THREE.Group(); tiangGrp.name = 'tiang';
+      const kt = Kit(), yF2 = ga.lantai.elevasi_m, bebas = 0.12, matTiang = matT('cat_bed', {warna: '#525a5d', grime: 0.5}, [0, 0]);
+      const seg = [];
+      for (const l of Object.values(hasil.links)) if (l.titik) for (let i = 0; i < l.titik.length - 1; i++) seg.push([l.titik[i], l.titik[i + 1], l.od_m / 2]);
+      for (const k of Object.values(hasil.kolektor)) seg.push([k.garis[0], k.garis[1], k.od_m / 2]);
+      const kena = (x, z, top) => {
+        for (const a of w.alat.values()) { const kb = a.kotak; if (kb && x > kb.min[0] - 0.07 - bebas && x < kb.max[0] + 0.07 + bebas && z > kb.min[2] - 0.07 - bebas && z < kb.max[2] + 0.07 + bebas && kb.max[1] > yF2 && kb.min[1] < top) return true; }
+        for (const [p0, p1, r] of seg) {
+          const lo = [Math.min(p0[0], p1[0]), Math.min(p0[1], p1[1]), Math.min(p0[2], p1[2])], hi = [Math.max(p0[0], p1[0]), Math.max(p0[1], p1[1]), Math.max(p0[2], p1[2])];
+          const pad = r + 0.07 + bebas;
+          if (x > lo[0] - pad && x < hi[0] + pad && z > lo[2] - pad && z < hi[2] + pad && hi[1] > yF2 && lo[1] < top) return true;
+        }
+        return false;
+      };
+      const tiang = (x, z, top) => { if (!kena(x, z, top)) kt.box(matTiang, [x - 0.06, yF2, z - 0.06], [x + 0.06, top, z + 0.06], 0.01); };
+      for (const pf of ga.platform) {
+        const top = pf.elevasi_m - 0.24;
+        if (pf.id === 'flat-depan') { for (let z = -3.2; z <= 3.21; z += 3.2) tiang(pf.x[0] + 0.1, z, top); continue; }
+        const inner = Math.abs(pf.z[0]) < Math.abs(pf.z[1]) ? pf.z[0] : pf.z[1], outer = Math.abs(pf.z[0]) < Math.abs(pf.z[1]) ? pf.z[1] : pf.z[0];
+        for (let x = 0.3; x < pf.x[1]; x += 2.8) { tiang(x, inner + Math.sign(inner) * 0.08, top); tiang(x, outer - Math.sign(outer) * 0.3, top); }
+      }
+      kt.hasil(tiangGrp); ruang.add(tiangGrp);
+    }
+
     // ------------------------------------------------------------------ status dunia
     let w = null, hasil = null;
     async function rakit(ubahSlot) {
@@ -764,6 +803,7 @@
       }
       bangunPipa();
       bangunAliran();
+      bangunTiang();
       bakeAO();
       terapkanTampilan();
     }
@@ -818,7 +858,7 @@
     };
     function sudut(nama, instan) {
       const d = V(SUDUT[nama] || SUDUT['3/4']).normalize();
-      const jarak = 25 * Math.max(1, Math.pow(1.35 / Math.max(0.3, camera.aspect), 0.62));
+      const jarak = 25 * Math.max(1, Math.pow(1.35 / Math.max(0.3, camera.aspect), 0.45));
       const pos = pusat.clone().addScaledVector(d, jarak);
       if (instan) { camera.position.copy(pos); controls.target.copy(pusat); controls.update(); anim = null; }
       else terbang(pos, pusat, 1.0);

@@ -122,6 +122,30 @@ def finish(f, v, fc, h, target):
     return v, fc, nrm.astype(np.float32)
 
 
+def planar_normals(vertices, faces, normals, planes, tolerance):
+    """Split shading at machined rims while keeping both sides coincident."""
+    triangles = vertices[faces]
+    face_normals = np.cross(triangles[:, 1] - triangles[:, 0],
+                            triangles[:, 2] - triangles[:, 0])
+    lengths = np.linalg.norm(face_normals, axis=1)
+    groups = np.zeros(len(faces), dtype=np.int32)
+    directions = np.zeros((len(planes) + 1, 3), dtype=np.float32)
+    for group, (axis, position, sign) in enumerate(planes, 1):
+        near = np.all(np.abs(triangles[:, :, axis] - position) <= tolerance, axis=1)
+        aligned = sign * face_normals[:, axis] > 0.97 * lengths
+        groups[near & aligned] = group
+        directions[group, axis] = sign
+
+    # One copy per (source vertex, shading group), including shared bore edges.
+    keys = faces.astype(np.int64) + groups[:, None] * len(vertices)
+    unique, inverse = np.unique(keys, return_inverse=True)
+    group, source = np.divmod(unique, len(vertices))
+    result = normals[source]
+    flat = group != 0
+    result[flat] = directions[group[flat]]
+    return vertices[source], inverse.reshape(faces.shape).astype(np.int32), result
+
+
 def smooth_vals(val, fc, iters=3):
     for _ in range(iters):
         acc = np.zeros_like(val)
@@ -475,6 +499,14 @@ def main():
             for pk, pack in packs.items():
                 t = target if pk == 'full' else int(target * LITE)
                 v, fc, n = finish(f, v0, f0, p.h, t)
+                planes = list(getattr(mod, 'MACHINED_PLANES', {}).get(p.name, ()))
+                if planes and iscut:
+                    axis = int(np.argmax(np.abs(plane[0])))
+                    direction = plane[0][axis]
+                    if abs(direction) == 1:
+                        planes.append((axis, -plane[1] / direction, -direction))
+                if planes:
+                    v, fc, n = planar_normals(v, fc, n, planes, p.h * 0.55)
                 if p.frame == 'local' and p.ao == 'scene':
                     o = np.asarray(p.origin, np.float32)
                     ao = bake_ao(v + o, n, S, fc)

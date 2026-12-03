@@ -57,7 +57,10 @@ for(const definition of definitions.artifacts){
  const artifact={...definition,versions:[]};
  delete artifact.sourceCommit;
  if(definition.status==='incomplete'){
-  artifact.sourceUrl=githubFile(definitions.repository,definition.sourceCommit,basePackage,'tree');published.artifacts.push(artifact);continue;
+  const sourceCommit=definition.sourceFromBuild===true?currentCommit:definition.sourceCommit;
+  delete artifact.sourceFromBuild;
+  artifact.sourceUrl=githubFile(definitions.repository,sourceCommit,basePackage,'tree');
+  published.artifacts.push(artifact);continue;
  }
  for(const version of definition.versions){
   safeId(version.id);if(versionIds.has(version.id))throw new Error('Duplicate artifact version');versionIds.add(version.id);

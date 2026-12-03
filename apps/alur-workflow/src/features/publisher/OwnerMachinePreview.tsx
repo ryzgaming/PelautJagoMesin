@@ -243,7 +243,7 @@ export default function OwnerMachinePreview({
           </h3>
           <p>
             {error ||
-              (productId==="shinko-gj-sim"&&variant==="tempa"?"Model cor Tempa, urai dan potongan. Varian mechanical seal; tur/aliran lama belum dipetakan ke geometri ini.":isTempaDraftProduct(productId)?"Draf geometri Shell-and-Tube: rakitan, urai, potongan dan X-ray. Simulasi aliran belum tersedia.":"Model dimuat saat Anda membukanya. Akses pemilik diperiksa melalui sesi admin Alur.")}
+              (productId==="shinko-gj-sim"&&variant==="tempa"?"Model cor Tempa, urai dan potongan. Varian mechanical seal; tur/aliran lama belum dipetakan ke geometri ini.":isTempaDraftProduct(productId)?"Tekan START untuk membuka potongan dan melihat ilustrasi aliran oli serta air tawar. Gunakan Urai atau X-ray untuk memeriksa rakitan.":"Model dimuat saat Anda membukanya. Akses pemilik diperiksa melalui sesi admin Alur.")}
           </p>
           {error && (
             <span className="owner-preview-error" role="alert">

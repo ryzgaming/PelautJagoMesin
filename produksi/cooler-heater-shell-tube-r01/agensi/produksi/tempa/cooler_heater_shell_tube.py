@@ -14,6 +14,19 @@ DESIGN=json.loads((Path(__file__).resolve().parents[3]/'model/assets/design.json
 D=DESIGN['dimensions']
 L=D['halfLength']; H=D['axisHeight']; R=D['shellOuterRadius']; RI=D['shellInnerRadius']
 HEAD_SEAL_GAP=.005
+# Axis, coordinate and outward sign of planar flange faces. Keep their
+# normals independent from bolt bores, rounded rims and cut surfaces.
+MACHINED_PLANES = {
+    'shell': [(0, -L, -1), (0, L, 1), (1, H + R + .11, 1), (1, H + R + .085, -1)]
+}
+for side, name in [(-1, 'front'), (1, 'rear')]:
+    MACHINED_PLANES['head_' + name] = [
+        (0, side * (L + .027 + HEAD_SEAL_GAP), -side),
+        (0, side * (L + .055), side),
+        (0, side * 1.224, -side),
+        (0, side * 1.25, side),
+    ]
+
 TR=D['tubeOuterRadius']; TI=D['tubeInnerRadius']; P=D['tubePitch']
 CENTERS=[(H+P*(q+r/2),P*np.sqrt(3)*r/2) for q in range(-3,4) for r in range(-3,4) if abs(q+r)<=3]
 PRESET_TAMBAHAN={'hx_gray':{'warna':'#707d84','rough':.48,'metal':0.,'cc':.12,'ccr':.4,'grime':.25,'bump':.10,'mottle':.022,'rvar':.13}}

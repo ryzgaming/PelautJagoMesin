@@ -248,6 +248,12 @@ export default function UnifiedMachineLibrary({
       item.type === "machine" && item.productId === current?.product?.id,
   );
   function choose(entry: MachineEntry) {
+    const url = new URL(window.location.href);
+    if (url.searchParams.has("machine")) {
+      if (entry.artifact) url.searchParams.set("machine", entry.id);
+      else url.searchParams.delete("machine");
+      window.history.replaceState(window.history.state, "", url);
+    }
     setSelected(entry.id);
     setFocusedSession(undefined);
     setDetailTab(

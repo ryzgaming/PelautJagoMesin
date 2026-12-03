@@ -17,12 +17,24 @@
     "ga": "model/ga.json",
     "konfigurasi": "model/konfigurasi/standar.json",
     "kartu": [
-      "model/kartu/mesin-induk-4tak-estimasi.json", "model/kartu/yanmar-6aym-wet.json", "model/kartu/man-l23-30h.json",
-      "model/kartu/shinko-gj-80-25.json", "model/kartu/pompa-sentrifugal-generik.json", "model/kartu/pompa-ulir-generik.json",
-      "model/kartu/saringan-air-laut.json", "model/kartu/cooler-shell-tube.json", "model/kartu/katup-termostatik-3-arah.json",
-      "model/kartu/tangki-ekspansi.json", "model/kartu/filter-oli-duplex.json", "model/kartu/alfa-laval-mab-206s-24.json",
-      "model/kartu/tanabe-h-74.json", "model/kartu/botol-angin.json"
+      "model/kartu/mesin-induk-4tak-estimasi.json",
+      "model/kartu/yanmar-6aym-wet.json",
+      "model/kartu/man-l23-30h.json",
+      "model/kartu/shinko-gj-80-25.json",
+      "model/kartu/pompa-sentrifugal-generik.json",
+      "model/kartu/pompa-ulir-generik.json",
+      "model/kartu/saringan-air-laut.json",
+      "model/kartu/cooler-shell-tube.json",
+      "model/kartu/katup-termostatik-3-arah.json",
+      "model/kartu/tangki-ekspansi.json",
+      "model/kartu/filter-oli-duplex.json",
+      "model/kartu/alfa-laval-mab-206s-24.json",
+      "model/kartu/tanabe-h-74.json",
+      "model/kartu/botol-angin.json"
     ],
-    "aset": ["model/aset/shinko_gj_80_25-dunia.json"]
-  }
+    "aset": [
+      "model/aset/shinko_gj_80_25-dunia.json"
+    ]
+  },
+  "preset_tempa": ".agents/skills/tempa/references/preset-material.json"
 }

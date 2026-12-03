@@ -29,7 +29,7 @@ Format lengkap: [references/format-data.md](references/format-data.md).
 |---|---|
 | `scripts/rute.js` | Router (Node + browser): `dunia()` merakit, `rutekan()` merutekan, `aliran()` payload OrangMesinFlow |
 | `scripts/bangun.mjs` | Validasi data + rute + tulis `model/rute.json` dan `agensi/qa/r01/rute-laporan.json`. `--cek` tanpa menulis |
-| `scripts/dunia.js` | Runtime 3D three.js r128: ruang, peralatan, pipa, aliran, label, tur sudut otomatis, tukar slot |
+| `scripts/dunia.js` | Runtime 3D three.js r128: ruang, peralatan, pipa, aliran, label, tur sudut otomatis, tukar slot. Semua permukaan memakai `TempaMaterial` (preset `tempa/references/preset-material.json`) dengan AO voxel yang dipanggang di browser, bayangan jatuh, tepi membulat dan baut flens |
 | `scripts/lod_dunia.py` | Paket Tempa → LOD dunia (mesh `_cut` dibuang, AO/zona/normal dari vertex terdekat) |
 | `scripts/rekam.py` | Bukti render: 6 sudut + sistem + X-ray + tur + tukar slot, desktop dan HP, lembar kontak, laporan konsol |
 | `scripts/bundel.mjs` | Satu HTML mandiri untuk artefak review (turunan, jangan di-commit) |

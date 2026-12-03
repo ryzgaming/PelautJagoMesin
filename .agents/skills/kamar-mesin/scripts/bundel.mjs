@@ -19,7 +19,7 @@ const J = (p) => JSON.parse(readFileSync(join(paket, p), 'utf8'));
 const man = J('runtime/manifest.json'), konf = J(man.data.konfigurasi);
 const berkas = {'runtime/manifest.json': man};
 for (const p of [man.data.ga, man.data.konfigurasi, ...man.data.kartu, ...man.data.aset, ...konf.sistem.map((s) => 'model/' + s)]) berkas[p] = J(p);
-berkas[man.gaya] = JSON.parse(readFileSync(join(repo, man.gaya), 'utf8'));
+for (const r of [man.gaya, man.preset_tempa].filter(Boolean)) berkas[r] = JSON.parse(readFileSync(join(repo, r), 'utf8'));
 
 let html = readFileSync(join(ui, 'index.html'), 'utf8');
 html = html.replace(/<link rel="stylesheet" href="([^"]+)">/g, (_, h) => `<style>\n${readFileSync(join(ui, h), 'utf8')}\n</style>`);

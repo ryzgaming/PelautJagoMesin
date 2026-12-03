@@ -42,9 +42,11 @@
     for (const p of man.data.aset) { try { aset[p.replace(/^model\//, '')] = await ambilJSON(p); } catch (e) { console.warn(e); } }
     let gaya = null;
     try { gaya = await ambilRepo(man.gaya); } catch (e) { /* gaya bawaan pustaka aliran */ }
+    let presetTempa = null;
+    try { presetTempa = await ambilRepo(man.preset_tempa); } catch (e) { console.warn('preset Tempa tidak termuat', e); }
     const mobile = matchMedia('(max-width: 760px), (pointer: coarse)').matches;
     const d = await KamarMesinDunia.mulai({kanvas: $('#km-kanvas'), lapisLabel: $('#km-label'), lapisAnotasi: $('#km-anotasi'),
-      data: {ga, kartu, sistem, konfigurasi: konf}, aset, gaya, mobile});
+      data: {ga, kartu, sistem, konfigurasi: konf}, aset, gaya, presetTempa, mobile});
     $('#km-memuat').remove();
 
     const btn = {sistem: $('#km-btn-sistem'), tur: $('#km-btn-tur'), slot: $('#km-btn-slot'), label: $('#km-btn-label'), xray: $('#km-btn-xray')};

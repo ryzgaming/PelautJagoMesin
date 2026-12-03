@@ -4,6 +4,9 @@
  */
 (function(root){
  'use strict';
+ // Capture the bundled engine before the private R12 simulation scripts
+ // install their older global. Leave that global intact for legacy viewers.
+ const tempaFlow=root.OrangMesinFlow;
  // RAF timestamps refer to the start of a frame; after a costly synchronous
  // fit or a UI event, an already queued callback may predate performance.now().
  // Never rewind the demonstration clock or accumulate the stale interval twice.
@@ -88,9 +91,9 @@
      tube_demo:{inlet:'#208cff',outlet:'#56e9d2',label:'FW · dingin → menghangat'}
    } : undefined;
    try{
-     if(!root.OrangMesinFlow)throw Error('Pustaka aliran tidak tersedia');
+     if(!tempaFlow)throw Error('Pustaka aliran tidak tersedia');
      if(exchanger&&routes?.modelId!==def.id)throw Error('Rute exchanger tidak cocok.');
-     flow=root.OrangMesinFlow.create(T,{routes,illustratedRoutes,estimatedArrows:!exchanger,mobile:quality==='hemat',style:root.__omTempaFlowStyle,radius:.008,timeScale:.12});
+     flow=tempaFlow.create(T,{routes,illustratedRoutes,estimatedArrows:!exchanger,mobile:quality==='hemat',style:root.__omTempaFlowStyle,radius:.008,timeScale:.12});
      // An unknown installation medium is intentionally not called cooling/sea water.
      flow.stop();flow.group.visible=false;modelRoot.add(flow.group);
      root.__flow=flow;

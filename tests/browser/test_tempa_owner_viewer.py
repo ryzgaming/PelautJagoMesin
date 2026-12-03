@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Regression: generated Shinko and Shell & Tube meshes in the production iframe and r128 WebGL.
 No private R04 payloads, credentials, external CDN or database changes.
-The unused simulation-only slots have empty fixtures; actual Tempa model, shader,
+A legacy slot replaces the global flow API as in the private payload. Tempa model, shader,
 composer, shell, controls and WebGL renderer are executed.
 """
 import io
@@ -37,6 +37,9 @@ if(isShell){
 const libs=Array(12).fill('');
 libs[0]=read('dist/assets/three.min.js');
 libs[1]=read('dist/assets/OrbitControls.js');
+// Reproduce the live R12 namespace collision after Tempa has loaded.
+// The reconstruction must keep its own clock even when legacy scripts run.
+libs[10]='window.OrangMesinFlow={create(){throw Error("Reconstruction used legacy flow")}};';
 const room='node_modules/three/examples/js/environments/RoomEnvironment.js';
 if(fs.existsSync(room))libs[2]=read(room);
 const payload='<script type="application/json" id="payload">'+JSON.stringify({id:'shinko-gj-sim',catalog:{parts:[]}})+'</script>';

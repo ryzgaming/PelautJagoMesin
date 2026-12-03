@@ -1,0 +1,72 @@
+{
+  "id": "cooler_heater_shell_tube",
+  "title": "Shell-and-Tube Cooler / Heater",
+  "category": "Cooler / Heater",
+  "status": "DESIGN_DRAFT",
+  "variant": "Generic horizontal fixed-tubesheet; straight tube, 1 tube pass",
+  "units": "m",
+  "dimensions": {
+    "halfLength": 0.92,
+    "axisHeight": 0.34,
+    "shellOuterRadius": 0.205,
+    "shellInnerRadius": 0.191,
+    "tubeOuterRadius": 0.016,
+    "tubeInnerRadius": 0.0125,
+    "tubePitch": 0.048,
+    "tubeRings": 3,
+    "tubeCount": 37,
+    "baffleX": [
+      -0.45,
+      0,
+      0.45
+    ],
+    "baffleCut": 0.075
+  },
+  "ports": [
+    {
+      "id": "S_IN",
+      "x": 0.69,
+      "side": "top"
+    },
+    {
+      "id": "S_OUT",
+      "x": -0.69,
+      "side": "top"
+    },
+    {
+      "id": "T_IN",
+      "x": -1.24,
+      "side": "axial"
+    },
+    {
+      "id": "T_OUT",
+      "x": 1.24,
+      "side": "axial"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "owner-photo",
+      "locator": "Gambar kedua pada permintaan kategori Cooler / Heater",
+      "scope": "shell horizontal abu-abu, end head berflens, nozzle atas dan saddle; identitas OEM tidak diketahui"
+    },
+    {
+      "kind": "general-principle",
+      "url": "https://handbook.ashrae.org/Handbooks/S16/IP/S16_Ch48/s16_ch48_ip.aspx",
+      "scope": "shell/tube side terpisah, tube sheets, baffle dan head; bukan ukuran atau identitas foto"
+    }
+  ],
+  "limits": [
+    "Konfigurasi fixed tubesheet one-pass dipilih untuk pendidikan, bukan identifikasi pasti foto.",
+    "Semua dimensi, susunan 37 tube, 3 baffle dan material adalah estimasi visual.",
+    "Belum ada perhitungan termal/mekanik, rating, jalur terverifikasi atau QA independen.",
+    "Gasket water box generik; material, jenis joint, toleransi, torque dan kekedapan belum terverifikasi."
+  ],
+  "sealLayout": {
+    "status": "ILLUSTRATIVE_UNVERIFIED",
+    "headSealGap": 0.005,
+    "ringInnerRadius": 0.191,
+    "ringOuterRadius": 0.212,
+    "connection": "fixed tube sheet; two head-side annular seals; shell-sheet joint not claimed weld-qualified"
+  }
+}

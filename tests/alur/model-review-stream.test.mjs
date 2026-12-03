@@ -29,7 +29,7 @@ test('all shared tour steps have brief maritime copy tied to their actual focus'
 });
 test('label placement keeps leader outside card for desktop and phone',()=>{
  const shell=fs.readFileSync('apps/alur-workflow/src/features/publisher/review-runtime/viewer.html','utf8');
- const body=/function tourLabelPlacement\([\s\S]*?(?=\n  function tourPins\()/.exec(shell);assert(body);
+ const body=/function tourLabelPlacement\([\s\S]*?(?=\n\(async function boot\()/.exec(shell);assert(body);
  const place=new Function(body[0]+';return tourLabelPlacement;')();
  for(const [w,h] of [[1366,560],[390,500],[320,360],[844,330]])for(const lw of [128,Math.min(220,w-16)])for(const lh of [42,62])for(const ax of [12,w*.25,w*.5,w*.75,w-12])for(const ay of [12,h*.25,h*.5,h*.75,h-12]){
   const p=place(w,h,lw,lh,ax,ay,{left:ax-80,right:ax+80,top:ay-60,bottom:ay+60});if(!p)continue;
@@ -41,7 +41,7 @@ test('label placement keeps leader outside card for desktop and phone',()=>{
 
 test('automatic tour camera chooses visibility, context, route and readable labels before continuity',()=>{
  const shell=fs.readFileSync('apps/alur-workflow/src/features/publisher/review-runtime/viewer.html','utf8');
- const code=/function tourCameraQuality\([\s\S]*?(?=\n  let tourCameraPlan=null;)/.exec(shell);assert(code);
+ const code=/function tourCameraQuality\([\s\S]*?(?=\n  function tourLabelPlacement\()/.exec(shell);assert(code);
  const choose=new Function(code[0]+';return chooseTourCamera;')();
  const m={anchorClear:true,anchorOnscreen:true,labelFits:true,contextVisible:.5,routeVisible:.5,focusSpan:.8,labelCover:0,cameraInside:false,turn:.2};
  const pairs=[
@@ -255,13 +255,18 @@ test('actual Tempa libraries compose safely before expensive bake and browser ch
 });
 
 
+function tourHelpers(shell){
+ const code=/function tourCameraQuality\([\s\S]*?(?=\n\(async function boot\()/.exec(shell);
+ assert(code,'shared viewer camera and label helpers');
+ return new Function(code[0]+';return {choose:chooseTourCamera,place:tourLabelPlacement};')();
+}
+
 test('Tempa tutorial binds real target ids and shares camera scoring and flow clock',async()=>{
  const T=await import('three'),root='apps/alur-workflow/src/features/publisher/review-runtime/';
  const read=p=>fs.readFileSync(p,'utf8');
  const binding=new Function('window',read(root+'tempa-review-bindings.js')+';return window.TempaReviewBindings;')({});
  const shell=read(root+'viewer.html');
- const choose=new Function(shell.match(/function tourCameraQuality\([\s\S]*?(?=\n  let tourCameraPlan)/)[0]+';return chooseTourCamera;')();
- const place=new Function(shell.match(/function tourLabelPlacement\([\s\S]*?(?=\n  function tourPins\()/)[0]+';return tourLabelPlacement;')();
+ const {choose,place}=tourHelpers(shell);
  assert.equal(binding.tourSteps.length,6);
  for(const s of binding.tourSteps){assert(s.label.split(/\s+/).length<=12);assert(s.label.length<=84);}
  const target=new T.Mesh(new T.BoxGeometry(.3,.3,.3),new T.MeshBasicMaterial()),ctx=new T.Mesh(new T.BoxGeometry(.3,.3,.3),new T.MeshBasicMaterial());
@@ -282,8 +287,7 @@ test('Tempa rejects inside-box camera candidates before scoring, including proce
  const read=p=>fs.readFileSync(p,'utf8');
  const b=new Function('window',read(root+'tempa-review-bindings.js')+';return window.TempaReviewBindings;')({});
  const shell=read(root+'viewer.html');
- const choose=new Function(shell.match(/function tourCameraQuality\([\s\S]*?(?=\n  let tourCameraPlan)/)[0]+';return chooseTourCamera;')();
- const place=new Function(shell.match(/function tourLabelPlacement\([\s\S]*?(?=\n  function tourPins\()/)[0]+';return tourLabelPlacement;')();
+ const {choose,place}=tourHelpers(shell);
  const target=new T.Mesh(new T.BoxGeometry(.1,.1,.1),new T.MeshBasicMaterial());
  target.userData.part='coupling';target.updateMatrixWorld(true);
  const camera=new T.PerspectiveCamera(30,1,.005,40);camera.position.set(0,0,1);camera.lookAt(0,0,0);camera.updateMatrixWorld(true);
@@ -324,8 +328,7 @@ test('Tempa discharge focus includes the attached casing and full partial link i
  const read=p=>fs.readFileSync(p,'utf8');
  const b=new Function('window',read(root+'tempa-review-bindings.js')+';return window.TempaReviewBindings;')({});
  const shell=read(root+'viewer.html');
- const choose=new Function(shell.match(/function tourCameraQuality\([\s\S]*?(?=\n  let tourCameraPlan)/)[0]+';return chooseTourCamera;')();
- const place=new Function(shell.match(/function tourLabelPlacement\([\s\S]*?(?=\n  function tourPins\()/)[0]+';return tourLabelPlacement;')();
+ const {choose,place}=tourHelpers(shell);
  // Synthetic envelope reproduces the clipped connection, not OEM dimensions.
  const pipe=new T.Mesh(new T.BoxGeometry(.09,.86,.09),new T.MeshBasicMaterial());pipe.position.set(.021,1.06,0);
  const casing=new T.Mesh(new T.BoxGeometry(.44,.60,.32),new T.MeshBasicMaterial());casing.position.set(.04,.29,0);
@@ -364,11 +367,10 @@ test('Tempa flow labels attach to an actually visible centerline sample, never a
 test('Tempa flow framing keeps connected context without dwarfing the target in six synthetic views',async()=>{
  const T=await import('three'),root='apps/alur-workflow/src/features/publisher/review-runtime/';
  const read=p=>fs.readFileSync(p,'utf8');
- 
+
  const b=new Function('window',read(root+'tempa-review-bindings.js')+';return window.TempaReviewBindings;')({});
  const shell=read(root+'viewer.html');
- const choose=new Function(shell.match(/function tourCameraQuality\([\s\S]*?(?=\n  let tourCameraPlan)/)[0]+';return chooseTourCamera;')();
- const place=new Function(shell.match(/function tourLabelPlacement\([\s\S]*?(?=\n  function tourPins\()/)[0]+';return tourLabelPlacement;')();
+ const {choose,place}=tourHelpers(shell);
  // Synthetic open-lumen envelope, NOT OEM dimensions or visual contrast evidence.
  for(const route of ['suction','discharge'])for(const [w,h] of [[1180,576],[390,630],[320,520]]){
   const pipe=new T.Mesh(new T.BoxGeometry(...(route==='suction'?[.45,.4,.09]:[.09,.86,.09])),new T.MeshBasicMaterial({transparent:true,opacity:.2}));
@@ -410,4 +412,32 @@ test('Tempa X-ray keeps visible ghost shells as annotation targets without treat
  assert.equal(visible(),null);
  mat.clippingPlanes=[];mat.transparent=false;mat.opacity=1;
  assert.equal(visible()?.object,target);
+});
+
+test('Shell-and-Tube shares the private template without using a legacy model endpoint',()=>{
+ const root='apps/alur-workflow/src/features/publisher/review-runtime/',read=p=>fs.readFileSync(p,'utf8');
+ const m={exports:{}};
+ new Function('module','exports',transformSync(read(root+'assemble.ts'),{loader:'ts',format:'cjs'}).code)(m,m.exports);
+ const api=m.exports,id='cooler-heater-shell-tube-r01';
+ assert(api.isTempaDraftProduct(id));assert(!api.isReviewProduct(id));assert(!api.isTempaDraftProduct('cooler-heater-plate-r01'));
+ const p={source:'window.TempaMaterial={};',presets:{},reconstruction:{id:'cooler_heater_shell_tube',label:'</script><script>bad</script>'}};
+ const html=api.assembleTempaDraft(id,read(root+'viewer.html'),p,{three:'/*three*/',orbit:'/*orbit*/'});
+ assert(html.includes('id="om-tempa-model"'));assert(html.includes('Shell-and-Tube Cooler / Heater'));assert(!html.includes('</script><script>bad</script>'));
+ assert.throws(()=>api.assembleTempaDraft(id,read(root+'viewer.html'),{...p,reconstruction:{id:'other'}},{three:'x',orbit:'x'}),/Identitas/);
+ assert.throws(()=>api.assembleTempaDraft(id,read(root+'viewer.html'),p,{three:'</script>',orbit:'x'}),/renderer/);
+ const loader=read(root+'load.ts');assert.match(loader,/if\(isTempaDraftProduct\(product\)\)/);assert.match(loader,/manifest\?\.sourceSha256\?\.details/);
+});
+test('static exchanger framing includes exploded hardware instances and skips cut-hidden meshes',async()=>{
+ const T=await import('three'),api=new Function('window',fs.readFileSync('apps/alur-workflow/src/features/publisher/review-runtime/tempa-review-bindings.js','utf8')+';return window.TempaReviewBindings;')({});
+ const group=new T.Group(),a=new T.Mesh(new T.BoxGeometry(2.5,.67,.50));group.add(a);
+ const g=new T.Group();g.position.x=.55;group.add(g);
+ const b=new T.InstancedMesh(new T.BoxGeometry(.1,.1,.1),new T.MeshBasicMaterial(),2);
+ b.setMatrixAt(0,new T.Matrix4().makeTranslation(1.8,.3,.6));
+ b.setMatrixAt(1,new T.Matrix4().makeTranslation(90,90,90).multiply(new T.Matrix4().makeScale(0,0,0)));g.add(b);
+ const h=new T.Mesh(new T.BoxGeometry(100,100,100));h.visible=false;g.add(h);
+ const box=api.visibleModelBounds(T,group);assert(Math.abs(box.max.x-2.4)<1e-6);assert(box.min.x> -2);
+ for(const aspect of [1180/720,390/844,844/390]){
+  const c=new T.PerspectiveCamera(30,aspect,.005,80),fit=api.fitView(T,box,{p:[-2.8,1.7,-3.4],t:[0,.36,0]},aspect,30);
+  c.position.copy(fit.position);c.lookAt(fit.target);c.updateMatrixWorld(true);assert(api.framing(T,c,box).allInFrame);
+ }
 });

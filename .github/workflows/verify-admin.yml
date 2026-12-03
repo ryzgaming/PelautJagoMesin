@@ -120,3 +120,55 @@ jobs:
             .agents/skills/tempa/scripts/out/qa/**/*.json
             .agents/skills/tempa/scripts/out/shinko_gj_80_25.laporan.json
             .agents/skills/tempa/scripts/out/riwayat/*/shinko_gj_80_25.laporan.json
+
+
+  cooler-heater-r01-evidence:
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'chatgpt/cooler-heater-r01'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - pkg: cooler-heater-plate-r01
+            model: cooler_heater_plate
+          - pkg: cooler-heater-shell-tube-r01
+            model: cooler_heater_shell_tube
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      HX_PKG: ${{ matrix.pkg }}
+      HX_MODEL: ${{ matrix.model }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install existing pinned Tempa dependencies
+        run: |
+          python -m pip install --disable-pip-version-check --only-binary=:all: numpy==2.2.6 scikit-image==0.25.2 pyfqmr==0.5.0 playwright==1.52.0 pillow==11.2.1
+          python -m playwright install --with-deps chromium
+      - name: Check both source definitions
+        run: python tools/gpt-production/check_cooler_heater.py
+      - name: Bake SDF full and lite geometry
+        run: python .agents/skills/tempa/scripts/bake.py "produksi/$HX_PKG/agensi/produksi/tempa/$HX_MODEL.py" --riwayat 0 --glb
+      - name: Capture desktop and phone render evidence
+        run: |
+          python .agents/skills/tempa/scripts/tempa.py cek "$HX_MODEL" --cpu
+          python .agents/skills/tempa/scripts/tempa.py cek "$HX_MODEL" --cpu --hp
+      - name: Upload evidence only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.pkg }}-render-evidence
+          retention-days: 7
+          if-no-files-found: warn
+          path: |
+            produksi/${{ matrix.pkg }}/agensi/produksi/tempa/out/qa/**/*.png
+            produksi/${{ matrix.pkg }}/agensi/produksi/tempa/out/qa/**/*.json
+            produksi/${{ matrix.pkg }}/agensi/produksi/tempa/out/*.laporan.json

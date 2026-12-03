@@ -6,7 +6,7 @@ import "./features/home/home.css";
 import {resolveWorkspaceRoute,type WorkspaceMode,type WorkspaceView} from "./workspace-route";
 import {useWorkspaceAppearance} from "./features/workflow/WorkspaceAppearance";
 function readRoute(){return resolveWorkspaceRoute(window.location.search,readStart())}
-function writeRoute(mode:WorkspaceMode,panel:null=null,replace=false,view:WorkspaceView|null=null){const url=new URL(window.location.href);url.searchParams.set("mode",mode);if(panel)url.searchParams.set("panel",panel);else url.searchParams.delete("panel");if(mode==="editor"&&view)url.searchParams.set("view",view);else url.searchParams.delete("view");window.history[replace?"replaceState":"pushState"]({},"",url)}
+function writeRoute(mode:WorkspaceMode,panel:null=null,replace=false,view:WorkspaceView|null=null){const url=new URL(window.location.href);url.searchParams.set("mode",mode);if(mode!=="mesin")url.searchParams.delete("machine");if(panel)url.searchParams.set("panel",panel);else url.searchParams.delete("panel");if(mode==="editor"&&view)url.searchParams.set("view",view);else url.searchParams.delete("view");window.history[replace?"replaceState":"pushState"]({},"",url)}
 import {Play,ChevronRight,ChevronDown,X,Workflow,Save,Clock3,SlidersHorizontal,Plus,ExternalLink,Trash2,Link2,Check,GitBranch,FolderOpen,LogIn,Unplug,Users,Settings2,Cpu,Network,TriangleAlert,Hexagon,BookOpen,ShieldCheck,Layers,LayoutGrid,Activity,FileCheck2,UserRound,Cloud,HardDrive,Factory,ShoppingBag} from "lucide-react";
 import PromptPanel from "./features/agents/PromptPanel";
 import HrdPanel from "./features/agents/HrdPanel";
@@ -64,9 +64,12 @@ export default function App(){
  const [mode,setMode]=useState<WorkspaceMode>(()=>readRoute().mode),[authReady,authReadySet]=useState(false);
  const dialogRef=useRef<HTMLElement|null>(null);
  function switchMode(next:string){const route=resolveWorkspaceRoute("?mode="+encodeURIComponent(next));const target=route.mode;setView(route.view??"canvas");setMode(target);M(null);MP(false);writeRoute(target,null,false,route.view??null)}
- useEffect(()=>{const changed=()=>{const route=readRoute();setMode(route.mode);setView(route.view??"canvas");M(null);MP(false);writeRoute(route.mode,route.panel,true,route.view??null)};const route=readRoute();writeRoute(route.mode,route.panel,true,route.view??null);window.addEventListener("popstate",changed);return()=>window.removeEventListener("popstate",changed)},[]);
+ useEffect(()=>{const changed=()=>{const route=readRoute();setRequestedMachine(route.machine?{id:route.machine,key:Date.now()}:undefined);setMode(route.mode);setView(route.view??"canvas");M(null);MP(false);writeRoute(route.mode,route.panel,true,route.view??null)};const route=readRoute();writeRoute(route.mode,route.panel,true,route.view??null);window.addEventListener("popstate",changed);return()=>window.removeEventListener("popstate",changed)},[]);
  const [view,setView]=useState<WorkspaceView>(()=>readRoute().view??"canvas");
- const [requestedMachine,setRequestedMachine]=useState<{id:string;key:number}>();
+ const [requestedMachine,setRequestedMachine]=useState<{id:string;key:number} | undefined>(() => {
+  const id = readRoute().machine;
+  return id ? {id, key: 0} : undefined;
+ });
  const [publisherTab,setPublisherTab]=useState<{tab:"profile"|"appearance";key:number}>();
  const [settingsVisited,setSettingsVisited]=useState(()=>readRoute().mode==="atur");
  useEffect(()=>{if(mode==="atur")setSettingsVisited(true)},[mode]);

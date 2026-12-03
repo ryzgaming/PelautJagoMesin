@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "modelId": "cooler_heater_shell_tube",
+  "status": "UNVERIFIED",
+  "steps": [
+    {
+      "step_id": "hx-overview",
+      "target": "shell",
+      "groups": [
+        "shell",
+        "saddles"
+      ],
+      "context": [
+        "head_front",
+        "head_rear"
+      ],
+      "mode": "rakitan",
+      "duration_sec": 6,
+      "label": "Shell menampung oli di luar tube.",
+      "detail": "Konfigurasi edukatif fixed tubesheet satu pass. Dua media mengalir berlawanan dan dipisahkan dinding tube; bukan data operasi OEM."
+    },
+    {
+      "step_id": "hx-fw-in",
+      "target": "head_front",
+      "route": "tube_demo",
+      "route_range": [
+        0,
+        0.12
+      ],
+      "groups": [
+        "head_front",
+        "sheet_front",
+        "seal_front",
+        "tube_bundle"
+      ],
+      "context": [
+        "shell"
+      ],
+      "mode": "potongan",
+      "duration_sec": 7,
+      "label": "FW masuk melalui inlet water box.",
+      "detail": "Air tawar pendingin masuk dari ujung depan dan terbagi ke tube. Pita biru memperlihatkan satu lintasan tube pusat, bukan distribusi debit seluruh bundle."
+    },
+    {
+      "step_id": "hx-tube",
+      "target": "tube_bundle",
+      "route": "tube_demo",
+      "route_range": [
+        0.32,
+        0.68
+      ],
+      "groups": [
+        "tube_bundle",
+        "sheet_front",
+        "sheet_rear"
+      ],
+      "context": [
+        "shell",
+        "baffle_02"
+      ],
+      "mode": "potongan",
+      "duration_sec": 7,
+      "label": "FW menerima panas melalui dinding tube.",
+      "detail": "Tube berongga memisahkan air tawar dari oli. Bagian tube pusat dibelah untuk menampakkan lumen; suhu dan perpindahan panas tidak dihitung."
+    },
+    {
+      "step_id": "hx-lo-in",
+      "target": "shell",
+      "route": "shell_demo",
+      "route_range": [
+        0,
+        0.12
+      ],
+      "groups": [
+        "shell",
+        "baffle_03"
+      ],
+      "context": [
+        "tube_bundle",
+        "head_rear"
+      ],
+      "mode": "potongan",
+      "duration_sec": 7,
+      "label": "LO masuk melalui nozzle shell side.",
+      "detail": "Oli pada skenario ilustratif memasuki nozzle atas di sisi berlawanan dari inlet FW. Pita oranye mengikuti ruang di luar tube."
+    },
+    {
+      "step_id": "hx-baffle",
+      "target": "baffle_02",
+      "route": "shell_demo",
+      "route_range": [
+        0.36,
+        0.64
+      ],
+      "groups": [
+        "baffle_01",
+        "baffle_02",
+        "baffle_03",
+        "tube_bundle",
+        "shell"
+      ],
+      "context": [
+        "head_front",
+        "head_rear"
+      ],
+      "mode": "potongan",
+      "duration_sec": 8,
+      "label": "Baffle mengarahkan LO melintasi ruang antar tube.",
+      "detail": "Tiga segmental baffle mengarahkan aliran melalui jendela bergantian. Pita menunjukkan satu lintasan representatif dengan sampel jarak bebas; bukan CFD."
+    },
+    {
+      "step_id": "hx-out",
+      "target": "head_rear",
+      "route": "tube_demo",
+      "route_range": [
+        0.88,
+        1
+      ],
+      "groups": [
+        "head_rear",
+        "sheet_rear",
+        "seal_rear",
+        "tube_bundle"
+      ],
+      "context": [
+        "shell"
+      ],
+      "mode": "potongan",
+      "duration_sec": 7,
+      "label": "FW keluar melalui outlet water box.",
+      "detail": "Air tawar membawa panas keluar. LO keluar melalui nozzle shell-side pada ujung berlawanan; dua sirkuit tidak bercampur dalam konfigurasi ilustratif."
+    },
+    {
+      "step_id": "hx-seal",
+      "target": "sheet_front",
+      "groups": [
+        "sheet_front",
+        "seal_front",
+        "head_front",
+        "tube_bundle"
+      ],
+      "context": [
+        "shell"
+      ],
+      "mode": "potongan",
+      "duration_sec": 6,
+      "label": "Tube sheet dan gasket memisahkan ruang fluida.",
+      "detail": "Tube sheet menahan tube dan gasket menyekat sambungan water box. Material, pengelasan, kekedapan dan tekanan kerja belum diverifikasi."
+    }
+  ]
+}

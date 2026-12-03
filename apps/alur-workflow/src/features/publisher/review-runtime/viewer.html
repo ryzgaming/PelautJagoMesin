@@ -1102,6 +1102,45 @@ function tempaMaterialSnapshot(mats){
   return mats.map(m=>({e:m.emissive?.clone(),c:m.color?.clone(),op:m.opacity,tr:m.transparent,z:m.depthWrite,side:m.side}));
 }
 
+  function tourCameraQuality(m){
+    // Visibility and a truthful readable pointer are more important than zoom or continuity.
+    return (m.anchorClear?1000:0)+(m.anchorOnscreen?350:0)+(m.labelFits?170:0)
+      +m.contextVisible*95+m.routeVisible*110+m.focusSpan*55
+      -m.labelCover*160-(m.cameraInside?130:0)-m.turn*18;
+  }
+  function chooseTourCamera(candidates){
+    let best=null;
+    for(const c of candidates){const score=tourCameraQuality(c.metrics);if(Number.isFinite(score)&&(!best||score>best.score))best={...c,score};}
+    return best;
+  }
+
+  function tourLabelPlacement(w,h,lw,lh,ax,ay,subject){
+    const margin=8,minArrow=52;
+    if(![w,h,lw,lh,ax,ay].every(Number.isFinite)||lw<=0||lh<=0||lw>w-2*margin||lh>h-2*margin||ax<10||ay<10||ax>w-10||ay>h-10)return null;
+    const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
+    const box=subject||{left:ax,right:ax,top:ay,bottom:ay},raw=[];
+    // Prefer space to the side of the actual target, not over its projected bounds.
+    for(const gap of [60,100,148]){
+      raw.push([ax+gap,ay-lh/2],[ax-lw-gap,ay-lh/2],[ax-lw/2,ay-lh-gap],[ax-lw/2,ay+gap],
+        [Math.max(ax+gap,box.right+12),ay-lh/2],[Math.min(ax-lw-gap,box.left-lw-12),ay-lh/2],
+        [ax-lw/2,Math.min(ay-lh-gap,box.top-lh-12)],[ax-lw/2,Math.max(ay+gap,box.bottom+12)]);
+    }
+    for(const x of [margin,w-lw-margin])for(const y of [margin,h-lh-margin])raw.push([x,y]);
+    let best=null;
+    for(const [rx,ry] of raw){
+      const x=Math.round(clamp(rx,margin,w-lw-margin)),y=Math.round(clamp(ry,margin,h-lh-margin));
+      const ex=clamp(ax,x,x+lw),ey=clamp(ay,y,y+lh),length=Math.hypot(ax-ex,ay-ey);
+      // The leader starts just outside the closest boundary and ends at the exact anchor.
+      // The entire segment stays outside the convex card; no arrowhead can be obscured.
+      if(length<minArrow)continue;
+      const sx=ex+(ax-ex)*3/length,sy=ey+(ay-ey)*3/length;
+      const cover=Math.max(0,Math.min(x+lw,box.right)-Math.max(x,box.left))*Math.max(0,Math.min(y+lh,box.bottom)-Math.max(y,box.top));
+      const score=length+cover/(lw*lh)*250+Math.abs(rx-x)*.08+Math.abs(ry-y)*.08-.08*Math.hypot(x+lw/2-w/2,y+lh/2-h/2);
+      if(!best||score<best.score)best={x,y,sx,sy,length,score};
+    }
+    return best;
+  }
+
 (async function boot(){
   const $=id=>document.getElementById(id);
   const data=JSON.parse($('payload').textContent), db=data.catalog, parts=db.parts;
@@ -1132,7 +1171,7 @@ function tempaMaterialSnapshot(mats){
   }
   const camera=new T.PerspectiveCamera(36,1,.001,120),controls=new T.OrbitControls(camera,canvas);
   controls.screenSpacePanning=true;
-  if(data.id==='shinko-gj-sim'&&window.__omTempaReconstruction){
+  if((data.id==='shinko-gj-sim'||data.id==='cooler-heater-shell-tube-r01')&&window.__omTempaReconstruction){
     await window.TempaReconstruction.mount({T,stage,sim,scene,renderer,canvas,camera,controls,tourLabelPlacement,chooseTourCamera});return;
   }
   const bytes=fflate.gunzipSync(Uint8Array.from(atob(data.glb),c=>c.charCodeAt(0)));
@@ -1723,17 +1762,6 @@ function tempaMaterialSnapshot(mats){
 
   function academyFocusBounds(ids){const box=tourBoxFor(ids);if(!academyMoving(ids)||academyTracking(ids))return box;const now=t;for(const d of [.75,1.5,2.25,3]){academyPose(now+d);box.union(tourBoxFor(ids));}academyPose(now);return box;}
 
-  function tourCameraQuality(m){
-    // Visibility and a truthful readable pointer are more important than zoom or continuity.
-    return (m.anchorClear?1000:0)+(m.anchorOnscreen?350:0)+(m.labelFits?170:0)
-      +m.contextVisible*95+m.routeVisible*110+m.focusSpan*55
-      -m.labelCover*160-(m.cameraInside?130:0)-m.turn*18;
-  }
-  function chooseTourCamera(candidates){
-    let best=null;
-    for(const c of candidates){const score=tourCameraQuality(c.metrics);if(Number.isFinite(score)&&(!best||score>best.score))best={...c,score};}
-    return best;
-  }
   let tourCameraPlan=null;
   function tourCamera(step){
     const ids=tourView==='context'?[]:focusRecipeIds(),box=academyFocusBounds(ids),target=box.getCenter(new T.Vector3()),extent=box.getSize(new T.Vector3()),extentSize=Math.max(1e-5,extent.length());
@@ -1897,32 +1925,6 @@ function tempaMaterialSnapshot(mats){
   function tourNodePoint(id){
     const node=objects.get(id),anchor=tourAnchors.get(id);
     return node&&anchor?anchor.clone().applyMatrix4(node.matrixWorld):null;
-  }
-  function tourLabelPlacement(w,h,lw,lh,ax,ay,subject){
-    const margin=8,minArrow=52;
-    if(![w,h,lw,lh,ax,ay].every(Number.isFinite)||lw<=0||lh<=0||lw>w-2*margin||lh>h-2*margin||ax<10||ay<10||ax>w-10||ay>h-10)return null;
-    const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
-    const box=subject||{left:ax,right:ax,top:ay,bottom:ay},raw=[];
-    // Prefer space to the side of the actual target, not over its projected bounds.
-    for(const gap of [60,100,148]){
-      raw.push([ax+gap,ay-lh/2],[ax-lw-gap,ay-lh/2],[ax-lw/2,ay-lh-gap],[ax-lw/2,ay+gap],
-        [Math.max(ax+gap,box.right+12),ay-lh/2],[Math.min(ax-lw-gap,box.left-lw-12),ay-lh/2],
-        [ax-lw/2,Math.min(ay-lh-gap,box.top-lh-12)],[ax-lw/2,Math.max(ay+gap,box.bottom+12)]);
-    }
-    for(const x of [margin,w-lw-margin])for(const y of [margin,h-lh-margin])raw.push([x,y]);
-    let best=null;
-    for(const [rx,ry] of raw){
-      const x=Math.round(clamp(rx,margin,w-lw-margin)),y=Math.round(clamp(ry,margin,h-lh-margin));
-      const ex=clamp(ax,x,x+lw),ey=clamp(ay,y,y+lh),length=Math.hypot(ax-ex,ay-ey);
-      // The leader starts just outside the closest boundary and ends at the exact anchor.
-      // The entire segment stays outside the convex card; no arrowhead can be obscured.
-      if(length<minArrow)continue;
-      const sx=ex+(ax-ex)*3/length,sy=ey+(ay-ey)*3/length;
-      const cover=Math.max(0,Math.min(x+lw,box.right)-Math.max(x,box.left))*Math.max(0,Math.min(y+lh,box.bottom)-Math.max(y,box.top));
-      const score=length+cover/(lw*lh)*250+Math.abs(rx-x)*.08+Math.abs(ry-y)*.08-.08*Math.hypot(x+lw/2-w/2,y+lh/2-h/2);
-      if(!best||score<best.score)best={x,y,sx,sy,length,score};
-    }
-    return best;
   }
   function tourPins(){
     if(!tourActive||!tourStep||!tourLabelsEnabled){hideTourAnnotation();return;}

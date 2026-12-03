@@ -19,6 +19,7 @@ import {
 import { alurBase } from "../../paths";
 import ArtifactWorkspace from "../artifacts/ArtifactWorkspace";
 import MachineModelWorkspace from "./MachineModelWorkspace";
+import {isTempaDraftProduct} from "./review-runtime/assemble";
 import SessionArtifacts from "../artifacts/SessionArtifacts";
 import {
   readArtifactRegistry,
@@ -237,7 +238,7 @@ export default function UnifiedMachineLibrary({
   const [showTrash,setShowTrash] = useState(false);
   const visibleEntries = entries.filter(entry => !archivedMachines.some(archived => archived.machineId === entry.id || (!!entry.product && archived.productIds.includes(entry.product.id)) || (!!entry.artifact && archived.artifactIds.includes(entry.artifact.id)) || (!!entry.candidate && archived.artifactIds.includes(entry.candidate.artifactId)) || entry.sessions?.some(session => archived.sessionKeys.includes(session.machine_key || session.id))));
   const filtered = visibleEntries.filter((entry) =>
-    (entry.title + " " + entry.id)
+    (entry.title + " " + entry.id + " " + (entry.artifact?.category || ""))
       .toLowerCase()
       .includes(query.toLowerCase().trim()),
   );
@@ -247,6 +248,12 @@ export default function UnifiedMachineLibrary({
       item.type === "machine" && item.productId === current?.product?.id,
   );
   function choose(entry: MachineEntry) {
+    const url = new URL(window.location.href);
+    if (url.searchParams.has("machine")) {
+      if (entry.artifact) url.searchParams.set("machine", entry.id);
+      else url.searchParams.delete("machine");
+      window.history.replaceState(window.history.state, "", url);
+    }
     setSelected(entry.id);
     setFocusedSession(undefined);
     setDetailTab(
@@ -330,13 +337,14 @@ export default function UnifiedMachineLibrary({
                 <Box size={22} />
                 <span>
                   <strong>{entry.title}</strong>
+                  {entry.artifact?.category && <small>{entry.artifact.category}</small>}
                   <small>
                     {entry.product
                       ? entryCard?.visible
                         ? "Kartu tampil pada draf"
                         : "Terdaftar · kartu tersembunyi"
                       : entry.artifact?.status === "incomplete"
-                        ? "Preview Alur belum tersedia"
+                        ? isTempaDraftProduct(entry.id) ? "Draf · preview geometri" : "Preview Alur belum tersedia"
                         : entry.artifact || entry.candidate
                           ? "Draf · menunggu review"
                           : statusLabels[

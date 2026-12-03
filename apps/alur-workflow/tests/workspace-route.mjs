@@ -26,3 +26,10 @@ test('start preferences and unknown URLs resolve predictably',()=>{
  assert.deepEqual(resolveWorkspaceRoute('?mode=unknown'),{mode:'editor',panel:null});
  assert.deepEqual(resolveWorkspaceRoute('?mode=tim','mesin'),{mode:'tim',panel:null});
 });
+test('a direct owner link selects the Shell-and-Tube entry only in Mesin',()=>{
+ const machine='cooler-heater-shell-tube-r01';
+ assert.deepEqual(resolveWorkspaceRoute('?mode=mesin&machine='+machine),{mode:'mesin',panel:null,machine});
+ assert.deepEqual(resolveWorkspaceRoute('?mode=halaman&machine='+machine),{mode:'halaman',panel:null});
+ for(const invalid of ['', '../preview', 'a'.repeat(129)])
+  assert.deepEqual(resolveWorkspaceRoute('?mode=mesin&machine='+invalid),{mode:'mesin',panel:null});
+});

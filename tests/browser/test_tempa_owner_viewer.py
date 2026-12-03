@@ -153,13 +153,15 @@ def run(browser, width, height, pack, fallback=False):
             f.locator("#r12-xray").evaluate("(e,v)=>{e.value=String(v);e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));}", value)
             wait_eval(f, "(v)=>window.__omTempaReconstructionProbe().xray.amount===v", arg=value, timeout=120000)
         assert probe["xray"]["amount"]==0 and probe["xray"]["impeller"]==1
+        assert probe["xray"]["impellerVisible"] is False,probe
         set_xray(70)
         ghost=f.evaluate("()=>window.__omTempaReconstructionProbe().xray")
         assert len(ghost["shells"])==6 and all(abs(v-.384)<1e-6 for v in ghost["shells"].values()),ghost
-        assert ghost["impeller"]==1,ghost
+        assert ghost["impeller"]==1 and ghost["impellerVisible"] is True,ghost
         page.locator("#model").screenshot(path=str(OUT/f"{name}-xray-70.png"), timeout=120000, animations="disabled")
         if fallback:
             set_xray(0)
+            assert f.evaluate("()=>window.__omTempaReconstructionProbe().xray.impellerVisible") is False
             assert "Pencahayaan standar" in f.locator("#r12-instrument-strip small").text_content()
         else:
             for selector, mode in [('[data-mode=explore]', 'urai'), ('[data-mode=system]', 'potongan')]:
@@ -167,6 +169,7 @@ def run(browser, width, height, pack, fallback=False):
                 wait_eval(f, "(m)=>window.__omTempaReconstructionProbe().mode===m && window.__omTempaReconstructionProbe().triangles>1000", arg=mode, timeout=120000)
                 assert f.evaluate("()=>window.__omTempaReconstructionProbe().framing.allInFrame")
                 assert f.evaluate("()=>window.__omTempaReconstructionProbe().xray.amount") == 70
+                assert f.evaluate("()=>window.__omTempaReconstructionProbe().xray.impellerVisible") is True
             set_xray(0)
             assert all(v==1 for v in f.evaluate("()=>window.__omTempaReconstructionProbe().xray.shells").values())
             f.locator("#main-play").click(timeout=60000)
@@ -223,8 +226,9 @@ def run(browser, width, height, pack, fallback=False):
             restored=f.evaluate("()=>window.__omTempaReconstructionProbe()")
             assert restored["mode"]==saved["mode"] and restored["spin"]==saved["spin"] and restored["running"]==saved["running"]
             assert restored["paused"]==saved["paused"]
-            assert restored["xray"]==saved["xray"]
+            assert restored["xray"]==saved["xray"] and restored["xray"]["impellerVisible"] is True
             set_xray(0)
+            assert f.evaluate("()=>window.__omTempaReconstructionProbe().xray.impellerVisible") is False
             assert restored["flowProbe"]["phase_m"]==saved["flowProbe"]["phase_m"]
             assert restored["dischargeProbe"]["phase_m"]==saved["dischargeProbe"]["phase_m"]
             f.locator("#r12-stop").click(timeout=60000)

@@ -1,0 +1,322 @@
+/* Tempa A definition; no OEM identity or dimensions claimed. */
+(function(){'use strict';
+const def={
+  "id": "cooler_heater_shell_tube",
+  "judul": "Shell-and-Tube Cooler / Heater",
+  "catatan": "Model generik edukatif. Dimensi, material dan jumlah estimasi. Belum OEM, bake dan QA independen.",
+  "data": {
+    "penuh": "out/cooler_heater_shell_tube.json",
+    "lite": "out/cooler_heater_shell_tube-lite.json"
+  },
+  "potong": {
+    "n": [
+      0,
+      0,
+      1
+    ],
+    "w": 0
+  },
+  "mesh": {
+    "shell": {
+      "grup": "shell"
+    },
+    "saddles": {
+      "grup": "saddles"
+    },
+    "sheet_front": {
+      "grup": "sheet_front"
+    },
+    "sheet_rear": {
+      "grup": "sheet_rear"
+    },
+    "head_front": {
+      "grup": "head_front"
+    },
+    "head_rear": {
+      "grup": "head_rear"
+    },
+    "baffle_01": {
+      "grup": "baffle_01"
+    },
+    "baffle_02": {
+      "grup": "baffle_02"
+    },
+    "baffle_03": {
+      "grup": "baffle_03"
+    }
+  },
+  "bagian": {
+    "shell": {
+      "n": "Shell dan nozzle shell-side",
+      "f": "Menampung fluida di luar tube.",
+      "m": "Baja bercat (estimasi)",
+      "e": "Rekonstruksi edukatif; bukan data OEM.",
+      "k": false
+    },
+    "saddles": {
+      "n": "Saddle support",
+      "f": "Menopang badan horizontal.",
+      "m": "Baja (estimasi)",
+      "e": "Rekonstruksi edukatif; bukan data OEM.",
+      "k": false
+    },
+    "sheet_front": {
+      "n": "Front tube sheet",
+      "f": "Menahan ujung tube dan memisahkan dua media.",
+      "m": "Logam (estimasi)",
+      "e": "Rekonstruksi edukatif; bukan data OEM.",
+      "k": false
+    },
+    "sheet_rear": {
+      "n": "Rear tube sheet",
+      "f": "Menahan ujung tube dan memisahkan dua media.",
+      "m": "Logam (estimasi)",
+      "e": "Rekonstruksi edukatif; bukan data OEM.",
+      "k": false
+    },
+    "head_front": {
+      "n": "Inlet water box",
+      "f": "Membagi fluida tube-side ke tube lurus.",
+      "m": "Baja bercat (estimasi)",
+      "e": "Rekonstruksi edukatif; bukan data OEM.",
+      "k": false
+    },
+    "head_rear": {
+      "n": "Outlet water box",
+      "f": "Mengumpulkan fluida tube-side.",
+      "m": "Baja bercat (estimasi)",
+      "e": "Rekonstruksi edukatif; bukan data OEM.",
+      "k": false
+    },
+    "baffle_01": {
+      "n": "Segmental baffle 1",
+      "f": "Mengarahkan shell-side melewati tube dan menyangga tube.",
+      "m": "Logam (estimasi)",
+      "e": "Rekonstruksi edukatif; bukan data OEM.",
+      "k": false
+    },
+    "baffle_02": {
+      "n": "Segmental baffle 2",
+      "f": "Mengarahkan shell-side melewati tube dan menyangga tube.",
+      "m": "Logam (estimasi)",
+      "e": "Rekonstruksi edukatif; bukan data OEM.",
+      "k": false
+    },
+    "baffle_03": {
+      "n": "Segmental baffle 3",
+      "f": "Mengarahkan shell-side melewati tube dan menyangga tube.",
+      "m": "Logam (estimasi)",
+      "e": "Rekonstruksi edukatif; bukan data OEM.",
+      "k": false
+    },
+    "tube_bundle": {
+      "n": "Tube bundle (37 tube ilustratif)",
+      "f": "Dua fluida dipisahkan dinding tube; panas berpindah melaluinya.",
+      "m": "Logam (estimasi)",
+      "e": "Susunan fixed tubesheet satu pass; bukan data OEM.",
+      "k": false
+    },
+    "fasteners": {
+      "n": "Baut flange, mur dan ring",
+      "f": "Mengikat head, tube sheet dan shell.",
+      "m": "Baja (estimasi)",
+      "e": "Jumlah visual, belum part number OEM.",
+      "k": false
+    }
+  },
+  "urai": {
+    "shell": [
+      0,
+      0.42,
+      0
+    ],
+    "saddles": [
+      0,
+      -0.12,
+      0
+    ],
+    "sheet_front": [
+      -0.28,
+      0,
+      0
+    ],
+    "sheet_rear": [
+      0.28,
+      0,
+      0
+    ],
+    "head_front": [
+      -0.54,
+      0,
+      0
+    ],
+    "head_rear": [
+      0.54,
+      0,
+      0
+    ],
+    "baffle_01": [
+      -0.2,
+      0.12,
+      0
+    ],
+    "baffle_02": [
+      0,
+      0.12,
+      0
+    ],
+    "baffle_03": [
+      0.2,
+      0.12,
+      0
+    ],
+    "tube_bundle": [
+      0,
+      0,
+      -0.38
+    ],
+    "fasteners": [
+      0,
+      0.15,
+      0
+    ]
+  },
+  "sembunyiRakitan": [],
+  "views": {
+    "rakitan": {
+      "t": [
+        0,
+        0.36,
+        0
+      ],
+      "p": [
+        -2.8,
+        1.7,
+        -3.4
+      ]
+    },
+    "urai": {
+      "t": [
+        0,
+        0.36,
+        0
+      ],
+      "p": [
+        -2.8,
+        1.7,
+        -3.4
+      ]
+    },
+    "potongan": {
+      "t": [
+        0,
+        0.36,
+        0
+      ],
+      "p": [
+        -2.8,
+        1.7,
+        -3.4
+      ]
+    }
+  },
+  "sudutQA": {
+    "depan": {
+      "p": [
+        -3,
+        0.65,
+        0
+      ],
+      "t": [
+        0,
+        0.36,
+        0
+      ]
+    },
+    "belakang": {
+      "p": [
+        3,
+        0.65,
+        0
+      ],
+      "t": [
+        0,
+        0.36,
+        0
+      ]
+    },
+    "kiri": {
+      "p": [
+        0,
+        0.65,
+        -3
+      ],
+      "t": [
+        0,
+        0.36,
+        0
+      ]
+    },
+    "kanan": {
+      "p": [
+        0,
+        0.65,
+        3
+      ],
+      "t": [
+        0,
+        0.36,
+        0
+      ]
+    },
+    "atas": {
+      "p": [
+        0,
+        3,
+        0.01
+      ],
+      "t": [
+        0,
+        0.36,
+        0
+      ]
+    },
+    "tigaperempat": {
+      "t": [
+        0,
+        0.36,
+        0
+      ],
+      "p": [
+        -2.8,
+        1.7,
+        -3.4
+      ]
+    }
+  },
+  "labels": [],
+  "catatanMode": {
+    "rakitan": "Rakitan terpasang (estimasi).",
+    "urai": "Ilustrasi urai rakitan, bukan prosedur overhaul.",
+    "potongan": "Muka potong dan komponen dalam.",
+    "animasi": "Heat exchanger statis; dua rute fluida belum terverifikasi."
+  }
+};
+def.build=function(c){
+const {THREE,G,grp,mat,mesh,addInst,polarPlaces}=c;
+    const tubeGroup=grp('tube_bundle'),metal=mat('baja_tahan_karat'),steel=mat('baja_seng'),g=grp('fasteners');
+    const tube=G.ring(0.0125,0.016,-0.9470000000000001,0.9470000000000001,24,.0004);
+    for(let q=-3;q<=3;q++)for(let r=-3;r<=3;r++)if(Math.abs(q+r)<=3){
+      const y=0.34+0.048*(q+r/2),z=0.048*Math.sqrt(3)*r/2;
+      const o=mesh(tube,metal,tubeGroup,'tube_bundle');o.position.set(0,y,z);
+      // The negative-Z tubes are removed in the section view, not clipped into a fictitious solid.
+      if(z<-.0001)c.hideInCut.push(o);
+    }
+    for(const s of [-1,1]){
+      const x=s*(0.92+.055);
+      addInst(g,G.boltGeom(.022,.010,.007,.086),steel,polarPlaces(12,.226,Math.PI/12,'x',[x,0.34,0],[s,0,0]));
+    }
+    return {};
+};
+TempaLab.daftar(def);
+})();

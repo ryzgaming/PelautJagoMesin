@@ -136,6 +136,26 @@ def capture_flow_pixels(page, frame, name, index, info):
     print("TEMPA_FLOW_PIXELS", name, json.dumps(result), flush=True)
 
 
+def capture_automatic_transition(page, frame, name, errors):
+    # Both authored tours start with a six-second step. Seek through the UI,
+    # then let the real clock cross the boundary; do not set engine state.
+    frame.locator("#tour-progress").evaluate("(e)=>{e.value='5.5';e.dispatchEvent(new Event('input',{bubbles:true}));}")
+    wait_eval(frame, "()=>{const p=window.__omTempaTourProbe();return p?.index===0&&p.rendered?.index===0&&p.rendered.elapsed===5.5&&!p.rendered.playing&&p.rendered.triangles>1000}", timeout=120000, errors=errors)
+    before = frame.evaluate("()=>window.__omTempaTourProbe()")
+    frame.locator("#tour-play").click(timeout=60000)
+    wait_eval(frame, "()=>{const p=window.__omTempaTourProbe();return p?.index===1&&p.rendered?.index===1&&p.rendered.elapsed>=6&&p.rendered.playing&&p.rendered.triangles>1000}", timeout=120000, errors=errors)
+    playing = frame.evaluate("()=>window.__omTempaTourProbe()")
+    frame.locator("#tour-play").click(timeout=60000)
+    wait_eval(frame, "()=>{const p=window.__omTempaTourProbe();return p?.index===1&&p.rendered?.index===1&&p.rendered.elapsed>=6&&!p.rendered.playing&&p.rendered.triangles>1000}", timeout=120000, errors=errors)
+    paused = frame.evaluate("()=>window.__omTempaTourProbe()")
+    assert paused["step"] != before["step"] and paused["view"] == "detail", paused
+    assert len(paused["candidates"]) == 16, paused
+    page.locator("#model").screenshot(path=str(OUT/f"{name}-automatic-1-to-2.png"), timeout=120000, animations="disabled")
+    (OUT/f"{name}-automatic-1-to-2.json").write_text(json.dumps({"before":before,"playing":playing,"paused":paused}, indent=2))
+    # The caller still exits this same tour and verifies its original saved
+    # live clock. No second launch or replacement snapshot hides restore bugs.
+
+
 def run(browser, width, height, pack, fallback=False, shell=False):
     name = ("shell-tube-" if shell else "") + f"{width}x{height}" + ("-fallback" if fallback else "")
     # A multi-MB HTML document cannot be written synchronously to a nonblocking
@@ -150,7 +170,8 @@ def run(browser, width, height, pack, fallback=False, shell=False):
     assert html.rstrip().endswith("</script></body></html>"), f"Truncated composed viewer HTML ({len(html)} chars, {name})"
     assert html.count("root.__omTempaReconstructionProbe=()=>") == 1, f"Missing/duplicate reconstruction adapter ({name})"
     assert html.count('id="om-tempa-model"') == 1, f"Missing/duplicate geometry payload ({name})"
-    ctx = browser.new_context(viewport={"width": width, "height": height}, device_scale_factor=1, is_mobile=width<500, has_touch=width<500)
+    mobile = min(width, height) < 500
+    ctx = browser.new_context(viewport={"width": width, "height": height}, device_scale_factor=1, is_mobile=mobile, has_touch=mobile)
     page = ctx.new_page()
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
@@ -232,7 +253,7 @@ def run(browser, width, height, pack, fallback=False, shell=False):
             tour_evidence=[]
             for index,sec in enumerate([0,6,13,20,27,35,42]):
                 f.locator("#tour-progress").evaluate("(e,v)=>{e.value=String(v);e.dispatchEvent(new Event('input',{bubbles:true}));}",sec)
-                wait_eval(f,"(i)=>window.__omTempaTourProbe()?.index===i",arg=index,timeout=120000,errors=errors)
+                wait_eval(f,"([i,sec])=>{const p=window.__omTempaTourProbe();return p?.index===i&&p.rendered?.index===i&&p.rendered.elapsed===sec&&!p.rendered.playing&&p.rendered.triangles>1000}",arg=[index,sec],timeout=120000,errors=errors)
                 page.locator("#model").screenshot(path=str(OUT/f"{name}-tour-{index+1}.png"),timeout=120000,animations="disabled")
                 shot=f.evaluate("()=>window.__omTempaTourProbe()")
                 assert len(shot["candidates"])==16,shot
@@ -240,6 +261,7 @@ def run(browser, width, height, pack, fallback=False, shell=False):
                     x,y,w,h=shot["label"]["rect"];sw,sh=shot["label"]["stage"]
                     assert x>=0 and y>=0 and x+w<=sw and y+h<=sh,shot
                 tour_evidence.append(shot)
+            capture_automatic_transition(page, f, name, errors)
             f.locator("#tour-close").click(timeout=60000)
             restored=f.evaluate("()=>window.__omTempaReconstructionProbe()")
             assert restored["mode"]==saved["mode"] and restored["paused"]==saved["paused"]
@@ -348,6 +370,7 @@ def run(browser, width, height, pack, fallback=False, shell=False):
                     (OUT/f"{name}-tour-{i+1}.json").write_text(json.dumps(info,indent=2))
                     if i in (2,5):
                         capture_flow_pixels(page, f, name, i, info)
+                capture_automatic_transition(page, f, name, errors)
                 f.locator("#tour-close").click(timeout=60000)
                 assert f.evaluate("()=>window.__omTempaTourProbe()===null")
                 restored=f.evaluate("()=>window.__omTempaReconstructionProbe()")
@@ -388,8 +411,10 @@ with sync_playwright() as pw:
     try:
         run(browser, 1180, 720, "full")
         run(browser, 390, 844, "lite")
+        run(browser, 844, 390, "lite")
         run(browser, 800, 600, "lite", True)
         run(browser, 1180, 720, "full", shell=True)
         run(browser, 390, 844, "lite", shell=True)
+        run(browser, 844, 390, "lite", shell=True)
     finally:
         browser.close()

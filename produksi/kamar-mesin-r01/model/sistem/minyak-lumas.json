@@ -13,14 +13,14 @@
       "id": "lo-01",
       "dari": "tangki-sump-lo.isap_pompa",
       "ke": "hdr-lo-isap.sump",
-      "dn": 100,
+      "dn": 150,
       "label": "Isap dari tangki sump"
     },
     {
       "id": "lo-02",
       "dari": "hdr-lo-isap.lo1",
       "ke": "pompa-lo-1.isap",
-      "dn": 80,
+      "dn": 100,
       "label": "Suction pompa LO No.1",
       "katup": [
         {
@@ -34,7 +34,7 @@
       "id": "lo-03",
       "dari": "hdr-lo-isap.lo2",
       "ke": "pompa-lo-2.isap",
-      "dn": 80,
+      "dn": 100,
       "label": "Suction pompa LO No.2",
       "katup": [
         {
@@ -48,7 +48,7 @@
       "id": "lo-04",
       "dari": "pompa-lo-1.tekan",
       "ke": "hdr-lo-tekan.lo1",
-      "dn": 65,
+      "dn": 80,
       "label": "Discharge pompa LO No.1",
       "katup": [
         {
@@ -62,7 +62,7 @@
       "id": "lo-05",
       "dari": "pompa-lo-2.tekan",
       "ke": "hdr-lo-tekan.lo2",
-      "dn": 65,
+      "dn": 80,
       "label": "Discharge pompa LO No.2",
       "katup": [
         {
@@ -76,35 +76,35 @@
       "id": "lo-06",
       "dari": "hdr-lo-tekan.filter",
       "ke": "filter-lo.masuk",
-      "dn": 80,
+      "dn": 100,
       "label": "Ke filter duplex"
     },
     {
       "id": "lo-07",
       "dari": "filter-lo.keluar",
       "ke": "cooler-lo.shell_masuk",
-      "dn": 80,
+      "dn": 100,
       "label": "Ke LO cooler"
     },
     {
       "id": "lo-08",
       "dari": "cooler-lo.shell_keluar",
       "ke": "mesin-induk.lo_masuk",
-      "dn": 80,
+      "dn": 100,
       "label": "Masuk galeri utama mesin induk"
     },
     {
       "id": "lo-09",
       "dari": "tangki-sump-lo.isap_purifier",
       "ke": "purifier-lo.masuk",
-      "dn": 25,
+      "dn": 32,
       "label": "Umpan purifier"
     },
     {
       "id": "lo-10",
       "dari": "purifier-lo.keluar",
       "ke": "tangki-sump-lo.balik_purifier",
-      "dn": 25,
+      "dn": 32,
       "label": "Oli bersih kembali ke sump"
     }
   ],

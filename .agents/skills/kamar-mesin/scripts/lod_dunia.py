@@ -49,7 +49,7 @@ def main():
         target = max(160, int(round(len(f) * rasio)))
         s = pyfqmr.Simplify()
         s.setMesh(v.astype(np.float64), f.astype(np.int32))
-        s.simplify_mesh(target_count=target, aggressiveness=7, preserve_border=False, max_iterations=200, verbose=False)
+        s.simplify_mesh(target_count=target, aggressiveness=7, preserve_border=True, max_iterations=200, verbose=False)
         v2, f2, _ = s.getMesh()
         _, idx = cKDTree(v).query(v2)
         n2 = n[idx]

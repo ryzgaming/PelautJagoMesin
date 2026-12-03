@@ -150,7 +150,7 @@
     d.on('mode', (m) => {
       const pov = m.mode === 'pov';
       joy.classList.toggle('buka', pov); lvl.classList.toggle('buka', pov);
-      lvl.textContent = m.level && m.level !== 'lantai' ? 'Turun ke lantai' : 'Naik flat';
+      lvl.textContent = 'Pakai tangga';
       if (pov && !tipT) { tip.textContent = mobile ? 'Geser layar untuk menoleh · joystick untuk berjalan' : 'Seret untuk menoleh · WASD untuk berjalan · Shift lari'; tip.classList.add('buka'); tipT = setTimeout(() => tip.classList.remove('buka'), 6000); }
     });
     { const st0 = d.status(); if (st0.mode === 'pov') { joy.classList.add('buka'); lvl.classList.add('buka'); tip.textContent = mobile ? 'Geser layar untuk menoleh · joystick untuk berjalan' : 'Seret untuk menoleh · WASD untuk berjalan · Shift lari'; tip.classList.add('buka'); tipT = setTimeout(() => tip.classList.remove('buka'), 6000); } }

@@ -53,8 +53,8 @@ def rekam(url, keluar, viewport, label, hasil):
             b.close(); return
         out = []
         out.append(adegan(page, keluar, f'{label}-pov-awal', None, 1.6))
-        out.append(adegan(page, keluar, f'{label}-pov-jalan', "window.__kamar.d.gerak(0,-1); setTimeout(()=>window.__kamar.d.gerak(0,0), 2500)", 3.2))
-        out.append(adegan(page, keluar, f'{label}-pov-flat', "window.__kamar.d.mode('pov'); window.__kamar.d.pindahLevel()", 2.2))
+        out.append(adegan(page, keluar, f'{label}-pov-jalan', "window.__kamar.d.mode('pov',{lihat:{x:20.4,y:12.2,z:5.0}}); window.__kamar.d.gerak(0,-1); setTimeout(()=>window.__kamar.d.gerak(0,0), 3000)", 3.6))
+        out.append(adegan(page, keluar, f'{label}-pov-tangga', "window.__kamar.d.mode('pov'); window.__kamar.d.pindahLevel()", 10.0))
         out.append(adegan(page, keluar, f'{label}-pov-tur-air-laut-4', "window.__kamar.d.mode('pov'); window.__kamar.d.tur.mulai('air-laut'); window.__kamar.d.tur.ke(3)", 3.0))
         out.append(adegan(page, keluar, f'{label}-pov-tur-air-tawar-2', "window.__kamar.d.tur.mulai('air-tawar-jacket'); window.__kamar.d.tur.ke(1)", 3.0))
         page.evaluate("window.__kamar.d.tur.tutup(); window.__kamar.d.setSistem(null)")

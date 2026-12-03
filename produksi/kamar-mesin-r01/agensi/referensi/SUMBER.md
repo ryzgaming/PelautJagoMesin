@@ -2,7 +2,9 @@
 
 | Data | Status | Sumber |
 |---|---|---|
-| Lambung, gading, lantai, flat, slot, kolektor | ESTIMASI | Tata letak representatif kapal kargo umum; bukan kapal tertentu |
+| Lambung, gading, geladak, slot, kolektor | ESTIMASI | Tata letak representatif kapal niaga bermesin dua-tak (±28 × 22 × 15 m, tiga tingkat); bukan kapal tertentu |
+| Suasana visual (warna lantai hijau bergaris kuning, railing/tangga kuning, dinding putih berpipa, geladak tutup silinder dengan anak tangga belang, uptake gas buang berbalut perak, crane) | ACUAN FOTO | 5 foto dan 4 video kamar mesin dari pemilik, 3 Des 2026 (salah satunya MT Emmanuel di Teluk Balikpapan). Dipakai untuk suasana, bukan ukuran |
+| Mesin induk dua-tak | BENTUK_PERWAKILAN | Bentuk umum mesin crosshead 6 silinder; bukan tipe pabrikan tertentu |
 | Topologi sistem (urutan peralatan) | REPRESENTATIF | Susunan buku ajar sistem konvensional; perlu dicocokkan dengan diagram pipa kapal dan manual |
 | Ukuran pipa (DN) | ESTIMASI | Dipilih agar proporsional; bukan hasil perhitungan aliran |
 | Rute 3D | ESTIMASI | Router `kamar-mesin/rute.js` dari data di atas |

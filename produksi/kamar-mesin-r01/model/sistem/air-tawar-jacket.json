@@ -13,42 +13,42 @@
       "id": "fw-01",
       "dari": "mesin-induk.jw_keluar",
       "ke": "katup-termostatik.masuk",
-      "dn": 100,
+      "dn": 150,
       "label": "Keluar jacket mesin induk"
     },
     {
       "id": "fw-02",
       "dari": "katup-termostatik.ke_cooler",
       "ke": "cooler-jw.shell_masuk",
-      "dn": 100,
+      "dn": 150,
       "label": "Lewat JW cooler"
     },
     {
       "id": "fw-03",
       "dari": "cooler-jw.shell_keluar",
       "ke": "hdr-fw-isap.cooler",
-      "dn": 100,
+      "dn": 150,
       "label": "Keluar JW cooler"
     },
     {
       "id": "fw-04",
       "dari": "katup-termostatik.bypass",
       "ke": "hdr-fw-isap.bypass",
-      "dn": 80,
+      "dn": 100,
       "label": "Bypass cooler"
     },
     {
       "id": "fw-05",
       "dari": "tangki-ekspansi.keluar",
       "ke": "hdr-fw-isap.ekspansi",
-      "dn": 40,
+      "dn": 50,
       "label": "Pipa statis tangki ekspansi"
     },
     {
       "id": "fw-06",
       "dari": "hdr-fw-isap.jw1",
       "ke": "pompa-air-tawar-1.isap",
-      "dn": 100,
+      "dn": 150,
       "label": "Suction pompa air tawar No.1",
       "katup": [
         {
@@ -62,7 +62,7 @@
       "id": "fw-07",
       "dari": "hdr-fw-isap.jw2",
       "ke": "pompa-air-tawar-2.isap",
-      "dn": 100,
+      "dn": 150,
       "label": "Suction pompa air tawar No.2",
       "katup": [
         {
@@ -76,7 +76,7 @@
       "id": "fw-08",
       "dari": "pompa-air-tawar-1.tekan",
       "ke": "hdr-fw-tekan.jw1",
-      "dn": 80,
+      "dn": 100,
       "label": "Discharge pompa air tawar No.1",
       "katup": [
         {
@@ -90,7 +90,7 @@
       "id": "fw-09",
       "dari": "pompa-air-tawar-2.tekan",
       "ke": "hdr-fw-tekan.jw2",
-      "dn": 80,
+      "dn": 100,
       "label": "Discharge pompa air tawar No.2",
       "katup": [
         {
@@ -104,7 +104,7 @@
       "id": "fw-10",
       "dari": "hdr-fw-tekan.mesin",
       "ke": "mesin-induk.jw_masuk",
-      "dn": 100,
+      "dn": 150,
       "label": "Masuk jacket mesin induk"
     }
   ],

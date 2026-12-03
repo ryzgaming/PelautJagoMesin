@@ -17,6 +17,7 @@
     "ga": "model/ga.json",
     "konfigurasi": "model/konfigurasi/standar.json",
     "kartu": [
+      "model/kartu/mesin-induk-2tak-estimasi.json",
       "model/kartu/mesin-induk-4tak-estimasi.json",
       "model/kartu/yanmar-6aym-wet.json",
       "model/kartu/man-l23-30h.json",
@@ -33,7 +34,8 @@
       "model/kartu/botol-angin.json"
     ],
     "aset": [
-      "model/aset/shinko_gj_80_25-dunia.json"
+      "model/aset/shinko_gj_80_25-dunia.json",
+      "model/aset/shinko_gj_80_25-lite.json"
     ]
   },
   "preset_tempa": ".agents/skills/tempa/references/preset-material.json"

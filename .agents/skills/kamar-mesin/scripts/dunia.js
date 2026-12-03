@@ -39,14 +39,14 @@
     const camera = new THREE.PerspectiveCamera(mobile ? 52 : 40, 1, 0.05, 160);
     const controls = new THREE.OrbitControls(camera, o.kanvas);
     controls.enableDamping = true; controls.dampingFactor = 0.08; controls.screenSpacePanning = true;
-    controls.minDistance = 1.0; controls.maxDistance = 75; controls.maxPolarAngle = Math.PI * 0.495;
-    const pusat = new THREE.Vector3(L / 2, 2.2, 0);
+    controls.minDistance = 1.0; controls.maxDistance = 120; controls.maxPolarAngle = Math.PI * 0.495;
+    const pusat = new THREE.Vector3(L / 2, 4.5, 0);
     scene.add(new THREE.HemisphereLight(C('#e3ebee'), C('#3b4144'), 1.35));
-    const key = new THREE.DirectionalLight(C('#fff6e8'), 2.3); key.position.set(L / 2 + 3.5, 15, 4.5);
+    const key = new THREE.DirectionalLight(C('#fff6e8'), 2.3); key.position.set(L / 2 + 4, 26, 6);
     key.target.position.set(L / 2, 0, 0); scene.add(key); scene.add(key.target);
     renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     key.castShadow = true; key.shadow.mapSize.set(mobile ? 1024 : 2048, mobile ? 1024 : 2048);
-    Object.assign(key.shadow.camera, {left: -11, right: 11, top: 11, bottom: -11, near: 2, far: 40});
+    Object.assign(key.shadow.camera, {left: -18, right: 18, top: 18, bottom: -18, near: 2, far: 60});
     key.shadow.bias = -0.0005; key.shadow.normalBias = 0.025; key.shadow.camera.updateProjectionMatrix();
     const fill = new THREE.DirectionalLight(C('#cfe2ff'), 0.7); fill.position.set(-6, 8, -10); scene.add(fill);
 
@@ -168,14 +168,14 @@
 
     // ------------------------------------------------------------------ ruang (lambung, lantai, flat, tangga)
     const ruang = new THREE.Group(); ruang.name = 'ruang'; scene.add(ruang);
-    const matLambung = matT('cat_mesin', {warna: '#cdd0ca', rough: 0.62, cc: 0.08, grime: 0.55, bump: 0.25, mottle: 0.05}, [0, 0], THREE.BackSide);
-    const matRangka = matT('cat_mesin', {warna: '#c3c7c0', rough: 0.6, cc: 0.05, grime: 0.6, bump: 0.25}, [0, 0]);
+    const matLambung = matT('cat_mesin', {warna: '#e6e6df', rough: 0.62, cc: 0.08, grime: 0.55, bump: 0.25, mottle: 0.05}, [0, 0], THREE.BackSide);
+    const matRangka = matT('cat_mesin', {warna: '#d9dad3', rough: 0.6, cc: 0.05, grime: 0.6, bump: 0.25}, [0, 0]);
     const matTankTop = matT('cat_bed', {warna: '#5e6563', rough: 0.5, grime: 0.85, mottle: 0.08}, [0, 0], THREE.DoubleSide);
-    const matLantai = matT('baja_gelap', {warna: '#9aa0a3', rough: 0.48, metal: 0.35, grime: 0.4, bump: 0.3}, [0, 0], THREE.DoubleSide);
+    const matLantai = matT('cat_mesin', {warna: '#4aa36a', rough: 0.55, metal: 0.15, cc: 0.12, grime: 0.45, bump: 0.3}, [0, 0], THREE.DoubleSide);
     const matGrating = matT('baja_seng', {grime: 0.35}, [0, 0], THREE.DoubleSide);
     const matRel = matT('cat_pelindung', null, [0, 0]);
     const matLampu = new THREE.MeshBasicMaterial({color: C('#f4fbff')});
-    const lantaiMats = [matTankTop, matLantai, matGrating];
+    const lantaiMats = [matTankTop, matLantai, matGrating, matRangka];
     let texGrating = null;
     function matGratingUntuk(w, d) {
       if (!texGrating && root.document) {
@@ -256,7 +256,7 @@
           pita([x, A[1], A[0] * 0.999], [x, A[1], ia[0]], [x, B[1], ib[0]], [x, B[1], B[0] * 0.999], !kanan);
         }
       }
-      for (const y of [2.6, 3.8, 5.6, 6.6]) for (const sg of [-1, 1]) {
+      for (const y of [3.6, 5.0, 8.0, 9.4, 12.0, 13.6]) for (const sg of [-1, 1]) {
         const z = sg * (ga.lambung.setengah_lebar_atas_m - 0.12);
         pita([0, y - 0.05, z], [L, y - 0.05, z], [L, y + 0.05, z], [0, y + 0.05, z], sg > 0);
       }
@@ -270,55 +270,90 @@
       fg0.setAttribute('position', new THREE.Float32BufferAttribute(fpos, 3)); fg0.setIndex(fidx); fg0.computeVertexNormals();
       auxTetap(fg0, 1, [0, 0]); fg0.userData.bakeAO = true;
       const rangka = new THREE.Mesh(fg0, matRangka); rangka.name = 'gading'; rangka.receiveShadow = true; ruang.add(rangka);
-      // tank top dan floor plate (grid, dengan sumur mesin induk)
-      const tt = new THREE.Mesh(gridDatar(0.02, L - 0.02, -ga.lambung.setengah_lebar_bawah_m + 0.02, ga.lambung.setengah_lebar_bawah_m - 0.02, 0, 0.35), matTankTop);
+      // tank top, floor plate dan geladak (grid hijau dicat, dengan bukaan); garis keselamatan kuning; railing kuning
+      const tt = new THREE.Mesh(gridDatar(0.02, L - 0.02, -ga.lambung.setengah_lebar_bawah_m + 0.02, ga.lambung.setengah_lebar_bawah_m - 0.02, 0, 0.45), matTankTop);
       tt.name = 'tank-top'; tt.receiveShadow = true; ruang.add(tt);
-      const yF = ga.lantai.elevasi_m, hbF = R.setengahLebar(ga, yF) - 0.03;
-      const lubang = ga.lantai.lubang || [];
-      const lantai = new THREE.Mesh(gridDatar(0.05, L - 0.05, -hbF, hbF, yF, 0.3, (x, z) => !lubang.some((h) => x > h.x[0] && x < h.x[1] && z > h.z[0] && z < h.z[1])), matLantai);
-      lantai.name = 'floor-plate'; lantai.receiveShadow = true; ruang.add(lantai);
-      // flat (grating) + rel tepi dalam
-      const krel = Kit();
-      for (const pf of ga.platform) {
-        const w = pf.x[1] - pf.x[0], d = pf.z[1] - pf.z[0];
-        const mg = matGratingUntuk(w, d);
-        const geo = auxTetap(new THREE.BoxGeometry(w, 0.04, d), 0.85, [0, 0]);
-        const m = new THREE.Mesh(geo, mg); m.userData.grating = true; m.position.set((pf.x[0] + pf.x[1]) / 2, pf.elevasi_m - 0.02, (pf.z[0] + pf.z[1]) / 2); m.name = 'flat:' + pf.id; m.receiveShadow = true; ruang.add(m);
-        const inner = Math.abs(pf.z[0]) < Math.abs(pf.z[1]) ? pf.z[0] : pf.z[1];
-        const rail = (a2, b2) => { krel.cyl(matRel, a2, b2, 0.022, 8); };
-        if (pf.id !== 'flat-depan') {
-          for (const yy of [0.55, 1.05]) rail([pf.x[0] + 0.1, pf.elevasi_m + yy, inner], [Math.min(pf.x[1], 13.4) - 0.1, pf.elevasi_m + yy, inner]);
-          for (let x = pf.x[0] + 0.1; x < Math.min(pf.x[1], 13.4); x += 1.4) rail([x, pf.elevasi_m, inner], [x, pf.elevasi_m + 1.05, inner]);
-          krel.box(matRangka, [pf.x[0], pf.elevasi_m - 0.24, inner - 0.05], [pf.x[1], pf.elevasi_m - 0.04, inner + 0.05], 0.005);
-        } else {
-          for (const yy of [0.55, 1.05]) rail([pf.x[0], pf.elevasi_m + yy, -3.6], [pf.x[0], pf.elevasi_m + yy, 3.6]);
-          for (let z = -3.5; z < 3.6; z += 1.4) rail([pf.x[0], pf.elevasi_m, z], [pf.x[0], pf.elevasi_m + 1.05, z]);
-          krel.box(matRangka, [pf.x[0] - 0.05, pf.elevasi_m - 0.24, -3.6], [pf.x[0] + 0.05, pf.elevasi_m - 0.04, 3.6], 0.005);
+      const lantaiDef = [{id: 'lantai', elevasi_m: ga.lantai.elevasi_m, x: [0.05, L - 0.05], z: [-20, 20], lubang: ga.lantai.lubang || []}].concat(ga.platform);
+      const krel = Kit(), kgaris = Kit();
+      const garisKuning = matT('cat_pelindung', {grime: 0.25, rough: 0.5}, [0, 0]);
+      for (const pf of lantaiDef) {
+        const y = pf.elevasi_m, hb = R.setengahLebar(ga, y) - 0.05, lub = pf.lubang || [];
+        const dalamLub = (x, z, m) => lub.some((h) => x > h.x[0] - m && x < h.x[1] + m && z > h.z[0] - m && z < h.z[1] + m);
+        const geo = gridDatar(pf.x[0], pf.x[1], Math.max(pf.z[0], -hb), Math.min(pf.z[1], hb), y, 0.4, (x, z) => !dalamLub(x, z, 0));
+        const m = new THREE.Mesh(geo, matLantai); m.name = pf.id === 'lantai' ? 'floor-plate' : 'geladak:' + pf.id; m.receiveShadow = true; m.castShadow = pf.id !== 'lantai'; ruang.add(m);
+        if (pf.id !== 'lantai') {
+          const bawah = geo.clone(); bawah.translate(0, -0.03, 0); auxTetap(bawah, 0.7, [0, 0]);
+          const mb = new THREE.Mesh(bawah, matRangka); mb.name = 'geladak-bawah:' + pf.id; ruang.add(mb);
         }
+        for (const h of lub) {
+          const x0 = h.x[0], x1 = h.x[1], z0 = Math.max(h.z[0], -hb), z1 = Math.min(h.z[1], hb);
+          // garis kuning 0,1 m di tepi bukaan
+          for (const [a, b] of [[[x0 - 0.35, z0 - 0.35], [x1 + 0.35, z0 - 0.25]], [[x0 - 0.35, z1 + 0.25], [x1 + 0.35, z1 + 0.35]], [[x0 - 0.35, z0 - 0.35], [x0 - 0.25, z1 + 0.35]], [[x1 + 0.25, z0 - 0.35], [x1 + 0.35, z1 + 0.35]]])
+            kgaris.box(garisKuning, [a[0], y + 0.004, a[1]], [b[0], y + 0.012, b[1]], 0.001);
+          // railing di sekeliling bukaan (tiang tiap ±1,4 m, dua batang)
+          const sisi = [[[x0, z0], [x1, z0]], [[x1, z0], [x1, z1]], [[x1, z1], [x0, z1]], [[x0, z1], [x0, z0]]];
+          for (const [a, b] of sisi) {
+            const lenS = Math.hypot(b[0] - a[0], b[1] - a[1]); if (lenS < 0.5) continue;
+            for (const yy of [0.55, 1.05]) krel.cyl(matRel, [a[0], y + yy, a[1]], [b[0], y + yy, b[1]], 0.024, 8);
+            const n = Math.max(1, Math.round(lenS / 1.4));
+            for (let i = 0; i <= n; i++) { const t = i / n; krel.cyl(matRel, [a[0] + (b[0] - a[0]) * t, y, a[1] + (b[1] - a[1]) * t], [a[0] + (b[0] - a[0]) * t, y + 1.08, a[1] + (b[1] - a[1]) * t], 0.026, 8); }
+            krel.box(matRel, [Math.min(a[0], b[0]) - 0.01, y, Math.min(a[1], b[1]) - 0.01], [Math.max(a[0], b[0]) + 0.01, y + 0.1, Math.max(a[1], b[1]) + 0.01], 0.004);
+          }
+        }
+        // garis jalur kuning sejajar dinding (inset 0,9 m)
+        if (pf.id === 'lantai') for (const s of [-1, 1]) kgaris.box(garisKuning, [1.0, y + 0.004, s * (hb - 0.95) - 0.05], [L - 1.0, y + 0.012, s * (hb - 0.95) + 0.05], 0.001);
       }
+      // tangga kapal: stringer, anak tangga grating, pegangan tangan kuning
       for (const t of ga.tangga || []) {
-        const a2 = V(t.bawah), b2 = V(t.atas), w = t.lebar_m / 2;
-        for (const s2 of [-w, w]) krel.cyl(matRel, [a2.x, a2.y, a2.z + s2], [b2.x, b2.y, b2.z + s2], 0.03, 8);
-        const n2 = Math.round(a2.distanceTo(b2) / 0.25);
-        for (let i = 1; i < n2; i++) { const q = a2.clone().lerp(b2, i / n2); krel.box(matLantai, [q.x - 0.09, q.y - 0.015, q.z - w], [q.x + 0.09, q.y + 0.015, q.z + w], 0.006); }
+        const a2 = V(t.bawah), b2 = V(t.atas), w = t.lebar_m / 2, d = b2.clone().sub(a2), lenT = d.length();
+        for (const s2 of [-w, w]) {
+          krel.cyl(matRel, [a2.x, a2.y + 0.05, a2.z + s2], [b2.x, b2.y + 0.05, b2.z + s2], 0.05, 6);
+          krel.cyl(matRel, [a2.x, a2.y + 0.95, a2.z + s2 * 1.05], [b2.x, b2.y + 0.95, b2.z + s2 * 1.05], 0.022, 8);
+          for (const t2 of [0.1, 0.5, 0.9]) { const q = a2.clone().addScaledVector(d, t2); krel.cyl(matRel, [q.x, q.y + 0.05, q.z + s2], [q.x, q.y + 0.95, q.z + s2 * 1.05], 0.02, 6); }
+        }
+        const n2 = Math.round(lenT / 0.26);
+        for (let i = 1; i < n2; i++) { const q = a2.clone().lerp(b2, i / n2); krel.box(matLantai, [q.x - 0.12, q.y - 0.02, q.z - w], [q.x + 0.12, q.y + 0.02, q.z + w], 0.006); }
       }
-      krel.hasil(ruang);
-      // lampu neon: bidang menghadap ke bawah, rumah lampu di atasnya
+      krel.hasil(ruang); kgaris.hasil(ruang);
+      // lampu neon di bawah deckhead dan di bawah tiap geladak
       const lpos = [], lidx = [];
       const lampu = (x0, x1, y, z0, z1) => { const b0 = lpos.length / 3; lpos.push(x0, y, z0, x1, y, z0, x1, y, z1, x0, y, z1); lidx.push(b0, b0 + 1, b0 + 2, b0, b0 + 2, b0 + 3); };
-      for (let x = 1.5; x < L - 1; x += 3.0) for (const z of [-2.4, 2.4]) lampu(x - 0.6, x + 0.6, TOP - 0.3, z - 0.06, z + 0.06);
-      for (let x = 1.5; x < L - 1; x += 3.5) for (const z of [-5.2, 5.2]) lampu(x - 0.5, x + 0.5, 4.32, z - 0.05, z + 0.05);
+      for (let x = 2; x < L - 1.5; x += 3.2) for (const z of [-6.5, -3.2, 3.2, 6.5]) lampu(x - 0.6, x + 0.6, TOP - 0.3, z - 0.06, z + 0.06);
+      for (const pf of ga.platform) for (let x = 1.6; x < L - 1.5; x += 3.6) for (const z of [-8.0, -6.0, 6.0, 8.0]) if (x > pf.x[0] && x < pf.x[1]) lampu(x - 0.55, x + 0.55, pf.elevasi_m - 0.12, z - 0.05, z + 0.05);
       const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(lpos, 3)); lg.setIndex(lidx);
       const lm = new THREE.Mesh(lg, matLampu); lm.name = 'lampu'; ruang.add(lm);
+      // dekorasi dinding (hanya terlihat bersama dinding di mode POV): pipa dan kabel sistem lain yang belum dimodelkan
+      const kd = Kit(), pipaPutih = matT('cat_pipa', {warna: '#dcdcd4', grime: 0.5}, [0, 0]), pipaAbu = matT('cat_pipa', {warna: '#8e979b', grime: 0.55}, [0, 0]), kabel = matT('cat_bed', {warna: '#3e4447'}, [0, 0]);
+      for (const sg of [-1, 1]) for (const [y, r, m] of [[2.7, 0.07, pipaPutih], [3.0, 0.05, pipaAbu], [4.9, 0.09, pipaPutih], [8.2, 0.06, pipaAbu], [8.5, 0.08, pipaPutih], [12.4, 0.07, pipaPutih], [12.8, 0.05, pipaAbu]]) {
+        const z = sg * (R.setengahLebar(ga, y) - 0.35);
+        kd.cyl(m, [0.3, y, z], [L - 0.3, y, z], r, 10);
+        for (let x = 1.2; x < L; x += 2.4) kd.box(kabel, [x - 0.03, y - r - 0.02, z - sg * 0.02], [x + 0.03, y + r + 0.02, z + sg * 0.25], 0.004);
+      }
+      for (let x = 2.4; x < L - 1; x += 4.8) for (const sg of [-1, 1]) { const z = sg * (ga.lambung.setengah_lebar_atas_m - 0.5); kd.cyl(pipaAbu, [x, 3.0, z], [x, TOP - 0.4, z], 0.06, 10); }
+      for (const z of [-4.8, 4.8]) { kd.box(kabel, [0.4, TOP - 0.55, z - 0.3], [L - 0.4, TOP - 0.5, z + 0.3], 0.004); }
+      // panel listrik di geladak kedua, dinding belakang
+      const panel = matT('cat_mesin', {warna: '#c9ccc8', grime: 0.3, cc: 0.15}, [0, 0]), layarP = matStd('#2f6f8f', {rough: 0.2, metal: 0, emissive: '#0c2d3a'});
+      const y2 = (ga.platform[0] || {elevasi_m: 6.2}).elevasi_m;
+      for (let z = -6.6; z <= 6.7; z += 0.85) { if (Math.abs(z) < 4.6) continue; kd.box(panel, [0.25, y2, z - 0.4], [0.85, y2 + 2.1, z + 0.4], 0.02); kd.box(layarP, [0.86, y2 + 1.3, z - 0.18], [0.88, y2 + 1.6, z + 0.18], 0.002); }
+      const dinding = new THREE.Group(); dinding.name = 'dinding-dekor'; kd.hasil(dinding); ruang.add(dinding);
+      // crane kamar mesin (girder kuning di bawah deckhead, di atas mesin induk)
+      const kc = Kit(), kuningC = matT('cat_pelindung', {grime: 0.4}, [0, 0]);
+      for (const sg of [-1, 1]) kc.box(kuningC, [2.0, TOP - 0.9, sg * 3.2 - 0.18], [22.0, TOP - 0.55, sg * 3.2 + 0.18], 0.02);
+      kc.box(kuningC, [10.6, TOP - 1.35, -3.5], [11.3, TOP - 0.9, 3.5], 0.03);
+      kc.box(kuningC, [10.45, TOP - 1.85, -0.5], [11.45, TOP - 1.35, 0.5], 0.03);
+      kc.cyl(matT('baja_poros', null, [0, 1]), [10.95, TOP - 3.2, 0], [10.95, TOP - 1.85, 0], 0.02, 6);
+      kc.box(kuningC, [10.75, TOP - 3.7, -0.22], [11.15, TOP - 3.2, 0.22], 0.05);
+      kc.hasil(ruang);
     }
 
-    // Tampilan panggung (bawaan): tanpa dinding lambung, gading dan lampu deckhead — mesin berdiri di lantai
-    // dengan latar gelap dan kabut yang memudarkan tepi, seperti panggung Tempa. o.ruang = 'tertutup' memunculkan lambung.
-    if ((o.ruang || 'panggung') === 'panggung') {
-      for (const nm of ['lambung', 'gading', 'lampu']) { const m = ruang.getObjectByName(nm); if (m) ruang.remove(m); }
-      scene.fog = new THREE.Fog(scene.background.clone(), 34, 78);
-      const lantaiLuas = new THREE.Mesh(new THREE.CircleGeometry(60, 64), new THREE.MeshStandardMaterial({color: C('#1c2124'), roughness: 0.95, metalness: 0}));
-      lantaiLuas.rotation.x = -Math.PI / 2; lantaiLuas.position.set(L / 2, -1.25, 0); lantaiLuas.receiveShadow = true; lantaiLuas.name = 'lantai-panggung';
+    // Tampilan: tanpa dinding saat ikhtisar (panggung gelap berkabut), dinding putih berpipa muncul di mode POV.
+    const dindingObj = ['lambung', 'gading', 'lampu', 'dinding-dekor'].map((nm) => ruang.getObjectByName(nm)).filter(Boolean);
+    const setDinding = (on) => { for (const m of dindingObj) m.visible = on || o.ruang === 'tertutup'; };
+    setDinding(false);
+    scene.fog = new THREE.Fog(scene.background.clone(), 44, 110);
+    {
+      const lantaiLuas = new THREE.Mesh(new THREE.CircleGeometry(90, 64), new THREE.MeshStandardMaterial({color: C('#1c2124'), roughness: 0.95, metalness: 0}));
+      lantaiLuas.rotation.x = -Math.PI / 2; lantaiLuas.position.set(L / 2, -1.65, 0); lantaiLuas.receiveShadow = true; lantaiLuas.name = 'lantai-panggung';
       ruang.add(lantaiLuas);
     }
 
@@ -369,6 +404,60 @@
         k.cyl(m, [x1 - 0.55, 2.35, 0], [x1 - 0.1, 2.35, 0], 0.3, 20);
         k.cyl(INS(), [x1 - 0.32, 2.55, 0], [x1 - 0.32, y1, 0], 0.15, 14);
         k.cyl(p, [x1 - 0.3, 0.7, 0.35], [x1 - 0.02, 0.7, 0.35], 0.16, 14);
+      },
+      'diesel-2tak'(k, c, b) {
+        const p = PAINT(b.warna || '#a9d4b4'), pg = PAINT('#93c3a1'), s = BAJA(), m = LOGAM(), ins = INS(), kh = PAINT('#d3df84'), merah = MERAH(), kuning = KUNING(), hitam = PAINT('#262a2c'), tutup = PAINT('#71857a');
+        const x0 = -5.2, x1 = 5.4, n = b.silinder || 6, pitch = (x1 - x0 - 0.8) / n;
+        const cxs = Array.from({length: n}, (_, i) => x0 + 0.4 + pitch * (i + 0.5));
+        k.box(s, [x0, 0, -2.3], [x1, 0.5, 2.3], 0.04);
+        k.box(pg, [x0 + 0.1, 0.5, -2.1], [x1 - 0.1, 1.5, 2.1], 0.05);
+        k.box(p, [x0 + 0.1, 1.5, -1.9], [x1 - 0.1, 5.0, 1.9], 0.06);
+        for (let i = 0; i <= n; i++) { const xc = x0 + 0.4 + pitch * i; for (const sg of [-1, 1]) k.box(p, [xc - 0.11, 1.5, sg > 0 ? 1.85 : -2.05], [xc + 0.11, 5.0, sg > 0 ? 2.05 : -1.85], 0.03); }
+        for (const cx of cxs) for (const sg of [-1, 1]) {
+          const zf = sg * 1.9, zo = sg * 1.97;
+          k.box(p, [cx - 0.55, 2.1, Math.min(zf, zo)], [cx + 0.55, 3.7, Math.max(zf, zo)], 0.05);
+          for (let j = 0; j < 10; j++) { const a = j / 10 * Math.PI * 2; k.cyl(m, [cx + Math.cos(a) * 0.5, 2.9 + Math.sin(a) * 0.72, zo], [cx + Math.cos(a) * 0.5, 2.9 + Math.sin(a) * 0.72, zo + sg * 0.04], 0.022, 6); }
+          k.box(kuning, [cx - 0.12, 2.75, zo], [cx + 0.12, 3.05, zo + sg * 0.03], 0.01);
+        }
+        k.box(p, [x0 + 0.2, 5.0, -1.75], [x1 - 0.2, 7.6, 1.75], 0.06);
+        k.cyl(p, [x0 + 0.2, 6.4, 2.25], [x1 - 0.2, 6.4, 2.25], 0.5, 22);
+        for (const cx of cxs) {
+          k.cyl(p, [cx, 6.2, 1.7], [cx, 6.2, 2.0], 0.2, 12);
+          k.cyl(pg, [cx, 7.6, 0], [cx, 9.3, 0], 0.62, 22);
+          k.cyl(tutup, [cx, 9.3, 0], [cx, 9.75, 0], 0.7, 24);
+          k.cyl(kh, [cx, 9.75, 0], [cx, 10.7, 0], 0.32, 16);
+          k.box(kh, [cx - 0.26, 10.7, -0.22], [cx + 0.26, 11.2, 0.22], 0.05);
+          k.cyl(merah, [cx, 11.2, 0], [cx, 11.36, 0], 0.12, 12);
+          for (const sg of [-1, 1]) k.cyl(merah, [cx + 0.38, 9.75, sg * 0.42], [cx + 0.38, 10.08, sg * 0.42], 0.075, 10);
+          k.cyl(merah, [cx + 0.38, 9.95, -0.42], [cx + 0.1, 8.3, -1.95], 0.042, 8);
+          k.cyl(kh, [cx - 0.12, 10.95, -0.22], [cx - 0.42, 8.3, -2.0], 0.036, 8);
+          k.cyl(ins, [cx, 10.2, -0.28], [cx, 9.65, -1.65], 0.22, 14);
+          k.box(kh, [cx - 0.3, 7.6, -2.3], [cx + 0.3, 8.3, -1.75], 0.04);
+        }
+        k.cyl(pg, [x0 + 0.4, 9.55, 0.95], [x1 - 0.4, 9.55, 0.95], 0.09, 12);
+        k.cyl(pg, [3.6, 9.55, 0.95], [3.6, 9.6, 2.8], 0.08, 12);
+        k.cyl(p, [0, 1.7, 2.1], [0, 1.7, 2.8], 0.07, 12);
+        k.cyl(p, [-3.0, 5.6, 1.75], [-3.0, 5.6, 2.8], 0.08, 12);
+        k.cyl(kh, [-1.0, 8.4, -1.75], [-1.0, 8.4, -2.8], 0.05, 10);
+        k.cyl(ins, [x0, 9.5, -2.15], [x1 - 0.2, 9.5, -2.15], 0.6, 24);
+        k.cyl(ins, [x0, 9.5, -2.15], [-5.7, 9.1, -0.7], 0.5, 18);
+        // turbocharger di ujung belakang + uptake gas buang ke deckhead
+        k.box(s, [-7.8, 6.2, -1.0], [-5.6, 8.0, 1.0], 0.05);
+        k.cyl(ins, [-6.4, 9.0, 0], [-5.5, 9.0, 0], 0.85, 26);
+        k.cyl(m, [-7.0, 9.0, 0], [-6.4, 9.0, 0], 0.95, 28);
+        k.cyl(hitam, [-7.9, 9.0, 0], [-7.0, 9.0, 0], 0.9, 28);
+        k.box(pg, [-7.4, 4.4, 0.9], [-5.6, 6.1, 2.6], 0.05);
+        k.cyl(pg, [-5.6, 5.3, 1.8], [x0 + 0.2, 6.3, 2.2], 0.38, 16);
+        k.cyl(ins, [-6.0, 9.7, 0], [-6.0, c.kotak.max[1], 0], 0.8, 28);
+        for (const y of [11.4, 12.7, 13.9]) k.cyl(m, [-6.0, y, 0], [-6.0, y + 0.12, 0], 0.86, 28);
+        // anak tangga belang kuning-hitam di antara tutup silinder, dari tepi geladak atas ke tutup
+        for (let i = 0; i <= n; i++) {
+          const xm = x0 + 0.4 + pitch * i;
+          for (const sg of [-1, 1]) for (let j = 0; j < 5; j++) {
+            const za = sg * (0.78 + j * 0.26), zb = sg * (0.78 + (j + 1) * 0.26);
+            k.box(j % 2 ? hitam : kuning, [xm - 0.3, 10.6, Math.min(za, zb)], [xm + 0.3, 10.74, Math.max(za, zb)], 0.004);
+          }
+        }
       },
       'pompa-sentrifugal'(k, c, b) {
         const p = PAINT(b.warna || '#7d98a6'), s = BAJA(), m = LOGAM();
@@ -484,27 +573,32 @@
       asetCache.set(path, p);
       return p;
     }
-    async function bangunTempa(card, grp) {
-      const pk = await paketTempa(card.bentuk.aset);
-      if (!pk) return false;
-      const pres = pk.header.preset || {};
-      const zona = {raw: '#4f4c48', mach: '#aeb2b5', cut: '#b32a20'};
-      const dekat = new THREE.Group();
+    async function grupTempa(path) {
+      const pk = await paketTempa(path);
+      if (!pk) return null;
+      const pres = pk.header.preset || {}, zona = {raw: '#4f4c48', mach: '#aeb2b5', cut: '#b32a20'}, g = new THREE.Group();
       for (const nm of Object.keys(pk.meta)) {
         const e = pk.meta[nm];
+        if (/_cut$/.test(nm) || nm === 'impeller') continue;
         const mat = root.TempaMaterial.create(THREE, Object.assign({}, pres[e.preset] || {}), {zona, kualitas: mobile ? 'hemat' : 'tinggi', env: 1.0});
         const mesh = new THREE.Mesh(pk[nm], mat); mesh.castShadow = true; mesh.receiveShadow = true;
         if (e.frame === 'local' && Array.isArray(e.origin)) mesh.position.set(e.origin[0], e.origin[1], e.origin[2]);
-        dekat.add(mesh);
+        g.add(mesh);
       }
+      return g;
+    }
+    async function bangunTempa(card, grp) {
+      const sedang = await grupTempa(card.bentuk.aset);
+      if (!sedang) return false;
+      const dekat = card.bentuk.aset_dekat ? await grupTempa(card.bentuk.aset_dekat) : null;
       const jauh = new THREE.Group();
       const k = Kit(); BENTUK['pompa-sentrifugal'](k, card, {warna: '#8fa5a0'}); k.hasil(jauh);
       const lod = new THREE.LOD();
-      lod.addLevel(dekat, 0); lod.addLevel(jauh, mobile ? 7 : 11);
+      if (dekat) { lod.addLevel(dekat, 0); lod.addLevel(sedang, mobile ? 3.5 : 4.5); } else lod.addLevel(sedang, 0);
+      lod.addLevel(jauh, mobile ? 9 : 13);
       grp.add(lod);
       return true;
     }
-
     function hapusAlat(id) {
       const ob = objAlat.get(id);
       if (!ob) return;
@@ -707,8 +801,8 @@
     function bakeAO() {
       const t0 = performance.now();
       scene.updateMatrixWorld(true);
-      const cs = mobile ? 0.1 : 0.07, o0 = [-0.6, -1.5, -7.5];
-      const nx = Math.ceil((L + 1.2) / cs), ny = Math.ceil((ga.lambung.tinggi_deckhead_m + 2.0) / cs), nz = Math.ceil(15.0 / cs);
+      const cs = mobile ? 0.14 : 0.1, o0 = [-0.6, -ga.lambung.tebal_double_bottom_m - 0.3, -ga.lambung.setengah_lebar_atas_m - 0.5];
+      const nx = Math.ceil((L + 1.2) / cs), ny = Math.ceil((ga.lambung.tinggi_deckhead_m + ga.lambung.tebal_double_bottom_m + 0.8) / cs), nz = Math.ceil((2 * ga.lambung.setengah_lebar_atas_m + 1) / cs);
       const grid = new Uint8Array(nx * ny * nz);
       const id3 = (x, y, z) => { const i = Math.floor((x - o0[0]) / cs), j = Math.floor((y - o0[1]) / cs), k = Math.floor((z - o0[2]) / cs); return (i < 0 || j < 0 || k < 0 || i >= nx || j >= ny || k >= nz) ? -1 : (i * ny + j) * nz + k; };
       const occl = [], target = [];
@@ -782,11 +876,16 @@
         return false;
       };
       const tiang = (x, z, top) => { if (!kena(x, z, top)) tiangPos.push([x, z, yF2, top]) && kt.box(matTiang, [x - 0.06, yF2, z - 0.06], [x + 0.06, top, z + 0.06], 0.01); };
+      // pilar di bawah tiap geladak: di sekeliling bukaan dan di sepanjang sisi luar, dari geladak di bawahnya
+      const elev = [ga.lantai.elevasi_m, ...ga.platform.map((q) => q.elevasi_m)].sort((a, b) => a - b);
       for (const pf of ga.platform) {
-        const top = pf.elevasi_m - 0.24;
-        if (pf.id === 'flat-depan') { for (let z = -3.2; z <= 3.21; z += 3.2) tiang(pf.x[0] + 0.1, z, top); continue; }
-        const inner = Math.abs(pf.z[0]) < Math.abs(pf.z[1]) ? pf.z[0] : pf.z[1], outer = Math.abs(pf.z[0]) < Math.abs(pf.z[1]) ? pf.z[1] : pf.z[0];
-        for (let x = 0.3; x < pf.x[1]; x += 2.8) { tiang(x, inner + Math.sign(inner) * 0.08, top); tiang(x, outer - Math.sign(outer) * 0.3, top); }
+        const top = pf.elevasi_m - 0.05, dasar = elev.filter((e) => e < pf.elevasi_m - 0.5).pop() ?? yF2;
+        const tiangD = (x, z) => { if (!kena(x, z, top)) { tiangPos.push([x, z, dasar, top]); kt.box(matTiang, [x - 0.09, dasar, z - 0.09], [x + 0.09, top, z + 0.09], 0.012); } };
+        for (const h of pf.lubang || []) {
+          for (let x = h.x[0] - 0.25; x <= h.x[1] + 0.26; x += Math.max(2, (h.x[1] - h.x[0] + 0.5) / Math.round((h.x[1] - h.x[0]) / 3.5))) { tiangD(x, h.z[0] - 0.25); tiangD(x, h.z[1] + 0.25); }
+        }
+        const hb = R.setengahLebar(ga, pf.elevasi_m) - 0.6;
+        for (let x = pf.x[0] + 1.0; x < pf.x[1] - 0.5; x += 4.0) { tiangD(x, Math.max(pf.z[0], -hb)); tiangD(x, Math.min(pf.z[1], hb)); }
       }
       kt.hasil(tiangGrp); ruang.add(tiangGrp);
     }
@@ -846,7 +945,7 @@
     function sorot(id) {
       if (st.sorot && objAlat.has(st.sorot)) for (const m of objAlat.get(st.sorot).mats) { if (m.emissive) m.emissive.setRGB(0, 0, 0); if (m.userData.tempa && root.TempaMaterial) root.TempaMaterial.setHighlight(m, 0, 0, 0); }
       st.sorot = id;
-      if (id && objAlat.has(id)) for (const m of objAlat.get(id).mats) { if (m.emissive) m.emissive.copy(C('#0d4f49')); if (m.userData.tempa && root.TempaMaterial) root.TempaMaterial.setHighlight(m, 0.015, 0.1, 0.085); }
+      if (id && objAlat.has(id)) for (const m of objAlat.get(id).mats) { if (m.emissive) m.emissive.copy(C('#0d4f49')); if (m.userData.tempa && root.TempaMaterial) root.TempaMaterial.setHighlight(m, 0.01, 0.06, 0.05); }
     }
 
     // ------------------------------------------------------------------ kamera: preset, animasi, pemilihan sudut
@@ -860,7 +959,7 @@
     function sudut(nama, instan) {
       if (pov.aktif) { keluarPOV(); instan = true; }
       const d = V(SUDUT[nama] || SUDUT['3/4']).normalize();
-      const jarak = 25 * Math.max(1, Math.pow(1.35 / Math.max(0.3, camera.aspect), 0.45));
+      const jarak = (L + 14) * Math.max(1, Math.pow(1.35 / Math.max(0.3, camera.aspect), 0.45));
       const pos = pusat.clone().addScaledVector(d, jarak);
       if (instan) { camera.position.copy(pos); controls.target.copy(pusat); controls.update(); anim = null; }
       else terbang(pos, pusat, 1.0);
@@ -967,6 +1066,10 @@
       const L2 = st.tur.langkah;
       st.tur.i = Math.max(0, Math.min(L2.length - 1, i));
       const lk = L2[st.tur.i];
+      // target di bawah floor plate (sea chest, tangki double bottom): X-ray otomatis selama langkah ini
+      const bawahLantai = kotakTarget(lk.target).max.y < ga.lantai.elevasi_m - 0.05;
+      if (bawahLantai && !st.xray) { st.xray = true; st.xrayOtomatis = true; terapkanTampilan(); }
+      else if (!bawahLantai && st.xrayOtomatis) { st.xray = false; st.xrayOtomatis = false; terapkanTampilan(); }
       if (pov.aktif) {
         const b = pilihBerdiri(lk.target);
         st.tur.titik = b.c.clone();
@@ -989,7 +1092,7 @@
       if (t.jenis === 'pipa') return (hasil.links[t.id] || {}).label || t.id;
       return '';
     }
-    function turTutup() { st.tur = null; sorot(null); if (lapisAnotasi) lapisAnotasi.innerHTML = ''; emit('tur', null); }
+    function turTutup() { if (st.xrayOtomatis) { st.xray = false; st.xrayOtomatis = false; terapkanTampilan(); } st.tur = null; sorot(null); if (lapisAnotasi) lapisAnotasi.innerHTML = ''; emit('tur', null); }
     let anotasi = null;
     function perbaruiAnotasi() {
       if (!lapisAnotasi) return;
@@ -1085,7 +1188,8 @@
       const nx = Math.ceil(L / CS_PETA), z0 = -7.2, nz = Math.ceil(14.4 / CS_PETA);
       const lubang = ga.lantai.lubang || [];
       const level = [{id: 'lantai', y: ga.lantai.elevasi_m, area: (x, z) => x > 0.35 && x < L - 0.35 && Math.abs(z) < R.setengahLebar(ga, ga.lantai.elevasi_m + 1) - 0.4 && !lubang.some((h) => x > h.x[0] - 0.25 && x < h.x[1] + 0.25 && z > h.z[0] - 0.25 && z < h.z[1] + 0.25)}]
-        .concat(ga.platform.map((pf) => ({id: pf.id, y: pf.elevasi_m, area: (x, z) => x > pf.x[0] + 0.35 && x < pf.x[1] - 0.35 && z > pf.z[0] + 0.35 && z < pf.z[1] - 0.35})));
+        .concat(ga.platform.map((pf) => ({id: pf.id, y: pf.elevasi_m, area: (x, z) => x > pf.x[0] + 0.4 && x < pf.x[1] - 0.4 && z > pf.z[0] + 0.4 && z < pf.z[1] - 0.4
+          && Math.abs(z) < R.setengahLebar(ga, pf.elevasi_m + 1) - 0.45 && !(pf.lubang || []).some((h) => x > h.x[0] - 0.3 && x < h.x[1] + 0.3 && z > h.z[0] - 0.3 && z < h.z[1] + 0.3)})));
       const seg = [];
       for (const l of Object.values(hasil.links)) if (l.titik) for (let i = 0; i < l.titik.length - 1; i++) seg.push([l.titik[i], l.titik[i + 1], l.od_m / 2]);
       for (const k of Object.values(hasil.kolektor)) seg.push([k.garis[0], k.garis[1], k.od_m / 2]);
@@ -1130,23 +1234,23 @@
       const p = terdekatBebas(lv || 'lantai', x, z, 8) || [x, z];
       pov.level = lv || 'lantai'; pov.pos.set(p[0], tingkatY(pov.level), p[1]);
       if (lihat) { const a = arahKe(pov.pos, lihat); pov.yaw = a.yaw; pov.pitch = Math.max(-0.9, Math.min(0.5, a.pitch)); }
-      pov.aktif = true; controls.enabled = false; anim = null; pov.anim = null;
+      pov.aktif = true; controls.enabled = false; anim = null; pov.anim = null; setDinding(true);
       camera.fov = mobile ? 68 : 62; camera.updateProjectionMatrix();
       aturKameraPOV(); emit('mode', {mode: 'pov', level: pov.level});
     }
     function keluarPOV() {
-      pov.aktif = false; controls.enabled = true;
+      pov.aktif = false; controls.enabled = true; setDinding(false);
       camera.fov = mobile ? 52 : 40; camera.updateProjectionMatrix();
       emit('mode', {mode: 'orbit'});
     }
-    function langkahPOV(dt) {
+    function langkahPOV(dt, dtA) {
       if (pov.anim) {
-        const a = pov.anim; a.t = Math.min(1, a.t + dt / a.d);
+        const a = pov.anim; a.t = Math.min(1, a.t + (dtA || dt) / a.d);
         const e = a.t < 0.5 ? 2 * a.t * a.t : 1 - Math.pow(-2 * a.t + 2, 2) / 2;
         pov.pos.lerpVectors(a.p0, a.p1, e);
         let dy = a.yaw1 - a.yaw0; dy = Math.atan2(Math.sin(dy), Math.cos(dy));
         pov.yaw = a.yaw0 + dy * e; pov.pitch = a.pitch0 + (a.pitch1 - a.pitch0) * e;
-        if (a.t >= 1) pov.anim = null;
+        if (a.t >= 1) { pov.anim = null; if (pov.antrian && pov.antrian.length) { const sk = pov.antrian.shift(); jalanKe(sk.pos, sk.lihat, sk.d); } }
         aturKameraPOV(); return;
       }
       let f = -pov.gerak[1], s = pov.gerak[0];
@@ -1176,9 +1280,12 @@
       const occ = penghalang().filter((m) => m.userData.alat !== t.id);
       const rad = Math.max(0.5, Math.hypot(size.x, size.z) / 2);
       const kand = [];
-      for (const lv of Object.keys(peta.level)) {
+      // berdiri di geladak tempat peralatan itu berada (geladak tertinggi yang tidak di atas dasarnya)
+      const dasarY = box.min.y + 0.5;
+      const urutLv = Object.keys(peta.level).sort((a, b2) => peta.level[a].y - peta.level[b2].y);
+      const lvTarget = urutLv.filter((lv) => peta.level[lv].y <= dasarY).pop() || urutLv[0];
+      for (const lv of [lvTarget]) {
         const y = tingkatY(lv);
-        if (y < c.y - 6 || y > c.y + 6) continue;
         for (const jr of [1.6, 2.6, 3.8]) for (let k = 0; k < 16; k++) {
           const a = k / 16 * Math.PI * 2, x = c.x + Math.cos(a) * (rad + jr), z = c.z + Math.sin(a) * (rad + jr);
           if (!bebasDi(lv, x, z)) continue;
@@ -1190,7 +1297,7 @@
             const hit = ray.intersectObjects(occ, false).filter((h) => !(h.object.material && h.object.material.transparent && h.object.material.opacity < 0.3));
             if (!hit.length) lihat++;
           }
-          const skor = lihat / sampel.length - 0.015 * pos.distanceTo(pov.pos) - 0.04 * jr - (lv === pov.level ? 0 : 0.12);
+          const skor = lihat / sampel.length - 0.015 * pos.distanceTo(pov.pos) - 0.04 * jr - 0;
           kand.push({pos, skor, lihat: lihat / sampel.length, lv, jr, az: k * 22.5});
         }
       }
@@ -1199,25 +1306,33 @@
     }
     function pindahLevel() {
       if (!pov.aktif || !peta) return null;
+      const yNow = peta.level[pov.level].y;
       let best = null;
       for (const t of ga.tangga || []) for (const [dari, ke] of [[t.bawah, t.atas], [t.atas, t.bawah]]) {
-        const lvDari = Math.abs(dari[1] - ga.lantai.elevasi_m) < 0.2 ? 'lantai' : null;
-        const diLantai = pov.level === 'lantai';
-        if (diLantai !== !!lvDari) continue;
+        if (Math.abs(dari[1] - yNow) > 0.2) continue;
         const d = Math.hypot(dari[0] - pov.pos.x, dari[2] - pov.pos.z);
-        if (!best || d < best.d) best = {d, ke};
+        if (!best || d < best.d) best = {d, ke, dari};
       }
       if (!best) return null;
       let tujuan = null;
-      if (pov.level === 'lantai') {
-        for (const lv of Object.keys(peta.level)) if (lv !== 'lantai') { const p = terdekatBebas(lv, best.ke[0], best.ke[2], 4); if (p && (!tujuan || Math.hypot(p[0] - best.ke[0], p[1] - best.ke[2]) < tujuan.d)) tujuan = {lv, p, d: Math.hypot(p[0] - best.ke[0], p[1] - best.ke[2])}; }
-      } else { const p = terdekatBebas('lantai', best.ke[0], best.ke[2], 4); if (p) tujuan = {lv: 'lantai', p}; }
+      for (const [lv, info] of Object.entries(peta.level)) {
+        if (Math.abs(info.y - best.ke[1]) > 0.2) continue;
+        const p = terdekatBebas(lv, best.ke[0], best.ke[2], 4);
+        if (p) { const d = Math.hypot(p[0] - best.ke[0], p[1] - best.ke[2]); if (!tujuan || d < tujuan.d) tujuan = {lv, p, d}; }
+      }
       if (!tujuan) return null;
-      pov.level = tujuan.lv;
+      // jalan ke kaki tangga, menapaki tangga, lalu melangkah ke geladak tujuan
+      const mulaiT = new THREE.Vector3(best.dari[0], best.dari[1] + MATA, best.dari[2]), ujungT = new THREE.Vector3(best.ke[0], best.ke[1] + MATA, best.ke[2]);
       const pos = new THREE.Vector3(tujuan.p[0], tingkatY(tujuan.lv), tujuan.p[1]);
-      const lihat = pos.clone().add(new THREE.Vector3(-Math.sin(pov.yaw), -0.3, -Math.cos(pov.yaw)));
-      jalanKe(pos, lihat, 1.3);
-      emit('mode', {mode: 'pov', level: pov.level});
+      const arahT = ujungT.clone().sub(mulaiT);
+      pov.antrian = [
+        {pos: mulaiT, lihat: ujungT, d: Math.max(0.6, pov.pos.distanceTo(mulaiT) / 1.6)},
+        {pos: ujungT, lihat: ujungT.clone().add(arahT.clone().setY(0).normalize().multiplyScalar(3)).add(new THREE.Vector3(0, -0.6, 0)), d: Math.max(1.4, arahT.length() / 1.3)},
+        {pos, lihat: pos.clone().add(new THREE.Vector3(pos.x - ujungT.x, -0.4, pos.z - ujungT.z).normalize().multiplyScalar(3)), d: 0.6},
+      ];
+      const sk = pov.antrian.shift(); jalanKe(sk.pos, sk.lihat, sk.d);
+      pov.level = tujuan.lv;
+      emit('mode', {mode: 'pov', level: pov.level, naik: tujuan.lv !== 'lantai'});
       return pov.level;
     }
     // menoleh dengan geser (satu jari / mouse), ketuk tetap memilih
@@ -1244,14 +1359,14 @@
     root.addEventListener('resize', ukur);
     let last = performance.now(), frames = 0;
     function loop(now) {
-      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      const dtA = Math.min(0.5, (now - last) / 1000), dt = Math.min(0.05, dtA); last = now;
       if (anim) {
-        anim.t = Math.min(1, anim.t + dt / anim.d);
+        anim.t = Math.min(1, anim.t + dtA / anim.d);
         const e = anim.t < 0.5 ? 2 * anim.t * anim.t : 1 - Math.pow(-2 * anim.t + 2, 2) / 2;
         camera.position.lerpVectors(anim.p0, anim.p1, e); controls.target.lerpVectors(anim.t0, anim.t1, e);
         if (anim.t >= 1) anim = null;
       }
-      if (pov.aktif) langkahPOV(dt); else controls.update();
+      if (pov.aktif) langkahPOV(dt, dtA); else controls.update();
       if (flow && flow.group.visible) flow.update(dt);
       if (st.sorot && objAlat.has(st.sorot)) {
         const k = 0.5 + 0.5 * Math.sin(now / 260);
@@ -1266,7 +1381,7 @@
     await rakit(null);
     ukur();
     sudut('3/4', true);
-    if ((o.mode || 'pov') === 'pov') masukPOV(15.9, -0.9, 'lantai', new THREE.Vector3(6.0, 2.3, -2.2));
+    if ((o.mode || 'pov') === 'pov') masukPOV(20.4, -3.4, 'geladak-3', new THREE.Vector3(11.0, 10.4, 0.2));
     requestAnimationFrame(loop);
 
     const api = {
@@ -1289,7 +1404,7 @@
         const s = pilihSudut({jenis: 'alat', id}); terbang(s.best.pos, s.c, 1.0);
       },
       mode(m, opsi2) {
-        if (m === 'pov') { const t = (opsi2 && opsi2.lihat) || new THREE.Vector3(6.0, 2.3, -2.2); masukPOV(opsi2 && opsi2.x !== undefined ? opsi2.x : 15.9, opsi2 && opsi2.z !== undefined ? opsi2.z : -0.9, (opsi2 && opsi2.level) || 'lantai', t); }
+        if (m === 'pov') { const t = opsi2 && opsi2.lihat ? new THREE.Vector3(opsi2.lihat.x, opsi2.lihat.y, opsi2.lihat.z) : new THREE.Vector3(11.0, 10.4, 0.2); masukPOV(opsi2 && opsi2.x !== undefined ? opsi2.x : 20.4, opsi2 && opsi2.z !== undefined ? opsi2.z : -3.4, (opsi2 && opsi2.level) || 'geladak-3', t); }
         else sudut((opsi2 && opsi2.sudut) || '3/4', true);
       },
       gerak(x, y) { pov.gerak[0] = x; pov.gerak[1] = y; },

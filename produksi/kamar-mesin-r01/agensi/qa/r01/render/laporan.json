@@ -1,7 +1,7 @@
 {
   "schema": "kamar-mesin/rekam@1",
   "url": "produksi/kamar-mesin-r01/ui-workspace/index.html",
-  "detik": 348.2,
+  "detik": 446.3,
   "hasil": [
     {
       "viewport": "desktop",
@@ -15,7 +15,7 @@
           "png": "produksi/kamar-mesin-r01/agensi/qa/r01/render/desktop-pov-awal.webp",
           "status": {
             "mode": "pov",
-            "level": "lantai",
+            "level": "geladak-3",
             "sistem": null,
             "xray": false,
             "label": true,
@@ -25,26 +25,26 @@
               "ok": 46,
               "bentrok": 0,
               "putus": 0,
-              "panjang_m": 157.312188,
+              "panjang_m": 224.2434,
               "link": 46
             },
             "frames": 9,
             "ao": {
-              "ms": 378,
-              "voxel": 0.07,
-              "sel": 7654860,
-              "vertex": 76577,
-              "mesh": 141
+              "ms": 896,
+              "voxel": 0.1,
+              "sel": 11685840,
+              "vertex": 203366,
+              "mesh": 150
             },
             "kalori": {
               "frame": 43,
-              "calls": 114,
-              "triangles": 104256,
+              "calls": 87,
+              "triangles": 258346,
               "points": 0,
               "lines": 0
             },
             "isi": {
-              "mesin-induk": "mesin-induk-4tak-estimasi",
+              "mesin-induk": "mesin-induk-2tak-estimasi",
               "generator-1": "man-l23-30h",
               "generator-2": "man-l23-30h",
               "pompa-air-laut-1": "shinko-gj-80-25",
@@ -78,7 +78,7 @@
           "png": "produksi/kamar-mesin-r01/agensi/qa/r01/render/desktop-pov-jalan.webp",
           "status": {
             "mode": "pov",
-            "level": "lantai",
+            "level": "geladak-3",
             "sistem": null,
             "xray": false,
             "label": true,
@@ -88,26 +88,26 @@
               "ok": 46,
               "bentrok": 0,
               "putus": 0,
-              "panjang_m": 157.312188,
+              "panjang_m": 224.2434,
               "link": 46
             },
             "frames": 18,
             "ao": {
-              "ms": 378,
-              "voxel": 0.07,
-              "sel": 7654860,
-              "vertex": 76577,
-              "mesh": 141
+              "ms": 896,
+              "voxel": 0.1,
+              "sel": 11685840,
+              "vertex": 203366,
+              "mesh": 150
             },
             "kalori": {
               "frame": 52,
-              "calls": 110,
-              "triangles": 102836,
+              "calls": 47,
+              "triangles": 242622,
               "points": 0,
               "lines": 0
             },
             "isi": {
-              "mesin-induk": "mesin-induk-4tak-estimasi",
+              "mesin-induk": "mesin-induk-2tak-estimasi",
               "generator-1": "man-l23-30h",
               "generator-2": "man-l23-30h",
               "pompa-air-laut-1": "shinko-gj-80-25",
@@ -137,11 +137,11 @@
           }
         },
         {
-          "adegan": "desktop-pov-flat",
-          "png": "produksi/kamar-mesin-r01/agensi/qa/r01/render/desktop-pov-flat.webp",
+          "adegan": "desktop-pov-tangga",
+          "png": "produksi/kamar-mesin-r01/agensi/qa/r01/render/desktop-pov-tangga.webp",
           "status": {
             "mode": "pov",
-            "level": "flat-depan",
+            "level": "geladak-2",
             "sistem": null,
             "xray": false,
             "label": true,
@@ -151,26 +151,26 @@
               "ok": 46,
               "bentrok": 0,
               "putus": 0,
-              "panjang_m": 157.312188,
+              "panjang_m": 224.2434,
               "link": 46
             },
-            "frames": 27,
+            "frames": 28,
             "ao": {
-              "ms": 378,
-              "voxel": 0.07,
-              "sel": 7654860,
-              "vertex": 76577,
-              "mesh": 141
+              "ms": 896,
+              "voxel": 0.1,
+              "sel": 11685840,
+              "vertex": 203366,
+              "mesh": 150
             },
             "kalori": {
-              "frame": 61,
-              "calls": 108,
-              "triangles": 102724,
+              "frame": 62,
+              "calls": 37,
+              "triangles": 195026,
               "points": 0,
               "lines": 0
             },
             "isi": {
-              "mesin-induk": "mesin-induk-4tak-estimasi",
+              "mesin-induk": "mesin-induk-2tak-estimasi",
               "generator-1": "man-l23-30h",
               "generator-2": "man-l23-30h",
               "pompa-air-laut-1": "shinko-gj-80-25",
@@ -213,11 +213,11 @@
               "sistem": "air-laut",
               "i": 3,
               "pilihan": {
-                "az": 315,
+                "az": 225,
                 "el": 0,
                 "jarak": 2.59,
                 "terlihat": 1,
-                "kandidat": 25,
+                "kandidat": 13,
                 "level": "lantai"
               }
             },
@@ -225,26 +225,26 @@
               "ok": 46,
               "bentrok": 0,
               "putus": 0,
-              "panjang_m": 157.312188,
+              "panjang_m": 224.2434,
               "link": 46
             },
             "frames": 36,
             "ao": {
-              "ms": 378,
-              "voxel": 0.07,
-              "sel": 7654860,
-              "vertex": 76577,
-              "mesh": 141
+              "ms": 896,
+              "voxel": 0.1,
+              "sel": 11685840,
+              "vertex": 203366,
+              "mesh": 150
             },
             "kalori": {
               "frame": 70,
-              "calls": 132,
-              "triangles": 203452,
+              "calls": 44,
+              "triangles": 340262,
               "points": 0,
               "lines": 0
             },
             "isi": {
-              "mesin-induk": "mesin-induk-4tak-estimasi",
+              "mesin-induk": "mesin-induk-2tak-estimasi",
               "generator-1": "man-l23-30h",
               "generator-2": "man-l23-30h",
               "pompa-air-laut-1": "shinko-gj-80-25",
@@ -291,7 +291,7 @@
                 "el": 0,
                 "jarak": 2.25,
                 "terlihat": 1,
-                "kandidat": 37,
+                "kandidat": 21,
                 "level": "lantai"
               }
             },
@@ -299,26 +299,26 @@
               "ok": 46,
               "bentrok": 0,
               "putus": 0,
-              "panjang_m": 157.312188,
+              "panjang_m": 224.2434,
               "link": 46
             },
             "frames": 45,
             "ao": {
-              "ms": 378,
-              "voxel": 0.07,
-              "sel": 7654860,
-              "vertex": 76577,
-              "mesh": 141
+              "ms": 896,
+              "voxel": 0.1,
+              "sel": 11685840,
+              "vertex": 203366,
+              "mesh": 150
             },
             "kalori": {
               "frame": 79,
-              "calls": 137,
-              "triangles": 211848,
+              "calls": 22,
+              "triangles": 182958,
               "points": 0,
               "lines": 0
             },
             "isi": {
-              "mesin-induk": "mesin-induk-4tak-estimasi",
+              "mesin-induk": "mesin-induk-2tak-estimasi",
               "generator-1": "man-l23-30h",
               "generator-2": "man-l23-30h",
               "pompa-air-laut-1": "shinko-gj-80-25",
@@ -362,26 +362,26 @@
               "ok": 46,
               "bentrok": 0,
               "putus": 0,
-              "panjang_m": 157.312188,
+              "panjang_m": 224.2434,
               "link": 46
             },
             "frames": 54,
             "ao": {
-              "ms": 378,
-              "voxel": 0.07,
-              "sel": 7654860,
-              "vertex": 76577,
-              "mesh": 141
+              "ms": 896,
+              "voxel": 0.1,
+              "sel": 11685840,
+              "vertex": 203366,
+              "mesh": 150
             },
             "kalori": {
               "frame": 88,
-              "calls": 151,
-              "triangles": 117844,
+              "calls": 150,
+              "triangles": 209992,
               "points": 0,
               "lines": 0
             },
             "isi": {
-              "mesin-induk": "mesin-induk-4tak-estimasi",
+              "mesin-induk": "mesin-induk-2tak-estimasi",
               "generator-1": "man-l23-30h",
               "generator-2": "man-l23-30h",
               "pompa-air-laut-1": "shinko-gj-80-25",
@@ -425,26 +425,26 @@
               "ok": 46,
               "bentrok": 0,
               "putus": 0,
-              "panjang_m": 157.312188,
+              "panjang_m": 224.2434,
               "link": 46
             },
             "frames": 62,
             "ao": {
-              "ms": 378,
-              "voxel": 0.07,
-              "sel": 7654860,
-              "vertex": 76577,
-              "mesh": 141
+              "ms": 896,
+              "voxel": 0.1,
+              "sel": 11685840,
+              "vertex": 203366,
+              "mesh": 150
             },
             "kalori": {
               "frame": 96,
-              "calls": 151,
-              "triangles": 117844,
+              "calls": 150,
+              "triangles": 209992,
               "points": 0,
               "lines": 0
             },
             "isi": {
-              "mesin-induk": "mesin-induk-4tak-estimasi",
+              "mesin-induk": "mesin-induk-2tak-estimasi",
               "generator-1": "man-l23-30h",
               "generator-2": "man-l23-30h",
               "pompa-air-laut-1": "shinko-gj-80-25",
@@ -488,26 +488,26 @@
               "ok": 46,
               "bentrok": 0,
               "putus": 0,
-              "panjang_m": 157.312188,
+              "panjang_m": 224.2434,
               "link": 46
             },
             "frames": 70,
             "ao": {
-              "ms": 378,
-              "voxel": 0.07,
-              "sel": 7654860,
-              "vertex": 76577,
-              "mesh": 141
+              "ms": 896,
+              "voxel": 0.1,
+              "sel": 11685840,
+              "vertex": 203366,
+              "mesh": 150
             },
             "kalori": {
               "frame": 104,
-              "calls": 151,
-              "triangles": 117844,
+              "calls": 150,
+              "triangles": 209992,
               "points": 0,
               "lines": 0
             },
             "isi": {
-              "mesin-induk": "mesin-induk-4tak-estimasi",
+              "mesin-induk": "mesin-induk-2tak-estimasi",
               "generator-1": "man-l23-30h",
               "generator-2": "man-l23-30h",
               "pompa-air-laut-1": "shinko-gj-80-25",
@@ -551,26 +551,26 @@
               "ok": 46,
               "bentrok": 0,
               "putus": 0,
-              "panjang_m": 157.312188,
+              "panjang_m": 224.2434,
               "link": 46
             },
             "frames": 78,
             "ao": {
-              "ms": 378,
-              "voxel": 0.07,
-              "sel": 7654860,
-              "vertex": 76577,
-              "mesh": 141
+              "ms": 896,
+              "voxel": 0.1,
+              "sel": 11685840,
+              "vertex": 203366,
+              "mesh": 150
             },
             "kalori": {
               "frame": 112,
-              "calls": 151,
-              "triangles": 117844,
+              "calls": 150,
+              "triangles": 209992,
               "points": 0,
               "lines": 0
             },
             "isi": {
-              "mesin-induk": "mesin-induk-4tak-estimasi",
+              "mesin-induk": "mesin-induk-2tak-estimasi",
               "generator-1": "man-l23-30h",
               "generator-2": "man-l23-30h",
               "pompa-air-laut-1": "shinko-gj-80-25",
@@ -614,26 +614,26 @@
               "ok": 46,
               "bentrok": 0,
               "putus": 0,
-              "panjang_m": 157.312188,
+              "panjang_m": 224.2434,
               "link": 46
             },
             "frames": 86,
             "ao": {
-              "ms": 378,
-              "voxel": 0.07,
-              "sel": 7654860,
-              "vertex": 76577,
-              "mesh": 141
+              "ms": 896,
+              "voxel": 0.1,
+              "sel": 11685840,
+              "vertex": 203366,
+              "mesh": 150
             },
             "kalori": {
               "frame": 120,
-              "calls": 151,
-              "triangles": 117844,
+              "calls": 150,
+              "triangles": 209992,
               "points": 0,
               "lines": 0
             },
             "isi": {
-              "mesin-induk": "mesin-induk-4tak-estimasi",
+              "mesin-induk": "mesin-induk-2tak-estimasi",
               "generator-1": "man-l23-30h",
               "generator-2": "man-l23-30h",
               "pompa-air-laut-1": "shinko-gj-80-25",
@@ -677,26 +677,26 @@
               "ok": 46,
               "bentrok": 0,
               "putus": 0,
-              "panjang_m": 157.312188,
+              "panjang_m": 224.2434,
               "link": 46
             },
             "frames": 94,
             "ao": {
-              "ms": 378,
-              "voxel": 0.07,
-              "sel": 7654860,
-              "vertex": 76577,
-              "mesh": 141
+              "ms": 896,
+              "voxel": 0.1,
+              "sel": 11685840,
+              "vertex": 203366,
+              "mesh": 150
             },
             "kalori": {
               "frame": 128,
-              "calls": 151,
-              "triangles": 117844,
+              "calls": 150,
+              "triangles": 209992,
               "points": 0,
               "lines": 0
             },
             "isi": {
-              "mesin-induk": "mesin-induk-4tak-estimasi",
+              "mesin-induk": "mesin-induk-2tak-estimasi",
               "generator-1": "man-l23-30h",
               "generator-2": "man-l23-30h",
               "pompa-air-laut-1": "shinko-gj-80-25",
@@ -740,26 +740,26 @@
               "ok": 46,
               "bentrok": 0,
               "putus": 0,
-              "panjang_m": 157.312188,
+              "panjang_m": 224.2434,
               "link": 46
             },
-            "frames": 103,
+            "frames": 102,
             "ao": {
-              "ms": 378,
-              "voxel": 0.07,
-              "sel": 7654860,
-              "vertex": 76577,
-              "mesh": 141
+              "ms": 896,
+              "voxel": 0.1,
+              "sel": 11685840,
+              "vertex": 203366,
+              "mesh": 150
             },
             "kalori": {
-              "frame": 137,
-              "calls": 172,
-              "triangles": 230548,
+              "frame": 136,
+              "calls": 171,
+              "triangles": 367264,
               "points": 0,
               "lines": 0
             },
             "isi": {
-              "mesin-induk": "mesin-induk-4tak-estimasi",
+              "mesin-induk": "mesin-induk-2tak-estimasi",
               "generator-1": "man-l23-30h",
               "generator-2": "man-l23-30h",
               "pompa-air-laut-1": "shinko-gj-80-25",
@@ -803,26 +803,26 @@
               "ok": 46,
               "bentrok": 0,
               "putus": 0,
-              "panjang_m": 157.312188,
+              "panjang_m": 224.2434,
               "link": 46
             },
-            "frames": 111,
+            "frames": 110,
             "ao": {
-              "ms": 378,
-              "voxel": 0.07,
-              "sel": 7654860,
-              "vertex": 76577,
-              "mesh": 141
+              "ms": 896,
+              "voxel": 0.1,
+              "sel": 11685840,
+              "vertex": 203366,
+              "mesh": 150
             },
             "kalori": {
-              "frame": 145,
-              "calls": 151,
-              "triangles": 117844,
+              "frame": 144,
+              "calls": 150,
+              "triangles": 209992,
               "points": 0,
               "lines": 0
             },
             "isi": {
-              "mesin-induk": "mesin-induk-4tak-estimasi",
+              "mesin-induk": "mesin-induk-2tak-estimasi",
               "generator-1": "man-l23-30h",
               "generator-2": "man-l23-30h",
               "pompa-air-laut-1": "shinko-gj-80-25",
@@ -866,7 +866,7 @@
               "i": 3,
               "pilihan": {
                 "az": 90,
-                "el": 22,
+                "el": 52,
                 "jarak": 3.88,
                 "terlihat": 1,
                 "kandidat": 16
@@ -876,26 +876,26 @@
               "ok": 46,
               "bentrok": 0,
               "putus": 0,
-              "panjang_m": 157.312188,
+              "panjang_m": 224.2434,
               "link": 46
             },
-            "frames": 120,
+            "frames": 118,
             "ao": {
-              "ms": 378,
-              "voxel": 0.07,
-              "sel": 7654860,
-              "vertex": 76577,
-              "mesh": 141
+              "ms": 896,
+              "voxel": 0.1,
+              "sel": 11685840,
+              "vertex": 203366,
+              "mesh": 150
             },
             "kalori": {
-              "frame": 154,
-              "calls": 172,
-              "triangles": 230548,
+              "frame": 152,
+              "calls": 53,
+              "triangles": 518860,
               "points": 0,
               "lines": 0
             },
             "isi": {
-              "mesin-induk": "mesin-induk-4tak-estimasi",
+              "mesin-induk": "mesin-induk-2tak-estimasi",
               "generator-1": "man-l23-30h",
               "generator-2": "man-l23-30h",
               "pompa-air-laut-1": "shinko-gj-80-25",
@@ -938,7 +938,7 @@
               "sistem": "air-tawar-jacket",
               "i": 1,
               "pilihan": {
-                "az": 90,
+                "az": 0,
                 "el": 22,
                 "jarak": 3.04,
                 "terlihat": 1,
@@ -949,26 +949,26 @@
               "ok": 46,
               "bentrok": 0,
               "putus": 0,
-              "panjang_m": 157.312188,
+              "panjang_m": 224.2434,
               "link": 46
             },
-            "frames": 128,
+            "frames": 127,
             "ao": {
-              "ms": 378,
-              "voxel": 0.07,
-              "sel": 7654860,
-              "vertex": 76577,
-              "mesh": 141
+              "ms": 896,
+              "voxel": 0.1,
+              "sel": 11685840,
+              "vertex": 203366,
+              "mesh": 150
             },
             "kalori": {
-              "frame": 162,
-              "calls": 143,
-              "triangles": 180396,
+              "frame": 161,
+              "calls": 78,
+              "triangles": 261484,
               "points": 0,
               "lines": 0
             },
             "isi": {
-              "mesin-induk": "mesin-induk-4tak-estimasi",
+              "mesin-induk": "mesin-induk-2tak-estimasi",
               "generator-1": "man-l23-30h",
               "generator-2": "man-l23-30h",
               "pompa-air-laut-1": "shinko-gj-80-25",
@@ -1012,26 +1012,26 @@
               "ok": 46,
               "bentrok": 0,
               "putus": 0,
-              "panjang_m": 157.940473,
+              "panjang_m": 224.871685,
               "link": 46
             },
-            "frames": 136,
+            "frames": 138,
             "ao": {
-              "ms": 352,
-              "voxel": 0.07,
-              "sel": 7654860,
-              "vertex": 76777,
-              "mesh": 141
+              "ms": 847,
+              "voxel": 0.1,
+              "sel": 11685840,
+              "vertex": 203758,
+              "mesh": 150
             },
             "kalori": {
-              "frame": 170,
-              "calls": 111,
-              "triangles": 109024,
+              "frame": 172,
+              "calls": 32,
+              "triangles": 181128,
               "points": 0,
               "lines": 0
             },
             "isi": {
-              "mesin-induk": "mesin-induk-4tak-estimasi",
+              "mesin-induk": "mesin-induk-2tak-estimasi",
               "generator-1": "man-l23-30h",
               "generator-2": "man-l23-30h",
               "pompa-air-laut-1": "pompa-sentrifugal-generik",
@@ -1075,21 +1075,21 @@
               "ok": 42,
               "bentrok": 0,
               "putus": 4,
-              "panjang_m": 135.605415,
+              "panjang_m": 191.173878,
               "link": 46
             },
-            "frames": 144,
+            "frames": 146,
             "ao": {
-              "ms": 370,
-              "voxel": 0.07,
-              "sel": 7654860,
-              "vertex": 69230,
-              "mesh": 129
+              "ms": 788,
+              "voxel": 0.1,
+              "sel": 11685840,
+              "vertex": 163165,
+              "mesh": 138
             },
             "kalori": {
-              "frame": 178,
-              "calls": 112,
-              "triangles": 100204,
+              "frame": 180,
+              "calls": 139,
+              "triangles": 161324,
               "points": 0,
               "lines": 0
             },
@@ -1138,7 +1138,7 @@
           "png": "produksi/kamar-mesin-r01/agensi/qa/r01/render/hp-pov-awal.webp",
           "status": {
             "mode": "pov",
-            "level": "lantai",
+            "level": "geladak-3",
             "sistem": null,
             "xray": false,
             "label": true,
@@ -1148,26 +1148,26 @@
               "ok": 46,
               "bentrok": 0,
               "putus": 0,
-              "panjang_m": 157.312188,
+              "panjang_m": 224.2434,
               "link": 46
             },
-            "frames": 17,
+            "frames": 13,
             "ao": {
-              "ms": 262,
-              "voxel": 0.1,
-              "sel": 2592000,
-              "vertex": 54889,
-              "mesh": 141
+              "ms": 502,
+              "voxel": 0.14,
+              "sel": 4310625,
+              "vertex": 137210,
+              "mesh": 150
             },
             "kalori": {
-              "frame": 51,
-              "calls": 74,
-              "triangles": 65296,
+              "frame": 47,
+              "calls": 44,
+              "triangles": 154362,
               "points": 0,
               "lines": 0
             },
             "isi": {
-              "mesin-induk": "mesin-induk-4tak-estimasi",
+              "mesin-induk": "mesin-induk-2tak-estimasi",
               "generator-1": "man-l23-30h",
               "generator-2": "man-l23-30h",
               "pompa-air-laut-1": "shinko-gj-80-25",
@@ -1201,7 +1201,7 @@
           "png": "produksi/kamar-mesin-r01/agensi/qa/r01/render/hp-pov-jalan.webp",
           "status": {
             "mode": "pov",
-            "level": "lantai",
+            "level": "geladak-3",
             "sistem": null,
             "xray": false,
             "label": true,
@@ -1211,26 +1211,26 @@
               "ok": 46,
               "bentrok": 0,
               "putus": 0,
-              "panjang_m": 157.312188,
+              "panjang_m": 224.2434,
               "link": 46
             },
-            "frames": 41,
+            "frames": 34,
             "ao": {
-              "ms": 262,
-              "voxel": 0.1,
-              "sel": 2592000,
-              "vertex": 54889,
-              "mesh": 141
+              "ms": 502,
+              "voxel": 0.14,
+              "sel": 4310625,
+              "vertex": 137210,
+              "mesh": 150
             },
             "kalori": {
-              "frame": 75,
-              "calls": 72,
-              "triangles": 63944,
+              "frame": 68,
+              "calls": 38,
+              "triangles": 132062,
               "points": 0,
               "lines": 0
             },
             "isi": {
-              "mesin-induk": "mesin-induk-4tak-estimasi",
+              "mesin-induk": "mesin-induk-2tak-estimasi",
               "generator-1": "man-l23-30h",
               "generator-2": "man-l23-30h",
               "pompa-air-laut-1": "shinko-gj-80-25",
@@ -1260,11 +1260,11 @@
           }
         },
         {
-          "adegan": "hp-pov-flat",
-          "png": "produksi/kamar-mesin-r01/agensi/qa/r01/render/hp-pov-flat.webp",
+          "adegan": "hp-pov-tangga",
+          "png": "produksi/kamar-mesin-r01/agensi/qa/r01/render/hp-pov-tangga.webp",
           "status": {
             "mode": "pov",
-            "level": "flat-depan",
+            "level": "geladak-2",
             "sistem": null,
             "xray": false,
             "label": true,
@@ -1274,26 +1274,26 @@
               "ok": 46,
               "bentrok": 0,
               "putus": 0,
-              "panjang_m": 157.312188,
+              "panjang_m": 224.2434,
               "link": 46
             },
-            "frames": 59,
+            "frames": 77,
             "ao": {
-              "ms": 262,
-              "voxel": 0.1,
-              "sel": 2592000,
-              "vertex": 54889,
-              "mesh": 141
+              "ms": 502,
+              "voxel": 0.14,
+              "sel": 4310625,
+              "vertex": 137210,
+              "mesh": 150
             },
             "kalori": {
-              "frame": 93,
-              "calls": 68,
-              "triangles": 64648,
+              "frame": 111,
+              "calls": 22,
+              "triangles": 120022,
               "points": 0,
               "lines": 0
             },
             "isi": {
-              "mesin-induk": "mesin-induk-4tak-estimasi",
+              "mesin-induk": "mesin-induk-2tak-estimasi",
               "generator-1": "man-l23-30h",
               "generator-2": "man-l23-30h",
               "pompa-air-laut-1": "shinko-gj-80-25",
@@ -1336,11 +1336,11 @@
               "sistem": "air-laut",
               "i": 3,
               "pilihan": {
-                "az": 315,
+                "az": 225,
                 "el": 0,
                 "jarak": 2.59,
                 "terlihat": 1,
-                "kandidat": 25,
+                "kandidat": 13,
                 "level": "lantai"
               }
             },
@@ -1348,26 +1348,26 @@
               "ok": 46,
               "bentrok": 0,
               "putus": 0,
-              "panjang_m": 157.312188,
+              "panjang_m": 224.2434,
               "link": 46
             },
-            "frames": 80,
+            "frames": 93,
             "ao": {
-              "ms": 262,
-              "voxel": 0.1,
-              "sel": 2592000,
-              "vertex": 54889,
-              "mesh": 141
+              "ms": 502,
+              "voxel": 0.14,
+              "sel": 4310625,
+              "vertex": 137210,
+              "mesh": 150
             },
             "kalori": {
-              "frame": 114,
-              "calls": 65,
-              "triangles": 178816,
+              "frame": 127,
+              "calls": 50,
+              "triangles": 315298,
               "points": 0,
               "lines": 0
             },
             "isi": {
-              "mesin-induk": "mesin-induk-4tak-estimasi",
+              "mesin-induk": "mesin-induk-2tak-estimasi",
               "generator-1": "man-l23-30h",
               "generator-2": "man-l23-30h",
               "pompa-air-laut-1": "shinko-gj-80-25",
@@ -1410,11 +1410,11 @@
               "sistem": "air-tawar-jacket",
               "i": 1,
               "pilihan": {
-                "az": 0,
+                "az": 90,
                 "el": 0,
                 "jarak": 2.25,
                 "terlihat": 1,
-                "kandidat": 37,
+                "kandidat": 21,
                 "level": "lantai"
               }
             },
@@ -1422,26 +1422,26 @@
               "ok": 46,
               "bentrok": 0,
               "putus": 0,
-              "panjang_m": 157.312188,
+              "panjang_m": 224.2434,
               "link": 46
             },
-            "frames": 99,
+            "frames": 108,
             "ao": {
-              "ms": 262,
-              "voxel": 0.1,
-              "sel": 2592000,
-              "vertex": 54889,
-              "mesh": 141
+              "ms": 502,
+              "voxel": 0.14,
+              "sel": 4310625,
+              "vertex": 137210,
+              "mesh": 150
             },
             "kalori": {
-              "frame": 133,
-              "calls": 78,
-              "triangles": 88588,
+              "frame": 142,
+              "calls": 68,
+              "triangles": 181662,
               "points": 0,
               "lines": 0
             },
             "isi": {
-              "mesin-induk": "mesin-induk-4tak-estimasi",
+              "mesin-induk": "mesin-induk-2tak-estimasi",
               "generator-1": "man-l23-30h",
               "generator-2": "man-l23-30h",
               "pompa-air-laut-1": "shinko-gj-80-25",
@@ -1485,26 +1485,26 @@
               "ok": 46,
               "bentrok": 0,
               "putus": 0,
-              "panjang_m": 157.312188,
+              "panjang_m": 224.2434,
               "link": 46
             },
-            "frames": 114,
+            "frames": 121,
             "ao": {
-              "ms": 262,
-              "voxel": 0.1,
-              "sel": 2592000,
-              "vertex": 54889,
-              "mesh": 141
+              "ms": 502,
+              "voxel": 0.14,
+              "sel": 4310625,
+              "vertex": 137210,
+              "mesh": 150
             },
             "kalori": {
-              "frame": 148,
+              "frame": 155,
               "calls": 150,
-              "triangles": 81964,
+              "triangles": 136512,
               "points": 0,
               "lines": 0
             },
             "isi": {
-              "mesin-induk": "mesin-induk-4tak-estimasi",
+              "mesin-induk": "mesin-induk-2tak-estimasi",
               "generator-1": "man-l23-30h",
               "generator-2": "man-l23-30h",
               "pompa-air-laut-1": "shinko-gj-80-25",
@@ -1548,26 +1548,26 @@
               "ok": 46,
               "bentrok": 0,
               "putus": 0,
-              "panjang_m": 157.312188,
+              "panjang_m": 224.2434,
               "link": 46
             },
-            "frames": 130,
+            "frames": 134,
             "ao": {
-              "ms": 262,
-              "voxel": 0.1,
-              "sel": 2592000,
-              "vertex": 54889,
-              "mesh": 141
+              "ms": 502,
+              "voxel": 0.14,
+              "sel": 4310625,
+              "vertex": 137210,
+              "mesh": 150
             },
             "kalori": {
-              "frame": 164,
-              "calls": 151,
-              "triangles": 82036,
+              "frame": 168,
+              "calls": 150,
+              "triangles": 136512,
               "points": 0,
               "lines": 0
             },
             "isi": {
-              "mesin-induk": "mesin-induk-4tak-estimasi",
+              "mesin-induk": "mesin-induk-2tak-estimasi",
               "generator-1": "man-l23-30h",
               "generator-2": "man-l23-30h",
               "pompa-air-laut-1": "shinko-gj-80-25",
@@ -1611,26 +1611,26 @@
               "ok": 46,
               "bentrok": 0,
               "putus": 0,
-              "panjang_m": 157.312188,
+              "panjang_m": 224.2434,
               "link": 46
             },
-            "frames": 146,
+            "frames": 147,
             "ao": {
-              "ms": 262,
-              "voxel": 0.1,
-              "sel": 2592000,
-              "vertex": 54889,
-              "mesh": 141
+              "ms": 502,
+              "voxel": 0.14,
+              "sel": 4310625,
+              "vertex": 137210,
+              "mesh": 150
             },
             "kalori": {
-              "frame": 180,
-              "calls": 151,
-              "triangles": 82036,
+              "frame": 181,
+              "calls": 150,
+              "triangles": 136512,
               "points": 0,
               "lines": 0
             },
             "isi": {
-              "mesin-induk": "mesin-induk-4tak-estimasi",
+              "mesin-induk": "mesin-induk-2tak-estimasi",
               "generator-1": "man-l23-30h",
               "generator-2": "man-l23-30h",
               "pompa-air-laut-1": "shinko-gj-80-25",
@@ -1674,26 +1674,26 @@
               "ok": 46,
               "bentrok": 0,
               "putus": 0,
-              "panjang_m": 157.312188,
+              "panjang_m": 224.2434,
               "link": 46
             },
-            "frames": 161,
+            "frames": 160,
             "ao": {
-              "ms": 262,
-              "voxel": 0.1,
-              "sel": 2592000,
-              "vertex": 54889,
-              "mesh": 141
+              "ms": 502,
+              "voxel": 0.14,
+              "sel": 4310625,
+              "vertex": 137210,
+              "mesh": 150
             },
             "kalori": {
-              "frame": 195,
-              "calls": 151,
-              "triangles": 82036,
+              "frame": 194,
+              "calls": 150,
+              "triangles": 136512,
               "points": 0,
               "lines": 0
             },
             "isi": {
-              "mesin-induk": "mesin-induk-4tak-estimasi",
+              "mesin-induk": "mesin-induk-2tak-estimasi",
               "generator-1": "man-l23-30h",
               "generator-2": "man-l23-30h",
               "pompa-air-laut-1": "shinko-gj-80-25",
@@ -1737,26 +1737,26 @@
               "ok": 46,
               "bentrok": 0,
               "putus": 0,
-              "panjang_m": 157.312188,
+              "panjang_m": 224.2434,
               "link": 46
             },
-            "frames": 176,
+            "frames": 172,
             "ao": {
-              "ms": 262,
-              "voxel": 0.1,
-              "sel": 2592000,
-              "vertex": 54889,
-              "mesh": 141
+              "ms": 502,
+              "voxel": 0.14,
+              "sel": 4310625,
+              "vertex": 137210,
+              "mesh": 150
             },
             "kalori": {
-              "frame": 210,
-              "calls": 151,
-              "triangles": 82036,
+              "frame": 206,
+              "calls": 150,
+              "triangles": 136512,
               "points": 0,
               "lines": 0
             },
             "isi": {
-              "mesin-induk": "mesin-induk-4tak-estimasi",
+              "mesin-induk": "mesin-induk-2tak-estimasi",
               "generator-1": "man-l23-30h",
               "generator-2": "man-l23-30h",
               "pompa-air-laut-1": "shinko-gj-80-25",
@@ -1800,26 +1800,26 @@
               "ok": 46,
               "bentrok": 0,
               "putus": 0,
-              "panjang_m": 157.312188,
+              "panjang_m": 224.2434,
               "link": 46
             },
-            "frames": 189,
+            "frames": 185,
             "ao": {
-              "ms": 262,
-              "voxel": 0.1,
-              "sel": 2592000,
-              "vertex": 54889,
-              "mesh": 141
+              "ms": 502,
+              "voxel": 0.14,
+              "sel": 4310625,
+              "vertex": 137210,
+              "mesh": 150
             },
             "kalori": {
-              "frame": 223,
-              "calls": 151,
-              "triangles": 82036,
+              "frame": 219,
+              "calls": 150,
+              "triangles": 136512,
               "points": 0,
               "lines": 0
             },
             "isi": {
-              "mesin-induk": "mesin-induk-4tak-estimasi",
+              "mesin-induk": "mesin-induk-2tak-estimasi",
               "generator-1": "man-l23-30h",
               "generator-2": "man-l23-30h",
               "pompa-air-laut-1": "shinko-gj-80-25",
@@ -1863,26 +1863,26 @@
               "ok": 46,
               "bentrok": 0,
               "putus": 0,
-              "panjang_m": 157.312188,
+              "panjang_m": 224.2434,
               "link": 46
             },
-            "frames": 209,
+            "frames": 203,
             "ao": {
-              "ms": 262,
-              "voxel": 0.1,
-              "sel": 2592000,
-              "vertex": 54889,
-              "mesh": 141
+              "ms": 502,
+              "voxel": 0.14,
+              "sel": 4310625,
+              "vertex": 137210,
+              "mesh": 150
             },
             "kalori": {
-              "frame": 243,
+              "frame": 237,
               "calls": 171,
-              "triangles": 119820,
+              "triangles": 189632,
               "points": 0,
               "lines": 0
             },
             "isi": {
-              "mesin-induk": "mesin-induk-4tak-estimasi",
+              "mesin-induk": "mesin-induk-2tak-estimasi",
               "generator-1": "man-l23-30h",
               "generator-2": "man-l23-30h",
               "pompa-air-laut-1": "shinko-gj-80-25",
@@ -1926,26 +1926,26 @@
               "ok": 46,
               "bentrok": 0,
               "putus": 0,
-              "panjang_m": 157.312188,
+              "panjang_m": 224.2434,
               "link": 46
             },
-            "frames": 223,
+            "frames": 214,
             "ao": {
-              "ms": 262,
-              "voxel": 0.1,
-              "sel": 2592000,
-              "vertex": 54889,
-              "mesh": 141
+              "ms": 502,
+              "voxel": 0.14,
+              "sel": 4310625,
+              "vertex": 137210,
+              "mesh": 150
             },
             "kalori": {
-              "frame": 257,
+              "frame": 248,
               "calls": 150,
-              "triangles": 81964,
+              "triangles": 136512,
               "points": 0,
               "lines": 0
             },
             "isi": {
-              "mesin-induk": "mesin-induk-4tak-estimasi",
+              "mesin-induk": "mesin-induk-2tak-estimasi",
               "generator-1": "man-l23-30h",
               "generator-2": "man-l23-30h",
               "pompa-air-laut-1": "shinko-gj-80-25",
@@ -1999,26 +1999,26 @@
               "ok": 46,
               "bentrok": 0,
               "putus": 0,
-              "panjang_m": 157.312188,
+              "panjang_m": 224.2434,
               "link": 46
             },
-            "frames": 243,
+            "frames": 231,
             "ao": {
-              "ms": 262,
-              "voxel": 0.1,
-              "sel": 2592000,
-              "vertex": 54889,
-              "mesh": 141
+              "ms": 502,
+              "voxel": 0.14,
+              "sel": 4310625,
+              "vertex": 137210,
+              "mesh": 150
             },
             "kalori": {
-              "frame": 277,
-              "calls": 45,
-              "triangles": 74612,
+              "frame": 265,
+              "calls": 44,
+              "triangles": 229482,
               "points": 0,
               "lines": 0
             },
             "isi": {
-              "mesin-induk": "mesin-induk-4tak-estimasi",
+              "mesin-induk": "mesin-induk-2tak-estimasi",
               "generator-1": "man-l23-30h",
               "generator-2": "man-l23-30h",
               "pompa-air-laut-1": "shinko-gj-80-25",
@@ -2061,7 +2061,7 @@
               "sistem": "air-tawar-jacket",
               "i": 1,
               "pilihan": {
-                "az": 0,
+                "az": 90,
                 "el": 22,
                 "jarak": 5,
                 "terlihat": 1,
@@ -2072,26 +2072,26 @@
               "ok": 46,
               "bentrok": 0,
               "putus": 0,
-              "panjang_m": 157.312188,
+              "panjang_m": 224.2434,
               "link": 46
             },
-            "frames": 262,
+            "frames": 247,
             "ao": {
-              "ms": 262,
-              "voxel": 0.1,
-              "sel": 2592000,
-              "vertex": 54889,
-              "mesh": 141
+              "ms": 502,
+              "voxel": 0.14,
+              "sel": 4310625,
+              "vertex": 137210,
+              "mesh": 150
             },
             "kalori": {
-              "frame": 296,
-              "calls": 64,
-              "triangles": 78992,
+              "frame": 281,
+              "calls": 53,
+              "triangles": 134044,
               "points": 0,
               "lines": 0
             },
             "isi": {
-              "mesin-induk": "mesin-induk-4tak-estimasi",
+              "mesin-induk": "mesin-induk-2tak-estimasi",
               "generator-1": "man-l23-30h",
               "generator-2": "man-l23-30h",
               "pompa-air-laut-1": "shinko-gj-80-25",
@@ -2135,26 +2135,26 @@
               "ok": 46,
               "bentrok": 0,
               "putus": 0,
-              "panjang_m": 157.940473,
+              "panjang_m": 224.871685,
               "link": 46
             },
-            "frames": 278,
+            "frames": 267,
             "ao": {
-              "ms": 227,
-              "voxel": 0.1,
-              "sel": 2592000,
-              "vertex": 55097,
-              "mesh": 141
+              "ms": 464,
+              "voxel": 0.14,
+              "sel": 4310625,
+              "vertex": 137490,
+              "mesh": 150
             },
             "kalori": {
-              "frame": 312,
-              "calls": 58,
-              "triangles": 113256,
+              "frame": 301,
+              "calls": 40,
+              "triangles": 125246,
               "points": 0,
               "lines": 0
             },
             "isi": {
-              "mesin-induk": "mesin-induk-4tak-estimasi",
+              "mesin-induk": "mesin-induk-2tak-estimasi",
               "generator-1": "man-l23-30h",
               "generator-2": "man-l23-30h",
               "pompa-air-laut-1": "pompa-sentrifugal-generik",
@@ -2198,21 +2198,21 @@
               "ok": 42,
               "bentrok": 0,
               "putus": 4,
-              "panjang_m": 135.605415,
+              "panjang_m": 191.173878,
               "link": 46
             },
-            "frames": 291,
+            "frames": 286,
             "ao": {
-              "ms": 262,
-              "voxel": 0.1,
-              "sel": 2592000,
-              "vertex": 49850,
-              "mesh": 129
+              "ms": 527,
+              "voxel": 0.14,
+              "sel": 4310625,
+              "vertex": 111777,
+              "mesh": 138
             },
             "kalori": {
-              "frame": 325,
-              "calls": 104,
-              "triangles": 69052,
+              "frame": 320,
+              "calls": 139,
+              "triangles": 111380,
               "points": 0,
               "lines": 0
             },

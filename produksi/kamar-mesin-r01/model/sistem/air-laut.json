@@ -15,7 +15,7 @@
       "id": "sw-01",
       "dari": "sc-rendah.keluar",
       "ke": "saringan-1.masuk",
-      "dn": 200,
+      "dn": 250,
       "label": "Sea chest rendah ke saringan No.1",
       "katup": [
         {
@@ -29,7 +29,7 @@
       "id": "sw-02",
       "dari": "sc-tinggi.keluar",
       "ke": "saringan-2.masuk",
-      "dn": 200,
+      "dn": 250,
       "label": "Sea chest tinggi ke saringan No.2",
       "katup": [
         {
@@ -43,21 +43,21 @@
       "id": "sw-03",
       "dari": "saringan-1.keluar",
       "ke": "hdr-sw-isap.str1",
-      "dn": 200,
+      "dn": 250,
       "label": "Saringan No.1 ke kolektor isap"
     },
     {
       "id": "sw-04",
       "dari": "saringan-2.keluar",
       "ke": "hdr-sw-isap.xo",
-      "dn": 200,
+      "dn": 250,
       "label": "Pipa silang (cross-over) dari sisi kiri"
     },
     {
       "id": "sw-05",
       "dari": "hdr-sw-isap.p1",
       "ke": "pompa-air-laut-1.isap",
-      "dn": 100,
+      "dn": 150,
       "label": "Suction pompa air laut No.1",
       "katup": [
         {
@@ -71,7 +71,7 @@
       "id": "sw-06",
       "dari": "hdr-sw-isap.p2",
       "ke": "pompa-air-laut-2.isap",
-      "dn": 100,
+      "dn": 150,
       "label": "Suction pompa air laut No.2",
       "katup": [
         {
@@ -85,7 +85,7 @@
       "id": "sw-07",
       "dari": "pompa-air-laut-1.tekan",
       "ke": "hdr-sw-tekan.p1",
-      "dn": 80,
+      "dn": 100,
       "label": "Discharge pompa air laut No.1",
       "katup": [
         {
@@ -99,7 +99,7 @@
       "id": "sw-08",
       "dari": "pompa-air-laut-2.tekan",
       "ke": "hdr-sw-tekan.p2",
-      "dn": 80,
+      "dn": 100,
       "label": "Discharge pompa air laut No.2",
       "katup": [
         {
@@ -113,7 +113,7 @@
       "id": "sw-09",
       "dari": "hdr-sw-tekan.cooler",
       "ke": "cooler-lo.tabung_masuk",
-      "dn": 150,
+      "dn": 200,
       "label": "Ke LO cooler",
       "katup": [
         {
@@ -127,14 +127,14 @@
       "id": "sw-10",
       "dari": "cooler-lo.tabung_keluar",
       "ke": "cooler-jw.tabung_masuk",
-      "dn": 150,
+      "dn": 200,
       "label": "LO cooler ke JW cooler"
     },
     {
       "id": "sw-11",
       "dari": "cooler-jw.tabung_keluar",
       "ke": "ob-kanan.masuk",
-      "dn": 150,
+      "dn": 200,
       "label": "Ke overboard kanan",
       "katup": [
         {
@@ -148,14 +148,14 @@
       "id": "sw-12",
       "dari": "hdr-sw-tekan.dg",
       "ke": "hdr-sw-dg.masuk",
-      "dn": 80,
+      "dn": 100,
       "label": "Cabang ke cooler genset"
     },
     {
       "id": "sw-13",
       "dari": "hdr-sw-dg.dg1",
       "ke": "generator-1.sw_masuk",
-      "dn": 65,
+      "dn": 80,
       "label": "Masuk cooler generator No.1",
       "katup": [
         {
@@ -169,7 +169,7 @@
       "id": "sw-14",
       "dari": "hdr-sw-dg.dg2",
       "ke": "generator-2.sw_masuk",
-      "dn": 65,
+      "dn": 80,
       "label": "Masuk cooler generator No.2",
       "katup": [
         {
@@ -183,21 +183,21 @@
       "id": "sw-15",
       "dari": "generator-1.sw_keluar",
       "ke": "hdr-sw-buang-kiri.dg1",
-      "dn": 65,
+      "dn": 80,
       "label": "Keluar cooler generator No.1"
     },
     {
       "id": "sw-16",
       "dari": "generator-2.sw_keluar",
       "ke": "hdr-sw-buang-kiri.dg2",
-      "dn": 65,
+      "dn": 80,
       "label": "Keluar cooler generator No.2"
     },
     {
       "id": "sw-17",
       "dari": "hdr-sw-buang-kiri.ob",
       "ke": "ob-kiri.masuk",
-      "dn": 100,
+      "dn": 150,
       "label": "Ke overboard kiri",
       "katup": [
         {

@@ -27,7 +27,7 @@ Salin pola dari [kartu yang ada](../../produksi/kamar-mesin-r01/model/kartu/) da
 | 7 | Filter LO duplex / otomatis | `filter-lo` | `filter-oli` | `masuk` · `keluar` (DN80) | |
 | 8 | Tangki ekspansi air tawar | `tangki-ekspansi` | `tangki-ekspansi` | `keluar` (DN40) | Di flat kanan |
 | 9 | Botol angin start | `botol-angin-1/2` | `botol-angin` | `masuk` · `keluar` (DN32/40) | |
-| 10 | Mesin induk yang sepadan kapal kargo | `mesin-induk` | `mesin-induk` | `jw_masuk` · `jw_keluar` · `lo_masuk` · `udara_start` · `bb_masuk` · `bb_kembali` · `gas_buang` | Pemilik memilih tipe yang ada referensinya; Yanmar 6AYM-WET terlalu kecil untuk slot ini |
+| 10 | Mesin induk dua-tak (model nyata; R01 memakai bentuk perwakilan 6 silinder) | `mesin-induk` | `mesin-induk` | `jw_masuk` · `jw_keluar` · `lo_masuk` · `udara_start` · `bb_masuk` · `bb_kembali` · `gas_buang` | Pemilik memilih tipe yang ada referensinya (mis. dari foto kapal pemilik); Yanmar 6AYM-WET terlalu kecil untuk slot ini |
 
 ## Prioritas B — model sudah ada, perlu versi dunia + kartu terverifikasi
 

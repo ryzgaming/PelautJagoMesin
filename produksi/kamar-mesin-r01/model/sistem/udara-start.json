@@ -13,49 +13,49 @@
       "id": "ud-01",
       "dari": "kompresor-1.udara_keluar",
       "ke": "hdr-udara-isi.k1",
-      "dn": 32,
+      "dn": 40,
       "label": "Keluaran kompresor No.1"
     },
     {
       "id": "ud-02",
       "dari": "kompresor-2.udara_keluar",
       "ke": "hdr-udara-isi.k2",
-      "dn": 32,
+      "dn": 40,
       "label": "Keluaran kompresor No.2"
     },
     {
       "id": "ud-03",
       "dari": "hdr-udara-isi.b1",
       "ke": "botol-angin-1.masuk",
-      "dn": 32,
+      "dn": 40,
       "label": "Mengisi botol angin No.1"
     },
     {
       "id": "ud-04",
       "dari": "hdr-udara-isi.b2",
       "ke": "botol-angin-2.masuk",
-      "dn": 32,
+      "dn": 40,
       "label": "Mengisi botol angin No.2"
     },
     {
       "id": "ud-05",
       "dari": "botol-angin-1.keluar",
       "ke": "hdr-udara-start.b1",
-      "dn": 40,
+      "dn": 50,
       "label": "Keluar botol angin No.1"
     },
     {
       "id": "ud-06",
       "dari": "botol-angin-2.keluar",
       "ke": "hdr-udara-start.b2",
-      "dn": 40,
+      "dn": 50,
       "label": "Keluar botol angin No.2"
     },
     {
       "id": "ud-07",
       "dari": "hdr-udara-start.me",
       "ke": "mesin-induk.udara_start",
-      "dn": 50,
+      "dn": 65,
       "label": "Ke katup start utama mesin induk",
       "katup": [
         {
@@ -69,14 +69,14 @@
       "id": "ud-08",
       "dari": "hdr-udara-start.dg1",
       "ke": "generator-1.udara_start",
-      "dn": 32,
+      "dn": 40,
       "label": "Ke generator No.1"
     },
     {
       "id": "ud-09",
       "dari": "hdr-udara-start.dg2",
       "ke": "generator-2.udara_start",
-      "dn": 32,
+      "dn": 40,
       "label": "Ke generator No.2"
     }
   ],

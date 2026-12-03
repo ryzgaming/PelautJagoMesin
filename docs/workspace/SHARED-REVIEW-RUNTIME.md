@@ -72,9 +72,16 @@ and valve timing remain illustrative. Missing LO, fuel, HT and starting lumens
 must not acquire invented visible flow simply because a logical diagram exists.
 
 The adapter uses the canonical tour engine, camera candidate planner, live
-anchor/leader layout and controls. Preserved-engine cameras are constrained
-outside the physical model envelope; any compensating lens change is bounded
-and recorded in the diagnostic probe. A safe hidden label is not a successful
+anchor/leader layout and controls. Preserved-engine cameras default to the full model envelope; any compensating
+lens change is bounded and recorded in the diagnostic probe. Four MAN steps
+(mist catcher, exhaust transfer, LO pump and thermostat) have image-reviewed,
+data-only local inspection recipes. They may enter transparent inspection
+context, but still reject opaque mesh bounds and require a real visible surface
+or route anchor, an on-screen target and safe label placement. Their preferred
+direction is used only when those checks pass; otherwise the bounded candidate
+planner remains active. Local views cut directly, without interpolating through
+installed parts. All geometry stays installed. These recipes do not opt other
+machines into local inspection, and image review remains required. A safe hidden label is not a successful
 teaching view. Every step still requires independent desktop and emulated phone
 review before claiming compliance. `window.__omPreservedProbe()` reports exact
 asset hashes, operation state, subassembly members, camera and tour candidate

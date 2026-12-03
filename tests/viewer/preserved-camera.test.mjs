@@ -21,3 +21,17 @@ test('preserved planner evaluates cardinal alternatives outside the physical env
  const plan=b.planTour(T,model,[{o,mats:[o.material]}],camera,{target:'rotor',context:[]},390,580,{p:[-1,.25,0],t:[0,0,0]},choose,()=>({x:8,y:8}),false,{links:{}});
  assert.equal(plan.candidates.length,24);assert(!boundary.containsPoint(plan.fit.position));assert((plan.fit.fov||36)>=8);assert((plan.fit.fov||36)<=36);assert(plan.candidates.every(c=>c.cameraFov>=8&&c.cameraFov<=36));
 });
+test('scoped validated inspection recipe keeps real anchors and opaque-camera rejection',()=>{
+ const o=ring(),camera=new T.PerspectiveCamera(36,1,.01,100);camera.position.set(0,0,4);camera.lookAt(0,0,0);camera.updateMatrixWorld(true);
+ const boundary=new T.Box3(new T.Vector3(-5,-5,-5),new T.Vector3(5,5,5)),model={meshByName:{rotor:[o]},pickables:[o],coreBounds:new T.Box3().setFromObject(o),cameraBoundary:boundary,sampleSurfaceTriangles:true};
+ const step={target:'rotor',context:[],camera_envelope:'opaque_geometry_only',prefer_validated_direction:true};
+ const choose=c=>c.find(x=>x.az===180)||c[0],entries=[{o,mats:[o.material]}],place=()=>({x:8,y:8});
+ const plan=b.planTour(T,model,entries,camera,step,600,600,{p:[0,0,1],t:[0,0,0]},choose,place,false,{links:{}});
+ assert.equal(plan.selected.validatedDirection,true);assert.equal(plan.selected.az,0);assert(boundary.containsPoint(plan.fit.position));assert.equal(plan.quality,'candidate-clear');assert.equal(plan.candidates.length,24);
+ const wall=new T.Mesh(new T.BoxGeometry(3,3,8),new T.MeshStandardMaterial());wall.position.z=4.1;wall.updateMatrixWorld(true);entries.push({o:wall,mats:[wall.material]});
+ const blocked=b.planTour(T,model,entries,camera,step,600,600,{p:[0,0,1],t:[0,0,0]},choose,place,false,{links:{}});
+ assert.equal(blocked.selected.validatedDirection,false);assert.notEqual(blocked.selected.az,0);assert.equal(blocked.candidates.find(x=>x.az===0&&x.zoom===1).cameraInside,true);
+ // The same optional data cannot opt legacy models into the preserved contract.
+ const legacy=b.planTour(T,{...model,cameraBoundary:null},entries.slice(0,1),camera,step,600,600,{p:[0,0,1],t:[0,0,0]},choose,place,false,{links:{}});
+ assert.equal(legacy.selected.localInspection,false);assert.equal(legacy.candidates.length,16);
+});

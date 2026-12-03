@@ -9,6 +9,7 @@ Skrip ini adalah sumber buatan tim untuk membangun ulang kandidat dan menjalanka
 - `produksi/flow/build_flow.py`: generator carrier/rongga aliran ilustratif.
 - `produksi/tour/build_tour.py`: penulis data tur; bukan runtime atau bukti visibilitas.
 - `produksi/tempa/`: pemetaan material, dengan petunjuknya sendiri.
+- `produksi/apply_inspection_overrides.py`: menetapkan rangka penopang luar `SM_base_M1_0` sebagai transparan hanya saat X-ray aktif. Jalankan setelah normalisasi inventory: `python3 "$MAN_SOURCE/produksi/apply_inspection_overrides.py" --model-dir "$MAN_JOB/package/model"`. Geometri, inventory historis, fastener dan komponen dasar lainnya tidak diubah.
 - `qa/exterior/`: pemeriksa identitas/bounds, antarmuka, permukaan frame dan renderer.
 - `qa/flow/`: pemeriksa manifold carrier, probe sambungan/ribbon dan renderer.
 

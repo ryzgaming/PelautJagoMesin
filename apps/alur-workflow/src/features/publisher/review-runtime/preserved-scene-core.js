@@ -328,7 +328,7 @@ async function createSession({T,stage,sim,scene,renderer,canvas,camera,controls,
     const box = new T.Box3();
     for (const e of entries) if (e.obj.visible) box.expandByObject(e.obj);
     if (box.isEmpty()) return;
-    const center = box.getCenter(new T.Vector3()), direction = new T.Vector3(-0.6, 0.32, 0.74).normalize(), right = new T.Vector3(0, 1, 0).cross(direction).normalize(), up = direction.clone().cross(right).normalize(), tan = Math.tan(camera.fov * Math.PI / 360);
+    const center = box.getCenter(new T.Vector3()), direction = (camera.aspect < 1 ? new T.Vector3(-1, .45, .35) : new T.Vector3(-0.6, 0.32, 0.74)).normalize(), right = new T.Vector3(0, 1, 0).cross(direction).normalize(), up = direction.clone().cross(right).normalize(), tan = Math.tan(camera.fov * Math.PI / 360);
     let distance = 0;
     for (const e of entries) if (e.obj.visible) for (const { mesh } of e.meshes) {
       if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox();

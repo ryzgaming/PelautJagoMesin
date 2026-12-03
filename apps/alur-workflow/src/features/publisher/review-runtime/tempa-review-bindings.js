@@ -180,6 +180,10 @@
    const context=step.context.flatMap(id=>targetMeshes(model,id));
    const core=visibleCoreBounds(T,model);
    const focus=box.isEmpty()?core.clone():box.clone();
+   // Only preserved-model, evidence-backed recipes may use a local inspection
+   // camera. Opaque bounds and live surface/route anchors remain mandatory.
+   const localInspection=!!model.cameraBoundary&&step.camera_envelope==='opaque_geometry_only';
+   if(localInspection&&Array.isArray(step.focus_context))focus.union(boxOf(T,step.focus_context.flatMap(id=>targetMeshes(model,id))));
    // For installation-flow shots, retain the pump casing/nozzle connection
    // and the complete known link. A visible pipe alone is not installed context.
    // Do not enlarge unrelated component or isolated shots.
@@ -199,7 +203,7 @@
    const extent=focus.getSize(new T.Vector3()).length();
    // Flow already includes the entire connected casing and known route. Avoid
    // excessive empty space; fitView still reserves its projection safety margin.
-   focus.expandByScalar(routeLink?Math.max(.025,extent*.065):Math.max(.045,extent*.20));
+   focus.expandByScalar(localInspection&&Number.isFinite(step.focus_margin_m)?Math.max(.025,Math.min(.20,step.focus_margin_m)):(routeLink?Math.max(.025,extent*.065):Math.max(.045,extent*.20)));
    const pref=new T.Vector3(...view.p).sub(new T.Vector3(...view.t)).normalize();
    const yaw=Math.atan2(pref.x,pref.z),pitch=Math.asin(pref.y),rad=Math.PI/180;
    const c=new T.PerspectiveCamera(camera.fov,Math.max(.15,w/h),camera.near,Math.max(camera.far,80));
@@ -215,7 +219,7 @@
        fit.position.copy(fit.target).addScaledVector(dir,fit.distance*zoom);fit.distance*=zoom;
        // Preserved engines may contain several ghosted housings around a target.
        // Keep their camera outside the physical envelope; never clip through a shell.
-       if(model.cameraBoundary?.containsPoint(fit.position)){
+       if(!localInspection&&model.cameraBoundary?.containsPoint(fit.position)){
          const exit=new T.Ray(fit.target,dir).intersectBox(model.cameraBoundary,new T.Vector3());
          if(exit){const oldDistance=fit.distance,newDistance=Math.max(oldDistance,exit.distanceTo(fit.target)+.08);
            fit.position.copy(fit.target).addScaledVector(dir,newDistance);fit.distance=newDistance;
@@ -237,14 +241,16 @@
        candidates.push({fit,anchor,az,el,zoom,metrics:{cameraFov:c.fov,anchorClear:!!anchor,anchorOnscreen:!!q?.on,labelFits:!!layout,contextVisible,routeVisible,routeSamples:samples.length,focusSpan,labelCover:cover,cameraInside:inside,turn}});
      }
    }
-   const best=choose(candidates.filter(x=>!x.metrics.cameraInside));
+   const safe=candidates.filter(x=>!x.metrics.cameraInside);
+   const preferred=localInspection&&step.prefer_validated_direction===true?safe.find(x=>x.az===0&&x.el===0&&x.zoom===1&&x.metrics.anchorClear&&x.metrics.anchorOnscreen&&x.metrics.labelFits):null;
+   const best=preferred||choose(safe);
    const valid=best&&best.metrics.anchorClear&&best.metrics.anchorOnscreen&&best.metrics.labelFits;
    // In isolation the coupling is procedural, so its baked core box can be empty.
    // If no candidate survives, fit all *visible* physical meshes instead.
    const fallback=boxOf(T,entries.filter(e=>isVisible(e.o)&&!e.o.isInstancedMesh).map(e=>e.o));
    const fit=best?.fit||fitView(T,fallback.isEmpty()?(core.isEmpty()?model.coreBounds:core):fallback,view,c.aspect,c.fov);
    return {fit,box,targets,anchor:valid?best.anchor:null,quality:valid?'candidate-clear':'needs-visual-review',
-     candidates:candidates.map(x=>({az:x.az,el:x.el,zoom:x.zoom,...x.metrics})),selected:best?{az:best.az,el:best.el,zoom:best.zoom,fov:best.fit.fov||camera.fov,score:best.score}:null};
+     candidates:candidates.map(x=>({az:x.az,el:x.el,zoom:x.zoom,...x.metrics})),selected:best?{az:best.az,el:best.el,zoom:best.zoom,fov:best.fit.fov||camera.fov,score:best.score,validatedDirection:!!preferred,localInspection}:null};
  }
  root.TempaReviewBindings={fitView,visibleCoreBounds,visibleModelBounds,framing,pipeRoutes,targetMeshes,boxOf,project,screenRect,visibleSurface,routeSamplePoints,visibleRoutePoints,routeAnchor,routeVisibility,planTour};
 })(typeof window!=='undefined'?window:globalThis);

@@ -101,6 +101,59 @@ class ToolkitTests(unittest.TestCase):
         report['findings'] = [{'id': 'Q1', 'severity': 'minor', 'state': 'open'}]
         self.assertFalse(self.put(report)['ready_for_private_review'])
 
+    def test_additional_tour_and_material_failures_override_declared_pass(self):
+        for name in ('tour_visibility', 'material_realism'):
+            with self.subTest(check=name):
+                report = self.valid_contract_fixture()
+                report['checks'][name] = {'status': 'FAIL', 'evidence': ['qa/evidence.txt']}
+                result = self.put(report)
+                self.assertEqual(result['audit_status'], 'FAIL', result)
+                self.assertFalse(result['ready_for_private_review'])
+
+    def test_additional_checks_are_fail_closed_for_unknown_status_or_missing_evidence(self):
+        for value in ({'status': 'APPROVED', 'evidence': ['qa/evidence.txt']},
+                      {'status': 'PASS', 'evidence': []},
+                      {'status': 'N/A'}, None):
+            with self.subTest(value=value):
+                report = self.valid_contract_fixture()
+                report['checks']['new_gate'] = value
+                result = self.put(report)
+                self.assertEqual(result['audit_status'], 'UNVERIFIED', result)
+                self.assertFalse(result['ready_for_private_review'])
+                self.assertTrue(any('new_gate' in error for error in result['errors']))
+
+    def test_missing_role_is_not_reported_as_duplicate_actor(self):
+        report = self.valid_contract_fixture()
+        report['roles'] = [r for r in report['roles'] if r['role'] != 'freshwater']
+        result = self.put(report)
+        self.assertFalse(result['ready_for_private_review'])
+        self.assertIn('Missing role: freshwater', result['errors'])
+        self.assertFalse(any('Duplicate agent' in error or 'separate agent' in error for error in result['errors']))
+
+    def test_missing_agent_id_is_not_reported_as_duplicate_actor(self):
+        report = self.valid_contract_fixture()
+        report['roles'][0]['agent_id'] = None
+        result = self.put(report)
+        self.assertFalse(result['ready_for_private_review'])
+        self.assertIn('Missing agent ID: documents', result['errors'])
+        self.assertFalse(any('Duplicate agent' in error for error in result['errors']))
+
+    def test_actual_duplicate_actor_still_blocks_review(self):
+        report = self.valid_contract_fixture()
+        report['roles'][1]['agent_id'] = report['roles'][0]['agent_id']
+        result = self.put(report)
+        self.assertFalse(result['ready_for_private_review'])
+        self.assertIn('Duplicate agent IDs across production roles: agent-documents', result['errors'])
+        self.assertFalse(any('Missing role:' in error for error in result['errors']))
+
+    def test_duplicate_role_record_still_blocks_review(self):
+        report = self.valid_contract_fixture()
+        report['roles'].append(dict(report['roles'][0]))
+        result = self.put(report)
+        self.assertFalse(result['ready_for_private_review'])
+        self.assertIn('Duplicate role: documents', result['errors'])
+        self.assertNotIn('Missing role: documents', result['errors'])
+
     def test_four_real_views_are_required(self):
         report = self.valid_contract_fixture()
         for view in list(t.VIEWS)[:3]:

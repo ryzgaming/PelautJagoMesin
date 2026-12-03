@@ -47,6 +47,4 @@ Alat bersama: [Engine Studio](../../agensi/engine-studio/README.md),
 
 ## Status 3 Desember 2026
 
-Integrasi kandidat ke runtime bersama sedang dikerjakan. QA belum lulus penuh;
-uji geometri, aliran, material, tur, desktop/HP dan akses website harus terikat
-hash akhir. Keberadaan kode atau manifest bukan bukti kandidat telah tampil di Alur.
+Integrasi kandidat menggunakan runtime bersama; perubahan ditinjau melalui [PR #78](https://github.com/ryzgaming/PelautJagoMesin/pull/78). QA belum lulus penuh. Lihat [status QA dan batas bukti](agensi/qa/STATUS.md) sebelum melanjutkan dengan AI lain. Keberadaan kode, tes otomatis atau manifest bukan bukti kandidat telah tampil dan diperiksa pada website asli. Produk katalog aktif belum diganti.

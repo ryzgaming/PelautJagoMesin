@@ -7,6 +7,7 @@
 - Order mematok identitas registry, kontrak satu website/runtime, free tier, deduplikasi aset privat serta gerbang material Tempa, kamera tur, anotasi dan bahasa maritim dengan spesialis nyata.
 - Review siap penggantian memerlukan bukti inline pada website asli, semua langkah tur di desktop/HP/landscape, akses privat dan regresi Worker. Antrean historis tunduk pada mandat dan kepemilikan sesi terbaru.
 - Tidak menjalankan worker/agen, memigrasi model lama, mengubah katalog, atau menyatakan kualitas model hanya karena perintah verifikasi lulus.
+- Validator menerima pemeriksaan mutu tambahan sebagai gerbang wajib ketika dideklarasikan: kegagalan tur/material tidak boleh terabaikan. Status tak dikenal atau bukti kosong menolak kelulusan. Diagnosis role hilang dibedakan dari aktor/role duplikat; 47 tes toolkit lulus.
 
 ## 1.0.0 — 30 November 2026
 

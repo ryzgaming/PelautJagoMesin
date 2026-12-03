@@ -338,12 +338,22 @@ const def={
 def.build=function(c){
 const {THREE,G,grp,mat,mesh,addInst,polarPlaces}=c;
     const tubeGroup=grp('tube_bundle'),metal=mat('baja_tahan_karat'),steel=mat('baja_seng'),g=grp('fasteners');
-    const tube=G.ring(0.0125,0.016,-0.9470000000000001,0.9470000000000001,24,.0004);
+    const tube=G.ring(.0125,.016,-.947,.947,32,.0004);
+    // Section the central tube physically, exposing its lumen and two wall lands.
+    // This is a display cut, not a tube deformation or a leak.
+    const sh=new THREE.Shape();
+    for(let i=0;i<=24;i++){const a=i*Math.PI/24,u=-.016*Math.sin(a),v=.016*Math.cos(a);if(i===0)sh.moveTo(u,v);else sh.lineTo(u,v);}
+    for(let i=24;i>=0;i--){const a=i*Math.PI/24;sh.lineTo(-.0125*Math.sin(a),.0125*Math.cos(a));}
+    sh.closePath();
+    const section=G.withAux(new THREE.ExtrudeGeometry(sh,{depth:1.894,bevelEnabled:false,steps:1,curveSegments:1}).rotateY(Math.PI/2).translate(-.947,0,0));
     for(let q=-3;q<=3;q++)for(let r=-3;r<=3;r++)if(Math.abs(q+r)<=3){
       const y=0.34+0.048*(q+r/2),z=0.048*Math.sqrt(3)*r/2;
       const o=mesh(tube,metal,tubeGroup,'tube_bundle');o.position.set(0,y,z);
       // The negative-Z tubes are removed in the section view, not clipped into a fictitious solid.
       if(z<-.0001)c.hideInCut.push(o);
+      if(q===0&&r===0){
+        const cut=mesh(section,metal,tubeGroup,'tube_bundle');cut.position.copy(o.position);c.both(o,cut);
+      }
     }
     for(const s of [-1,1]){
       const x=s*(0.92+.055);

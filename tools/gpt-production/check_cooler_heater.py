@@ -71,3 +71,50 @@ for pkg,m in [('cooler-heater-plate-r01',p),('cooler-heater-shell-tube-r01',s)]:
     assert set(d['mesh'])<=set(d['bagian'])<=set(d['urai'])
     assert all(v['k'] is False for v in d['bagian'].values())
 print("COOLER_HEATER_SOURCE_PASS: plate holes, spacing, shell/nozzle bores, tube sheet bores, 37 tube envelope; not visual QA")
+
+
+# Read the same route data as the owner viewer. Check the real source solids,
+# NOT only the center line or an arbitrary pipe radius. Still a sampling check,
+# not CFD, pressure qualification or a proof of every simplified baked triangle.
+import math
+route_doc=json.loads((ROOT/'produksi/cooler-heater-shell-tube-r01/model/assets/routes.json').read_text())
+assert route_doc['modelId']==s.ID and set(route_doc['links'])=={'tube_demo','shell_demo'}
+report={}
+for name,link in route_doc['links'].items():
+    assert link['status']=='partial' and link['geometry_basis']=='UNVERIFIED'
+    span=link['spans'][0];pts=np.asarray(span['points'],dtype=float)
+    radius=span['radius_m'];cloud=[]
+    for a,b in zip(pts[:-1],pts[1:]):
+        delta=b-a;length=np.linalg.norm(delta)
+        assert length>0
+        axis=delta/length;u=np.cross(axis,[0.,0.,1.])
+        if np.linalg.norm(u)<1e-8: u=np.cross(axis,[1.,0.,0.])
+        u/=np.linalg.norm(u);v=np.cross(axis,u)
+        centers=np.linspace(a,b,math.ceil(length/.002)+1)
+        cloud.append(centers)
+        for rr in (radius/2,radius+.002):
+            for theta in np.arange(16)*2*np.pi/16:
+                cloud.append(centers+rr*(u*np.cos(theta)+v*np.sin(theta)))
+    xyz=np.concatenate(cloud);x,y,z=xyz.T
+    solid=np.full(len(x),10.)
+    for part in s.PARTS:
+        solid=np.minimum(solid,part.sdf(x,y,z))
+    for cy,cz in s.CENTERS:
+        rho=np.hypot(y-cy,z-cz)
+        annulus=s.sub(s.cyl2(rho,x,s.TR,-s.L-.027,s.L+.027),s.cyl2(rho,x,s.TI,-s.L-.04,s.L+.04))
+        solid=np.minimum(solid,annulus)
+    if name=='shell_demo':
+        cavity=s.shell_cav(x,y,z)
+        # Shell circuit never enters a tube bore or the water boxes.
+        assert np.max(np.abs(x))<s.L
+        for cy,cz in s.CENTERS:
+            assert np.min(np.hypot(y-cy,z-cz))>s.TR
+    else:
+        assert np.max(np.hypot(y-s.H,z))<s.TI
+        tube=s.cyl2(np.hypot(y-s.H,z),x,s.TI,-s.L-.028,s.L+.028)
+        cavity=np.minimum(tube,np.minimum(s.head_cav_at(-1)(x,y,z),s.head_cav_at(1)(x,y,z)))
+    assert np.all(np.isfinite(solid)) and np.all(np.isfinite(cavity))
+    assert np.min(solid)>.0005,(name,'solid clearance',float(np.min(solid)))
+    assert np.max(cavity)<-.0005,(name,'cavity',float(np.max(cavity)))
+    report[name]={'samples':len(x),'min_sampled_solid_m':round(float(np.min(solid)),6),'max_sampled_cavity_m':round(float(np.max(cavity)),6)}
+print('SHELL_TUBE_FLOW_SDF_SAMPLES '+json.dumps(report,sort_keys=True))

@@ -27,7 +27,7 @@ if(isShell){
  const folder='cooler-heater-shell-tube-r01',id='cooler_heater_shell_tube';
  const p=JSON.parse(read('.agents/skills/tempa/references/preset-material.json'));
  const pack=JSON.parse(read('dist/alur/tempa/'+folder+'/'+id+(process.argv[1]==='full'?'.json':'-lite.json')));
- const libraries=['tempa-material.js','tempa-stage.js','tempa-model.js'].map(x=>read(t+x)).join('\n')+'\n'+read('produksi/'+folder+'/agensi/produksi/tempa/'+id+'.js')+'\n'+read(root+'tempa-review-bindings.js')+'\n'+read(root+'tempa-reconstruction.js');
+ const libraries=['tempa-material.js','tempa-stage.js','tempa-model.js'].map(x=>read(t+x)).join('\n')+'\n'+read('produksi/'+folder+'/agensi/produksi/tempa/'+id+'.js')+'\n'+read('.agents/skills/animasi-aliran-mesin/scripts/flow-ribbons.js')+'\nwindow.__omTempaFlowStyle='+read('.agents/skills/animasi-aliran-mesin/references/gaya-efek.json')+';\nwindow.__omShellTubeRoutes='+read('produksi/'+folder+'/model/assets/routes.json')+';\n'+read(root+'tempa-review-bindings.js')+'\n'+read(root+'tempa-reconstruction.js');
  fs.writeFileSync(1,m.exports.assembleTempaDraft(folder,read(root+'viewer.html'),{source:libraries,presets:p.preset,environment:p.lingkungan,reconstruction:pack},{three:read('dist/assets/three.min.js'),orbit:read('dist/assets/OrbitControls.js')}));
  process.exit(0);
 }
@@ -83,7 +83,7 @@ def run(browser, width, height, pack, fallback=False, shell=False):
         probe = f.evaluate("()=>window.__omTempaReconstructionProbe()")
         assert probe["renderer"]=="WebGL" and probe["source"]=="canonical-sdf-pack", probe
         assert probe["framing"]["allInFrame"], probe
-        assert probe["flow"]==("not-integrated" if shell else "partial-estimated-installation") and not probe["flowVisible"], probe
+        assert probe["flow"]==("partial-estimated-exchanger" if shell else "partial-estimated-installation") and not probe["flowVisible"], probe
         assert probe["look"]["active"] is (not fallback), probe
         if shell:
             assert probe["model"]=="cooler_heater_shell_tube", probe
@@ -94,7 +94,8 @@ def run(browser, width, height, pack, fallback=False, shell=False):
         assert f.locator("#status").text_content()==""
         assert f.evaluate("()=>THREE.REVISION")== "128"
         if shell:
-            assert not f.locator("#r12-mcc").is_visible()
+            assert f.locator("#r12-mcc").is_visible()
+            assert f.locator("#r12-mcc").get_attribute("aria-label")=="Sirkulasi dua fluida · ilustrasi"
             f.locator('[data-mode=explore]').click(timeout=60000)
             wait_eval(f, "()=>window.__omTempaReconstructionProbe().mode==='urai'", timeout=120000)
             assert f.evaluate("()=>window.__omTempaReconstructionProbe().spread") == .5
@@ -115,6 +116,21 @@ def run(browser, width, height, pack, fallback=False, shell=False):
             assert "Tube bundle" in f.locator("#om-label-name").text_content()
             f.locator("#close").click(timeout=60000)
             f.locator("#om-label-close").click(timeout=60000)
+            f.locator("#main-play").click(timeout=60000)
+            wait_eval(f,"()=>{const p=window.__omTempaReconstructionProbe();return p.mode==='potongan'&&p.running&&p.flowVisible&&p.tubeProbe.phase_m>0&&p.shellProbe.phase_m>0}",timeout=120000,errors=errors)
+            f.locator("#r12-pause").click(timeout=60000)
+            before=f.evaluate("()=>window.__omTempaReconstructionProbe()")
+            time.sleep(.3)
+            after=f.evaluate("()=>window.__omTempaReconstructionProbe()")
+            assert before["paused"] and after["paused"] and after["spin"]==0
+            assert before["tubeProbe"]["phase_m"]==after["tubeProbe"]["phase_m"]
+            assert before["shellProbe"]["phase_m"]==after["shellProbe"]["phase_m"]
+            page.locator("#model").screenshot(path=str(OUT/f"{name}-both-circuits.png"),timeout=120000,animations="disabled")
+            f.locator("#r12-pause").click(timeout=60000)
+            wait_eval(f,"(phase)=>window.__omTempaReconstructionProbe().tubeProbe.phase_m>phase",arg=after["tubeProbe"]["phase_m"],timeout=120000,errors=errors)
+            f.locator("#r12-stop").click(timeout=60000)
+            assert f.evaluate("()=>!window.__omTempaReconstructionProbe().flowVisible&&!window.__omTempaReconstructionProbe().running")
+            f.locator('[data-mode=system]').click(timeout=60000)
         elif fallback:
             assert "Pencahayaan standar" in f.locator("#r12-instrument-strip small").text_content()
         else:

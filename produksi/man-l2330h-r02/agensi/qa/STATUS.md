@@ -26,11 +26,15 @@ Keempat GLB diimpor ulang ke Blender: **914 mesh dapat dipilih, 378.627 segitiga
 - Fixture canonical memakai pemuatan checksum/dekompresi di host dan iframe sandbox. Desktop 1280×800, portrait 390×844 dan landscape 844×390 diuji dengan WebGL2 SwiftShader. Injektor 12 bagian dan fuel pump 21 bagian dapat dieksplor; Start/interlock, jeda/lanjut/stop, X-ray, urai/kembali dan template diuji. Marker landscape yang dahulu saling menutup sudah berhasil diklik ulang pada loader `09ef50db…`.
 - Audio sintetis diuji dari gesture Start dan sinyal analyser: aktif saat operasi, senyap setelah jeda/mute/stop. Tidak ada klaim penilaian mendengar atau speaker HP fisik. Strip dua sudut menunjukkan crank/rod/piston bergerak terkait; tidak membuktikan semua poros dan dinamika OEM.
 
-## Tur: masih diperbaiki, belum PASS
+## Tur final: 144 frame diperiksa, dengan batas keterbacaan
 
-48 frame desktop (16 langkah × awal/tengah/akhir) telah dibuka oleh QA. Kegagalan nyata ditemukan pada starter (langkah 1/2 terhalang frame), exhaust transfer (10 terlalu jauh), LO pump (12 edge-on sehingga pasangan gear tidak terbaca), dan thermostat (13 tertutup cooler tubes). Detail mist catcher (5) dan HT impeller (15) belum cukup jelas untuk pengesahan edukasi penuh.
+**144 frame** (16 langkah × awal/tengah/akhir × desktop 1366×768, portrait 390×844 dan landscape 844×390) telah dibuka oleh QA independen melalui 12 lembar frame dan gambar detail terpilih. Runtime fixture: `4f8aadebe6012a0810ef7fceaa34f9de7eca2bc58e70ffeed6c7d3cb8d480f43`; metadata paket: `79b5d21b74e041a16b54a194f9c0fb5eac1be314b1223fe421db66e75d3a6260`.
 
-Koreksi terbatas sedang diintegrasikan: klasifikasi X-ray outer frame, kamera rute lokal, sudut muka gear, pandangan bawah thermostat, serta fit awal portrait. Kandidat sudut gear dan thermostat lebih jelas pada gambar yang diperiksa, tetapi **bukan pengganti pengujian final semua langkah pada desktop/HP**. Jangan menghapus mesh atau mengubah nama target agar suatu skor kamera lulus. Hasil final akan memperbarui bagian ini.
+Perbaikan sudah diterapkan dan diperiksa: frame luar mengikuti X-ray, rute exhaust difokuskan lokal, dua muka gear LO pump terlihat, thermostat terlihat di bawah cooler, serta fit awal portrait lebih besar tanpa memotong mesin/base. Kegagalan desktop lama pada langkah 1/2/10/12/13 tidak disembunyikan; bukti sebelum koreksi tetap disimpan.
+
+Tidak ditemukan kontrol keluar viewport atau target label ber-ID salah pada 144 frame ini. Target komponen tetap dapat dilihat. Ada batas keterbacaan: shaft/konteks starter pada seek portrait/landscape sebagian tertutup balok; kompresor desktop terlihat dari sisi; sebagian konteks impeller HT tertutup pipa dan kontras X-ray lebih rendah. Ini bukan pengesahan lengkap bentuk, engagement ring gear, aliran atau proses OEM. Kartu/panah yang tidak mempunyai anchor aman disembunyikan; penjelasan tetap ada di detail.
+
+**Penting untuk memahami bukti:** 144 frame berasal dari seek ke pose terpilih, bukan rekaman autoplay kontinu. Pengujian terpisah untuk perpindahan otomatis, toggle label/X-ray dan pemulihan kamera/jam sedang berlangsung; hasilnya belum diklaim di dokumen ini. Akses owner-only di website produksi juga masih diverifikasi terpisah. Status delivery terbaru dan hasil lanjutan mengikuti **PR #78 di repositori ini**. Tidak ada klaim seluruh tur PASS atau model READY.
 
 ## Batas sumber dan sistem
 

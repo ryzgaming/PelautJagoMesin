@@ -51,8 +51,28 @@
   ],
   "limits": [
     "Semua dimensi, jumlah plate dan material adalah estimasi visual pendidikan.",
-    "Gasket awal memperlihatkan perapat perimeter, belum pola distributor port per plate.",
+    "Pola gasket port A/B berselang-seling dan ring ujung merupakan rancangan edukatif; validasi kebocoran dan lintasan fluida belum dilakukan.",
     "Belum ada rating tekanan, temperatur, kapasitas, part number OEM, jalur fluida terverifikasi atau QA independen.",
-    "Jarak akhir frame/pressure plate, gasket port, detail penguncian dan compression dimension masih memerlukan penyelesaian; jangan gunakan sebagai desain bejana bertekanan."
-  ]
+    "Compression dimension, toleransi dan detail penguncian tetap tidak diketahui; jangan gunakan sebagai desain bejana bertekanan."
+  ],
+  "sealLayout": {
+    "status": "ILLUSTRATIVE_UNVERIFIED",
+    "alternatingChannels": [
+      "A",
+      "B"
+    ],
+    "isolatedPortPairs": [
+      [
+        "B_IN",
+        "B_OUT"
+      ],
+      [
+        "A_IN",
+        "A_OUT"
+      ]
+    ],
+    "endSeals": "four rings at each end; rear manifold blind",
+    "ringOuterRadius": 0.075,
+    "ringInnerRadius": 0.066
+  }
 }

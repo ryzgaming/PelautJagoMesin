@@ -3,7 +3,7 @@
 const def={
   "id": "cooler_heater_shell_tube",
   "judul": "Shell-and-Tube Cooler / Heater",
-  "catatan": "Model generik edukatif. Dimensi, material dan jumlah estimasi. Belum OEM, bake dan QA independen.",
+  "catatan": "Model generik edukatif. Dimensi, material dan jumlah estimasi. OEM, revisi bake dan QA independen belum terverifikasi.",
   "data": {
     "penuh": "out/cooler_heater_shell_tube.json",
     "lite": "out/cooler_heater_shell_tube-lite.json"
@@ -43,6 +43,12 @@ const def={
     },
     "baffle_03": {
       "grup": "baffle_03"
+    },
+    "seal_front": {
+      "grup": "seal_front"
+    },
+    "seal_rear": {
+      "grup": "seal_rear"
     }
   },
   "bagian": {
@@ -122,6 +128,20 @@ const def={
       "m": "Baja (estimasi)",
       "e": "Jumlah visual, belum part number OEM.",
       "k": false
+    },
+    "seal_front": {
+      "n": "Inlet head gasket",
+      "f": "Perapat water box ke tube sheet; bore tetap terbuka.",
+      "m": "Material perapat (estimasi)",
+      "e": "Susunan generik edukatif; bukan part OEM.",
+      "k": false
+    },
+    "seal_rear": {
+      "n": "Outlet head gasket",
+      "f": "Perapat water box ke tube sheet; bore tetap terbuka.",
+      "m": "Material perapat (estimasi)",
+      "e": "Susunan generik edukatif; bukan part OEM.",
+      "k": false
     }
   },
   "urai": {
@@ -179,6 +199,16 @@ const def={
       0,
       0.15,
       0
+    ],
+    "seal_front": [
+      -0.41,
+      0,
+      0
+    ],
+    "seal_rear": [
+      0.41,
+      0,
+      0
     ]
   },
   "sembunyiRakitan": [],
@@ -202,10 +232,11 @@ const def={
         0
       ],
       "p": [
-        -2.8,
-        1.7,
-        -3.4
-      ]
+        -2.6,
+        2,
+        -5.2
+      ],
+      "fit": 1.15
     },
     "potongan": {
       "t": [
@@ -214,10 +245,11 @@ const def={
         0
       ],
       "p": [
-        -2.8,
-        1.7,
-        -3.4
-      ]
+        -1.8,
+        1.3,
+        -4.8
+      ],
+      "fit": 1.1
     }
   },
   "sudutQA": {
@@ -248,8 +280,8 @@ const def={
     "kiri": {
       "p": [
         0,
-        0.65,
-        -3
+        0.8240000000000001,
+        -4.800000000000001
       ],
       "t": [
         0,
@@ -260,8 +292,8 @@ const def={
     "kanan": {
       "p": [
         0,
-        0.65,
-        3
+        0.8240000000000001,
+        4.800000000000001
       ],
       "t": [
         0,
@@ -272,8 +304,8 @@ const def={
     "atas": {
       "p": [
         0,
-        3,
-        0.01
+        4.5840000000000005,
+        0.016
       ],
       "t": [
         0,

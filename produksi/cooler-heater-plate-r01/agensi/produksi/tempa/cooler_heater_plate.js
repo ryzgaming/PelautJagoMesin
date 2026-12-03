@@ -3,7 +3,7 @@
 const def={
   "id": "cooler_heater_plate",
   "judul": "Plate Heat Exchanger",
-  "catatan": "Model generik edukatif. Dimensi, material dan jumlah estimasi. Belum OEM, bake dan QA independen.",
+  "catatan": "Model generik edukatif. Dimensi, material dan jumlah estimasi. OEM, revisi bake dan QA independen belum terverifikasi.",
   "data": {
     "penuh": "out/cooler_heater_plate.json",
     "lite": "out/cooler_heater_plate-lite.json"
@@ -106,6 +106,12 @@ const def={
     },
     "plate_12": {
       "grup": "plate_12"
+    },
+    "gasket_end_front": {
+      "grup": "gasket_end_front"
+    },
+    "gasket_end_rear": {
+      "grup": "gasket_end_rear"
     }
   },
   "bagian": {
@@ -166,8 +172,8 @@ const def={
       "k": false
     },
     "gasket_01": {
-      "n": "Gasket perimeter 01",
-      "f": "Perapat perimeter; pola pemisah port belum dimodelkan.",
+      "n": "Gasket channel 01",
+      "f": "Perapat tepi dan dua port B; channel A terbuka.",
       "m": "Elastomer (estimasi)",
       "e": "Rekonstruksi edukatif; bukan data OEM.",
       "k": false
@@ -180,8 +186,8 @@ const def={
       "k": false
     },
     "gasket_02": {
-      "n": "Gasket perimeter 02",
-      "f": "Perapat perimeter; pola pemisah port belum dimodelkan.",
+      "n": "Gasket channel 02",
+      "f": "Perapat tepi dan dua port A; channel B terbuka.",
       "m": "Elastomer (estimasi)",
       "e": "Rekonstruksi edukatif; bukan data OEM.",
       "k": false
@@ -194,8 +200,8 @@ const def={
       "k": false
     },
     "gasket_03": {
-      "n": "Gasket perimeter 03",
-      "f": "Perapat perimeter; pola pemisah port belum dimodelkan.",
+      "n": "Gasket channel 03",
+      "f": "Perapat tepi dan dua port B; channel A terbuka.",
       "m": "Elastomer (estimasi)",
       "e": "Rekonstruksi edukatif; bukan data OEM.",
       "k": false
@@ -208,8 +214,8 @@ const def={
       "k": false
     },
     "gasket_04": {
-      "n": "Gasket perimeter 04",
-      "f": "Perapat perimeter; pola pemisah port belum dimodelkan.",
+      "n": "Gasket channel 04",
+      "f": "Perapat tepi dan dua port A; channel B terbuka.",
       "m": "Elastomer (estimasi)",
       "e": "Rekonstruksi edukatif; bukan data OEM.",
       "k": false
@@ -222,8 +228,8 @@ const def={
       "k": false
     },
     "gasket_05": {
-      "n": "Gasket perimeter 05",
-      "f": "Perapat perimeter; pola pemisah port belum dimodelkan.",
+      "n": "Gasket channel 05",
+      "f": "Perapat tepi dan dua port B; channel A terbuka.",
       "m": "Elastomer (estimasi)",
       "e": "Rekonstruksi edukatif; bukan data OEM.",
       "k": false
@@ -236,8 +242,8 @@ const def={
       "k": false
     },
     "gasket_06": {
-      "n": "Gasket perimeter 06",
-      "f": "Perapat perimeter; pola pemisah port belum dimodelkan.",
+      "n": "Gasket channel 06",
+      "f": "Perapat tepi dan dua port A; channel B terbuka.",
       "m": "Elastomer (estimasi)",
       "e": "Rekonstruksi edukatif; bukan data OEM.",
       "k": false
@@ -250,8 +256,8 @@ const def={
       "k": false
     },
     "gasket_07": {
-      "n": "Gasket perimeter 07",
-      "f": "Perapat perimeter; pola pemisah port belum dimodelkan.",
+      "n": "Gasket channel 07",
+      "f": "Perapat tepi dan dua port B; channel A terbuka.",
       "m": "Elastomer (estimasi)",
       "e": "Rekonstruksi edukatif; bukan data OEM.",
       "k": false
@@ -264,8 +270,8 @@ const def={
       "k": false
     },
     "gasket_08": {
-      "n": "Gasket perimeter 08",
-      "f": "Perapat perimeter; pola pemisah port belum dimodelkan.",
+      "n": "Gasket channel 08",
+      "f": "Perapat tepi dan dua port A; channel B terbuka.",
       "m": "Elastomer (estimasi)",
       "e": "Rekonstruksi edukatif; bukan data OEM.",
       "k": false
@@ -278,8 +284,8 @@ const def={
       "k": false
     },
     "gasket_09": {
-      "n": "Gasket perimeter 09",
-      "f": "Perapat perimeter; pola pemisah port belum dimodelkan.",
+      "n": "Gasket channel 09",
+      "f": "Perapat tepi dan dua port B; channel A terbuka.",
       "m": "Elastomer (estimasi)",
       "e": "Rekonstruksi edukatif; bukan data OEM.",
       "k": false
@@ -292,8 +298,8 @@ const def={
       "k": false
     },
     "gasket_10": {
-      "n": "Gasket perimeter 10",
-      "f": "Perapat perimeter; pola pemisah port belum dimodelkan.",
+      "n": "Gasket channel 10",
+      "f": "Perapat tepi dan dua port A; channel B terbuka.",
       "m": "Elastomer (estimasi)",
       "e": "Rekonstruksi edukatif; bukan data OEM.",
       "k": false
@@ -306,8 +312,8 @@ const def={
       "k": false
     },
     "gasket_11": {
-      "n": "Gasket perimeter 11",
-      "f": "Perapat perimeter; pola pemisah port belum dimodelkan.",
+      "n": "Gasket channel 11",
+      "f": "Perapat tepi dan dua port B; channel A terbuka.",
       "m": "Elastomer (estimasi)",
       "e": "Rekonstruksi edukatif; bukan data OEM.",
       "k": false
@@ -325,21 +331,35 @@ const def={
       "m": "Baja (estimasi)",
       "e": "8 batang ilustratif; bukan jumlah OEM.",
       "k": false
+    },
+    "gasket_end_front": {
+      "n": "Frame port seals",
+      "f": "Empat ring menutup sambungan frame ke plate pertama.",
+      "m": "Material perapat (estimasi)",
+      "e": "Susunan generik edukatif; bukan part OEM.",
+      "k": false
+    },
+    "gasket_end_rear": {
+      "n": "End port seals",
+      "f": "Empat ring mengakhiri manifold pada pressure plate.",
+      "m": "Material perapat (estimasi)",
+      "e": "Susunan generik edukatif; bukan part OEM.",
+      "k": false
     }
   },
   "urai": {
     "frame": [
-      -0.28,
+      -0.58,
       0,
       0
     ],
     "pressure": [
-      0.36,
+      0.6,
       0,
       0
     ],
     "ports": [
-      -0.47,
+      -0.77,
       0,
       0
     ],
@@ -349,7 +369,7 @@ const def={
       0
     ],
     "support": [
-      0.55,
+      0.78,
       0,
       0
     ],
@@ -482,6 +502,16 @@ const def={
       0,
       0,
       0.24
+    ],
+    "gasket_end_front": [
+      -0.48,
+      0,
+      0
+    ],
+    "gasket_end_rear": [
+      0.52,
+      0,
+      0
     ]
   },
   "sembunyiRakitan": [],
@@ -500,15 +530,16 @@ const def={
     },
     "urai": {
       "t": [
-        0.08,
+        0.13,
         0.58,
         0
       ],
       "p": [
-        -1.85,
-        1.48,
-        -2.2
-      ]
+        -2.6,
+        1.65,
+        -3.25
+      ],
+      "fit": 1.18
     },
     "potongan": {
       "t": [
@@ -517,9 +548,9 @@ const def={
         0
       ],
       "p": [
-        -1.85,
-        1.48,
-        -2.2
+        -0.7,
+        1.12,
+        -2.85
       ]
     }
   },
@@ -609,11 +640,11 @@ def.build=function(c){
 const {THREE,G,grp,mat,mesh,addInst}=c;
     const g=grp('tie_bolts'),metal=mat('baja_seng'),red=mat('cat_merah');
     for(const z of [-.302,.302])for(const y of [.22,.45,.68,.91]){
-      const rod=mesh(G.ring(0,.010,-.15,.37,20),metal,g,'tie_bolts');rod.position.set(0,y,z);
-      const end=mesh(G.ring(0,.013,.30,.37,20),red,g,'tie_bolts');end.position.set(0,y,z);
+      const rod=mesh(G.ring(0,.010,-.15,.37,20),metal,g,'tie_bolts');rod.position.set(0,y,z);if(z<0)c.hideInCut.push(rod);
+      const end=mesh(G.ring(0,.013,.30,.37,20),red,g,'tie_bolts');end.position.set(0,y,z);if(z<0)c.hideInCut.push(end);
       for(const x of [-.113,.2205]){
-        const washer=mesh(G.ring(.0105,.022,x-.003,x+.003,24),metal,g,'tie_bolts');washer.position.set(0,y,z);
-        const nut=mesh(G.hexPrism(.028,.018).rotateZ(-Math.PI/2),metal,g,'tie_bolts');nut.position.set(x,y,z);G.withAux(nut.geometry);
+        const washer=mesh(G.ring(.0105,.022,x-.003,x+.003,24),metal,g,'tie_bolts');washer.position.set(0,y,z);if(z<0)c.hideInCut.push(washer);
+        const nut=mesh(G.hexPrism(.028,.018).rotateZ(-Math.PI/2),metal,g,'tie_bolts');nut.position.set(x,y,z);G.withAux(nut.geometry);if(z<0)c.hideInCut.push(nut);
       }
     }
     return {};

@@ -13,6 +13,7 @@ CUT_PLANE=((0.,0.,1.),0.)
 DESIGN=json.loads((Path(__file__).resolve().parents[3]/'model/assets/design.json').read_text())
 D=DESIGN['dimensions']
 L=D['halfLength']; H=D['axisHeight']; R=D['shellOuterRadius']; RI=D['shellInnerRadius']
+HEAD_SEAL_GAP=.005
 TR=D['tubeOuterRadius']; TI=D['tubeInnerRadius']; P=D['tubePitch']
 CENTERS=[(H+P*(q+r/2),P*np.sqrt(3)*r/2) for q in range(-3,4) for r in range(-3,4) if abs(q+r)<=3]
 PRESET_TAMBAHAN={'hx_gray':{'warna':'#707d84','rough':.48,'metal':0.,'cc':.12,'ccr':.4,'grime':.25,'bump':.10,'mottle':.022,'rvar':.13}}
@@ -59,7 +60,7 @@ def head_cav_at(s):
 def head_at(s):
     def field(x,y,z):
         ax=x*s; rho=radial(y,z)
-        d=smin(cyl2(rho,ax,.246,L+.027,L+.055,.004),
+        d=smin(cyl2(rho,ax,.246,L+.027+HEAD_SEAL_GAP,L+.055,.004),
                cyl2(rho,ax,R,L+.05,L+.14,.003),.010)
         d=smin(d,cone2(rho,ax,L+.13,R,L+.25,.074),.006)
         d=smin(d,cyl2(rho,ax,.074,L+.24,1.25),.005)
@@ -67,6 +68,14 @@ def head_at(s):
         d=sub(d,head_cav_at(s)(x,y,z))
         d=sub(d,polar_holes(y-H,z,ax,12,.226,.0075,L+.021,L+.06,np.pi/12))
         return sub(d,polar_holes(y-H,z,ax,8,.088,.0065,1.215,1.26,np.pi/8))
+    return field
+
+def head_seal_at(s):
+    def field(x,y,z):
+        ax=x*s
+        rho=radial(y,z)
+        a=L+.027; b=a+HEAD_SEAL_GAP
+        return sub(cyl2(rho,ax,.212,a,b),cyl2(rho,ax,RI,a-.004,b+.004))
     return field
 
 def baffle_at(xx,i):
@@ -91,6 +100,9 @@ PARTS=[Part('shell',shell_body,(-L-.008,H-.256,-.256),(L+.008,H+R+.12,.256),.004
 for s,name in [(-1,'front'),(1,'rear')]:
     a,b=sorted([s*(L-.007),s*(L+.034)])
     PARTS.append(Part('sheet_'+name,sheet_at(s),(a,H-.254,-.254),(b,H+.254,.254),.0025,17000,'baja_tahan_karat',cut=True,cut_target=10000))
+    a,b=sorted([s*(L+.027-.005),s*(L+.027+HEAD_SEAL_GAP+.005)])
+    PARTS.append(Part('seal_'+name,head_seal_at(s),(a,H-.219,-.219),
+        (b,H+.219,.219),.0014,6000,'gasket',ao='self',cut=True,cut_target=3500))
     a,b=sorted([s*(L+.02),s*1.26])
     PARTS.append(Part('head_'+name,head_at(s),(a,H-.254,-.254),(b,H+.254,.254),.003,24000,'hx_gray',cavity=head_cav_at(s),cut=True,cut_target=14000))
 for i,xx in enumerate(D['baffleX']):

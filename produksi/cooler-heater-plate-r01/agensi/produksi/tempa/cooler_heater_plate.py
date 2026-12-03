@@ -74,22 +74,45 @@ def plate_at(cx,sign):
         # handedness gives visible chevrons; not a certified channel geometry.
         fade=np.clip((.25-np.abs(z))/.05,0,1)*np.clip((.39-np.abs(y-.61))/.045,0,1)
         for py,pz in PORTS:
-            fade=fade*np.clip((np.hypot(y-py,z-pz)-.070)/.035,0,1)
+            fade=fade*np.clip((np.hypot(y-py,z-pz)-.080)/.035,0,1)
         wave=sign*.0018*np.sin((y-.61+.65*np.abs(z))*2*np.pi/.052)*fade
         d=np.maximum(np.abs(x-cx-wave)-HALF,boxb(x*0,y,z,-1,1,.20,1.02,-.27,.27,.012))
         return sub(d,holes(x,y,z,D['portRadius']+.004,cx-.012,cx+.012))
     return field
 
-def gasket_at(cx):
+# A channel admits the pair on one side of the plate. The other pair
+# continues through the manifold, isolated by two annular seals.
+# No OEM gasket pattern or pressure qualification is implied.
+PORT_SEAL_INNER=D['portRadius']+.004
+PORT_SEAL_OUTER=.075
+
+def port_seals(x,y,z,a,b,indices):
+    d=np.full_like(x,BIG)
+    for i in indices:
+        cy,cz=PORTS[i]
+        rho=np.hypot(y-cy,z-cz)
+        ring=sub(cyl2(rho,x,PORT_SEAL_OUTER,a,b),
+                 cyl2(rho,x,PORT_SEAL_INNER,a-.004,b+.004))
+        d=np.minimum(d,ring)
+    return d
+
+def end_seal_at(a,b):
+    def field(x,y,z):
+        return port_seals(x,y,z,a,b,range(4))
+    return field
+
+def gasket_at(cx,channel_index):
     def field(x,y,z):
         outer=boxb(x,y,z,cx-(PITCH-2*HALF)/2,cx+(PITCH-2*HALF)/2,.208,1.012,-.258,.258,.004)
         inner=boxb(x,y,z,cx-.009,cx+.009,.219,1.001,-.247,.247,.003)
-        return sub(outer,inner)
+        h=(PITCH-2*HALF)/2
+        isolated=(2,3) if channel_index%2==0 else (0,1)
+        return np.minimum(sub(outer,inner),port_seals(x,y,z,cx-h,cx+h,isolated))
     return field
 
 PARTS=[
- Part('frame',frame,(FRONT-.062,.09,-.33),(FRONT+.007,1.15,.33),.003,18000,'hx_blue'),
- Part('pressure',pressure,(REAR-.007,.09,-.33),(REAR+.058,1.15,.33),.003,14000,'hx_blue'),
+ Part('frame',frame,(FRONT-.062,.09,-.33),(FRONT+.007,1.15,.33),.003,18000,'hx_blue',cut=True,cut_target=11000),
+ Part('pressure',pressure,(REAR-.007,.09,-.33),(REAR+.058,1.15,.33),.003,14000,'hx_blue',cut=True,cut_target=8500),
  Part('ports',nozzle,(FRONT-.161,.187,-.284),(FRONT-.048,1.033,.284),.0028,22000,'baja_tahan_karat',cavity=nozzle_cavity,cut=True,cut_target=13000),
  Part('feet',feet,(-.15,-.006,-.31),(.31,.14,.31),.003,9000,'hx_blue'),
  Part('support',support,(.394,.024,-.061),(.471,1.176,.061),.003,5000,'hx_blue'),
@@ -102,4 +125,12 @@ for i in range(N):
         (cx-.008,.194,-.276),(cx+.008,1.026,.276),.00165,9000,'baja_tahan_karat',ao='self',cut=True,cut_target=5000))
     if i<N-1:
         gx=cx+PITCH/2
-        PARTS.append(Part(f'gasket_{i+1:02}',gasket_at(gx),(gx-.009,.202,-.264),(gx+.009,1.018,.264),.0015,2200,'gasket',ao='self',cut=True,cut_target=1400))
+        PARTS.append(Part(f'gasket_{i+1:02}',gasket_at(gx,i),(gx-.009,.202,-.264),(gx+.009,1.018,.264),.0015,5000,'gasket',ao='self',cut=True,cut_target=3000))
+
+# The fixed frame and blind pressure plate terminate the port manifolds.
+# Rings span the existing axial gaps; they do not create another flow channel.
+for name,a,b,h in [
+    ('gasket_end_front',FRONT,FRONT+.013-HALF,.0015),
+    ('gasket_end_rear',REAR-.003,REAR,.001)]:
+    PARTS.append(Part(name,end_seal_at(a,b),(a-3*h,.217,-.253),
+        (b+3*h,1.003,.253),h,5500,'gasket',ao='self',cut=True,cut_target=3200))

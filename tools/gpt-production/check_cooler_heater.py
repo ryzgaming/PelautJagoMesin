@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Numerical checks for both initial Tempa definitions. Not OEM/visual QA."""
 import sys
+import json
 from pathlib import Path
 import importlib.util
 import numpy as np
@@ -40,4 +41,33 @@ assert sdf(s.shell_body,(0,s.H,0))>0
 assert sdf(s.shell_body,(0,s.H+s.R-.006,0))<0
 for x in (-.69,.69): assert sdf(s.shell_body,(x,s.H+s.R+.045,0))>0
 assert sdf(s.head_at(1),(1.24,s.H,0))>0
+# Alternating open/isolated port pairs; ring wall and bore sampled separately.
+for i in range(p.N-1):
+    gx=p.FRONT+.013+i*p.PITCH+p.PITCH/2
+    f=p.gasket_at(gx,i)
+    for j,(y,z) in enumerate(p.PORTS):
+        assert sdf(f,(gx,y,z))>0
+        wall=sdf(f,(gx,y,z+.070))
+        assert wall<0 if (j>=2)==(i%2==0) else wall>0
+    assert sdf(f,(gx,.61,.253))<0
+for name,a,b in [('gasket_end_front',p.FRONT,p.FRONT+.013-p.HALF),
+                 ('gasket_end_rear',p.REAR-.003,p.REAR)]:
+    f=next(part.sdf for part in p.PARTS if part.name==name)
+    for y,z in p.PORTS:
+        assert sdf(f,((a+b)/2,y,z))>0
+        assert sdf(f,((a+b)/2,y,z+.070))<0
+for side in (-1,1):
+    x=side*(s.L+.027+s.HEAD_SEAL_GAP/2)
+    f=s.head_seal_at(side)
+    assert sdf(f,(x,s.H,0))>0
+    assert sdf(f,(x,s.H+.201,0))<0
+    assert sdf(s.head_at(side),(x,s.H+.201,0))>0
+    assert sdf(s.sheet_at(side),(x,s.H+.201,0))>0
+# Every SDF group must have selectable inventory and explode metadata.
+for pkg,m in [('cooler-heater-plate-r01',p),('cooler-heater-shell-tube-r01',s)]:
+    src=ROOT/'produksi'/pkg/'agensi/produksi/tempa'/f'{m.ID}.js'
+    d=json.JSONDecoder().raw_decode(src.read_text().split('const def=',1)[1])[0]
+    assert set(d['mesh'])=={part.name for part in m.PARTS}
+    assert set(d['mesh'])<=set(d['bagian'])<=set(d['urai'])
+    assert all(v['k'] is False for v in d['bagian'].values())
 print("COOLER_HEATER_SOURCE_PASS: plate holes, spacing, shell/nozzle bores, tube sheet bores, 37 tube envelope; not visual QA")

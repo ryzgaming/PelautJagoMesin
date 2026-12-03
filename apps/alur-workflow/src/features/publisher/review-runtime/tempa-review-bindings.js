@@ -31,6 +31,24 @@
    for(const objects of Object.values(model.meshByName))for(const o of objects)if(isVisible(o))b.expandByObject(o);
    return b;
  }
+ // Include physical model details, including procedural fasteners, without
+ // considering scene decorations or the zero-scale cut-hidden instances.
+ function visibleModelBounds(T,root){
+   root.updateMatrixWorld(true);
+   const box=new T.Box3(),matrix=new T.Matrix4(),world=new T.Matrix4();
+   root.traverseVisible(o=>{
+     if(!o.isMesh||!o.geometry)return;
+     if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();
+     if(o.isInstancedMesh){
+       for(let i=0;i<o.count;i++){
+         o.getMatrixAt(i,matrix);if(Math.abs(matrix.determinant())<1e-12)continue;
+         world.multiplyMatrices(o.matrixWorld,matrix);
+         box.union(o.geometry.boundingBox.clone().applyMatrix4(world));
+       }
+     }else box.union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld));
+   });
+   return box;
+ }
  function framing(T,camera,box){
    camera.updateMatrixWorld(true);
    const pts=corners(T,box).map(p=>p.project(camera));
@@ -60,5 +78,5 @@
        span('discharge','upper_bore',[[.021,.835,0],[.021,1.49,0]])])
    }};
  }
- root.TempaReviewBindings={fitView,visibleCoreBounds,framing,pipeRoutes};
+ root.TempaReviewBindings={fitView,visibleCoreBounds,visibleModelBounds,framing,pipeRoutes};
 })(typeof window!=='undefined'?window:globalThis);

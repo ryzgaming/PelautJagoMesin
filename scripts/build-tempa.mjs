@@ -35,6 +35,13 @@ if(!enabled){
    const manifest={id,status:'UNVERIFIED',representation:'sdf-mesh-with-baked-ao',sourceCommit,
      sourceSha256:{sdf:sha(await readFile(definition)),details:sha(await readFile(details)),
        ...(design?{design:sha(await readFile(design))}:{})},tools:report.alat,packs:{}};
+   if(design){
+    manifest.renderer={};
+    for(const name of ['three.min.js','OrbitControls.js']){
+     const bytes=await readFile(resolve(root,'dist/assets',name));
+     manifest.renderer[name]={bytes:bytes.length,sha256:sha(bytes)};
+    }
+   }
    for(const [key,name] of [['full',id+'.json'],['lite',id+'-lite.json']]){
     const bytes=await readFile(join(out,name)),pack=JSON.parse(bytes),digest=sha(bytes);
     if(!bytes.length||bytes.length>12*1024*1024||pack.id!==id||!Array.isArray(pack.meshes)||

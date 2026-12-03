@@ -278,10 +278,11 @@
     const coreBounds=new THREE.Box3();
     modelRoot.updateMatrixWorld(true);
     for(const [name,objects] of Object.entries(meshByName))if(!name.endsWith('_cut'))for(const o of objects)coreBounds.expandByObject(o);
-    function setMode(mode){
+    function setMode(mode,spread=1){
+      const fraction=Math.max(0,Math.min(1,Number.isFinite(spread)?spread:1));
       if(!['rakitan','urai','potongan'].includes(mode))throw Error('Mode tidak valid');
       st.mode=mode;applyCut(mode==='potongan');
-      for(const [name,g] of Object.entries(groups)){const d=def.urai[name]||[0,0,0];g.position.set(...(mode==='urai'?d:[0,0,0]));g.visible=mode!=='rakitan'||!def.sembunyiRakitan.includes(name);}
+      for(const [name,g] of Object.entries(groups)){const d=def.urai[name]||[0,0,0];g.position.set(...(mode==='urai'?d.map(v=>v*fraction):[0,0,0]));g.visible=mode!=='rakitan'||!def.sembunyiRakitan.includes(name);}
       modelRoot.updateMatrixWorld(true);shadowDirty();
     }
     setMode('rakitan');

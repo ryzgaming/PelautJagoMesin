@@ -308,7 +308,10 @@
    sync();cameraView('tigaperempat');$('status').textContent='';
    root.__omTempaReconstructionProbe=()=>({source:'canonical-sdf-pack',model:def.id,mode,quality,groups:Object.keys(model.groups),parts:Object.keys(def.bagian),bakedMeshes:Object.keys(pack.meta),running,paused,spin,xray,spread:mode==='urai'?(exchanger?spreadValue:1):0,renderer:'WebGL',flow:flow?(exchanger?'partial-estimated-exchanger':'partial-estimated-installation'):'not-integrated',flowVisible:!!flow?.group.visible,flowProbe:flow?.probe('suction_demo')||null,dischargeProbe:flow?.probe('discharge_demo')||null,tubeProbe:exchanger?flow?.probe('tube_demo')||null:null,shellProbe:exchanger?flow?.probe('shell_demo')||null:null,framing:binding.framing(T,camera,fitBox),qa:'UNVERIFIED',look:stageRig?.probe()||{active:false,look:'standard-lighting',warning:stageWarning},triangles:renderer.info.render.triangles,drawCalls:renderer.info.render.calls});
    function frame(now){
-     requestAnimationFrame(frame);const dt=last?Math.min(.05,(now-last)/1000):0;last=now;
+     requestAnimationFrame(frame);
+     // A queued frame can predate the play handler's performance.now().
+     const dt=last ? Math.max(0,Math.min(.05,(now-last)/1000)) : 0;
+     last=Math.max(last || 0,now);
      if(tourActive&&tourEngine.playing){const was=tourEngine.playing;tourEngine.update(dt);if(was&&!tourEngine.playing&&tourEngine.stepIndex===tourData.steps.length-1){tourEngine.elapsedInStep=stepAt().duration_sec;tourFinished=true;}poseTour();}
      if(!dirty&&!running)return;
      if(!tourActive&&running){if(!exchanger){spin+=dt*2*Math.PI*(def.putaranVisual||.9);model.rotors.forEach(r=>r.rotation.x=(def.arahPutar||-1)*spin);}flow?.update(dt);}

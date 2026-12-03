@@ -496,7 +496,10 @@ def main():
             v0, f0, t_mc = mc_part(f, bmin, bmax, p.h)
             S = self_scene(p) if p.ao == 'self' else (SC if iscut else SF)
             meta = {'preset': p.preset, 'frame': p.frame, 'origin': list(p.origin), 'variant': 'cut' if iscut else 'full'}
+            keep_detail = p.name in getattr(mod, 'KEEP_FULL_IN_LITE', ())
             for pk, pack in packs.items():
+                if pk == 'lite' and keep_detail:
+                    continue
                 t = target if pk == 'full' else int(target * LITE)
                 v, fc, n = finish(f, v0, f0, p.h, t)
                 planes = list(getattr(mod, 'MACHINED_PLANES', {}).get(p.name, ()))
@@ -514,6 +517,8 @@ def main():
                     ao = bake_ao(v, n, S, fc)
                 raw, mach, cut = zones(p, f, v, n, p.h, iscut, plane)
                 pack.add(vname, v, fc, n, ao, raw, mach, cut, meta)
+                if keep_detail and pk == 'full' and 'lite' in packs:
+                    packs['lite'].add(vname, v, fc, n, ao, raw, mach, cut, meta)
                 print(f'   {pk}: {len(fc)} segitiga, {len(v)} vertex', flush=True)
                 if pk == 'full':
                     report.append({'mesh': vname, 'voxel_m': p.h, 'mc_s': round(t_mc, 2), 'segitiga': int(len(fc)),

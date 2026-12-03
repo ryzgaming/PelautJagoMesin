@@ -14,6 +14,8 @@ DESIGN=json.loads((Path(__file__).resolve().parents[3]/'model/assets/design.json
 D=DESIGN['dimensions']
 L=D['halfLength']; H=D['axisHeight']; R=D['shellOuterRadius']; RI=D['shellInnerRadius']
 HEAD_SEAL_GAP=.005
+# Further simplification collapses the narrow upper nozzle openings.
+KEEP_FULL_IN_LITE = {"shell"}
 # Axis, coordinate and outward sign of planar flange faces. Keep their
 # normals independent from bolt bores, rounded rims and cut surfaces.
 MACHINED_PLANES = {

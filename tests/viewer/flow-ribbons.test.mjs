@@ -88,3 +88,13 @@ test('flow clock restores partial fill, phase, X-ray and tracked probe across a 
   assert.ok(f.probe('jw').phase_m > probe.phase_m);
   f.dispose();
 });
+
+test('direction marks require opt-in, an estimated route and unknown medium', () => {
+  for (const options of [{}, {estimatedArrows:true}, {estimatedArrows:true, scope}]) {
+    const flow = Flow.create(THREE, {routes, ...options});
+    const marked = flow.group.children.map(mesh => Boolean(mesh.material.defines.OM_ESTIMATED_ARROWS));
+    assert.deepEqual(marked, [false, false, Boolean(options.estimatedArrows && !options.scope)]);
+    assert.ok(flow.group.children.every(mesh => mesh.material.depthTest || mesh.material.userData.hidden));
+    flow.dispose();
+  }
+});

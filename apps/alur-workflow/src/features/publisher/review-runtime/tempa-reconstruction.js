@@ -90,7 +90,7 @@
    try{
      if(!root.OrangMesinFlow)throw Error('Pustaka aliran tidak tersedia');
      if(exchanger&&routes?.modelId!==def.id)throw Error('Rute exchanger tidak cocok.');
-     flow=root.OrangMesinFlow.create(T,{routes,illustratedRoutes,mobile:quality==='hemat',style:root.__omTempaFlowStyle,radius:.008,timeScale:.12});
+     flow=root.OrangMesinFlow.create(T,{routes,illustratedRoutes,estimatedArrows:!exchanger,mobile:quality==='hemat',style:root.__omTempaFlowStyle,radius:.008,timeScale:.12});
      // An unknown installation medium is intentionally not called cooling/sea water.
      flow.stop();flow.group.visible=false;modelRoot.add(flow.group);
      root.__flow=flow;
@@ -220,7 +220,8 @@
    $('play-label').textContent='START';
    function start(){
      if(tourActive||running||(exchanger&&!flow))return;
-     if(exchanger&&mode!=='potongan')setMode('potongan');
+     // Reveal the installation on a fresh start. Respect manual views on resume.
+     if(exchanger?mode!=='potongan':flow&&!paused&&mode==='rakitan'&&xrayAmount===0)setMode('potongan');
      if(paused)flow?.resume();else flow?.start({fillSeconds:0});
      running=true;paused=false;syncFlowVisibility();model.extra?.setDemoLoad?.(.30);sync();dirty=true;
    }

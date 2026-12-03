@@ -252,6 +252,12 @@ def run(browser, width, height, pack, fallback=False, shell=False):
                 wait_eval(f, "(v)=>window.__omTempaReconstructionProbe().xray.amount===v", arg=value, timeout=120000)
             assert probe["xray"]["amount"]==0 and probe["xray"]["impeller"]==1
             assert probe["xray"]["impellerVisible"] is False,probe
+            # First START must reveal both installation links without a prior mode change.
+            assert probe["mode"]=="rakitan"
+            f.locator("#main-play").click(timeout=60000)
+            wait_eval(f, "()=>{const p=window.__omTempaReconstructionProbe();return p.mode==='potongan'&&p.running&&p.spin>0&&p.flowVisible&&p.flowProbe.phase_m>0&&p.dischargeProbe.phase_m>0}", timeout=120000)
+            f.locator("#r12-stop").click(timeout=60000)
+            f.locator('[data-mode=system]').click(timeout=60000)
             set_xray(70)
             ghost=f.evaluate("()=>window.__omTempaReconstructionProbe().xray")
             assert len(ghost["shells"])==6 and all(abs(v-.384)<1e-6 for v in ghost["shells"].values()),ghost
@@ -309,6 +315,8 @@ def run(browser, width, height, pack, fallback=False, shell=False):
                 f.locator("#main-play").click(timeout=60000)
                 wait_eval(f, "()=>window.__omTempaReconstructionProbe().spin>0.01", timeout=120000)
                 f.locator("#r12-pause").click(timeout=60000)
+                # Return to assembled view to verify X-ray and tour restoration.
+                f.locator('[data-mode=system]').click(timeout=60000)
                 set_xray(35)
                 saved=f.evaluate("()=>window.__omTempaReconstructionProbe()")
                 assert saved["paused"] and saved["spin"]>0 and saved["flowVisible"]

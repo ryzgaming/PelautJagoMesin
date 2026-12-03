@@ -124,6 +124,17 @@
         gl_FragColor = vec4(pulse, (0.48 + 0.46 * comet) * uVisible);
         return;
       }
+      #ifdef OM_ESTIMATED_ARROWS
+      // Neutral dashed route, with bright chevrons moving toward increasing
+      // arc length. Keep depth testing, the existing clock and unknown medium.
+      float edge = sqrt(max(0.0, 1.0 - facing * facing));
+      float head = fract(x * 2.0 + 0.12 * edge);
+      float arrow = 1.0 - smoothstep(0.035, 0.055, abs(head - 0.52));
+      float dash = step(0.5, fract(vS * 6.0));
+      vec3 ink = mix(vec3(0.48,0.54,0.59), vec3(1.0), arrow);
+      gl_FragColor = vec4(ink, mix(0.12 + 0.44 * dash, 0.98, arrow) * uVisible);
+      return;
+      #endif
       float a = liquidAlpha;
       vec3 col = liquid;
       if (uEstimated > 0.5) a *= step(0.5, fract(vS * 6.0)) * 0.6 + 0.15;
@@ -156,6 +167,7 @@
       if (materials.has(id)) return materials.get(id);
       const m = media[key];
       const mat = new THREE.ShaderMaterial({
+        defines: opt.estimatedArrows && estimated && key === "unknown" && !gradient ? {OM_ESTIMATED_ARROWS: 1} : {},
         vertexShader: vertex, fragmentShader: fragment, transparent: true, depthWrite: false,
         depthTest: !hidden && !gradient, side: THREE.DoubleSide,
         blending: m.glow ? THREE.AdditiveBlending : THREE.NormalBlending,

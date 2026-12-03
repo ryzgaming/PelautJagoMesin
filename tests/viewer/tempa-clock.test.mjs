@@ -26,3 +26,19 @@ test('Tempa clock keeps first frame, long frame cap and invalid timestamp safe',
   assert.equal(advance(NaN,100).dt,0);
   assert.equal(advance(NaN,100).last,100);
 });
+
+test('Shinko X-ray reveals the existing impeller only when assembly or isolation permits it',()=>{
+  const reveal=ctx.TempaReconstruction.syncImpellerVisibility;
+  const cases=[
+    ['rakitan',0,null,false],['rakitan',70,null,true],['rakitan',0,null,false],
+    ['potongan',0,null,true],['urai',70,null,true],
+    ['rakitan',70,['motor'],false],['potongan',70,['casing'],false],
+    ['potongan',0,['impeller'],true],
+  ];
+  const model={groups:{impeller:{visible:false},motor:{visible:false}}};
+  for(const [mode,amount,groups,expected] of cases){
+    reveal(model,mode,amount,groups);
+    assert.equal(model.groups.impeller.visible,expected);
+    assert.equal(model.groups.motor.visible,false);
+  }
+});

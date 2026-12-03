@@ -31,6 +31,24 @@
    for(const objects of Object.values(model.meshByName))for(const o of objects)if(isVisible(o))b.expandByObject(o);
    return b;
  }
+ // Include physical model details, including procedural fasteners, without
+ // considering scene decorations or the zero-scale cut-hidden instances.
+ function visibleModelBounds(T,root){
+   root.updateMatrixWorld(true);
+   const box=new T.Box3(),matrix=new T.Matrix4(),world=new T.Matrix4();
+   root.traverseVisible(o=>{
+     if(!o.isMesh||!o.geometry)return;
+     if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();
+     if(o.isInstancedMesh){
+       for(let i=0;i<o.count;i++){
+         o.getMatrixAt(i,matrix);if(Math.abs(matrix.determinant())<1e-12)continue;
+         world.multiplyMatrices(o.matrixWorld,matrix);
+         box.union(o.geometry.boundingBox.clone().applyMatrix4(world));
+       }
+     }else box.union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld));
+   });
+   return box;
+ }
  function framing(T,camera,box){
    camera.updateMatrixWorld(true);
    const pts=corners(T,box).map(p=>p.project(camera));
@@ -112,7 +130,7 @@
  // Bounded, equally spaced arc-length samples of the actual installation links.
  // A centerline probe measures geometric line of sight, not shader contrast,
  // full tube clearance or OEM accuracy. No samples for unverified internal links.
- function routeSamplePoints(T,link,count=7){
+ function routeSamplePoints(T,link,count=7,range=[0,1]){
    if(!link||!Number.isInteger(count)||count<1)return [];
    const segments=[];let total=0;
    for(const span of link.spans)for(let i=1;i<span.points.length;i++){
@@ -121,7 +139,7 @@
    }
    if(!total)return [];
    return Array.from({length:count},(_,i)=>{
-     const d=total*(i+.5)/count,s=segments.find(s=>d<=s.start+s.length)||segments[segments.length-1];
+     const d=total*(range[0]+(range[1]-range[0])*(i+.5)/count),s=segments.find(s=>d<=s.start+s.length)||segments[segments.length-1];
      return s.a.clone().lerp(s.b,(d-s.start)/s.length);
    });
  }
@@ -154,7 +172,7 @@
    }
    return best?{point:best.clone(),kind:'route'}:null;
  }
- function planTour(T,model,entries,camera,step,w,h,view,choose,place,showRoutes=true){
+ function planTour(T,model,entries,camera,step,w,h,view,choose,place,showRoutes=true,routeData=pipeRoutes()){
    const targets=targetMeshes(model,step.target),box=boxOf(T,targets);
    const context=step.context.flatMap(id=>targetMeshes(model,id));
    const core=visibleCoreBounds(T,model);
@@ -162,10 +180,16 @@
    // For installation-flow shots, retain the pump casing/nozzle connection
    // and the complete known link. A visible pipe alone is not installed context.
    // Do not enlarge unrelated component or isolated shots.
-   const routeLink=showRoutes&&step.route?pipeRoutes().links[step.route]:null;
+   const routeLink=showRoutes&&step.route?routeData.links[step.route]:null;
    if(routeLink){
-     focus.union(boxOf(T,context));
-     for(const span of routeLink.spans)for(const p of span.points)focus.expandByPoint(new T.Vector3(...p));
+     if(step.route_range){
+       focus.makeEmpty();
+       for(const p of routeSamplePoints(T,routeLink,9,step.route_range))focus.expandByPoint(p);
+       focus.expandByScalar(.10);
+     }else{
+       focus.union(boxOf(T,context));
+       for(const span of routeLink.spans)for(const p of span.points)focus.expandByPoint(new T.Vector3(...p));
+     }
    }
    // Keep a little installed context, without stretching a motor shot to
    // include the full vertical installation cable or discharge extension.
@@ -176,7 +200,7 @@
    const pref=new T.Vector3(...view.p).sub(new T.Vector3(...view.t)).normalize();
    const yaw=Math.atan2(pref.x,pref.z),pitch=Math.asin(pref.y),rad=Math.PI/180;
    const c=new T.PerspectiveCamera(camera.fov,Math.max(.15,w/h),camera.near,Math.max(camera.far,80));
-   const samples=routeSamplePoints(T,routeLink);
+   const samples=routeSamplePoints(T,routeLink,7,step.route_range||[0,1]);
    const candidates=[];
    for(const [az,el] of [[0,0],[35,0],[-35,0],[75,0],[-75,0],[180,0],[0,20],[0,-20]]){
      const a=yaw+az*rad,e=Math.max(-.50,Math.min(.82,pitch+el*rad));
@@ -187,7 +211,7 @@
        c.position.copy(fit.position);c.lookAt(fit.target);c.updateMatrixWorld(true);
        const clear=visibleRoutePoints(T,samples,entries,c,w,h);
        const anchor=routeLink?routeAnchor(samples,clear):visibleSurface(T,targets,entries,c.position,box),q=anchor&&project(T,c,anchor.point,w,h);
-       const rect=screenRect(T,c,box,w,h),lw=Math.min(w-16,w<=600?176:220),lh=65;
+       const rect=screenRect(T,c,step.route_range&&routeLink?focus:box,w,h),lw=Math.min(w-16,w<=600?176:220),lh=65;
        const layout=q?.on?place(w,h,lw,lh,q.x,q.y,rect):null;
        const cover=layout&&rect?Math.max(0,Math.min(layout.x+lw,rect.right)-Math.max(layout.x,rect.left))*Math.max(0,Math.min(layout.y+lh,rect.bottom)-Math.max(layout.y,rect.top))/(lw*lh):1;
        const contextVisible=context.length?context.filter(o=>project(T,c,new T.Box3().setFromObject(o).getCenter(new T.Vector3()),w,h)?.on).length/context.length:1;
@@ -207,5 +231,5 @@
    return {fit,box,targets,anchor:valid?best.anchor:null,quality:valid?'candidate-clear':'needs-visual-review',
      candidates:candidates.map(x=>({az:x.az,el:x.el,zoom:x.zoom,...x.metrics})),selected:best?{az:best.az,el:best.el,zoom:best.zoom,score:best.score}:null};
  }
- root.TempaReviewBindings={fitView,visibleCoreBounds,framing,pipeRoutes,tourSteps,targetMeshes,boxOf,project,screenRect,visibleSurface,routeSamplePoints,visibleRoutePoints,routeAnchor,routeVisibility,planTour};
+ root.TempaReviewBindings={fitView,visibleCoreBounds,visibleModelBounds,framing,pipeRoutes,tourSteps,targetMeshes,boxOf,project,screenRect,visibleSurface,routeSamplePoints,visibleRoutePoints,routeAnchor,routeVisibility,planTour};
 })(typeof window!=='undefined'?window:globalThis);

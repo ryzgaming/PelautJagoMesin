@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import tempfile
 import time
 from playwright.sync_api import sync_playwright
 
@@ -28,7 +29,7 @@ if(isShell){
  const p=JSON.parse(read('.agents/skills/tempa/references/preset-material.json'));
  const pack=JSON.parse(read('dist/alur/tempa/'+folder+'/'+id+(process.argv[1]==='full'?'.json':'-lite.json')));
  const libraries=['tempa-material.js','tempa-stage.js','tempa-model.js'].map(x=>read(t+x)).join('\n')+'\n'+read('produksi/'+folder+'/agensi/produksi/tempa/'+id+'.js')+'\n'+read('.agents/skills/animasi-aliran-mesin/scripts/flow-ribbons.js')+'\nwindow.__omTempaFlowStyle='+read('.agents/skills/animasi-aliran-mesin/references/gaya-efek.json')+';\nwindow.__omShellTubeRoutes='+read('produksi/'+folder+'/model/assets/routes.json')+';\n'+read(root+'tempa-review-bindings.js')+'\n'+read(root+'tempa-reconstruction.js');
- fs.writeFileSync(1,m.exports.assembleTempaDraft(folder,read(root+'viewer.html'),{source:libraries,presets:p.preset,environment:p.lingkungan,reconstruction:pack},{three:read('dist/assets/three.min.js'),orbit:read('dist/assets/OrbitControls.js')}));
+ fs.writeFileSync(process.argv[4],m.exports.assembleTempaDraft(folder,read(root+'viewer.html'),{source:libraries,presets:p.preset,environment:p.lingkungan,reconstruction:pack},{three:read('dist/assets/three.min.js'),orbit:read('dist/assets/OrbitControls.js')}));
  process.exit(0);
 }
 const libs=Array(12).fill('');
@@ -42,7 +43,7 @@ const p=JSON.parse(read('.agents/skills/tempa/references/preset-material.json'))
 const pack=JSON.parse(read('dist/alur/tempa/shinko/'+(process.argv[1]==='full'?'shinko_gj_80_25.json':'shinko_gj_80_25-lite.json')));
 let libraries=['tempa-material.js','contact-ao.js','tempa-stage.js','tempa-casting.js','tempa-model.js','mesin/shinko_gj_80_25.js'].map(x=>read(t+x)).join('\n')+'\n'+read('.agents/skills/animasi-aliran-mesin/scripts/flow-ribbons.js')+'\nwindow.__omTempaFlowStyle='+read('.agents/skills/animasi-aliran-mesin/references/gaya-efek.json')+';\n'+read(root+'tempa-review-bindings.js')+'\n'+read(root+'tempa-reconstruction.js');
 if(process.argv[2]==='fallback')libraries+='\nwindow.TempaStage.create=()=>{throw Error("fixture stage init failure")};';
-fs.writeFileSync(1,m.exports.assembleReview('shinko-gj-sim',source,read(root+'viewer.html'),JSON.parse(read(root+'tours.json')),{source:libraries,presets:p.preset,environment:p.lingkungan,reconstruction:pack}));
+fs.writeFileSync(process.argv[4],m.exports.assembleReview('shinko-gj-sim',source,read(root+'viewer.html'),JSON.parse(read(root+'tours.json')),{source:libraries,presets:p.preset,environment:p.lingkungan,reconstruction:pack}));
 """
 
 def wait_eval(frame, predicate, timeout, arg=None, errors=None):
@@ -66,7 +67,12 @@ def wait_eval(frame, predicate, timeout, arg=None, errors=None):
 
 def run(browser, width, height, pack, fallback=False, shell=False):
     name = ("shell-tube-" if shell else "") + f"{width}x{height}" + ("-fallback" if fallback else "")
-    html = subprocess.check_output(["node", "--input-type=module", "-e", COMPOSE, pack, "fallback" if fallback else "normal", "shell" if shell else "shinko"], cwd=ROOT, text=True)
+    # A multi-MB HTML document cannot be written synchronously to a nonblocking
+    # subprocess stdout pipe (Node EAGAIN). Use a private temporary regular file.
+    with tempfile.TemporaryDirectory(prefix="om-viewer-") as temp:
+        output = Path(temp) / "viewer.html"
+        subprocess.run(["node", "--input-type=module", "-e", COMPOSE, pack, "fallback" if fallback else "normal", "shell" if shell else "shinko", str(output)], cwd=ROOT, check=True, timeout=120)
+        html = output.read_text(encoding="utf-8")
     # The adapter is an IIFE passed window as its root argument. Check its
     # actual assignment, not the window-qualified expression used by Playwright.
     # The runtime readiness assertion below still verifies the real global function.

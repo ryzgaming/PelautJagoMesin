@@ -6,6 +6,13 @@ export const sourceManifest = {
 } as const;
 export type ReviewProduct=keyof typeof sourceManifest;
 export function isReviewProduct(product:string):product is ReviewProduct{return Object.hasOwn(sourceManifest,product)}
+// Generated model drafts use the same shell, not the legacy private-source endpoint.
+export const tempaDraftManifest={
+ 'cooler-heater-shell-tube-r01':{title:'Shell-and-Tube Cooler / Heater',modelId:'cooler_heater_shell_tube'},
+} as const;
+export type TempaDraftProduct=keyof typeof tempaDraftManifest;
+export function isTempaDraftProduct(product:string):product is TempaDraftProduct{return Object.hasOwn(tempaDraftManifest,product)}
+type TempaInput={source:string,presets:unknown,environment?:unknown,reconstruction?:unknown};
 const policy=`<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">`;
 export async function sha256(bytes:ArrayBuffer){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('')}
 export async function unpackReview(product:ReviewProduct,row:unknown){
@@ -21,13 +28,24 @@ export async function unpackReview(product:ReviewProduct,row:unknown){
  return new TextDecoder('utf-8',{fatal:true}).decode(raw);
 }
 /** Only use source that passed unpackReview; one interpolation, no revision chain. */
-export function assembleReview(product:ReviewProduct,source:string,template:string,tours:Record<string,unknown>,tempa?:{source:string,presets:unknown,environment?:unknown,reconstruction?:unknown}){
+export function assembleReview(product:ReviewProduct,source:string,template:string,tours:Record<string,unknown>,tempa?:TempaInput){
  const spec=sourceManifest[product];
  const scripts=Array.from(source.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g));
  if(scripts.length!==13||scripts[0][1]!==' type="application/json" id="payload"'||!scripts[0][2].startsWith('{"id":"'+product+'","catalog":'))throw Error('Format sumber model tidak cocok.');
  const tour=tours[product];if(!tour||typeof tour!=='object')throw Error('Tur sistem tidak tersedia.');
  const slots:Record<string,string>={TITLE:spec.title,PAYLOAD:scripts[0][2],TOUR:JSON.stringify(tour).replace(/</g,'\\u003c')};
  for(const i of [1,2,3,4,5,7,8,10,11]){if(scripts[i][1]!=='')throw Error('Format pustaka model berubah.');slots['BASE_'+i]=scripts[i][2];}
+ return composeViewer(template,slots,tempa,product==='shinko-gj-sim');
+}
+export function assembleTempaDraft(product:TempaDraftProduct,template:string,tempa:TempaInput,libs:{three:string,orbit:string}){
+ if(!isTempaDraftProduct(product)||!tempa.reconstruction||typeof tempa.reconstruction!=='object'||(tempa.reconstruction as {id?:unknown}).id!==tempaDraftManifest[product].modelId)throw Error('Identitas draf Tempa tidak cocok.');
+ if(!libs.three||!libs.orbit||/<\/script/i.test(libs.three)||/<\/script/i.test(libs.orbit))throw Error('Pustaka renderer tidak valid.');
+ const slots:Record<string,string>={TITLE:tempaDraftManifest[product].title,PAYLOAD:JSON.stringify({id:product,catalog:{parts:[]}}),TOUR:'{}'};
+ for(const i of [1,2,3,4,5,7,8,10,11])slots['BASE_'+i]='';
+ slots.BASE_1=libs.three;slots.BASE_2=libs.orbit;
+ return composeViewer(template,slots,tempa,true);
+}
+function composeViewer(template:string,slots:Record<string,string>,tempa:TempaInput|undefined,allowReconstruction:boolean){
  let n=0;const html=template.replace(/@@OM_([A-Z_0-9]+)@@/g,(_,key:string)=>{if(!Object.hasOwn(slots,key))throw Error('Slot runtime tidak dikenal.');n++;return slots[key]});
  if(n!==13)throw Error('Template bersama tidak lengkap.');
  if(!html.startsWith('<!doctype html><html lang="id"><head>'))throw Error('Template viewer tidak valid.');
@@ -35,7 +53,7 @@ export function assembleReview(product:ReviewProduct,source:string,template:stri
  if(tempa){
   if(!tempa.source||/<\/script/i.test(tempa.source)||!tempa.presets)throw Error('Pustaka material Tempa tidak valid.');
   extra='<script>'+tempa.source+'</script><script>window.__omTempaPresets='+JSON.stringify(tempa.presets).replace(/</g,'\\u003c')+';window.__omTempaEnvironment='+JSON.stringify(tempa.environment??null).replace(/</g,'\\u003c')+';</script>';
-  if(product==='shinko-gj-sim'&&tempa.reconstruction)extra+='<script type="application/json" id="om-tempa-model">'+JSON.stringify(tempa.reconstruction).replace(/</g,'\\u003c')+'</script><script>window.__omTempaReconstruction=JSON.parse(document.getElementById("om-tempa-model").textContent);</script>';
+  if(allowReconstruction&&tempa.reconstruction)extra+='<script type="application/json" id="om-tempa-model">'+JSON.stringify(tempa.reconstruction).replace(/</g,'\\u003c')+'</script><script>window.__omTempaReconstruction=JSON.parse(document.getElementById("om-tempa-model").textContent);</script>';
  }
  return html.replace('<head>',()=>'<head>'+policy+extra);
 }

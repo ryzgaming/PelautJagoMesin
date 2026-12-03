@@ -42,3 +42,17 @@ test('Shinko X-ray reveals the existing impeller only when assembly or isolation
     assert.equal(model.groups.motor.visible,false);
   }
 });
+
+test('Shinko installation flow is gated by assembly X-ray, cut, clock and isolation',()=>{
+  const visible=ctx.TempaReconstruction.installationFlowVisible;
+  for(const mode of ['rakitan','potongan','urai']){
+    for(const amount of [0,70]){
+      for(const [running,paused] of [[false,false],[true,false],[false,true]]){
+        for(const isolated of [false,true]){
+          const expected= !isolated && (running||paused) && (mode==='potongan'||mode==='rakitan'&&amount===70);
+          assert.equal(visible(mode,amount,running,paused,isolated),expected,JSON.stringify({mode,amount,running,paused,isolated}));
+        }
+      }
+    }
+  }
+});

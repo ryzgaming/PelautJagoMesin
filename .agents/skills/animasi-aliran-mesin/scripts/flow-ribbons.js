@@ -62,7 +62,8 @@
       gl_Position = projectionMatrix * mv;
     }`;
   const fragment = `
-    uniform vec3 uColor;
+    uniform vec3 uColor, uOutlet;
+    uniform float uIllustratedLength;
     uniform float uPhase, uDensity, uBody, uOpacity, uFill, uVisible, uEstimated;
     uniform float uBubbles, uViscosity, uRim, uGas, uHeat;
     varying float vS; varying float vA; varying vec3 vN; varying vec3 vV;
@@ -116,6 +117,13 @@
       float liquidAlpha = uBody * (0.58 + 0.24 * facing + uViscosity * 0.35) + comet * 0.29
                         + shine * 0.28 + front * 0.48;
 
+      // Optional teaching overlay. Distance indicates relative change only.
+      if (uIllustratedLength > 0.0) {
+        vec3 shade = mix(uColor, uOutlet, smoothstep(0.08, 0.92, vS / uIllustratedLength));
+        vec3 pulse = mix(shade, vec3(1.0), 0.72 * comet);
+        gl_FragColor = vec4(pulse, (0.48 + 0.46 * comet) * uVisible);
+        return;
+      }
       float a = liquidAlpha;
       vec3 col = liquid;
       if (uEstimated > 0.5) a *= step(0.5, fract(vS * 6.0)) * 0.6 + 0.15;
@@ -142,16 +150,19 @@
     const hiddenFade = {value: 0};
     const tracked = new Map(),clockSnapshots=new WeakMap();
 
-    function material(key, hidden, estimated) {
-      const id = key + (hidden ? ":h" : "") + (estimated ? ":e" : "");
+    function material(key, hidden, estimated, linkId) {
+      const gradient = opt.illustratedRoutes?.[linkId];
+      const id = (gradient ? linkId + ":" : "") + key + (hidden ? ":h" : "") + (estimated ? ":e" : "");
       if (materials.has(id)) return materials.get(id);
       const m = media[key];
       const mat = new THREE.ShaderMaterial({
         vertexShader: vertex, fragmentShader: fragment, transparent: true, depthWrite: false,
-        depthTest: !hidden, side: THREE.DoubleSide,
+        depthTest: !hidden && !gradient, side: THREE.DoubleSide,
         blending: m.glow ? THREE.AdditiveBlending : THREE.NormalBlending,
         uniforms: {
-          uColor: {value: new THREE.Color(m.color)}, uPhase: {value: 0}, uDensity: {value: m.density},
+          uIllustratedLength: {value: 0},
+          uOutlet: {value: new THREE.Color(gradient?.outlet || m.color)},
+          uColor: {value: new THREE.Color(gradient?.inlet || m.color)}, uPhase: {value: 0}, uDensity: {value: m.density},
           uBody: {value: m.body}, uOpacity: {value: estimated ? 0.6 : 1}, uFill: {value: 1e9},
           uVisible: hidden ? hiddenFade : {value: 1}, uEstimated: {value: estimated ? 1 : 0}, uBubbles: {value: m.bubbles},
           uViscosity: {value: m.viscosity}, uRim: {value: m.rim},
@@ -229,12 +240,15 @@
           s[i] = entry.total + d;
         }
         geo.setAttribute("aS", new THREE.BufferAttribute(s, 1));
-        const mesh = new THREE.Mesh(geo, material(key, span.kind === "hidden", estimated));
+        const mesh = new THREE.Mesh(geo, material(key, span.kind === "hidden", estimated, linkId));
         mesh.name = "flow:" + linkId + ":" + (span.passage || span.carrier || entry.curves.length);
         mesh.renderOrder = span.kind === "hidden" ? 20 : 10;
         mesh.userData.flow = {link: linkId, medium: key, kind: span.kind, carrier: span.carrier, passage: span.passage};
         group.add(mesh);
         entry.curves.push(curve); entry.lengths.push(len); entry.total += len; entry.meshes.push(mesh);
+      }
+      if (opt.illustratedRoutes?.[linkId]) {
+        for (const mesh of entry.meshes) mesh.material.uniforms.uIllustratedLength.value = entry.total;
       }
       links.set(linkId, entry);
     }

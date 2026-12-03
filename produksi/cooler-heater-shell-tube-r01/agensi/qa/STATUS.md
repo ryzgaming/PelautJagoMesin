@@ -39,3 +39,7 @@ Bukti [shell 15695768271](https://github.com/ryzgaming/PelautJagoMesin/actions/r
 Pada 3cdf13d, dua pemeriksa memeriksa 16 PNG dari artefak 15711910457 dan checksum. Framing rakitan dan urai masuk layar. FAIL visual pada flange dan nozzle, terutama lite. Sisi gelap dan detail potongan portrait masih perlu ditinjau. Revisi memisahkan normal bidang flange dan bidang potong dari tepi lubang. Periksa kembali render setelah bake. Geometri OEM belum diketahui.
 
 Jalur sesudah deploy adalah /alur/?mode=mesin&machine=cooler-heater-shell-tube-r01 lalu Muat preview dengan akun pemilik. Enam tes rute, TypeScript dan 21 tes model-review-stream lulus lokal. Bukti aktual tur, akses pada deployment baru dan review pemilik tetap terbuka. Sumber mengikuti commit build.
+
+### Pemeriksaan lanjutan cfd4628
+
+Artefak 15712127161 lulus verifikasi 16 checksum PNG. QA independen melihat kedua nozzle atas kembali terbuka di HP setelah mempertahankan shell penuh. Desktop 141.148 segitiga, HP 98.168, masing-masing 38 draw call. Tepi flange masih agak bersegi dan sisi belakang gelap. Waktu frame tur dibatasi agar tidak mundur saat play. Revisi visual aliran berikutnya memakai dua lintasan yang sama, dengan warna relatif menurut jarak dan pulsa arah yang tampak menembus rakitan. Tetap ilustrasi, tanpa solver termal. Periksa kembali tur dan preview admin aktual.

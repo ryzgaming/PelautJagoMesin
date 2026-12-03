@@ -45,11 +45,15 @@
    // Actual SDF geometry, not old GLB coordinates. Discharge follows the open
    // side of the fixed valve disc. Rotating impeller/volute remains unverified.
    let flow=null,flowWarning='',tourActive=false,tourEngine=null,tourSaved=null,tourPlan=null,tourView='detail',tourLabels=true,tourFinished=false,tourLabelProbe=null,lastLabelCheck=-Infinity;
+   const illustratedRoutes=exchanger ? {
+     shell_demo:{inlet:'#ff491c',outlet:'#ffcc44',label:'LO · panas → mendingin'},
+     tube_demo:{inlet:'#208cff',outlet:'#56e9d2',label:'FW · dingin → menghangat'}
+   } : undefined;
    try{
      if(!root.OrangMesinFlow)throw Error('Pustaka aliran tidak tersedia');
      const routes=exchanger?root.__omShellTubeRoutes:binding.pipeRoutes();
      if(exchanger&&routes?.modelId!==def.id)throw Error('Rute exchanger tidak cocok.');
-     flow=root.OrangMesinFlow.create(T,{routes,mobile:quality==='hemat',style:root.__omTempaFlowStyle,radius:.008,timeScale:.12});
+     flow=root.OrangMesinFlow.create(T,{routes,illustratedRoutes,mobile:quality==='hemat',style:root.__omTempaFlowStyle,radius:.008,timeScale:.12});
      // An unknown installation medium is intentionally not called cooling/sea water.
      flow.stop();flow.group.visible=false;modelRoot.add(flow.group);
      root.__flow=flow;
@@ -92,10 +96,13 @@
      $('r12-mcc').setAttribute('aria-label','Sirkulasi dua fluida · ilustrasi');
      $('key').hidden=true;
      const legend=$('mediums');
-     for(const [medium,copy] of [['lube_oil','LO · shell side'],['fresh_water','FW · tube side']]){
+     for(const {inlet,outlet,label:copy} of Object.values(illustratedRoutes)){
        const line=document.createElement('span'),swatch=document.createElement('i');
-       swatch.style.background=flow?.media[medium]?.color||'#999';line.append(swatch,document.createTextNode(copy));legend.append(line);
+       swatch.style.background='linear-gradient(90deg,'+inlet+','+outlet+')';swatch.style.width='28px';line.append(swatch,document.createTextNode(copy));legend.append(line);
      }
+     const note=document.createElement('small');
+     note.textContent='Ilustrasi tembus pandang · suhu relatif';
+     legend.append(note);
      if(!flow){$('r12-mcc').style.display='none';$('r12-mcc').setAttribute('aria-hidden','true');}
    }
    $('r08-inspect-tools').hidden=true;$('cut-panel').hidden=true;

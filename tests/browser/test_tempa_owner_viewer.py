@@ -86,11 +86,13 @@ def run(browser, width, height, pack, fallback=False, shell=False):
     page.on("console", lambda m: errors.append(m.text) if m.type=="error" else None)
     page.route("**/*", lambda r:r.abort())
     try:
-        page.set_content('<meta charset=utf-8><style>html,body{margin:0;height:100%;width:100%}iframe{border:0;width:100%;height:100%;display:block}</style><iframe id="model" sandbox="allow-scripts"></iframe>')
+        page.set_content('<meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;height:100%;width:100%}iframe{border:0;width:100%;height:100%;display:block}</style><iframe id="model" sandbox="allow-scripts"></iframe>')
         page.evaluate('h=>document.querySelector("#model").srcdoc=h', html)
         f = page.frames[1]
         wait_eval(f, "()=>typeof window.__omTempaReconstructionProbe==='function'", timeout=180000, errors=errors)
         wait_eval(f, "()=>window.__omTempaReconstructionProbe().triangles>1000", timeout=120000)
+        assert page.evaluate("innerWidth") == width, name
+        assert f.evaluate("innerWidth") == width, name
         probe = f.evaluate("()=>window.__omTempaReconstructionProbe()")
         assert probe["renderer"]=="WebGL" and probe["source"]=="canonical-sdf-pack", probe
         assert probe["framing"]["allInFrame"], probe

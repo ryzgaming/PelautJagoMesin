@@ -29,6 +29,42 @@ def pixels(a, b):
                 bounds=list(peak.getbbox()) if peak.getbbox() else None)
 
 
+def contrast_diagnostics(on, off):
+    """Per-pixel sRGB contrast diagnostic of controlled flow toggles only.
+
+    Not a WCAG test, human-visibility gate, or route-specific segmentation.
+    """
+    if on.mode != 'RGB' or off.mode != 'RGB' or on.size != off.size:
+        raise ValueError('contrast diagnostic requires matching RGB images')
+    def linear(v):
+        x = v / 255
+        return x / 12.92 if x <= .04045 else ((x + .055) / 1.055) ** 2.4
+    lut = [linear(i) for i in range(256)]
+    def luminance(rgb):
+        r, g, b = rgb
+        return .2126 * lut[r] + .7152 * lut[g] + .0722 * lut[b]
+    ratios, luma_deltas = [], []
+    for a, b in zip(on.getdata(), off.getdata()):
+        if a == b:
+            continue
+        x, y = luminance(a), luminance(b)
+        ratios.append((max(x, y) + .05) / (min(x, y) + .05))
+        luma_deltas.append(abs(sum(w * (u-v) for w, u, v in zip((.2126,.7152,.0722), a, b))))
+    if not ratios:
+        raise ValueError('no changed pixels for contrast diagnostic')
+    def percentile(values, q):
+        return sorted(values)[max(0, math.ceil(len(values) * q) - 1)]
+    n = len(ratios)
+    return dict(changed_pixels=n,
+                median_linear_luminance_ratio=round(percentile(ratios,.5),4),
+                p90_linear_luminance_ratio=round(percentile(ratios,.9),4),
+                ratio_ge_1_5_pixels=sum(v >= 1.5 for v in ratios),
+                ratio_ge_2_pixels=sum(v >= 2 for v in ratios),
+                median_display_luma_delta=round(percentile(luma_deltas,.5),4),
+                display_luma_delta_ge_16_pixels=sum(v >= 16 for v in luma_deltas),
+                scope='all changed pixels in same-pose cut-flow crop; thresholds descriptive only')
+
+
 def audit(path, sha256):
     with path.open('rb') as stream:
         actual = hashlib.file_digest(stream, 'sha256').hexdigest()
@@ -85,7 +121,9 @@ def audit(path, sha256):
                     require(delta == saved['flow_on_off'] and repeat == saved['repeat_noise_on_on'], f + ': pixel report mismatch')
                     require(repeat['changed_gt_0'] == 0, f + ': uncontrolled repeat')
                     require(delta['changed_gt_0'] > 0, f + ': no rendered difference')
-                    flows.append(dict(step=f, changed_gt_8=delta['changed_gt_8'], repeat_noise=repeat['changed_gt_0']))
+                    contrast = contrast_diagnostics(on, off)
+                    require(contrast['changed_pixels'] == delta['changed_gt_0'], f + ': contrast mask mismatch')
+                    flows.append(dict(step=f, changed_gt_8=delta['changed_gt_8'], repeat_noise=repeat['changed_gt_0'], contrast=contrast))
     return dict(status='PASS', artifact_sha256=actual, recorded_steps=rows, controlled_cut_flow_pairs=flows,
                 xray_flow_pixel_control='UNVERIFIED: STOP and PAUSE images are not a controlled same-pose pair',
                 limitations='Integrity/recorded geometry only; context samples are not full-machine framing; no proof of flow direction, contrast, OEM accuracy, live access or independent QA.')

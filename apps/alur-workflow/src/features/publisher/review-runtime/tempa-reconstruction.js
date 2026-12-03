@@ -59,6 +59,7 @@
    }
    const modelRoot=new T.Group();modelRoot.name=id+'_tempa_reconstruction';scene.add(modelRoot);
    const model=root.TempaModel.buildReconstruction(T,modelRoot,def,pack,root.__omTempaPresets,root.__omTempaEnvironment,quality,camera,renderer);
+   sim.classList.add('tempa-reconstruction');
    renderer.localClippingEnabled=true;
    const entries=[];modelRoot.traverse(o=>{if(o.isMesh)entries.push({o,mats:Array.isArray(o.material)?o.material:[o.material]});});
    const bounds=model.coreBounds.clone();

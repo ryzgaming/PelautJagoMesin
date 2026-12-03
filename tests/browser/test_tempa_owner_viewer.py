@@ -136,6 +136,49 @@ def capture_flow_pixels(page, frame, name, index, info):
     print("TEMPA_FLOW_PIXELS", name, json.dumps(result), flush=True)
 
 
+def assert_tour_viewport(frame, errors):
+    # Geometry checks must precede clicks/screenshots, which can scroll an
+    # off-screen control into view and conceal an overflowing iframe layout.
+    wait_eval(frame, "()=>{const p=window.__omTempaTourProbe(),s=document.querySelector('#stage');return p?.rendered?.stage[0]===s.clientWidth&&p.rendered.stage[1]===s.clientHeight}", timeout=120000, errors=errors)
+    layout = frame.evaluate("""()=>{
+      const root=document.querySelector('#simroot');
+      const selectors=['.topbar','#stage','.studio-footer','#tour-view-row','#tour-transport','#tour-progress','#tour-prev','#tour-play','#tour-next','#tour-close','#tour-details-toggle','#tour-label-switch','#r12-xray',...Array.from(document.querySelectorAll('#tour-view-controls button'),e=>'[data-tour-view="'+e.dataset.tourView+'"]')];
+      if(!document.querySelector('#tour-box').hidden)selectors.push('#tour-box');
+      return {width:innerWidth,height:innerHeight,scrollTop:root.scrollTop,scrollHeight:root.scrollHeight,clientHeight:root.clientHeight,
+        rects:Object.fromEntries(selectors.map(s=>{const r=document.querySelector(s).getBoundingClientRect();return [s,{x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom}]}))};
+    }""")
+    assert layout["scrollTop"] == 0 and layout["scrollHeight"] <= layout["clientHeight"] + 1, layout
+    for selector, rect in layout["rects"].items():
+        assert rect["width"] > 0 and rect["height"] > 0, (selector, layout)
+        assert rect["x"] >= -1 and rect["y"] >= -1 and rect["right"] <= layout["width"] + 1 and rect["bottom"] <= layout["height"] + 1, (selector, layout)
+    stage = layout["rects"]["#stage"]
+    assert stage["height"] >= 100 and stage["bottom"] <= layout["rects"][".studio-footer"]["y"] + 1, layout
+    if "#tour-box" in layout["rects"]:
+        assert stage["right"] <= layout["rects"]["#tour-box"]["x"] + 1, layout
+    return layout
+
+
+def capture_landscape_controls(page, frame, name, errors):
+    original = page.viewport_size
+    if original["width"] <= original["height"] or original["height"] > 550:
+        return
+    evidence = {"full": assert_tour_viewport(frame, errors)}
+    # The owner page's own header reduces a 390 px phone viewport to about
+    # 300 px of iframe height. Exercise that real constraint in the same tour.
+    page.set_viewport_size({"width": original["width"], "height": 300})
+    try:
+        evidence["compact"] = assert_tour_viewport(frame, errors)
+        frame.locator("#tour-details-toggle").click(timeout=60000)
+        evidence["compact_details"] = assert_tour_viewport(frame, errors)
+        page.locator("#model").screenshot(path=str(OUT/f"{name}-compact-details.png"), timeout=120000, animations="disabled")
+        frame.locator("#tour-details-toggle").click(timeout=60000)
+        evidence["compact_closed"] = assert_tour_viewport(frame, errors)
+    finally:
+        page.set_viewport_size(original)
+    evidence["restored"] = assert_tour_viewport(frame, errors)
+    (OUT/f"{name}-viewport-controls.json").write_text(json.dumps(evidence, indent=2))
+
+
 def capture_automatic_transition(page, frame, name, errors):
     # Both authored tours start with a six-second step. Seek through the UI,
     # then let the real clock cross the boundary; do not set engine state.
@@ -262,6 +305,7 @@ def run(browser, width, height, pack, fallback=False, shell=False):
                     assert x>=0 and y>=0 and x+w<=sw and y+h<=sh,shot
                 tour_evidence.append(shot)
             capture_automatic_transition(page, f, name, errors)
+            capture_landscape_controls(page, f, name, errors)
             f.locator("#tour-close").click(timeout=60000)
             restored=f.evaluate("()=>window.__omTempaReconstructionProbe()")
             assert restored["mode"]==saved["mode"] and restored["paused"]==saved["paused"]
@@ -371,6 +415,7 @@ def run(browser, width, height, pack, fallback=False, shell=False):
                     if i in (2,5):
                         capture_flow_pixels(page, f, name, i, info)
                 capture_automatic_transition(page, f, name, errors)
+                capture_landscape_controls(page, f, name, errors)
                 f.locator("#tour-close").click(timeout=60000)
                 assert f.evaluate("()=>window.__omTempaTourProbe()===null")
                 restored=f.evaluate("()=>window.__omTempaReconstructionProbe()")

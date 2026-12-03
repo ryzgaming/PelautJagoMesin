@@ -28,3 +28,12 @@ Overview Shell pada portrait relatif kecil; tur memperbesar target. Fokus Shinko
 Shinko Tempa memakai konfigurasi mechanical seal, berbeda dari R04 gland packing. Jalur impeller/volute, kelengkapan internal motor, presisi OEM, seluruh fase gerak dan HP fisik belum diluluskan. Shell adalah rekonstruksi edukatif dengan ukuran estimasi dan suhu relatif, bukan solver termal. Integrasi ini tidak mengubah katalog, akses, MAN, Yanmar atau Plate.
 
 Worker `workflow-bysup` gagal pada check yang terpisah; Pages dan verify berhasil. API check tidak memberikan error log. Repo kanonis memakai Pages; jangan membuat runtime Worker kedua untuk menghilangkan status merah. Pembukaan dashboard Cloudflare dalam sesi ini mengalami timeout, sehingga penyebab kegagalan terbaru belum diketahui.
+
+
+## Temuan landscape dan perbaikan
+
+Pemeriksaan browser pemilik pada viewport 844×390, Shell-and-Tube dalam preview layar penuh: kanvas tampil tetapi kontrol tur berada di bawah viewport; scrollbar terlihat. Aturan lama memaksa tinggi kanvas minimum 360 px di atas header/footer. Ini FAIL layout nyata, bukan sekadar kurang bukti.
+
+Perbaikan dibatasi melalui class `tempa-reconstruction` setelah model berhasil dibuat. Pada layar pendek canvas memakai sisa tinggi, footer tetap di layar, dan detail landscape menggunakan kolom samping. Viewer legacy/MAN/Yanmar tidak mendapat override ini. Tes menilai bounding rectangle kontrol, stage dan footer tanpa auto-scroll, termasuk iframe 844×300 yang mewakili ruang setelah header Alur. Hasil browser revisi perbaikan menunggu CI; sintaks JS/Python/CSS lulus.
+
+Perbaikan guard audit fastener dari sesi paralel pada 1f1f9ec dipertahankan: audit kini mengenali pemilihan model bersama dan identitas Shinko. Audit aktual exit 0; kontrol negatif tetap ditolak. Dashboard Cloudflare kemudian menampilkan halaman login, sehingga log Worker terbaru tetap belum dapat diperiksa.

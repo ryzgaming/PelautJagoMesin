@@ -1,0 +1,74 @@
+{
+  "task_id": "demo-alfalaval-mab206s-step1",
+  "agent_id": "om-visual-forensics-qa",
+  "agent_version": "1.0.0",
+  "status": "partial",
+  "machine": {
+    "brand": "Alfa Laval",
+    "model": "MAB 206S-24",
+    "revision": "R06-synthetic-partial",
+    "branch": "review/tiga-mesin-r06-skill-adoption"
+  },
+  "analysis": "Audit full_audit untuk Alfa Laval MAB 206S-24 (revisi R06-synthetic-partial) selesai dengan status 'partial': 1 lulus, 0 gagal, 0 peringatan.",
+  "actions_executed": [
+    "Validasi TaskRequest terhadap schemas/task_request.schema.json",
+    "Audit kepatuhan warna ISO 14726 pada palette"
+  ],
+  "tools_used": [
+    "python3",
+    "tools/run_task.py",
+    "tools/visual_forensics.py",
+    "tools/visual_forensics.py::check_iso14726_palette"
+  ],
+  "references": [
+    "AGENTS.md",
+    "GEMINI.md",
+    "knowledge/iso-14726-marine-colors.json",
+    "knowledge/qa-gates-orangmesin.md"
+  ],
+  "artifacts": [],
+  "test_results": {
+    "passed": 1,
+    "failed": 0,
+    "warnings": 0,
+    "checks": [
+      {
+        "check_id": "iso14726_palette",
+        "category": "iso14726_compliance",
+        "status": "pass",
+        "metrics": {
+          "checked_media": 2,
+          "failed_media": 0
+        },
+        "message": "Semua warna media sesuai ISO 14726."
+      }
+    ]
+  },
+  "findings": [
+    {
+      "severity": "major",
+      "code": "MISSING_CANDIDATE_CAMERA",
+      "message": "Render kandidat untuk kamera 'cam01' belum tersedia; pekerjaan bersifat parsial."
+    }
+  ],
+  "limitations": [
+    "Audit dijalankan pada runtime CPU tanpa rendering Blender GPU langsung; gambar masukan diaudit apa adanya."
+  ],
+  "correction_recommendations": [],
+  "execution_evidence": {
+    "timestamp_utc": "2026-12-01T10:20:23Z",
+    "runtime": "Python 3.11.2 (Linux)",
+    "input_hashes": {
+      "base_cam01": "c60bf0708e92b8cd1f96aa946b28652adf02869a3b13c134f73ac24b399ff792",
+      "palette": "e3e3c98e9a1b02fdc479aab299d8bfb650adc299116f4902ffb9ecb15e96de47"
+    },
+    "completed_steps": [
+      "iso14726_audit"
+    ],
+    "pending_steps": [
+      "visual_diff:cam01"
+    ],
+    "resume_token": "8978896678c08d7b",
+    "independent_qa_status": "UNVERIFIED_BUILDER_ONLY"
+  }
+}

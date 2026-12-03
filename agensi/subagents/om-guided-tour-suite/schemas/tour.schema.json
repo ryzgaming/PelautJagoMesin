@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pelautjagomesin.pages.dev/schemas/om-guided-tour-suite/tour.schema.json",
+  "title": "Orang Mesin Universal Guided Animation Tour Schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "tour_id",
+    "machine",
+    "title",
+    "language",
+    "target_duration_sec",
+    "media_palette",
+    "steps"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "tour_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "machine": {
+      "type": "object",
+      "required": ["machine_id", "brand", "model", "revision"],
+      "properties": {
+        "machine_id": { "type": "string" },
+        "brand": { "type": "string" },
+        "model": { "type": "string" },
+        "revision": { "type": "string" }
+      }
+    },
+    "title": { "type": "string", "minLength": 5 },
+    "language": { "type": "string", "default": "id" },
+    "target_duration_sec": { "type": "number", "minimum": 20, "maximum": 180 },
+    "media_palette": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "required": [
+          "step_id",
+          "beat_type",
+          "duration_sec",
+          "headline",
+          "subtitle",
+          "camera",
+          "visual_state",
+          "callouts",
+          "badges"
+        ],
+        "properties": {
+          "step_id": { "type": "string" },
+          "beat_type": {
+            "type": "string",
+            "enum": [
+              "overview_hook",
+              "xray_reveal",
+              "flow_trace",
+              "component_closeup",
+              "fault_simulation",
+              "takeaway_summary"
+            ]
+          },
+          "duration_sec": { "type": "number", "minimum": 3, "maximum": 25 },
+          "headline": { "type": "string", "maxLength": 70 },
+          "subtitle": { "type": "string", "maxLength": 200 },
+          "camera": {
+            "type": "object",
+            "required": ["position", "target", "fov", "transition_sec"],
+            "properties": {
+              "position": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+              "target": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+              "fov": { "type": "number", "minimum": 20, "maximum": 75 },
+              "transition_sec": { "type": "number", "minimum": 0.3, "maximum": 4.0 }
+            }
+          },
+          "visual_state": {
+            "type": "object",
+            "required": ["xray_opacity", "cutaway_plane", "rpm_scale", "flow_active", "fault_mode"],
+            "properties": {
+              "xray_opacity": { "type": "number", "minimum": 0, "maximum": 1 },
+              "cutaway_plane": { "type": "string", "enum": ["none", "half_x", "half_y", "quarter_cut"] },
+              "rpm_scale": { "type": "number", "minimum": 0, "maximum": 2.0 },
+              "flow_active": { "type": "boolean" },
+              "fault_mode": { "type": ["string", "null"] },
+              "highlight_components": { "type": "array", "items": { "type": "string" } },
+              "is_estimated_visual": { "type": "boolean", "default": false }
+            }
+          },
+          "callouts": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "required": ["label", "anchor_xyz"],
+              "properties": {
+                "label": { "type": "string", "maxLength": 36 },
+                "anchor_xyz": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+                "accent_hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+              }
+            }
+          },
+          "badges": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": ["GERAK LAMBAT", "ILUSTRASI", "DATA OEM", "ESTIMASI"]
+            }
+          },
+          "hud_card": {
+            "type": ["object", "null"],
+            "properties": {
+              "title": { "type": "string" },
+              "gauge_label": { "type": "string" },
+              "gauge_level": { "type": "number", "minimum": 0, "maximum": 1 },
+              "bullets": { "type": "array", "items": { "type": "string" }, "maxItems": 3 }
+            }
+          }
+        }
+      }
+    }
+  }
+}

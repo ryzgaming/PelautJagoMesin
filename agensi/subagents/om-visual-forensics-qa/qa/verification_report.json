@@ -1,0 +1,62 @@
+{
+  "generated_at_utc": "2026-12-01T10:23:19Z",
+  "agent_id": "om-visual-forensics-qa",
+  "agent_version": "1.0.0",
+  "independent_qa_status": "UNVERIFIED_BUILDER_ONLY",
+  "unittest_summary": "5/5 passed (tests/test_subagent.py)",
+  "demonstration_runs": {
+    "shinko_gj_80_25": {
+      "status": "completed",
+      "passed": 4,
+      "failed": 0,
+      "visual_metrics": {
+        "resolution_match": true,
+        "silhouette_iou": 1.0,
+        "psnr_db": 48.67,
+        "mae": 0.441,
+        "diff_pixel_ratio": 0.0,
+        "edge_iou": 1.0,
+        "opencv_used": true
+      },
+      "artifacts": [
+        {
+          "id": "diff_heatmap_cam01",
+          "type": "image/png",
+          "path": "/working_dir/c_df57cc2f2853b56e/artifacts/file_generation/ttl=63d/intermediate/pkg_staging/agensi/subagents/om-visual-forensics-qa/examples/outputs/artifacts/demo-shinko-gj80-25-r06_cam01_diff_heatmap.png",
+          "sha256": "e9d44e998cd87f1bf534e46b90483113b1d5fa8645d4c24cb06cff2aee74d04b",
+          "bytes": 753
+        }
+      ]
+    },
+    "tanabe_h_74_negative": {
+      "status": "completed_with_findings",
+      "passed": 0,
+      "failed": 4,
+      "visual_metrics": {
+        "resolution_match": true,
+        "silhouette_iou": 0.71465,
+        "psnr_db": 15.49,
+        "mae": 13.124,
+        "diff_pixel_ratio": 0.1195,
+        "edge_iou": 0.28094,
+        "opencv_used": true
+      },
+      "finding_codes": [
+        "INVENTORY_PROVENANCE_ERROR",
+        "ISO14726_VIOLATION",
+        "QA_GATE_VIOLATION",
+        "VISUAL_DRIFT_DETECTED"
+      ]
+    },
+    "alfa_laval_mab_206s_24_partial": {
+      "status": "partial",
+      "completed_steps": [
+        "iso14726_audit"
+      ],
+      "pending_steps": [
+        "visual_diff:cam01"
+      ],
+      "resume_token": "8978896678c08d7b"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "target_file": "agensi/registri.json",
+  "merge_strategy": "additive_non_destructive",
+  "preserves": [
+    "15 base profiles on main",
+    "70 Ultra Engineering profiles (PR #53)",
+    "6 R05 additional specialists (PR #56)",
+    "Blender Production Skill Pack (PR #57)",
+    "om-visual-forensics-qa subagent"
+  ],
+  "entry_to_add": {
+    "subagent_suites": [
+      {
+        "id": "om-guided-tour-suite",
+        "name": "Orang Mesin Universal Guided Animation Tour Suite",
+        "version": "1.0.0",
+        "path": "agensi/subagents/om-guided-tour-suite",
+        "manifest": "agensi/subagents/om-guided-tour-suite/manifest.json",
+        "portable_brain": "agensi/subagents/om-guided-tour-suite/brain/BRAIN.md",
+        "portable_memory": "agensi/subagents/om-guided-tour-suite/brain/MEMORY.json",
+        "cross_ai_entry": "agensi/subagents/om-guided-tour-suite/CROSS-AI-BRAIN-ACCESS.md",
+        "subagents": [
+          "om-tour-director",
+          "om-camera-choreographer",
+          "om-fault-simulator",
+          "om-tour-qa-auditor"
+        ],
+        "runtime_engine": "agensi/subagents/om-guided-tour-suite/runtime/om-tour-engine.js",
+        "adapters": {
+          "gemini_antigravity_codex": ".agents/skills/om-guided-tour-suite/SKILL.md",
+          "claude_code": ".claude/skills/om-guided-tour-suite/SKILL.md"
+        }
+      }
+    ]
+  }
+}

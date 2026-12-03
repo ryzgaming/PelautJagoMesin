@@ -1,0 +1,28 @@
+{
+  "target_file": "agensi/registri.json",
+  "merge_strategy": "additive_non_destructive",
+  "preserves": [
+    "15 base profiles on main (.codex/agents/)",
+    "70 Ultra Engineering profiles (PR #53)",
+    "6 R05 additional specialists (PR #56)",
+    "Blender Production Skill Pack (PR #57)"
+  ],
+  "entry_to_add": {
+    "subagents": [
+      {
+        "id": "om-visual-forensics-qa",
+        "name": "Orang Mesin Visual Forensics & Cross-Platform QA Auditor",
+        "version": "1.0.0",
+        "path": "agensi/subagents/om-visual-forensics-qa",
+        "manifest": "agensi/subagents/om-visual-forensics-qa/manifest.json",
+        "handoff_chatgpt": "agensi/subagents/om-visual-forensics-qa/CHATGPT-HANDOFF.md",
+        "coordinator_master": "om_master_qa",
+        "adapters": {
+          "gemini_antigravity_codex": ".agents/skills/om-visual-forensics-qa/SKILL.md",
+          "claude_code": ".claude/skills/om-visual-forensics-qa/SKILL.md"
+        },
+        "cli_entry": "agensi/subagents/om-visual-forensics-qa/tools/run_task.py"
+      }
+    ]
+  }
+}

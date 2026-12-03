@@ -7,6 +7,7 @@ import tempaCastingSource from '../../../../../../.agents/skills/tempa/scripts/t
 import tempaPresets from '../../../../../../.agents/skills/tempa/references/preset-material.json';
 import tempaModelSource from '../../../../../../.agents/skills/tempa/scripts/tempa-model.js?raw';
 import shinkoDefinition from '../../../../../../.agents/skills/tempa/scripts/mesin/shinko_gj_80_25.js?raw';
+import shellTubeTour from '../../../../../../produksi/cooler-heater-shell-tube-r01/model/assets/tour.json';
 import shellTubeRoutes from '../../../../../../produksi/cooler-heater-shell-tube-r01/model/assets/routes.json';
 import shellTubeDefinition from '../../../../../../produksi/cooler-heater-shell-tube-r01/agensi/produksi/tempa/cooler_heater_shell_tube.js?raw';
 import reconstructionSource from './tempa-reconstruction.js?raw';
@@ -48,7 +49,7 @@ export async function loadReview(base:string,product:string,signal:AbortSignal,v
    }
    const [three,orbit]=await Promise.all([library('three.min.js'),library('OrbitControls.js')]);
    signal.throwIfAborted();
-   const source=[tempaSource,tempaStageSource,tempaModelSource,shellTubeDefinition,flowSource,'window.__omTempaFlowStyle='+JSON.stringify(flowStyle).replace(/</g,'\\u003c')+';','window.__omShellTubeRoutes='+JSON.stringify(shellTubeRoutes).replace(/</g,'\\u003c')+';',reconstructionBindings,reconstructionSource].join('\n');
+   const source=[tempaSource,tempaStageSource,tempaModelSource,shellTubeDefinition,flowSource,'window.__omTempaFlowStyle='+JSON.stringify(flowStyle).replace(/</g,'\\u003c')+';','window.__omShellTubeRoutes='+JSON.stringify(shellTubeRoutes).replace(/</g,'\\u003c')+';','window.__omShellTubeTour='+JSON.stringify(shellTubeTour).replace(/</g,'\\u003c')+';',reconstructionBindings,reconstructionSource].join('\n');
    return assembleTempaDraft(product,template,{source,presets:tempaPresets.preset,environment:tempaPresets.lingkungan,reconstruction:pack},{three,orbit});
  }
  if(!isReviewProduct(product))throw Error('Model tidak terdaftar.');

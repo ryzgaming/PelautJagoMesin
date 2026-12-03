@@ -28,7 +28,7 @@ if(isShell){
  const folder='cooler-heater-shell-tube-r01',id='cooler_heater_shell_tube';
  const p=JSON.parse(read('.agents/skills/tempa/references/preset-material.json'));
  const pack=JSON.parse(read('dist/alur/tempa/'+folder+'/'+id+(process.argv[1]==='full'?'.json':'-lite.json')));
- const libraries=['tempa-material.js','tempa-stage.js','tempa-model.js'].map(x=>read(t+x)).join('\n')+'\n'+read('produksi/'+folder+'/agensi/produksi/tempa/'+id+'.js')+'\n'+read('.agents/skills/animasi-aliran-mesin/scripts/flow-ribbons.js')+'\nwindow.__omTempaFlowStyle='+read('.agents/skills/animasi-aliran-mesin/references/gaya-efek.json')+';\nwindow.__omShellTubeRoutes='+read('produksi/'+folder+'/model/assets/routes.json')+';\n'+read(root+'tempa-review-bindings.js')+'\n'+read(root+'tempa-reconstruction.js');
+ const libraries=['tempa-material.js','tempa-stage.js','tempa-model.js'].map(x=>read(t+x)).join('\n')+'\n'+read('produksi/'+folder+'/agensi/produksi/tempa/'+id+'.js')+'\n'+read('.agents/skills/animasi-aliran-mesin/scripts/flow-ribbons.js')+'\nwindow.__omTempaFlowStyle='+read('.agents/skills/animasi-aliran-mesin/references/gaya-efek.json')+';\nwindow.__omShellTubeRoutes='+read('produksi/'+folder+'/model/assets/routes.json')+';\nwindow.__omShellTubeTour='+read('produksi/'+folder+'/model/assets/tour.json')+';\n'+read(root+'tempa-review-bindings.js')+'\n'+read(root+'tempa-reconstruction.js');
  fs.writeFileSync(process.argv[4],m.exports.assembleTempaDraft(folder,read(root+'viewer.html'),{source:libraries,presets:p.preset,environment:p.lingkungan,reconstruction:pack},{three:read('dist/assets/three.min.js'),orbit:read('dist/assets/OrbitControls.js')}));
  process.exit(0);
 }
@@ -142,6 +142,35 @@ def run(browser, width, height, pack, fallback=False, shell=False):
             f.locator("#r12-stop").click(timeout=60000)
             assert f.evaluate("()=>!window.__omTempaReconstructionProbe().flowVisible&&!window.__omTempaReconstructionProbe().running")
             f.locator('[data-mode=system]').click(timeout=60000)
+            # Borrow and restore a paused live flow clock. Use the real engine,
+            # inspect every authored step and capture candidate/label evidence.
+            f.locator("#main-play").click(timeout=60000)
+            wait_eval(f,"()=>window.__omTempaReconstructionProbe().running&&window.__omTempaReconstructionProbe().tubeProbe.phase_m>0",timeout=120000,errors=errors)
+            f.locator("#r12-pause").click(timeout=60000)
+            saved=f.evaluate("()=>window.__omTempaReconstructionProbe()")
+            f.locator("#tour-launch").click(timeout=60000)
+            wait_eval(f,"()=>window.__omTempaTourProbe()?.playing===true",timeout=120000,errors=errors)
+            assert f.locator("#tour-box").is_hidden()
+            f.locator("#tour-play").click(timeout=60000)
+            tour_evidence=[]
+            for index,sec in enumerate([0,6,13,20,27,35,42]):
+                f.locator("#tour-progress").evaluate("(e,v)=>{e.value=String(v);e.dispatchEvent(new Event('input',{bubbles:true}));}",sec)
+                wait_eval(f,"(i)=>window.__omTempaTourProbe()?.index===i",arg=index,timeout=120000,errors=errors)
+                page.locator("#model").screenshot(path=str(OUT/f"{name}-tour-{index+1}.png"),timeout=120000,animations="disabled")
+                shot=f.evaluate("()=>window.__omTempaTourProbe()")
+                assert len(shot["candidates"])==16,shot
+                if shot["label"]:
+                    x,y,w,h=shot["label"]["rect"];sw,sh=shot["label"]["stage"]
+                    assert x>=0 and y>=0 and x+w<=sw and y+h<=sh,shot
+                tour_evidence.append(shot)
+            f.locator("#tour-close").click(timeout=60000)
+            restored=f.evaluate("()=>window.__omTempaReconstructionProbe()")
+            assert restored["mode"]==saved["mode"] and restored["paused"]==saved["paused"]
+            for key in ("tubeProbe","shellProbe"):
+                assert restored[key]["phase_m"]==saved[key]["phase_m"],(saved,restored)
+            assert f.locator("#tour-transport").is_hidden()
+            (OUT/f"{name}-tour.json").write_text(json.dumps(tour_evidence,indent=2))
+            f.locator("#r12-stop").click(timeout=60000)
         elif fallback:
             assert "Pencahayaan standar" in f.locator("#r12-instrument-strip small").text_content()
         else:

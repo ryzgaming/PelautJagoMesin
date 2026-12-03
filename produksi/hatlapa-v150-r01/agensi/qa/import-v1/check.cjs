@@ -10,7 +10,7 @@ let scene,camera,controls;
 const frames=[];
 THREE.WebGLRenderer=class{constructor(){this.domElement=doc.createElement('canvas');this.shadowMap={};}setPixelRatio(){}setSize(){}render(s,c){scene=s;camera=c;s.updateMatrixWorld(true);c.updateMatrixWorld(true);}};
 THREE.OrbitControls=class{constructor(c){controls=this;this.camera=c;this.target=new THREE.Vector3();this.minDistance=3;this.maxDistance=90;}update(){this.camera.lookAt(this.target);}};
-w.THREE=THREE;w.PV_STANDALONE=true;w.ResizeObserver=class{constructor(fn){this.fn=fn;}observe(){this.fn();}};w.requestAnimationFrame=fn=>frames.push(fn);w.HTMLElement.prototype.scrollIntoView=function(){};
+w.THREE=THREE;w.PV_STANDALONE=true;w.matchMedia=()=>({matches:false,media:'',addListener(){},removeListener(){},addEventListener(){},removeEventListener(){}});w.ResizeObserver=class{constructor(fn){this.fn=fn;}observe(){this.fn();}};w.requestAnimationFrame=fn=>frames.push(fn);w.HTMLElement.prototype.scrollIntoView=function(){};
 Object.defineProperties(w.HTMLElement.prototype,{clientWidth:{get:()=>1000},clientHeight:{get:()=>700}});
 w.eval(fs.readFileSync(root+'ui-workspace/assets/viewer-shell.js','utf8'));
 const importCasting=JSON.parse(fs.readFileSync(root+'model/assets/casting.json','utf8'));

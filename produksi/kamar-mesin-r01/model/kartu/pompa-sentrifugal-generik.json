@@ -1,0 +1,58 @@
+{
+  "schema": "kamar-mesin/kartu@1",
+  "id": "pompa-sentrifugal-generik",
+  "nama": "Pompa sentrifugal (bentuk perwakilan)",
+  "peran": [
+    "pompa-sentrifugal"
+  ],
+  "status": "BENTUK_PERWAKILAN",
+  "basis": "Bentuk umum pompa sentrifugal horizontal dengan isap dari bawah lantai; ukuran estimasi.",
+  "kotak": {
+    "min": [
+      -0.62,
+      -0.05,
+      -0.23
+    ],
+    "max": [
+      0.68,
+      0.95,
+      0.23
+    ]
+  },
+  "bentuk": {
+    "jenis": "pompa-sentrifugal",
+    "warna": "#5fa97a"
+  },
+  "port": [
+    {
+      "id": "isap",
+      "pos": [
+        -0.5,
+        -0.05,
+        0.0
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "dn": 100,
+      "basis": "ESTIMASI"
+    },
+    {
+      "id": "tekan",
+      "pos": [
+        -0.1,
+        0.95,
+        0.0
+      ],
+      "normal": [
+        0,
+        1,
+        0
+      ],
+      "dn": 80,
+      "basis": "ESTIMASI"
+    }
+  ]
+}

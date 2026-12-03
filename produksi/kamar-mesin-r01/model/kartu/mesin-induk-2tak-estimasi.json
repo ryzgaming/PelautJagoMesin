@@ -1,0 +1,144 @@
+{
+  "schema": "kamar-mesin/kartu@1",
+  "id": "mesin-induk-2tak-estimasi",
+  "nama": "Mesin induk dua-tak crosshead 6 silinder (bentuk perwakilan)",
+  "peran": [
+    "mesin-induk"
+  ],
+  "status": "BENTUK_PERWAKILAN",
+  "basis": "Bentuk umum mesin dua-tak putaran rendah (bedplate, A-frame dengan pintu crankcase, blok silinder, tutup silinder dengan aktuator katup buang, receiver bilas dan buang, turbocharger dan pipa gas buang). Ukuran dan port estimasi; bukan tipe pabrikan tertentu.",
+  "kotak": {
+    "min": [
+      -8.0,
+      0.0,
+      -2.8
+    ],
+    "max": [
+      5.6,
+      14.6,
+      2.8
+    ]
+  },
+  "bentuk": {
+    "jenis": "diesel-2tak",
+    "silinder": 6,
+    "warna": "#a9d4b4"
+  },
+  "port": [
+    {
+      "id": "jw_masuk",
+      "pos": [
+        -3.0,
+        5.6,
+        2.8
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "dn": 150,
+      "sistem": "air-tawar-jacket",
+      "basis": "ESTIMASI"
+    },
+    {
+      "id": "jw_keluar",
+      "pos": [
+        3.6,
+        9.6,
+        2.8
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "dn": 150,
+      "sistem": "air-tawar-jacket",
+      "basis": "ESTIMASI"
+    },
+    {
+      "id": "lo_masuk",
+      "pos": [
+        0.0,
+        1.7,
+        2.8
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "dn": 125,
+      "sistem": "minyak-lumas",
+      "basis": "ESTIMASI"
+    },
+    {
+      "id": "udara_start",
+      "pos": [
+        -1.0,
+        8.4,
+        -2.8
+      ],
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "dn": 65,
+      "sistem": "udara-start",
+      "basis": "ESTIMASI"
+    },
+    {
+      "id": "bb_masuk",
+      "pos": [
+        1.0,
+        8.0,
+        -2.8
+      ],
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "dn": 40,
+      "sistem": "bahan-bakar",
+      "fase": 2,
+      "basis": "ESTIMASI"
+    },
+    {
+      "id": "bb_kembali",
+      "pos": [
+        1.6,
+        8.0,
+        -2.8
+      ],
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "dn": 40,
+      "sistem": "bahan-bakar",
+      "fase": 2,
+      "basis": "ESTIMASI"
+    },
+    {
+      "id": "gas_buang",
+      "pos": [
+        -6.6,
+        14.6,
+        0.0
+      ],
+      "normal": [
+        0,
+        1,
+        0
+      ],
+      "dn": 1000,
+      "sistem": "gas-buang",
+      "fase": 2,
+      "basis": "ESTIMASI"
+    }
+  ]
+}

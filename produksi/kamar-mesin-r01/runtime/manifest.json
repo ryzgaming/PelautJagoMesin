@@ -1,0 +1,42 @@
+{
+  "schema": "kamar-mesin/runtime@1",
+  "id": "kamar-mesin-r01",
+  "catatan": "Runtime dunia memakai pustaka bersama; jalur relatif dari root repo. Paket ini tidak menyalin three.js, Tempa, aliran, atau router.",
+  "pustaka": [
+    "dist/assets/three.min.js",
+    "dist/assets/OrbitControls.js",
+    ".agents/skills/tempa/scripts/tempa-material.js",
+    ".agents/skills/tempa/scripts/tempa-model.js",
+    ".agents/skills/tempa/scripts/tempa-stage.js",
+    ".agents/skills/animasi-aliran-mesin/scripts/flow-ribbons.js",
+    ".agents/skills/kamar-mesin/scripts/rute.js",
+    ".agents/skills/kamar-mesin/scripts/dunia.js"
+  ],
+  "gaya": ".agents/skills/animasi-aliran-mesin/references/gaya-efek.json",
+  "data": {
+    "ga": "model/ga.json",
+    "konfigurasi": "model/konfigurasi/standar.json",
+    "kartu": [
+      "model/kartu/mesin-induk-2tak-estimasi.json",
+      "model/kartu/mesin-induk-4tak-estimasi.json",
+      "model/kartu/yanmar-6aym-wet.json",
+      "model/kartu/man-l23-30h.json",
+      "model/kartu/shinko-gj-80-25.json",
+      "model/kartu/pompa-sentrifugal-generik.json",
+      "model/kartu/pompa-ulir-generik.json",
+      "model/kartu/saringan-air-laut.json",
+      "model/kartu/cooler-shell-tube.json",
+      "model/kartu/katup-termostatik-3-arah.json",
+      "model/kartu/tangki-ekspansi.json",
+      "model/kartu/filter-oli-duplex.json",
+      "model/kartu/alfa-laval-mab-206s-24.json",
+      "model/kartu/tanabe-h-74.json",
+      "model/kartu/botol-angin.json"
+    ],
+    "aset": [
+      "model/aset/shinko_gj_80_25-dunia.json",
+      "model/aset/shinko_gj_80_25-lite.json"
+    ]
+  },
+  "preset_tempa": ".agents/skills/tempa/references/preset-material.json"
+}

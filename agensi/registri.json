@@ -187,6 +187,18 @@
         ".agents/skills/tempa/references/jebakan.md",
         ".agents/skills/tempa/references/preset-material.json"
       ]
+    },
+    {
+      "id": "kamar-mesin",
+      "path": ".agents/skills/kamar-mesin",
+      "entrypoint": ".agents/skills/kamar-mesin/SKILL.md",
+      "claude_alias": ".claude/skills/kamar-mesin",
+      "responsibility": "Dunia kamar mesin: tata letak dan slot, kartu sambungan mesin, sistem perpipaan, router pipa ortogonal, viewer three.js r128 dengan tur per sistem dan tukar slot.",
+      "packet_refs": [
+        ".agents/skills/kamar-mesin/references/format-data.md",
+        "docs/kamar-mesin/README.md",
+        "docs/kamar-mesin/DAFTAR-MESIN.md"
+      ]
     }
   ],
   "toolkit": {

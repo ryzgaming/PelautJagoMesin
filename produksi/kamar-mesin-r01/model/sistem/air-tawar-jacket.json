@@ -1,0 +1,157 @@
+{
+  "schema": "kamar-mesin/sistem@1",
+  "id": "air-tawar-jacket",
+  "nama": "Air tawar pendingin jacket",
+  "media": "fresh_water",
+  "varian": "sirkuit tertutup dengan katup termostatik dan bypass",
+  "kolektor": [
+    "hdr-fw-isap",
+    "hdr-fw-tekan"
+  ],
+  "link": [
+    {
+      "id": "fw-01",
+      "dari": "mesin-induk.jw_keluar",
+      "ke": "katup-termostatik.masuk",
+      "dn": 150,
+      "label": "Keluar jacket mesin induk"
+    },
+    {
+      "id": "fw-02",
+      "dari": "katup-termostatik.ke_cooler",
+      "ke": "cooler-jw.shell_masuk",
+      "dn": 150,
+      "label": "Lewat JW cooler"
+    },
+    {
+      "id": "fw-03",
+      "dari": "cooler-jw.shell_keluar",
+      "ke": "hdr-fw-isap.cooler",
+      "dn": 150,
+      "label": "Keluar JW cooler"
+    },
+    {
+      "id": "fw-04",
+      "dari": "katup-termostatik.bypass",
+      "ke": "hdr-fw-isap.bypass",
+      "dn": 100,
+      "label": "Bypass cooler"
+    },
+    {
+      "id": "fw-05",
+      "dari": "tangki-ekspansi.keluar",
+      "ke": "hdr-fw-isap.ekspansi",
+      "dn": 50,
+      "label": "Pipa statis tangki ekspansi"
+    },
+    {
+      "id": "fw-06",
+      "dari": "hdr-fw-isap.jw1",
+      "ke": "pompa-air-tawar-1.isap",
+      "dn": 150,
+      "label": "Suction pompa air tawar No.1",
+      "katup": [
+        {
+          "di": "awal",
+          "jenis": "kupu-kupu",
+          "jarak_m": 0.35
+        }
+      ]
+    },
+    {
+      "id": "fw-07",
+      "dari": "hdr-fw-isap.jw2",
+      "ke": "pompa-air-tawar-2.isap",
+      "dn": 150,
+      "label": "Suction pompa air tawar No.2",
+      "katup": [
+        {
+          "di": "awal",
+          "jenis": "kupu-kupu",
+          "jarak_m": 0.35
+        }
+      ]
+    },
+    {
+      "id": "fw-08",
+      "dari": "pompa-air-tawar-1.tekan",
+      "ke": "hdr-fw-tekan.jw1",
+      "dn": 100,
+      "label": "Discharge pompa air tawar No.1",
+      "katup": [
+        {
+          "di": "awal",
+          "jenis": "searah",
+          "jarak_m": 0.3
+        }
+      ]
+    },
+    {
+      "id": "fw-09",
+      "dari": "pompa-air-tawar-2.tekan",
+      "ke": "hdr-fw-tekan.jw2",
+      "dn": 100,
+      "label": "Discharge pompa air tawar No.2",
+      "katup": [
+        {
+          "di": "awal",
+          "jenis": "searah",
+          "jarak_m": 0.3
+        }
+      ]
+    },
+    {
+      "id": "fw-10",
+      "dari": "hdr-fw-tekan.mesin",
+      "ke": "mesin-induk.jw_masuk",
+      "dn": 150,
+      "label": "Masuk jacket mesin induk"
+    }
+  ],
+  "tur": [
+    {
+      "target": {
+        "jenis": "port",
+        "id": "mesin-induk.jw_keluar"
+      },
+      "teks": "Air tawar panas keluar dari jacket mesin induk."
+    },
+    {
+      "target": {
+        "jenis": "alat",
+        "id": "katup-termostatik"
+      },
+      "teks": "Katup termostatik membagi air: lewat cooler atau bypass."
+    },
+    {
+      "target": {
+        "jenis": "alat",
+        "id": "cooler-jw"
+      },
+      "teks": "Di JW cooler panasnya pindah ke air laut."
+    },
+    {
+      "target": {
+        "jenis": "alat",
+        "id": "tangki-ekspansi"
+      },
+      "teks": "Tangki ekspansi menampung pemuaian dan menjaga isap tetap terisi."
+    },
+    {
+      "target": {
+        "jenis": "alat",
+        "id": "pompa-air-tawar-1"
+      },
+      "teks": "Pompa air tawar mendorong air kembali ke mesin."
+    },
+    {
+      "target": {
+        "jenis": "port",
+        "id": "mesin-induk.jw_masuk"
+      },
+      "teks": "Air tawar dingin masuk lagi ke jacket mesin induk."
+    }
+  ],
+  "status": "REPRESENTATIF",
+  "basis": "Topologi buku ajar sistem konvensional; urutan peralatan dan ukuran pipa estimasi. Cocokkan dengan diagram pipa kapal dan manual pabrikan sebelum dipakai sebagai materi resmi."
+}

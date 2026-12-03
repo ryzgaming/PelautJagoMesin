@@ -18,6 +18,11 @@
    const impeller=model.groups.impeller;
    if(impeller)impeller.visible=(mode!=='rakitan'||amount>0)&&(!isolatedGroups||isolatedGroups.includes('impeller'));
  }
+ // The audited installation links stay at assembled coordinates; never draw
+ // them over an exploded model or an isolated tour target.
+ function installationFlowVisible(mode,amount,running,paused,isolated){
+   return !isolated&&(running||paused)&&(mode==='potongan'||(mode==='rakitan'&&amount>0));
+ }
  function createShellXray(model){
    // Only named SDF shells; do not ghost shaft, impeller, seals or fasteners.
    const names=['casing','cover','bracket','guard','suction','discharge'];
@@ -84,7 +89,7 @@
      flow.stop();flow.group.visible=false;modelRoot.add(flow.group);
      root.__flow=flow;
    }catch(err){flowWarning=' · Aliran belum tersedia';console.warn('Tempa flow:',err);}
-   function syncFlowVisibility(){if(flow)flow.group.visible=mode==='potongan'&&(running||paused);}
+   function syncFlowVisibility(){if(flow)flow.group.visible=installationFlowVisible(mode,xrayAmount,running,paused,tourActive&&tourView==='isolate');}
    const resize=()=>{if(stage.clientWidth&&stage.clientHeight){
      renderer.setSize(stage.clientWidth,stage.clientHeight,false);
      const aspect=stage.clientWidth/stage.clientHeight,changed=Math.abs(camera.aspect-aspect)>1e-4;
@@ -124,7 +129,7 @@
      syncImpellerVisibility(model,mode,xrayAmount,tourActive&&tourView==='isolate'?stepAt().groups:null);
    }
    function setXray(value){
-     xrayAmount=shellXray.set(value);syncXrayReveal();
+     xrayAmount=shellXray.set(value);syncXrayReveal();syncFlowVisibility();
      $('r12-xray').value=String(xrayAmount);$('r12-xray-value').textContent=xrayAmount+'%';
      $('xray').setAttribute('aria-pressed',String(xrayAmount>0));
      lastLabelCheck=-Infinity;dirty=true;
@@ -137,7 +142,7 @@
    $('om-label-more').hidden=true;
    $('solo').hidden=true;$('assembly').hidden=true;$('focus').hidden=true;
    $('r05-inspect-note').textContent='Rekonstruksi visual sumber Tempa. Varian mechanical seal; tidak mewarisi BOM gland packing dari simulator lama.';
-   $('notes').textContent=def.catatan+' '+$('r05-inspect-note').textContent+' Aliran pada potongan hanya segmen pipa instalasi estimasi. Media belum dikonfirmasi; jalur buang melalui sisi butterfly valve yang dimodelkan terbuka; jalur impeller dan volute belum dipetakan. Indikasi manometer hanya demonstrasi, bukan tekanan kerja atau setpoint.';
+   $('notes').textContent=def.catatan+' '+$('r05-inspect-note').textContent+' Aliran pada potongan atau X-ray rakitan hanya segmen pipa instalasi estimasi. Media belum dikonfirmasi; jalur buang melalui sisi butterfly valve yang dimodelkan terbuka; jalur impeller dan volute belum dipetakan. Indikasi manometer hanya demonstrasi, bukan tekanan kerja atau setpoint.';
    $('detail-summary').textContent=Object.keys(def.bagian).length+' kelompok bagian pada definisi Tempa (bukan jumlah suku cadang OEM).';
    $('back').onclick=e=>{e.preventDefault();parent.postMessage({type:'orangmesin:close-review'},'*');};
    const explore=document.querySelector('[data-mode=explore]'),system=document.querySelector('[data-mode=system]');
@@ -226,7 +231,7 @@
      if(next==='isolate')for(const [id,g] of Object.entries(model.groups))if(!stepAt().groups.includes(id))g.visible=false;
      syncXrayReveal();
      for(const b of $('tour-view-controls').querySelectorAll('[data-tour-view]'))b.setAttribute('aria-pressed',String(b.dataset.tourView===next));
-     syncFlowVisibility();if(flow&&next==='isolate')flow.group.visible=false;fitTour();
+     syncFlowVisibility();fitTour();
    }
    function drawTourLabel(now){
      if(!tourActive||!tourLabels||(tourPlan&&!tourPlan.selected)){hideTourLabel();return;}
@@ -257,7 +262,7 @@
      flow?.seekDemoSeconds(sec);renderedTour=null;
      running=tourEngine.playing;paused=!running;
      if(running)flow?.resume();else flow?.pause();
-     model.extra?.setDemoLoad?.(.30);syncFlowVisibility();if(flow&&tourView==='isolate')flow.group.visible=false;
+     model.extra?.setDemoLoad?.(.30);syncFlowVisibility();
      controls.enabled=!running;
      $('tour-progress').value=String(sec);$('tour-time').textContent=Math.floor(sec)+' / '+tourTotal+' dtk';
      $('tour-play').textContent=tourFinished?'Ulangi':running?'Jeda':'Lanjut';
@@ -342,5 +347,5 @@
    }
    requestAnimationFrame(frame);
  }
- root.TempaReconstruction={mount,advanceFrameClock,createShellXray,syncImpellerVisibility};
+ root.TempaReconstruction={mount,advanceFrameClock,createShellXray,syncImpellerVisibility,installationFlowVisible};
 })(typeof window!=='undefined'?window:globalThis);

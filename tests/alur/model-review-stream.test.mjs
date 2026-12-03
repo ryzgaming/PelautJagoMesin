@@ -390,3 +390,24 @@ test('Tempa flow framing keeps connected context without dwarfing the target in 
   assert(b.framing(T,camera,extent).allInFrame,'attached casing and complete known link remain in frame');
  }
 });
+
+test('Tempa X-ray keeps visible ghost shells as annotation targets without treating them as opaque blockers',async()=>{
+ const T=await import('three');
+ const b=new Function('window',fs.readFileSync('apps/alur-workflow/src/features/publisher/review-runtime/tempa-review-bindings.js','utf8')+';return window.TempaReviewBindings;')({});
+
+ const mat=new T.MeshBasicMaterial({transparent:true,opacity:.384});
+ const target=new T.Mesh(new T.BoxGeometry(1,1,1),mat);target.updateMatrixWorld(true);
+ const blocker=new T.Mesh(new T.BoxGeometry(4,4,.2),new T.MeshBasicMaterial());
+ blocker.position.z=2;blocker.updateMatrixWorld(true);
+ const pos=new T.Vector3(0,0,5),box=b.boxOf(T,[target]),entry={o:target,mats:[mat]},block={o:blocker,mats:[blocker.material]};
+ const visible=(entries=[entry])=>b.visibleSurface(T,[target],entries,pos,box);
+ assert.equal(visible()?.object,target);
+ assert.equal(visible([entry,block]),null);
+ blocker.material.transparent=true;blocker.material.opacity=.384;
+ assert.equal(visible([entry,block])?.object,target);
+ mat.opacity=0;assert.equal(visible(),null);
+ mat.opacity=.384;mat.clippingPlanes=[new T.Plane(new T.Vector3(0,0,1),-2)];
+ assert.equal(visible(),null);
+ mat.clippingPlanes=[];mat.transparent=false;mat.opacity=1;
+ assert.equal(visible()?.object,target);
+});

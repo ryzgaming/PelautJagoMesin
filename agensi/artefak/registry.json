@@ -90,18 +90,18 @@
       "id": "cooler-heater-shell-tube-r01",
       "name": "Shell-and-Tube Cooler / Heater",
       "category": "Cooler / Heater",
-      "description": "Draf model Tempa A berdasarkan contoh foto pemilik; rekonstruksi generik, bukan model OEM.",
+      "description": "Kandidat geometri Tempa A fixed tubesheet satu pass; rekonstruksi edukatif, bukan model OEM.",
       "package": "produksi/cooler-heater-shell-tube-r01",
       "status": "incomplete",
       "origin": "tempa-new-source",
       "qa": "UNVERIFIED",
       "notes": [
-        "Sumber geometri dan detail JS tersedia; bake, preview Alur dan QA independen belum tersedia.",
-        "Tidak ada identitas OEM, rating, atau part number yang diklaim.",
-        "Belum masuk katalog; tidak mengubah hak akses."
+        "Draf preview rakitan, urai, potongan dan X-ray menggunakan paket bake full/lite pada runtime bersama; integrasi menunggu CI dan pengujian pemilik.",
+        "Aliran dua media, tur, kelengkapan joint, identitas OEM dan QA independen belum terverifikasi.",
+        "Tidak masuk katalog; tidak mengubah hak akses."
       ],
       "versions": [],
-      "sourceCommit": "9eaef211a8a0fb9fd793bbf1afa8b853a5786ef7"
+      "sourceCommit": "ba790d0e8e5fd63e9207b058647431bc28d29cba"
     }
   ]
 }

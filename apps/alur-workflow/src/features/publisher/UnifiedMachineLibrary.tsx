@@ -19,6 +19,7 @@ import {
 import { alurBase } from "../../paths";
 import ArtifactWorkspace from "../artifacts/ArtifactWorkspace";
 import MachineModelWorkspace from "./MachineModelWorkspace";
+import {isTempaDraftProduct} from "./review-runtime/assemble";
 import SessionArtifacts from "../artifacts/SessionArtifacts";
 import {
   readArtifactRegistry,
@@ -337,7 +338,7 @@ export default function UnifiedMachineLibrary({
                         ? "Kartu tampil pada draf"
                         : "Terdaftar · kartu tersembunyi"
                       : entry.artifact?.status === "incomplete"
-                        ? "Preview Alur belum tersedia"
+                        ? isTempaDraftProduct(entry.id) ? "Draf · preview geometri" : "Preview Alur belum tersedia"
                         : entry.artifact || entry.candidate
                           ? "Draf · menunggu review"
                           : statusLabels[

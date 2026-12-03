@@ -253,3 +253,32 @@ test('actual Tempa libraries compose safely before expensive bake and browser ch
  assert.match(html,/id="om-tempa-model"/);
  assert.throws(()=>mod.exports.assembleReview('shinko-gj-sim',source,read(root+'viewer.html'),JSON.parse(read(root+'tours.json')),{source:libs+'</script><script>unexpected()',presets:preset.preset}),/Pustaka material Tempa tidak valid/);
 });
+
+
+test('Shell-and-Tube shares the private template without using a legacy model endpoint',()=>{
+ const root='apps/alur-workflow/src/features/publisher/review-runtime/',read=p=>fs.readFileSync(p,'utf8');
+ const m={exports:{}};
+ new Function('module','exports',transformSync(read(root+'assemble.ts'),{loader:'ts',format:'cjs'}).code)(m,m.exports);
+ const api=m.exports,id='cooler-heater-shell-tube-r01';
+ assert(api.isTempaDraftProduct(id));assert(!api.isReviewProduct(id));assert(!api.isTempaDraftProduct('cooler-heater-plate-r01'));
+ const p={source:'window.TempaMaterial={};',presets:{},reconstruction:{id:'cooler_heater_shell_tube',label:'</script><script>bad</script>'}};
+ const html=api.assembleTempaDraft(id,read(root+'viewer.html'),p,{three:'/*three*/',orbit:'/*orbit*/'});
+ assert(html.includes('id="om-tempa-model"'));assert(html.includes('Shell-and-Tube Cooler / Heater'));assert(!html.includes('</script><script>bad</script>'));
+ assert.throws(()=>api.assembleTempaDraft(id,read(root+'viewer.html'),{...p,reconstruction:{id:'other'}},{three:'x',orbit:'x'}),/Identitas/);
+ assert.throws(()=>api.assembleTempaDraft(id,read(root+'viewer.html'),p,{three:'</script>',orbit:'x'}),/renderer/);
+ const loader=read(root+'load.ts');assert.match(loader,/if\(isTempaDraftProduct\(product\)\)/);assert.match(loader,/manifest\?\.sourceSha256\?\.details/);
+});
+test('static exchanger framing includes exploded hardware instances and skips cut-hidden meshes',async()=>{
+ const T=await import('three'),api=new Function('window',fs.readFileSync('apps/alur-workflow/src/features/publisher/review-runtime/tempa-review-bindings.js','utf8')+';return window.TempaReviewBindings;')({});
+ const group=new T.Group(),a=new T.Mesh(new T.BoxGeometry(2.5,.67,.50));group.add(a);
+ const g=new T.Group();g.position.x=.55;group.add(g);
+ const b=new T.InstancedMesh(new T.BoxGeometry(.1,.1,.1),new T.MeshBasicMaterial(),2);
+ b.setMatrixAt(0,new T.Matrix4().makeTranslation(1.8,.3,.6));
+ b.setMatrixAt(1,new T.Matrix4().makeTranslation(90,90,90).multiply(new T.Matrix4().makeScale(0,0,0)));g.add(b);
+ const h=new T.Mesh(new T.BoxGeometry(100,100,100));h.visible=false;g.add(h);
+ const box=api.visibleModelBounds(T,group);assert(Math.abs(box.max.x-2.4)<1e-6);assert(box.min.x> -2);
+ for(const aspect of [1180/720,390/844,844/390]){
+  const c=new T.PerspectiveCamera(30,aspect,.005,80),fit=api.fitView(T,box,{p:[-2.8,1.7,-3.4],t:[0,.36,0]},aspect,30);
+  c.position.copy(fit.position);c.lookAt(fit.target);c.updateMatrixWorld(true);assert(api.framing(T,c,box).allInFrame);
+ }
+});

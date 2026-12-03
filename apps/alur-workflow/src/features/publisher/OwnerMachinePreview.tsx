@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Box, Maximize2, Minimize2, Play, RefreshCw } from "lucide-react";
 import { alurBase } from "../../paths";
-import { isReviewProduct } from "./review-runtime/assemble";
+import { isReviewProduct, isTempaDraftProduct } from "./review-runtime/assemble";
 import {
   preparePremiumWorkspace,
   prepareShinkoWorkspace,
@@ -41,7 +41,7 @@ export default function OwnerMachinePreview({
   templateRef.current = template;
   useEffect(() => () => controller.current?.abort(), []);
   useEffect(() => {
-    if(isReviewProduct(productId))return;
+    if(isReviewProduct(productId)||isTempaDraftProduct(productId))return;
     frame.current?.contentWindow?.postMessage(
       { channel, version: 1, type: "preference", templateId: template },
       "*",
@@ -100,7 +100,7 @@ export default function OwnerMachinePreview({
     setError("");
     setHtml("");
     try {
-      if(isReviewProduct(productId)) {
+      if(isReviewProduct(productId)||isTempaDraftProduct(productId)) {
         const {loadReview}=await import("./review-runtime/load");
         const prepared=await loadReview(alurBase,productId,current.signal,productId==='shinko-gj-sim'?variant:'simulation');
         if(!current.signal.aborted)setHtml(prepared);
@@ -201,7 +201,7 @@ export default function OwnerMachinePreview({
       }
     >
       <div>
-        <strong>{title} · {productId==="shinko-gj-sim"&&variant==="tempa"?"Draf model Tempa":isReviewProduct(productId) ? "R12 review privat" : "workspace aktif"}</strong>
+        <strong>{title} · {productId==="shinko-gj-sim"&&variant==="tempa"?"Draf model Tempa":isTempaDraftProduct(productId) ? "Draf Tempa R01 · geometri" : isReviewProduct(productId) ? "R12 review privat" : "workspace aktif"}</strong>
         {productId==="shinko-gj-sim"&&<select aria-label="Model Shinko" value={variant} onChange={e=>{closePreview();setVariant(e.target.value==="simulation"?"simulation":"tempa");}}><option value="tempa">Model Tempa (draf)</option><option value="simulation">Simulasi lama (R12)</option></select>}
         {html && (
           <button
@@ -243,7 +243,7 @@ export default function OwnerMachinePreview({
           </h3>
           <p>
             {error ||
-              (productId==="shinko-gj-sim"&&variant==="tempa"?"Model cor Tempa, urai dan potongan. Varian mechanical seal; tur/aliran lama belum dipetakan ke geometri ini.":"Model dimuat saat Anda membukanya. Akses pemilik diperiksa melalui sesi admin Alur.")}
+              (productId==="shinko-gj-sim"&&variant==="tempa"?"Model cor Tempa, urai dan potongan. Varian mechanical seal; tur/aliran lama belum dipetakan ke geometri ini.":isTempaDraftProduct(productId)?"Draf geometri Shell-and-Tube: rakitan, urai, potongan dan X-ray. Simulasi aliran belum tersedia.":"Model dimuat saat Anda membukanya. Akses pemilik diperiksa melalui sesi admin Alur.")}
           </p>
           {error && (
             <span className="owner-preview-error" role="alert">

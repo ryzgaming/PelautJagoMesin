@@ -22,6 +22,15 @@ const t='.agents/skills/tempa/scripts/';
 const read=p=>fs.readFileSync(p,'utf8');
 const m={exports:{}};
 new Function('module','exports',transformSync(read(root+'assemble.ts'),{loader:'ts',format:'cjs'}).code)(m,m.exports);
+const isShell=process.argv[3]==='shell';
+if(isShell){
+ const folder='cooler-heater-shell-tube-r01',id='cooler_heater_shell_tube';
+ const p=JSON.parse(read('.agents/skills/tempa/references/preset-material.json'));
+ const pack=JSON.parse(read('dist/alur/tempa/'+folder+'/'+id+(process.argv[1]==='full'?'.json':'-lite.json')));
+ const libraries=['tempa-material.js','tempa-stage.js','tempa-model.js'].map(x=>read(t+x)).join('\n')+'\n'+read('produksi/'+folder+'/agensi/produksi/tempa/'+id+'.js')+'\n'+read(root+'tempa-review-bindings.js')+'\n'+read(root+'tempa-reconstruction.js');
+ process.stdout.write(m.exports.assembleTempaDraft(folder,read(root+'viewer.html'),{source:libraries,presets:p.preset,environment:p.lingkungan,reconstruction:pack},{three:read('dist/assets/three.min.js'),orbit:read('dist/assets/OrbitControls.js')}));
+ process.exit(0);
+}
 const libs=Array(12).fill('');
 libs[0]=read('dist/assets/three.min.js');
 libs[1]=read('dist/assets/OrbitControls.js');
@@ -53,9 +62,9 @@ def wait_eval(frame, predicate, timeout, arg=None):
     raise AssertionError("Timed out waiting for actual viewer: " + predicate)
 
 
-def run(browser, width, height, pack, fallback=False):
-    name = f"{width}x{height}" + ("-fallback" if fallback else "")
-    html = subprocess.check_output(["node", "--input-type=module", "-e", COMPOSE, pack, "fallback" if fallback else "normal"], cwd=ROOT, text=True)
+def run(browser, width, height, pack, fallback=False, shell=False):
+    name = ("shell-tube-" if shell else "") + f"{width}x{height}" + ("-fallback" if fallback else "")
+    html = subprocess.check_output(["node", "--input-type=module", "-e", COMPOSE, pack, "fallback" if fallback else "normal", "shell" if shell else "shinko"], cwd=ROOT, text=True)
     ctx = browser.new_context(viewport={"width": width, "height": height}, device_scale_factor=1, is_mobile=width<500, has_touch=width<500)
     page = ctx.new_page()
     errors = []
@@ -71,12 +80,39 @@ def run(browser, width, height, pack, fallback=False):
         probe = f.evaluate("()=>window.__omTempaReconstructionProbe()")
         assert probe["renderer"]=="WebGL" and probe["source"]=="canonical-sdf-pack", probe
         assert probe["framing"]["allInFrame"], probe
-        assert probe["flow"]=="partial-estimated-installation" and not probe["flowVisible"], probe
+        assert probe["flow"]==("not-integrated" if shell else "partial-estimated-installation") and not probe["flowVisible"], probe
         assert probe["look"]["active"] is (not fallback), probe
-        assert "casing" in probe["bakedMeshes"] and "motor_terminal_gasket" in probe["bakedMeshes"], probe
+        if shell:
+            assert probe["model"]=="cooler_heater_shell_tube", probe
+            assert {"shell","shell_cut","head_front","sheet_front","seal_front","baffle_01"}.issubset(probe["bakedMeshes"]), probe
+            assert {"tube_bundle","fasteners"}.issubset(probe["parts"]),probe
+        else:
+            assert "casing" in probe["bakedMeshes"] and "motor_terminal_gasket" in probe["bakedMeshes"], probe
         assert f.locator("#status").text_content()==""
         assert f.evaluate("()=>THREE.REVISION")== "128"
-        if fallback:
+        if shell:
+            assert not f.locator("#r12-mcc").is_visible()
+            f.locator('[data-mode=explore]').click(timeout=60000)
+            wait_eval(f, "()=>window.__omTempaReconstructionProbe().mode==='urai'", timeout=120000)
+            assert f.evaluate("()=>window.__omTempaReconstructionProbe().spread") == .5
+            f.locator("#spread").evaluate("(e)=>{e.value='100';e.dispatchEvent(new Event('input',{bubbles:true}));}")
+            wait_eval(f, "()=>window.__omTempaReconstructionProbe().spread===1 && window.__omTempaReconstructionProbe().framing.allInFrame", timeout=120000)
+            page.locator("#model").screenshot(path=str(OUT/f"{name}-explode.png"),timeout=120000,animations="disabled")
+            f.locator('[data-mode=system]').click(timeout=60000)
+            wait_eval(f, "()=>window.__omTempaReconstructionProbe().mode==='potongan' && window.__omTempaReconstructionProbe().framing.allInFrame", timeout=120000)
+            page.locator("#model").screenshot(path=str(OUT/f"{name}-cut.png"),timeout=120000,animations="disabled")
+            f.locator('[data-mode=system]').click(timeout=60000)
+            wait_eval(f, "()=>window.__omTempaReconstructionProbe().mode==='rakitan'", timeout=120000)
+            f.locator("#r12-xray").evaluate("(e)=>{e.value='80';e.dispatchEvent(new Event('input',{bubbles:true}));}")
+            wait_eval(f,"()=>window.__omTempaReconstructionProbe().xray===80",timeout=120000)
+            page.locator("#model").screenshot(path=str(OUT/f"{name}-xray.png"),timeout=120000,animations="disabled")
+            f.locator("#r12-xray").evaluate("(e)=>{e.value='0';e.dispatchEvent(new Event('input',{bubbles:true}));}")
+            f.locator("#parts").click(timeout=60000)
+            f.locator("#part").select_option("tube_bundle")
+            assert "Tube bundle" in f.locator("#om-label-name").text_content()
+            f.locator("#close").click(timeout=60000)
+            f.locator("#om-label-close").click(timeout=60000)
+        elif fallback:
             assert "Pencahayaan standar" in f.locator("#r12-instrument-strip small").text_content()
         else:
             for selector, mode in [('[data-mode=explore]', 'urai'), ('[data-mode=system]', 'potongan')]:
@@ -117,5 +153,7 @@ with sync_playwright() as pw:
         run(browser, 1180, 720, "full")
         run(browser, 390, 844, "lite")
         run(browser, 800, 600, "lite", True)
+        run(browser, 1180, 720, "full", shell=True)
+        run(browser, 390, 844, "lite", shell=True)
     finally:
         browser.close()

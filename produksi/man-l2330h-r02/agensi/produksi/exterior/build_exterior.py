@@ -50,12 +50,12 @@ def roundloop(w,d,r,n=4):
  return pts
 # Ring shell can be removed to reveal internals; wall thickness is illustrative.
 def shell_loft(id,cx,cz,levels,m,group,comp,label,thick=.008,cap=False):
- vs=[]; fs=[]; nn=20
+ vs=[]; fs=[]; subdivisions=10 if ("ROCKER_COVER" in id or "ROCKER_COAMING" in id) else 4; nn=4*(subdivisions+1)
  for h,w,d,r in levels:
-  vs += [(cx+x,h,cz+z) for x,z in roundloop(w,d,r)]
+  vs += [(cx+x,h,cz+z) for x,z in roundloop(w,d,r,subdivisions)]
  for li,(h,w,d,r) in enumerate(levels):
   if cap and li==len(levels)-1:h-=thick
-  vs += [(cx+x,h,cz+z) for x,z in roundloop(w-2*thick,d-2*thick,max(.002,r-thick))]
+  vs += [(cx+x,h,cz+z) for x,z in roundloop(w-2*thick,d-2*thick,max(.002,r-thick),subdivisions)]
  L=len(levels)
  for inner in [0,1]:
   off=inner*L*nn
@@ -89,15 +89,17 @@ for i,x in enumerate(xs,1):
   q=(k+1)%20
   fs.extend([(k,q,20+q,20+k),(40+k,60+k,60+q,40+q),(k,40+k,40+q,q),(20+k,20+q,60+q,60+k)])
  mesh(f'EXT_MAN_DOOR_GASKET_C{i}',vs,fs,dark,'frame','M12',f'Door perimeter seal C{i}',False,basis='Illustrative seal section; perimeter follows door, no OEM gasket dimension available.')
- # coaming and removable top, original clear envelope retained.
- shell_loft(f'EXT_MAN_ROCKER_COAMING_C{i}',x,.125,[(1.99,.212,.522,.025),(2.035,.214,.520,.025),(2.09,.287,.505,.035),(2.18,.287,.505,.035)],alum,'head','M45',f'Hollow rocker coaming C{i}')
- shell_loft(f'EXT_MAN_ROCKER_COVER_C{i}',x,.125,[(2.18,.310,.528,.028),(2.20,.310,.528,.028),(2.267,.279,.497,.035),(2.28,.251,.469,.04)],paint,'head','M46',f'Removable profiled rocker cover C{i}',cap=True)
- shell_loft(f'EXT_MAN_ROCKER_SEAL_C{i}',x,.125,[(2.178,.309,.527,.028),(2.183,.309,.527,.028)],dark,'head','P50510-075',f'Rocker cover perimeter seal C{i}',thick=.004)
+ # Explicit estimated mating stack: fixed foot gasket ends1.991; coaming starts1.991.
+ # Top flange ends2.138, separate5mm seal occupies2.138..2.143, cover starts2.143.
+ # No OEM groove or gasket compression is inferred. Upper cover envelope remains2.280.
+ shell_loft(f'EXT_MAN_ROCKER_COAMING_C{i}',x,.125,[(1.991,.212,.522,.025)]+[(2.035+.055*k/12,.214+.073*(3*(k/12)**2-2*(k/12)**3),.522-.017*(3*(k/12)**2-2*(k/12)**3),.025+.010*(3*(k/12)**2-2*(k/12)**3)) for k in range(13)]+[(2.132,.287,.505,.035),(2.135,.310,.528,.04),(2.138,.310,.528,.04)],alum,'head','M45',f'Hollow rocker coaming C{i}')
+ shell_loft(f'EXT_MAN_ROCKER_COVER_C{i}',x,.125,[(2.143,.310,.528,.04),(2.255,.310,.528,.04)]+[(2.255+.025*math.sin(k*math.pi/16),.310-.05*(1-math.cos(k*math.pi/16)),.528-.05*(1-math.cos(k*math.pi/16)),.04-.025*(1-math.cos(k*math.pi/16))) for k in range(1,9)],paint,'head','M46',f'Removable profiled rocker cover C{i}',cap=True)
+ shell_loft(f'EXT_MAN_ROCKER_SEAL_C{i}',x,.125,[(2.138,.309,.527,.04),(2.143,.309,.527,.04)],dark,'head','P50510-075',f'Rocker cover perimeter seal C{i}',thick=.004)
  # central retaining screw and broad washer, observed P01, precise size unverified
  cyl(f'EXT_MAN_ROCKER_WASHER_C{i}',(x,2.284,.125),.025,.006,steel,'head','M47',f'Top cover washer C{i}',shell=True)
  cyl(f'EXT_MAN_ROCKER_FASTENER_C{i}',(x,2.299,.125),.012,.024,steel,'head','M47',f'Top cover fastener C{i}',n=6,shell=True)
  # Curved sheet enclosure spans injection compartment. Closed sheet not solid cube.
- profile=[(1.39,.435),(1.415,.465),(1.70,.465)]+[(1.70+.29*math.sin(k*math.pi/24),.465-.145*(1-math.cos(k*math.pi/24))) for k in range(1,13)]
+ profile=[(1.39,.435),(1.415,.465),(1.70,.465)]+[(1.70+.29*math.sin(k*math.pi/72),.465-.145*(1-math.cos(k*math.pi/72))) for k in range(1,37)]
  vs=[];fs=[]
  for edge in [-.184,.184]:
   for y,z in profile:vs.append((x+edge,y,z))
@@ -111,12 +113,17 @@ for i,x in enumerate(xs,1):
  mesh(f'EXT_MAN_INJECTION_PANEL_C{i}',vs,fs,alum,'fuel','M78',f'Removable curved injection enclosure C{i}',source=refs+['D01 p112: fully enclosed injection equipment'],basis='P01 shows six panels. Curvature and thickness estimated to datum; full enclosure backed by D01. Shell hides for internal review.')
  # Four clamping star knobs, seen along seams of official illustration.
  for j,(dx,y,z) in enumerate([(-.151,1.425,.48),(.151,1.425,.48),(-.151,1.935,.39),(.151,1.935,.39)],1):
-  vs=[];fs=[];N=30
-  for zz in [z-.007,z+.007]:
+  if i==6 and j==2:dx=.122 # estimated placement clears retained end wall x=.380 by 1 mm
+  # P01 crop shows rounded hand grip standing on a smaller hub. Lobe count/size estimated.
+  vs=[];fs=[];N=50
+  rings=[(-.007,.006,0),(-.003,.006,0),(-.001,.014,.002),(.001,.018,.004),(.004,.018,.004),(.006,.016,.003),(.007,.006,0)]
+  for dz,r,amp in rings:
    for k in range(N):
-    t=2*math.pi*k/N;r=.022 if k%6 in [0,1,5] else .014;vs.append((x+dx+r*math.cos(t),y+r*math.sin(t),zz))
-  for k in range(N):fs.append((k,(k+1)%N,N+(k+1)%N,N+k))
-  fs.extend([tuple(reversed(range(N))),tuple(range(N,2*N))]);mesh(f'EXT_MAN_PANEL_CLAMP_C{i}_{j}',vs,fs,steel,'fuel','M78',f'Enclosure clamp C{i}.{j}',True)
+    t=2*math.pi*k/N;rr=r+amp*math.cos(5*t);vs.append((x+dx+rr*math.cos(t),y+rr*math.sin(t),z+dz))
+  for a in range(len(rings)-1):
+   for k in range(N):fs.append((a*N+k,a*N+(k+1)%N,(a+1)*N+(k+1)%N,(a+1)*N+k))
+  fs.extend([tuple(reversed(range(N))),tuple((len(rings)-1)*N+k for k in range(N))])
+  mesh(f'EXT_MAN_PANEL_CLAMP_C{i}_{j}',vs,fs,steel,'fuel','M78',f'Enclosure clamp C{i}.{j}',True,basis='P01 rounded hand grip and supporting hub; five-lobe interpretation, dimensions and hub section estimated. Back hub seats on actual panel facet.')
 # end closures make the injection equipment compartment closed in normal view
 for n,x in [('FRONT',-1.799),('REAR',.419)]:
  vs=[(x,1.39,.215)]+[(x,y,z-.002) for y,z in profile]+[(x,1.99,.215)]
@@ -215,7 +222,7 @@ for i,x in enumerate(xs,1):
   for target in [f'EXT_MAN_ROCKER_COAMING_C{i}',gasket]:bore(target,(x+dx,2.005,z),.036,.07,'y')
  for part in parts:
   if part['id'] in [gasket,f'EXT_MAN_ROCKER_COAMING_C{i}']:
-   part['basis']+=' Local clearance reliefs estimated against retained 32mm-radius head nuts; not an OEM casting contour.'
+   part['basis']+=' Estimated uncompressed mating planes: foot gasket ends1.991, coaming starts1.991; top flange ends2.138 supporting separate5mm top seal, cover starts2.143. Not an OEM gasket/groove specification. Local clearance reliefs estimated against retained 32mm-radius head nuts; not an OEM casting contour.'
 
 # Targeted receiver/branch cuts are applied to original closed primitives separately.
 # This preserves unrelated bevel triangles and avoids destructive global self-union.
@@ -263,401 +270,25 @@ for p,ob in zip(parts,patch):
  p['offset_m']=.16 if p['group']=='head' else .24
  if any(t in p['id'] for t in ['FASTENER','WASHER','CLAMP','_BOLT_','_NUT_']):p['shell']=False;ob['shell']=False
  ob['axis']=p['axis'];ob['offset_m']=p['offset_m']
-# Clamp seating correction derived from frozen b8c4 panel facets; mesh buffers remain unchanged.
-# Recompute these variant-specific transforms if the six injection panel profiles change.
-CLAMP_FIT_NATIVE_MATRICES = {'EXT_MAN_PANEL_CLAMP_C1_1': [1.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              1.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              -0.0,
-                              1.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              -0.007999986410140991,
-                              1.0],
- 'EXT_MAN_PANEL_CLAMP_C1_2': [1.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              1.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              -0.0,
-                              1.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              -0.007999986410140991,
-                              1.0],
- 'EXT_MAN_PANEL_CLAMP_C1_3': [1.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              0.8006516825051768,
-                              -0.5991301054876391,
-                              0.0,
-                              0.0,
-                              0.5991301054876391,
-                              0.8006516825051768,
-                              0.0,
-                              0.0,
-                              0.15627217209281086,
-                              1.2572502711277596,
-                              1.0],
- 'EXT_MAN_PANEL_CLAMP_C1_4': [1.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              0.8006516825051768,
-                              -0.5991301054876391,
-                              0.0,
-                              0.0,
-                              0.5991301054876391,
-                              0.8006516825051768,
-                              0.0,
-                              0.0,
-                              0.15627217209281086,
-                              1.2572502711277596,
-                              1.0],
- 'EXT_MAN_PANEL_CLAMP_C2_1': [1.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              1.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              -0.0,
-                              1.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              -0.007999986410140991,
-                              1.0],
- 'EXT_MAN_PANEL_CLAMP_C2_2': [1.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              1.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              -0.0,
-                              1.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              -0.007999986410140991,
-                              1.0],
- 'EXT_MAN_PANEL_CLAMP_C2_3': [1.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              0.8006516825051768,
-                              -0.5991301054876391,
-                              0.0,
-                              0.0,
-                              0.5991301054876391,
-                              0.8006516825051768,
-                              0.0,
-                              0.0,
-                              0.15627217209281086,
-                              1.2572502711277596,
-                              1.0],
- 'EXT_MAN_PANEL_CLAMP_C2_4': [1.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              0.8006516825051768,
-                              -0.5991301054876391,
-                              0.0,
-                              0.0,
-                              0.5991301054876391,
-                              0.8006516825051768,
-                              0.0,
-                              0.0,
-                              0.15627217209281086,
-                              1.2572502711277596,
-                              1.0],
- 'EXT_MAN_PANEL_CLAMP_C3_1': [1.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              1.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              -0.0,
-                              1.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              -0.007999986410140991,
-                              1.0],
- 'EXT_MAN_PANEL_CLAMP_C3_2': [1.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              1.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              -0.0,
-                              1.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              -0.007999986410140991,
-                              1.0],
- 'EXT_MAN_PANEL_CLAMP_C3_3': [1.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              0.8006516825051768,
-                              -0.5991301054876391,
-                              0.0,
-                              0.0,
-                              0.5991301054876391,
-                              0.8006516825051768,
-                              0.0,
-                              0.0,
-                              0.15627217209281086,
-                              1.2572502711277596,
-                              1.0],
- 'EXT_MAN_PANEL_CLAMP_C3_4': [1.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              0.8006516825051768,
-                              -0.5991301054876391,
-                              0.0,
-                              0.0,
-                              0.5991301054876391,
-                              0.8006516825051768,
-                              0.0,
-                              0.0,
-                              0.15627217209281086,
-                              1.2572502711277596,
-                              1.0],
- 'EXT_MAN_PANEL_CLAMP_C4_1': [1.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              1.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              -0.0,
-                              1.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              -0.007999986410140991,
-                              1.0],
- 'EXT_MAN_PANEL_CLAMP_C4_2': [1.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              1.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              -0.0,
-                              1.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              -0.007999986410140991,
-                              1.0],
- 'EXT_MAN_PANEL_CLAMP_C4_3': [1.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              0.8006516825051768,
-                              -0.5991301054876391,
-                              0.0,
-                              0.0,
-                              0.5991301054876391,
-                              0.8006516825051768,
-                              0.0,
-                              0.0,
-                              0.15627217209281086,
-                              1.2572502711277596,
-                              1.0],
- 'EXT_MAN_PANEL_CLAMP_C4_4': [1.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              0.8006516825051768,
-                              -0.5991301054876391,
-                              0.0,
-                              0.0,
-                              0.5991301054876391,
-                              0.8006516825051768,
-                              0.0,
-                              0.0,
-                              0.15627217209281086,
-                              1.2572502711277596,
-                              1.0],
- 'EXT_MAN_PANEL_CLAMP_C5_1': [1.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              1.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              -0.0,
-                              1.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              -0.007999986410140991,
-                              1.0],
- 'EXT_MAN_PANEL_CLAMP_C5_2': [1.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              1.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              -0.0,
-                              1.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              -0.007999986410140991,
-                              1.0],
- 'EXT_MAN_PANEL_CLAMP_C5_3': [1.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              0.8006516825051768,
-                              -0.5991301054876391,
-                              0.0,
-                              0.0,
-                              0.5991301054876391,
-                              0.8006516825051768,
-                              0.0,
-                              0.0,
-                              0.15627217209281086,
-                              1.2572502711277596,
-                              1.0],
- 'EXT_MAN_PANEL_CLAMP_C5_4': [1.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              0.8006516825051768,
-                              -0.5991301054876391,
-                              0.0,
-                              0.0,
-                              0.5991301054876391,
-                              0.8006516825051768,
-                              0.0,
-                              0.0,
-                              0.15627217209281086,
-                              1.2572502711277596,
-                              1.0],
- 'EXT_MAN_PANEL_CLAMP_C6_1': [1.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              1.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              -0.0,
-                              1.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              -0.007999986410140991,
-                              1.0],
- 'EXT_MAN_PANEL_CLAMP_C6_2': [1.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              1.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              -0.0,
-                              1.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              -0.007999986410140991,
-                              1.0],
- 'EXT_MAN_PANEL_CLAMP_C6_3': [1.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              0.8006516825051768,
-                              -0.5991301054876391,
-                              0.0,
-                              0.0,
-                              0.5991301054876391,
-                              0.8006516825051768,
-                              0.0,
-                              0.0,
-                              0.15627217209281086,
-                              1.2572502711277596,
-                              1.0],
- 'EXT_MAN_PANEL_CLAMP_C6_4': [1.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              0.8006516825051768,
-                              -0.5991301054876391,
-                              0.0,
-                              0.0,
-                              0.5991301054876391,
-                              0.8006516825051768,
-                              0.0,
-                              0.0,
-                              0.15627217209281086,
-                              1.2572502711277596,
-                              1.0]}
+# Fit each clamp hub to the current authored panel facet.
+# Shape, radius and C6_2 clearance location are estimates, not OEM dimensions.
+CLAMP_FIT_NATIVE_MATRICES={}
 clamp_coordinate_conversion=Matrix(((1,0,0,0),(0,0,-1,0),(0,1,0,0),(0,0,0,1)))
-for clamp_id, values in CLAMP_FIT_NATIVE_MATRICES.items():
- ob=bpy.data.objects[clamp_id]
- native_matrix=Matrix([values[k::4] for k in range(4)])
- ob.matrix_world=clamp_coordinate_conversion@native_matrix@clamp_coordinate_conversion.inverted()@ob.matrix_world
+clamp_seats=[]
+for i,x in enumerate(xs,1):
+ for j,(dx,y,z) in enumerate([(-.151,1.425,.48),(.151,1.425,.48),(-.151,1.935,.39),(.151,1.935,.39)],1):
+  if i==6 and j==2:dx=.122 # same physically authored anchor as grip geometry
+  for a,b in zip(profile,profile[1:]):
+   if a[0] <= y <= b[0]:break
+  slope=(b[1]-a[1])/(b[0]-a[0]);zs=a[1]+slope*(y-a[0]);theta=math.atan(slope)
+  R=Matrix.Rotation(theta,4,'X');pivot=Vector((x+dx,y,z));seat=Vector((x+dx,y,zs));normal=R.to_3x3()@Vector((0,0,1))
+  M=Matrix.Translation(seat+normal*.007)@R@Matrix.Translation(-pivot)
+  id=f'EXT_MAN_PANEL_CLAMP_C{i}_{j}';ob=bpy.data.objects[id];ob.matrix_world=clamp_coordinate_conversion@M@clamp_coordinate_conversion.inverted()@ob.matrix_world
+  CLAMP_FIT_NATIVE_MATRICES[id]=[M[r][c] for c in range(4) for r in range(4)]
+  clamp_seats.append({'id':id,'anchor_gltf':list(seat),'normal_gltf':list(normal),'intent':'6 mm radius hub back cap tangent to actual panel facet; grip stands proud. No arbitrary offset.'})
+json.dump({'parts':clamp_seats},open(OUT/'clamp-seats.json','w'),indent=2)
 for part in parts:
- if part['id'] in CLAMP_FIT_NATIVE_MATRICES:
-  part['placement_basis']='Back cap tangent to actual exported panel facet at original X/Y anchor; nominal zero-gap mating contact, not OEM clamp orientation specification.'
-
+ if part['id'] in CLAMP_FIT_NATIVE_MATRICES:part['placement_basis']='6 mm radius hub back cap tangent to actual panel facet; nominal zero-gap contact.'
 # Recalculate consistent outward surface normals and verify closed wall solids.
 geometry_audit=[]
 for ob in patch:
@@ -667,6 +298,16 @@ for ob in patch:
  geometry_audit.append(dict(id=ob.name,vertices=len(bm.verts),edges=len(bm.edges),nonmanifold_edges=sum(not e.is_manifold for e in bm.edges),signed_volume_m3=bm.calc_volume(signed=True)*abs(ob.matrix_world.to_3x3().determinant())))
  bm.to_mesh(ob.data);bm.free();ob.data.update()
 json.dump({'parts':geometry_audit},open(OUT/'geometry-audit.json','w'),indent=2)
+# Curvature normals are continuous; sheet boundary/foot/sharp interface edges remain split.
+REALISM_IDS=[]
+for ob in patch:
+ if any(ob.name.startswith(prefix) for prefix in ['EXT_MAN_ROCKER_COAMING_','EXT_MAN_ROCKER_COVER_','EXT_MAN_ROCKER_SEAL_','EXT_MAN_INJECTION_PANEL_','EXT_MAN_INJECTION_END_','EXT_MAN_PANEL_CLAMP_']):
+  REALISM_IDS.append(ob.name)
+  if not ob.name.startswith('EXT_MAN_ROCKER_SEAL_'):
+   for p in ob.data.polygons:p.use_smooth=True
+   ob.data.set_sharp_from_angle(angle=.55)
+json.dump({'changed_ids':REALISM_IDS,'source_basis':'P01 official Mk3 CGI rounded caps/grips and continuous curved sheet; P20 real family sheet finish, variant unverified; all dimensions estimated.'},open(OUT/'realism-scope.json','w'),indent=2)
+
 # Named child anchors travel with their actual physical carrier in exploded inspection.
 ports_document=json.load(open(OUT/'ports.json'));markers=[]
 for port in ports_document['ports']:

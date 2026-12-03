@@ -1,4 +1,4 @@
-# OrangMesin Engine Studio 1.1.1
+# OrangMesin Engine Studio 1.1.2
 
 **Wrapper rilis dan perintah untuk [Pusat Keahlian](../KEAHLIAN.md), bukan registri agensi kedua.** Agen dan skill aktif diambil hanya dari [registri kanonis](../registri.json); kandidat/arsip tidak otomatis menjadi profil aktif.
 
@@ -56,7 +56,7 @@ python3 agensi/engine-studio/studio.py verify --deep
 python3 -m unittest discover -s agensi/engine-studio/tests
 ```
 
-Rilis sebelumnya dan lock-nya tetap dapat diambil dari commit yang dicatat `releaseProvenance` pada manifest; rantai manifest historis menelusuri versi yang lebih awal. Rilis 1.1.0 memperbarui kebijakan; order lama tidak dimigrasi diam-diam. Rilis patch 1.1.1 merekonsiliasi perubahan runtime/tur Shinko dan Shell-and-Tube dari PR #74 dengan paket Studio PR #78; tidak mengubah sumber model MAN/Yanmar atau memigrasikan order lama. Selesaikan perubahan bersama di repo sebelum mengunci rilis final.
+Rilis sebelumnya dan lock-nya tetap dapat diambil dari commit yang dicatat `releaseProvenance` pada manifest; rantai manifest historis menelusuri versi yang lebih awal. Rilis 1.1.0 memperbarui kebijakan; order lama tidak dimigrasi diam-diam. Rilis patch 1.1.1 merekonsiliasi perubahan runtime/tur Shinko dan Shell-and-Tube dari PR #74 dengan paket Studio PR #78; tidak mengubah sumber model MAN/Yanmar atau memigrasikan order lama. Rilis 1.1.2 mempertahankan integrasi itu, memperbaiki pemulihan kamera MAN setelah keluar tur, dan menambahkan adapter material/stage MAN yang memakai Tempa kanonis. Adapter aktif hanya melalui data MAN; revisi geometri dan mutu visualnya diuji terpisah. Selesaikan perubahan bersama di repo sebelum mengunci rilis final.
 
 Perubahan sumber aktif sengaja membuat lock tidak cocok. Tinjau perubahan, tingkatkan versi pada manifest sesuai cakupan, catat alasan/tes di [changelog](CHANGELOG.md), lalu buat lock baru dan commit semuanya. Jangan memperbarui hash untuk menutupi perubahan tak dikenal atau menghapus bukti kegagalan QA.
 

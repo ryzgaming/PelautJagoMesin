@@ -270,6 +270,10 @@
 #simroot.preserved-scene .preserved-marker{min-height:27px!important;max-height:27px;width:27px;padding:0!important;line-height:25px;position:absolute;transform:translate(-50%,-50%);border-radius:50%;min-width:27px;height:27px;padding:2px;background:#183e35;color:#d8fff1;border:1px solid #9edcc5;pointer-events:auto;font-size:11px}
 #simroot.preserved-scene [hidden]{display:none!important}
 #simroot.preserved-scene[data-preserved-template="light"]{--bg:#edf2ef;--panel:#eef3ef;--text:#182b24;color:#182b24;background:#edf2ef}
+/* Light canvas retains graphite instrument chrome: keep its text readable. */
+#simroot.preserved-scene[data-preserved-template="light"] :is(.topbar,.studio-footer,.studio-dock,#shop){--text:#edf4f3;color:#edf4f3}
+#simroot.preserved-scene[data-preserved-template="light"] :is(.brand h1,#parts){color:#edf4f3}
+#simroot.preserved-scene[data-preserved-template="light"] .studio-dock button:not([aria-pressed="true"]):not([aria-expanded="true"]){color:#edf4f3}
 #simroot.preserved-scene[data-preserved-template="technical"]{--bg:#132238;--panel:#1c2a3c;background:#132238}
 </style></head><body>
 <main class="studio" id="simroot">

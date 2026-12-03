@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "orangmesin-engine-studio",
   "name": "OrangMesin Engine Studio",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "purpose": "Wrapper rilis dan perintah untuk pusat keahlian kanonis agensi/KEAHLIAN.md dan agensi/registri.json; bukan registri agen kedua.",
   "resourceBase": "repository-root",
   "lockFile": "resources.lock.json",
@@ -151,6 +151,16 @@
       "id": "studio-tests",
       "path": "agensi/engine-studio/tests",
       "kind": "tree"
+    },
+    {
+      "id": "preserved-camera-restore-tests",
+      "path": "tests/viewer/preserved-camera-restore.test.mjs",
+      "kind": "file"
+    },
+    {
+      "id": "preserved-look-tests",
+      "path": "tests/viewer/preserved-look.test.mjs",
+      "kind": "file"
     }
   ],
   "qualityReference": {
@@ -211,10 +221,24 @@
     "legacyMigrationRequiresActualQa": true
   },
   "releaseProvenance": {
-    "previousVersion": "1.1.0",
-    "previousReleaseCommit": "d7b5926cd4c8c37ae27f45e9c12fffc3b172b1ec",
+    "previousVersion": "1.1.1",
+    "previousReleaseCommit": "29518d7e27c3c15dde02b19f94b9d22ad84f7a04",
     "policyBaseCommit": "8b782d823e584bdc9cfdd5e90e8f73b4767e04fe",
-    "migration": "Rilis 1.1.1 merekonsiliasi sumber bersama PR #74 dengan Engine Studio PR #78 pada commit integrasi 1a970cea9a6720bf4b7ab5e211952f6223cd223c. Lock 1.1.0 tetap di commit sebelumnya; order lama, sumber model MAN/Yanmar, katalog dan hak akses tidak diubah.",
-    "integrationBaseCommit": "1a970cea9a6720bf4b7ab5e211952f6223cd223c"
-  }
+    "migration": "Rilis 1.1.2 menambahkan guard pemulihan kamera serta adapter material/stage MAN pada runtime kanonis di atas rilis produksi 1.1.1. Kandidat geometri MAN memiliki provenance dan QA tersendiri; tidak mengubah katalog atau order lama.",
+    "integrationBaseCommit": "29518d7e27c3c15dde02b19f94b9d22ad84f7a04"
+  },
+  "releaseHistory": [
+    {
+      "version": "1.0.0",
+      "sourceCommit": "1a0d1cd0f6c95587adc8e1bdc28f60323b66fa20"
+    },
+    {
+      "version": "1.1.0",
+      "sourceCommit": "d7b5926cd4c8c37ae27f45e9c12fffc3b172b1ec"
+    },
+    {
+      "version": "1.1.1",
+      "sourceCommit": "29518d7e27c3c15dde02b19f94b9d22ad84f7a04"
+    }
+  ]
 }

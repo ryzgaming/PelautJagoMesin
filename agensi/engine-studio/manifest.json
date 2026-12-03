@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "orangmesin-engine-studio",
   "name": "OrangMesin Engine Studio",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "purpose": "Wrapper rilis dan perintah untuk pusat keahlian kanonis agensi/KEAHLIAN.md dan agensi/registri.json; bukan registri agen kedua.",
   "resourceBase": "repository-root",
   "lockFile": "resources.lock.json",
@@ -215,5 +215,12 @@
     "previousReleaseCommit": "1a0d1cd0f6c95587adc8e1bdc28f60323b66fa20",
     "policyBaseCommit": "8b782d823e584bdc9cfdd5e90e8f73b4767e04fe",
     "migration": "Rilis 1.1.0 mengikuti registri kanonis dan mandat satu runtime 2 Desember 2026. Lock 1.0.0 tetap di riwayat Git; order lama tidak diubah otomatis."
-  }
+  },
+  "releaseHistory": [
+    {
+      "version": "1.1.0",
+      "sourceCommit": "60a964fca7d8d92fa66dd11124eceb39ba77a8ac",
+      "note": "First canonical MAN draft integration; original 1.0.0 provenance retained in releaseProvenance."
+    }
+  ]
 }

@@ -3,6 +3,18 @@
  */
 (function(root){
 'use strict';
+function createResizeFramingGuard(){
+ let restoredViewport=null;
+ return {
+  preserve(width,height){restoredViewport=[width,height];},
+  clear(){restoredViewport=null;},
+  shouldFrame(width,height){
+   if(restoredViewport&&restoredViewport[0]===width&&restoredViewport[1]===height)return false;
+   restoredViewport=null;return true;
+  }
+ };
+}
+
 function placeDiagramMarkers(points,w,h){
  const placed=[],margin=16,spacing=34;
  if(w<margin*2||h<margin*2)return placed;
@@ -105,10 +117,10 @@ async function mount(host){
  }
  function setTourView(view){if(!tour)return;tourView=view;session.state.isolated=null;session.setSpread(0);if(view==='isolate'){const a=findAssembly(step().target);session.state.isolated=a?.id||byId.get(step().target)?.group;session.setSpread(0);}for(const b of $('tour-view-controls').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.tourView===view));fitTour();}
  function changedStep({step:s,index,total}){if(!byId.has(s.target))throw Error('Target tur tidak ditemukan: '+s.target);$('tour-head').textContent=s.label;$('tour-live-count').textContent='Langkah '+(index+1)+'/'+total;$('tour-count').textContent=(index+1)+' / '+total;$('tour-detail-summary').textContent=s.detail;$('academy-source').textContent=(s.source_refs||[]).map(x=>typeof x==='string'?x:JSON.stringify(x)).join(' · ');$('academy-step').value=String(index);setXray(s.xray??session.state.xray);applyTourPose();setTourView('detail');}
- function beginTour(){if(tour||!tourData?.steps?.length)return;assemblyClose();tourSaved={session:session.save(),camera:camera.position.clone(),target:controls.target.clone(),fov:camera.fov};const started=session.start();if(!started.ok){$('status').textContent=started.reason;tourSaved=null;return;}session.setMode('');panel('');selectionClose();sim.classList.add('tour-active');$('tour-launch').hidden=true;$('tour-transport').hidden=false;$('tour-view-row').hidden=false;$('tour-view-row').append($('r12-xray-box'));document.querySelector('.studio-dock').hidden=true;tourDetails(false);
+ function beginTour(){if(tour||!tourData?.steps?.length)return;resizeFraming.clear();assemblyClose();tourSaved={session:session.save(),camera:camera.position.clone(),target:controls.target.clone(),fov:camera.fov};const started=session.start();if(!started.ok){$('status').textContent=started.reason;tourSaved=null;return;}session.setMode('');panel('');selectionClose();sim.classList.add('tour-active');$('tour-launch').hidden=true;$('tour-transport').hidden=false;$('tour-view-row').hidden=false;$('tour-view-row').append($('r12-xray-box'));document.querySelector('.studio-dock').hidden=true;tourDetails(false);
   tour=new root.OrangMesinTourEngine({flowApi:{},onStepChange:changedStep});tour.load(tourData);tour.play();changedStep({step:step(),index:0,total:tourData.steps.length});sync();last=performance.now();
  }
- function exitTour(){if(!tour)return;tour.pause();tour=null;session.restore(tourSaved.session);camera.fov=tourSaved.fov;camera.updateProjectionMatrix();camera.position.copy(tourSaved.camera);controls.target.copy(tourSaved.target);controls.update();tourSaved=null;tourPlan=null;hideLabel();sim.classList.remove('tour-active');tourDetails(false);$('tour-launch').hidden=false;$('tour-transport').hidden=true;$('tour-view-row').hidden=true;const dock=document.querySelector('.studio-dock');dock.append($('r12-xray-box'));dock.hidden=false;setXray(session.state.xray);sync();}
+ function exitTour(){if(!tour)return;resizeFraming.preserve(root.innerWidth,root.innerHeight);tour.pause();tour=null;session.restore(tourSaved.session);camera.fov=tourSaved.fov;camera.updateProjectionMatrix();camera.position.copy(tourSaved.camera);controls.target.copy(tourSaved.target);controls.update();tourSaved=null;tourPlan=null;hideLabel();sim.classList.remove('tour-active');tourDetails(false);$('tour-launch').hidden=false;$('tour-transport').hidden=true;$('tour-view-row').hidden=true;const dock=document.querySelector('.studio-dock');dock.append($('r12-xray-box'));dock.hidden=false;setXray(session.state.xray);sync();}
  function seekTour(value){if(!tour)return;tour.pause();let left=Math.max(0,Math.min(total,Number(value))),i=0;while(i<tourData.steps.length-1&&left>=tourData.steps[i].duration_sec){left-=tourData.steps[i].duration_sec;i++;}tour.goTo(i);tour.elapsedInStep=left;applyTourPose();fitTour();}
  const total=(tourData?.steps||[]).reduce((n,s)=>n+s.duration_sec,0),stepTime=i=>(tourData?.steps||[]).slice(0,i).reduce((n,s)=>n+s.duration_sec,0);
  if(tourData?.steps?.length){for(const s of tourData.steps)if(!s.label||s.label.length>84||s.label.trim().split(/\s+/).length>12||!byId.has(s.target))throw Error('Kontrak langkah tur tidak valid.');$('tour-launch').disabled=false;$('tour-launch').onclick=beginTour;$('tour-close').onclick=exitTour;$('tour-progress').max=String(total);$('tour-progress').oninput=e=>seekTour(e.target.value);$('tour-play').onclick=()=>{if(!tour)return;tour.playing?tour.pause():tour.play();applyTourPose();};$('tour-next').onclick=()=>seekTour(stepTime(Math.min(tour.stepIndex+1,tourData.steps.length-1)));$('tour-prev').onclick=()=>seekTour(stepTime(Math.max(0,tour.stepIndex-1)));$('academy-step').replaceChildren(...tourData.steps.map((s,i)=>{const o=element('option',(i+1)+'. '+s.label);o.value=String(i);return o;}));$('academy-step').onchange=e=>seekTour(stepTime(Number(e.target.value)));$('tour-details-toggle').onclick=()=>tourDetails($('tour-box').hidden);$('tour-label-switch').onclick=()=>{tourLabels=!tourLabels;$('tour-label-switch').setAttribute('aria-pressed',String(tourLabels));hideLabel();};for(const b of $('tour-view-controls').querySelectorAll('button'))b.onclick=()=>setTourView(b.dataset.tourView);
@@ -121,7 +133,10 @@ async function mount(host){
  root.__omPreservedProbe=()=>({snapshot:session.snapshot(),assembly:assembly?.id||null,assemblyParts:assembly?.object_ids||[],sourceHashes:payload.sourceHashes,renderer:'WebGL',camera:{position:camera.position.toArray(),target:controls.target.toArray(),fov:camera.fov,aspect:camera.aspect,stage:[stage.clientWidth,stage.clientHeight]},tour:tour?{index:tour.stepIndex,playing:tour.playing,quality:tourPlan?.quality,candidates:tourPlan?.candidates,selected:tourPlan?.selected,evalDurationMs:tourPlan?.evalDurationMs,label:labelProbe}:null,qa:'UNVERIFIED'});
  const hidden=()=>{if(document.hidden){session.pause();tour?.pause();}};document.addEventListener('visibilitychange',hidden);
  root.addEventListener('pagehide',()=>{disposed=true;cancelAnimationFrame(raf);resizeTour.disconnect();materialLook?.dispose();session.dispose();document.removeEventListener('visibilitychange',hidden);root.removeEventListener('message',templateMessage);},{once:true});
- const resizeTour=new ResizeObserver(()=>{dirty=true;hideLabel();if(tour)fitTour();else session.frame();});resizeTour.observe(stage);
+ // Footer/details layout changes after exit must not overwrite the saved orbit.
+ // A real viewport resize still reframes; projection sizing remains in core.resize.
+ const resizeFraming=createResizeFramingGuard();
+ const resizeTour=new ResizeObserver(()=>{dirty=true;hideLabel();if(tour)fitTour();else if(resizeFraming.shouldFrame(root.innerWidth,root.innerHeight))session.frame();});resizeTour.observe(stage);
  controls.addEventListener('change',()=>{lastLabel=0;dirty=true;});for(const event of ['click','input','change'])document.addEventListener(event,()=>{dirty=true;},true);
  function drawMarkers(){
   if(!assembly)return;const w=stage.clientWidth,h=stage.clientHeight,buttons=[...$('callouts').querySelectorAll('button')],svg=$('callouts').querySelector('svg');
@@ -144,5 +159,5 @@ async function mount(host){
  }
  $('status').textContent='';sync();raf=requestAnimationFrame(frame);return session;
 }
-root.OrangMesinPreservedScene={mount,placeDiagramMarkers};
+root.OrangMesinPreservedScene={mount,placeDiagramMarkers,createResizeFramingGuard};
 })(globalThis);

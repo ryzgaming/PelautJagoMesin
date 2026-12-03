@@ -1,5 +1,11 @@
 # Riwayat OrangMesin Engine Studio
 
+## 1.1.1 — 3 Desember 2026
+
+- Mempertahankan kamera yang disimpan ketika keluar dari tur MAN meskipun perubahan footer memicu ResizeObserver berulang; resize/orientasi viewport nyata tetap menyesuaikan framing.
+- Geometri, metadata kandidat, recipe tur, clock dan hak akses tidak berubah. Pengujian pemulihan aktual dicatat terpisah dari audit 144 frame versi sebelumnya.
+- Snapshot 1.1.0 tetap tersedia di commit `60a964fca7d8d92fa66dd11124eceb39ba77a8ac`; perubahan runtime ini memerlukan lock 1.1.1, bukan pengubahan diam-diam order lama.
+
 ## 1.1.0 — 3 Desember 2026
 
 - Menjadikan Engine Studio wrapper rilis/perintah atas `agensi/KEAHLIAN.md` dan `agensi/registri.json`; enumerasi profil/skill hanya mengikuti entri aktif, bukan kandidat arsip atau salinan registri.

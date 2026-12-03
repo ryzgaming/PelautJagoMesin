@@ -159,6 +159,24 @@ def run(browser, width, height, pack, fallback=False):
         assert len(ghost["shells"])==6 and all(abs(v-.384)<1e-6 for v in ghost["shells"].values()),ghost
         assert ghost["impeller"]==1 and ghost["impellerVisible"] is True,ghost
         page.locator("#model").screenshot(path=str(OUT/f"{name}-xray-70.png"), timeout=120000, animations="disabled")
+        # Verify the existing installation effect follows X-ray without resetting
+        # the shared clock. No new route, medium or visual contrast claim.
+        assert not f.evaluate("()=>window.__omTempaReconstructionProbe().flowVisible")
+        f.locator("#main-play").click(timeout=60000)
+        wait_eval(f, "()=>{const p=window.__omTempaReconstructionProbe();return p.running&&p.flowVisible&&p.flowProbe.phase_m>0.001&&p.dischargeProbe.phase_m>0.001}", timeout=120000)
+        f.locator("#r12-pause").click(timeout=60000)
+        xray_paused=f.evaluate("()=>window.__omTempaReconstructionProbe()")
+        assert xray_paused["paused"] and xray_paused["flowVisible"]
+        page.locator("#model").screenshot(path=str(OUT/f"{name}-xray-flow-70.png"), timeout=120000, animations="disabled")
+        set_xray(0)
+        assert not f.evaluate("()=>window.__omTempaReconstructionProbe().flowVisible")
+        set_xray(70)
+        xray_restored=f.evaluate("()=>window.__omTempaReconstructionProbe()")
+        assert xray_restored["flowVisible"] and xray_restored["paused"]
+        for key in ("flowProbe","dischargeProbe"):
+            assert xray_restored[key]["phase_m"]==xray_paused[key]["phase_m"]
+        f.locator("#r12-stop").click(timeout=60000)
+        assert not f.evaluate("()=>window.__omTempaReconstructionProbe().flowVisible")
         if fallback:
             set_xray(0)
             assert f.evaluate("()=>window.__omTempaReconstructionProbe().xray.impellerVisible") is False
@@ -195,7 +213,7 @@ def run(browser, width, height, pack, fallback=False):
             f.locator("#r12-pause").click(timeout=60000)
             set_xray(35)
             saved=f.evaluate("()=>window.__omTempaReconstructionProbe()")
-            assert saved["paused"] and saved["spin"]>0
+            assert saved["paused"] and saved["spin"]>0 and saved["flowVisible"]
             f.locator("#tour-launch").click(timeout=60000)
             wait_eval(f, "()=>window.__omTempaTourProbe()?.candidates.length===16", timeout=120000)
             f.locator("#tour-play").click(timeout=60000)
@@ -225,9 +243,10 @@ def run(browser, width, height, pack, fallback=False):
             assert f.evaluate("()=>window.__omTempaTourProbe()===null")
             restored=f.evaluate("()=>window.__omTempaReconstructionProbe()")
             assert restored["mode"]==saved["mode"] and restored["spin"]==saved["spin"] and restored["running"]==saved["running"]
-            assert restored["paused"]==saved["paused"]
+            assert restored["paused"]==saved["paused"] and restored["flowVisible"]==saved["flowVisible"]
             assert restored["xray"]==saved["xray"] and restored["xray"]["impellerVisible"] is True
             set_xray(0)
+            assert not f.evaluate("()=>window.__omTempaReconstructionProbe().flowVisible")
             assert f.evaluate("()=>window.__omTempaReconstructionProbe().xray.impellerVisible") is False
             assert restored["flowProbe"]["phase_m"]==saved["flowProbe"]["phase_m"]
             assert restored["dischargeProbe"]["phase_m"]==saved["dischargeProbe"]["phase_m"]

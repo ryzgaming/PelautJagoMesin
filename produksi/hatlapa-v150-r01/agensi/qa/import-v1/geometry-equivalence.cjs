@@ -9,7 +9,7 @@ function load(imported){
  w.eval(read('runtime/vendor/three.min.js'));const T=w.THREE;
  T.WebGLRenderer=class{constructor(){this.domElement=w.document.createElement('canvas');this.shadowMap={};}setPixelRatio(){}setSize(){}render(s,c){scene=s;s.updateMatrixWorld(true);c.updateMatrixWorld(true);}};
  T.OrbitControls=class{constructor(c){this.camera=c;this.target=new T.Vector3();this.minDistance=3;this.maxDistance=90;}update(){this.camera.lookAt(this.target);}};
- w.PV_STANDALONE=true;w.ResizeObserver=class{constructor(fn){this.fn=fn;}observe(){this.fn();}};w.requestAnimationFrame=fn=>frames.push(fn);w.HTMLElement.prototype.scrollIntoView=function(){};
+ w.PV_STANDALONE=true;w.matchMedia=()=>({matches:false,media:'',addListener(){},removeListener(){},addEventListener(){},removeEventListener(){}});w.ResizeObserver=class{constructor(fn){this.fn=fn;}observe(){this.fn();}};w.requestAnimationFrame=fn=>frames.push(fn);w.HTMLElement.prototype.scrollIntoView=function(){};
  Object.defineProperties(w.HTMLElement.prototype,{clientWidth:{get:()=>1000},clientHeight:{get:()=>700}});
  w.eval(read('ui-workspace/assets/viewer-shell.js'));
  if(imported){const bundle=require('esbuild').buildSync({stdin:{contents:'import {startHatlapaWorkspace} from '+JSON.stringify(root+'/ui-workspace/workspace.js')+'; window.start=startHatlapaWorkspace;',resolveDir:root},bundle:true,write:false,format:'iife',platform:'browser'}).outputFiles[0].text;w.eval(bundle);w.start(JSON.parse(read('model/assets/casting.json')));}

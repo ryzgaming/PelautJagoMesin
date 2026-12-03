@@ -1,5 +1,12 @@
 # Riwayat OrangMesin Engine Studio
 
+## 1.1.1 — 3 Desember 2026
+
+- Meninjau dan merekonsiliasi sumber kanonis setelah integrasi PR #74 dan #78 pada `1a970cea9a6720bf4b7ab5e211952f6223cd223c`: flow clock, binding/tur Tempa, layout landscape khusus rekonstruksi, catatan proyek serta lima audit Shinko.
+- Lock 1.1.0 tertinggal dari lima berkas yang berubah dan lima audit baru; pemeriksaan integritas tetap menolak drift. Rilis patch memperbarui versi, provenance dan lock melalui perintah resmi, tanpa mengubah validator atau melonggarkan gerbang.
+- Validasi: `studio.py verify`, tujuh tes Engine Studio (termasuk penolakan source drift), dan pemeriksaan struktur/diff. Kelulusan ini hanya untuk identitas perangkat; status geometri, QA visual dan persetujuan katalog tetap terpisah.
+- Tidak mengubah sumber/aset model MAN atau Yanmar, order lama, katalog, akses, runtime tambahan atau layanan. Lock 1.1.0 tetap dapat diambil dari commit `d7b5926cd4c8c37ae27f45e9c12fffc3b172b1ec`.
+
 ## 1.1.0 — 3 Desember 2026
 
 - Menjadikan Engine Studio wrapper rilis/perintah atas `agensi/KEAHLIAN.md` dan `agensi/registri.json`; enumerasi profil/skill hanya mengikuti entri aktif, bukan kandidat arsip atau salinan registri.

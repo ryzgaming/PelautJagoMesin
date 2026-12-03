@@ -11,6 +11,13 @@
    if(!Number.isFinite(now))return {dt:0,last:previous};
    return {dt:previous?Math.min(.05,Math.max(0,(now-previous)/1000)):0,last:Math.max(previous,now)};
  }
+ // The canonical model hides the impeller in opaque assembly mode. X-ray
+ // must reveal that existing group, not just change shell opacity. Isolation
+ // takes precedence; cut/exploded modes retain their ordinary visibility.
+ function syncImpellerVisibility(model,mode,amount,isolatedGroups=null){
+   const impeller=model.groups.impeller;
+   if(impeller)impeller.visible=(mode!=='rakitan'||amount>0)&&(!isolatedGroups||isolatedGroups.includes('impeller'));
+ }
  function createShellXray(model){
    // Only named SDF shells; do not ghost shaft, impeller, seals or fasteners.
    const names=['casing','cover','bracket','guard','suction','discharge'];
@@ -27,7 +34,7 @@
        m.opacity=amount>0?opacity*(1-.88*amount/100):opacity;
      }
      return amount;
-   },probe:()=>({amount,shells:Object.fromEntries(names.filter(id=>model.partMat[id]).map(id=>[id,model.partMat[id].opacity])),impeller:model.partMat.impeller?.opacity})};
+   },probe:()=>({amount,shells:Object.fromEntries(names.filter(id=>model.partMat[id]).map(id=>[id,model.partMat[id].opacity])),impeller:model.partMat.impeller?.opacity,impellerVisible:!!model.groups.impeller?.visible})};
  }
  async function mount({T,stage,sim,scene,renderer,canvas,camera,controls,tourLabelPlacement,chooseTourCamera}){
    const $=id=>document.getElementById(id),def=root.TempaModel?.machines.shinko_gj_80_25;
@@ -113,8 +120,11 @@
    $('tour-launch').hidden=false;$('tour-launch').disabled=false;$('tour-launch').querySelector('small').textContent='6 langkah · ilustrasi';
    const shellXray=createShellXray(model);
    let xrayAmount=0;
+   function syncXrayReveal(){
+     syncImpellerVisibility(model,mode,xrayAmount,tourActive&&tourView==='isolate'?stepAt().groups:null);
+   }
    function setXray(value){
-     xrayAmount=shellXray.set(value);
+     xrayAmount=shellXray.set(value);syncXrayReveal();
      $('r12-xray').value=String(xrayAmount);$('r12-xray-value').textContent=xrayAmount+'%';
      $('xray').setAttribute('aria-pressed',String(xrayAmount>0));
      lastLabelCheck=-Infinity;dirty=true;
@@ -133,7 +143,7 @@
    const explore=document.querySelector('[data-mode=explore]'),system=document.querySelector('[data-mode=system]');
    explore.textContent='Urai rakitan';system.textContent='Potongan';
    function setMode(next,refit=true){
-     mode=next;model.setMode(next);syncFlowVisibility();explore.setAttribute('aria-pressed',String(next==='urai'));system.setAttribute('aria-pressed',String(next==='potongan'));
+     mode=next;model.setMode(next);syncXrayReveal();syncFlowVisibility();explore.setAttribute('aria-pressed',String(next==='urai'));system.setAttribute('aria-pressed',String(next==='potongan'));
      selected=null;$('om-part-caption').hidden=true;sim.classList.remove('om-label-open');
      $('r12-phase').textContent=next==='potongan'?'Potongan SDF · aliran pipa parsial (ilustrasi)':next==='urai'?'Urai rakitan · ilustrasi':'Draf Tempa · model geometri';
      viewSelect.value='default';if(refit)cameraView('default');
@@ -214,6 +224,7 @@
      if(!tourActive)return;
      tourView=next;model.setMode(stepAt().mode);mode=stepAt().mode;
      if(next==='isolate')for(const [id,g] of Object.entries(model.groups))if(!stepAt().groups.includes(id))g.visible=false;
+     syncXrayReveal();
      for(const b of $('tour-view-controls').querySelectorAll('[data-tour-view]'))b.setAttribute('aria-pressed',String(b.dataset.tourView===next));
      syncFlowVisibility();if(flow&&next==='isolate')flow.group.visible=false;fitTour();
    }
@@ -331,5 +342,5 @@
    }
    requestAnimationFrame(frame);
  }
- root.TempaReconstruction={mount,advanceFrameClock,createShellXray};
+ root.TempaReconstruction={mount,advanceFrameClock,createShellXray,syncImpellerVisibility};
 })(typeof window!=='undefined'?window:globalThis);

@@ -95,7 +95,7 @@ def saddles(x,y,z):
         d=np.minimum(d,smin(pad,web,.008))
     return d
 
-PARTS=[Part('shell',shell_body,(-L-.008,H-.256,-.256),(L+.008,H+R+.12,.256),.004,42000,'hx_gray',cavity=shell_cav,cut=True,cut_target=26000),
+PARTS=[Part('shell',shell_body,(-L-.008,H-.256,-.256),(L+.008,H+R+.12,.256),.004,50000,'hx_gray',cavity=shell_cav,cut=True,cut_target=31000),
        Part('saddles',saddles,(-.67,-.007,-.25),(.67,H-.028,.25),.004,11000,'hx_gray')]
 for s,name in [(-1,'front'),(1,'rear')]:
     a,b=sorted([s*(L-.007),s*(L+.034)])
@@ -104,6 +104,6 @@ for s,name in [(-1,'front'),(1,'rear')]:
     PARTS.append(Part('seal_'+name,head_seal_at(s),(a,H-.219,-.219),
         (b,H+.219,.219),.0014,6000,'gasket',ao='self',cut=True,cut_target=3500))
     a,b=sorted([s*(L+.02),s*1.26])
-    PARTS.append(Part('head_'+name,head_at(s),(a,H-.254,-.254),(b,H+.254,.254),.003,24000,'hx_gray',cavity=head_cav_at(s),cut=True,cut_target=14000))
+    PARTS.append(Part('head_'+name,head_at(s),(a,H-.254,-.254),(b,H+.254,.254),.003,32000,'hx_gray',cavity=head_cav_at(s),cut=True,cut_target=19000))
 for i,xx in enumerate(D['baffleX']):
     PARTS.append(Part(f'baffle_{i+1:02}',baffle_at(xx,i),(xx-.009,H-RI-.006,-RI-.006),(xx+.009,H+RI+.006,RI+.006),.002,10000,'baja_tahan_karat',ao='self',cut=True,cut_target=6500))

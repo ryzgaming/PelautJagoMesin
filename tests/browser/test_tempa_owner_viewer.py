@@ -148,13 +148,27 @@ def run(browser, width, height, pack, fallback=False):
         assert "casing" in probe["bakedMeshes"] and "motor_terminal_gasket" in probe["bakedMeshes"], probe
         assert f.locator("#status").text_content()==""
         assert f.evaluate("()=>THREE.REVISION")== "128"
+        assert f.locator("#r12-xray").is_visible()
+        def set_xray(value):
+            f.locator("#r12-xray").evaluate("(e,v)=>{e.value=String(v);e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));}", value)
+            wait_eval(f, "(v)=>window.__omTempaReconstructionProbe().xray.amount===v", arg=value, timeout=120000)
+        assert probe["xray"]["amount"]==0 and probe["xray"]["impeller"]==1
+        set_xray(70)
+        ghost=f.evaluate("()=>window.__omTempaReconstructionProbe().xray")
+        assert len(ghost["shells"])==6 and all(abs(v-.384)<1e-6 for v in ghost["shells"].values()),ghost
+        assert ghost["impeller"]==1,ghost
+        page.locator("#model").screenshot(path=str(OUT/f"{name}-xray-70.png"), timeout=120000, animations="disabled")
         if fallback:
+            set_xray(0)
             assert "Pencahayaan standar" in f.locator("#r12-instrument-strip small").text_content()
         else:
             for selector, mode in [('[data-mode=explore]', 'urai'), ('[data-mode=system]', 'potongan')]:
                 f.locator(selector).click(timeout=60000)
                 wait_eval(f, "(m)=>window.__omTempaReconstructionProbe().mode===m && window.__omTempaReconstructionProbe().triangles>1000", arg=mode, timeout=120000)
                 assert f.evaluate("()=>window.__omTempaReconstructionProbe().framing.allInFrame")
+                assert f.evaluate("()=>window.__omTempaReconstructionProbe().xray.amount") == 70
+            set_xray(0)
+            assert all(v==1 for v in f.evaluate("()=>window.__omTempaReconstructionProbe().xray.shells").values())
             f.locator("#main-play").click(timeout=60000)
             wait_eval(f, "()=>{const p=window.__omTempaReconstructionProbe();return p.running&&p.flowVisible&&p.flowProbe.phase_m>0.001&&p.dischargeProbe.phase_m>0.001}", timeout=120000)
             f.locator("#r12-pause").click(timeout=60000)
@@ -176,11 +190,14 @@ def run(browser, width, height, pack, fallback=False):
             f.locator("#main-play").click(timeout=60000)
             wait_eval(f, "()=>window.__omTempaReconstructionProbe().spin>0.01", timeout=120000)
             f.locator("#r12-pause").click(timeout=60000)
+            set_xray(35)
             saved=f.evaluate("()=>window.__omTempaReconstructionProbe()")
             assert saved["paused"] and saved["spin"]>0
             f.locator("#tour-launch").click(timeout=60000)
             wait_eval(f, "()=>window.__omTempaTourProbe()?.candidates.length===16", timeout=120000)
             f.locator("#tour-play").click(timeout=60000)
+            assert f.locator("#r12-xray").is_visible()
+            set_xray(0)
             for i in range(6):
                 f.locator("#tour-progress").evaluate("(e,v)=>{e.value=String(v);e.dispatchEvent(new Event('input',{bubbles:true}));}", i*6+2)
                 wait_eval(f, "(i)=>{const p=window.__omTempaTourProbe();return p?.index===i&&p.rendered?.index===i&&p.rendered.elapsed===i*6+2&&!p.rendered.playing&&p.rendered.triangles>1000}", arg=i, timeout=120000)
@@ -206,6 +223,8 @@ def run(browser, width, height, pack, fallback=False):
             restored=f.evaluate("()=>window.__omTempaReconstructionProbe()")
             assert restored["mode"]==saved["mode"] and restored["spin"]==saved["spin"] and restored["running"]==saved["running"]
             assert restored["paused"]==saved["paused"]
+            assert restored["xray"]==saved["xray"]
+            set_xray(0)
             assert restored["flowProbe"]["phase_m"]==saved["flowProbe"]["phase_m"]
             assert restored["dischargeProbe"]["phase_m"]==saved["dischargeProbe"]["phase_m"]
             f.locator("#r12-stop").click(timeout=60000)

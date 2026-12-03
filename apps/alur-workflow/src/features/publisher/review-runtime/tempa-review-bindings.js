@@ -85,10 +85,11 @@
    if(!pts.length)return null;
    return {left:Math.max(0,Math.min(...pts.map(p=>p.x))),right:Math.min(w,Math.max(...pts.map(p=>p.x))),top:Math.max(0,Math.min(...pts.map(p=>p.y))),bottom:Math.min(h,Math.max(...pts.map(p=>p.y)))};
  }
- // Ignore hidden meshes and surfaces clipped away by the actual material.
- function allowedHit(hit){
+ // Ghosted shells can be valid label targets, but do not become opaque blockers.
+ // Keep clipping and material visibility checks identical for both roles.
+ function allowedHit(hit,asTarget=false){
    const mat=Array.isArray(hit.object.material)?hit.object.material[hit.face?.materialIndex||0]:hit.object.material;
-   return !!mat&&mat.visible!==false&&(!mat.transparent||mat.opacity>=.85)&&
+   return !!mat&&mat.visible!==false&&(!mat.transparent||(asTarget?mat.opacity>0:mat.opacity>=.85))&&
      !(mat.clippingPlanes||[]).some(p=>p.distanceToPoint(hit.point)<-1e-5);
  }
  function visibleSurface(T,targets,entries,position,box){
@@ -99,11 +100,11 @@
      const delta=sample.clone().sub(position),len=delta.length();
      if(len<1e-6)continue;
      ray.set(position,delta.normalize());ray.near=.001;ray.far=len+size.length();
-     const hit=ray.intersectObjects(targets,false).find(allowedHit);
+     const hit=ray.intersectObjects(targets,false).find(hit=>allowedHit(hit,true));
      if(!hit)continue;
      ray.far=Math.max(.001,hit.distance-.001);
      const blockers=entries.filter(e=>!targets.includes(e.o)&&isVisible(e.o)&&e.mats.some(m=>m.visible!==false&&(!m.transparent||m.opacity>=.85))).map(e=>e.o);
-     if(ray.intersectObjects(blockers,false).some(allowedHit))continue;
+     if(ray.intersectObjects(blockers,false).some(hit=>allowedHit(hit)))continue;
      return {object:hit.object,local:hit.object.worldToLocal(hit.point.clone()),point:hit.point.clone()};
    }
    return null;
@@ -134,7 +135,7 @@
      const d=p.clone().sub(camera.position),length=d.length();
      if(length<=.002)continue;
      ray.set(camera.position,d.normalize());ray.near=.001;ray.far=length-.001;
-     if(!ray.intersectObjects(blockers,false).some(allowedHit))clear.push(p);
+     if(!ray.intersectObjects(blockers,false).some(hit=>allowedHit(hit)))clear.push(p);
    }
    return clear;
  }

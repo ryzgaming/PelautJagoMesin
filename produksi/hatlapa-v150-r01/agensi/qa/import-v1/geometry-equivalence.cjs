@@ -19,7 +19,7 @@ function load(imported){
  return {dom,w,frame,snapshot,click:id=>w.document.getElementById(id).click(),explode:value=>{const el=w.document.getElementById('ex');el.value=value;el.dispatchEvent(new w.Event('input'));}};
 }
 const original=load(false),imported=load(true),states=[];
-function equal(label,time){original.frame(time);imported.frame(time);assert.equal(digest(imported.snapshot()),digest(original.snapshot()),label);states.push({state:label,meshes:imported.snapshot().length,sha256:digest(imported.snapshot())});}
+function equal(label,time){original.frame(time);imported.frame(time);const a=imported.snapshot(),b=original.snapshot();if(digest(a)!==digest(b)){const fields=['assembly','label','visible','geometry','world','color','metalness','roughness','transparent','opacity'];let changes=[];for(let i=0;i<Math.max(a.length,b.length);i++){if(!a[i]||!b[i]){changes.push({index:i,missing:true});continue;}const diff=fields.filter(k=>JSON.stringify(a[i][k])!==JSON.stringify(b[i][k]));if(diff.length)changes.push({index:i,assembly:a[i].assembly,label:a[i].label,fields:diff,details:diff.slice(0,3).map(k=>({key:k,imported:JSON.stringify(a[i][k]).slice(0,160),original:JSON.stringify(b[i][k]).slice(0,160)}))});}console.error('HATLAPA_PARITY_DIFF',JSON.stringify({label,originalCount:b.length,importCount:a.length,totalChanged:changes.length,sample:changes.slice(0,12)}));}assert.equal(digest(a),digest(b),label);states.push({state:label,meshes:imported.snapshot().length,sha256:digest(imported.snapshot())});}
 equal('assembled',200);
 for(const viewer of [original,imported])viewer.explode('0.65');equal('exploded',300);
 for(const viewer of [original,imported]){viewer.click('bReset');viewer.click('bSection');viewer.click('bXray');}equal('cutaway-xray',400);

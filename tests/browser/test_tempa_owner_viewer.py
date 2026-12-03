@@ -28,7 +28,7 @@ if(isShell){
  const p=JSON.parse(read('.agents/skills/tempa/references/preset-material.json'));
  const pack=JSON.parse(read('dist/alur/tempa/'+folder+'/'+id+(process.argv[1]==='full'?'.json':'-lite.json')));
  const libraries=['tempa-material.js','tempa-stage.js','tempa-model.js'].map(x=>read(t+x)).join('\n')+'\n'+read('produksi/'+folder+'/agensi/produksi/tempa/'+id+'.js')+'\n'+read(root+'tempa-review-bindings.js')+'\n'+read(root+'tempa-reconstruction.js');
- process.stdout.write(m.exports.assembleTempaDraft(folder,read(root+'viewer.html'),{source:libraries,presets:p.preset,environment:p.lingkungan,reconstruction:pack},{three:read('dist/assets/three.min.js'),orbit:read('dist/assets/OrbitControls.js')}));
+ fs.writeFileSync(1,m.exports.assembleTempaDraft(folder,read(root+'viewer.html'),{source:libraries,presets:p.preset,environment:p.lingkungan,reconstruction:pack},{three:read('dist/assets/three.min.js'),orbit:read('dist/assets/OrbitControls.js')}));
  process.exit(0);
 }
 const libs=Array(12).fill('');
@@ -45,12 +45,14 @@ if(process.argv[2]==='fallback')libraries+='\nwindow.TempaStage.create=()=>{thro
 process.stdout.write(m.exports.assembleReview('shinko-gj-sim',source,read(root+'viewer.html'),JSON.parse(read(root+'tours.json')),{source:libraries,presets:p.preset,environment:p.lingkungan,reconstruction:pack}));
 """
 
-def wait_eval(frame, predicate, timeout, arg=None):
+def wait_eval(frame, predicate, timeout, arg=None, errors=None):
     # Playwright wait_for_function uses an indirect eval in the page world.
     # The production iframe intentionally forbids unsafe-eval; poll via CDP's
     # direct evaluation of a function instead of weakening its CSP.
     deadline = time.monotonic() + timeout / 1000
     while time.monotonic() < deadline:
+        if errors:
+            raise AssertionError("Viewer browser errors: " + repr(errors))
         if frame.evaluate(predicate, arg):
             return
         status = frame.locator("#status")
@@ -65,6 +67,7 @@ def wait_eval(frame, predicate, timeout, arg=None):
 def run(browser, width, height, pack, fallback=False, shell=False):
     name = ("shell-tube-" if shell else "") + f"{width}x{height}" + ("-fallback" if fallback else "")
     html = subprocess.check_output(["node", "--input-type=module", "-e", COMPOSE, pack, "fallback" if fallback else "normal", "shell" if shell else "shinko"], cwd=ROOT, text=True)
+    assert html.rstrip().endswith("</html>") and "window.__omTempaReconstructionProbe" in html, "Incomplete composed viewer HTML"
     ctx = browser.new_context(viewport={"width": width, "height": height}, device_scale_factor=1, is_mobile=width<500, has_touch=width<500)
     page = ctx.new_page()
     errors = []
@@ -75,7 +78,7 @@ def run(browser, width, height, pack, fallback=False, shell=False):
         page.set_content('<meta charset=utf-8><style>html,body{margin:0;height:100%;width:100%}iframe{border:0;width:100%;height:100%;display:block}</style><iframe id="model" sandbox="allow-scripts"></iframe>')
         page.evaluate('h=>document.querySelector("#model").srcdoc=h', html)
         f = page.frames[1]
-        wait_eval(f, "()=>typeof window.__omTempaReconstructionProbe==='function'", timeout=180000)
+        wait_eval(f, "()=>typeof window.__omTempaReconstructionProbe==='function'", timeout=180000, errors=errors)
         wait_eval(f, "()=>window.__omTempaReconstructionProbe().triangles>1000", timeout=120000)
         probe = f.evaluate("()=>window.__omTempaReconstructionProbe()")
         assert probe["renderer"]=="WebGL" and probe["source"]=="canonical-sdf-pack", probe
@@ -141,6 +144,9 @@ def run(browser, width, height, pack, fallback=False, shell=False):
         assert not errors, errors
         (OUT/f"{name}.json").write_text(json.dumps({"probe":probe,"errors":errors,"qa":"technical smoke only; not independent OEM/visual approval"},indent=2))
         print("TEMPA_OWNER_VIEWER_PASS",name,probe["triangles"],probe["look"],flush=True)
+    except Exception:
+        (OUT/f"{name}-failure.json").write_text(json.dumps({"errors":errors,"status":f.locator("#status").text_content() if "f" in locals() and f.locator("#status").count() else None,"htmlBytes":len(html.encode("utf8"))},indent=2))
+        raise
     finally:
         ctx.close()
 

@@ -206,3 +206,8 @@ Pemilik meminta pengerjaan langsung dan pause jadwal Cooler Heater. Head eb22437
 ### COOLER-HEATER-010 — kembali ke viewer Alur
 
 Run 47090555278 gagal pada dua tes yang ikut memotong isi boot() setelah helper kamera dipindah. Batasi ekstraksi pada fungsi lengkap. Semua 21 tes model-review-stream lulus lokal. Hapus tiga sumber preview mandiri dari cabang aktif (tersimpan di 3cdf13d). Gunakan OwnerMachinePreview dan tur tujuh langkah. Verifikasi browser, sesi admin produksi dan QA independen masih terbuka.
+
+
+### SHINKO-SHELL-QA-20261203 — bukti independen dan akses aktual
+
+Head 01663b3: verify run 47116665560 dan Pages lulus. Artefak 15727054496 diverifikasi SHA-256 dan dinilai subagen QA independen: 26 frame tur desktop/HP, fallback, mode dan empat pasangan flow; tidak ditemukan FAIL visual kritis pada sampel. Shell berhasil dimuat dan Start menampilkan potongan serta kedua media di Alur situs utama dengan akun pemilik. Perketat barrier render Shell, tambah landscape kedua model dan tes transisi otomatis; hasil tes baru menunggu CI. [Cakupan, bukti dan batas](workspace/QA-SHINKO-SHELL-2026-12-03.md). PR74 belum boleh disebut tersedia di situs utama sebelum merge/deploy dan uji Shinko live. Worker terpisah masih FAIL; dashboard timeout, bukan bukti root cause. Tidak ada perubahan katalog/akses atau mesin lain.

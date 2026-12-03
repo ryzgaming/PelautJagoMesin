@@ -164,7 +164,7 @@ test('Shinko reconstruction is a baked geometry candidate and never reuses R04 r
  const root='apps/alur-workflow/src/features/publisher/review-runtime/';
  const shell=fs.readFileSync(root+'viewer.html','utf8'),adapter=fs.readFileSync(root+'tempa-reconstruction.js','utf8');
  const loader=fs.readFileSync(root+'load.ts','utf8'),build=fs.readFileSync('scripts/build-tempa.mjs','utf8');
- assert.match(shell,/await window\.TempaReconstruction\.mount\(\{T,stage,sim,scene,renderer,canvas,camera,controls\}\);return;/);
+ assert.match(shell,/await window\.TempaReconstruction\.mount\(\{T,stage,sim,scene,renderer,canvas,camera,controls,tourLabelPlacement,chooseTourCamera\}\);return;/);
  assert.match(adapter,/TempaModel\.decodePack/);assert.match(adapter,/TempaModel\.buildReconstruction/);assert.match(adapter,/partial-estimated-installation/);
  assert.match(loader,/await sha256\(bytes\)!==entry.sha256/);
  assert.match(build,/bake\.py/);assert.match(build,/TEMPA_SHINKO_BAKE_VERIFIED/);
@@ -264,6 +264,165 @@ test('actual Tempa libraries compose safely before expensive bake and browser ch
  assert.throws(()=>mod.exports.assembleReview('shinko-gj-sim',source,read(root+'viewer.html'),JSON.parse(read(root+'tours.json')),{source:libs+'</script><script>unexpected()',presets:preset.preset}),/Pustaka material Tempa tidak valid/);
 });
 
+
+function tourHelpers(shell){
+ const code=/function tourCameraQuality\([\s\S]*?(?=\n\(async function boot\()/.exec(shell);
+ assert(code,'shared viewer camera and label helpers');
+ return new Function(code[0]+';return {choose:chooseTourCamera,place:tourLabelPlacement};')();
+}
+
+test('Tempa tutorial binds real target ids and shares camera scoring and flow clock',async()=>{
+ const T=await import('three'),root='apps/alur-workflow/src/features/publisher/review-runtime/';
+ const read=p=>fs.readFileSync(p,'utf8');
+ const binding=new Function('window',read(root+'tempa-review-bindings.js')+';return window.TempaReviewBindings;')({});
+ const shell=read(root+'viewer.html');
+ const {choose,place}=tourHelpers(shell);
+ assert.equal(binding.tourSteps.length,6);
+ for(const s of binding.tourSteps){assert(s.label.split(/\s+/).length<=12);assert(s.label.length<=84);}
+ const target=new T.Mesh(new T.BoxGeometry(.3,.3,.3),new T.MeshBasicMaterial()),ctx=new T.Mesh(new T.BoxGeometry(.3,.3,.3),new T.MeshBasicMaterial());
+ ctx.position.x=.4;target.updateMatrixWorld(true);ctx.updateMatrixWorld(true);
+ const model={meshByName:{motor:[target],guard:[ctx]},pickables:[]},entries=[target,ctx].map(o=>({o,mats:[o.material]}));
+ const camera=new T.PerspectiveCamera(30,1,.005,40);camera.position.set(1,1,-2);camera.lookAt(0,0,0);camera.updateMatrixWorld(true);
+ const plan=binding.planTour(T,model,entries,camera,binding.tourSteps[0],1000,600,{p:[1,.5,-2],t:[0,0,0]},choose,place);
+ assert.equal(plan.candidates.length,16);assert.equal(plan.quality,'candidate-clear');assert(plan.anchor.object===target);
+ const flow=new Function('module','exports',read('.agents/skills/animasi-aliran-mesin/scripts/flow-ribbons.js')+';return module.exports;')({exports:{}},{});
+ const f=flow.create(T,{routes:binding.pipeRoutes()});f.start({fillSeconds:0});f.update(.05);f.pause();
+ const p=f.probe('suction_demo').phase_m,token=f.saveClock();f.resume();f.seekDemoSeconds(20);
+ assert(f.probe('suction_demo').phase_m>p);f.restoreClock(token);assert.equal(f.probe('suction_demo').phase_m,p);assert(!f.running);
+ assert.throws(()=>f.restoreClock(token),/consumed/);f.dispose();
+});
+
+test('Tempa rejects inside-box camera candidates before scoring, including procedural-only isolation',async()=>{
+ const T=await import('three'),root='apps/alur-workflow/src/features/publisher/review-runtime/';
+ const read=p=>fs.readFileSync(p,'utf8');
+ const b=new Function('window',read(root+'tempa-review-bindings.js')+';return window.TempaReviewBindings;')({});
+ const shell=read(root+'viewer.html');
+ const {choose,place}=tourHelpers(shell);
+ const target=new T.Mesh(new T.BoxGeometry(.1,.1,.1),new T.MeshBasicMaterial());
+ target.userData.part='coupling';target.updateMatrixWorld(true);
+ const camera=new T.PerspectiveCamera(30,1,.005,40);camera.position.set(0,0,1);camera.lookAt(0,0,0);camera.updateMatrixWorld(true);
+ const model={meshByName:{},pickables:[target],coreBounds:new T.Box3().setFromObject(target)};
+ const step=b.tourSteps[1],view={p:[0,0,1],t:[0,0,0]},entry=o=>({o,mats:[o.material]});
+ const initial=b.planTour(T,model,[entry(target)],camera,step,600,600,view,choose,place);
+ assert.equal(initial.candidates.length,16);
+ const obstacle=new T.Mesh(new T.BoxGeometry(4,4,4),new T.MeshBasicMaterial());obstacle.updateMatrixWorld(true);
+ const safe=b.planTour(T,model,[entry(target),entry(obstacle)],camera,step,600,600,view,cs=>{assert(cs.every(c=>!c.metrics.cameraInside));return choose(cs);},place);
+ assert(safe.candidates.every(c=>c.cameraInside));
+ assert.equal(safe.selected,null);assert.equal(safe.anchor,null);assert.equal(safe.quality,'needs-visual-review');
+ assert(!new T.Box3().setFromObject(obstacle).containsPoint(safe.fit.position));
+});
+
+
+test('Tempa flow-camera metric samples only real partial links and rejects blocked/offscreen samples',async()=>{
+ const T=await import('three');
+ const b=new Function('window',fs.readFileSync('apps/alur-workflow/src/features/publisher/review-runtime/tempa-review-bindings.js','utf8')+';return window.TempaReviewBindings;')({});
+ const line={spans:[{points:[[0,0,0],[0,.1,0]]},{points:[[0,.1,0],[0,1,0]]}]};
+ const points=b.routeSamplePoints(T,line,5);
+ assert.deepEqual(points.map(p=>Math.round(p.y*100)),[10,30,50,70,90]);
+ assert.equal(b.routeSamplePoints(T,null).length,0);
+ const c=new T.PerspectiveCamera(45,1,.01,10);c.position.set(0,.5,2);c.lookAt(0,.5,0);c.updateMatrixWorld(true);
+ const blocker=new T.Mesh(new T.BoxGeometry(2,2,.2),new T.MeshBasicMaterial());blocker.position.set(0,.5,1);blocker.updateMatrixWorld(true);
+ const entry={o:blocker,mats:[blocker.material]};
+ assert.equal(b.routeVisibility(T,points,[],c,600,600),1);
+ assert.equal(b.routeVisibility(T,points,[entry],c,600,600),0);
+ blocker.visible=false;assert.equal(b.routeVisibility(T,points,[entry],c,600,600),1);
+ assert.equal(b.routeVisibility(T,[new T.Vector3(100,0,0)],[],c,600,600),0);
+ const routes=b.pipeRoutes().links;
+ for(const step of b.tourSteps){if(step.route)assert.equal(b.routeSamplePoints(T,routes[step.route]).length,7);}
+ assert.deepEqual(b.tourSteps.filter(s=>s.route).map(s=>s.step_id),['tempa-suction','tempa-discharge']);
+});
+
+
+test('Tempa discharge focus includes the attached casing and full partial link in landscape and portrait',async()=>{
+ const T=await import('three'),root='apps/alur-workflow/src/features/publisher/review-runtime/';
+ const read=p=>fs.readFileSync(p,'utf8');
+ const b=new Function('window',read(root+'tempa-review-bindings.js')+';return window.TempaReviewBindings;')({});
+ const shell=read(root+'viewer.html');
+ const {choose,place}=tourHelpers(shell);
+ // Synthetic envelope reproduces the clipped connection, not OEM dimensions.
+ const pipe=new T.Mesh(new T.BoxGeometry(.09,.86,.09),new T.MeshBasicMaterial());pipe.position.set(.021,1.06,0);
+ const casing=new T.Mesh(new T.BoxGeometry(.44,.60,.32),new T.MeshBasicMaterial());casing.position.set(.04,.29,0);
+ for(const o of [pipe,casing])o.updateMatrixWorld(true);
+ const model={meshByName:{discharge:[pipe],casing:[casing]},pickables:[]},entries=[pipe,casing].map(o=>({o,mats:[o.material]}));
+ const extent=new T.Box3().setFromObject(pipe).union(new T.Box3().setFromObject(casing));
+ for(const span of b.pipeRoutes().links.discharge_demo.spans)for(const p of span.points)extent.expandByPoint(new T.Vector3(...p));
+ for(const [w,h] of [[1180,576],[390,630],[320,520]]){
+   const camera=new T.PerspectiveCamera(30,w/h,.005,40);camera.position.set(0,1,-3);camera.lookAt(0,.6,0);camera.updateMatrixWorld(true);
+   const plan=b.planTour(T,model,entries,camera,b.tourSteps[5],w,h,{p:[0,1,-3],t:[0,.6,0]},choose,place,true);
+   assert.equal(plan.candidates.length,16);assert(plan.selected);
+   camera.position.copy(plan.fit.position);camera.lookAt(plan.fit.target);camera.updateMatrixWorld(true);
+   assert(b.framing(T,camera,extent).allInFrame,'flow focus must include casing and complete known link');
+ }
+});
+
+test('Tempa flow labels attach to an actually visible centerline sample, never a blocked wall',async()=>{
+ const T=await import('three');
+ const b=new Function('window',fs.readFileSync('apps/alur-workflow/src/features/publisher/review-runtime/tempa-review-bindings.js','utf8')+';return window.TempaReviewBindings;')({});
+ const samples=b.routeSamplePoints(T,{spans:[{points:[[0,0,0],[0,1,0]]}]},7);
+ const c=new T.PerspectiveCamera(45,1,.01,10);c.position.set(0,.5,2);c.lookAt(0,.5,0);c.updateMatrixWorld(true);
+ const blocker=new T.Mesh(new T.BoxGeometry(.4,.12,.1),new T.MeshBasicMaterial());
+ blocker.position.set(0,.5,1);blocker.updateMatrixWorld(true);
+ const entry={o:blocker,mats:[blocker.material]};
+ const clear=b.visibleRoutePoints(T,samples,[],c,600,600);
+ assert.equal(clear.length,7);assert(b.routeAnchor(samples,clear).point.equals(samples[3]));
+ const partial=b.visibleRoutePoints(T,samples,[entry],c,600,600);
+ assert(partial.length>0&&partial.length<7);
+ assert(!partial.includes(samples[3]));assert(partial.some(p=>p.equals(b.routeAnchor(samples,partial).point)));
+ blocker.scale.y=20;blocker.updateMatrixWorld(true);
+ assert.equal(b.routeAnchor(samples,b.visibleRoutePoints(T,samples,[entry],c,600,600)),null);
+ blocker.visible=false;assert(b.routeAnchor(samples,b.visibleRoutePoints(T,samples,[entry],c,600,600)).point.equals(samples[3]));
+});
+
+
+test('Tempa flow framing keeps connected context without dwarfing the target in six synthetic views',async()=>{
+ const T=await import('three'),root='apps/alur-workflow/src/features/publisher/review-runtime/';
+ const read=p=>fs.readFileSync(p,'utf8');
+
+ const b=new Function('window',read(root+'tempa-review-bindings.js')+';return window.TempaReviewBindings;')({});
+ const shell=read(root+'viewer.html');
+ const {choose,place}=tourHelpers(shell);
+ // Synthetic open-lumen envelope, NOT OEM dimensions or visual contrast evidence.
+ for(const route of ['suction','discharge'])for(const [w,h] of [[1180,576],[390,630],[320,520]]){
+  const pipe=new T.Mesh(new T.BoxGeometry(...(route==='suction'?[.45,.4,.09]:[.09,.86,.09])),new T.MeshBasicMaterial({transparent:true,opacity:.2}));
+  pipe.position.set(...(route==='suction'?[-.32,.16,0]:[.021,1.06,0]));
+  const casing=new T.Mesh(new T.BoxGeometry(.44,.60,.32),new T.MeshBasicMaterial({transparent:true,opacity:.2}));
+  casing.position.set(.04,.29,0);
+  for(const o of [pipe,casing])o.updateMatrixWorld(true);
+  const model={meshByName:{[route]:[pipe],casing:[casing]},pickables:[]},entries=[pipe,casing].map(o=>({o,mats:[o.material]}));
+  const extent=new T.Box3().setFromObject(pipe).union(new T.Box3().setFromObject(casing));
+  for(const span of b.pipeRoutes().links[route+'_demo'].spans)for(const p of span.points)extent.expandByPoint(new T.Vector3(...p));
+  const camera=new T.PerspectiveCamera(30,w/h,.005,40);
+  camera.position.set(0,1,-3);camera.lookAt(0,.6,0);camera.updateMatrixWorld(true);
+  const plan=b.planTour(T,model,entries,camera,b.tourSteps[route==='suction'?2:5],w,h,{p:[0,1,-3],t:[0,.6,0]},choose,place,true);
+  assert(plan.selected);assert.equal(plan.candidates.length,16);assert.equal(plan.quality,'candidate-clear');
+  const selected=plan.candidates.find(c=>c.az===plan.selected.az&&c.el===plan.selected.el&&c.zoom===plan.selected.zoom);
+  assert.equal(selected.routeVisible,1);assert(plan.anchor.kind==='route');
+  assert(selected.focusSpan>=(route==='suction'?.35:w>600?.38:.32),'target must not be dwarfed by excessive padding');
+  camera.position.copy(plan.fit.position);camera.lookAt(plan.fit.target);camera.updateMatrixWorld(true);
+  assert(b.framing(T,camera,extent).allInFrame,'attached casing and complete known link remain in frame');
+ }
+});
+
+test('Tempa X-ray keeps visible ghost shells as annotation targets without treating them as opaque blockers',async()=>{
+ const T=await import('three');
+ const b=new Function('window',fs.readFileSync('apps/alur-workflow/src/features/publisher/review-runtime/tempa-review-bindings.js','utf8')+';return window.TempaReviewBindings;')({});
+
+ const mat=new T.MeshBasicMaterial({transparent:true,opacity:.384});
+ const target=new T.Mesh(new T.BoxGeometry(1,1,1),mat);target.updateMatrixWorld(true);
+ const blocker=new T.Mesh(new T.BoxGeometry(4,4,.2),new T.MeshBasicMaterial());
+ blocker.position.z=2;blocker.updateMatrixWorld(true);
+ const pos=new T.Vector3(0,0,5),box=b.boxOf(T,[target]),entry={o:target,mats:[mat]},block={o:blocker,mats:[blocker.material]};
+ const visible=(entries=[entry])=>b.visibleSurface(T,[target],entries,pos,box);
+ assert.equal(visible()?.object,target);
+ assert.equal(visible([entry,block]),null);
+ blocker.material.transparent=true;blocker.material.opacity=.384;
+ assert.equal(visible([entry,block])?.object,target);
+ mat.opacity=0;assert.equal(visible(),null);
+ mat.opacity=.384;mat.clippingPlanes=[new T.Plane(new T.Vector3(0,0,1),-2)];
+ assert.equal(visible(),null);
+ mat.clippingPlanes=[];mat.transparent=false;mat.opacity=1;
+ assert.equal(visible()?.object,target);
+});
 
 test('Shell-and-Tube shares the private template without using a legacy model endpoint',()=>{
  const root='apps/alur-workflow/src/features/publisher/review-runtime/',read=p=>fs.readFileSync(p,'utf8');

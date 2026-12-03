@@ -25,6 +25,10 @@ for y,z in p.PORTS:
     assert sdf(p.frame,(p.FRONT-.027,y,z))>0
     assert sdf(p.nozzle,(p.FRONT-.10,y,z))>0
 assert sdf(p.frame,(p.FRONT-.027,.61,0))<0
+for y in (.22,.45,.68,.91):
+    for z in (-.302,.302):
+        assert sdf(p.frame,(p.FRONT-.027,y,z))>0
+        assert sdf(p.pressure,(p.REAR+.025,y,z))>0
 assert p.N==12 and p.PITCH>2*(p.HALF+.0018)
 assert len(s.CENTERS)==37
 for y,z in s.CENTERS:

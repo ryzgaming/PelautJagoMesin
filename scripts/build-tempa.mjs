@@ -24,6 +24,7 @@ if(!enabled){
   run(process.env.OM_TEMPA_PYTHON||'python3',['-m','venv',venv],60000);
   run(py,['-m','pip','install','--disable-pip-version-check','--only-binary=:all:','numpy==2.2.6','scikit-image==0.25.2','pyfqmr==0.5.0'],180000);
   run(py,[join(root,'tools/gpt-production/check_shinko_tempa_b1.py')],30000);
+  run(py,[join(root,'tools/gpt-production/check_cooler_heater.py')],30000);
   run(py,[join(dir,'bake.py'),'shinko_gj_80_25','--out',out,'--riwayat','0'],480000);
   const report=JSON.parse(await readFile(join(out,'shinko_gj_80_25.laporan.json'),'utf8'));
   if(report.mesin!=='shinko_gj_80_25'||!Array.isArray(report.mesh))throw Error('Tempa bake report invalid');

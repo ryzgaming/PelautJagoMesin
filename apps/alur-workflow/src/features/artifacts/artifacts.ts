@@ -1,5 +1,5 @@
 export type ArtifactVersion={id:string;label:string;commit:string;package?:string;parentVersion?:string;summary:string;sourceVerified:boolean;modelRevision:string;componentCount:number;componentCountUnit?:'components'|'selectable-assemblies';modelIntegrity:Record<string,string>;previewUrl:string;previewMinimalUrl:string;integrityUrl:string;links:Record<string,string>};
-export type Artifact={id:string;name:string;description:string;package:string;status:'review-not-catalog'|'incomplete';origin:'imported-baseline'|string;qa:string;notes:string[];versions:ArtifactVersion[];sourceUrl?:string;externalWorkspaceUrl?:string};
+export type Artifact={id:string;name:string;description:string;category?:string;package:string;status:'review-not-catalog'|'incomplete';origin:'imported-baseline'|string;qa:string;notes:string[];versions:ArtifactVersion[];sourceUrl?:string;externalWorkspaceUrl?:string};
 export type ArtifactRegistry={schemaVersion:1;repository:string;buildCommit:string;workingTreeDirty:boolean;artifacts:Artifact[]};
 export const providers=['GPT / Codex','Claude Code','Gemini / Antigravity','AI lainnya'] as const;
 const id=(s:unknown):s is string=>typeof s==='string'&&/^[-a-z0-9]+$/.test(s);
@@ -14,6 +14,7 @@ export function readArtifactRegistry(value:unknown):ArtifactRegistry{
  const seen=new Set<string>();
  for(const a of data.artifacts){
   if(!id(a.id)||seen.has(a.id)||!Array.isArray(a.versions)||!Array.isArray(a.notes)||!['review-not-catalog','incomplete'].includes(a.status))throw new Error('Identitas artefak tidak valid.');seen.add(a.id);
+  if(a.category!==undefined&&(typeof a.category!=='string'||!a.category.trim()||a.category.length>80))throw new Error('Kategori artefak tidak valid.');
   if(a.sourceUrl&&!new RegExp('^https://github\\.com/'+data.repository+'/tree/[a-f0-9]{40}/').test(a.sourceUrl))throw new Error('Sumber artefak belum lengkap harus menunjuk commit GitHub.');
   if(a.externalWorkspaceUrl!==undefined&&!externalWorkspaceUrl(a.externalWorkspaceUrl))throw new Error("Tautan workspace eksternal tidak valid.");
   const versions=new Set<string>();

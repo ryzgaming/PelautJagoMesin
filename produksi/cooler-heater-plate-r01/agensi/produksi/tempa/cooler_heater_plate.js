@@ -611,7 +611,7 @@ const {THREE,G,grp,mat,mesh,addInst}=c;
     for(const z of [-.302,.302])for(const y of [.22,.45,.68,.91]){
       const rod=mesh(G.ring(0,.010,-.15,.37,20),metal,g,'tie_bolts');rod.position.set(0,y,z);
       const end=mesh(G.ring(0,.013,.30,.37,20),red,g,'tie_bolts');end.position.set(0,y,z);
-      for(const x of [-.113,.264]){
+      for(const x of [-.113,.2205]){
         const washer=mesh(G.ring(.0105,.022,x-.003,x+.003,24),metal,g,'tie_bolts');washer.position.set(0,y,z);
         const nut=mesh(G.hexPrism(.028,.018).rotateZ(-Math.PI/2),metal,g,'tie_bolts');nut.position.set(x,y,z);G.withAux(nut.geometry);
       }

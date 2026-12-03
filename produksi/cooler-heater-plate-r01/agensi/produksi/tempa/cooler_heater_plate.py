@@ -14,7 +14,7 @@ DESIGN = json.loads((Path(__file__).resolve().parents[3]/'model/assets/design.js
 D=DESIGN['dimensions']
 PORTS=[(p['y'],p['z']) for p in DESIGN['ports']]
 N=D['plateCount']; PITCH=D['pitch']; HALF=D['plateThickness']/2
-FRONT=-.048; REAR=FRONT+N*PITCH+.024
+FRONT=-.048; REAR=FRONT+.013+(N-1)*PITCH+HALF+.003
 PRESET_TAMBAHAN={'hx_blue':{'warna':'#244e80','rough':.43,'metal':0.,'cc':.16,'ccr':.35,'grime':.25,'bump':.13,'mottle':.025,'rvar':.14}}
 
 def holes(x,y,z,r,a,b):
@@ -22,12 +22,18 @@ def holes(x,y,z,r,a,b):
     for cy,cz in PORTS: d=np.minimum(d,cyl(x,y-cy,z-cz,r,a,b))
     return d
 
+def tie_holes(x,y,z,a,b):
+    d=np.full_like(x,BIG)
+    for cy in (.22,.45,.68,.91):
+        for cz in (-.302,.302): d=np.minimum(d,cyl(x,y-cy,z-cz,.012,a,b))
+    return d
+
 def frame(x,y,z):
     outer=boxb(x,y,z,FRONT-.055,FRONT,.10,1.14,-.32,.32,.006)
-    return sub(outer,holes(x,y,z,D['portRadius'],FRONT-.08,FRONT+.01))
+    return sub(sub(outer,holes(x,y,z,D['portRadius'],FRONT-.08,FRONT+.01)),tie_holes(x,y,z,FRONT-.065,FRONT+.01))
 
 def pressure(x,y,z):
-    return boxb(x,y,z,REAR,REAR+.05,.10,1.14,-.32,.32,.006)
+    return sub(boxb(x,y,z,REAR,REAR+.05,.10,1.14,-.32,.32,.006),tie_holes(x,y,z,REAR-.01,REAR+.06))
 
 def nozzle(x,y,z):
     d=np.full_like(x,BIG)
@@ -76,8 +82,8 @@ def plate_at(cx,sign):
 
 def gasket_at(cx):
     def field(x,y,z):
-        outer=boxb(x,y,z,cx-.002,cx+.002,.208,1.012,-.258,.258,.012)
-        inner=boxb(x,y,z,cx-.004,cx+.004,.219,1.001,-.247,.247,.011)
+        outer=boxb(x,y,z,cx-(PITCH-2*HALF)/2,cx+(PITCH-2*HALF)/2,.208,1.012,-.258,.258,.004)
+        inner=boxb(x,y,z,cx-.009,cx+.009,.219,1.001,-.247,.247,.003)
         return sub(outer,inner)
     return field
 
@@ -96,4 +102,4 @@ for i in range(N):
         (cx-.008,.194,-.276),(cx+.008,1.026,.276),.00165,9000,'baja_tahan_karat',ao='self',cut=True,cut_target=5000))
     if i<N-1:
         gx=cx+PITCH/2
-        PARTS.append(Part(f'gasket_{i+1:02}',gasket_at(gx),(gx-.005,.202,-.264),(gx+.005,1.018,.264),.00125,2200,'gasket',ao='self',cut=True,cut_target=1400))
+        PARTS.append(Part(f'gasket_{i+1:02}',gasket_at(gx),(gx-.009,.202,-.264),(gx+.009,1.018,.264),.0015,2200,'gasket',ao='self',cut=True,cut_target=1400))

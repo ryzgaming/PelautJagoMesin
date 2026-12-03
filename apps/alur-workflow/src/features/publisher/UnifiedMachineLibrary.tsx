@@ -237,7 +237,7 @@ export default function UnifiedMachineLibrary({
   const [showTrash,setShowTrash] = useState(false);
   const visibleEntries = entries.filter(entry => !archivedMachines.some(archived => archived.machineId === entry.id || (!!entry.product && archived.productIds.includes(entry.product.id)) || (!!entry.artifact && archived.artifactIds.includes(entry.artifact.id)) || (!!entry.candidate && archived.artifactIds.includes(entry.candidate.artifactId)) || entry.sessions?.some(session => archived.sessionKeys.includes(session.machine_key || session.id))));
   const filtered = visibleEntries.filter((entry) =>
-    (entry.title + " " + entry.id)
+    (entry.title + " " + entry.id + " " + (entry.artifact?.category || ""))
       .toLowerCase()
       .includes(query.toLowerCase().trim()),
   );
@@ -330,6 +330,7 @@ export default function UnifiedMachineLibrary({
                 <Box size={22} />
                 <span>
                   <strong>{entry.title}</strong>
+                  {entry.artifact?.category && <small>{entry.artifact.category}</small>}
                   <small>
                     {entry.product
                       ? entryCard?.visible

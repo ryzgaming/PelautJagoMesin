@@ -32,7 +32,12 @@
       "status": "premium-catalog-only-in-this-branch",
       "catalogPage": "dist/man-l2330h.html",
       "sourceLocation": "Private Supabase Storage after entitlement check",
-      "masterSourceAvailable": false
+      "masterSourceAvailable": false,
+      "reviewPackage": "produksi/man-l2330h-r02",
+      "candidateManifest": "produksi/man-l2330h-r02/model/review-manifest.json",
+      "candidateStatus": "review-not-catalog",
+      "productionSource": "produksi/man-l2330h-r02/agensi/produksi",
+      "candidateRuntime": "apps/alur-workflow/src/features/publisher/review-runtime/viewer.html"
     },
     {
       "id": "tanabe-h74",

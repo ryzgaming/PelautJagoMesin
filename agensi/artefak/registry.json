@@ -102,6 +102,23 @@
       ],
       "versions": [],
       "sourceFromBuild": true
+    },
+    {
+      "id": "man-l2330h",
+      "name": "MAN L23/30H Mk3",
+      "description": "Upgrade R02 Engine Studio melalui runtime bersama. Model katalog aktif tetap tersedia sampai kandidat disetujui pemilik.",
+      "package": "produksi/man-l2330h-r02",
+      "status": "incomplete",
+      "origin": "preserved-scene-upgrade",
+      "qa": "UNVERIFIED",
+      "notes": [
+        "914 node mesh yang dapat dipilih; bukan jumlah komponen BOM OEM.",
+        "Kandidat menggunakan baseline historis dan patch berbukti; ketelitian OEM menyeluruh serta nomor seri belum terverifikasi.",
+        "Geometri privat dideduplikasi berdasarkan SHA; sumber generator dan metadata berada di GitHub.",
+        "Belum disetujui menggantikan model katalog."
+      ],
+      "versions": [],
+      "sourceFromBuild": true
     }
   ]
 }

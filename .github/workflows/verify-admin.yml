@@ -44,6 +44,10 @@ jobs:
         run: python3 -m unittest discover -s apps/alur-workflow/worker
       - name: GPT production toolkit contract tests
         run: python3 -m unittest discover -s tools/gpt-production/tests
+      - name: Engine Studio and private MAN packaging contracts
+        run: |
+          python3 -m unittest discover -s agensi/engine-studio/tests
+          python3 -m unittest discover -s produksi/man-l2330h-r02/agensi/qa -p 'test_*.py'
       - name: Build verification
         run: npm run build
       - name: Install viewer smoke browser

@@ -2,11 +2,16 @@
   "schemaVersion": 1,
   "id": "orangmesin-engine-studio",
   "name": "OrangMesin Engine Studio",
-  "version": "1.0.0",
-  "purpose": "Perangkat produksi dan peningkatan mesin bersama; sumber kanonis tidak diduplikasi.",
+  "version": "1.1.0",
+  "purpose": "Wrapper rilis dan perintah untuk pusat keahlian kanonis agensi/KEAHLIAN.md dan agensi/registri.json; bukan registri agen kedua.",
   "resourceBase": "repository-root",
   "lockFile": "resources.lock.json",
   "resources": [
+    {
+      "id": "canonical-agency",
+      "path": "agensi/registri.json",
+      "kind": "agency-registry"
+    },
     {
       "id": "rules",
       "path": "AGENTS.md",
@@ -21,21 +26,6 @@
       "id": "adoption",
       "path": "agensi/ADOPSI-AI.md",
       "kind": "file"
-    },
-    {
-      "id": "agency-registry",
-      "path": "agensi/registri.json",
-      "kind": "file"
-    },
-    {
-      "id": "agent-profiles",
-      "path": ".codex/agents",
-      "kind": "tree"
-    },
-    {
-      "id": "skills",
-      "path": ".agents/skills",
-      "kind": "tree"
     },
     {
       "id": "codex-config",
@@ -98,11 +88,6 @@
       "kind": "file"
     },
     {
-      "id": "shared-workspace",
-      "path": "dist/assets/studio.js",
-      "kind": "file"
-    },
-    {
       "id": "yanmar-model-manifest",
       "path": "produksi/yanmar-6aym-wet-r06/model/manifest.json",
       "kind": "file"
@@ -146,6 +131,26 @@
       "id": "studio-guide",
       "path": "agensi/engine-studio/README.md",
       "kind": "file"
+    },
+    {
+      "id": "canonical-review-runtime",
+      "path": "apps/alur-workflow/src/features/publisher/review-runtime",
+      "kind": "tree"
+    },
+    {
+      "id": "owner-preview",
+      "path": "apps/alur-workflow/src/features/publisher/OwnerMachinePreview.tsx",
+      "kind": "file"
+    },
+    {
+      "id": "studio-release-notes",
+      "path": "agensi/engine-studio/CHANGELOG.md",
+      "kind": "file"
+    },
+    {
+      "id": "studio-tests",
+      "path": "agensi/engine-studio/tests",
+      "kind": "tree"
     }
   ],
   "qualityReference": {
@@ -155,7 +160,7 @@
     "visualFeedback": "Modelnya bagus — pemilik, 28 November 2026",
     "oemAccuracy": "UNVERIFIED",
     "physicalPhoneTest": "UNVERIFIED",
-    "use": "Proses, kedalaman eksplorasi, pola runtime/UI dan mutu visual; bukan dimensi, varian, jumlah part atau kelulusan mesin lain."
+    "use": "Acuan historis mutu visual, kedalaman eksplorasi dan proses; bukan runtime deployment, dimensi, varian, jumlah part atau kelulusan mesin lain."
   },
   "boundaries": {
     "model": "model/ — model dan data saja",
@@ -177,7 +182,8 @@
     "profilePresenceProvesAgentRun": false,
     "workerHostProvisioned": false,
     "prepareRunsAgents": false,
-    "preparePublishesOrDeletes": false
+    "preparePublishesOrDeletes": false,
+    "registryPresenceProvesAgentRun": false
   },
   "upgradeQueue": [
     "man-l2330h",
@@ -187,5 +193,27 @@
   ],
   "protectedReferenceMachines": [
     "yanmar-6aym-wet-r06"
-  ]
+  ],
+  "canonicalAgency": {
+    "entrypoint": "agensi/KEAHLIAN.md",
+    "registry": "agensi/registri.json",
+    "discoverySource": "registry-only"
+  },
+  "deployment": {
+    "website": "https://pelautjagomesin.pages.dev/",
+    "runtime": "apps/alur-workflow/src/features/publisher/review-runtime/viewer.html",
+    "ownerPreview": "OwnerMachinePreview",
+    "freeTierOnly": true,
+    "privateAssetsDeduplicatedBySha256": true,
+    "newSitePerRevision": false,
+    "duplicateRuntimePerMachine": false,
+    "checkCpuRamStorageEgressBeforeArtifacts": true,
+    "legacyMigrationRequiresActualQa": true
+  },
+  "releaseProvenance": {
+    "previousVersion": "1.0.0",
+    "previousReleaseCommit": "1a0d1cd0f6c95587adc8e1bdc28f60323b66fa20",
+    "policyBaseCommit": "8b782d823e584bdc9cfdd5e90e8f73b4767e04fe",
+    "migration": "Rilis 1.1.0 mengikuti registri kanonis dan mandat satu runtime 2 Desember 2026. Lock 1.0.0 tetap di riwayat Git; order lama tidak diubah otomatis."
+  }
 }

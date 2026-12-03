@@ -101,10 +101,22 @@
    return !!mat&&mat.visible!==false&&(!mat.transparent||(asTarget?mat.opacity>0:mat.opacity>=.85))&&
      !(mat.clippingPlanes||[]).some(p=>p.distanceToPoint(hit.point)<-1e-5);
  }
- function visibleSurface(T,targets,entries,position,box){
+ function visibleSurface(T,targets,entries,position,box,actualFaces=false){
    if(box.isEmpty()||!targets.length)return null;
    const ray=new T.Raycaster(),center=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3());
    const samples=[center,...[0,1,2].flatMap(axis=>[-.23,.23].map(k=>{const p=center.clone();p.setComponent(axis,p.getComponent(axis)+k*size.getComponent(axis));return p;}))];
+   if(actualFaces){
+     // Annular rotors and thin blades can have no surface under a box-centre ray.
+     // Sample real triangle centroids, bounded to 24 faces across the target set.
+     const budget=Math.max(1,Math.floor(24/Math.max(1,targets.length)));
+     for(const object of targets){const g=object.geometry,p=g?.attributes?.position,index=g?.index;if(!p||object.isInstancedMesh)continue;
+       const faces=Math.floor((index?index.count:p.count)/3),count=Math.min(budget,faces);
+       for(let k=0;k<count;k++){const face=Math.floor((k+.5)*faces/count)*3,v=new T.Vector3();
+         for(let j=0;j<3;j++)v.add(new T.Vector3().fromBufferAttribute(p,index?index.getX(face+j):face+j));
+         samples.push(v.multiplyScalar(1/3).applyMatrix4(object.matrixWorld));
+       }
+     }
+   }
    for(const sample of samples){
      const delta=sample.clone().sub(position),len=delta.length();
      if(len<1e-6)continue;
@@ -193,24 +205,36 @@
    const c=new T.PerspectiveCamera(camera.fov,Math.max(.15,w/h),camera.near,Math.max(camera.far,80));
    const samples=routeSamplePoints(T,routeLink,7,step.route_range||[0,1]);
    const candidates=[];
-   for(const [az,el] of [[0,0],[35,0],[-35,0],[75,0],[-75,0],[180,0],[0,20],[0,-20]]){
+   const orientations=[[0,0],[35,0],[-35,0],[75,0],[-75,0],[180,0],[0,20],[0,-20]];
+   if(model.cameraBoundary)for(const angle of [0,90,180,270])orientations.push([angle-yaw/rad,0]);
+   for(const [az,el] of orientations){
      const a=yaw+az*rad,e=Math.max(-.50,Math.min(.82,pitch+el*rad));
      const dir=new T.Vector3(Math.sin(a)*Math.cos(e),Math.sin(e),Math.cos(a)*Math.cos(e));
      for(const zoom of (routeLink?[1,1.16]:[1,1.32])){
-       const fit=fitView(T,focus,{p:dir.toArray(),t:[0,0,0]},c.aspect,c.fov);
+       const fit=fitView(T,focus,{p:dir.toArray(),t:[0,0,0]},c.aspect,camera.fov);
        fit.position.copy(fit.target).addScaledVector(dir,fit.distance*zoom);fit.distance*=zoom;
+       // Preserved engines may contain several ghosted housings around a target.
+       // Keep their camera outside the physical envelope; never clip through a shell.
+       if(model.cameraBoundary?.containsPoint(fit.position)){
+         const exit=new T.Ray(fit.target,dir).intersectBox(model.cameraBoundary,new T.Vector3());
+         if(exit){const oldDistance=fit.distance,newDistance=Math.max(oldDistance,exit.distanceTo(fit.target)+.08);
+           fit.position.copy(fit.target).addScaledVector(dir,newDistance);fit.distance=newDistance;
+           fit.fov=Math.max(8,Math.min(camera.fov,2*Math.atan(Math.tan(camera.fov*Math.PI/360)*oldDistance/newDistance)*180/Math.PI));
+         }
+       }
+       c.fov=fit.fov||camera.fov;c.updateProjectionMatrix();
        c.position.copy(fit.position);c.lookAt(fit.target);c.updateMatrixWorld(true);
        const clear=visibleRoutePoints(T,samples,entries,c,w,h);
-       const anchor=routeLink?routeAnchor(samples,clear):visibleSurface(T,targets,entries,c.position,box),q=anchor&&project(T,c,anchor.point,w,h);
+       const anchor=routeLink?routeAnchor(samples,clear):visibleSurface(T,targets,entries,c.position,box,!!model.sampleSurfaceTriangles),q=anchor&&project(T,c,anchor.point,w,h);
        const rect=screenRect(T,c,step.route_range&&routeLink?focus:box,w,h),lw=Math.min(w-16,w<=600?176:220),lh=65;
        const layout=q?.on?place(w,h,lw,lh,q.x,q.y,rect):null;
        const cover=layout&&rect?Math.max(0,Math.min(layout.x+lw,rect.right)-Math.max(layout.x,rect.left))*Math.max(0,Math.min(layout.y+lh,rect.bottom)-Math.max(layout.y,rect.top))/(lw*lh):1;
        const contextVisible=context.length?context.filter(o=>project(T,c,new T.Box3().setFromObject(o).getCenter(new T.Vector3()),w,h)?.on).length/context.length:1;
        const focusSpan=rect?Math.max((rect.right-rect.left)/w,(rect.bottom-rect.top)/h):0;
-       const inside=entries.some(e=>isVisible(e.o)&&!e.o.isInstancedMesh&&new T.Box3().setFromObject(e.o).containsPoint(c.position));
+       const inside=entries.some(e=>isVisible(e.o)&&!e.o.isInstancedMesh&&(!model.cameraBoundary||e.mats.some(m=>m.visible!==false&&(!m.transparent||m.opacity>=.85)))&&new T.Box3().setFromObject(e.o).containsPoint(c.position));
        const turn=camera.position.clone().sub(fit.target).normalize().angleTo(dir)/Math.PI;
        const routeVisible=inside||!samples.length?0:clear.length/samples.length;
-       candidates.push({fit,anchor,az,el,zoom,metrics:{anchorClear:!!anchor,anchorOnscreen:!!q?.on,labelFits:!!layout,contextVisible,routeVisible,routeSamples:samples.length,focusSpan,labelCover:cover,cameraInside:inside,turn}});
+       candidates.push({fit,anchor,az,el,zoom,metrics:{cameraFov:c.fov,anchorClear:!!anchor,anchorOnscreen:!!q?.on,labelFits:!!layout,contextVisible,routeVisible,routeSamples:samples.length,focusSpan,labelCover:cover,cameraInside:inside,turn}});
      }
    }
    const best=choose(candidates.filter(x=>!x.metrics.cameraInside));
@@ -220,7 +244,7 @@
    const fallback=boxOf(T,entries.filter(e=>isVisible(e.o)&&!e.o.isInstancedMesh).map(e=>e.o));
    const fit=best?.fit||fitView(T,fallback.isEmpty()?(core.isEmpty()?model.coreBounds:core):fallback,view,c.aspect,c.fov);
    return {fit,box,targets,anchor:valid?best.anchor:null,quality:valid?'candidate-clear':'needs-visual-review',
-     candidates:candidates.map(x=>({az:x.az,el:x.el,zoom:x.zoom,...x.metrics})),selected:best?{az:best.az,el:best.el,zoom:best.zoom,score:best.score}:null};
+     candidates:candidates.map(x=>({az:x.az,el:x.el,zoom:x.zoom,...x.metrics})),selected:best?{az:best.az,el:best.el,zoom:best.zoom,fov:best.fit.fov||camera.fov,score:best.score}:null};
  }
  root.TempaReviewBindings={fitView,visibleCoreBounds,visibleModelBounds,framing,pipeRoutes,targetMeshes,boxOf,project,screenRect,visibleSurface,routeSamplePoints,visibleRoutePoints,routeAnchor,routeVisibility,planTour};
 })(typeof window!=='undefined'?window:globalThis);

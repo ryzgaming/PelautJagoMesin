@@ -1,3 +1,10 @@
+import preservedMaterials from './preserved-materials.js?raw';
+import {isPreservedDraftProduct,loadPreservedPayload} from './preserved-payload';
+import {assemblePreservedDraft} from './assemble';
+import preservedCore from './preserved-scene-core.js?raw';
+import preservedUI from './preserved-scene.js?raw';
+import preservedAudio from './preserved-audio.js?raw';
+import fireSource from '../../../../../../.agents/skills/animasi-aliran-mesin/scripts/combustion-glow.js?raw';
 import template from './viewer.html?raw';
 import tours from './tours.json';
 import tempaSource from '../../../../../../.agents/skills/tempa/scripts/tempa-material.js?raw';
@@ -36,6 +43,11 @@ async function loadTempaPack(base:string,signal:AbortSignal,folder='shinko',id='
  return {pack,manifest};
 }
 export async function loadReview(base:string,product:string,signal:AbortSignal,variant:ReviewVariant='simulation'){
+ if(isPreservedDraftProduct(product)){
+   const {payload,libs}=await loadPreservedPayload(base,product,signal);signal.throwIfAborted();
+   const source=[tempaSource,preservedMaterials,preservedCore,preservedUI,preservedAudio,reconstructionBindings,flowSource,fireSource,'window.__omPreservedStyle='+JSON.stringify(flowStyle).replace(/</g,'\\u003c')+';'].join('\n');
+   return assemblePreservedDraft('MAN L23/30H Mk3 · kandidat R02',template,payload,libs,source);
+ }
  if(isTempaDraftProduct(product)){
    const {pack,manifest}=await loadTempaPack(base,signal,product,tempaDraftManifest[product].modelId,shellTubeDefinition);
    async function library(name:'three.min.js'|'OrbitControls.js'){

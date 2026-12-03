@@ -57,3 +57,14 @@ function composeViewer(template:string,slots:Record<string,string>,tempa:TempaIn
  }
  return html.replace('<head>',()=>'<head>'+policy+extra);
 }
+
+/** Preserve source GLBs; mount into the one canonical shell before legacy geometry hooks. */
+export function assemblePreservedDraft(title:string,template:string,payload:unknown,libs:{three:string,orbit:string,gltf:string},adapter:string){
+ for(const v of Object.values(libs))if(!v||/<\/script/i.test(v))throw Error('Pustaka renderer tidak valid.');
+ if(!adapter||/<\/script/i.test(adapter))throw Error('Adapter model tidak valid.');
+ const slots:Record<string,string>={TITLE:title.replace(/[<>&]/g,''),PAYLOAD:JSON.stringify({id:'man-l2330h-r02',catalog:{parts:[]}}),TOUR:'{}'};
+ for(const i of [1,2,3,4,5,7,8,10,11])slots['BASE_'+i]='';
+ slots.BASE_1=libs.three;slots.BASE_2=libs.orbit;slots.BASE_3=libs.gltf;
+ const html=composeViewer(template,slots,undefined,false);
+ return html.replace('</head>',()=>'<script>'+adapter+'</script><script type="application/json" id="om-preserved-model">'+JSON.stringify(payload).replace(/</g,'\\u003c')+'</script><script>window.__omPreservedScene=JSON.parse(document.getElementById("om-preserved-model").textContent);</script></head>');
+}

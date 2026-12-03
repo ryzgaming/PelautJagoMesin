@@ -32,6 +32,7 @@ import "../artifacts/artifacts.css";
 import "./machine-model-workspace.css";
 import OwnerMachinePreview from "./OwnerMachinePreview";
 import {isReviewProduct,isTempaDraftProduct} from "./review-runtime/assemble";
+import manReview from "../../../../../produksi/man-l2330h-r02/model/review-manifest.json";
 
 type Props = {
   id: string;
@@ -89,6 +90,10 @@ export default function MachineModelWorkspace(props: Props) {
     sessions = [],
     template = "studio-dark",
   } = props;
+  const manDraft=id==="man-l2330h"&&artifact?.id===id;
+  const [manPreview,setManPreview]=useState<"candidate"|"active">("candidate");
+  const manCandidateView=manDraft&&manPreview==="candidate";
+  const manModelHash=(manReview.refs as Record<string,string>)[manReview.entry];
   const tempaDraft=!!artifact&&artifact.id===id&&isTempaDraftProduct(id);
   const [tab, setTab] = useState<"preview" | "source" | "handoff">("preview"),
     [catalog, setCatalog] = useState<CatalogSources | null>(null),
@@ -143,7 +148,7 @@ export default function MachineModelWorkspace(props: Props) {
   );
   const result = sessionResult(sessions[0]?.result_url);
   const versionLabel =
-    sourceVersion?.label ||
+    (manCandidateView ? "R02 · kandidat belum disetujui" : sourceVersion?.label) ||
     (tempaDraft ? "R01 · draf geometri Tempa" : candidate
       ? candidate.versionId + " · kandidat sumber"
       : product
@@ -154,7 +159,12 @@ export default function MachineModelWorkspace(props: Props) {
             " · versi belum diverifikasi"
           : "Belum ada versi model");
   const links =
-    sourceVersion?.links ||
+    (manCandidateView && artifact?.sourceUrl ? {
+      source:artifact.sourceUrl,
+      model:artifact.sourceUrl+"/model",
+      production:artifact.sourceUrl+"/agensi/produksi",
+      qa:artifact.sourceUrl+"/agensi/qa",
+    } : null) || sourceVersion?.links ||
     source?.links ||
     (candidate
       ? { source: candidate.sourceUrl }
@@ -163,7 +173,9 @@ export default function MachineModelWorkspace(props: Props) {
         : {});
   const handoff = useMemo(
     () =>
-      source && catalog
+      manCandidateView
+        ? draftHandoff(props,provider,task)+`\n## Kandidat MAN R02\nSHA manifest model: ${manModelHash}\n${manReview.componentCount} node mesh dapat dipilih; bukan jumlah BOM OEM.\nPayload privat dimuat melalui runtime kanonis dan endpoint admin Alur, bukan HTML/GLB publik.\nSumber kandidat: ${artifact?.sourceUrl || "Metadata sumber belum dimuat"}\nMaster Blender hanya untuk patch; master seluruh mesin tidak tersedia.\nNomor seri, dimensi detail, timing ilustratif dan seluruh jalur fluida belum terverifikasi.\nKandidat belum disetujui; model katalog aktif, harga dan akses pembeli tetap.\n`
+        : source && catalog
         ? makeCatalogHandoff(catalog, source, provider, task, sourceVersion?.id)
         : draftHandoff(props, provider, task),
     [
@@ -177,6 +189,8 @@ export default function MachineModelWorkspace(props: Props) {
       candidate,
       artifact,
       sessions,
+      manCandidateView,
+      manModelHash,
     ],
   );
   async function copy() {
@@ -233,14 +247,14 @@ export default function MachineModelWorkspace(props: Props) {
           Versi yang dibuka
           <select
             aria-label="Versi model"
-            disabled={!source?.versions.length}
-            value={sourceVersion?.id || "current"}
+            disabled={manCandidateView||!source?.versions.length}
+            value={manCandidateView ? "current" : sourceVersion?.id || "current"}
             onChange={(event) => {
               setSelectedVersion(event.target.value);
               setMessage("");
             }}
           >
-            {source?.versions.length ? (
+            {!manCandidateView&&source?.versions.length ? (
               source.versions.map((version) => (
                 <option value={version.id} key={version.id}>
                   {version.label}
@@ -253,7 +267,9 @@ export default function MachineModelWorkspace(props: Props) {
         </label>
         <div className="artifact-revision">
           <GitBranch size={15} />
-          {sourceVersion ? (
+          {manCandidateView ? (
+            <code title={"SHA manifest model: "+manModelHash}>{manModelHash.slice(0,12)}</code>
+          ) : sourceVersion ? (
             <code title="Commit sumber repositori">
               {sourceVersion.commit.slice(0, 7)}
             </code>
@@ -264,7 +280,7 @@ export default function MachineModelWorkspace(props: Props) {
           ) : (
             <span>Belum ada commit model terverifikasi</span>
           )}
-          <span>Jumlah komponen belum tercatat</span>
+          <span>{manCandidateView ? manReview.componentCount+" node mesh dapat dipilih" : "Jumlah komponen belum tercatat"}</span>
         </div>
       </div>
       {loading && (
@@ -307,12 +323,19 @@ export default function MachineModelWorkspace(props: Props) {
           )}
         </div>}
         <p id={"compare-note-" + id} className="artifact-inline-note">
-          {tempaDraft ? "Preview draf melalui runtime bersama; checksum paket diperiksa saat dimuat." : isReviewProduct(product?.id || "") ? "Satu preview privat R12 melalui runtime bersama. Revisi lama tidak dijalankan." : "Perbandingan memerlukan dua versi model dengan preview yang terikat ke sumbernya. Snapshot repositori saja belum menjadi dua versi model."}
+          {manCandidateView ? "Kandidat R02 memakai runtime bersama dan aset privat terikat checksum. Model katalog aktif tersedia sebagai pilihan terpisah." : tempaDraft ? "Preview draf melalui runtime bersama; checksum paket diperiksa saat dimuat." : isReviewProduct(product?.id || "") ? "Satu preview privat R12 melalui runtime bersama. Revisi lama tidak dijalankan." : "Perbandingan memerlukan dua versi model dengan preview yang terikat ke sumbernya. Snapshot repositori saja belum menjadi dua versi model."}
         </p>
-        {product?.sourceReady || tempaDraft ? (
+        {manDraft && <label className="artifact-inline-note">Model yang ditinjau
+          <select aria-label="Versi preview MAN" value={manPreview} onChange={e=>setManPreview(e.target.value as "candidate"|"active")}>
+            <option value="candidate">Kandidat R02 (belum disetujui)</option>
+            <option value="active">Model katalog aktif</option>
+          </select>
+          <span>Kandidat belum menggantikan model katalog. Hash sumber diperiksa saat preview dibuka.</span>
+        </label>}
+        {product?.sourceReady || tempaDraft || manDraft ? (
           <OwnerMachinePreview
-            key={product?.id || id}
-            productId={product?.id || id}
+            key={manDraft ? manPreview : product?.id || id}
+            productId={manDraft && manPreview==="candidate" ? "man-l2330h-r02" : product?.id || id}
             title={title}
             template={chosenTemplate}
             onTemplateChange={setChosenTemplate}
@@ -342,7 +365,7 @@ export default function MachineModelWorkspace(props: Props) {
           </div>
         )}
         <p className="artifact-inline-note">
-          {product
+          {manCandidateView ? "Kandidat review: belum disetujui menggantikan model katalog. Akurasi OEM menyeluruh belum terverifikasi." : product
             ? isReviewProduct(product.id) ? "R12 review privat: panel MCC, eksplor rakitan bernama, X-ray geser, tekanan relatif dan tur sistem. QA independen/OEM belum terverifikasi. Tidak mengubah katalog." : "Preview memakai workspace aktif dan pilihan template di panel ini. Pilihan template preview tidak mengubah draf publikasi atau geometri mesin."
             : "Status review dan publikasi tidak berubah saat membuka panel ini."}
         </p>
@@ -352,15 +375,15 @@ export default function MachineModelWorkspace(props: Props) {
           <div className="artifact-source-summary">
             <h3>{versionLabel}</h3>
             <p>
-              {sourceVersion?.summary ||
+              {manCandidateView ? "Rekonstruksi enam silinder 750 rpm dengan patch eksterior, internal dan jalur aliran. Geometri privat tetap terpisah dari UI dan runtime bersama." : sourceVersion?.summary ||
                 source?.sourceNotice ||
                 "Versi model belum dapat dipastikan dari sumber yang tersedia."}
             </p>
-            {source?.sourceNotice && sourceVersion && (
+            {!manCandidateView&&source?.sourceNotice && sourceVersion && (
               <p>{source.sourceNotice}</p>
             )}
             <p>
-              {source?.masterSourceAvailable
+              {manCandidateView ? "Master Blender tersedia untuk patch; master seluruh mesin tidak tersedia. Nomor seri dan kelengkapan OEM belum terverifikasi." : source?.masterSourceAvailable
                 ? "Lokasi sumber master tercantum pada metadata."
                 : "Master Blender belum tercatat sebagai sumber tersedia pada metadata ini."}
             </p>

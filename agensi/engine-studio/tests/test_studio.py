@@ -65,6 +65,13 @@ class StudioTests(unittest.TestCase):
             self.assertEqual(qa['verdict'], 'UNVERIFIED')
             self.assertIsNone(order['ownerApproval'])
             self.assertEqual(order['roles'], [])
+            self.assertEqual(order['canonicalAgency']['registry'], 'agensi/registri.json')
+            self.assertEqual(order['canonicalAgency']['registrySha256'], studio.fingerprint(studio.ROOT / 'agensi/registri.json')[0]['sha256'])
+            self.assertFalse(order['deploymentContract']['newSitePerRevision'])
+            self.assertTrue(order['deploymentContract']['privateAssetsDeduplicatedBySha256'])
+            review = next(t for t in order['lifecycle']['transitions'] if t['to'] == 'owner_review')
+            self.assertIn('original_website_authenticated_inline_preview_bound_to_candidate_hash', review['requires'])
+            self.assertIn('all_tour_steps_desktop_phone_landscape_camera_and_anchor_evidence', review['requires'])
             self.assertFalse(order['catalogReplacementExecuted'])
             self.assertFalse(result['agentsStarted'])
             first = (workspace / 'job.json').read_bytes()
@@ -79,6 +86,33 @@ class StudioTests(unittest.TestCase):
             self.assertFalse(result['toolkitScaffoldCreated'])
             self.assertFalse((workspace / 'model/internal').exists())
             self.assertIn('Kontrak toolkit berorientasi diesel', (workspace / 'ENGINE-STUDIO-PROMPT.md').read_text())
+
+    def test_registry_resolves_active_entries_not_unregistered_or_candidate_profiles(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            registry = {'path_base': 'repository_root', 'knowledge_index': 'knowledge.md',
+                        'agents': [{'id': 'active', 'path': 'agents/active.toml'}],
+                        'skills': [{'id': 'skill', 'path': 'skills/active', 'entrypoint': 'skills/active/SKILL.md', 'packet_refs': ['methods.md']}],
+                        'packet_docs': ['rules.md'], 'reference_sources': [{'path': 'reference.md'}],
+                        'candidate_sources': [{'path': 'agents/candidate.toml'}],
+                        'toolkit': {'docs': ['tour.md'], 'prompt': 'prompt.md', 'guide': 'guide.md', 'cli': 'tool.py', 'worker': 'worker.py'}}
+            studio.write_json(root / 'registry.json', registry)
+            with patch.object(studio, 'ROOT', root), patch.object(studio, 'tracked_tree', return_value=['skills/active/SKILL.md', 'skills/active/script.py']) as scan:
+                paths = studio.agency_files('registry.json')
+                self.assertIn('agents/active.toml', paths)
+                self.assertIn('skills/active/script.py', paths)
+                self.assertIn('methods.md', paths)
+                self.assertIn('tour.md', paths)
+                self.assertNotIn('agents/candidate.toml', paths)
+                scan.assert_called_once_with('skills/active')
+                registry['agents'].append(registry['agents'][0])
+                studio.write_json(root / 'registry.json', registry)
+                with self.assertRaisesRegex(ValueError, 'Duplicate active agency ID'):
+                    studio.agency_files('registry.json')
+                registry['agents'] = [{'id': 'escape', 'path': '../outside.toml'}]
+                studio.write_json(root / 'registry.json', registry)
+                with self.assertRaisesRegex(ValueError, 'Unsafe resource path'):
+                    studio.agency_files('registry.json')
 
     def test_reference_machine_and_repository_workspace_are_protected(self):
         with tempfile.TemporaryDirectory() as folder:

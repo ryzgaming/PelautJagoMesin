@@ -28,3 +28,54 @@ Pemilik meminta label tujuan proses yang pendek, kepala panah yang jelas, dan ka
 ## Automatic view selection
 
 Shared template replaces fixed per-step direction with bounded 16-candidate camera evaluation. See [tur otomatis](TUR-OTOMATIS.md). Geometry/material/clipping visibility, context and nearby route sampling, label fit, span and continuity are scored. No per-frame camera search, new model asset or access change. Synthetic score checks passed; actual authenticated browser and independent QA remain pending. Agent registration now includes maritime copy and both new complementary tour specialists; fixes the prior check:repo missing registry entry.
+
+### Preserved original GLB candidates
+
+MAN R02 uses `preserved-scene.js` and `preserved-scene-core.js` inside this same
+`viewer.html`, before the legacy R05/R06 geometry reconstruction hooks. The
+adapter receives the existing renderer, camera, controls and DOM. It does not
+build a second HTML viewer or regenerate the engine from Tempa/SDF. Geometry,
+exact source node IDs, patch replacement IDs and the source-sampled motion are
+retained. Tempa supplies material appearance only; neutral AUX attributes do
+not alter position, index or normal buffers. Its current appearance is a photo
+estimate, not an OEM paint specification.
+
+`MachineModelWorkspace` keeps one MAN machine row. Its explicit selector opens
+`man-l2330h-r02` as an unapproved candidate or `man-l2330h` as the existing active
+catalog model. Selecting the candidate does not update product source, price,
+access or publication. A candidate load failure remains visible; it must not
+silently show the old catalog model as though it were the upgrade.
+
+The admin-protected metadata path is
+`/alur/preserved/man-l2330h-r02/manifest.json`. Schema 1 contains `refs` from
+relative model paths to raw SHA-256 keys, unique `blobs` descriptors with raw and
+gzip SHA-256/byte counts/type, and pinned `renderer` keys. Original private
+bytes are stored once in the existing private review store. Each blob is read
+through the existing authorized model-review API with product `man-l2330h` and
+revision `blob-<rawSHA256>`. No private GLB or encoded payload belongs in public
+Git or static `dist` output.
+
+The browser host checks bounded response size, envelope identity and compressed
+SHA, decompresses each unique asset once with an enforced output limit, then
+checks raw size/SHA. JSON and GLB data enter the opaque canonical iframe only
+after verification. Limits are 12 MiB raw per asset, 8 MiB gzip per asset,
+40 MiB raw aggregate and 12 MiB gzip aggregate. Renderer source is pinned and
+embedded once; the iframe retains the shared restrictive CSP and does not fetch
+private assets. This is a transport limit, not a measured device memory peak.
+
+The model manifest references inventory, scene assets, replacement lists,
+source motion, explicit new motion channels, registered fluid routes,
+combustion, material rules and tour data. Exact subassembly member IDs must
+resolve after replacements; counts are selectable model parts, never proof of
+a complete OEM parts catalogue. Unknown accessory ratios, internal dimensions
+and valve timing remain illustrative. Missing LO, fuel, HT and starting lumens
+must not acquire invented visible flow simply because a logical diagram exists.
+
+The adapter uses the canonical tour engine, camera candidate planner, live
+anchor/leader layout and controls. Preserved-engine cameras are constrained
+outside the physical model envelope; any compensating lens change is bounded
+and recorded in the diagnostic probe. A safe hidden label is not a successful
+teaching view. Every step still requires independent desktop and emulated phone
+review before claiming compliance. `window.__omPreservedProbe()` reports exact
+asset hashes, operation state, subassembly members, camera and tour candidate
+metrics; it deliberately defaults to `UNVERIFIED`.

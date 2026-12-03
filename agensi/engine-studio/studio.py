@@ -48,24 +48,58 @@ def fingerprint(path):
     return {'sha256': digest.hexdigest(), 'size': size}, False
 
 
+def tracked_tree(relative):
+    path = safe_path(ROOT, relative)
+    if not path.is_dir():
+        raise ValueError('Missing resource directory: ' + relative)
+    paths = subprocess.check_output(
+        ['git', 'ls-files', '-z', '--cached', '--others', '--exclude-standard', '--', relative],
+        cwd=ROOT).decode().split('\0')
+    paths = sorted(set(p for p in paths if p and '__pycache__' not in Path(p).parts and not p.endswith('.pyc')))
+    if not paths:
+        raise ValueError('Empty resource directory: ' + relative)
+    return paths
+
+
+def agency_files(relative):
+    """Resolve active entries only; candidate archives do not become active agents."""
+    registry = read_json(safe_path(ROOT, relative))
+    if registry.get('path_base') != 'repository_root':
+        raise ValueError('Unsupported agency path base')
+    paths = [relative, registry['knowledge_index']]
+    for kind in ('agents', 'skills'):
+        seen = set()
+        for item in registry[kind]:
+            if item['id'] in seen:
+                raise ValueError('Duplicate active agency ID: ' + item['id'])
+            seen.add(item['id'])
+            paths += tracked_tree(item['path']) if kind == 'skills' else [item['path']]
+            if kind == 'skills':
+                paths += [item['entrypoint']] + item.get('packet_refs', [])
+    paths += registry.get('packet_docs', [])
+    paths += registry['toolkit']['docs']
+    paths += [registry['toolkit'][key] for key in ('prompt', 'guide', 'cli', 'worker')]
+    paths += [item['path'] for item in registry.get('reference_sources', [])]
+    for path in paths:
+        safe_path(ROOT, path)
+    return sorted(set(paths))
+
+
 def resource_files(manifest):
     resources = {}
     for resource in manifest['resources']:
         relative = resource['path']
-        path = safe_path(ROOT, relative)
+        safe_path(ROOT, relative)
         if resource['kind'] == 'tree':
-            if not path.is_dir():
-                raise ValueError('Missing resource directory: ' + relative)
-            paths = subprocess.check_output(
-                ['git', 'ls-files', '-z', '--cached', '--others', '--exclude-standard', '--', relative],
-                cwd=ROOT).decode().split('\0')
-            paths = sorted(set(p for p in paths if p and '__pycache__' not in Path(p).parts and not p.endswith('.pyc')))
-            if not paths:
-                raise ValueError('Empty resource directory: ' + relative)
+            paths = tracked_tree(relative)
+        elif resource['kind'] == 'agency-registry':
+            paths = agency_files(relative)
         elif resource['kind'] in ('file', 'bundle-index'):
             paths = [relative]
         else:
             raise ValueError('Unsupported resource kind: ' + resource['kind'])
+        if resource['id'] in resources:
+            raise ValueError('Duplicate resource ID: ' + resource['id'])
         resources[resource['id']] = paths
         for name in paths:
             safe_path(ROOT, name)
@@ -137,7 +171,11 @@ def prepare(machine, workspace, ai_model):
     order = {'schemaVersion': 1, 'studioId': manifest['id'], 'studioVersion': manifest['version'],
              'studioResourceLockSha256': fingerprint(HERE / 'resources.lock.json')[0]['sha256'],
              'repositoryCommitAtPreparation': commit, 'workingTreeDirty': dirty,
-             'sourceVerifiedAtPreparation': not dirty, 'machine': preset, 'aiModel': ai_model,
+             'sourceVerifiedAtPreparation': not dirty,
+             'canonicalAgency': {**manifest['canonicalAgency'],
+                 'registrySha256': fingerprint(ROOT / manifest['canonicalAgency']['registry'])[0]['sha256']},
+             'deploymentContract': manifest['deployment'],
+             'lifecycle': read_json(HERE / 'lifecycle.json'), 'machine': preset, 'aiModel': ai_model,
              'state': 'research', 'previousActiveModel': {'source': None, 'sha256': None},
              'candidate': {'revision': None, 'sha256': None, 'inlinePreviewUrl': None},
              'roles': [], 'qaVerdict': 'UNVERIFIED', 'ownerApproval': None,
@@ -148,12 +186,18 @@ def prepare(machine, workspace, ai_model):
     (workspace / 'ENGINE-STUDIO-PROMPT.md').write_text(
         '# OrangMesin Engine Studio ' + manifest['version'] + '\n\n'
         'Mesin: ' + preset['name'] + '\nID katalog tetap: ' + machine + '\n\n'
-        'Baca agensi/engine-studio/README.md, AGENTS.md, agensi/ADOPSI-AI.md dan tools/gpt-production/PROMPT-GPT.md di repo PelautJagoMesin. '
+        'Baca AGENTS.md, agensi/KEAHLIAN.md, agensi/registri.json, agensi/engine-studio/README.md, agensi/ADOPSI-AI.md dan tools/gpt-production/PROMPT-GPT.md di repo PelautJagoMesin. '
         'Gunakan resource lock yang disertakan. Verifikasi commit, perubahan lokal, alat, model AI aktual dan identitas/varian mesin. '
         'Jika sourceVerifiedAtPreparation bernilai false, commit persiapan belum menjamin seluruh file order dapat diambil; simpan/patok sumber sebelum handoff lintas AI. '
-        'Audit sumber model aktif dan simpan baseline sebelum perubahan. Jalankan agen nyata per peran; daftar tugas belum membuktikan agen bekerja. '
+        'Cocokkan mandat terbaru dan pekerjaan sesi lain dengan penjaga konteks nyata; jangan mengambil mesin sesi lain hanya karena tercantum di antrean. Audit sumber model aktif dan patok hash baseline sebelum perubahan. Jalankan agen nyata per peran; daftar tugas belum membuktikan agen bekerja. '
         'Pisahkan pemodel luar, internal, integrator dan QA independen. Spesialis menetapkan bagian yang diharapkan berdasarkan sumber sebelum pemodelan. '
         'Yanmar R06 adalah acuan mutu/proses, bukan ukuran, bentuk atau PASS untuk mesin ini.\n\n'
+        'Gunakan hanya website asli https://pelautjagomesin.pages.dev/ dan runtime kanonis apps/alur-workflow/src/features/publisher/review-runtime/viewer.html melalui OwnerMachinePreview. '
+        'Cek CPU/RAM/storage/egress dahulu; deduplikasi aset privat per SHA-256, tanpa website/viewer/GLB salinan per revisi atau layanan berbayar baru. Riwayat Git menjadi pemulihan; jangan menghapus aset unik sebelum backup diverifikasi. '
+        'Tugaskan spesialis_material_realisme dengan Tempa, spesialis_sinematografi_tur, spesialis_visibilitas_anotasi dan spesialis_bahasa_maritim melalui profil kanonis. '
+        'Baca docs/workspace/SHARED-REVIEW-RUNTIME.md, docs/workspace/TUR-OTOMATIS.md dan docs/workspace/BAHASA-MARITIM.md. Bandingkan material sebelum/sesudah dari kamera sama; jangan mengubah bentuk demi material. '
+        'Tur berfokus otomatis ke bagian/rute nyata dalam konteks mesin terpasang, tanpa auto-isolate. Detail awal tertutup, satu strip kontrol tetap, label mengambang satu kalimat maksimal 12 kata/84 karakter dengan anchor tepat; sembunyikan label jika tidak ada lokasi aman. '
+        'QA independen memeriksa tiap langkah/transisi/seek di desktop, HP dan landscape, gerak/aliran, kamera/clock saat keluar, akses privat serta regresi Worker. Migrasi legacy belum lulus hanya karena adapter atau tes kode tersedia.\n\n'
         'Tampilkan kandidat langsung di Alur → Mesin → Model & versi → Preview. Tautan luar saja bukan hasil selesai. '
         'Bandingkan sebelum-sesudah desktop/HP dan enam sudut dengan sumber asli, serta fungsi internal, sambungan dan gerak. '
         'Tandai keterbatasan sumber/alat dan jangan memalsukan bukti.\n\n'

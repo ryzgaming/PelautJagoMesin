@@ -169,7 +169,9 @@
    // Keep a little installed context, without stretching a motor shot to
    // include the full vertical installation cable or discharge extension.
    const extent=focus.getSize(new T.Vector3()).length();
-   focus.expandByScalar(Math.max(.045,extent*.20));
+   // Flow already includes the entire connected casing and known route. Avoid
+   // excessive empty space; fitView still reserves its projection safety margin.
+   focus.expandByScalar(routeLink?Math.max(.025,extent*.065):Math.max(.045,extent*.20));
    const pref=new T.Vector3(...view.p).sub(new T.Vector3(...view.t)).normalize();
    const yaw=Math.atan2(pref.x,pref.z),pitch=Math.asin(pref.y),rad=Math.PI/180;
    const c=new T.PerspectiveCamera(camera.fov,Math.max(.15,w/h),camera.near,Math.max(camera.far,80));
@@ -178,7 +180,7 @@
    for(const [az,el] of [[0,0],[35,0],[-35,0],[75,0],[-75,0],[180,0],[0,20],[0,-20]]){
      const a=yaw+az*rad,e=Math.max(-.50,Math.min(.82,pitch+el*rad));
      const dir=new T.Vector3(Math.sin(a)*Math.cos(e),Math.sin(e),Math.cos(a)*Math.cos(e));
-     for(const zoom of [1,1.32]){
+     for(const zoom of (routeLink?[1,1.16]:[1,1.32])){
        const fit=fitView(T,focus,{p:dir.toArray(),t:[0,0,0]},c.aspect,c.fov);
        fit.position.copy(fit.target).addScaledVector(dir,fit.distance*zoom);fit.distance*=zoom;
        c.position.copy(fit.position);c.lookAt(fit.target);c.updateMatrixWorld(true);

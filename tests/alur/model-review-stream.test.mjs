@@ -359,3 +359,34 @@ test('Tempa flow labels attach to an actually visible centerline sample, never a
  assert.equal(b.routeAnchor(samples,b.visibleRoutePoints(T,samples,[entry],c,600,600)),null);
  blocker.visible=false;assert(b.routeAnchor(samples,b.visibleRoutePoints(T,samples,[entry],c,600,600)).point.equals(samples[3]));
 });
+
+
+test('Tempa flow framing keeps connected context without dwarfing the target in six synthetic views',async()=>{
+ const T=await import('three'),root='apps/alur-workflow/src/features/publisher/review-runtime/';
+ const read=p=>fs.readFileSync(p,'utf8');
+ 
+ const b=new Function('window',read(root+'tempa-review-bindings.js')+';return window.TempaReviewBindings;')({});
+ const shell=read(root+'viewer.html');
+ const choose=new Function(shell.match(/function tourCameraQuality\([\s\S]*?(?=\n  let tourCameraPlan)/)[0]+';return chooseTourCamera;')();
+ const place=new Function(shell.match(/function tourLabelPlacement\([\s\S]*?(?=\n  function tourPins\()/)[0]+';return tourLabelPlacement;')();
+ // Synthetic open-lumen envelope, NOT OEM dimensions or visual contrast evidence.
+ for(const route of ['suction','discharge'])for(const [w,h] of [[1180,576],[390,630],[320,520]]){
+  const pipe=new T.Mesh(new T.BoxGeometry(...(route==='suction'?[.45,.4,.09]:[.09,.86,.09])),new T.MeshBasicMaterial({transparent:true,opacity:.2}));
+  pipe.position.set(...(route==='suction'?[-.32,.16,0]:[.021,1.06,0]));
+  const casing=new T.Mesh(new T.BoxGeometry(.44,.60,.32),new T.MeshBasicMaterial({transparent:true,opacity:.2}));
+  casing.position.set(.04,.29,0);
+  for(const o of [pipe,casing])o.updateMatrixWorld(true);
+  const model={meshByName:{[route]:[pipe],casing:[casing]},pickables:[]},entries=[pipe,casing].map(o=>({o,mats:[o.material]}));
+  const extent=new T.Box3().setFromObject(pipe).union(new T.Box3().setFromObject(casing));
+  for(const span of b.pipeRoutes().links[route+'_demo'].spans)for(const p of span.points)extent.expandByPoint(new T.Vector3(...p));
+  const camera=new T.PerspectiveCamera(30,w/h,.005,40);
+  camera.position.set(0,1,-3);camera.lookAt(0,.6,0);camera.updateMatrixWorld(true);
+  const plan=b.planTour(T,model,entries,camera,b.tourSteps[route==='suction'?2:5],w,h,{p:[0,1,-3],t:[0,.6,0]},choose,place,true);
+  assert(plan.selected);assert.equal(plan.candidates.length,16);assert.equal(plan.quality,'candidate-clear');
+  const selected=plan.candidates.find(c=>c.az===plan.selected.az&&c.el===plan.selected.el&&c.zoom===plan.selected.zoom);
+  assert.equal(selected.routeVisible,1);assert(plan.anchor.kind==='route');
+  assert(selected.focusSpan>=(route==='suction'?.35:w>600?.38:.32),'target must not be dwarfed by excessive padding');
+  camera.position.copy(plan.fit.position);camera.lookAt(plan.fit.target);camera.updateMatrixWorld(true);
+  assert(b.framing(T,camera,extent).allInFrame,'attached casing and complete known link remain in frame');
+ }
+});

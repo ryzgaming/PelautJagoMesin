@@ -34,6 +34,8 @@ assert len(s.CENTERS)==37
 for y,z in s.CENTERS:
     assert np.hypot(y-s.H,z)+s.TR<s.RI
     for side in (-1,1): assert sdf(s.sheet_at(side),(side*(s.L+.013),y,z))>0
+shell_part=next(part for part in s.PARTS if part.name=='shell')
+assert shell_part.bmin[1] < s.H-.246-2*shell_part.h
 assert sdf(s.shell_body,(0,s.H,0))>0
 assert sdf(s.shell_body,(0,s.H+s.R-.006,0))<0
 for x in (-.69,.69): assert sdf(s.shell_body,(x,s.H+s.R+.045,0))>0

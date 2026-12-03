@@ -220,10 +220,25 @@ function checkRegistry(skills, agents) {
     expect(`skills.${id}.path`, entry.path, `.agents/skills/${id}`);
     expect(`skills.${id}.entrypoint`, entry.entrypoint, `.agents/skills/${id}/SKILL.md`);
     expect(`skills.${id}.claude_alias`, entry.claude_alias, `.claude/skills/${id}`);
+    if (!Array.isArray(entry.packet_refs)) fail(path, `skills.${id}.packet_refs bukan daftar`);
+    else for (const [i, ref] of entry.packet_refs.entries()) checkRecord(`skills.${id}.packet_refs[${i}]`, ref);
   });
   for (const key of ['prompt', 'guide', 'cli', 'worker']) checkRecord(`toolkit.${key}`, registry.toolkit?.[key]);
   if (!Array.isArray(registry.toolkit?.docs)) fail(path, 'toolkit.docs bukan daftar');
   else for (const [index, doc] of registry.toolkit.docs.entries()) checkRecord(`toolkit.docs[${index}]`, doc);
+  expect('knowledge_index', registry.knowledge_index, 'agensi/KEAHLIAN.md');
+  if (!Array.isArray(registry.packet_docs)) fail(path, 'packet_docs bukan daftar');
+  else for (const [i, doc] of registry.packet_docs.entries()) checkRecord(`packet_docs[${i}]`, doc);
+  if (!Array.isArray(registry.reference_sources)) fail(path, 'reference_sources bukan daftar');
+  else for (const [i, ref] of registry.reference_sources.entries()) {
+    const validPath = checkRecord(`reference_sources[${i}].path`, ref.path);
+    if (ref.status !== 'REFERENCE_ONLY' || !/^[a-f0-9]{40}$/.test(ref.source_commit) || !/^[a-f0-9]{40}$/.test(ref.source_blob)) fail(path, `reference_sources[${i}] tidak memiliki provenance yang valid`);
+    else if (validPath) {
+      const bytes = readFileSync(absolute(ref.path));
+      const hash = createHash('sha1').update('blob ' + bytes.length + '\0').update(bytes).digest('hex');
+      if (hash !== ref.source_blob) fail(ref.path, 'byte sumber rujukan berbeda dari provenance');
+    }
+  }
 }
 
 function checkDigest(path, sha) {

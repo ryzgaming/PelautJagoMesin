@@ -31,6 +31,7 @@ import {
 import "../artifacts/artifacts.css";
 import "./machine-model-workspace.css";
 import OwnerMachinePreview from "./OwnerMachinePreview";
+import {isReviewProduct,isTempaDraftProduct} from "./review-runtime/assemble";
 
 type Props = {
   id: string;
@@ -88,6 +89,7 @@ export default function MachineModelWorkspace(props: Props) {
     sessions = [],
     template = "studio-dark",
   } = props;
+  const tempaDraft=!!artifact&&artifact.id===id&&isTempaDraftProduct(id);
   const [tab, setTab] = useState<"preview" | "source" | "handoff">("preview"),
     [catalog, setCatalog] = useState<CatalogSources | null>(null),
     [sourceError, setSourceError] = useState(""),
@@ -142,7 +144,7 @@ export default function MachineModelWorkspace(props: Props) {
   const result = sessionResult(sessions[0]?.result_url);
   const versionLabel =
     sourceVersion?.label ||
-    (candidate
+    (tempaDraft ? "R01 · draf geometri Tempa" : candidate
       ? candidate.versionId + " · kandidat sumber"
       : product
         ? "Workspace aktif · versi model belum tercatat"
@@ -280,7 +282,7 @@ export default function MachineModelWorkspace(props: Props) {
         </p>
       )}
       <div hidden={tab !== "preview"}>
-        <div className="artifact-compare-controls">
+        {!tempaDraft&&!isReviewProduct(product?.id || "") && <div className="artifact-compare-controls">
           <button disabled aria-describedby={"compare-note-" + id}>
             <Columns2 size={16} />
             Bandingkan versi
@@ -303,14 +305,14 @@ export default function MachineModelWorkspace(props: Props) {
               </select>
             </label>
           )}
-        </div>
+        </div>}
         <p id={"compare-note-" + id} className="artifact-inline-note">
-          Perbandingan memerlukan dua versi model dengan preview yang terikat ke
-          sumbernya. Snapshot repositori saja belum menjadi dua versi model.
+          {tempaDraft ? "Preview draf melalui runtime bersama; checksum paket diperiksa saat dimuat." : isReviewProduct(product?.id || "") ? "Satu preview privat R12 melalui runtime bersama. Revisi lama tidak dijalankan." : "Perbandingan memerlukan dua versi model dengan preview yang terikat ke sumbernya. Snapshot repositori saja belum menjadi dua versi model."}
         </p>
-        {product?.sourceReady ? (
+        {product?.sourceReady || tempaDraft ? (
           <OwnerMachinePreview
-            productId={product.id}
+            key={product?.id || id}
+            productId={product?.id || id}
             title={title}
             template={chosenTemplate}
             onTemplateChange={setChosenTemplate}
@@ -341,7 +343,7 @@ export default function MachineModelWorkspace(props: Props) {
         )}
         <p className="artifact-inline-note">
           {product
-            ? "Preview memakai workspace aktif dan pilihan template di panel ini. Pilihan template preview tidak mengubah draf publikasi atau geometri mesin."
+            ? isReviewProduct(product.id) ? "R12 review privat: panel MCC, eksplor rakitan bernama, X-ray geser, tekanan relatif dan tur sistem. QA independen/OEM belum terverifikasi. Tidak mengubah katalog." : "Preview memakai workspace aktif dan pilihan template di panel ini. Pilihan template preview tidak mengubah draf publikasi atau geometri mesin."
             : "Status review dan publikasi tidak berubah saat membuka panel ini."}
         </p>
       </div>

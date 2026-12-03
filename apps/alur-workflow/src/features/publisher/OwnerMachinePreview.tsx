@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Box, Maximize2, Minimize2, Play, RefreshCw } from "lucide-react";
 import { alurBase } from "../../paths";
+import { isReviewProduct, isTempaDraftProduct } from "./review-runtime/assemble";
 import {
   preparePremiumWorkspace,
   prepareShinkoWorkspace,
@@ -32,6 +33,7 @@ export default function OwnerMachinePreview({
     [error, setError] = useState(""),
     [expanded, setExpanded] = useState(false),
     [nativeFullscreen, setNativeFullscreen] = useState(false);
+  const [variant,setVariant]=useState<"tempa"|"simulation">("tempa");
   const frame = useRef<HTMLIFrameElement>(null),
     container = useRef<HTMLDivElement>(null),
     controller = useRef<AbortController | null>(null),
@@ -39,14 +41,18 @@ export default function OwnerMachinePreview({
   templateRef.current = template;
   useEffect(() => () => controller.current?.abort(), []);
   useEffect(() => {
+    if(isReviewProduct(productId)||isTempaDraftProduct(productId))return;
     frame.current?.contentWindow?.postMessage(
       { channel, version: 1, type: "preference", templateId: template },
       "*",
     );
-  }, [template]);
+  }, [template,productId]);
   useEffect(() => {
     const message = (event: MessageEvent) => {
       const data = event.data;
+      if(event.source===frame.current?.contentWindow&&event.origin==="null"&&data?.type==="orangmesin:close-review") {
+        closePreview(); return;
+      }
       if (
         event.source !== frame.current?.contentWindow ||
         event.origin !== "null" ||
@@ -94,6 +100,12 @@ export default function OwnerMachinePreview({
     setError("");
     setHtml("");
     try {
+      if(isReviewProduct(productId)||isTempaDraftProduct(productId)) {
+        const {loadReview}=await import("./review-runtime/load");
+        const prepared=await loadReview(alurBase,productId,current.signal,productId==='shinko-gj-sim'?variant:'simulation');
+        if(!current.signal.aborted)setHtml(prepared);
+        return;
+      }
       if (!legacyProducts.has(productId))
         throw Error(
           "Preview model ini menunggu paket versi yang terdaftar di Artefak.",
@@ -158,6 +170,11 @@ export default function OwnerMachinePreview({
       if (!current.signal.aborted) setLoading(false);
     }
   }
+  function closePreview(){
+    controller.current?.abort();
+    if(document.fullscreenElement===container.current)void document.exitFullscreen?.().catch(()=>{});
+    setExpanded(false);setNativeFullscreen(false);setHtml("");setLoading(false);setError("");
+  }
   async function fullscreen() {
     if (nativeFullscreen) {
       await document.exitFullscreen?.();
@@ -184,7 +201,8 @@ export default function OwnerMachinePreview({
       }
     >
       <div>
-        <strong>{title} · workspace aktif</strong>
+        <strong>{title} · {productId==="shinko-gj-sim"&&variant==="tempa"?"Draf model Tempa":isTempaDraftProduct(productId) ? "Draf Tempa R01 · geometri" : isReviewProduct(productId) ? "R12 review privat" : "workspace aktif"}</strong>
+        {productId==="shinko-gj-sim"&&<select aria-label="Model Shinko" value={variant} onChange={e=>{closePreview();setVariant(e.target.value==="simulation"?"simulation":"tempa");}}><option value="tempa">Model Tempa (draf)</option><option value="simulation">Simulasi lama (R12)</option></select>}
         {html && (
           <button
             onClick={() => void fullscreen()}
@@ -202,6 +220,7 @@ export default function OwnerMachinePreview({
             {expanded || nativeFullscreen ? "Tutup layar penuh" : "Layar penuh"}
           </button>
         )}
+        {html && <button onClick={closePreview}>Tutup preview</button>}
       </div>
       {html ? (
         <iframe
@@ -224,7 +243,7 @@ export default function OwnerMachinePreview({
           </h3>
           <p>
             {error ||
-              "Model dimuat saat Anda membukanya. Akses pemilik diperiksa melalui sesi admin Alur."}
+              (productId==="shinko-gj-sim"&&variant==="tempa"?"Model cor Tempa, urai dan potongan. Varian mechanical seal; tur/aliran lama belum dipetakan ke geometri ini.":isTempaDraftProduct(productId)?"Tekan START untuk membuka potongan dan melihat ilustrasi aliran oli serta air tawar. Gunakan Urai atau X-ray untuk memeriksa rakitan.":"Model dimuat saat Anda membukanya. Akses pemilik diperiksa melalui sesi admin Alur.")}
           </p>
           {error && (
             <span className="owner-preview-error" role="alert">

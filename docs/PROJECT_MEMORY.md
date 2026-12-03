@@ -3,6 +3,7 @@
 ## Keputusan aktif
 
 - **ENGINE-STUDIO-001 · 30 November 2026:** pemilik menyetujui nama OrangMesin Engine Studio untuk paket perangkat produksi Yanmar yang dapat diperbarui dan dipakai lintas mesin. Upgrade dilakukan satu per satu, mulai MAN L23/30H Mk3; lalu Tanabe H-74, Alfa Laval MAB 206S-24, Shinko GJ 80-25. Yanmar dipertahankan sebagai acuan mutu. Pemilik menyetujui penggantian/penghapusan versi lama dari website hanya setelah menerima pembaruan yang sama; riwayat Git tetap disimpan. Review kandidat wajib langsung di Alur Mesin.
+- **TEMPA-001 · 2 Desember 2026 · permintaan pemilik:** cara membuat model mesin yang realistis (contoh pompa Shinko GJ 80-25 yang dibuat Claude sebagai artefak, bukan di website) disimpan sebagai skill bersama **Tempa** di `.agents/skills/tempa/` agar semua AI dengan akses repo memakai metode, alat dan peran yang sama: bentuk cor SDF, bake AO/zona material, lab QA enam sudut, GLB untuk runtime r128, panel lokal berjendela (`Tempa.bat`/`tempa.py`). Tempa melayani mesin baru (`tempa.py baru`, templat atau turunan) dan revisi: definisi Tempa dengan riwayat versi, bake sebagian dan banding sebelum/sesudah, serta GLB yang sudah ada (`tempa.py impor`, bentuk tidak diubah; diuji pada Yanmar R06 eksterior). Revisi produksi memakai paket revisi baru; paket lama tetap arsip beku. Profil baru `spesialis_material_realisme` memegang permukaan/material; bentuk tetap milik `pemodel_eksterior`, QA milik `qa_visual_viewer`. Contoh Shinko dikerjakan satu agen tanpa subagen dan belum diperiksa QA independen; website dan runtime produksi tidak diubah.
 
 - **ALUR-MODEL-INLINE-001 · 29 November 2026 · aturan mutlak pemilik:** model harus terlihat dan dapat digunakan langsung di panel Mesin Alur. Kartu Hatlapa “Workspace tersedia / Buka workspace” ditolak karena hanya mengarah ke situs lain. Sumber model harus diimpor dan dimuat dalam viewer Alur; tautan asal hanya provenance. Jangan mengklaim selesai ketika baru menambahkan tautan. Status review/katalog dan akses tetap terpisah.
 
@@ -106,3 +107,102 @@ Template Gelap/Terang/Teknis terpisah dari model/runtime. Pergantian mempertahan
 Pemilik menjawab belum memiliki server/komputer worker dan meminta integrasi beserta panduan dahulu. Jangan mengaktifkan layanan berbayar atau mengklaim daemon tersedia. Untuk tugas berikutnya baca status terbaru di docs/perombakan/README.md dan panduan worker, bukan catatan audit awal. Branch lama diarsipkan dengan tag archive/pre-refactor-20261129; produksi cloudflare-store dan main sebagai mirror terverifikasi. Hak integrasi GitHub menolak perubahan default branch; jangan membuat branch permanen tambahan untuk setiap AI atau mesin.
 
 Penyelesaian integrasi ALUR-UI-004: PR #43 merged pada 79a2581; #41 juga tercatat merged. Setelah CI lulus, main berhasil diselaraskan otomatis dengan produksi. Sebanyak 46 branch pekerjaan selesai dibersihkan; tiga branch aktif mempunyai peran yang dicatat dalam docs/perombakan/README.md. Migrasi tambahan 20261129105548 memastikan formulir produksi/revisi katalog juga memakai snapshot graf. QA pengiriman tiga jalur lulus di desktop/HP; host worker tetap belum tersedia sesuai keputusan pemilik.
+
+
+## AG-KEAHLIAN-001 · 2 Desember 2026 · pusat keahlian lintas AI
+
+Pemilik meminta membaca Tempa dan menyusun semua keahlian di repo. Baseline `94c645e8bcdfc2183edac8a8a922d5dbca88ebac`; Tempa dan spesialis material sudah ada. [Pusat keahlian](../agensi/KEAHLIAN.md) memetakan perangkat kanonis, skill presisi diaktifkan melalui adapter sumber modular beku, penjaga konteks diadaptasi dari aturan repo karena ekspor aslinya tidak ditemukan, dan metode Blender dari PR #57 diadopsi tanpa menjalankan kode upstream. Checklist Ultra 175 dan dokumen pengetahuan Gemini dipertahankan dari commit sumber; PR #53/#56/#57/#58/#59 tetap dicatat sebagai kandidat, bukan merge runtime/profil massal. Registri menjadi sumber paket panduan worker lintas penyedia. Perubahan tidak memigrasikan mesin, mengubah aset/katalog, atau mengesahkan QA. Status CI dan kelulusan visual dilaporkan terpisah.
+
+
+## SHINKO-TEMPA-001 · 2 Desember 2026 · persiapan revisi pompa
+
+Pemilik meminta memakai pusat keahlian terbaru untuk revisi pompa sentrifugal; dipilih Shinko GJ 80-25. [Brief revisi](SHINKO-TEMPA-REVISION.md) dan bridge privat menggunakan source manifest aktif, Tempa B2 kanonis, guard hash, serta verifikasi bahwa GLB tidak berubah selain AUX/preset. Sumber R04 privat dan tambahan runtime R05/R06 dipertahankan. Belum ada hasil bake aktual, subagen atau QA visual independen; jangan klaim viewer berubah. Tidak ada perubahan katalog, database atau aset model.
+
+
+### SHINKO-TEMPA-001 — kandidat permukaan di viewer yang sama
+
+Pemilik meminta hasil yang dapat diperiksa. Aktifkan draf WebGL Shinko owner preview dari material Tempa kanonis dengan AUX netral (belum bake AO), perbandingan material asli dan fallback; warna, mesh, animasi, data tur dan hak akses tetap. Bukan pengganti GLB asli; bake offline serta QA independen masih terbuka. Lihat [brief/status](SHINKO-TEMPA-REVISION.md).
+
+
+### SHINKO-TEMPA-001 — alternatif AO kontak tanpa transfer
+
+CI dan Pages commit 127e6bb lulus; kendala transfer aset privat/worker independen tetap. Modul `contact-ao.js` dipakai pada Shinko owner preview dengan sampling mesh terpasang dan batas kerja CPU. Material asli tetap tersedia; tidak ada bake GLB penuh atau klaim QA. Rincian [brief](SHINKO-TEMPA-REVISION.md).
+
+
+### SHINKO-TEMPA-001 — acuan render Claude
+
+Pemilik menunjukkan lembar QA Tempa contoh Shinko sebagai acuan tampilan, bukan permintaan fitur baru. Gunakan rig asli Tempa bersama (refleksi lampu kamar mesin, ACES, lighting, diamond plate dan shadow) dalam owner preview pada model yang sama. Pertahankan bentuk/komponen R04, gerak, aliran dan tur; jangan mengimpor varian contoh tanpa audit. Material/lighting dapat dibandingkan dengan asli. Lihat [revisi visual](SHINKO-TEMPA-REVISION.md); QA visual aktual masih diperlukan.
+
+
+### SHINKO-TEMPA-002 — rekonstruksi geometri, bukan shader
+
+Pemilik menyetujui konsep bentuk fisik realistis dan meminta model di web. Kandidat actual Tempa SDF dibangun dari definisi contoh yang menghasilkan visual Claude melalui build kanonis, dengan full/lite dan AO bake, detail procedural asli, mode urai/potongan dan enam sudut dalam viewer Alur yang sama. Simulasi R12 tetap terpisah karena mechanical seal pada kandidat berbeda dari gland packing R04. Tur/rute belum dipetakan ulang. Status QA dan OEM UNVERIFIED; lihat [revisi Shinko](SHINKO-TEMPA-REVISION.md).
+
+
+### SHINKO-TEMPA-003 — PR bagian B1
+
+Permintaan pemilik: baca AGENTS dan Tempa B; buat pompa sentrifugal lebih realistis, serahkan melalui PR. Revisi sumber aktif Tempa memisah cover/gasket terminal, memperbaiki batas grid coaming/bed, ujung pipa discharge dan zona muka mesin. Memperbaiki TS2339 yang memblokir build kandidat sebelumnya. R04/simulator lama dan akses katalog tetap. Status bake, render, QA independen dan PR harus dibuktikan terpisah; [detail](SHINKO-TEMPA-REVISION.md).
+
+### TEMPA-AKTIF-003 — lanjutkan selain MAN/Yanmar
+
+Pemilik meminta melanjutkan revisi realisme dan merge setelah berhasil, mengecualikan MAN L23/30H dan Yanmar 6AYM. Shinko PR #68: pin runner Ubuntu 24.04 + Python 3.12, bake lulus; perbaiki capture urai dengan pose QA langsung. Tambahkan revisi fisik terbatas terminal motor/fillet untuk Tanabe H-74 dan Alfa Laval MAB 206S-24 di runtime bersama, geometri teruji fixture Three r128; material Tempa juga tersedia pada kedua preview. Ini bukan rekonstruksi penuh atau QA independen. HATLAPA dan mesin arsip belum dikerjakan; katalog, akses dan dua mesin yang dikecualikan tidak diubah. Lihat docs/workspace/TEMPA-REVISI-TANABE-MAB.md.
+
+
+### TEMPA-ROADMAP-004 — kelanjutan delapan mesin
+
+Pemilik meminta menyelesaikan roadmap (Shinko, Tanabe H-74, Alfa Laval MAB 206S-24, HATLAPA V150, DESMI NSLH, Taiko HD-300B, Mitsubishi SJ-H, Alfa Laval JWP-26-C80). MAN dan Yanmar dikecualikan. Baseline PR #71 merge b734dea: Pages dan verify lulus; artefak aktual 15624467241. PR #73 head awal 4657a56 menambah framing dan animasi instalasi parsial; verify gagal karena komentar flow-ribbons memuat penutup script. Perbaiki komentar + regresi assembler tanpa melemahkan CSP. Jangan lanjutkan klaim siap produksi bila rute/varian/QA belum terbukti. Seluruh mesin tetap menunggu subagen nyata dan QA independen sesuai AGENTS.md; arsip historis tidak diaktifkan ke katalog secara otomatis. Worker terpisah masih gagal di baseline. Prioritas selanjutnya: selesaikan tes PR #73, ikat rute/gerak/tur ke geometri Tempa dan bukti teknis per varian, baru pindah mesin.
+
+
+### COOLER-HEATER-001 — dua tipe baru, 3 Desember 2026
+
+Pemilik meminta Plate Heat Exchanger dan Shell-and-Tube Cooler / Heater sekaligus dalam kategori Cooler / Heater. Referensi foto pemilik untuk bentuk, prinsip dari Alfa Laval dan ASHRAE; tidak mengidentifikasi OEM. Draf Tempa A pada produksi/cooler-heater-plate-r01 dan produksi/cooler-heater-shell-tube-r01 memuat sumber SDF, dimensi estimasi, definisi detail dan status QA. Dua entri registri ditandai incomplete, kategori ditampilkan/dapat dicari di Alur; belum ada mesh hasil bake atau preview siap. Tambahkan checker numerik sumber kedua model pada build, tanpa menyatakan kelulusan sebelum CI. Tahap berikut: bake kedua kandidat di worker gratis yang sah, periksa hasil enam sudut, selesaikan gasket/komponen terminal dan rute dua media, integrasi runtime bersama dan QA independen. MAN/Yanmar, katalog dan akses tetap. Jangan menganggap subagen sudah bekerja.
+
+
+### COOLER-HEATER-002 — seal dan framing, 3 Desember 2026
+
+Baseline 58e23f6: verify, kedua matrix cooler-heater dan Pages lulus, artefak render aktual [plate 15691624324](https://github.com/ryzgaming/PelautJagoMesin/actions/runs/47051041947/artifacts/15691624324) dan [shell 15692243298](https://github.com/ryzgaming/PelautJagoMesin/actions/runs/47051041947/artifacts/15692243298). Worker terpisah workflow-bysup gagal; tidak diubah. Checkpoint source: port gasket berselang-seling A/B serta dua set ring terminal plate, seal water box shell, urutan urai/framing dan cut frame. Checker mempertahankan tes lama dan menambah sampel ring/bore, gap serta kecocokan inventaris. Revisi perlu bake/render ulang; hasil baseline bukan kelulusan revisi. Semua ukuran estimasi; tidak ada klaim OEM, kekedapan atau QA independen. PR #77 tetap draf incomplete, tanpa perubahan runtime/katalog/akses atau mesin lain. Base cloudflare-store saat inspeksi 09adb203; jangan menimpa perubahan paralel.
+
+
+### COOLER-HEATER-003 — framing opt-in
+Pertahankan perubahan seal dan cutaway paralel pada commit 93b6fea. Ganti framing lab khusus kedua definisi exchanger dengan fit berdasarkan bounds mesh/instance terlihat dan pose akhir urai. Sudut tetap mengikuti definisi foto, tetapi jarak kamera menyesuaikan aspek; abaikan instance yang disembunyikan dengan skala nol. Tambah regresi Three.js untuk desktop/HP/landscape dan metadata opt-in. Eksekusi langsung dua tes fixture menggunakan Three r128 repo lulus (9 kombinasi sudut/aspek, termasuk instance dan pose urai); bukan render bake revisi. Render ulang pada job matrix diperlukan untuk memeriksa perbaikan. Tidak mengubah runtime Alur, model lain, hak akses atau katalog; QA independen tetap UNVERIFIED.
+
+
+### COOLER-HEATER-004 — paket sumber preview Shell-and-Tube
+
+Head awal 22f71af (base cloudflare-store 09adb203): verify, Pages dan kedua matrix lulus. [Shell render 15694890609](https://github.com/ryzgaming/PelautJagoMesin/actions/runs/47054103002/artifacts/15694890609): log CI mencatat 2.839.834 byte full, 1.676.529 byte lite, 8 gambar desktop + 8 HP dan nol galat konsol. Gambar belum dibuka secara visual pada sesi ini; bukan QA independen. Worker workflow-bysup tetap gagal. Prioritaskan Shell-and-Tube: perluas publisher build Tempa yang sama agar membake satu kali pada venv yang sama, memeriksa ID/ukuran/hash laporan, nama mesh unik, indeks segitiga, seluruh bagian dan cut SDF, rasio full/lite serta SHA sumber desain/detail. Output hanya di namespace admin /alur/tempa/cooler-heater-shell-tube-r01; tidak menyalin lab/GLB atau mengubah akses, katalog atau Plate. Refactor mempertahankan manifest Shinko dan marker tes lama. Syntax diperiksa; build baru, otorisasi aset, UI/runtime, dua fluida, tur, X-ray dan QA visual belum terbukti. Status tetap incomplete/UNVERIFIED, tidak merge. Langkah berikut: cek hasil build baru, integrasikan pemuatan paket dan satu template viewer/OwnerMachinePreview, uji fail-closed dan WebGL desktop/HP.
+
+
+### COOLER-HEATER-005 — Shell-and-Tube prioritas preview bersama
+
+Pemilik memprioritaskan Shell-and-Tube. Baseline 22f71af: verify, kedua matrix bake/evidence dan Pages lulus (run 47054103002); Worker workflow-bysup tetap gagal. Integrasi draf memakai satu OwnerMachinePreview, viewer.html dan TempaReconstruction, bukan lab/website baru. Publisher paralel dipertahankan dan dilengkapi checksum renderer; build menghasilkan full/lite di /alur/tempa/cooler-heater-shell-tube-r01/ dengan hash pack, definisi, sumber dan pustaka Three r128/OrbitControls; tidak meminta R04/Supabase model-review. Pemuatan same-origin admin dan iframe opaque CSP. Mode rakitan, urai 0–100%, potongan, X-ray shell/head, pemilihan komponen termasuk hardware dan fit bounds instance ditambahkan. Model statis tidak menampilkan MCC atau memutar poros; flow/tur belum dipetakan dan tidak ditampilkan palsu. Registry tetap incomplete/UNVERIFIED, tanpa versi siap katalog. Plate tidak diubah. Uji langsung sintaks JS, builder fixture Three r128 (urai dan tag hardware) dan tiga aspek framing lulus. Pengujian komposisi, bake/build dan iframe aktual ditambah; hasil CI revisi baru belum diketahui. QA independen, jalur fluida, label tur dan akurasi OEM belum terverifikasi. Tidak menambah layanan atau mengubah akses.
+
+
+### COOLER-HEATER-005 — hotfix bukti iframe
+
+Head 58b68fa: Pages, source checker, bake dan kedua matrix render lulus. Job verify gagal hanya pada pembukaan iframe Shell-and-Tube dalam tes browser; tiga skenario Shinko lulus. Harness Node menggunakan process.stdout.write lalu process.exit(0), yang dapat memotong stdout ketika pipe masih berisi data. Reproduksi lokal Node 22: keluaran 4.000.000 byte terpotong menjadi 65.536 byte, sedangkan writeFileSync ke FD 1 menghasilkan 4.000.000 byte utuh. Ganti keluaran komposisi Shell-and-Tube dengan penulisan sinkron, validasi akhir HTML, hentikan polling pada browser error dan simpan status/error saat gagal. Tidak mengurangi tes atau CSP, tidak mengklaim viewer aktual lulus sebelum rerun. Flow/tur/OEM/QA independen tetap terbuka. Worker workflow-bysup gagal terpisah seperti baseline.
+
+
+### COOLER-HEATER-006 — dua sirkuit edukatif, Shell-and-Tube
+
+Tambahkan model/assets/routes.json untuk dua lintasan representatif pada definisi saat ini. Pilihan pendidikan LO cooler: LO shell side (oranye kanonis) dan FW tube side (biru kanonis), arah berlawanan. Bukan identifikasi media atau kondisi servis foto. Shell-side memakai ruang annular R=.173 m, tiga jendela baffle bergantian dan nozzle, radius pita .006 m; tube-side melalui lumen tube pusat (RI=.0125 m), water box dan tube sheet, pita .008 m. Tube pusat memiliki mesh half-annulus terpisah pada potongan agar lumen terlihat; mode utuh tidak diubah. Start membuka potongan dan mengalirkan keduanya dalam satu clock; Jeda/Lanjut/Stop dan legend dua media memakai kontrol/efek yang ada. Tidak ada putaran motor, CFD, suhu/debit/tekanan nyata, atau shader baru. Uji langsung 2106 sampel centerline terhadap envelope tube/baffle/nozzle dan lifecycle pustaka Three r128 lulus; margin geometri masih estimasi. Checker Python memeriksa sampel pusat dan ring dari data runtime terhadap SDF sumber aktual; belum dinyatakan lulus sebelum CI. Tes browser ditambah untuk kedua fase dan screenshot. Belum klaim bukti visual aliran, tur, kekedapan, OEM atau QA independen. Status draf incomplete/UNVERIFIED; Plate, MAN, Yanmar, akses dan katalog tidak berubah.
+
+
+### COOLER-HEATER-007 — bukti render dan koreksi preflight browser
+
+Head 828bd5b, base 09adb203. Pages [preview 84849a20](https://84849a20.pelautjagomesin.pages.dev), dua matrix evidence dan source checker lulus. Sampel SDF aktual pada kedua jalur: shell 69.498 titik (jarak minimum ke solid 4,816 mm), tube 41.052 titik (2 mm), termasuk ring uji; ini sampel geometri estimasi, bukan CFD/kekedapan. [Run 47059665241](https://github.com/ryzgaming/PelautJagoMesin/actions/runs/47059665241). Verify gagal sebelum browser pada skenario Shinko pertama, line 70: preflight keliru mencari literal window.__omTempaReconstructionProbe sedangkan adapter IIFE menetapkan root.__omTempaReconstructionProbe (root adalah window). Koreksi marker assignment nyata, pastikan tepat satu adapter/payload dan suffix lengkap; output sinkron untuk kedua composer. Uji langsung fixture template+adapter aktual: lengkap diterima, versi terpotong/adapter hilang/ganda/payload hilang ditolak. Pertahankan pengujian global runtime, CSP, seluruh skenario dan kriteria yang lama; belum ada bukti rerun.
+
+Bukti [shell 15695768271](https://github.com/ryzgaming/PelautJagoMesin/actions/runs/47059665241/artifacts/15695768271) diunduh, 16 PNG diperiksa SHA-256 terhadap qa.json (semua cocok), lembar 8 sudut/mode desktop dan HP dibuka langsung oleh pembuat. Desktop: shell, head, flange, nozzle, saddle, tube bundle, baffle dan gasket terlihat; framing rakitan/urai tidak terpotong. Temuan visual terbuka: lite HP menunjukkan distorsi/facet mencolok pada ujung head dan nozzle atas dibanding desktop; sisi bayangan gelap, detail internal kurang kontras, model panjang kecil dalam viewport portrait, sehingga perlu fokus/pembesaran tur dan perbaikan kualitas mesh lite. Ini bukan QA independen; foto pemilik belum dibandingkan sudut-sepadan. Lab render tidak menunjukkan aliran, tur atau bukti preview admin aktual. Desktop 126.148 tris, HP 78.844 tris, masing-masing 38 draw calls dan konsol kosong. Artefak Plate 15696972080 tersedia (belum dibuka, bukan prioritas). Status incomplete/UNVERIFIED, tidak merge; Worker workflow-bysup gagal terpisah. Tidak mengubah model, akses, katalog, PR lain atau menambah layanan.
+
+
+### COOLER-HEATER-008 — perbaikan transport HTML tes browser
+
+Run 47068744203 pada 3a250e4: Pages dan kedua matrix evidence sukses, tetapi verify gagal sebelum browser karena Node writeFileSync(1, HTML) pada pipe stdout nonblocking menghasilkan EAGAIN. Gunakan TemporaryDirectory privat Python dan file HTML reguler dengan argumen output eksplisit pada kedua composer, baca UTF-8 setelah proses sukses dan pertahankan seluruh pemeriksaan preflight/runtime/CSP. Direktori dibersihkan otomatis; tidak memublikasikan HTML atau mengubah kode viewer, katalog maupun akses. CI ulang belum lulus. Shell-side/tube-side source checker tetap lulus 69.498/41.052 sampel, bukan QA independen.
+
+
+### COOLER-HEATER-009 — tur edukasi Shell-and-Tube
+
+Pemilik meminta pengerjaan langsung dan pause jadwal Cooler Heater. Head eb22437: Pages serta kedua bake/evidence lulus; verify browser masih berjalan saat checkpoint. Tambah tujuh langkah pada model/assets/tour.json (shell, inlet FW, tube pusat, inlet LO, baffle, outlet FW, tube sheet/gasket). Gunakan OrangMesinTourEngine, satu template/transport, dan fungsi pemeringkatan/penempatan label yang sama; adaptasi helper generik dari kandidat Shinko PR #74 ke branch ini tanpa menimpa PR #74. Dua lingkup rute lokal memperlihatkan detail pada HP; 16 kandidat dinilai melalui raycast mesh aktual, label disembunyikan bila anchor tidak terbukti terlihat, potongan tetap edukatif. Clock flow memakai save/restore/seek kanonis dari kandidat #74; tidak menambah shader atau salinan model. Default fokus mempertahankan konteks; isolasi hanya dipilih pengguna. Panel detail tertutup, kontrol play/seek/exit dan label tetap tersedia. Tes browser menangkap semua langkah desktop/HP dan memeriksa pemulihan fase, tidak mensyaratkan label terlihat palsu bila terhalang. Pemeriksaan sintaks JS lulus di alat, CI dan bukti visual tur baru belum lulus. Perlu rekonsiliasi helper bersama saat PR #74 diintegrasikan. QA independen/OEM masih UNVERIFIED; tidak mengubah katalog, akses, MAN/Yanmar atau Plate. Jangan nyatakan siap produksi sebelum pemeriksaan aktual.
+
+### COOLER-HEATER-010 — kembali ke viewer Alur
+
+Run 47090555278 gagal pada dua tes yang ikut memotong isi boot() setelah helper kamera dipindah. Batasi ekstraksi pada fungsi lengkap. Semua 21 tes model-review-stream lulus lokal. Hapus tiga sumber preview mandiri dari cabang aktif (tersimpan di 3cdf13d). Gunakan OwnerMachinePreview dan tur tujuh langkah. Verifikasi browser, sesi admin produksi dan QA independen masih terbuka.

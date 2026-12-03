@@ -1,0 +1,78 @@
+{
+  "id": "cooler_heater_plate",
+  "title": "Plate Heat Exchanger",
+  "category": "Cooler / Heater",
+  "status": "DESIGN_DRAFT",
+  "variant": "Generic gasketed plate-and-frame; single-pass teaching arrangement",
+  "units": "m",
+  "dimensions": {
+    "frameWidth": 0.64,
+    "frameHeight": 1.04,
+    "plateWidth": 0.54,
+    "plateHeight": 0.82,
+    "plateCount": 12,
+    "pitch": 0.018,
+    "plateThickness": 0.005,
+    "portRadius": 0.062
+  },
+  "ports": [
+    {
+      "id": "A_IN",
+      "y": 0.92,
+      "z": -0.17
+    },
+    {
+      "id": "A_OUT",
+      "y": 0.3,
+      "z": -0.17
+    },
+    {
+      "id": "B_IN",
+      "y": 0.3,
+      "z": 0.17
+    },
+    {
+      "id": "B_OUT",
+      "y": 0.92,
+      "z": 0.17
+    }
+  ],
+  "sources": [
+    {
+      "kind": "owner-photo",
+      "locator": "Gambar pertama pada permintaan kategori Cooler / Heater",
+      "scope": "frame biru, empat nozzle, plate pack, tie bolt; identitas OEM tidak diketahui"
+    },
+    {
+      "kind": "general-principle",
+      "url": "https://www.alfalaval.com/microsites/gasketed-plate-heat-exchangers/tools/how-gphes-work/",
+      "scope": "plate/frame/gasket dan aliran bergantian counter-current; bukan ukuran foto"
+    }
+  ],
+  "limits": [
+    "Semua dimensi, jumlah plate dan material adalah estimasi visual pendidikan.",
+    "Pola gasket port A/B berselang-seling dan ring ujung merupakan rancangan edukatif; validasi kebocoran dan lintasan fluida belum dilakukan.",
+    "Belum ada rating tekanan, temperatur, kapasitas, part number OEM, jalur fluida terverifikasi atau QA independen.",
+    "Compression dimension, toleransi dan detail penguncian tetap tidak diketahui; jangan gunakan sebagai desain bejana bertekanan."
+  ],
+  "sealLayout": {
+    "status": "ILLUSTRATIVE_UNVERIFIED",
+    "alternatingChannels": [
+      "A",
+      "B"
+    ],
+    "isolatedPortPairs": [
+      [
+        "B_IN",
+        "B_OUT"
+      ],
+      [
+        "A_IN",
+        "A_OUT"
+      ]
+    ],
+    "endSeals": "four rings at each end; rear manifold blind",
+    "ringOuterRadius": 0.075,
+    "ringInnerRadius": 0.066
+  }
+}

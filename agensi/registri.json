@@ -25,6 +25,11 @@
       "responsibility": "Agen foto yang menentukan sudut kamera pembanding dan penanda bentuk yang bisa dinilai dari sumber nyata."
     },
     {
+      "id": "spesialis_bahasa_maritim",
+      "path": ".codex/agents/spesialis_bahasa_maritim.toml",
+      "responsibility": "Spesialis istilah kamar mesin kapal niaga dan narasi edukasi masinis/taruna."
+    },
+    {
       "id": "spesialis_blok_poros_piston",
       "path": ".codex/agents/spesialis_blok_poros_piston.toml",
       "responsibility": "Spesialis Blok, poros engkol, liner dan piston untuk bukti bentuk, identitas subkomponen dan kelengkapan internal."
@@ -55,6 +60,11 @@
       "responsibility": "Menelusuri rantai penggerak dan memeriksa interferensi pada posisi terpasang selama seluruh siklus operasi."
     },
     {
+      "id": "spesialis_material_realisme",
+      "path": ".codex/agents/spesialis_material_realisme.toml",
+      "responsibility": "Spesialis realisme permukaan model mesin: preset cat, besi cor, logam mesin dan karet, bayangan celah (AO), zona material, potongan dan cahaya uji memakai skill Tempa; bukan pembentuk geometri dan bukan QA."
+    },
+    {
       "id": "spesialis_pelumasan_pompa",
       "path": ".codex/agents/spesialis_pelumasan_pompa.toml",
       "responsibility": "Spesialis Pelumasan, pompa oli dan filter untuk bukti bentuk, identitas subkomponen dan kelengkapan internal."
@@ -70,6 +80,11 @@
       "responsibility": "Spesialis Pompa dan katup air tawar serta air laut untuk bukti bentuk, identitas subkomponen dan kelengkapan internal."
     },
     {
+      "id": "spesialis_sinematografi_tur",
+      "path": ".codex/agents/spesialis_sinematografi_tur.toml",
+      "responsibility": "Menentukan dan menguji sudut kamera edukatif otomatis per langkah, framing gerak dan transisi."
+    },
+    {
       "id": "spesialis_starter_pengisian",
       "path": ".codex/agents/spesialis_starter_pengisian.toml",
       "responsibility": "Spesialis Starter, pengisian dan aksesori elektrik untuk bukti bentuk, identitas subkomponen dan kelengkapan internal."
@@ -83,6 +98,11 @@
       "id": "spesialis_turbo_udara_gas",
       "path": ".codex/agents/spesialis_turbo_udara_gas.toml",
       "responsibility": "Spesialis Turbo, udara masuk dan gas buang untuk bukti bentuk, identitas subkomponen dan kelengkapan internal."
+    },
+    {
+      "id": "spesialis_visibilitas_anotasi",
+      "path": ".codex/agents/spesialis_visibilitas_anotasi.toml",
+      "responsibility": "Menentukan keterlihatan mekanisme, rute, target panah, X-ray dan ruang label tanpa mengubah makna teknis."
     }
   ],
   "skills": [
@@ -91,21 +111,82 @@
       "path": ".agents/skills/animasi-aliran-mesin",
       "entrypoint": ".agents/skills/animasi-aliran-mesin/SKILL.md",
       "claude_alias": ".claude/skills/animasi-aliran-mesin",
-      "responsibility": "Pustaka dan QA animasi fluida serta pembakaran; rute dan timing mengikuti data mesin."
+      "responsibility": "Pustaka dan QA animasi fluida serta pembakaran; rute dan timing mengikuti data mesin.",
+      "packet_refs": [
+        ".agents/skills/animasi-aliran-mesin/references/palet-media.md",
+        ".agents/skills/animasi-aliran-mesin/references/gaya-efek.json"
+      ]
     },
     {
       "id": "blender-animasi-mesin",
       "path": ".agents/skills/blender-animasi-mesin",
       "entrypoint": ".agents/skills/blender-animasi-mesin/SKILL.md",
       "claude_alias": ".claude/skills/blender-animasi-mesin",
-      "responsibility": "Rig mekanisme Blender serta render strip untuk memeriksa gerak."
+      "responsibility": "Rig mekanisme Blender serta render strip untuk memeriksa gerak.",
+      "packet_refs": []
     },
     {
       "id": "lookdev-efek-mesin",
       "path": ".agents/skills/lookdev-efek-mesin",
       "entrypoint": ".agents/skills/lookdev-efek-mesin/SKILL.md",
       "claude_alias": ".claude/skills/lookdev-efek-mesin",
-      "responsibility": "Poles shader dan gaya efek bersama dengan bukti sebelum/sesudah."
+      "responsibility": "Poles shader dan gaya efek bersama dengan bukti sebelum/sesudah.",
+      "packet_refs": [
+        ".agents/skills/lookdev-efek-mesin/references/rubrik-visual-cgi.md"
+      ]
+    },
+    {
+      "id": "orang-mesin-3d-presisi",
+      "path": ".agents/skills/orang-mesin-3d-presisi",
+      "entrypoint": ".agents/skills/orang-mesin-3d-presisi/SKILL.md",
+      "claude_alias": ".claude/skills/orang-mesin-3d-presisi",
+      "responsibility": "Adapter aktif sumber presisi modular: OEM/BOM, bentuk, material, UX, optimasi, audit dan memori.",
+      "packet_refs": [
+        "produksi/yanmar-6aym-wet-r06/agensi/skills-cloud/orang-mesin-3d-presisi/SKILL.md",
+        "produksi/yanmar-6aym-wet-r06/agensi/skills-cloud/orang-mesin-3d-presisi/references/AGENTS.rules.md",
+        "produksi/yanmar-6aym-wet-r06/agensi/skills-cloud/orang-mesin-3d-presisi/references/accuracy-gates.md",
+        "produksi/yanmar-6aym-wet-r06/agensi/skills-cloud/orang-mesin-3d-presisi/references/assembly-animation.md",
+        "produksi/yanmar-6aym-wet-r06/agensi/skills-cloud/orang-mesin-3d-presisi/references/audit-format.md",
+        "produksi/yanmar-6aym-wet-r06/agensi/skills-cloud/orang-mesin-3d-presisi/references/hard-surface.md",
+        "produksi/yanmar-6aym-wet-r06/agensi/skills-cloud/orang-mesin-3d-presisi/references/learning-interaction.md",
+        "produksi/yanmar-6aym-wet-r06/agensi/skills-cloud/orang-mesin-3d-presisi/references/material-lighting.md",
+        "produksi/yanmar-6aym-wet-r06/agensi/skills-cloud/orang-mesin-3d-presisi/references/multiview-reference.md",
+        "produksi/yanmar-6aym-wet-r06/agensi/skills-cloud/orang-mesin-3d-presisi/references/performance-visual-qa.md",
+        "produksi/yanmar-6aym-wet-r06/agensi/skills-cloud/orang-mesin-3d-presisi/references/revision-tracking.md",
+        "produksi/yanmar-6aym-wet-r06/agensi/skills-cloud/orang-mesin-3d-presisi/references/session-memory.md",
+        "produksi/yanmar-6aym-wet-r06/agensi/skills-cloud/orang-mesin-3d-presisi/references/video-evidence.md"
+      ]
+    },
+    {
+      "id": "orangmesin-blender-production",
+      "path": ".agents/skills/orangmesin-blender-production",
+      "entrypoint": ".agents/skills/orangmesin-blender-production/SKILL.md",
+      "claude_alias": ".claude/skills/orangmesin-blender-production",
+      "responsibility": "Metode Blender dari lima sumber pinned: multiview, hard-surface, PBR, motion, export dan QA.",
+      "packet_refs": [
+        ".agents/skills/orangmesin-blender-production/references/adoption.json"
+      ]
+    },
+    {
+      "id": "penjaga-konteks-orangmesin",
+      "path": ".agents/skills/penjaga-konteks-orangmesin",
+      "entrypoint": ".agents/skills/penjaga-konteks-orangmesin/SKILL.md",
+      "claude_alias": ".claude/skills/penjaga-konteks-orangmesin",
+      "responsibility": "Adaptasi repo: konteks, keputusan, versi, bukti, temuan, handoff dan pencegahan duplikasi.",
+      "packet_refs": []
+    },
+    {
+      "id": "tempa",
+      "path": ".agents/skills/tempa",
+      "entrypoint": ".agents/skills/tempa/SKILL.md",
+      "claude_alias": ".claude/skills/tempa",
+      "responsibility": "Penempa model mesin realistis untuk mesin baru dan revisi: bentuk cor SDF atau GLB yang sudah ada, bake AO/zona material, riwayat versi, banding sebelum/sesudah, lab QA enam sudut, GLB untuk runtime r128.",
+      "packet_refs": [
+        ".agents/skills/tempa/references/metode.md",
+        ".agents/skills/tempa/references/material-cahaya.md",
+        ".agents/skills/tempa/references/jebakan.md",
+        ".agents/skills/tempa/references/preset-material.json"
+      ]
     }
   ],
   "toolkit": {
@@ -117,8 +198,116 @@
       "tools/gpt-production/docs/ROLE-PROMPTS.md",
       "tools/gpt-production/docs/SPECIALISTS.md",
       "tools/gpt-production/docs/FLOW-ROUTING.md",
-      "tools/gpt-production/docs/MOTION-QA.md"
+      "tools/gpt-production/docs/MOTION-QA.md",
+      "docs/workspace/TUR-OTOMATIS.md",
+      "docs/workspace/BAHASA-MARITIM.md",
+      "docs/workspace/SHARED-REVIEW-RUNTIME.md",
+      "docs/workspace/README.md"
     ]
   },
-  "immutable_history": "produksi/*/agensi"
+  "immutable_history": "produksi/*/agensi",
+  "knowledge_index": "agensi/KEAHLIAN.md",
+  "packet_docs": [
+    "AGENTS.md",
+    "GEMINI.md",
+    "agensi/README.md",
+    "agensi/ADOPSI-AI.md",
+    "agensi/KEAHLIAN.md",
+    "docs/PROJECT_MEMORY.md",
+    "docs/REPOSITORY.md"
+  ],
+  "reference_sources": [
+    {
+      "id": "ultra-checklist-v1",
+      "path": "agensi/referensi/ultra-checklist-v1.json",
+      "source_path": "tools/gpt-production/ultra-checklist-v1.json",
+      "source_commit": "9f89a4bdc74a7e67fb0928408a6291aeb0fbb36c",
+      "source_blob": "d9649f82289282dbad00e6920b4f2473d757eb2c",
+      "pr": 53,
+      "status": "REFERENCE_ONLY",
+      "purpose": "175 kriteria, 10 divisi, 70 profil dalam rancangan asal; bukan schema 5 aktif."
+    },
+    {
+      "id": "gemini-tour-brain",
+      "path": "agensi/referensi/gemini/GUIDED-TOUR-BRAIN.md",
+      "source_path": "agensi/subagents/om-guided-tour-suite/brain/BRAIN.md",
+      "source_commit": "252e35dd75e8ff7e05ba5bb62800c120d1890d8e",
+      "source_blob": "b6b0ee04f2e2ad4b512e399f34971a64016c1b30",
+      "pr": 59,
+      "status": "REFERENCE_ONLY",
+      "purpose": "Pedagogi dan shot list; durasi, panel dan palet historis tunduk pada tur aktif."
+    },
+    {
+      "id": "gemini-qa-capabilities",
+      "path": "agensi/referensi/gemini/VISUAL-FORENSICS-CAPABILITIES.md",
+      "source_path": "agensi/subagents/om-visual-forensics-qa/CAPABILITIES.md",
+      "source_commit": "252e35dd75e8ff7e05ba5bb62800c120d1890d8e",
+      "source_blob": "c2ba3c870fed723785046879a0a277d1389decd5",
+      "pr": 59,
+      "status": "REFERENCE_ONLY",
+      "purpose": "Metode IoU/diff, audit palet dan inventaris, anti-self-review; uji asal fixture sintetis."
+    },
+    {
+      "id": "gemini-qa-limits",
+      "path": "agensi/referensi/gemini/VISUAL-FORENSICS-LIMITATIONS.md",
+      "source_path": "agensi/subagents/om-visual-forensics-qa/LIMITATIONS.md",
+      "source_commit": "252e35dd75e8ff7e05ba5bb62800c120d1890d8e",
+      "source_blob": "7e2c225c8af99a6443ae0822227d7fdf70c88458",
+      "pr": 59,
+      "status": "REFERENCE_ONLY",
+      "purpose": "Batas segmentasi, palet dan QA pembuat."
+    },
+    {
+      "id": "gemini-qa-gates",
+      "path": "agensi/referensi/gemini/VISUAL-FORENSICS-GATES.md",
+      "source_path": "agensi/subagents/om-visual-forensics-qa/knowledge/qa-gates-orangmesin.md",
+      "source_commit": "252e35dd75e8ff7e05ba5bb62800c120d1890d8e",
+      "source_blob": "8710606b13de65a7d8279c4a40f959929c2a888c",
+      "pr": 59,
+      "status": "REFERENCE_ONLY",
+      "purpose": "Rubrik kandidat QA, tidak mengaktifkan gerbang schema 5."
+    }
+  ],
+  "candidate_sources": [
+    {
+      "pr": 53,
+      "commit": "9f89a4bdc74a7e67fb0928408a6291aeb0fbb36c",
+      "branch": "feat/ultra-engineering-agency-v1",
+      "title": "Ultra Engineering",
+      "status": "REFERENCE_ONLY",
+      "disposition": "Checklist asli disimpan. 55 profil tambahan dan schema 5 belum diaktifkan; rekonsiliasi per tanggung jawab."
+    },
+    {
+      "pr": 56,
+      "commit": "e3bf320993883fbbf41f2d9bf1a12cb8b7076dc7",
+      "branch": "review/tiga-mesin-r05-unified",
+      "title": "R05 motor, instrumen, potongan dan pencahayaan",
+      "status": "REFERENCE_ONLY",
+      "disposition": "Enam profil kandidat dirujuk; tidak mengganti runtime terkini."
+    },
+    {
+      "pr": 57,
+      "commit": "12775b8892f9b92405fcd4e57399e51f082a934d",
+      "branch": "feat/blender-skill-adoption-v1",
+      "title": "Blender Production Skill Pack",
+      "status": "METHOD_ADOPTED",
+      "disposition": "Skill adaptasi dan adoption.json aktif; tidak memasang atau menjalankan upstream."
+    },
+    {
+      "pr": 58,
+      "commit": "2e4d28d923affaf1fe45b7966799045dca195bb5",
+      "branch": "review/tiga-mesin-r06-skill-adoption",
+      "title": "R06 penerapan Blender",
+      "status": "REFERENCE_ONLY",
+      "disposition": "Brief/bukti mesin historis; bukan QA revisi kini."
+    },
+    {
+      "pr": 59,
+      "commit": "252e35dd75e8ff7e05ba5bb62800c120d1890d8e",
+      "branch": "feat/gemini-subagents-qa-and-tour",
+      "title": "Guided Tour Suite dan Visual Forensics QA",
+      "status": "PARTIAL_KNOWLEDGE_ADOPTED",
+      "disposition": "Empat dokumen pengetahuan disimpan. Engine, validator, CLI, agen dan contoh lengkap tetap di commit asal; belum diintegrasikan."
+    }
+  ]
 }

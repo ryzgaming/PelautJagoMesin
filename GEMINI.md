@@ -1,7 +1,10 @@
 # Gemini di PelautJagoMesin: pemoles efek visual
 
-Baca [AGENTS.md](AGENTS.md) lebih dulu; aturan proyek di sana tetap berlaku. Berkas ini menetapkan
+Baca [AGENTS.md](AGENTS.md) dan [Pusat Keahlian Orang Mesin](agensi/KEAHLIAN.md) lebih dulu; aturan proyek di sana tetap berlaku. Berkas ini menetapkan
 peran khusus Gemini (Gemini CLI, Antigravity, atau Jules) yang ditetapkan pemilik.
+
+Bila pemilik menugaskan pembuatan mesin baru atau revisi model mesin (bukan efek), gunakan skill **Tempa**:
+[.agents/skills/tempa/SKILL.md](.agents/skills/tempa/SKILL.md) dan prompt Tempa di [agensi/ADOPSI-AI.md](agensi/ADOPSI-AI.md).
 
 Arahan terbaru: [Artefak bersama GitHub dan template UI terpisah](docs/perombakan/README.md). Berkas ini adalah profil tugas pemolesan efek; penugasan AI lain mengikuti cakupan pemilik dan instruksi bersama. Terima base commit/hash dan catatan handoff, lalu serahkan kandidat beserta bukti ke repo yang sama. Jangan menjadikan proyek privat penyedia sebagai satu-satunya sumber hasil.
 

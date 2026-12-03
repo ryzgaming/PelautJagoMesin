@@ -133,10 +133,34 @@
       document.querySelectorAll('#km-sheet-info [data-kartu]').forEach((b) => b.onclick = () => d.tukar(x.slot, b.dataset.kartu));
     });
 
+    // mode POV: joystick, naik/turun flat, petunjuk
+    const joy = $('#km-joy'), knop = $('#km-joy-knop'), lvl = $('#km-level'), tip = $('#km-petunjuk');
+    let joyId = null;
+    const joyGerak = (e) => {
+      const r = joy.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, R = r.width / 2 - 18;
+      let dx = e.clientX - cx, dy = e.clientY - cy; const m = Math.hypot(dx, dy); if (m > R) { dx *= R / m; dy *= R / m; }
+      knop.style.transform = `translate(${dx}px, ${dy}px)`; d.gerak(dx / R, dy / R);
+    };
+    joy.addEventListener('pointerdown', (e) => { joyId = e.pointerId; joy.setPointerCapture(e.pointerId); joyGerak(e); e.preventDefault(); });
+    joy.addEventListener('pointermove', (e) => { if (e.pointerId === joyId) joyGerak(e); });
+    const joyLepas = (e) => { if (e.pointerId !== joyId) return; joyId = null; knop.style.transform = ''; d.gerak(0, 0); };
+    joy.addEventListener('pointerup', joyLepas); joy.addEventListener('pointercancel', joyLepas);
+    lvl.onclick = () => d.pindahLevel();
+    let tipT = null;
+    d.on('mode', (m) => {
+      const pov = m.mode === 'pov';
+      joy.classList.toggle('buka', pov); lvl.classList.toggle('buka', pov);
+      lvl.textContent = m.level && m.level !== 'lantai' ? 'Turun ke lantai' : 'Naik flat';
+      if (pov && !tipT) { tip.textContent = mobile ? 'Geser layar untuk menoleh · joystick untuk berjalan' : 'Seret untuk menoleh · WASD untuk berjalan · Shift lari'; tip.classList.add('buka'); tipT = setTimeout(() => tip.classList.remove('buka'), 6000); }
+    });
+    { const st0 = d.status(); if (st0.mode === 'pov') { joy.classList.add('buka'); lvl.classList.add('buka'); tip.textContent = mobile ? 'Geser layar untuk menoleh · joystick untuk berjalan' : 'Seret untuk menoleh · WASD untuk berjalan · Shift lari'; tip.classList.add('buka'); tipT = setTimeout(() => tip.classList.remove('buka'), 6000); } }
+
     // sudut & tentang
     $('#km-btn-sudut').onclick = () => {
-      const el = buka('sudut', kepala('Sudut pandang') + ['3/4', 'depan', 'belakang', 'kiri', 'kanan', 'atas'].map((s) => `<button class="km-baris" data-s="${s}">${s === '3/4' ? 'Tiga perempat' : 'Dari ' + s}</button>`).join(''));
+      const el = buka('sudut', kepala('Sudut pandang') + `<button class="km-baris" data-m="pov"><span><b>Berdiri di kamar mesin</b><br><span class="km-kecil">Sudut pandang orang, berjalan di antara mesin</span></span></button>` +
+        ['3/4', 'depan', 'belakang', 'kiri', 'kanan', 'atas'].map((s) => `<button class="km-baris" data-s="${s}">Ikhtisar ${s === '3/4' ? 'tiga perempat' : 'dari ' + s}</button>`).join(''));
       el.querySelectorAll('[data-s]').forEach((b) => b.onclick = () => { d.sudut(b.dataset.s); tutupSemua(); });
+      el.querySelector('[data-m]').onclick = () => { d.mode('pov'); tutupSemua(); };
     };
     $('#km-judul').onclick = () => buka('tentang', kepala('Tentang kamar mesin R01') +
       `<p>Kamar mesin kapal kargo umum dengan <b>tata letak representatif</b>: lambung, gading, slot, kolektor dan rute pipa adalah estimasi untuk belajar alur sistem, bukan gambar kapal tertentu.</p>

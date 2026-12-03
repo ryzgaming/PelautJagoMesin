@@ -52,6 +52,12 @@ def rekam(url, keluar, viewport, label, hasil):
             hasil.append({'viewport': label, 'galat': page.evaluate('window.__kamar.galat'), 'konsol': err})
             b.close(); return
         out = []
+        out.append(adegan(page, keluar, f'{label}-pov-awal', None, 1.6))
+        out.append(adegan(page, keluar, f'{label}-pov-jalan', "window.__kamar.d.gerak(0,-1); setTimeout(()=>window.__kamar.d.gerak(0,0), 2500)", 3.2))
+        out.append(adegan(page, keluar, f'{label}-pov-flat', "window.__kamar.d.mode('pov'); window.__kamar.d.pindahLevel()", 2.2))
+        out.append(adegan(page, keluar, f'{label}-pov-tur-air-laut-4', "window.__kamar.d.mode('pov'); window.__kamar.d.tur.mulai('air-laut'); window.__kamar.d.tur.ke(3)", 3.0))
+        out.append(adegan(page, keluar, f'{label}-pov-tur-air-tawar-2', "window.__kamar.d.tur.mulai('air-tawar-jacket'); window.__kamar.d.tur.ke(1)", 3.0))
+        page.evaluate("window.__kamar.d.tur.tutup(); window.__kamar.d.setSistem(null)")
         for s in SUDUT:
             out.append(adegan(page, keluar, f'{label}-sudut-{s.replace("/", "-")}', f"window.__kamar.d.sudut('{s}', true)", 1.2))
         out.append(adegan(page, keluar, f'{label}-sistem-air-laut', "window.__kamar.d.sudut('3/4', true); window.__kamar.d.setSistem('air-laut')", 2.4))

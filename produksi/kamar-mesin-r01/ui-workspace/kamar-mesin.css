@@ -33,3 +33,9 @@
 .km-port{display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:4px 0;border-bottom:1px dashed var(--garis)}
 .km-ok{color:#7be0a8}.km-putus{color:#ff8a7a}.km-fase{color:#d8c46a}
 .km-memuat{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:9;background:var(--bg);color:var(--redup)}
+.km-joy{position:fixed;left:16px;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 84px);width:112px;height:112px;border-radius:50%;background:rgba(26,31,36,.55);border:1px solid var(--garis);z-index:6;display:none;touch-action:none}
+.km-joy.buka{display:block}.km-joy-knop{position:absolute;left:36px;top:36px;width:40px;height:40px;border-radius:50%;background:rgba(47,208,184,.55);border:1px solid rgba(255,255,255,.35)}
+.km-level{position:fixed;right:16px;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 96px);z-index:6;display:none}.km-level.buka{display:inline-flex}
+.km-petunjuk{position:fixed;left:50%;top:64px;transform:translateX(-50%);padding:6px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--garis);font-size:12px;color:var(--redup);z-index:5;display:none;white-space:nowrap}
+.km-petunjuk.buka{display:block}
+@media (pointer:fine) and (min-width:761px){.km-joy{display:none!important}}

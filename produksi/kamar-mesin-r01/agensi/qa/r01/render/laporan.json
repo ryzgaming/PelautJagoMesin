@@ -1,7 +1,7 @@
 {
   "schema": "kamar-mesin/rekam@1",
   "url": "produksi/kamar-mesin-r01/ui-workspace/index.html",
-  "detik": 226.4,
+  "detik": 348.2,
   "hasil": [
     {
       "viewport": "desktop",
@@ -11,9 +11,11 @@
       },
       "adegan": [
         {
-          "adegan": "desktop-sudut-3-4",
-          "png": "produksi/kamar-mesin-r01/agensi/qa/r01/render/desktop-sudut-3-4.webp",
+          "adegan": "desktop-pov-awal",
+          "png": "produksi/kamar-mesin-r01/agensi/qa/r01/render/desktop-pov-awal.webp",
           "status": {
+            "mode": "pov",
+            "level": "lantai",
             "sistem": null,
             "xray": false,
             "label": true,
@@ -26,16 +28,353 @@
               "panjang_m": 157.312188,
               "link": 46
             },
-            "frames": 10,
+            "frames": 9,
             "ao": {
-              "ms": 363,
+              "ms": 378,
               "voxel": 0.07,
               "sel": 7654860,
               "vertex": 76577,
               "mesh": 141
             },
             "kalori": {
-              "frame": 44,
+              "frame": 43,
+              "calls": 114,
+              "triangles": 104256,
+              "points": 0,
+              "lines": 0
+            },
+            "isi": {
+              "mesin-induk": "mesin-induk-4tak-estimasi",
+              "generator-1": "man-l23-30h",
+              "generator-2": "man-l23-30h",
+              "pompa-air-laut-1": "shinko-gj-80-25",
+              "pompa-air-laut-2": "shinko-gj-80-25",
+              "pompa-air-tawar-1": "pompa-sentrifugal-generik",
+              "pompa-air-tawar-2": "pompa-sentrifugal-generik",
+              "pompa-lo-1": "pompa-ulir-generik",
+              "pompa-lo-2": "pompa-ulir-generik",
+              "saringan-1": "saringan-air-laut",
+              "saringan-2": "saringan-air-laut",
+              "cooler-lo": "cooler-shell-tube",
+              "cooler-jw": "cooler-shell-tube",
+              "katup-termostatik": "katup-termostatik-3-arah",
+              "tangki-ekspansi": "tangki-ekspansi",
+              "filter-lo": "filter-oli-duplex",
+              "purifier-lo": "alfa-laval-mab-206s-24",
+              "kompresor-1": "tanabe-h-74",
+              "kompresor-2": "tanabe-h-74",
+              "botol-angin-1": "botol-angin",
+              "botol-angin-2": "botol-angin"
+            },
+            "flow": {
+              "aktif": false,
+              "links": 56,
+              "warnings": []
+            }
+          }
+        },
+        {
+          "adegan": "desktop-pov-jalan",
+          "png": "produksi/kamar-mesin-r01/agensi/qa/r01/render/desktop-pov-jalan.webp",
+          "status": {
+            "mode": "pov",
+            "level": "lantai",
+            "sistem": null,
+            "xray": false,
+            "label": true,
+            "alir": true,
+            "tur": null,
+            "ringkasan": {
+              "ok": 46,
+              "bentrok": 0,
+              "putus": 0,
+              "panjang_m": 157.312188,
+              "link": 46
+            },
+            "frames": 18,
+            "ao": {
+              "ms": 378,
+              "voxel": 0.07,
+              "sel": 7654860,
+              "vertex": 76577,
+              "mesh": 141
+            },
+            "kalori": {
+              "frame": 52,
+              "calls": 110,
+              "triangles": 102836,
+              "points": 0,
+              "lines": 0
+            },
+            "isi": {
+              "mesin-induk": "mesin-induk-4tak-estimasi",
+              "generator-1": "man-l23-30h",
+              "generator-2": "man-l23-30h",
+              "pompa-air-laut-1": "shinko-gj-80-25",
+              "pompa-air-laut-2": "shinko-gj-80-25",
+              "pompa-air-tawar-1": "pompa-sentrifugal-generik",
+              "pompa-air-tawar-2": "pompa-sentrifugal-generik",
+              "pompa-lo-1": "pompa-ulir-generik",
+              "pompa-lo-2": "pompa-ulir-generik",
+              "saringan-1": "saringan-air-laut",
+              "saringan-2": "saringan-air-laut",
+              "cooler-lo": "cooler-shell-tube",
+              "cooler-jw": "cooler-shell-tube",
+              "katup-termostatik": "katup-termostatik-3-arah",
+              "tangki-ekspansi": "tangki-ekspansi",
+              "filter-lo": "filter-oli-duplex",
+              "purifier-lo": "alfa-laval-mab-206s-24",
+              "kompresor-1": "tanabe-h-74",
+              "kompresor-2": "tanabe-h-74",
+              "botol-angin-1": "botol-angin",
+              "botol-angin-2": "botol-angin"
+            },
+            "flow": {
+              "aktif": false,
+              "links": 56,
+              "warnings": []
+            }
+          }
+        },
+        {
+          "adegan": "desktop-pov-flat",
+          "png": "produksi/kamar-mesin-r01/agensi/qa/r01/render/desktop-pov-flat.webp",
+          "status": {
+            "mode": "pov",
+            "level": "flat-depan",
+            "sistem": null,
+            "xray": false,
+            "label": true,
+            "alir": true,
+            "tur": null,
+            "ringkasan": {
+              "ok": 46,
+              "bentrok": 0,
+              "putus": 0,
+              "panjang_m": 157.312188,
+              "link": 46
+            },
+            "frames": 27,
+            "ao": {
+              "ms": 378,
+              "voxel": 0.07,
+              "sel": 7654860,
+              "vertex": 76577,
+              "mesh": 141
+            },
+            "kalori": {
+              "frame": 61,
+              "calls": 108,
+              "triangles": 102724,
+              "points": 0,
+              "lines": 0
+            },
+            "isi": {
+              "mesin-induk": "mesin-induk-4tak-estimasi",
+              "generator-1": "man-l23-30h",
+              "generator-2": "man-l23-30h",
+              "pompa-air-laut-1": "shinko-gj-80-25",
+              "pompa-air-laut-2": "shinko-gj-80-25",
+              "pompa-air-tawar-1": "pompa-sentrifugal-generik",
+              "pompa-air-tawar-2": "pompa-sentrifugal-generik",
+              "pompa-lo-1": "pompa-ulir-generik",
+              "pompa-lo-2": "pompa-ulir-generik",
+              "saringan-1": "saringan-air-laut",
+              "saringan-2": "saringan-air-laut",
+              "cooler-lo": "cooler-shell-tube",
+              "cooler-jw": "cooler-shell-tube",
+              "katup-termostatik": "katup-termostatik-3-arah",
+              "tangki-ekspansi": "tangki-ekspansi",
+              "filter-lo": "filter-oli-duplex",
+              "purifier-lo": "alfa-laval-mab-206s-24",
+              "kompresor-1": "tanabe-h-74",
+              "kompresor-2": "tanabe-h-74",
+              "botol-angin-1": "botol-angin",
+              "botol-angin-2": "botol-angin"
+            },
+            "flow": {
+              "aktif": false,
+              "links": 56,
+              "warnings": []
+            }
+          }
+        },
+        {
+          "adegan": "desktop-pov-tur-air-laut-4",
+          "png": "produksi/kamar-mesin-r01/agensi/qa/r01/render/desktop-pov-tur-air-laut-4.webp",
+          "status": {
+            "mode": "pov",
+            "level": "lantai",
+            "sistem": "air-laut",
+            "xray": false,
+            "label": true,
+            "alir": true,
+            "tur": {
+              "sistem": "air-laut",
+              "i": 3,
+              "pilihan": {
+                "az": 315,
+                "el": 0,
+                "jarak": 2.59,
+                "terlihat": 1,
+                "kandidat": 25,
+                "level": "lantai"
+              }
+            },
+            "ringkasan": {
+              "ok": 46,
+              "bentrok": 0,
+              "putus": 0,
+              "panjang_m": 157.312188,
+              "link": 46
+            },
+            "frames": 36,
+            "ao": {
+              "ms": 378,
+              "voxel": 0.07,
+              "sel": 7654860,
+              "vertex": 76577,
+              "mesh": 141
+            },
+            "kalori": {
+              "frame": 70,
+              "calls": 132,
+              "triangles": 203452,
+              "points": 0,
+              "lines": 0
+            },
+            "isi": {
+              "mesin-induk": "mesin-induk-4tak-estimasi",
+              "generator-1": "man-l23-30h",
+              "generator-2": "man-l23-30h",
+              "pompa-air-laut-1": "shinko-gj-80-25",
+              "pompa-air-laut-2": "shinko-gj-80-25",
+              "pompa-air-tawar-1": "pompa-sentrifugal-generik",
+              "pompa-air-tawar-2": "pompa-sentrifugal-generik",
+              "pompa-lo-1": "pompa-ulir-generik",
+              "pompa-lo-2": "pompa-ulir-generik",
+              "saringan-1": "saringan-air-laut",
+              "saringan-2": "saringan-air-laut",
+              "cooler-lo": "cooler-shell-tube",
+              "cooler-jw": "cooler-shell-tube",
+              "katup-termostatik": "katup-termostatik-3-arah",
+              "tangki-ekspansi": "tangki-ekspansi",
+              "filter-lo": "filter-oli-duplex",
+              "purifier-lo": "alfa-laval-mab-206s-24",
+              "kompresor-1": "tanabe-h-74",
+              "kompresor-2": "tanabe-h-74",
+              "botol-angin-1": "botol-angin",
+              "botol-angin-2": "botol-angin"
+            },
+            "flow": {
+              "aktif": true,
+              "links": 56,
+              "warnings": []
+            }
+          }
+        },
+        {
+          "adegan": "desktop-pov-tur-air-tawar-2",
+          "png": "produksi/kamar-mesin-r01/agensi/qa/r01/render/desktop-pov-tur-air-tawar-2.webp",
+          "status": {
+            "mode": "pov",
+            "level": "lantai",
+            "sistem": "air-tawar-jacket",
+            "xray": false,
+            "label": true,
+            "alir": true,
+            "tur": {
+              "sistem": "air-tawar-jacket",
+              "i": 1,
+              "pilihan": {
+                "az": 337.5,
+                "el": 0,
+                "jarak": 2.25,
+                "terlihat": 1,
+                "kandidat": 37,
+                "level": "lantai"
+              }
+            },
+            "ringkasan": {
+              "ok": 46,
+              "bentrok": 0,
+              "putus": 0,
+              "panjang_m": 157.312188,
+              "link": 46
+            },
+            "frames": 45,
+            "ao": {
+              "ms": 378,
+              "voxel": 0.07,
+              "sel": 7654860,
+              "vertex": 76577,
+              "mesh": 141
+            },
+            "kalori": {
+              "frame": 79,
+              "calls": 137,
+              "triangles": 211848,
+              "points": 0,
+              "lines": 0
+            },
+            "isi": {
+              "mesin-induk": "mesin-induk-4tak-estimasi",
+              "generator-1": "man-l23-30h",
+              "generator-2": "man-l23-30h",
+              "pompa-air-laut-1": "shinko-gj-80-25",
+              "pompa-air-laut-2": "shinko-gj-80-25",
+              "pompa-air-tawar-1": "pompa-sentrifugal-generik",
+              "pompa-air-tawar-2": "pompa-sentrifugal-generik",
+              "pompa-lo-1": "pompa-ulir-generik",
+              "pompa-lo-2": "pompa-ulir-generik",
+              "saringan-1": "saringan-air-laut",
+              "saringan-2": "saringan-air-laut",
+              "cooler-lo": "cooler-shell-tube",
+              "cooler-jw": "cooler-shell-tube",
+              "katup-termostatik": "katup-termostatik-3-arah",
+              "tangki-ekspansi": "tangki-ekspansi",
+              "filter-lo": "filter-oli-duplex",
+              "purifier-lo": "alfa-laval-mab-206s-24",
+              "kompresor-1": "tanabe-h-74",
+              "kompresor-2": "tanabe-h-74",
+              "botol-angin-1": "botol-angin",
+              "botol-angin-2": "botol-angin"
+            },
+            "flow": {
+              "aktif": true,
+              "links": 56,
+              "warnings": []
+            }
+          }
+        },
+        {
+          "adegan": "desktop-sudut-3-4",
+          "png": "produksi/kamar-mesin-r01/agensi/qa/r01/render/desktop-sudut-3-4.webp",
+          "status": {
+            "mode": "orbit",
+            "level": "lantai",
+            "sistem": null,
+            "xray": false,
+            "label": true,
+            "alir": true,
+            "tur": null,
+            "ringkasan": {
+              "ok": 46,
+              "bentrok": 0,
+              "putus": 0,
+              "panjang_m": 157.312188,
+              "link": 46
+            },
+            "frames": 54,
+            "ao": {
+              "ms": 378,
+              "voxel": 0.07,
+              "sel": 7654860,
+              "vertex": 76577,
+              "mesh": 141
+            },
+            "kalori": {
+              "frame": 88,
               "calls": 151,
               "triangles": 117844,
               "points": 0,
@@ -75,6 +414,8 @@
           "adegan": "desktop-sudut-depan",
           "png": "produksi/kamar-mesin-r01/agensi/qa/r01/render/desktop-sudut-depan.webp",
           "status": {
+            "mode": "orbit",
+            "level": "lantai",
             "sistem": null,
             "xray": false,
             "label": true,
@@ -87,16 +428,16 @@
               "panjang_m": 157.312188,
               "link": 46
             },
-            "frames": 19,
+            "frames": 62,
             "ao": {
-              "ms": 363,
+              "ms": 378,
               "voxel": 0.07,
               "sel": 7654860,
               "vertex": 76577,
               "mesh": 141
             },
             "kalori": {
-              "frame": 53,
+              "frame": 96,
               "calls": 151,
               "triangles": 117844,
               "points": 0,
@@ -136,6 +477,8 @@
           "adegan": "desktop-sudut-belakang",
           "png": "produksi/kamar-mesin-r01/agensi/qa/r01/render/desktop-sudut-belakang.webp",
           "status": {
+            "mode": "orbit",
+            "level": "lantai",
             "sistem": null,
             "xray": false,
             "label": true,
@@ -148,16 +491,16 @@
               "panjang_m": 157.312188,
               "link": 46
             },
-            "frames": 28,
+            "frames": 70,
             "ao": {
-              "ms": 363,
+              "ms": 378,
               "voxel": 0.07,
               "sel": 7654860,
               "vertex": 76577,
               "mesh": 141
             },
             "kalori": {
-              "frame": 62,
+              "frame": 104,
               "calls": 151,
               "triangles": 117844,
               "points": 0,
@@ -197,6 +540,8 @@
           "adegan": "desktop-sudut-kiri",
           "png": "produksi/kamar-mesin-r01/agensi/qa/r01/render/desktop-sudut-kiri.webp",
           "status": {
+            "mode": "orbit",
+            "level": "lantai",
             "sistem": null,
             "xray": false,
             "label": true,
@@ -209,16 +554,16 @@
               "panjang_m": 157.312188,
               "link": 46
             },
-            "frames": 37,
+            "frames": 78,
             "ao": {
-              "ms": 363,
+              "ms": 378,
               "voxel": 0.07,
               "sel": 7654860,
               "vertex": 76577,
               "mesh": 141
             },
             "kalori": {
-              "frame": 71,
+              "frame": 112,
               "calls": 151,
               "triangles": 117844,
               "points": 0,
@@ -258,6 +603,8 @@
           "adegan": "desktop-sudut-kanan",
           "png": "produksi/kamar-mesin-r01/agensi/qa/r01/render/desktop-sudut-kanan.webp",
           "status": {
+            "mode": "orbit",
+            "level": "lantai",
             "sistem": null,
             "xray": false,
             "label": true,
@@ -270,16 +617,16 @@
               "panjang_m": 157.312188,
               "link": 46
             },
-            "frames": 46,
+            "frames": 86,
             "ao": {
-              "ms": 363,
+              "ms": 378,
               "voxel": 0.07,
               "sel": 7654860,
               "vertex": 76577,
               "mesh": 141
             },
             "kalori": {
-              "frame": 80,
+              "frame": 120,
               "calls": 151,
               "triangles": 117844,
               "points": 0,
@@ -319,6 +666,8 @@
           "adegan": "desktop-sudut-atas",
           "png": "produksi/kamar-mesin-r01/agensi/qa/r01/render/desktop-sudut-atas.webp",
           "status": {
+            "mode": "orbit",
+            "level": "lantai",
             "sistem": null,
             "xray": false,
             "label": true,
@@ -331,16 +680,16 @@
               "panjang_m": 157.312188,
               "link": 46
             },
-            "frames": 53,
+            "frames": 94,
             "ao": {
-              "ms": 363,
+              "ms": 378,
               "voxel": 0.07,
               "sel": 7654860,
               "vertex": 76577,
               "mesh": 141
             },
             "kalori": {
-              "frame": 87,
+              "frame": 128,
               "calls": 151,
               "triangles": 117844,
               "points": 0,
@@ -380,6 +729,8 @@
           "adegan": "desktop-sistem-air-laut",
           "png": "produksi/kamar-mesin-r01/agensi/qa/r01/render/desktop-sistem-air-laut.webp",
           "status": {
+            "mode": "orbit",
+            "level": "lantai",
             "sistem": "air-laut",
             "xray": false,
             "label": true,
@@ -392,16 +743,16 @@
               "panjang_m": 157.312188,
               "link": 46
             },
-            "frames": 62,
+            "frames": 103,
             "ao": {
-              "ms": 363,
+              "ms": 378,
               "voxel": 0.07,
               "sel": 7654860,
               "vertex": 76577,
               "mesh": 141
             },
             "kalori": {
-              "frame": 96,
+              "frame": 137,
               "calls": 172,
               "triangles": 230548,
               "points": 0,
@@ -441,6 +792,8 @@
           "adegan": "desktop-xray-semua",
           "png": "produksi/kamar-mesin-r01/agensi/qa/r01/render/desktop-xray-semua.webp",
           "status": {
+            "mode": "orbit",
+            "level": "lantai",
             "sistem": null,
             "xray": true,
             "label": true,
@@ -453,16 +806,16 @@
               "panjang_m": 157.312188,
               "link": 46
             },
-            "frames": 71,
+            "frames": 111,
             "ao": {
-              "ms": 363,
+              "ms": 378,
               "voxel": 0.07,
               "sel": 7654860,
               "vertex": 76577,
               "mesh": 141
             },
             "kalori": {
-              "frame": 105,
+              "frame": 145,
               "calls": 151,
               "triangles": 117844,
               "points": 0,
@@ -502,6 +855,8 @@
           "adegan": "desktop-tur-air-laut-4",
           "png": "produksi/kamar-mesin-r01/agensi/qa/r01/render/desktop-tur-air-laut-4.webp",
           "status": {
+            "mode": "orbit",
+            "level": "lantai",
             "sistem": "air-laut",
             "xray": false,
             "label": true,
@@ -524,16 +879,16 @@
               "panjang_m": 157.312188,
               "link": 46
             },
-            "frames": 80,
+            "frames": 120,
             "ao": {
-              "ms": 363,
+              "ms": 378,
               "voxel": 0.07,
               "sel": 7654860,
               "vertex": 76577,
               "mesh": 141
             },
             "kalori": {
-              "frame": 114,
+              "frame": 154,
               "calls": 172,
               "triangles": 230548,
               "points": 0,
@@ -573,6 +928,8 @@
           "adegan": "desktop-tur-air-tawar-2",
           "png": "produksi/kamar-mesin-r01/agensi/qa/r01/render/desktop-tur-air-tawar-2.webp",
           "status": {
+            "mode": "orbit",
+            "level": "lantai",
             "sistem": "air-tawar-jacket",
             "xray": false,
             "label": true,
@@ -595,18 +952,18 @@
               "panjang_m": 157.312188,
               "link": 46
             },
-            "frames": 89,
+            "frames": 128,
             "ao": {
-              "ms": 363,
+              "ms": 378,
               "voxel": 0.07,
               "sel": 7654860,
               "vertex": 76577,
               "mesh": 141
             },
             "kalori": {
-              "frame": 123,
-              "calls": 137,
-              "triangles": 179048,
+              "frame": 162,
+              "calls": 143,
+              "triangles": 180396,
               "points": 0,
               "lines": 0
             },
@@ -644,6 +1001,8 @@
           "adegan": "desktop-tukar-pompa-generik",
           "png": "produksi/kamar-mesin-r01/agensi/qa/r01/render/desktop-tukar-pompa-generik.webp",
           "status": {
+            "mode": "orbit",
+            "level": "lantai",
             "sistem": null,
             "xray": false,
             "label": true,
@@ -656,18 +1015,18 @@
               "panjang_m": 157.940473,
               "link": 46
             },
-            "frames": 99,
+            "frames": 136,
             "ao": {
-              "ms": 288,
+              "ms": 352,
               "voxel": 0.07,
               "sel": 7654860,
               "vertex": 76777,
               "mesh": 141
             },
             "kalori": {
-              "frame": 133,
-              "calls": 107,
-              "triangles": 186376,
+              "frame": 170,
+              "calls": 111,
+              "triangles": 109024,
               "points": 0,
               "lines": 0
             },
@@ -705,6 +1064,8 @@
           "adegan": "desktop-tukar-yanmar",
           "png": "produksi/kamar-mesin-r01/agensi/qa/r01/render/desktop-tukar-yanmar.webp",
           "status": {
+            "mode": "orbit",
+            "level": "lantai",
             "sistem": null,
             "xray": false,
             "label": true,
@@ -717,18 +1078,18 @@
               "panjang_m": 135.605415,
               "link": 46
             },
-            "frames": 109,
+            "frames": 144,
             "ao": {
-              "ms": 450,
+              "ms": 370,
               "voxel": 0.07,
               "sel": 7654860,
               "vertex": 69230,
               "mesh": 129
             },
             "kalori": {
-              "frame": 143,
-              "calls": 114,
-              "triangles": 100876,
+              "frame": 178,
+              "calls": 112,
+              "triangles": 100204,
               "points": 0,
               "lines": 0
             },
@@ -773,9 +1134,11 @@
       },
       "adegan": [
         {
-          "adegan": "hp-sudut-3-4",
-          "png": "produksi/kamar-mesin-r01/agensi/qa/r01/render/hp-sudut-3-4.webp",
+          "adegan": "hp-pov-awal",
+          "png": "produksi/kamar-mesin-r01/agensi/qa/r01/render/hp-pov-awal.webp",
           "status": {
+            "mode": "pov",
+            "level": "lantai",
             "sistem": null,
             "xray": false,
             "label": true,
@@ -790,7 +1153,7 @@
             },
             "frames": 17,
             "ao": {
-              "ms": 209,
+              "ms": 262,
               "voxel": 0.1,
               "sel": 2592000,
               "vertex": 54889,
@@ -798,6 +1161,343 @@
             },
             "kalori": {
               "frame": 51,
+              "calls": 74,
+              "triangles": 65296,
+              "points": 0,
+              "lines": 0
+            },
+            "isi": {
+              "mesin-induk": "mesin-induk-4tak-estimasi",
+              "generator-1": "man-l23-30h",
+              "generator-2": "man-l23-30h",
+              "pompa-air-laut-1": "shinko-gj-80-25",
+              "pompa-air-laut-2": "shinko-gj-80-25",
+              "pompa-air-tawar-1": "pompa-sentrifugal-generik",
+              "pompa-air-tawar-2": "pompa-sentrifugal-generik",
+              "pompa-lo-1": "pompa-ulir-generik",
+              "pompa-lo-2": "pompa-ulir-generik",
+              "saringan-1": "saringan-air-laut",
+              "saringan-2": "saringan-air-laut",
+              "cooler-lo": "cooler-shell-tube",
+              "cooler-jw": "cooler-shell-tube",
+              "katup-termostatik": "katup-termostatik-3-arah",
+              "tangki-ekspansi": "tangki-ekspansi",
+              "filter-lo": "filter-oli-duplex",
+              "purifier-lo": "alfa-laval-mab-206s-24",
+              "kompresor-1": "tanabe-h-74",
+              "kompresor-2": "tanabe-h-74",
+              "botol-angin-1": "botol-angin",
+              "botol-angin-2": "botol-angin"
+            },
+            "flow": {
+              "aktif": false,
+              "links": 56,
+              "warnings": []
+            }
+          }
+        },
+        {
+          "adegan": "hp-pov-jalan",
+          "png": "produksi/kamar-mesin-r01/agensi/qa/r01/render/hp-pov-jalan.webp",
+          "status": {
+            "mode": "pov",
+            "level": "lantai",
+            "sistem": null,
+            "xray": false,
+            "label": true,
+            "alir": true,
+            "tur": null,
+            "ringkasan": {
+              "ok": 46,
+              "bentrok": 0,
+              "putus": 0,
+              "panjang_m": 157.312188,
+              "link": 46
+            },
+            "frames": 41,
+            "ao": {
+              "ms": 262,
+              "voxel": 0.1,
+              "sel": 2592000,
+              "vertex": 54889,
+              "mesh": 141
+            },
+            "kalori": {
+              "frame": 75,
+              "calls": 72,
+              "triangles": 63944,
+              "points": 0,
+              "lines": 0
+            },
+            "isi": {
+              "mesin-induk": "mesin-induk-4tak-estimasi",
+              "generator-1": "man-l23-30h",
+              "generator-2": "man-l23-30h",
+              "pompa-air-laut-1": "shinko-gj-80-25",
+              "pompa-air-laut-2": "shinko-gj-80-25",
+              "pompa-air-tawar-1": "pompa-sentrifugal-generik",
+              "pompa-air-tawar-2": "pompa-sentrifugal-generik",
+              "pompa-lo-1": "pompa-ulir-generik",
+              "pompa-lo-2": "pompa-ulir-generik",
+              "saringan-1": "saringan-air-laut",
+              "saringan-2": "saringan-air-laut",
+              "cooler-lo": "cooler-shell-tube",
+              "cooler-jw": "cooler-shell-tube",
+              "katup-termostatik": "katup-termostatik-3-arah",
+              "tangki-ekspansi": "tangki-ekspansi",
+              "filter-lo": "filter-oli-duplex",
+              "purifier-lo": "alfa-laval-mab-206s-24",
+              "kompresor-1": "tanabe-h-74",
+              "kompresor-2": "tanabe-h-74",
+              "botol-angin-1": "botol-angin",
+              "botol-angin-2": "botol-angin"
+            },
+            "flow": {
+              "aktif": false,
+              "links": 56,
+              "warnings": []
+            }
+          }
+        },
+        {
+          "adegan": "hp-pov-flat",
+          "png": "produksi/kamar-mesin-r01/agensi/qa/r01/render/hp-pov-flat.webp",
+          "status": {
+            "mode": "pov",
+            "level": "flat-depan",
+            "sistem": null,
+            "xray": false,
+            "label": true,
+            "alir": true,
+            "tur": null,
+            "ringkasan": {
+              "ok": 46,
+              "bentrok": 0,
+              "putus": 0,
+              "panjang_m": 157.312188,
+              "link": 46
+            },
+            "frames": 59,
+            "ao": {
+              "ms": 262,
+              "voxel": 0.1,
+              "sel": 2592000,
+              "vertex": 54889,
+              "mesh": 141
+            },
+            "kalori": {
+              "frame": 93,
+              "calls": 68,
+              "triangles": 64648,
+              "points": 0,
+              "lines": 0
+            },
+            "isi": {
+              "mesin-induk": "mesin-induk-4tak-estimasi",
+              "generator-1": "man-l23-30h",
+              "generator-2": "man-l23-30h",
+              "pompa-air-laut-1": "shinko-gj-80-25",
+              "pompa-air-laut-2": "shinko-gj-80-25",
+              "pompa-air-tawar-1": "pompa-sentrifugal-generik",
+              "pompa-air-tawar-2": "pompa-sentrifugal-generik",
+              "pompa-lo-1": "pompa-ulir-generik",
+              "pompa-lo-2": "pompa-ulir-generik",
+              "saringan-1": "saringan-air-laut",
+              "saringan-2": "saringan-air-laut",
+              "cooler-lo": "cooler-shell-tube",
+              "cooler-jw": "cooler-shell-tube",
+              "katup-termostatik": "katup-termostatik-3-arah",
+              "tangki-ekspansi": "tangki-ekspansi",
+              "filter-lo": "filter-oli-duplex",
+              "purifier-lo": "alfa-laval-mab-206s-24",
+              "kompresor-1": "tanabe-h-74",
+              "kompresor-2": "tanabe-h-74",
+              "botol-angin-1": "botol-angin",
+              "botol-angin-2": "botol-angin"
+            },
+            "flow": {
+              "aktif": false,
+              "links": 56,
+              "warnings": []
+            }
+          }
+        },
+        {
+          "adegan": "hp-pov-tur-air-laut-4",
+          "png": "produksi/kamar-mesin-r01/agensi/qa/r01/render/hp-pov-tur-air-laut-4.webp",
+          "status": {
+            "mode": "pov",
+            "level": "lantai",
+            "sistem": "air-laut",
+            "xray": false,
+            "label": true,
+            "alir": true,
+            "tur": {
+              "sistem": "air-laut",
+              "i": 3,
+              "pilihan": {
+                "az": 315,
+                "el": 0,
+                "jarak": 2.59,
+                "terlihat": 1,
+                "kandidat": 25,
+                "level": "lantai"
+              }
+            },
+            "ringkasan": {
+              "ok": 46,
+              "bentrok": 0,
+              "putus": 0,
+              "panjang_m": 157.312188,
+              "link": 46
+            },
+            "frames": 80,
+            "ao": {
+              "ms": 262,
+              "voxel": 0.1,
+              "sel": 2592000,
+              "vertex": 54889,
+              "mesh": 141
+            },
+            "kalori": {
+              "frame": 114,
+              "calls": 65,
+              "triangles": 178816,
+              "points": 0,
+              "lines": 0
+            },
+            "isi": {
+              "mesin-induk": "mesin-induk-4tak-estimasi",
+              "generator-1": "man-l23-30h",
+              "generator-2": "man-l23-30h",
+              "pompa-air-laut-1": "shinko-gj-80-25",
+              "pompa-air-laut-2": "shinko-gj-80-25",
+              "pompa-air-tawar-1": "pompa-sentrifugal-generik",
+              "pompa-air-tawar-2": "pompa-sentrifugal-generik",
+              "pompa-lo-1": "pompa-ulir-generik",
+              "pompa-lo-2": "pompa-ulir-generik",
+              "saringan-1": "saringan-air-laut",
+              "saringan-2": "saringan-air-laut",
+              "cooler-lo": "cooler-shell-tube",
+              "cooler-jw": "cooler-shell-tube",
+              "katup-termostatik": "katup-termostatik-3-arah",
+              "tangki-ekspansi": "tangki-ekspansi",
+              "filter-lo": "filter-oli-duplex",
+              "purifier-lo": "alfa-laval-mab-206s-24",
+              "kompresor-1": "tanabe-h-74",
+              "kompresor-2": "tanabe-h-74",
+              "botol-angin-1": "botol-angin",
+              "botol-angin-2": "botol-angin"
+            },
+            "flow": {
+              "aktif": true,
+              "links": 56,
+              "warnings": []
+            }
+          }
+        },
+        {
+          "adegan": "hp-pov-tur-air-tawar-2",
+          "png": "produksi/kamar-mesin-r01/agensi/qa/r01/render/hp-pov-tur-air-tawar-2.webp",
+          "status": {
+            "mode": "pov",
+            "level": "lantai",
+            "sistem": "air-tawar-jacket",
+            "xray": false,
+            "label": true,
+            "alir": true,
+            "tur": {
+              "sistem": "air-tawar-jacket",
+              "i": 1,
+              "pilihan": {
+                "az": 0,
+                "el": 0,
+                "jarak": 2.25,
+                "terlihat": 1,
+                "kandidat": 37,
+                "level": "lantai"
+              }
+            },
+            "ringkasan": {
+              "ok": 46,
+              "bentrok": 0,
+              "putus": 0,
+              "panjang_m": 157.312188,
+              "link": 46
+            },
+            "frames": 99,
+            "ao": {
+              "ms": 262,
+              "voxel": 0.1,
+              "sel": 2592000,
+              "vertex": 54889,
+              "mesh": 141
+            },
+            "kalori": {
+              "frame": 133,
+              "calls": 78,
+              "triangles": 88588,
+              "points": 0,
+              "lines": 0
+            },
+            "isi": {
+              "mesin-induk": "mesin-induk-4tak-estimasi",
+              "generator-1": "man-l23-30h",
+              "generator-2": "man-l23-30h",
+              "pompa-air-laut-1": "shinko-gj-80-25",
+              "pompa-air-laut-2": "shinko-gj-80-25",
+              "pompa-air-tawar-1": "pompa-sentrifugal-generik",
+              "pompa-air-tawar-2": "pompa-sentrifugal-generik",
+              "pompa-lo-1": "pompa-ulir-generik",
+              "pompa-lo-2": "pompa-ulir-generik",
+              "saringan-1": "saringan-air-laut",
+              "saringan-2": "saringan-air-laut",
+              "cooler-lo": "cooler-shell-tube",
+              "cooler-jw": "cooler-shell-tube",
+              "katup-termostatik": "katup-termostatik-3-arah",
+              "tangki-ekspansi": "tangki-ekspansi",
+              "filter-lo": "filter-oli-duplex",
+              "purifier-lo": "alfa-laval-mab-206s-24",
+              "kompresor-1": "tanabe-h-74",
+              "kompresor-2": "tanabe-h-74",
+              "botol-angin-1": "botol-angin",
+              "botol-angin-2": "botol-angin"
+            },
+            "flow": {
+              "aktif": true,
+              "links": 56,
+              "warnings": []
+            }
+          }
+        },
+        {
+          "adegan": "hp-sudut-3-4",
+          "png": "produksi/kamar-mesin-r01/agensi/qa/r01/render/hp-sudut-3-4.webp",
+          "status": {
+            "mode": "orbit",
+            "level": "lantai",
+            "sistem": null,
+            "xray": false,
+            "label": true,
+            "alir": true,
+            "tur": null,
+            "ringkasan": {
+              "ok": 46,
+              "bentrok": 0,
+              "putus": 0,
+              "panjang_m": 157.312188,
+              "link": 46
+            },
+            "frames": 114,
+            "ao": {
+              "ms": 262,
+              "voxel": 0.1,
+              "sel": 2592000,
+              "vertex": 54889,
+              "mesh": 141
+            },
+            "kalori": {
+              "frame": 148,
               "calls": 150,
               "triangles": 81964,
               "points": 0,
@@ -837,6 +1537,8 @@
           "adegan": "hp-sudut-depan",
           "png": "produksi/kamar-mesin-r01/agensi/qa/r01/render/hp-sudut-depan.webp",
           "status": {
+            "mode": "orbit",
+            "level": "lantai",
             "sistem": null,
             "xray": false,
             "label": true,
@@ -849,16 +1551,16 @@
               "panjang_m": 157.312188,
               "link": 46
             },
-            "frames": 34,
+            "frames": 130,
             "ao": {
-              "ms": 209,
+              "ms": 262,
               "voxel": 0.1,
               "sel": 2592000,
               "vertex": 54889,
               "mesh": 141
             },
             "kalori": {
-              "frame": 68,
+              "frame": 164,
               "calls": 151,
               "triangles": 82036,
               "points": 0,
@@ -898,6 +1600,8 @@
           "adegan": "hp-sudut-belakang",
           "png": "produksi/kamar-mesin-r01/agensi/qa/r01/render/hp-sudut-belakang.webp",
           "status": {
+            "mode": "orbit",
+            "level": "lantai",
             "sistem": null,
             "xray": false,
             "label": true,
@@ -910,16 +1614,16 @@
               "panjang_m": 157.312188,
               "link": 46
             },
-            "frames": 51,
+            "frames": 146,
             "ao": {
-              "ms": 209,
+              "ms": 262,
               "voxel": 0.1,
               "sel": 2592000,
               "vertex": 54889,
               "mesh": 141
             },
             "kalori": {
-              "frame": 85,
+              "frame": 180,
               "calls": 151,
               "triangles": 82036,
               "points": 0,
@@ -959,6 +1663,8 @@
           "adegan": "hp-sudut-kiri",
           "png": "produksi/kamar-mesin-r01/agensi/qa/r01/render/hp-sudut-kiri.webp",
           "status": {
+            "mode": "orbit",
+            "level": "lantai",
             "sistem": null,
             "xray": false,
             "label": true,
@@ -971,16 +1677,16 @@
               "panjang_m": 157.312188,
               "link": 46
             },
-            "frames": 68,
+            "frames": 161,
             "ao": {
-              "ms": 209,
+              "ms": 262,
               "voxel": 0.1,
               "sel": 2592000,
               "vertex": 54889,
               "mesh": 141
             },
             "kalori": {
-              "frame": 102,
+              "frame": 195,
               "calls": 151,
               "triangles": 82036,
               "points": 0,
@@ -1020,6 +1726,8 @@
           "adegan": "hp-sudut-kanan",
           "png": "produksi/kamar-mesin-r01/agensi/qa/r01/render/hp-sudut-kanan.webp",
           "status": {
+            "mode": "orbit",
+            "level": "lantai",
             "sistem": null,
             "xray": false,
             "label": true,
@@ -1032,16 +1740,16 @@
               "panjang_m": 157.312188,
               "link": 46
             },
-            "frames": 85,
+            "frames": 176,
             "ao": {
-              "ms": 209,
+              "ms": 262,
               "voxel": 0.1,
               "sel": 2592000,
               "vertex": 54889,
               "mesh": 141
             },
             "kalori": {
-              "frame": 119,
+              "frame": 210,
               "calls": 151,
               "triangles": 82036,
               "points": 0,
@@ -1081,6 +1789,8 @@
           "adegan": "hp-sudut-atas",
           "png": "produksi/kamar-mesin-r01/agensi/qa/r01/render/hp-sudut-atas.webp",
           "status": {
+            "mode": "orbit",
+            "level": "lantai",
             "sistem": null,
             "xray": false,
             "label": true,
@@ -1093,16 +1803,16 @@
               "panjang_m": 157.312188,
               "link": 46
             },
-            "frames": 99,
+            "frames": 189,
             "ao": {
-              "ms": 209,
+              "ms": 262,
               "voxel": 0.1,
               "sel": 2592000,
               "vertex": 54889,
               "mesh": 141
             },
             "kalori": {
-              "frame": 133,
+              "frame": 223,
               "calls": 151,
               "triangles": 82036,
               "points": 0,
@@ -1142,6 +1852,8 @@
           "adegan": "hp-sistem-air-laut",
           "png": "produksi/kamar-mesin-r01/agensi/qa/r01/render/hp-sistem-air-laut.webp",
           "status": {
+            "mode": "orbit",
+            "level": "lantai",
             "sistem": "air-laut",
             "xray": false,
             "label": true,
@@ -1154,16 +1866,16 @@
               "panjang_m": 157.312188,
               "link": 46
             },
-            "frames": 121,
+            "frames": 209,
             "ao": {
-              "ms": 209,
+              "ms": 262,
               "voxel": 0.1,
               "sel": 2592000,
               "vertex": 54889,
               "mesh": 141
             },
             "kalori": {
-              "frame": 155,
+              "frame": 243,
               "calls": 171,
               "triangles": 119820,
               "points": 0,
@@ -1203,6 +1915,8 @@
           "adegan": "hp-xray-semua",
           "png": "produksi/kamar-mesin-r01/agensi/qa/r01/render/hp-xray-semua.webp",
           "status": {
+            "mode": "orbit",
+            "level": "lantai",
             "sistem": null,
             "xray": true,
             "label": true,
@@ -1215,16 +1929,16 @@
               "panjang_m": 157.312188,
               "link": 46
             },
-            "frames": 137,
+            "frames": 223,
             "ao": {
-              "ms": 209,
+              "ms": 262,
               "voxel": 0.1,
               "sel": 2592000,
               "vertex": 54889,
               "mesh": 141
             },
             "kalori": {
-              "frame": 171,
+              "frame": 257,
               "calls": 150,
               "triangles": 81964,
               "points": 0,
@@ -1264,6 +1978,8 @@
           "adegan": "hp-tur-air-laut-4",
           "png": "produksi/kamar-mesin-r01/agensi/qa/r01/render/hp-tur-air-laut-4.webp",
           "status": {
+            "mode": "orbit",
+            "level": "lantai",
             "sistem": "air-laut",
             "xray": false,
             "label": true,
@@ -1286,18 +2002,18 @@
               "panjang_m": 157.312188,
               "link": 46
             },
-            "frames": 159,
+            "frames": 243,
             "ao": {
-              "ms": 209,
+              "ms": 262,
               "voxel": 0.1,
               "sel": 2592000,
               "vertex": 54889,
               "mesh": 141
             },
             "kalori": {
-              "frame": 193,
-              "calls": 44,
-              "triangles": 123548,
+              "frame": 277,
+              "calls": 45,
+              "triangles": 74612,
               "points": 0,
               "lines": 0
             },
@@ -1335,6 +2051,8 @@
           "adegan": "hp-tur-air-tawar-2",
           "png": "produksi/kamar-mesin-r01/agensi/qa/r01/render/hp-tur-air-tawar-2.webp",
           "status": {
+            "mode": "orbit",
+            "level": "lantai",
             "sistem": "air-tawar-jacket",
             "xray": false,
             "label": true,
@@ -1357,18 +2075,18 @@
               "panjang_m": 157.312188,
               "link": 46
             },
-            "frames": 178,
+            "frames": 262,
             "ao": {
-              "ms": 209,
+              "ms": 262,
               "voxel": 0.1,
               "sel": 2592000,
               "vertex": 54889,
               "mesh": 141
             },
             "kalori": {
-              "frame": 212,
-              "calls": 68,
-              "triangles": 79476,
+              "frame": 296,
+              "calls": 64,
+              "triangles": 78992,
               "points": 0,
               "lines": 0
             },
@@ -1406,6 +2124,8 @@
           "adegan": "hp-tukar-pompa-generik",
           "png": "produksi/kamar-mesin-r01/agensi/qa/r01/render/hp-tukar-pompa-generik.webp",
           "status": {
+            "mode": "orbit",
+            "level": "lantai",
             "sistem": null,
             "xray": false,
             "label": true,
@@ -1418,18 +2138,18 @@
               "panjang_m": 157.940473,
               "link": 46
             },
-            "frames": 196,
+            "frames": 278,
             "ao": {
-              "ms": 182,
+              "ms": 227,
               "voxel": 0.1,
               "sel": 2592000,
               "vertex": 55097,
               "mesh": 141
             },
             "kalori": {
-              "frame": 230,
-              "calls": 60,
-              "triangles": 145036,
+              "frame": 312,
+              "calls": 58,
+              "triangles": 113256,
               "points": 0,
               "lines": 0
             },
@@ -1467,6 +2187,8 @@
           "adegan": "hp-tukar-yanmar",
           "png": "produksi/kamar-mesin-r01/agensi/qa/r01/render/hp-tukar-yanmar.webp",
           "status": {
+            "mode": "orbit",
+            "level": "lantai",
             "sistem": null,
             "xray": false,
             "label": true,
@@ -1479,18 +2201,18 @@
               "panjang_m": 135.605415,
               "link": 46
             },
-            "frames": 213,
+            "frames": 291,
             "ao": {
-              "ms": 192,
+              "ms": 262,
               "voxel": 0.1,
               "sel": 2592000,
               "vertex": 49850,
               "mesh": 129
             },
             "kalori": {
-              "frame": 247,
-              "calls": 130,
-              "triangles": 73796,
+              "frame": 325,
+              "calls": 104,
+              "triangles": 69052,
               "points": 0,
               "lines": 0
             },

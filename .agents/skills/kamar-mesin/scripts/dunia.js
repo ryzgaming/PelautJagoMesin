@@ -763,11 +763,11 @@
     }
 
     // tiang penyangga flat, dipasang setelah perutean: tiang yang menabrak peralatan atau pipa dilewati
-    let tiangGrp = null;
+    let tiangGrp = null, tiangPos = [];
     function bangunTiang() {
       if ((o.ruang || 'panggung') !== 'panggung') return;
       if (tiangGrp) ruang.remove(tiangGrp);
-      tiangGrp = new THREE.Group(); tiangGrp.name = 'tiang';
+      tiangGrp = new THREE.Group(); tiangGrp.name = 'tiang'; tiangPos = [];
       const kt = Kit(), yF2 = ga.lantai.elevasi_m, bebas = 0.12, matTiang = matT('cat_bed', {warna: '#525a5d', grime: 0.5}, [0, 0]);
       const seg = [];
       for (const l of Object.values(hasil.links)) if (l.titik) for (let i = 0; i < l.titik.length - 1; i++) seg.push([l.titik[i], l.titik[i + 1], l.od_m / 2]);
@@ -781,7 +781,7 @@
         }
         return false;
       };
-      const tiang = (x, z, top) => { if (!kena(x, z, top)) kt.box(matTiang, [x - 0.06, yF2, z - 0.06], [x + 0.06, top, z + 0.06], 0.01); };
+      const tiang = (x, z, top) => { if (!kena(x, z, top)) tiangPos.push([x, z, yF2, top]) && kt.box(matTiang, [x - 0.06, yF2, z - 0.06], [x + 0.06, top, z + 0.06], 0.01); };
       for (const pf of ga.platform) {
         const top = pf.elevasi_m - 0.24;
         if (pf.id === 'flat-depan') { for (let z = -3.2; z <= 3.21; z += 3.2) tiang(pf.x[0] + 0.1, z, top); continue; }
@@ -804,6 +804,7 @@
       bangunPipa();
       bangunAliran();
       bangunTiang();
+      bangunPeta();
       bakeAO();
       terapkanTampilan();
     }
@@ -857,6 +858,7 @@
       '3/4': [-0.55, 0.62, 0.78], depan: [1, 0.35, 0.02], belakang: [-1, 0.35, 0.02], kanan: [0.02, 0.4, 1], kiri: [0.02, 0.4, -1], atas: [0.001, 1, 0.12],
     };
     function sudut(nama, instan) {
+      if (pov.aktif) { keluarPOV(); instan = true; }
       const d = V(SUDUT[nama] || SUDUT['3/4']).normalize();
       const jarak = 25 * Math.max(1, Math.pow(1.35 / Math.max(0.3, camera.aspect), 0.45));
       const pos = pusat.clone().addScaledVector(d, jarak);
@@ -940,6 +942,7 @@
         if (!box) continue;
         const p = new THREE.Vector3((box.min[0] + box.max[0]) / 2, box.max[1] + 0.25, (box.min[2] + box.max[2]) / 2);
         const s = layar(p);
+        if (pov.aktif && p.distanceTo(camera.position) > (mobile ? 9 : 13)) { if (el) el.style.display = 'none'; continue; }
         if (!el) { el = document.createElement('div'); el.className = 'km-label'; lapisLabel.appendChild(el); labelEl.set(id, el); }
         el.textContent = namaPendek(a);
         el.style.display = 'block';
@@ -964,6 +967,15 @@
       const L2 = st.tur.langkah;
       st.tur.i = Math.max(0, Math.min(L2.length - 1, i));
       const lk = L2[st.tur.i];
+      if (pov.aktif) {
+        const b = pilihBerdiri(lk.target);
+        st.tur.titik = b.c.clone();
+        st.tur.pilihan = b.best ? {az: b.best.az, el: 0, jarak: +b.best.pos.distanceTo(b.c).toFixed(2), terlihat: b.best.lihat, kandidat: b.kandidat, level: b.best.lv} : {kandidat: b.kandidat, terlihat: 0};
+        sorot(lk.target.jenis === 'alat' ? lk.target.id : (lk.target.jenis === 'port' ? lk.target.id.split('.')[0] : null));
+        if (b.best) { pov.level = b.best.lv; jalanKe(b.best.pos, b.c, 1.6); }
+        emit('tur', {sistem: st.tur.sistem, i: st.tur.i, n: L2.length, teks: lk.teks, target: lk.target, nama: namaTarget(lk.target), pilihan: st.tur.pilihan});
+        return;
+      }
       const s = pilihSudut(lk.target);
       st.tur.pilihan = {az: s.best.az, el: s.best.el, jarak: +s.best.pos.distanceTo(s.c).toFixed(2), terlihat: s.best.lihat, kandidat: s.kandidat.length};
       st.tur.titik = s.c.clone();
@@ -1063,6 +1075,166 @@
       return laporan;
     }
 
+    // ------------------------------------------------------------------ mode POV (sudut pandang orang di kamar mesin)
+    // Kamera setinggi mata, menoleh dengan geser, berjalan dengan joystick/WASD, tidak menembus mesin, pipa, tiang
+    // atau sumur mesin. Peta jalan per level (lantai + flat) dibangun dari kotak peralatan dan rute pipa.
+    const MATA = 1.62, BADAN = 0.3, CS_PETA = 0.1;
+    const pov = {aktif: false, pos: new THREE.Vector3(), yaw: -Math.PI / 2, pitch: -0.08, level: 'lantai', gerak: [0, 0], kunci: new Set(), anim: null};
+    let peta = null;
+    function bangunPeta() {
+      const nx = Math.ceil(L / CS_PETA), z0 = -7.2, nz = Math.ceil(14.4 / CS_PETA);
+      const lubang = ga.lantai.lubang || [];
+      const level = [{id: 'lantai', y: ga.lantai.elevasi_m, area: (x, z) => x > 0.35 && x < L - 0.35 && Math.abs(z) < R.setengahLebar(ga, ga.lantai.elevasi_m + 1) - 0.4 && !lubang.some((h) => x > h.x[0] - 0.25 && x < h.x[1] + 0.25 && z > h.z[0] - 0.25 && z < h.z[1] + 0.25)}]
+        .concat(ga.platform.map((pf) => ({id: pf.id, y: pf.elevasi_m, area: (x, z) => x > pf.x[0] + 0.35 && x < pf.x[1] - 0.35 && z > pf.z[0] + 0.35 && z < pf.z[1] - 0.35})));
+      const seg = [];
+      for (const l of Object.values(hasil.links)) if (l.titik) for (let i = 0; i < l.titik.length - 1; i++) seg.push([l.titik[i], l.titik[i + 1], l.od_m / 2]);
+      for (const k of Object.values(hasil.kolektor)) seg.push([k.garis[0], k.garis[1], k.od_m / 2]);
+      peta = {nx, nz, z0, level: {}};
+      for (const lv of level) {
+        const g = new Uint8Array(nx * nz), y0 = lv.y + 0.08, y1 = lv.y + 1.75;
+        for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) g[i * nz + j] = lv.area((i + 0.5) * CS_PETA, z0 + (j + 0.5) * CS_PETA) ? 1 : 0;
+        const blok = (x0, x1, za, zb) => {
+          for (let i = Math.max(0, Math.floor(x0 / CS_PETA)); i <= Math.min(nx - 1, Math.floor(x1 / CS_PETA)); i++)
+            for (let j = Math.max(0, Math.floor((za - z0) / CS_PETA)); j <= Math.min(nz - 1, Math.floor((zb - z0) / CS_PETA)); j++) g[i * nz + j] = 0;
+        };
+        for (const a of w.alat.values()) { const kb = a.kotak; if (kb && kb.max[1] > y0 && kb.min[1] < y1) blok(kb.min[0] - BADAN, kb.max[0] + BADAN, kb.min[2] - BADAN, kb.max[2] + BADAN); }
+        for (const [p0, p1, r] of seg) if (Math.max(p0[1], p1[1]) + r > y0 && Math.min(p0[1], p1[1]) - r < y1) blok(Math.min(p0[0], p1[0]) - r - BADAN, Math.max(p0[0], p1[0]) + r + BADAN, Math.min(p0[2], p1[2]) - r - BADAN, Math.max(p0[2], p1[2]) + r + BADAN);
+        for (const [x, z, yb, yt] of tiangPos) if (yt > y0 && yb < y1) blok(x - 0.06 - BADAN, x + 0.06 + BADAN, z - 0.06 - BADAN, z + 0.06 + BADAN);
+        for (const t of ga.tangga || []) {
+          const a2 = t.bawah, b2 = t.atas, w2 = t.lebar_m / 2 + 0.05;
+          if (Math.max(a2[1], b2[1]) > y0 && Math.min(a2[1], b2[1]) < y1) blok(Math.min(a2[0], b2[0]), Math.max(a2[0], b2[0]), a2[2] - w2, a2[2] + w2);
+        }
+        peta.level[lv.id] = {y: lv.y, g};
+      }
+    }
+    function bebasDi(lv, x, z) {
+      const p = peta && peta.level[lv]; if (!p) return false;
+      const i = Math.floor(x / CS_PETA), j = Math.floor((z - peta.z0) / CS_PETA);
+      return i >= 0 && j >= 0 && i < peta.nx && j < peta.nz && p.g[i * peta.nz + j] === 1;
+    }
+    function terdekatBebas(lv, x, z, maks) {
+      if (bebasDi(lv, x, z)) return [x, z];
+      for (let r = CS_PETA; r <= (maks || 6); r += CS_PETA) for (let k = 0; k < 24; k++) {
+        const a = k / 24 * Math.PI * 2, xx = x + Math.cos(a) * r, zz = z + Math.sin(a) * r;
+        if (bebasDi(lv, xx, zz)) return [xx, zz];
+      }
+      return null;
+    }
+    function aturKameraPOV() {
+      camera.position.copy(pov.pos);
+      camera.rotation.order = 'YXZ'; camera.rotation.set(pov.pitch, pov.yaw, 0);
+    }
+    function tingkatY(lv) { return (peta.level[lv] || peta.level.lantai).y + MATA; }
+    function arahKe(dari, ke) { const d = ke.clone().sub(dari); return {yaw: Math.atan2(-d.x, -d.z), pitch: Math.atan2(d.y, Math.hypot(d.x, d.z))}; }
+    function masukPOV(x, z, lv, lihat) {
+      const p = terdekatBebas(lv || 'lantai', x, z, 8) || [x, z];
+      pov.level = lv || 'lantai'; pov.pos.set(p[0], tingkatY(pov.level), p[1]);
+      if (lihat) { const a = arahKe(pov.pos, lihat); pov.yaw = a.yaw; pov.pitch = Math.max(-0.9, Math.min(0.5, a.pitch)); }
+      pov.aktif = true; controls.enabled = false; anim = null; pov.anim = null;
+      camera.fov = mobile ? 68 : 62; camera.updateProjectionMatrix();
+      aturKameraPOV(); emit('mode', {mode: 'pov', level: pov.level});
+    }
+    function keluarPOV() {
+      pov.aktif = false; controls.enabled = true;
+      camera.fov = mobile ? 52 : 40; camera.updateProjectionMatrix();
+      emit('mode', {mode: 'orbit'});
+    }
+    function langkahPOV(dt) {
+      if (pov.anim) {
+        const a = pov.anim; a.t = Math.min(1, a.t + dt / a.d);
+        const e = a.t < 0.5 ? 2 * a.t * a.t : 1 - Math.pow(-2 * a.t + 2, 2) / 2;
+        pov.pos.lerpVectors(a.p0, a.p1, e);
+        let dy = a.yaw1 - a.yaw0; dy = Math.atan2(Math.sin(dy), Math.cos(dy));
+        pov.yaw = a.yaw0 + dy * e; pov.pitch = a.pitch0 + (a.pitch1 - a.pitch0) * e;
+        if (a.t >= 1) pov.anim = null;
+        aturKameraPOV(); return;
+      }
+      let f = -pov.gerak[1], s = pov.gerak[0];
+      const K = pov.kunci;
+      if (K.has('w') || K.has('arrowup')) f += 1; if (K.has('s') || K.has('arrowdown')) f -= 1;
+      if (K.has('d') || K.has('arrowright')) s += 1; if (K.has('a') || K.has('arrowleft')) s -= 1;
+      if (K.has('q')) pov.yaw += dt * 1.6; if (K.has('e')) pov.yaw -= dt * 1.6;
+      const v = (K.has('shift') ? 2.6 : 1.5) * dt, m = Math.hypot(f, s);
+      if (m > 0.01) {
+        const k = Math.min(1, m) / m, fx = -Math.sin(pov.yaw), fz = -Math.cos(pov.yaw), rx = Math.cos(pov.yaw), rz = -Math.sin(pov.yaw);
+        const dx = (fx * f + rx * s) * k * v, dz = (fz * f + rz * s) * k * v;
+        if (bebasDi(pov.level, pov.pos.x + dx, pov.pos.z + dz)) { pov.pos.x += dx; pov.pos.z += dz; }
+        else if (bebasDi(pov.level, pov.pos.x + dx, pov.pos.z)) pov.pos.x += dx;
+        else if (bebasDi(pov.level, pov.pos.x, pov.pos.z + dz)) pov.pos.z += dz;
+      }
+      pov.pos.y = tingkatY(pov.level);
+      aturKameraPOV();
+    }
+    function jalanKe(pos, lihat, detik) {
+      const a = arahKe(pos, lihat);
+      pov.anim = {p0: pov.pos.clone(), p1: pos.clone(), yaw0: pov.yaw, yaw1: a.yaw, pitch0: pov.pitch, pitch1: Math.max(-1.0, Math.min(0.6, a.pitch)), t: 0, d: detik ?? 1.4};
+    }
+    /** Pilih titik berdiri: 16 arah × 3 jarak × level lantai/flat; nilai = titik sampel terlihat dari mata. */
+    function pilihBerdiri(t) {
+      const box = kotakTarget(t), c = box.getCenter(new THREE.Vector3()), size = box.getSize(new THREE.Vector3());
+      const sampel = [c.clone(), c.clone().add(new THREE.Vector3(0, size.y * 0.35, 0)), c.clone().add(new THREE.Vector3(size.x * 0.3, 0, 0)), c.clone().add(new THREE.Vector3(-size.x * 0.3, 0, size.z * 0.3))];
+      const occ = penghalang().filter((m) => m.userData.alat !== t.id);
+      const rad = Math.max(0.5, Math.hypot(size.x, size.z) / 2);
+      const kand = [];
+      for (const lv of Object.keys(peta.level)) {
+        const y = tingkatY(lv);
+        if (y < c.y - 6 || y > c.y + 6) continue;
+        for (const jr of [1.6, 2.6, 3.8]) for (let k = 0; k < 16; k++) {
+          const a = k / 16 * Math.PI * 2, x = c.x + Math.cos(a) * (rad + jr), z = c.z + Math.sin(a) * (rad + jr);
+          if (!bebasDi(lv, x, z)) continue;
+          const pos = new THREE.Vector3(x, y, z);
+          let lihat = 0;
+          for (const sp of sampel) {
+            const d = sp.clone().sub(pos), l = d.length();
+            ray.set(pos, d.normalize()); ray.far = l - 0.05;
+            const hit = ray.intersectObjects(occ, false).filter((h) => !(h.object.material && h.object.material.transparent && h.object.material.opacity < 0.3));
+            if (!hit.length) lihat++;
+          }
+          const skor = lihat / sampel.length - 0.015 * pos.distanceTo(pov.pos) - 0.04 * jr - (lv === pov.level ? 0 : 0.12);
+          kand.push({pos, skor, lihat: lihat / sampel.length, lv, jr, az: k * 22.5});
+        }
+      }
+      kand.sort((p, q) => q.skor - p.skor);
+      return {c, best: kand[0], kandidat: kand.length};
+    }
+    function pindahLevel() {
+      if (!pov.aktif || !peta) return null;
+      let best = null;
+      for (const t of ga.tangga || []) for (const [dari, ke] of [[t.bawah, t.atas], [t.atas, t.bawah]]) {
+        const lvDari = Math.abs(dari[1] - ga.lantai.elevasi_m) < 0.2 ? 'lantai' : null;
+        const diLantai = pov.level === 'lantai';
+        if (diLantai !== !!lvDari) continue;
+        const d = Math.hypot(dari[0] - pov.pos.x, dari[2] - pov.pos.z);
+        if (!best || d < best.d) best = {d, ke};
+      }
+      if (!best) return null;
+      let tujuan = null;
+      if (pov.level === 'lantai') {
+        for (const lv of Object.keys(peta.level)) if (lv !== 'lantai') { const p = terdekatBebas(lv, best.ke[0], best.ke[2], 4); if (p && (!tujuan || Math.hypot(p[0] - best.ke[0], p[1] - best.ke[2]) < tujuan.d)) tujuan = {lv, p, d: Math.hypot(p[0] - best.ke[0], p[1] - best.ke[2])}; }
+      } else { const p = terdekatBebas('lantai', best.ke[0], best.ke[2], 4); if (p) tujuan = {lv: 'lantai', p}; }
+      if (!tujuan) return null;
+      pov.level = tujuan.lv;
+      const pos = new THREE.Vector3(tujuan.p[0], tingkatY(tujuan.lv), tujuan.p[1]);
+      const lihat = pos.clone().add(new THREE.Vector3(-Math.sin(pov.yaw), -0.3, -Math.cos(pov.yaw)));
+      jalanKe(pos, lihat, 1.3);
+      emit('mode', {mode: 'pov', level: pov.level});
+      return pov.level;
+    }
+    // menoleh dengan geser (satu jari / mouse), ketuk tetap memilih
+    let geser = null;
+    o.kanvas.addEventListener('pointerdown', (e) => { if (pov.aktif && !geser) { geser = {id: e.pointerId, x: e.clientX, y: e.clientY}; } });
+    o.kanvas.addEventListener('pointermove', (e) => {
+      if (!pov.aktif || !geser || e.pointerId !== geser.id) return;
+      const k = mobile ? 0.0055 : 0.0042;
+      pov.yaw += (e.clientX - geser.x) * k; pov.pitch = Math.max(-1.25, Math.min(1.1, pov.pitch + (e.clientY - geser.y) * k));
+      geser.x = e.clientX; geser.y = e.clientY; pov.anim = null;
+    });
+    const lepas = (e) => { if (geser && e.pointerId === geser.id) geser = null; };
+    o.kanvas.addEventListener('pointerup', lepas); o.kanvas.addEventListener('pointercancel', lepas);
+    root.addEventListener('keydown', (e) => { if (pov.aktif && !/input|textarea/i.test((e.target && e.target.tagName) || '')) pov.kunci.add(e.key.toLowerCase()); });
+    root.addEventListener('keyup', (e) => pov.kunci.delete(e.key.toLowerCase()));
+    root.addEventListener('blur', () => pov.kunci.clear());
+
     // ------------------------------------------------------------------ loop
     function ukur() {
       const r = o.kanvas.parentElement.getBoundingClientRect();
@@ -1079,7 +1251,7 @@
         camera.position.lerpVectors(anim.p0, anim.p1, e); controls.target.lerpVectors(anim.t0, anim.t1, e);
         if (anim.t >= 1) anim = null;
       }
-      controls.update();
+      if (pov.aktif) langkahPOV(dt); else controls.update();
       if (flow && flow.group.visible) flow.update(dt);
       if (st.sorot && objAlat.has(st.sorot)) {
         const k = 0.5 + 0.5 * Math.sin(now / 260);
@@ -1094,6 +1266,7 @@
     await rakit(null);
     ukur();
     sudut('3/4', true);
+    if ((o.mode || 'pov') === 'pov') masukPOV(15.9, -0.9, 'lantai', new THREE.Vector3(6.0, 2.3, -2.2));
     requestAnimationFrame(loop);
 
     const api = {
@@ -1110,8 +1283,19 @@
       tukar,
       kembalikan: async () => { for (const k of Object.keys(isi)) isi[k] = data.konfigurasi.isi[k]; await rakit(null); emit('tukar', null); },
       info: infoAlat,
-      fokus(id) { const s = pilihSudut({jenis: 'alat', id}); sorot(id); terbang(s.best.pos, s.c, 1.0); },
-      status: () => ({sistem: st.sistem, xray: st.xray, label: st.label, alir: st.alir, tur: st.tur ? {sistem: st.tur.sistem, i: st.tur.i, pilihan: st.tur.pilihan} : null,
+      fokus(id) {
+        sorot(id);
+        if (pov.aktif) { const b = pilihBerdiri({jenis: 'alat', id}); if (b.best) { pov.level = b.best.lv; jalanKe(b.best.pos, b.c, 1.4); } return; }
+        const s = pilihSudut({jenis: 'alat', id}); terbang(s.best.pos, s.c, 1.0);
+      },
+      mode(m, opsi2) {
+        if (m === 'pov') { const t = (opsi2 && opsi2.lihat) || new THREE.Vector3(6.0, 2.3, -2.2); masukPOV(opsi2 && opsi2.x !== undefined ? opsi2.x : 15.9, opsi2 && opsi2.z !== undefined ? opsi2.z : -0.9, (opsi2 && opsi2.level) || 'lantai', t); }
+        else sudut((opsi2 && opsi2.sudut) || '3/4', true);
+      },
+      gerak(x, y) { pov.gerak[0] = x; pov.gerak[1] = y; },
+      pindahLevel,
+      pov: () => ({aktif: pov.aktif, level: pov.level, pos: pov.pos.toArray().map((v) => +v.toFixed(2)), yaw: +pov.yaw.toFixed(3)}),
+      status: () => ({mode: pov.aktif ? 'pov' : 'orbit', level: pov.level, sistem: st.sistem, xray: st.xray, label: st.label, alir: st.alir, tur: st.tur ? {sistem: st.tur.sistem, i: st.tur.i, pilihan: st.tur.pilihan} : null,
         ringkasan: hasil.ringkasan, frames, ao: infoAO, kalori: renderer.info.render, isi: Object.assign({}, isi), flow: flow ? {aktif: flow.group.visible, links: flow.links().length, warnings: flow.warnings || []} : null}),
       rute: () => hasil,
       NAMA_MEDIA, CAT,

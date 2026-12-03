@@ -347,7 +347,7 @@ const {THREE,G,grp,mat,mesh,addInst,polarPlaces}=c;
     }
     for(const s of [-1,1]){
       const x=s*(0.92+.055);
-      addInst(g,G.boltGeom(.022,.010,.007,.086),steel,polarPlaces(12,.226,Math.PI/12,'x',[x,0.34,0],[s,0,0]));
+      c.tag(addInst(g,G.boltGeom(.022,.010,.007,.086),steel,polarPlaces(12,.226,Math.PI/12,'x',[x,0.34,0],[s,0,0])),'fasteners');
     }
     return {};
 };

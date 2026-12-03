@@ -1132,7 +1132,7 @@ function tempaMaterialSnapshot(mats){
   }
   const camera=new T.PerspectiveCamera(36,1,.001,120),controls=new T.OrbitControls(camera,canvas);
   controls.screenSpacePanning=true;
-  if(data.id==='shinko-gj-sim'&&window.__omTempaReconstruction){
+  if((data.id==='shinko-gj-sim'||data.id==='cooler-heater-shell-tube-r01')&&window.__omTempaReconstruction){
     await window.TempaReconstruction.mount({T,stage,sim,scene,renderer,canvas,camera,controls});return;
   }
   const bytes=fflate.gunzipSync(Uint8Array.from(atob(data.glb),c=>c.charCodeAt(0)));

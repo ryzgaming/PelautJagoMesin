@@ -200,10 +200,6 @@ for k,z in enumerate([-.335,.175]):
   for col in range(6):
    c=(-2.89+col*.089,1.265+row*.076,z);cut=ring('tube-bore',0,.0111,.025,c,steel,'z',16);bpy.context.view_layer.objects.active=o;m=o.modifiers.new('Tube hole matching display tube','BOOLEAN');m.operation='DIFFERENCE';m.object=cut;bpy.ops.object.modifier_apply(modifier=m.name);bpy.data.objects.remove(cut,do_unlink=True)
  record(o,'INT-CAC-TUBESHEET-%d'%k,'tc','COOL-CAC-TUBESHEET','Tube sheet berpori · ilustrasi',['D01:p290'],status='ILLUSTRATIVE',notes='36displaybores mateactual36displaytubes. Tubesheet presence/designinferredfromtubeheat exchanger; dimensions/countNOTOEM. Straightpassheaderlayout iseducational.')
- # Thin header chamber side walls joining sheet and exterior removable endcover.
- zz=-.365 if k==0 else .205
- for tag,c,size in [('top',(-2.66,1.69,zz),(.53,.008,.05)),('bottom',(-2.66,1.23,zz),(.53,.008,.05)),('left',(-2.925,1.46,zz),(.008,.46,.05)),('right',(-2.395,1.46,zz),(.008,.46,.05))]:
-  record(box('',c,size,dark,.0005),'INT-CAC-HEADER-%d-%s'%(k,tag),'tc','COOL-CAC-HEADER','Batas header air cooler · ilustrasi',['D01:p290'],shell=True,status='ILLUSTRATIVE',notes='Educationalheaderboundary only; actualOEMheaderpasses/baffles unknown.')
 # Actual four port openings through every displayed oil plate.
 for o in list(parts):
  if not o.name.startswith('INT-OIL-COOLER-PLATE-'):continue
@@ -278,12 +274,12 @@ for row in range(6):
   i=row*6+col+1;x=-2.89+col*.089;y=1.265+row*.076
   portmarker('PORT-CAC-TUBE-%02d-IN'%i,[x,y,-.33],[0,0,-1],.009,'INT-CAC-TUBE-%02d'%i)
   portmarker('PORT-CAC-TUBE-%02d-OUT'%i,[x,y,.17],[0,0,1],.009,'INT-CAC-TUBE-%02d'%i)
-# Each water-header perimeter is one hollow service frame, not four unrelated UI parts.
-for k in [0,1]:
- prefix='INT-CAC-HEADER-%d-'%k;oldparts=[o for o in parts if o.name.startswith(prefix)];oldids=[o.name for o in oldparts]
- parts[:]=[o for o in parts if o not in oldparts];inventory[:]=[p for p in inventory if p['id'] not in oldids]
- o=union_objects(oldparts,'INT-CAC-HEADER-%d'%k)
- record(o,'INT-CAC-HEADER-%d'%k,'tc','COOL-CAC-HEADER','Header berongga air cooler %d · ilustrasi'%(k+1),['D01:p290'],shell=True,status='ILLUSTRATIVE',notes='Four-wallheaderperimeter grouped asonehollowserviceframe. Tubesheet andoutercover remainseparate. ActualOEMpasses/headerconstructionunknown.')
+# Construct a single through-open water chamber perimeter per side. Both end
+# planes meet the current modeled tubesheet and interior shell, not its paint face.
+import runpy
+make_cac_header = runpy.run_path(str(SOURCE / 'cac_header_fit.py'))['author_header']
+for k in (0, 1):
+ record(make_cac_header(k,dark),'INT-CAC-HEADER-%d'%k,'tc','COOL-CAC-HEADER','Header berongga air cooler %d · ilustrasi'%(k+1),['D01:p290'],shell=True,status='ILLUSTRATIVE',notes='Seated between model tube sheet and inner casing. Actual OEM header details unknown.')
 # Six heads remain independently selectable after opening the combined legacy static meshes.
 oldheads=[o for o in parts if o.name.startswith('INT-HEAD-CAST-')];buckets=[([],[]) for _ in XC]
 for old in oldheads:

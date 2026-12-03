@@ -47,4 +47,4 @@ Alat bersama: [Engine Studio](../../agensi/engine-studio/README.md),
 
 ## Status 3 Desember 2026
 
-Integrasi kandidat menggunakan runtime bersama; perubahan ditinjau melalui [PR #78](https://github.com/ryzgaming/PelautJagoMesin/pull/78). QA belum lulus penuh. Lihat [status QA dan batas bukti](agensi/qa/STATUS.md) sebelum melanjutkan dengan AI lain. Keberadaan kode, tes otomatis atau manifest bukan bukti kandidat telah tampil dan diperiksa pada website asli. Produk katalog aktif belum diganti.
+Integrasi kandidat menggunakan runtime bersama; [PR #78](https://github.com/ryzgaming/PelautJagoMesin/pull/78) sudah digabung. Pemilik mengonfirmasi model 3D tampil di Alur, tetapi realisme visual belum memenuhi harapannya. Ini bukan persetujuan katalog. Perbaikan lanjutan bentuk/material serta pertemuan komponen sedang diperiksa independen melalui [PR #79](https://github.com/ryzgaming/PelautJagoMesin/pull/79). QA belum lulus penuh. Lihat [status QA dan batas bukti](agensi/qa/STATUS.md) sebelum melanjutkan dengan AI lain. Keberadaan kode, tes otomatis atau manifest bukan bukti kandidat telah tampil dan diperiksa pada website asli. Produk katalog aktif belum diganti.

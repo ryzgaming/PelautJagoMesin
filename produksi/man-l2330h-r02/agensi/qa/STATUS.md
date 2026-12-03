@@ -4,7 +4,51 @@ Diperbarui 3 Desember 2026 oleh pemeriksa independen `/root/man_final_qa`.
 
 **DRAF review, belum READY dan belum lulus penuh. Katalog aktif tidak diganti.** Pemilik boleh meninjau draf dengan batas yang dinyatakan di bawah; persetujuan publikasi/jual tetap terpisah. Agen pembuat bukan pemeriksa independen, dan jumlah agen/bagian bukan bukti kelengkapan OEM.
 
-## Geometri beku
+## Tindak lanjut realisme dari pemilik
+
+Pemilik mengonfirmasi model kandidat tampil langsung di Alur, tetapi tampilannya
+belum cukup realistis. Ini bukan persetujuan katalog atau kelulusan mutu visual.
+Checkpoint gabungan 3 Desember 2026 memakai manifest
+`5c5d799da5e3520ced3093dd1c8f882b791f624ec4211d98a26d8f94039b3c90`:
+
+- Exterior `756e43b332dcf62d11a8e0b78d86cac518f2494f0ce2d207428895228bce315e`: 50 mesh berubah; 99 lainnya identik. Cover/coaming, panel lengkung, seal dan grip diperbaiki. QA independen menerima 18 mating cover/seal/coaming/gasket dengan Boolean nol serta lingkup stud/frame/clamp yang diperiksa. Kandidat sebelumnya ditolak karena volume irisan yang nyata.
+- Internal `4689e3a52fed8fe9b303fadd4d21c9ef26ef6ad7f4341f4b632cebfb7c561ca8`: dua header air cooler berubah; 438 mesh lain serta tabel node/material tetap identik. Header duduk pada muka dalam casing. Sepuluh ray uji menunjukkan jarak sekitar 18 mm di belakang muka cat; ini ukuran model, bukan toleransi OEM. Kedua port terbuka; 72 span aliran cooler diperiksa pada 21 sampel per segmen.
+- Material `9a776e906bbdecbd9491d23442ea0cfab6308db68086c98e42e90d2b9bfcae05`: tiga preset, dua aturan node dan stage Tempa MAN. Material lainnya mempertahankan intensitas lingkungan sebelumnya. Bukan bake AO dan bukan preset global baru.
+
+Geometri gabungan menghitung **914 mesh dan 417.999 segitiga aktif** dari GLB dan
+scene WebGL. Baseline, flow, port, tur serta override X-ray M1 tetap. Hanya enam
+blob privat baru diunggah, 39 dipakai ulang; seluruh 45 checksum remote cocok.
+Riwayat unik dipertahankan dan katalog aktif tidak diganti.
+
+Garis perimeter besar cooler terbukti tetap ada pada kondisi lama tanpa bayangan
+dan dengan material netral; sumbernya permukaan header/casing yang hampir
+coplanar. Koreksi geometri menghilangkan artefak utama pada closeup gabungan.
+Boolean mentah sebelum welding vertex ekspor bukan bukti yang cukup; audit
+menggunakan salinan QA dengan welding 1 µm dan melaporkan batas itu. Beberapa
+garis tipis/tekstur tepi masih terlihat; jangan menyatakan seluruh permukaan
+bebas artefak atau menganggap semua bercak sebagai overlap tanpa pemeriksaan.
+
+Checkpoint fixture `5731de62…` melewati pengujian desktop 1280×800 dan HP
+390×844 untuk Start/Jeda, X-ray, eksplor injektor 12 bagian, pergantian template,
+resize, sesi/canvas tetap dan anggaran shadow 2048/1024. Kondisi diam tidak
+memperbarui shadow map. Perbandingan kamera sama menunjukkan komponen internal
+kecil sudah gelap pada look terdahulu; ini batas keterbacaan yang tetap dicatat,
+bukan alasan meluluskan seluruh materi belajar. Teks template terang juga
+memerlukan koreksi kontras terpisah dari kualitas model.
+
+Perbandingan keseluruhan sebelum–sesudah memiliki kamera, viewport dan pose yang
+sama. Bentuk serta respons material membaik, tetapi header tinggi, fasia
+instrumen kecil di dekat alternator, turbo dan beberapa permukaan masih
+sederhana. Kotak besar sisi depan adalah rumah air cooler, bukan panel instrumen.
+Foto keluarga dan ilustrasi resmi bukan bukti exact-unit/arrangement.
+
+Hasil pemeriksaan tur terdampak, koreksi kontras dan status deployment yang
+selesai sesudah checkpoint ini dicatat pada **[PR #79](https://github.com/ryzgaming/PelautJagoMesin/pull/79)**.
+Tidak ada klaim setara Yanmar, READY, mutu visual penuh, atau persetujuan katalog.
+Bukti checkpoint awal di bawah tetap historis dan tidak dipindahkan otomatis
+menjadi kelulusan untuk aset baru.
+
+## Geometri checkpoint awal
 
 | Aset | SHA-256 |
 |---|---|

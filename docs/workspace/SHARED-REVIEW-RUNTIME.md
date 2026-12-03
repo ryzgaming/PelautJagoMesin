@@ -86,3 +86,14 @@ teaching view. Every step still requires independent desktop and emulated phone
 review before claiming compliance. `window.__omPreservedProbe()` reports exact
 asset hashes, operation state, subassembly members, camera and tour candidate
 metrics; it deliberately defaults to `UNVERIFIED`.
+
+MAN's optional `materials.stage.enabled` activates the existing shared
+`TempaStage` once within the preserved adapter. Its node rules override material
+mapping only for the declared asset and original component ID. Lighting, soft
+fill and floor settings are machine data; no global preset or mesh is rewritten.
+The adapter forwards actual operation, X-ray, spread and isolation state before
+rendering. Shadow maps are capped at 2048 desktop / 1024 phone, including a
+viewport change; moving refresh follows the shared 125 ms bound, and a paused
+clean frame does not redraw. Disposal removes the added fill, shadow maps and
+stage, restores prior scene state and source materials. This is an appearance
+candidate, not a claim that the engine geometry or all tour views are realistic.

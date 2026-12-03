@@ -36,6 +36,8 @@
     const ga = await ambilJSON(man.data.ga), konf = await ambilJSON(man.data.konfigurasi);
     const kartu = {};
     for (const p of man.data.kartu) { const k = await ambilJSON(p); kartu[k.id] = k; }
+    const zona = {};
+    for (const p of man.data.zona || []) { try { const z = await ambilJSON(p); zona[z.id] = z; } catch (e) { console.warn('zona tidak termuat', p, e); } }
     const sistem = [];
     for (const p of konf.sistem) sistem.push(await ambilJSON('model/' + p));
     const aset = {};
@@ -46,7 +48,7 @@
     try { presetTempa = await ambilRepo(man.preset_tempa); } catch (e) { console.warn('preset Tempa tidak termuat', e); }
     const mobile = matchMedia('(max-width: 760px), (pointer: coarse)').matches;
     const d = await KamarMesinDunia.mulai({kanvas: $('#km-kanvas'), lapisLabel: $('#km-label'), lapisAnotasi: $('#km-anotasi'),
-      data: {ga, kartu, sistem, konfigurasi: konf}, aset, gaya, presetTempa, mobile});
+      data: {ga, kartu, sistem, konfigurasi: konf, zona}, aset, gaya, presetTempa, mobile});
     $('#km-memuat').remove();
 
     const btn = {sistem: $('#km-btn-sistem'), tur: $('#km-btn-tur'), slot: $('#km-btn-slot'), label: $('#km-btn-label'), xray: $('#km-btn-xray')};
@@ -125,8 +127,19 @@
           (x.dari ? `<p class="km-kecil">Dari <b>${esc(x.dari)}</b><br>ke <b>${esc(x.ke)}</b></p>` : '') + `<p class="km-catatan">Rute dihasilkan router dari tata letak representatif (estimasi).</p>`);
         return;
       }
+      if (x.jenis === 'zona') {
+        const k = x.kartu || {}, BAS = {ESTIMATED: 'estimasi', GENERIC_ONLY: 'umum (generik)', DOCUMENTED: 'terdokumentasi'};
+        buka('info', kepala(x.nama) +
+          `<p><span class="km-chip">${esc(x.zona.nama)}</span>${x.tag ? `<span class="km-chip">${esc(x.tag)}</span>` : ''}<span class="km-lencana">${esc(BAS[x.basis] || x.basis)}</span></p>` +
+          `<dl class="km-makna"><dt>Fungsi</dt><dd>${esc(k.fungsi || '')}</dd><dt>Kenapa di sini</dt><dd>${esc(k.kenapa_di_sini || '')}</dd>` +
+          `<dt>Tersambung ke</dt><dd>${(k.tersambung || []).map((t) => `<span class="km-chip">${esc(t)}</span>`).join('')}</dd><dt>Bila gagal</dt><dd>${esc(k.bila_gagal || '')}</dd></dl>` +
+          (x.sumber && x.sumber.length ? `<p class="km-catatan">Sumber: ${x.sumber.map((s) => s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.judul)}</a>` : esc(s.judul)).join(' · ')}</p>` : '') +
+          `<p class="km-catatan">Ukuran dan posisi representatif, belum QA independen.</p>`);
+        return;
+      }
       const sistemNama = (x.sistem || []).map((id) => (d.sistem.find((s) => s.id === id) || {nama: id}).nama);
-      buka('info', kepala(x.nama) + (x.kartu ? `<p><b>${esc(x.kartu.nama)}</b><br><span class="km-lencana">${esc(x.kartu.status)}</span></p><p class="km-kecil">${esc(x.kartu.basis)}</p>${x.kartu.catatan ? `<p class="km-catatan">${esc(x.kartu.catatan)}</p>` : ''}` : '') +
+      const mk = x.makna ? `<dl class="km-makna"><dt>Fungsi</dt><dd>${esc(x.makna.fungsi)}</dd><dt>Kenapa di sini</dt><dd>${esc(x.makna.kenapa_di_sini)}</dd><dt>Bila gagal</dt><dd>${esc(x.makna.bila_gagal)}</dd></dl>` : '';
+      buka('info', kepala(x.nama) + mk + (x.kartu ? `<p><b>${esc(x.kartu.nama)}</b><br><span class="km-lencana">${esc(x.kartu.status)}</span></p><p class="km-kecil">${esc(x.kartu.basis)}</p>${x.kartu.catatan ? `<p class="km-catatan">${esc(x.kartu.catatan)}</p>` : ''}` : '') +
         `<p>${sistemNama.map((n) => `<span class="km-chip">${esc(n)}</span>`).join('')}</p>` +
         (x.ports.length ? '<div>' + x.ports.map((p) => `<div class="km-port"><span>${esc(p.id.replace(/_/g, ' '))} · DN${p.dn}</span><span class="${p.status === 'ok' ? 'km-ok' : p.status === 'fase 2' ? 'km-fase' : 'km-putus'}">${esc(p.label || p.status)}</span></div>`).join('') + '</div>' : '') +
         (x.kandidat && x.kandidat.length > 1 ? `<p class="km-kecil" style="margin-top:10px">Isi slot lain yang cocok:</p>` + x.kandidat.map((k) => `<button class="km-btn" style="margin:2px;min-height:34px" data-kartu="${k.id}" aria-pressed="${k.aktif}">${esc(k.nama.replace(/ \(.*\)$/, ''))}</button>`).join('') : ''));
@@ -168,7 +181,7 @@
       <p class="km-kecil">Sistem aktif: air laut, air tawar jacket, minyak lumas, udara start. Bahan bakar dan gas buang menyusul.</p>
       <p class="km-catatan">Belum lulus QA independen. Sumber dan status data: produksi/kamar-mesin-r01/agensi/referensi/SUMBER.md</p>`);
 
-    window.__kamar = {d, siap: true, data: {ga, kartu, sistem, konfigurasi: konf}};
+    window.__kamar = {d, siap: true, data: {ga, kartu, sistem, konfigurasi: konf, zona}};
   }
   mulai().catch((e) => { console.error(e); const m = $('#km-memuat'); if (m) m.textContent = 'Kamar mesin gagal dimuat: ' + e.message; window.__kamar = {siap: false, galat: String(e)}; });
 })();

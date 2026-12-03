@@ -46,7 +46,18 @@ const idAlat = new Set();
 for (const a of [...ga.tetap, ...ga.slot]) { if (idAlat.has(a.id)) salah.push(`id alat ganda: ${a.id}`); idAlat.add(a.id); }
 for (const s of ga.slot) if (!konf.isi[s.id]) salah.push(`konfigurasi ${namaKonf}: slot ${s.id} belum diisi`);
 
-const w = R.dunia({ga, kartu, sistem, isi: konf.isi});
+await import(join(here, 'zona.js'));
+const Z = globalThis.KamarMesinZona;
+const zonaData = {}, rintangan = [];
+for (const pen of ga.zona || []) {
+  const fz = join(model, 'zona', pen.id + '.json');
+  if (!existsSync(fz)) continue;
+  const zd = baca(fz);
+  zonaData[pen.id] = zd;
+  for (const e of Z.cek(zd, {ga, penempatan: pen}).salah) salah.push(`zona ${pen.id}: ${e}`);
+  rintangan.push(...Z.kotakDunia(ga, zd, pen));
+}
+const w = R.dunia({ga, kartu, sistem, isi: konf.isi, rintangan});
 salah.push(...w.masalah);
 const idLink = new Set(), portDipakai = new Map();
 for (const s of sistem) {

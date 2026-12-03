@@ -194,6 +194,27 @@
       "label": "Keluar cooler generator No.2"
     },
     {
+      "id": "sw-18",
+      "dari": "hdr-sw-dg.dg3",
+      "ke": "generator-3.sw_masuk",
+      "dn": 80,
+      "label": "Masuk cooler generator No.3",
+      "katup": [
+        {
+          "di": "akhir",
+          "jenis": "kupu-kupu",
+          "jarak_m": 0.3
+        }
+      ]
+    },
+    {
+      "id": "sw-19",
+      "dari": "generator-3.sw_keluar",
+      "ke": "hdr-sw-buang-kiri.dg3",
+      "dn": 80,
+      "label": "Keluar cooler generator No.3"
+    },
+    {
       "id": "sw-17",
       "dari": "hdr-sw-buang-kiri.ob",
       "ke": "ob-kiri.masuk",

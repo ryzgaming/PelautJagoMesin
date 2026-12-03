@@ -1,0 +1,4635 @@
+{
+ "schema": "kamar-mesin/zona@1",
+ "id": "genset",
+ "nama": "Generator area (3 genset diesel)",
+ "lantai": "geladak-2",
+ "area": {
+  "x": [
+   1.0,
+   22.6
+  ],
+  "z": [
+   -9.2,
+   -4.6
+  ],
+  "tinggi_m": 4.2
+ },
+ "status": "REPRESENTATIF",
+ "makna": {
+  "fungsi": "Pembangkit listrik utama kapal: tiga genset diesel 4-tak memutar alternator 440 V untuk semua pompa, kompresor, lampu dan navigasi.",
+  "kenapa_di_sini": "Di geladak 2 di atas ruang botol angin dan pompa, dekat jalur kabel ke ECR; tiga unit memberi cadangan N+1 bahkan saat satu genset sedang overhaul.",
+  "bila_gagal": "Satu genset trip: PMS menyalakan unit standby. Semua genset hilang: blackout, M/E berhenti, emergency generator mengambil beban darurat."
+ },
+ "catatan": "Genset sendiri digambar dari kartu slot generator-1/2/3 (man-l23-30h); zona ini hanya perlengkapan di sekitarnya. Posisi item mengasumsikan slot dipindah ke x lokal 3,87/10,81/17,75, z 1,9, rot_y 180. Pipa FO/HT-LT/udara start/gas buang adalah rute, bukan isi zona.",
+ "material": {
+  "muka_gauge": {
+   "preset": "keramik",
+   "warna": "#fbfaf4"
+  },
+  "kuning": {
+   "preset": "cat_pelindung",
+   "warna": "#e3b51c"
+  },
+  "hijau_marka": {
+   "preset": "cat_pipa",
+   "warna": "#2e9e5b"
+  },
+  "kuning_hitam": {
+   "preset": "cat_pelindung",
+   "warna": "#3a3a2a"
+  },
+  "merah": {
+   "preset": "cat_merah"
+  },
+  "baja": {
+   "preset": "cat_pipa",
+   "warna": "#b4babd",
+   "rough": 0.45
+  },
+  "galvanis": {
+   "preset": "baja_seng"
+  },
+  "baja_gelap": {
+   "preset": "cat_pipa",
+   "warna": "#5e666b"
+  },
+  "bed": {
+   "preset": "cat_bed",
+   "warna": "#5b6b63"
+  },
+  "bed_gelap": {
+   "preset": "cat_bed",
+   "warna": "#3d4642"
+  },
+  "cat_bantu": {
+   "preset": "cat_mesin",
+   "warna": "#8dbf9c"
+  },
+  "cat_gelap": {
+   "preset": "cat_mesin",
+   "warna": "#5f7f6a"
+  },
+  "cat_bb": {
+   "preset": "cat_mesin",
+   "warna": "#6d6a5f"
+  },
+  "motor": {
+   "preset": "cat_motor",
+   "warna": "#7f9aa8"
+  },
+  "panel": {
+   "preset": "cat_mesin",
+   "warna": "#c9ccc8"
+  },
+  "panel_abu": {
+   "preset": "cat_mesin",
+   "warna": "#8f969a"
+  },
+  "kuningan": {
+   "preset": "kuningan"
+  },
+  "manometer": {
+   "preset": "rumah_manometer"
+  },
+  "kabel": {
+   "preset": "karet",
+   "warna": "#1c1c1c"
+  },
+  "putih_lampu": {
+   "preset": "keramik",
+   "warna": "#f1efe8"
+  },
+  "pipa_tawar": {
+   "preset": "cat_pipa"
+  },
+  "pipa_udara": {
+   "preset": "cat_pipa"
+  },
+  "pipa_bb": {
+   "preset": "cat_pipa"
+  },
+  "pita_biru": {
+   "preset": "cat_pipa",
+   "warna": "#2f6fbf"
+  },
+  "pita_cokelat": {
+   "preset": "cat_pipa",
+   "warna": "#7a4a24"
+  },
+  "pita_abu": {
+   "preset": "cat_pipa",
+   "warna": "#c9ced6"
+  }
+ },
+ "templat": {
+  "monorail": [
+   {
+    "p": "kotak",
+    "a": [
+     -1.5,
+     3.88,
+     -0.006
+    ],
+    "b": [
+     3.3,
+     4.0,
+     0.006
+    ],
+    "m": "kuning"
+   },
+   {
+    "p": "kotak",
+    "a": [
+     -1.5,
+     3.86,
+     -0.075
+    ],
+    "b": [
+     3.3,
+     3.88,
+     0.075
+    ],
+    "m": "kuning"
+   },
+   {
+    "p": "kotak",
+    "a": [
+     -1.5,
+     4.0,
+     -0.075
+    ],
+    "b": [
+     3.3,
+     4.02,
+     0.075
+    ],
+    "m": "kuning"
+   },
+   {
+    "p": "kotak",
+    "a": [
+     -1.35,
+     4.02,
+     -0.05
+    ],
+    "b": [
+     -1.25,
+     4.2,
+     0.05
+    ],
+    "m": "baja_gelap"
+   },
+   {
+    "p": "kotak",
+    "a": [
+     -1.42,
+     4.17,
+     -0.12
+    ],
+    "b": [
+     -1.18,
+     4.2,
+     0.12
+    ],
+    "m": "baja_gelap"
+   },
+   {
+    "p": "kotak",
+    "a": [
+     0.8,
+     4.02,
+     -0.05
+    ],
+    "b": [
+     0.9,
+     4.2,
+     0.05
+    ],
+    "m": "baja_gelap"
+   },
+   {
+    "p": "kotak",
+    "a": [
+     0.73,
+     4.17,
+     -0.12
+    ],
+    "b": [
+     0.97,
+     4.2,
+     0.12
+    ],
+    "m": "baja_gelap"
+   },
+   {
+    "p": "kotak",
+    "a": [
+     3.05,
+     4.02,
+     -0.05
+    ],
+    "b": [
+     3.15,
+     4.2,
+     0.05
+    ],
+    "m": "baja_gelap"
+   },
+   {
+    "p": "kotak",
+    "a": [
+     2.98,
+     4.17,
+     -0.12
+    ],
+    "b": [
+     3.22,
+     4.2,
+     0.12
+    ],
+    "m": "baja_gelap"
+   },
+   {
+    "p": "kotak",
+    "a": [
+     -1.5,
+     3.78,
+     -0.07
+    ],
+    "b": [
+     -1.44,
+     3.86,
+     0.07
+    ],
+    "m": "merah"
+   },
+   {
+    "p": "kotak",
+    "a": [
+     3.24,
+     3.78,
+     -0.07
+    ],
+    "b": [
+     3.3,
+     3.86,
+     0.07
+    ],
+    "m": "merah"
+   },
+   {
+    "p": "kotak",
+    "a": [
+     -0.76,
+     3.72,
+     -0.1
+    ],
+    "b": [
+     -0.44,
+     3.84,
+     0.1
+    ],
+    "m": "baja_gelap"
+   },
+   {
+    "p": "silinder",
+    "a": [
+     -0.69,
+     3.89,
+     -0.09
+    ],
+    "b": [
+     -0.69,
+     3.89,
+     0.09
+    ],
+    "r": 0.035,
+    "m": "baja"
+   },
+   {
+    "p": "silinder",
+    "a": [
+     -0.51,
+     3.89,
+     -0.09
+    ],
+    "b": [
+     -0.51,
+     3.89,
+     0.09
+    ],
+    "r": 0.035,
+    "m": "baja"
+   },
+   {
+    "p": "kotak",
+    "a": [
+     -0.72,
+     3.42,
+     -0.09
+    ],
+    "b": [
+     -0.48,
+     3.7,
+     0.09
+    ],
+    "m": "merah",
+    "r": 0.04
+   },
+   {
+    "p": "pipa",
+    "titik": [
+     [
+      -0.55,
+      3.42,
+      0
+     ],
+     [
+      -0.55,
+      3.08,
+      0
+     ]
+    ],
+    "r": 0.008,
+    "m": "baja_gelap"
+   },
+   {
+    "p": "pipa",
+    "titik": [
+     [
+      -0.68,
+      3.42,
+      0.06
+     ],
+     [
+      -0.68,
+      3.2,
+      0.06
+     ]
+    ],
+    "r": 0.006,
+    "m": "baja_gelap"
+   },
+   {
+    "p": "cincin",
+    "c": [
+     -0.55,
+     3.05,
+     0
+    ],
+    "sumbu": [
+     0,
+     0,
+     1
+    ],
+    "R": 0.04,
+    "t": 0.012,
+    "m": "kuning"
+   },
+   {
+    "p": "papan",
+    "c": [
+     1.0,
+     3.94,
+     0.078
+    ],
+    "n": [
+     0,
+     0,
+     1
+    ],
+    "w": 0.36,
+    "h": 0.08,
+    "teks": "SWL 1 t",
+    "warna": "#111111",
+    "warna_teks": "#f2c21b"
+   },
+   {
+    "p": "papan",
+    "c": [
+     1.0,
+     3.94,
+     -0.078
+    ],
+    "n": [
+     0,
+     0,
+     -1
+    ],
+    "w": 0.36,
+    "h": 0.08,
+    "teks": "SWL 1 t",
+    "warna": "#111111",
+    "warna_teks": "#f2c21b"
+   }
+  ],
+  "preheater": [
+   {
+    "p": "kotak",
+    "a": [
+     -0.42,
+     0,
+     -0.24
+    ],
+    "b": [
+     0.42,
+     0.08,
+     0.24
+    ],
+    "m": "bed_gelap"
+   },
+   {
+    "p": "kotak",
+    "a": [
+     -0.45,
+     0,
+     -0.27
+    ],
+    "b": [
+     0.45,
+     0.12,
+     -0.25
+    ],
+    "m": "kuning"
+   },
+   {
+    "p": "kotak",
+    "a": [
+     -0.45,
+     0,
+     0.25
+    ],
+    "b": [
+     0.45,
+     0.12,
+     0.27
+    ],
+    "m": "kuning"
+   },
+   {
+    "p": "kotak",
+    "a": [
+     -0.45,
+     0,
+     -0.27
+    ],
+    "b": [
+     -0.43,
+     0.12,
+     0.27
+    ],
+    "m": "kuning"
+   },
+   {
+    "p": "kotak",
+    "a": [
+     0.43,
+     0,
+     -0.27
+    ],
+    "b": [
+     0.45,
+     0.12,
+     0.27
+    ],
+    "m": "kuning"
+   },
+   {
+    "p": "silinder",
+    "a": [
+     -0.32,
+     0.45,
+     0
+    ],
+    "b": [
+     0.18,
+     0.45,
+     0
+    ],
+    "r": 0.15,
+    "m": "cat_bantu"
+   },
+   {
+    "p": "silinder",
+    "a": [
+     0.18,
+     0.45,
+     0
+    ],
+    "b": [
+     0.3,
+     0.45,
+     0
+    ],
+    "r": 0.11,
+    "m": "cat_gelap"
+   },
+   {
+    "p": "kotak",
+    "a": [
+     0.22,
+     0.08,
+     -0.12
+    ],
+    "b": [
+     0.4,
+     0.3,
+     0.12
+    ],
+    "m": "motor"
+   },
+   {
+    "p": "silinder",
+    "a": [
+     0.31,
+     0.3,
+     0
+    ],
+    "b": [
+     0.31,
+     0.38,
+     0
+    ],
+    "r": 0.05,
+    "m": "motor"
+   },
+   {
+    "p": "pipa",
+    "titik": [
+     [
+      -0.25,
+      0.6,
+      -0.08
+     ],
+     [
+      -0.25,
+      0.75,
+      -0.08
+     ],
+     [
+      -0.25,
+      0.75,
+      -0.3
+     ]
+    ],
+    "r": 0.035,
+    "m": "pipa_tawar"
+   },
+   {
+    "p": "pipa",
+    "titik": [
+     [
+      0.1,
+      0.6,
+      -0.08
+     ],
+     [
+      0.1,
+      0.62,
+      -0.08
+     ],
+     [
+      0.1,
+      0.62,
+      -0.3
+     ]
+    ],
+    "r": 0.035,
+    "m": "pipa_tawar"
+   },
+   {
+    "p": "cincin",
+    "c": [
+     -0.25,
+     0.75,
+     -0.2
+    ],
+    "sumbu": [
+     0,
+     0,
+     1
+    ],
+    "R": 0.042,
+    "t": 0.01,
+    "m": "pita_biru"
+   },
+   {
+    "p": "cincin",
+    "c": [
+     0.1,
+     0.62,
+     -0.2
+    ],
+    "sumbu": [
+     0,
+     0,
+     1
+    ],
+    "R": 0.042,
+    "t": 0.01,
+    "m": "pita_biru"
+   },
+   {
+    "p": "silinder",
+    "a": [
+     -0.05,
+     0.6,
+     0.0
+    ],
+    "b": [
+     -0.05,
+     0.7,
+     0.0
+    ],
+    "r": 0.03,
+    "m": "kuningan"
+   },
+   {
+    "p": "kotak",
+    "a": [
+     -0.35,
+     0.68,
+     0.02
+    ],
+    "b": [
+     0.35,
+     1.12,
+     0.22
+    ],
+    "m": "panel",
+    "r": 0.02
+   },
+   {
+    "p": "papan",
+    "c": [
+     0,
+     1.04,
+     0.225
+    ],
+    "n": [
+     0,
+     0,
+     1
+    ],
+    "w": 0.42,
+    "h": 0.07,
+    "teks": "HT PREHEATER",
+    "warna": "#1d2226",
+    "warna_teks": "#e8e8e8"
+   },
+   {
+    "p": "silinder",
+    "a": [
+     -0.12,
+     0.88,
+     0.226
+    ],
+    "b": [
+     -0.12,
+     0.88,
+     0.232
+    ],
+    "r": 0.04,
+    "m": "muka_gauge"
+   },
+   {
+    "p": "lampu",
+    "c": [
+     0.1,
+     0.9,
+     0.228
+    ],
+    "r": 0.02,
+    "warna": "#3bff6a"
+   },
+   {
+    "p": "lampu",
+    "c": [
+     0.2,
+     0.9,
+     0.228
+    ],
+    "r": 0.02,
+    "warna": "#ffb52e"
+   },
+   {
+    "p": "silinder",
+    "a": [
+     0.15,
+     0.78,
+     0.22
+    ],
+    "b": [
+     0.15,
+     0.78,
+     0.24
+    ],
+    "r": 0.025,
+    "m": "hitam"
+   }
+  ],
+  "laff": [
+   {
+    "p": "pipa",
+    "titik": [
+     [
+      -2.75,
+      4.18,
+      0
+     ],
+     [
+      -2.75,
+      3.75,
+      0
+     ],
+     [
+      0.5,
+      3.75,
+      0
+     ]
+    ],
+    "r": 0.022,
+    "m": "merah"
+   },
+   {
+    "p": "cincin",
+    "c": [
+     -2.75,
+     4.0,
+     0
+    ],
+    "sumbu": [
+     0,
+     1,
+     0
+    ],
+    "R": 0.026,
+    "t": 0.008,
+    "m": "merah"
+   },
+   {
+    "p": "silinder",
+    "a": [
+     -2.4,
+     3.73,
+     0
+    ],
+    "b": [
+     -2.4,
+     3.6,
+     0
+    ],
+    "r": 0.014,
+    "m": "merah"
+   },
+   {
+    "p": "silinder",
+    "a": [
+     -2.4,
+     3.6,
+     0
+    ],
+    "b": [
+     -2.4,
+     3.55,
+     0
+    ],
+    "r": 0.022,
+    "m": "kuningan",
+    "r2": 0.012
+   },
+   {
+    "p": "silinder",
+    "a": [
+     -1.5,
+     3.73,
+     0
+    ],
+    "b": [
+     -1.5,
+     3.6,
+     0
+    ],
+    "r": 0.014,
+    "m": "merah"
+   },
+   {
+    "p": "silinder",
+    "a": [
+     -1.5,
+     3.6,
+     0
+    ],
+    "b": [
+     -1.5,
+     3.55,
+     0
+    ],
+    "r": 0.022,
+    "m": "kuningan",
+    "r2": 0.012
+   },
+   {
+    "p": "silinder",
+    "a": [
+     -0.6,
+     3.73,
+     0
+    ],
+    "b": [
+     -0.6,
+     3.6,
+     0
+    ],
+    "r": 0.014,
+    "m": "merah"
+   },
+   {
+    "p": "silinder",
+    "a": [
+     -0.6,
+     3.6,
+     0
+    ],
+    "b": [
+     -0.6,
+     3.55,
+     0
+    ],
+    "r": 0.022,
+    "m": "kuningan",
+    "r2": 0.012
+   },
+   {
+    "p": "silinder",
+    "a": [
+     0.2,
+     3.73,
+     0
+    ],
+    "b": [
+     0.2,
+     3.6,
+     0
+    ],
+    "r": 0.014,
+    "m": "merah"
+   },
+   {
+    "p": "silinder",
+    "a": [
+     0.2,
+     3.6,
+     0
+    ],
+    "b": [
+     0.2,
+     3.55,
+     0
+    ],
+    "r": 0.022,
+    "m": "kuningan",
+    "r2": 0.012
+   },
+   {
+    "p": "bola",
+    "c": [
+     -1.5,
+     4.17,
+     0.05
+    ],
+    "r": 0.06,
+    "m": "putih",
+    "sy": 0.5
+   },
+   {
+    "p": "lampu",
+    "c": [
+     -1.5,
+     4.14,
+     0.05
+    ],
+    "r": 0.012,
+    "warna": "#ff4040"
+   },
+   {
+    "p": "bola",
+    "c": [
+     1.6,
+     4.17,
+     0.05
+    ],
+    "r": 0.06,
+    "m": "putih",
+    "sy": 0.5
+   },
+   {
+    "p": "lampu",
+    "c": [
+     1.6,
+     4.14,
+     0.05
+    ],
+    "r": 0.012,
+    "warna": "#ff4040"
+   },
+   {
+    "p": "kotak",
+    "a": [
+     -2.85,
+     3.95,
+     -0.06
+    ],
+    "b": [
+     -2.65,
+     4.05,
+     0.06
+    ],
+    "m": "merah"
+   }
+  ]
+ },
+ "item": [
+  {
+   "id": "monorail-dg1",
+   "tag": "DG1-LB",
+   "nama": "Monorail angkat + chain block DG No.1",
+   "kategori": "angkat",
+   "pos": [
+    3.87,
+    0,
+    1.9
+   ],
+   "rot_y": 0,
+   "templat": "monorail",
+   "kartu": {
+    "fungsi": "Mengangkat cylinder head (±166 kg dengan rocker), liner dan piston saat overhaul genset.",
+    "kenapa_di_sini": "Balok sejajar garis silinder dan berlanjut ke celah depan genset, sebagai tempat menurunkan komponen; ujung turbo dibiarkan bebas untuk riser gas buang.",
+    "tersambung": [
+     "generator-1 (cylinder head, piston)",
+     "struktur deckhead geladak 3"
+    ],
+    "bila_gagal": "Komponen berat diangkat manual: risiko cedera dan overhaul molor, genset lama tidak tersedia."
+   },
+   "basis": "ESTIMATED",
+   "sumber": [
+    "S1"
+   ]
+  },
+  {
+   "id": "preheater-dg1",
+   "tag": "DG1-PH",
+   "nama": "HT preheater + pompa sirkulasi DG No.1",
+   "kategori": "mesin",
+   "pos": [
+    1.9700000000000002,
+    0,
+    3.27
+   ],
+   "rot_y": 0,
+   "templat": "preheater",
+   "kartu": {
+    "fungsi": "Menjaga air jacket HT genset standby tetap ±60–70 °C dengan elemen listrik dan pompa sirkulasi.",
+    "kenapa_di_sini": "Di sisi walkway dekat ujung bebas, tempat pompa HT dan katup termostat genset berada, jadi pipanya pendek.",
+    "tersambung": [
+     "generator-1 (HT jacket in/out)",
+     "MSB (suplai 440 V)",
+     "PMS (status siap start)"
+    ],
+    "bila_gagal": "Genset standby dingin: start lambat, beban berat saat sinkron, dan keausan liner bertambah."
+   },
+   "basis": "DOCUMENTED",
+   "sumber": [
+    "S1"
+   ]
+  },
+  {
+   "id": "laff-dg1",
+   "tag": "DG1-FF",
+   "nama": "Detektor api + nozzle water-mist LAFF DG No.1",
+   "kategori": "keselamatan",
+   "pos": [
+    3.87,
+    0,
+    1.22
+   ],
+   "rot_y": 0,
+   "templat": "laff",
+   "kartu": {
+    "fungsi": "Mendeteksi panas/asap dan menyemprot kabut air ke turbo, manifold dan pompa injeksi tanpa harus mematikan ruang mesin.",
+    "kenapa_di_sini": "Di atas titik rawan api genset (permukaan panas dan pipa FO); SOLAS mewajibkan local application untuk mesin pembangkit di kamar mesin >500 m³.",
+    "tersambung": [
+     "pompa/katup seksi LAFF (di luar zona)",
+     "panel alarm kebakaran ECR"
+    ],
+    "bila_gagal": "Api kecil dari semburan FO membesar sampai CO₂ total harus dilepas dan seluruh kamar mesin dievakuasi."
+   },
+   "basis": "DOCUMENTED",
+   "sumber": [
+    "S3",
+    "S4"
+   ]
+  },
+  {
+   "id": "tanda-dg1",
+   "tag": "DG1-TG",
+   "nama": "Tiang tag DG No.1 + APAR busa 9 L",
+   "kategori": "keselamatan",
+   "pos": [
+    5.12,
+    0,
+    3.3
+   ],
+   "rot_y": 0,
+   "bentuk": [
+    {
+     "p": "kotak",
+     "a": [
+      -0.18,
+      0,
+      -0.14
+     ],
+     "b": [
+      0.18,
+      0.04,
+      0.14
+     ],
+     "m": "bed_gelap"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      -0.03,
+      0.04,
+      -0.03
+     ],
+     "b": [
+      0.03,
+      2.1,
+      0.03
+     ],
+     "m": "kuning"
+    },
+    {
+     "p": "silinder",
+     "a": [
+      0.0,
+      0.06,
+      0.0
+     ],
+     "b": [
+      0.0,
+      0.62,
+      0.0
+     ],
+     "r": 0.09,
+     "m": "merah"
+    },
+    {
+     "p": "bola",
+     "c": [
+      0.0,
+      0.62,
+      0.0
+     ],
+     "r": 0.09,
+     "m": "merah",
+     "sy": 0.6
+    },
+    {
+     "p": "kotak",
+     "a": [
+      -0.03,
+      0.66,
+      -0.025
+     ],
+     "b": [
+      0.03,
+      0.74,
+      0.025
+     ],
+     "m": "hitam"
+    },
+    {
+     "p": "pipa",
+     "titik": [
+      [
+       0.03,
+       0.72,
+       0.0
+      ],
+      [
+       0.11,
+       0.72,
+       0.0
+      ],
+      [
+       0.11,
+       0.3,
+       0.0
+      ]
+     ],
+     "r": 0.012,
+     "m": "hitam"
+    },
+    {
+     "p": "papan",
+     "c": [
+      0,
+      1.0,
+      0.04
+     ],
+     "n": [
+      0,
+      0,
+      1
+     ],
+     "w": 0.24,
+     "h": 0.24,
+     "teks": "APAR",
+     "warna": "#b3261e",
+     "warna_teks": "#ffffff"
+    },
+    {
+     "p": "papan",
+     "c": [
+      0,
+      1.75,
+      0.04
+     ],
+     "n": [
+      0,
+      0,
+      1
+     ],
+     "w": 0.5,
+     "h": 0.18,
+     "teks": "DG No.1",
+     "warna": "#e9e6da",
+     "warna_teks": "#111111"
+    },
+    {
+     "p": "papan",
+     "c": [
+      0,
+      1.45,
+      0.04
+     ],
+     "n": [
+      0,
+      0,
+      1
+     ],
+     "w": 0.5,
+     "h": 0.18,
+     "teks": "START OTOMATIS",
+     "warna": "#f2c21b",
+     "warna_teks": "#111111"
+    }
+   ],
+   "kartu": {
+    "fungsi": "Menandai nomor genset, memperingatkan bahwa mesin bisa start otomatis, dan menyediakan pemadam portabel.",
+    "kenapa_di_sini": "Di tepi walkway di samping gauge board, jadi terlihat oleh orang yang ronda dan dapat dijangkau dalam beberapa langkah dari genset.",
+    "tersambung": [
+     "generator-1",
+     "jalur evakuasi walkway"
+    ],
+    "bila_gagal": "Orang bisa salah membuka genset yang dikira mati padahal standby auto-start, atau kebakaran kecil terlambat dipadamkan."
+   },
+   "basis": "GENERIC_ONLY",
+   "sumber": [
+    "S2"
+   ]
+  },
+  {
+   "id": "kabel-dg1-tegak",
+   "tag": "DG1-CB",
+   "nama": "Kabel daya alternator DG No.1 (naik)",
+   "kategori": "listrik",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot_y": 0,
+   "bentuk": [
+    {
+     "p": "kotak",
+     "a": [
+      5.47,
+      2.48,
+      1.75
+     ],
+     "b": [
+      5.77,
+      2.94,
+      1.79
+     ],
+     "m": "baja"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      5.54,
+      2.47,
+      1.79
+     ],
+     "b": [
+      5.7,
+      2.94,
+      1.86
+     ],
+     "m": "kabel"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      5.47,
+      2.48,
+      1.86
+     ],
+     "b": [
+      5.77,
+      2.5,
+      2.02
+     ],
+     "m": "baja_gelap"
+    }
+   ],
+   "kartu": {
+    "fungsi": "Membawa daya 440 V dari terminal box alternator naik ke cable ladder.",
+    "kenapa_di_sini": "Kabel naik tegak dari terminal box agar tidak membebaninya, sesuai pesan project guide.",
+    "tersambung": [
+     "generator-1 (terminal box alternator)",
+     "kabel-dg1-silang"
+    ],
+    "bila_gagal": "Kabel tertarik atau terkelupas: terjadi hubung singkat, ACB trip dan genset terlepas dari busbar."
+   },
+   "basis": "ESTIMATED",
+   "sumber": [
+    "S1"
+   ]
+  },
+  {
+   "id": "kabel-dg1-silang",
+   "tag": "DG1-CB",
+   "nama": "Kabel daya alternator DG No.1 (ke tray)",
+   "kategori": "listrik",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot_y": 0,
+   "menempel": [
+    "monorail-dg1",
+    "tray-kabel",
+    "duct-ventilasi",
+    "kabel-dg1-tegak"
+   ],
+   "bentuk": [
+    {
+     "p": "kotak",
+     "a": [
+      5.47,
+      2.9,
+      1.75
+     ],
+     "b": [
+      5.77,
+      2.94,
+      3.84
+     ],
+     "m": "baja"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      5.54,
+      2.94,
+      1.8
+     ],
+     "b": [
+      5.7,
+      2.98,
+      3.79
+     ],
+     "m": "kabel"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      5.47,
+      2.9,
+      3.8
+     ],
+     "b": [
+      5.77,
+      3.3,
+      3.84
+     ],
+     "m": "baja"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      5.54,
+      2.98,
+      3.74
+     ],
+     "b": [
+      5.7,
+      3.3,
+      3.8
+     ],
+     "m": "kabel"
+    }
+   ],
+   "kartu": {
+    "fungsi": "Menyeberangkan kabel daya genset di atas kolektor air laut menuju tray utama.",
+    "kenapa_di_sini": "Lewat di bawah balok monorail dan di atas pipa air laut, sehingga pipa basah tidak berada di atas kabel.",
+    "tersambung": [
+     "kabel-dg1-tegak",
+     "tray kabel utama",
+     "MSB/ACB generator di ECR"
+    ],
+    "bila_gagal": "Kerusakan kabel memutus genset dari MSB; PMS menyalakan unit standby."
+   },
+   "basis": "ESTIMATED",
+   "sumber": [
+    "S1"
+   ]
+  },
+  {
+   "id": "monorail-dg2",
+   "tag": "DG2-LB",
+   "nama": "Monorail angkat + chain block DG No.2",
+   "kategori": "angkat",
+   "pos": [
+    10.81,
+    0,
+    1.9
+   ],
+   "rot_y": 0,
+   "templat": "monorail",
+   "kartu": {
+    "fungsi": "Mengangkat cylinder head (±166 kg dengan rocker), liner dan piston saat overhaul genset.",
+    "kenapa_di_sini": "Balok sejajar garis silinder dan berlanjut ke celah depan genset, sebagai tempat menurunkan komponen; ujung turbo dibiarkan bebas untuk riser gas buang.",
+    "tersambung": [
+     "generator-2 (cylinder head, piston)",
+     "struktur deckhead geladak 3"
+    ],
+    "bila_gagal": "Komponen berat diangkat manual: risiko cedera dan overhaul molor, genset lama tidak tersedia."
+   },
+   "basis": "ESTIMATED",
+   "sumber": [
+    "S1"
+   ]
+  },
+  {
+   "id": "preheater-dg2",
+   "tag": "DG2-PH",
+   "nama": "HT preheater + pompa sirkulasi DG No.2",
+   "kategori": "mesin",
+   "pos": [
+    8.91,
+    0,
+    3.27
+   ],
+   "rot_y": 0,
+   "templat": "preheater",
+   "kartu": {
+    "fungsi": "Menjaga air jacket HT genset standby tetap ±60–70 °C dengan elemen listrik dan pompa sirkulasi.",
+    "kenapa_di_sini": "Di sisi walkway dekat ujung bebas, tempat pompa HT dan katup termostat genset berada, jadi pipanya pendek.",
+    "tersambung": [
+     "generator-2 (HT jacket in/out)",
+     "MSB (suplai 440 V)",
+     "PMS (status siap start)"
+    ],
+    "bila_gagal": "Genset standby dingin: start lambat, beban berat saat sinkron, dan keausan liner bertambah."
+   },
+   "basis": "DOCUMENTED",
+   "sumber": [
+    "S1"
+   ]
+  },
+  {
+   "id": "laff-dg2",
+   "tag": "DG2-FF",
+   "nama": "Detektor api + nozzle water-mist LAFF DG No.2",
+   "kategori": "keselamatan",
+   "pos": [
+    10.81,
+    0,
+    1.22
+   ],
+   "rot_y": 0,
+   "templat": "laff",
+   "kartu": {
+    "fungsi": "Mendeteksi panas/asap dan menyemprot kabut air ke turbo, manifold dan pompa injeksi tanpa harus mematikan ruang mesin.",
+    "kenapa_di_sini": "Di atas titik rawan api genset (permukaan panas dan pipa FO); SOLAS mewajibkan local application untuk mesin pembangkit di kamar mesin >500 m³.",
+    "tersambung": [
+     "pompa/katup seksi LAFF (di luar zona)",
+     "panel alarm kebakaran ECR"
+    ],
+    "bila_gagal": "Api kecil dari semburan FO membesar sampai CO₂ total harus dilepas dan seluruh kamar mesin dievakuasi."
+   },
+   "basis": "DOCUMENTED",
+   "sumber": [
+    "S3",
+    "S4"
+   ]
+  },
+  {
+   "id": "tanda-dg2",
+   "tag": "DG2-TG",
+   "nama": "Tiang tag DG No.2 + APAR busa 9 L",
+   "kategori": "keselamatan",
+   "pos": [
+    12.06,
+    0,
+    3.3
+   ],
+   "rot_y": 0,
+   "bentuk": [
+    {
+     "p": "kotak",
+     "a": [
+      -0.18,
+      0,
+      -0.14
+     ],
+     "b": [
+      0.18,
+      0.04,
+      0.14
+     ],
+     "m": "bed_gelap"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      -0.03,
+      0.04,
+      -0.03
+     ],
+     "b": [
+      0.03,
+      2.1,
+      0.03
+     ],
+     "m": "kuning"
+    },
+    {
+     "p": "silinder",
+     "a": [
+      0.0,
+      0.06,
+      0.0
+     ],
+     "b": [
+      0.0,
+      0.62,
+      0.0
+     ],
+     "r": 0.09,
+     "m": "merah"
+    },
+    {
+     "p": "bola",
+     "c": [
+      0.0,
+      0.62,
+      0.0
+     ],
+     "r": 0.09,
+     "m": "merah",
+     "sy": 0.6
+    },
+    {
+     "p": "kotak",
+     "a": [
+      -0.03,
+      0.66,
+      -0.025
+     ],
+     "b": [
+      0.03,
+      0.74,
+      0.025
+     ],
+     "m": "hitam"
+    },
+    {
+     "p": "pipa",
+     "titik": [
+      [
+       0.03,
+       0.72,
+       0.0
+      ],
+      [
+       0.11,
+       0.72,
+       0.0
+      ],
+      [
+       0.11,
+       0.3,
+       0.0
+      ]
+     ],
+     "r": 0.012,
+     "m": "hitam"
+    },
+    {
+     "p": "papan",
+     "c": [
+      0,
+      1.0,
+      0.04
+     ],
+     "n": [
+      0,
+      0,
+      1
+     ],
+     "w": 0.24,
+     "h": 0.24,
+     "teks": "APAR",
+     "warna": "#b3261e",
+     "warna_teks": "#ffffff"
+    },
+    {
+     "p": "papan",
+     "c": [
+      0,
+      1.75,
+      0.04
+     ],
+     "n": [
+      0,
+      0,
+      1
+     ],
+     "w": 0.5,
+     "h": 0.18,
+     "teks": "DG No.2",
+     "warna": "#e9e6da",
+     "warna_teks": "#111111"
+    },
+    {
+     "p": "papan",
+     "c": [
+      0,
+      1.45,
+      0.04
+     ],
+     "n": [
+      0,
+      0,
+      1
+     ],
+     "w": 0.5,
+     "h": 0.18,
+     "teks": "START OTOMATIS",
+     "warna": "#f2c21b",
+     "warna_teks": "#111111"
+    }
+   ],
+   "kartu": {
+    "fungsi": "Menandai nomor genset, memperingatkan bahwa mesin bisa start otomatis, dan menyediakan pemadam portabel.",
+    "kenapa_di_sini": "Di tepi walkway di samping gauge board, jadi terlihat oleh orang yang ronda dan dapat dijangkau dalam beberapa langkah dari genset.",
+    "tersambung": [
+     "generator-2",
+     "jalur evakuasi walkway"
+    ],
+    "bila_gagal": "Orang bisa salah membuka genset yang dikira mati padahal standby auto-start, atau kebakaran kecil terlambat dipadamkan."
+   },
+   "basis": "GENERIC_ONLY",
+   "sumber": [
+    "S2"
+   ]
+  },
+  {
+   "id": "kabel-dg2-tegak",
+   "tag": "DG2-CB",
+   "nama": "Kabel daya alternator DG No.2 (naik)",
+   "kategori": "listrik",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot_y": 0,
+   "bentuk": [
+    {
+     "p": "kotak",
+     "a": [
+      12.41,
+      2.48,
+      1.75
+     ],
+     "b": [
+      12.71,
+      2.94,
+      1.79
+     ],
+     "m": "baja"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      12.48,
+      2.47,
+      1.79
+     ],
+     "b": [
+      12.64,
+      2.94,
+      1.86
+     ],
+     "m": "kabel"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      12.41,
+      2.48,
+      1.86
+     ],
+     "b": [
+      12.71,
+      2.5,
+      2.02
+     ],
+     "m": "baja_gelap"
+    }
+   ],
+   "kartu": {
+    "fungsi": "Membawa daya 440 V dari terminal box alternator naik ke cable ladder.",
+    "kenapa_di_sini": "Kabel naik tegak dari terminal box agar tidak membebaninya, sesuai pesan project guide.",
+    "tersambung": [
+     "generator-2 (terminal box alternator)",
+     "kabel-dg2-silang"
+    ],
+    "bila_gagal": "Kabel tertarik atau terkelupas: terjadi hubung singkat, ACB trip dan genset terlepas dari busbar."
+   },
+   "basis": "ESTIMATED",
+   "sumber": [
+    "S1"
+   ]
+  },
+  {
+   "id": "kabel-dg2-silang",
+   "tag": "DG2-CB",
+   "nama": "Kabel daya alternator DG No.2 (ke tray)",
+   "kategori": "listrik",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot_y": 0,
+   "menempel": [
+    "monorail-dg2",
+    "tray-kabel",
+    "duct-ventilasi",
+    "kabel-dg2-tegak"
+   ],
+   "bentuk": [
+    {
+     "p": "kotak",
+     "a": [
+      12.41,
+      2.9,
+      1.75
+     ],
+     "b": [
+      12.71,
+      2.94,
+      3.84
+     ],
+     "m": "baja"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      12.48,
+      2.94,
+      1.8
+     ],
+     "b": [
+      12.64,
+      2.98,
+      3.79
+     ],
+     "m": "kabel"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      12.41,
+      2.9,
+      3.8
+     ],
+     "b": [
+      12.71,
+      3.3,
+      3.84
+     ],
+     "m": "baja"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      12.48,
+      2.98,
+      3.74
+     ],
+     "b": [
+      12.64,
+      3.3,
+      3.8
+     ],
+     "m": "kabel"
+    }
+   ],
+   "kartu": {
+    "fungsi": "Menyeberangkan kabel daya genset di atas kolektor air laut menuju tray utama.",
+    "kenapa_di_sini": "Lewat di bawah balok monorail dan di atas pipa air laut, sehingga pipa basah tidak berada di atas kabel.",
+    "tersambung": [
+     "kabel-dg2-tegak",
+     "tray kabel utama",
+     "MSB/ACB generator di ECR"
+    ],
+    "bila_gagal": "Kerusakan kabel memutus genset dari MSB; PMS menyalakan unit standby."
+   },
+   "basis": "ESTIMATED",
+   "sumber": [
+    "S1"
+   ]
+  },
+  {
+   "id": "monorail-dg3",
+   "tag": "DG3-LB",
+   "nama": "Monorail angkat + chain block DG No.3",
+   "kategori": "angkat",
+   "pos": [
+    17.75,
+    0,
+    1.9
+   ],
+   "rot_y": 0,
+   "templat": "monorail",
+   "kartu": {
+    "fungsi": "Mengangkat cylinder head (±166 kg dengan rocker), liner dan piston saat overhaul genset.",
+    "kenapa_di_sini": "Balok sejajar garis silinder dan berlanjut ke celah depan genset, sebagai tempat menurunkan komponen; ujung turbo dibiarkan bebas untuk riser gas buang.",
+    "tersambung": [
+     "generator-3 (cylinder head, piston)",
+     "struktur deckhead geladak 3"
+    ],
+    "bila_gagal": "Komponen berat diangkat manual: risiko cedera dan overhaul molor, genset lama tidak tersedia."
+   },
+   "basis": "ESTIMATED",
+   "sumber": [
+    "S1"
+   ]
+  },
+  {
+   "id": "preheater-dg3",
+   "tag": "DG3-PH",
+   "nama": "HT preheater + pompa sirkulasi DG No.3",
+   "kategori": "mesin",
+   "pos": [
+    15.85,
+    0,
+    3.27
+   ],
+   "rot_y": 0,
+   "templat": "preheater",
+   "kartu": {
+    "fungsi": "Menjaga air jacket HT genset standby tetap ±60–70 °C dengan elemen listrik dan pompa sirkulasi.",
+    "kenapa_di_sini": "Di sisi walkway dekat ujung bebas, tempat pompa HT dan katup termostat genset berada, jadi pipanya pendek.",
+    "tersambung": [
+     "generator-3 (HT jacket in/out)",
+     "MSB (suplai 440 V)",
+     "PMS (status siap start)"
+    ],
+    "bila_gagal": "Genset standby dingin: start lambat, beban berat saat sinkron, dan keausan liner bertambah."
+   },
+   "basis": "DOCUMENTED",
+   "sumber": [
+    "S1"
+   ]
+  },
+  {
+   "id": "laff-dg3",
+   "tag": "DG3-FF",
+   "nama": "Detektor api + nozzle water-mist LAFF DG No.3",
+   "kategori": "keselamatan",
+   "pos": [
+    17.75,
+    0,
+    1.22
+   ],
+   "rot_y": 0,
+   "templat": "laff",
+   "kartu": {
+    "fungsi": "Mendeteksi panas/asap dan menyemprot kabut air ke turbo, manifold dan pompa injeksi tanpa harus mematikan ruang mesin.",
+    "kenapa_di_sini": "Di atas titik rawan api genset (permukaan panas dan pipa FO); SOLAS mewajibkan local application untuk mesin pembangkit di kamar mesin >500 m³.",
+    "tersambung": [
+     "pompa/katup seksi LAFF (di luar zona)",
+     "panel alarm kebakaran ECR"
+    ],
+    "bila_gagal": "Api kecil dari semburan FO membesar sampai CO₂ total harus dilepas dan seluruh kamar mesin dievakuasi."
+   },
+   "basis": "DOCUMENTED",
+   "sumber": [
+    "S3",
+    "S4"
+   ]
+  },
+  {
+   "id": "tanda-dg3",
+   "tag": "DG3-TG",
+   "nama": "Tiang tag DG No.3 + APAR busa 9 L",
+   "kategori": "keselamatan",
+   "pos": [
+    19.0,
+    0,
+    3.3
+   ],
+   "rot_y": 0,
+   "bentuk": [
+    {
+     "p": "kotak",
+     "a": [
+      -0.18,
+      0,
+      -0.14
+     ],
+     "b": [
+      0.18,
+      0.04,
+      0.14
+     ],
+     "m": "bed_gelap"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      -0.03,
+      0.04,
+      -0.03
+     ],
+     "b": [
+      0.03,
+      2.1,
+      0.03
+     ],
+     "m": "kuning"
+    },
+    {
+     "p": "silinder",
+     "a": [
+      0.0,
+      0.06,
+      0.0
+     ],
+     "b": [
+      0.0,
+      0.62,
+      0.0
+     ],
+     "r": 0.09,
+     "m": "merah"
+    },
+    {
+     "p": "bola",
+     "c": [
+      0.0,
+      0.62,
+      0.0
+     ],
+     "r": 0.09,
+     "m": "merah",
+     "sy": 0.6
+    },
+    {
+     "p": "kotak",
+     "a": [
+      -0.03,
+      0.66,
+      -0.025
+     ],
+     "b": [
+      0.03,
+      0.74,
+      0.025
+     ],
+     "m": "hitam"
+    },
+    {
+     "p": "pipa",
+     "titik": [
+      [
+       0.03,
+       0.72,
+       0.0
+      ],
+      [
+       0.11,
+       0.72,
+       0.0
+      ],
+      [
+       0.11,
+       0.3,
+       0.0
+      ]
+     ],
+     "r": 0.012,
+     "m": "hitam"
+    },
+    {
+     "p": "papan",
+     "c": [
+      0,
+      1.0,
+      0.04
+     ],
+     "n": [
+      0,
+      0,
+      1
+     ],
+     "w": 0.24,
+     "h": 0.24,
+     "teks": "APAR",
+     "warna": "#b3261e",
+     "warna_teks": "#ffffff"
+    },
+    {
+     "p": "papan",
+     "c": [
+      0,
+      1.75,
+      0.04
+     ],
+     "n": [
+      0,
+      0,
+      1
+     ],
+     "w": 0.5,
+     "h": 0.18,
+     "teks": "DG No.3",
+     "warna": "#e9e6da",
+     "warna_teks": "#111111"
+    },
+    {
+     "p": "papan",
+     "c": [
+      0,
+      1.45,
+      0.04
+     ],
+     "n": [
+      0,
+      0,
+      1
+     ],
+     "w": 0.5,
+     "h": 0.18,
+     "teks": "START OTOMATIS",
+     "warna": "#f2c21b",
+     "warna_teks": "#111111"
+    }
+   ],
+   "kartu": {
+    "fungsi": "Menandai nomor genset, memperingatkan bahwa mesin bisa start otomatis, dan menyediakan pemadam portabel.",
+    "kenapa_di_sini": "Di tepi walkway di samping gauge board, jadi terlihat oleh orang yang ronda dan dapat dijangkau dalam beberapa langkah dari genset.",
+    "tersambung": [
+     "generator-3",
+     "jalur evakuasi walkway"
+    ],
+    "bila_gagal": "Orang bisa salah membuka genset yang dikira mati padahal standby auto-start, atau kebakaran kecil terlambat dipadamkan."
+   },
+   "basis": "GENERIC_ONLY",
+   "sumber": [
+    "S2"
+   ]
+  },
+  {
+   "id": "kabel-dg3-tegak",
+   "tag": "DG3-CB",
+   "nama": "Kabel daya alternator DG No.3 (naik)",
+   "kategori": "listrik",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot_y": 0,
+   "bentuk": [
+    {
+     "p": "kotak",
+     "a": [
+      19.35,
+      2.48,
+      1.75
+     ],
+     "b": [
+      19.65,
+      2.94,
+      1.79
+     ],
+     "m": "baja"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      19.42,
+      2.47,
+      1.79
+     ],
+     "b": [
+      19.58,
+      2.94,
+      1.86
+     ],
+     "m": "kabel"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      19.35,
+      2.48,
+      1.86
+     ],
+     "b": [
+      19.65,
+      2.5,
+      2.02
+     ],
+     "m": "baja_gelap"
+    }
+   ],
+   "kartu": {
+    "fungsi": "Membawa daya 440 V dari terminal box alternator naik ke cable ladder.",
+    "kenapa_di_sini": "Kabel naik tegak dari terminal box agar tidak membebaninya, sesuai pesan project guide.",
+    "tersambung": [
+     "generator-3 (terminal box alternator)",
+     "kabel-dg3-silang"
+    ],
+    "bila_gagal": "Kabel tertarik atau terkelupas: terjadi hubung singkat, ACB trip dan genset terlepas dari busbar."
+   },
+   "basis": "ESTIMATED",
+   "sumber": [
+    "S1"
+   ]
+  },
+  {
+   "id": "kabel-dg3-silang",
+   "tag": "DG3-CB",
+   "nama": "Kabel daya alternator DG No.3 (ke tray)",
+   "kategori": "listrik",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot_y": 0,
+   "menempel": [
+    "monorail-dg3",
+    "tray-kabel",
+    "duct-ventilasi",
+    "kabel-dg3-tegak"
+   ],
+   "bentuk": [
+    {
+     "p": "kotak",
+     "a": [
+      19.35,
+      2.9,
+      1.75
+     ],
+     "b": [
+      19.65,
+      2.94,
+      3.84
+     ],
+     "m": "baja"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      19.42,
+      2.94,
+      1.8
+     ],
+     "b": [
+      19.58,
+      2.98,
+      3.79
+     ],
+     "m": "kabel"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      19.35,
+      2.9,
+      3.8
+     ],
+     "b": [
+      19.65,
+      3.3,
+      3.84
+     ],
+     "m": "baja"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      19.42,
+      2.98,
+      3.74
+     ],
+     "b": [
+      19.58,
+      3.3,
+      3.8
+     ],
+     "m": "kabel"
+    }
+   ],
+   "kartu": {
+    "fungsi": "Menyeberangkan kabel daya genset di atas kolektor air laut menuju tray utama.",
+    "kenapa_di_sini": "Lewat di bawah balok monorail dan di atas pipa air laut, sehingga pipa basah tidak berada di atas kabel.",
+    "tersambung": [
+     "kabel-dg3-tegak",
+     "tray kabel utama",
+     "MSB/ACB generator di ECR"
+    ],
+    "bila_gagal": "Kerusakan kabel memutus genset dari MSB; PMS menyalakan unit standby."
+   },
+   "basis": "ESTIMATED",
+   "sumber": [
+    "S1"
+   ]
+  },
+  {
+   "id": "tray-kabel",
+   "tag": "GS-CT",
+   "nama": "Tray kabel utama genset → MSB",
+   "kategori": "listrik",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot_y": 0,
+   "bentuk": [
+    {
+     "p": "kotak",
+     "a": [
+      2.0,
+      3.3,
+      3.85
+     ],
+     "b": [
+      21.3,
+      3.33,
+      3.88
+     ],
+     "m": "baja"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      2.0,
+      3.3,
+      4.32
+     ],
+     "b": [
+      21.3,
+      3.42,
+      4.35
+     ],
+     "m": "baja"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      2.0,
+      3.3,
+      3.85
+     ],
+     "b": [
+      21.3,
+      3.42,
+      3.88
+     ],
+     "m": "baja"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      2.05,
+      3.33,
+      3.92
+     ],
+     "b": [
+      21.25,
+      3.39,
+      4.28
+     ],
+     "m": "kabel"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      21.3,
+      3.3,
+      3.85
+     ],
+     "b": [
+      21.5,
+      4.2,
+      4.35
+     ],
+     "m": "baja"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      21.32,
+      3.42,
+      3.92
+     ],
+     "b": [
+      21.42,
+      4.2,
+      4.28
+     ],
+     "m": "kabel"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      2.28,
+      3.3,
+      3.88
+     ],
+     "b": [
+      2.32,
+      3.315,
+      4.32
+     ],
+     "m": "baja"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      3.48,
+      3.3,
+      3.88
+     ],
+     "b": [
+      3.52,
+      3.315,
+      4.32
+     ],
+     "m": "baja"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      4.68,
+      3.3,
+      3.88
+     ],
+     "b": [
+      4.72,
+      3.315,
+      4.32
+     ],
+     "m": "baja"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      5.88,
+      3.3,
+      3.88
+     ],
+     "b": [
+      5.92,
+      3.315,
+      4.32
+     ],
+     "m": "baja"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      7.08,
+      3.3,
+      3.88
+     ],
+     "b": [
+      7.12,
+      3.315,
+      4.32
+     ],
+     "m": "baja"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      8.28,
+      3.3,
+      3.88
+     ],
+     "b": [
+      8.32,
+      3.315,
+      4.32
+     ],
+     "m": "baja"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      9.48,
+      3.3,
+      3.88
+     ],
+     "b": [
+      9.52,
+      3.315,
+      4.32
+     ],
+     "m": "baja"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      10.68,
+      3.3,
+      3.88
+     ],
+     "b": [
+      10.72,
+      3.315,
+      4.32
+     ],
+     "m": "baja"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      11.88,
+      3.3,
+      3.88
+     ],
+     "b": [
+      11.92,
+      3.315,
+      4.32
+     ],
+     "m": "baja"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      13.08,
+      3.3,
+      3.88
+     ],
+     "b": [
+      13.12,
+      3.315,
+      4.32
+     ],
+     "m": "baja"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      14.28,
+      3.3,
+      3.88
+     ],
+     "b": [
+      14.32,
+      3.315,
+      4.32
+     ],
+     "m": "baja"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      15.48,
+      3.3,
+      3.88
+     ],
+     "b": [
+      15.52,
+      3.315,
+      4.32
+     ],
+     "m": "baja"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      16.68,
+      3.3,
+      3.88
+     ],
+     "b": [
+      16.72,
+      3.315,
+      4.32
+     ],
+     "m": "baja"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      17.88,
+      3.3,
+      3.88
+     ],
+     "b": [
+      17.92,
+      3.315,
+      4.32
+     ],
+     "m": "baja"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      19.08,
+      3.3,
+      3.88
+     ],
+     "b": [
+      19.12,
+      3.315,
+      4.32
+     ],
+     "m": "baja"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      20.28,
+      3.3,
+      3.88
+     ],
+     "b": [
+      20.32,
+      3.315,
+      4.32
+     ],
+     "m": "baja"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      2.98,
+      3.42,
+      3.86
+     ],
+     "b": [
+      3.02,
+      4.2,
+      3.89
+     ],
+     "m": "baja_gelap"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      2.98,
+      3.42,
+      4.31
+     ],
+     "b": [
+      3.02,
+      4.2,
+      4.34
+     ],
+     "m": "baja_gelap"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      5.38,
+      3.42,
+      3.86
+     ],
+     "b": [
+      5.42,
+      4.2,
+      3.89
+     ],
+     "m": "baja_gelap"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      5.38,
+      3.42,
+      4.31
+     ],
+     "b": [
+      5.42,
+      4.2,
+      4.34
+     ],
+     "m": "baja_gelap"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      7.78,
+      3.42,
+      3.86
+     ],
+     "b": [
+      7.82,
+      4.2,
+      3.89
+     ],
+     "m": "baja_gelap"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      7.78,
+      3.42,
+      4.31
+     ],
+     "b": [
+      7.82,
+      4.2,
+      4.34
+     ],
+     "m": "baja_gelap"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      10.18,
+      3.42,
+      3.86
+     ],
+     "b": [
+      10.22,
+      4.2,
+      3.89
+     ],
+     "m": "baja_gelap"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      10.18,
+      3.42,
+      4.31
+     ],
+     "b": [
+      10.22,
+      4.2,
+      4.34
+     ],
+     "m": "baja_gelap"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      12.58,
+      3.42,
+      3.86
+     ],
+     "b": [
+      12.62,
+      4.2,
+      3.89
+     ],
+     "m": "baja_gelap"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      12.58,
+      3.42,
+      4.31
+     ],
+     "b": [
+      12.62,
+      4.2,
+      4.34
+     ],
+     "m": "baja_gelap"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      14.98,
+      3.42,
+      3.86
+     ],
+     "b": [
+      15.02,
+      4.2,
+      3.89
+     ],
+     "m": "baja_gelap"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      14.98,
+      3.42,
+      4.31
+     ],
+     "b": [
+      15.02,
+      4.2,
+      4.34
+     ],
+     "m": "baja_gelap"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      17.38,
+      3.42,
+      3.86
+     ],
+     "b": [
+      17.42,
+      4.2,
+      3.89
+     ],
+     "m": "baja_gelap"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      17.38,
+      3.42,
+      4.31
+     ],
+     "b": [
+      17.42,
+      4.2,
+      4.34
+     ],
+     "m": "baja_gelap"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      19.78,
+      3.42,
+      3.86
+     ],
+     "b": [
+      19.82,
+      4.2,
+      3.89
+     ],
+     "m": "baja_gelap"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      19.78,
+      3.42,
+      4.31
+     ],
+     "b": [
+      19.82,
+      4.2,
+      4.34
+     ],
+     "m": "baja_gelap"
+    }
+   ],
+   "kartu": {
+    "fungsi": "Menyangga kabel daya dan kabel kontrol ketiga genset menuju MSB dan PMS di ECR.",
+    "kenapa_di_sini": "Di atas walkway, menjauh dari pipa panas dan jalur minyak; ujung depan naik ke geladak 3 karena ECR ada di kanan depan.",
+    "tersambung": [
+     "kabel-dg1/2/3-silang",
+     "MSB dan PMS di ECR (geladak 3)"
+    ],
+    "bila_gagal": "Kebakaran atau kerusakan tray bisa memutus beberapa genset sekaligus; karena itu rute kabel dipisah dari sumber api."
+   },
+   "basis": "ESTIMATED",
+   "sumber": [
+    "S2"
+   ]
+  },
+  {
+   "id": "duct-ventilasi",
+   "tag": "GS-VEN",
+   "nama": "Duct suplai ventilasi ke intake turbo genset",
+   "kategori": "ventilasi",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot_y": 0,
+   "bentuk": [
+    {
+     "p": "kotak",
+     "a": [
+      0.2,
+      3.7,
+      3.0
+     ],
+     "b": [
+      18.6,
+      4.15,
+      3.5
+     ],
+     "m": "baja",
+     "r": 0.02
+    },
+    {
+     "p": "kotak",
+     "a": [
+      0.2,
+      4.15,
+      3.0
+     ],
+     "b": [
+      0.7,
+      4.2,
+      3.5
+     ],
+     "m": "baja"
+    },
+    {
+     "p": "papan",
+     "c": [
+      5.0,
+      3.92,
+      2.995
+     ],
+     "n": [
+      0,
+      0,
+      -1
+     ],
+     "w": 0.46,
+     "h": 0.12,
+     "teks": "SUPPLY AIR",
+     "warna": "#3a6fb3",
+     "warna_teks": "#ffffff"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      0.97,
+      3.68,
+      2.98
+     ],
+     "b": [
+      1.03,
+      4.17,
+      3.52
+     ],
+     "m": "baja_gelap"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      2.97,
+      3.68,
+      2.98
+     ],
+     "b": [
+      3.03,
+      4.17,
+      3.52
+     ],
+     "m": "baja_gelap"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      4.97,
+      3.68,
+      2.98
+     ],
+     "b": [
+      5.03,
+      4.17,
+      3.52
+     ],
+     "m": "baja_gelap"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      6.97,
+      3.68,
+      2.98
+     ],
+     "b": [
+      7.03,
+      4.17,
+      3.52
+     ],
+     "m": "baja_gelap"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      8.97,
+      3.68,
+      2.98
+     ],
+     "b": [
+      9.03,
+      4.17,
+      3.52
+     ],
+     "m": "baja_gelap"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      10.97,
+      3.68,
+      2.98
+     ],
+     "b": [
+      11.03,
+      4.17,
+      3.52
+     ],
+     "m": "baja_gelap"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      12.97,
+      3.68,
+      2.98
+     ],
+     "b": [
+      13.03,
+      4.17,
+      3.52
+     ],
+     "m": "baja_gelap"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      14.97,
+      3.68,
+      2.98
+     ],
+     "b": [
+      15.03,
+      4.17,
+      3.52
+     ],
+     "m": "baja_gelap"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      16.97,
+      3.68,
+      2.98
+     ],
+     "b": [
+      17.03,
+      4.17,
+      3.52
+     ],
+     "m": "baja_gelap"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      1.17,
+      3.25,
+      3.05
+     ],
+     "b": [
+      1.67,
+      3.7,
+      3.45
+     ],
+     "m": "baja"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      1.14,
+      3.12,
+      3.02
+     ],
+     "b": [
+      1.7,
+      3.25,
+      3.48
+     ],
+     "m": "baja_gelap"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      1.16,
+      3.13,
+      3.0
+     ],
+     "b": [
+      1.68,
+      3.145,
+      3.02
+     ],
+     "m": "hitam"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      1.16,
+      3.165,
+      3.0
+     ],
+     "b": [
+      1.68,
+      3.18,
+      3.02
+     ],
+     "m": "hitam"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      1.16,
+      3.2,
+      3.0
+     ],
+     "b": [
+      1.68,
+      3.215,
+      3.02
+     ],
+     "m": "hitam"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      8.11,
+      3.25,
+      3.05
+     ],
+     "b": [
+      8.61,
+      3.7,
+      3.45
+     ],
+     "m": "baja"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      8.08,
+      3.12,
+      3.02
+     ],
+     "b": [
+      8.64,
+      3.25,
+      3.48
+     ],
+     "m": "baja_gelap"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      8.1,
+      3.13,
+      3.0
+     ],
+     "b": [
+      8.62,
+      3.145,
+      3.02
+     ],
+     "m": "hitam"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      8.1,
+      3.165,
+      3.0
+     ],
+     "b": [
+      8.62,
+      3.18,
+      3.02
+     ],
+     "m": "hitam"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      8.1,
+      3.2,
+      3.0
+     ],
+     "b": [
+      8.62,
+      3.215,
+      3.02
+     ],
+     "m": "hitam"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      15.05,
+      3.25,
+      3.05
+     ],
+     "b": [
+      15.55,
+      3.7,
+      3.45
+     ],
+     "m": "baja"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      15.02,
+      3.12,
+      3.02
+     ],
+     "b": [
+      15.58,
+      3.25,
+      3.48
+     ],
+     "m": "baja_gelap"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      15.04,
+      3.13,
+      3.0
+     ],
+     "b": [
+      15.56,
+      3.145,
+      3.02
+     ],
+     "m": "hitam"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      15.04,
+      3.165,
+      3.0
+     ],
+     "b": [
+      15.56,
+      3.18,
+      3.02
+     ],
+     "m": "hitam"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      15.04,
+      3.2,
+      3.0
+     ],
+     "b": [
+      15.56,
+      3.215,
+      3.02
+     ],
+     "m": "hitam"
+    }
+   ],
+   "kartu": {
+    "fungsi": "Mengalirkan udara segar dari fan kamar mesin ke dekat intake turbo genset, untuk pembakaran dan pendinginan alternator.",
+    "kenapa_di_sini": "Turun dari casing di ujung belakang dan memiliki outlet tepat di sisi filter turbo; ruang genset harus bertekanan positif ±50 Pa.",
+    "tersambung": [
+     "fan suplai kamar mesin (casing)",
+     "filter-silencer turbo generator-1/2/3"
+    ],
+    "bila_gagal": "Udara panas dan tipis: suhu buang naik, daya genset turun, alternator panas lebih."
+   },
+   "basis": "DOCUMENTED",
+   "sumber": [
+    "S1"
+   ]
+  },
+  {
+   "id": "reduksi-udara-start",
+   "tag": "GS-SAR",
+   "nama": "Stasiun reduksi udara start 30 → 7–9 bar",
+   "kategori": "mesin",
+   "pos": [
+    0.45,
+    0,
+    0.45
+   ],
+   "rot_y": 0,
+   "bentuk": [
+    {
+     "p": "kotak",
+     "a": [
+      -0.3,
+      0,
+      -0.3
+     ],
+     "b": [
+      0.3,
+      0.04,
+      0.3
+     ],
+     "m": "bed_gelap"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      -0.28,
+      0.04,
+      -0.28
+     ],
+     "b": [
+      -0.24,
+      1.75,
+      -0.24
+     ],
+     "m": "kuning"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      0.24,
+      0.04,
+      -0.28
+     ],
+     "b": [
+      0.28,
+      1.75,
+      -0.24
+     ],
+     "m": "kuning"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      -0.28,
+      1.7,
+      -0.28
+     ],
+     "b": [
+      0.28,
+      1.75,
+      -0.24
+     ],
+     "m": "kuning"
+    },
+    {
+     "p": "pipa",
+     "titik": [
+      [
+       -0.15,
+       0.07,
+       -0.05
+      ],
+      [
+       -0.15,
+       0.9,
+       -0.05
+      ],
+      [
+       0.15,
+       0.9,
+       -0.05
+      ],
+      [
+       0.15,
+       1.6,
+       -0.05
+      ]
+     ],
+     "r": 0.03,
+     "m": "pipa_udara",
+     "flens": true
+    },
+    {
+     "p": "silinder",
+     "a": [
+      -0.15,
+      0.55,
+      -0.05
+     ],
+     "b": [
+      -0.15,
+      0.75,
+      -0.05
+     ],
+     "r": 0.065,
+     "m": "baja_gelap"
+    },
+    {
+     "p": "silinder",
+     "a": [
+      -0.15,
+      0.75,
+      -0.05
+     ],
+     "b": [
+      -0.15,
+      0.82,
+      -0.05
+     ],
+     "r": 0.04,
+     "m": "kuningan"
+    },
+    {
+     "p": "cincin",
+     "c": [
+      -0.15,
+      0.4,
+      0.05
+     ],
+     "sumbu": [
+      0,
+      0,
+      1
+     ],
+     "R": 0.06,
+     "t": 0.01,
+     "m": "merah"
+    },
+    {
+     "p": "silinder",
+     "a": [
+      -0.15,
+      0.4,
+      -0.05
+     ],
+     "b": [
+      -0.15,
+      0.4,
+      0.05
+     ],
+     "r": 0.012,
+     "m": "baja"
+    },
+    {
+     "p": "silinder",
+     "a": [
+      0.15,
+      1.15,
+      -0.05
+     ],
+     "b": [
+      0.15,
+      1.3,
+      -0.05
+     ],
+     "r": 0.05,
+     "m": "kuningan"
+    },
+    {
+     "p": "silinder",
+     "a": [
+      0.0,
+      1.05,
+      -0.05
+     ],
+     "b": [
+      0.0,
+      1.05,
+      0.06
+     ],
+     "r": 0.055,
+     "m": "manometer"
+    },
+    {
+     "p": "silinder",
+     "a": [
+      0.0,
+      1.05,
+      0.062
+     ],
+     "b": [
+      0.0,
+      1.05,
+      0.068
+     ],
+     "r": 0.045,
+     "m": "muka_gauge"
+    },
+    {
+     "p": "silinder",
+     "a": [
+      -0.15,
+      0.25,
+      -0.05
+     ],
+     "b": [
+      -0.15,
+      0.25,
+      0.06
+     ],
+     "r": 0.055,
+     "m": "manometer"
+    },
+    {
+     "p": "silinder",
+     "a": [
+      -0.15,
+      0.25,
+      0.062
+     ],
+     "b": [
+      -0.15,
+      0.25,
+      0.068
+     ],
+     "r": 0.045,
+     "m": "muka_gauge"
+    },
+    {
+     "p": "cincin",
+     "c": [
+      -0.15,
+      0.95,
+      -0.05
+     ],
+     "sumbu": [
+      0,
+      1,
+      0
+     ],
+     "R": 0.036,
+     "t": 0.01,
+     "m": "pita_abu"
+    },
+    {
+     "p": "cincin",
+     "c": [
+      0.15,
+      1.45,
+      -0.05
+     ],
+     "sumbu": [
+      0,
+      1,
+      0
+     ],
+     "R": 0.036,
+     "t": 0.01,
+     "m": "pita_abu"
+    },
+    {
+     "p": "papan",
+     "c": [
+      0.0,
+      1.52,
+      -0.23
+     ],
+     "n": [
+      0,
+      0,
+      1
+     ],
+     "w": 0.46,
+     "h": 0.1,
+     "teks": "START AIR 30>8 bar",
+     "warna": "#c9ced6",
+     "warna_teks": "#111111"
+    }
+   ],
+   "kartu": {
+    "fungsi": "Menurunkan udara start dari botol angin 30 bar ke 7–9 bar untuk air starter motor genset.",
+    "kenapa_di_sini": "Di ujung belakang sisi lambung, tepat di atas ruang botol angin di lantai 1, sehingga riser pendek dan tidak memotong walkway.",
+    "tersambung": [
+     "botol angin (zona udara-tekan, lantai 1)",
+     "port udara_start generator-1/2/3 (rute menyusul)"
+    ],
+    "bila_gagal": "Tekanan terlalu rendah: genset gagal start. Tekanan terlalu tinggi: safety valve membuang udara dan starter bisa rusak."
+   },
+   "basis": "DOCUMENTED",
+   "sumber": [
+    "S1"
+   ]
+  },
+  {
+   "id": "filter-fo-otomatis",
+   "tag": "GS-ABF",
+   "nama": "Auto back-flush filter FO 10 µm (sebelum cabang genset)",
+   "kategori": "mesin",
+   "pos": [
+    21.16,
+    0,
+    2.85
+   ],
+   "rot_y": 0,
+   "bentuk": [
+    {
+     "p": "kotak",
+     "a": [
+      -0.4,
+      0,
+      -0.45
+     ],
+     "b": [
+      0.4,
+      0.015,
+      0.45
+     ],
+     "m": "bed"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      -0.4,
+      0,
+      -0.45
+     ],
+     "b": [
+      0.4,
+      0.1,
+      -0.43
+     ],
+     "m": "kuning"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      -0.4,
+      0,
+      0.43
+     ],
+     "b": [
+      0.4,
+      0.1,
+      0.45
+     ],
+     "m": "kuning"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      -0.4,
+      0,
+      -0.45
+     ],
+     "b": [
+      -0.38,
+      0.1,
+      0.45
+     ],
+     "m": "kuning"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      0.38,
+      0,
+      -0.45
+     ],
+     "b": [
+      0.4,
+      0.1,
+      0.45
+     ],
+     "m": "kuning"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      -0.14,
+      0.015,
+      -0.09
+     ],
+     "b": [
+      0.14,
+      0.2,
+      0.19
+     ],
+     "m": "bed_gelap"
+    },
+    {
+     "p": "silinder",
+     "a": [
+      0,
+      0.2,
+      0.05
+     ],
+     "b": [
+      0,
+      0.95,
+      0.05
+     ],
+     "r": 0.18,
+     "m": "cat_bb"
+    },
+    {
+     "p": "bola",
+     "c": [
+      0,
+      0.95,
+      0.05
+     ],
+     "r": 0.18,
+     "m": "cat_bb",
+     "sy": 0.45
+    },
+    {
+     "p": "silinder",
+     "a": [
+      0,
+      1.02,
+      0.05
+     ],
+     "b": [
+      0,
+      1.18,
+      0.05
+     ],
+     "r": 0.07,
+     "m": "motor"
+    },
+    {
+     "p": "silinder",
+     "a": [
+      0,
+      1.18,
+      0.05
+     ],
+     "b": [
+      0,
+      1.24,
+      0.05
+     ],
+     "r": 0.075,
+     "m": "cat_gelap"
+    },
+    {
+     "p": "pipa",
+     "titik": [
+      [
+       -0.32,
+       0.35,
+       0.05
+      ],
+      [
+       -0.18,
+       0.35,
+       0.05
+      ]
+     ],
+     "r": 0.035,
+     "m": "pipa_bb",
+     "flens": true
+    },
+    {
+     "p": "pipa",
+     "titik": [
+      [
+       0.18,
+       0.7,
+       0.05
+      ],
+      [
+       0.32,
+       0.7,
+       0.05
+      ]
+     ],
+     "r": 0.035,
+     "m": "pipa_bb",
+     "flens": true
+    },
+    {
+     "p": "cincin",
+     "c": [
+      -0.27,
+      0.35,
+      0.05
+     ],
+     "sumbu": [
+      1,
+      0,
+      0
+     ],
+     "R": 0.04,
+     "t": 0.01,
+     "m": "pita_cokelat"
+    },
+    {
+     "p": "cincin",
+     "c": [
+      0.27,
+      0.7,
+      0.05
+     ],
+     "sumbu": [
+      1,
+      0,
+      0
+     ],
+     "R": 0.04,
+     "t": 0.01,
+     "m": "pita_cokelat"
+    },
+    {
+     "p": "pipa",
+     "titik": [
+      [
+       0,
+       0.15,
+       -0.13
+      ],
+      [
+       0,
+       0.15,
+       -0.38
+      ]
+     ],
+     "r": 0.025,
+     "m": "pipa_bb"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      -0.2,
+      0.45,
+      -0.36
+     ],
+     "b": [
+      0.2,
+      0.85,
+      -0.3
+     ],
+     "m": "panel"
+    },
+    {
+     "p": "silinder",
+     "a": [
+      0.0,
+      0.7,
+      -0.365
+     ],
+     "b": [
+      0.0,
+      0.7,
+      -0.371
+     ],
+     "r": 0.04,
+     "m": "muka_gauge"
+    },
+    {
+     "p": "lampu",
+     "c": [
+      0.12,
+      0.55,
+      -0.365
+     ],
+     "r": 0.02,
+     "warna": "#ffb52e"
+    },
+    {
+     "p": "papan",
+     "c": [
+      0,
+      0.92,
+      -0.37
+     ],
+     "n": [
+      0,
+      0,
+      -1
+     ],
+     "w": 0.36,
+     "h": 0.07,
+     "teks": "FO AUTO FILTER 10um",
+     "warna": "#e9e6da",
+     "warna_teks": "#111111"
+    }
+   ],
+   "kartu": {
+    "fungsi": "Menyaring FO sampai 10 µm dan membilas sendiri elemennya sebelum FO dibagi ke ketiga genset.",
+    "kenapa_di_sini": "Di ujung depan, tempat header FO dari booster/supply unit masuk ke zona, sebelum percabangan ke genset sesuai project guide.",
+    "tersambung": [
+     "FO supply/booster unit",
+     "header FO genset (rute menyusul)",
+     "sludge tank (drain bilas)"
+    ],
+    "bila_gagal": "dP naik dan alarm berbunyi (0,5–0,8 bar); bila dibiarkan, FO kotor merusak pompa injeksi atau ketiga genset kekurangan bahan bakar bersamaan."
+   },
+   "basis": "DOCUMENTED",
+   "sumber": [
+    "S1",
+    "S5"
+   ]
+  },
+  {
+   "id": "lemari-alat-dg",
+   "tag": "GS-TL",
+   "nama": "Lemari special tools overhaul genset",
+   "kategori": "perlengkapan",
+   "pos": [
+    21.16,
+    0,
+    0.55
+   ],
+   "rot_y": 0,
+   "bentuk": [
+    {
+     "p": "kotak",
+     "a": [
+      -0.4,
+      0,
+      -0.3
+     ],
+     "b": [
+      0.4,
+      1.9,
+      0.3
+     ],
+     "m": "panel_abu",
+     "r": 0.02
+    },
+    {
+     "p": "kotak",
+     "a": [
+      -0.005,
+      0.05,
+      0.3
+     ],
+     "b": [
+      0.005,
+      1.85,
+      0.31
+     ],
+     "m": "baja_gelap"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      -0.08,
+      0.95,
+      0.3
+     ],
+     "b": [
+      -0.04,
+      1.1,
+      0.33
+     ],
+     "m": "baja"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      0.04,
+      0.95,
+      0.3
+     ],
+     "b": [
+      0.08,
+      1.1,
+      0.33
+     ],
+     "m": "baja"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      -0.38,
+      1.4,
+      0.3
+     ],
+     "b": [
+      -0.05,
+      1.7,
+      0.305
+     ],
+     "m": "hitam"
+    },
+    {
+     "p": "papan",
+     "c": [
+      0,
+      1.78,
+      0.305
+     ],
+     "n": [
+      0,
+      0,
+      1
+     ],
+     "w": 0.36,
+     "h": 0.08,
+     "teks": "DG OVERHAUL TOOLS",
+     "warna": "#e9e6da",
+     "warna_teks": "#111111"
+    },
+    {
+     "p": "papan",
+     "c": [
+      0.2,
+      1.4,
+      0.305
+     ],
+     "n": [
+      0,
+      0,
+      1
+     ],
+     "w": 0.26,
+     "h": 0.16,
+     "teks": "HEAD LIFT",
+     "warna": "#f2c21b",
+     "warna_teks": "#111111"
+    }
+   ],
+   "kartu": {
+    "fungsi": "Menyimpan special tools genset: lifting tool cylinder head, piston dan liner, kunci hidraulik dan alat ukur.",
+    "kenapa_di_sini": "Di ujung depan dekat monorail DG3 dan celah antarunit, sehingga alat tidak perlu dibawa dari bengkel saat overhaul.",
+    "tersambung": [
+     "monorail-dg1/2/3",
+     "generator-1/2/3"
+    ],
+    "bila_gagal": "Overhaul dilakukan dengan alat seadanya: baut kepala silinder salah torsi dan komponen bisa jatuh."
+   },
+   "basis": "DOCUMENTED",
+   "sumber": [
+    "S1"
+   ]
+  },
+  {
+   "id": "rambu-masuk",
+   "tag": "GS-SG",
+   "nama": "Rambu masuk generator area",
+   "kategori": "keselamatan",
+   "pos": [
+    0.36,
+    0,
+    3.3
+   ],
+   "rot_y": 0,
+   "bentuk": [
+    {
+     "p": "kotak",
+     "a": [
+      -0.15,
+      0,
+      -0.15
+     ],
+     "b": [
+      0.15,
+      0.04,
+      0.15
+     ],
+     "m": "bed_gelap"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      -0.03,
+      0.04,
+      -0.03
+     ],
+     "b": [
+      0.03,
+      2.3,
+      0.03
+     ],
+     "m": "kuning"
+    },
+    {
+     "p": "papan",
+     "c": [
+      0.04,
+      2.1,
+      0
+     ],
+     "n": [
+      1,
+      0,
+      0
+     ],
+     "w": 0.5,
+     "h": 0.18,
+     "teks": "GENERATOR AREA",
+     "warna": "#e9e6da",
+     "warna_teks": "#111111"
+    },
+    {
+     "p": "papan",
+     "c": [
+      0.04,
+      1.8,
+      0
+     ],
+     "n": [
+      1,
+      0,
+      0
+     ],
+     "w": 0.5,
+     "h": 0.22,
+     "teks": "PAKAI PELINDUNG TELINGA",
+     "warna": "#1f5fb0",
+     "warna_teks": "#ffffff"
+    },
+    {
+     "p": "papan",
+     "c": [
+      0.04,
+      1.5,
+      0
+     ],
+     "n": [
+      1,
+      0,
+      0
+     ],
+     "w": 0.5,
+     "h": 0.18,
+     "teks": "MESIN START OTOMATIS",
+     "warna": "#f2c21b",
+     "warna_teks": "#111111"
+    },
+    {
+     "p": "papan",
+     "c": [
+      -0.04,
+      2.1,
+      0
+     ],
+     "n": [
+      -1,
+      0,
+      0
+     ],
+     "w": 0.5,
+     "h": 0.18,
+     "teks": "GENERATOR AREA",
+     "warna": "#e9e6da",
+     "warna_teks": "#111111"
+    }
+   ],
+   "kartu": {
+    "fungsi": "Memberi tahu orang yang masuk bahwa area ini bising dan genset dapat start sendiri tanpa peringatan.",
+    "kenapa_di_sini": "Di ujung belakang walkway, jalur masuk dari tangga belakang geladak 2–3.",
+    "tersambung": [
+     "walkway genset",
+     "tangga belakang geladak 2–3"
+    ],
+    "bila_gagal": "Kru masuk tanpa pelindung telinga dan bisa mengalami gangguan pendengaran, atau terkejut oleh genset yang start otomatis."
+   },
+   "basis": "GENERIC_ONLY",
+   "sumber": [
+    "S2"
+   ]
+  },
+  {
+   "id": "marka-walkway",
+   "tag": "GS-WW",
+   "nama": "Marka walkway utama (jalur evakuasi)",
+   "kategori": "keselamatan",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot_y": 0,
+   "bentuk": [
+    {
+     "p": "kotak",
+     "a": [
+      0.2,
+      0,
+      3.6
+     ],
+     "b": [
+      21.4,
+      0.006,
+      3.64
+     ],
+     "m": "kuning"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      0.2,
+      0,
+      4.5
+     ],
+     "b": [
+      21.4,
+      0.006,
+      4.54
+     ],
+     "m": "kuning"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      1.2,
+      0,
+      3.66
+     ],
+     "b": [
+      1.7,
+      0.006,
+      3.72
+     ],
+     "m": "hijau_marka"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      3.6,
+      0,
+      3.66
+     ],
+     "b": [
+      4.1,
+      0.006,
+      3.72
+     ],
+     "m": "hijau_marka"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      6.0,
+      0,
+      3.66
+     ],
+     "b": [
+      6.5,
+      0.006,
+      3.72
+     ],
+     "m": "hijau_marka"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      8.4,
+      0,
+      3.66
+     ],
+     "b": [
+      8.9,
+      0.006,
+      3.72
+     ],
+     "m": "hijau_marka"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      10.8,
+      0,
+      3.66
+     ],
+     "b": [
+      11.3,
+      0.006,
+      3.72
+     ],
+     "m": "hijau_marka"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      13.2,
+      0,
+      3.66
+     ],
+     "b": [
+      13.7,
+      0.006,
+      3.72
+     ],
+     "m": "hijau_marka"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      15.6,
+      0,
+      3.66
+     ],
+     "b": [
+      16.1,
+      0.006,
+      3.72
+     ],
+     "m": "hijau_marka"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      18.0,
+      0,
+      3.66
+     ],
+     "b": [
+      18.5,
+      0.006,
+      3.72
+     ],
+     "m": "hijau_marka"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      20.4,
+      0,
+      3.66
+     ],
+     "b": [
+      20.9,
+      0.006,
+      3.72
+     ],
+     "m": "hijau_marka"
+    }
+   ],
+   "kartu": {
+    "fungsi": "Menandai walkway utama selebar ±0,86 m di antara garis kuning yang harus selalu bebas.",
+    "kenapa_di_sini": "Di sisi bukaan M/E, menghubungkan tangga belakang dan depan geladak 2 sebagai jalur evakuasi dua arah.",
+    "tersambung": [
+     "tangga belakang dan depan geladak 2",
+     "lintasan antargenset"
+    ],
+    "bila_gagal": "Barang overhaul diletakkan di jalur evakuasi, sehingga kru bisa terhalang saat kebakaran atau blackout."
+   },
+   "basis": "ESTIMATED",
+   "sumber": [
+    "S1"
+   ]
+  },
+  {
+   "id": "marka-lintasan-1",
+   "tag": "GS-WW",
+   "nama": "Marka lintasan antara DG No.1 dan No.2",
+   "kategori": "keselamatan",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot_y": 0,
+   "bentuk": [
+    {
+     "p": "kotak",
+     "a": [
+      6.892,
+      0,
+      0.1
+     ],
+     "b": [
+      6.932,
+      0.006,
+      3.55
+     ],
+     "m": "kuning"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      7.752,
+      0,
+      0.1
+     ],
+     "b": [
+      7.792,
+      0.006,
+      3.55
+     ],
+     "m": "kuning"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      7.192,
+      0,
+      1.6
+     ],
+     "b": [
+      7.492,
+      0.006,
+      2.2
+     ],
+     "m": "kuning_hitam"
+    }
+   ],
+   "kartu": {
+    "fungsi": "Menandai lintasan 1,0 m antargenset ke lorong servis sisi lambung, sekaligus tempat menurunkan cylinder head dari monorail.",
+    "kenapa_di_sini": "Celah antara ujung alternator dan ujung bebas genset berikutnya; project guide meminta free passage minimal 0,6 × 2,0 m.",
+    "tersambung": [
+     "walkway utama",
+     "lorong servis sisi lambung",
+     "monorail-dg1"
+    ],
+    "bila_gagal": "Lintasan tertutup barang: akses ke filter dan pompa sisi lambung terputus dan jalur keluar hanya satu arah."
+   },
+   "basis": "DOCUMENTED",
+   "sumber": [
+    "S1"
+   ]
+  },
+  {
+   "id": "marka-lintasan-2",
+   "tag": "GS-WW",
+   "nama": "Marka lintasan antara DG No.2 dan No.3",
+   "kategori": "keselamatan",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot_y": 0,
+   "bentuk": [
+    {
+     "p": "kotak",
+     "a": [
+      13.832,
+      0,
+      0.1
+     ],
+     "b": [
+      13.872,
+      0.006,
+      3.55
+     ],
+     "m": "kuning"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      14.692,
+      0,
+      0.1
+     ],
+     "b": [
+      14.732,
+      0.006,
+      3.55
+     ],
+     "m": "kuning"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      14.132,
+      0,
+      1.6
+     ],
+     "b": [
+      14.432,
+      0.006,
+      2.2
+     ],
+     "m": "kuning_hitam"
+    }
+   ],
+   "kartu": {
+    "fungsi": "Menandai lintasan 1,0 m antargenset ke lorong servis sisi lambung, sekaligus tempat menurunkan cylinder head dari monorail.",
+    "kenapa_di_sini": "Celah antara ujung alternator dan ujung bebas genset berikutnya; project guide meminta free passage minimal 0,6 × 2,0 m.",
+    "tersambung": [
+     "walkway utama",
+     "lorong servis sisi lambung",
+     "monorail-dg2"
+    ],
+    "bila_gagal": "Lintasan tertutup barang: akses ke filter dan pompa sisi lambung terputus dan jalur keluar hanya satu arah."
+   },
+   "basis": "DOCUMENTED",
+   "sumber": [
+    "S1"
+   ]
+  },
+  {
+   "id": "lampu-penerangan",
+   "tag": "GS-LT",
+   "nama": "Lampu penerangan walkway (1 darurat)",
+   "kategori": "listrik",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot_y": 0,
+   "bentuk": [
+    {
+     "p": "kotak",
+     "a": [
+      1.2,
+      4.04,
+      3.6
+     ],
+     "b": [
+      2.4,
+      4.12,
+      3.8
+     ],
+     "m": "putih_lampu"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      1.75,
+      4.12,
+      3.67
+     ],
+     "b": [
+      1.85,
+      4.2,
+      3.73
+     ],
+     "m": "baja_gelap"
+    },
+    {
+     "p": "lampu",
+     "c": [
+      1.8,
+      4.03,
+      3.7
+     ],
+     "r": 0.03,
+     "warna": "#fff6d8"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      4.7,
+      4.04,
+      3.6
+     ],
+     "b": [
+      5.9,
+      4.12,
+      3.8
+     ],
+     "m": "putih_lampu"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      5.25,
+      4.12,
+      3.67
+     ],
+     "b": [
+      5.35,
+      4.2,
+      3.73
+     ],
+     "m": "baja_gelap"
+    },
+    {
+     "p": "lampu",
+     "c": [
+      5.3,
+      4.03,
+      3.7
+     ],
+     "r": 0.03,
+     "warna": "#fff6d8"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      8.2,
+      4.04,
+      3.6
+     ],
+     "b": [
+      9.4,
+      4.12,
+      3.8
+     ],
+     "m": "putih_lampu"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      8.75,
+      4.12,
+      3.67
+     ],
+     "b": [
+      8.85,
+      4.2,
+      3.73
+     ],
+     "m": "baja_gelap"
+    },
+    {
+     "p": "lampu",
+     "c": [
+      8.8,
+      4.03,
+      3.7
+     ],
+     "r": 0.03,
+     "warna": "#ff5a4a"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      11.7,
+      4.04,
+      3.6
+     ],
+     "b": [
+      12.9,
+      4.12,
+      3.8
+     ],
+     "m": "putih_lampu"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      12.25,
+      4.12,
+      3.67
+     ],
+     "b": [
+      12.35,
+      4.2,
+      3.73
+     ],
+     "m": "baja_gelap"
+    },
+    {
+     "p": "lampu",
+     "c": [
+      12.3,
+      4.03,
+      3.7
+     ],
+     "r": 0.03,
+     "warna": "#fff6d8"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      15.2,
+      4.04,
+      3.6
+     ],
+     "b": [
+      16.4,
+      4.12,
+      3.8
+     ],
+     "m": "putih_lampu"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      15.75,
+      4.12,
+      3.67
+     ],
+     "b": [
+      15.85,
+      4.2,
+      3.73
+     ],
+     "m": "baja_gelap"
+    },
+    {
+     "p": "lampu",
+     "c": [
+      15.8,
+      4.03,
+      3.7
+     ],
+     "r": 0.03,
+     "warna": "#fff6d8"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      18.7,
+      4.04,
+      3.6
+     ],
+     "b": [
+      19.9,
+      4.12,
+      3.8
+     ],
+     "m": "putih_lampu"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      19.25,
+      4.12,
+      3.67
+     ],
+     "b": [
+      19.35,
+      4.2,
+      3.73
+     ],
+     "m": "baja_gelap"
+    },
+    {
+     "p": "lampu",
+     "c": [
+      19.3,
+      4.03,
+      3.7
+     ],
+     "r": 0.03,
+     "warna": "#fff6d8"
+    }
+   ],
+   "kartu": {
+    "fungsi": "Menerangi walkway dan gauge board genset; satu lampu bertanda merah dicatu emergency switchboard.",
+    "kenapa_di_sini": "Sepanjang walkway di sisi gauge board, tidak di atas genset agar tidak menghalangi monorail.",
+    "tersambung": [
+     "panel penerangan 220 V",
+     "emergency switchboard (lampu darurat)"
+    ],
+    "bila_gagal": "Saat blackout, area genset gelap dan pemulihan (start manual, reset trip) menjadi lambat."
+   },
+   "basis": "GENERIC_ONLY",
+   "sumber": [
+    "S2"
+   ]
+  }
+ ],
+ "sumber": [
+  {
+   "id": "S1",
+   "judul": "MAN Energy Solutions, Project Guide GenSet L23/30H Mk3",
+   "url": "https://man-es.com/applications/projectguides/4stroke/GenSet/PG_G-IMO_L2330H%20Mk3.pdf",
+   "dipakai_untuk": "Dimensi/berat genset, tinggi bongkar, free passage, berat cylinder head, preheater HT, udara start 30→7–9 bar, filter FO 10/25 µm, ventilasi 50 Pa, kabel terminal box",
+   "batas": "Dibaca via ekstraksi teks; data non-binding; lebar genset tidak terbaca"
+  },
+  {
+   "id": "S2",
+   "judul": "UK SI 1998/2514 reg. 54 (penerapan SOLAS II-1/41)",
+   "url": "https://legislation.gov.uk/uksi/1998/2514/regulation/54/data.html",
+   "dipakai_untuk": "Minimal dua genset, cadangan saat satu mati, MSB satu ruang dengan genset",
+   "batas": "Rambu, APAR dan lampu adalah praktik umum, bukan isi regulasi ini"
+  },
+  {
+   "id": "S3",
+   "judul": "MCA, Regulation 10 – Fire-Fighting",
+   "url": "https://assets.publishing.service.gov.uk/media/5a7f91bde5274a2e8ab4cf90/Regulation_10_-_Fire-Fighting.pdf",
+   "dipakai_untuk": "Kewajiban local application fire-fighting (para. 5.6) untuk mesin pembangkit",
+   "batas": "Jumlah dan posisi nozzle estimasi"
+  },
+  {
+   "id": "S4",
+   "judul": "Wärtsilä Encyclopedia – FWBLAFFS",
+   "url": "https://www.wartsila.com/encyclopedia/term/fixed-water-based-local-application-fire-fighting-system-(fwblaffs)",
+   "dipakai_untuk": "Rujukan SOLAS 10.5.6 dan MSC/Circ.913",
+   "batas": "Ringkas"
+  },
+  {
+   "id": "S5",
+   "judul": "IMO Guidelines for measures to prevent fires in engine rooms (salinan safety4sea)",
+   "url": "https://safety4sea.com/wp-content/uploads/2018/10/IMO-Guidelines-for-measures-to-prevent-fires-in-engine-rooms-and-cargo-pump-rooms-2009_06.pdf",
+   "dipakai_untuk": "Drip tray di bawah filter, spray shield, insulasi permukaan panas",
+   "batas": "Salinan pihak ketiga"
+  }
+ ]
+}

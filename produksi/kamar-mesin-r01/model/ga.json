@@ -1,7 +1,7 @@
 {
   "schema": "kamar-mesin/ga@1",
   "id": "kamar-mesin-r01",
-  "judul": "Kamar mesin kapal tanker/kargo (mesin induk dua-tak) — tata letak representatif",
+  "judul": "Kamar mesin kapal tanker/kargo (mesin induk dua-tak) — tata letak representatif tiga geladak berzona",
   "status": "REPRESENTATIF",
   "catatan": "Bukan gambar kapal tertentu. Skala, tingkat geladak, slot, kolektor dan titik kapal adalah estimasi untuk belajar alur sistem, disusun mengikuti suasana kamar mesin kapal niaga bermesin dua-tak (foto/video referensi pemilik 3 Des 2026, mis. MT Emmanuel). Ganti dengan GA dan diagram pipa kapal nyata bila tersedia, lalu catat sumbernya di agensi/referensi/SUMBER.md.",
   "sumbu": {
@@ -67,20 +67,44 @@
             -4.4,
             4.4
           ]
+        },
+        {
+          "nama": "bukaan tangga depan (lantai 1 ke geladak 2)",
+          "x": [
+            23.3,
+            27.1
+          ],
+          "z": [
+            -1.75,
+            -0.65
+          ],
+          "buka_sisi": "x0"
+        },
+        {
+          "nama": "bukaan tangga belakang kanan",
+          "x": [
+            2.1,
+            5.9
+          ],
+          "z": [
+            4.15,
+            5.05
+          ],
+          "buka_sisi": "x0"
         }
       ]
     },
     {
       "id": "geladak-3",
-      "nama": "Geladak atas (tutup silinder)",
+      "nama": "Geladak ketiga (tutup silinder, ECR, boiler)",
       "elevasi_m": 10.6,
       "x": [
-        1.6,
-        21.0
+        0.0,
+        28.0
       ],
       "z": [
-        -5.8,
-        5.8
+        -11.0,
+        11.0
       ],
       "lubang": [
         {
@@ -93,27 +117,53 @@
             -2.05,
             2.05
           ]
+        },
+        {
+          "nama": "bukaan tangga depan (geladak 2 ke 3)",
+          "x": [
+            22.5,
+            26.3
+          ],
+          "z": [
+            0.15,
+            1.05
+          ],
+          "buka_sisi": "x0"
+        },
+        {
+          "nama": "bukaan tangga belakang (geladak 2 ke 3)",
+          "x": [
+            0.95,
+            1.85
+          ],
+          "z": [
+            -0.8,
+            2.9
+          ],
+          "buka_sisi": "z0"
         }
       ]
     }
   ],
   "tangga": [
     {
-      "id": "tangga-depan-kiri",
+      "id": "tangga-depan",
+      "nama": "Tangga depan lantai 1–geladak 2",
       "bawah": [
-        21.6,
+        26.8,
         1.3,
-        -5.6
+        -1.2
       ],
       "atas": [
-        25.2,
+        23.2,
         6.2,
-        -5.6
+        -1.2
       ],
       "lebar_m": 0.9
     },
     {
       "id": "tangga-belakang-kanan",
+      "nama": "Tangga belakang kanan lantai 1–geladak 2",
       "bawah": [
         5.6,
         1.3,
@@ -127,30 +177,32 @@
       "lebar_m": 0.9
     },
     {
-      "id": "tangga-atas-kanan",
+      "id": "tangga-atas-depan",
+      "nama": "Tangga depan geladak 2–3",
       "bawah": [
-        23.8,
+        26.0,
         6.2,
-        5.0
+        0.6
       ],
       "atas": [
-        20.2,
+        22.4,
         10.6,
-        5.0
+        0.6
       ],
       "lebar_m": 0.9
     },
     {
-      "id": "tangga-atas-kiri",
+      "id": "tangga-atas-belakang",
+      "nama": "Tangga belakang geladak 2–3",
       "bawah": [
-        6.6,
+        1.4,
         6.2,
-        -5.0
+        2.8
       ],
       "atas": [
-        3.0,
+        1.4,
         10.6,
-        -5.0
+        -0.9
       ],
       "lebar_m": 0.9
     }
@@ -259,7 +311,15 @@
           ],
           "dn": 250
         }
-      ]
+      ],
+      "makna": {
+        "fungsi": "Sea chest rendah: kotak masuk air laut di lambung bawah, dipakai di laut dalam.",
+        "kenapa_di_sini": "Di dasar lambung kanan agar selalu terendam walau kapal kosong dan oleng.",
+        "tersambung": [
+          "Saringan air laut No.1"
+        ],
+        "bila_gagal": "Tersumbat sampah/es: air laut ke pompa berkurang."
+      }
     },
     {
       "id": "sc-tinggi",
@@ -295,7 +355,15 @@
           ],
           "dn": 250
         }
-      ]
+      ],
+      "makna": {
+        "fungsi": "Sea chest tinggi di sisi lambung kiri, dipakai di perairan dangkal agar tidak menghisap lumpur dasar.",
+        "kenapa_di_sini": "Lebih tinggi dari sea chest rendah dan di sisi berlawanan sebagai cadangan.",
+        "tersambung": [
+          "Saringan air laut No.2"
+        ],
+        "bila_gagal": "Di perairan dangkal tanpa sea chest tinggi, lumpur masuk ke cooler."
+      }
     },
     {
       "id": "ob-kanan",
@@ -319,7 +387,15 @@
           ],
           "dn": 200
         }
-      ]
+      ],
+      "makna": {
+        "fungsi": "Katup overboard tempat air laut pendingin dibuang kembali ke laut.",
+        "kenapa_di_sini": "Di lambung kanan di atas garis air muat ringan, setelah cooler.",
+        "tersambung": [
+          "Kolektor tekan air laut setelah cooler"
+        ],
+        "bila_gagal": "Katup macet tertutup: aliran air laut berhenti dan pompa tertekan."
+      }
     },
     {
       "id": "ob-kiri",
@@ -332,8 +408,8 @@
         {
           "id": "masuk",
           "pos": [
-            17.4,
-            3.6,
+            21.0,
+            4.6,
             -10.6
           ],
           "normal": [
@@ -343,7 +419,15 @@
           ],
           "dn": 125
         }
-      ]
+      ],
+      "makna": {
+        "fungsi": "Katup overboard kiri untuk buangan air laut genset.",
+        "kenapa_di_sini": "Di lambung kiri dekat zona genset agar pipa buang pendek.",
+        "tersambung": [
+          "Kolektor buang air laut kiri"
+        ],
+        "bila_gagal": "Pendinginan genset terhambat."
+      }
     },
     {
       "id": "tangki-sump-lo",
@@ -407,7 +491,16 @@
           ],
           "dn": 32
         }
-      ]
+      ],
+      "makna": {
+        "fungsi": "Tangki sump LO di double bottom tempat minyak lumas kembali dari karter M/E.",
+        "kenapa_di_sini": "Tepat di bawah M/E agar LO mengalir kembali secara gravitasi.",
+        "tersambung": [
+          "Pompa LO (suction)",
+          "Purifier LO"
+        ],
+        "bila_gagal": "Level rendah membuat pompa menghisap udara; air di sump tanda kebocoran cooler."
+      }
     },
     {
       "id": "hdr-sw-isap",
@@ -444,7 +537,15 @@
           "x": 17.788,
           "sisi": "atas"
         }
-      ]
+      ],
+      "makna": {
+        "fungsi": "Pipa induk isap air laut yang menghubungkan saringan ke semua pompa air laut.",
+        "kenapa_di_sini": "Kolektor (header) memusatkan banyak sambungan pada satu pipa induk sehingga pompa cadangan dapat menggantikan pompa utama tanpa mengubah pipa.",
+        "tersambung": [
+          "Lihat port tiap ujung di panel"
+        ],
+        "bila_gagal": "Bocor atau katup isolasi tertutup memutus semua pemakai di hilir kolektor."
+      }
     },
     {
       "id": "hdr-sw-tekan",
@@ -481,7 +582,15 @@
           "x": 19.4,
           "sisi": "atas"
         }
-      ]
+      ],
+      "makna": {
+        "fungsi": "Pipa induk tekan air laut dari pompa ke cooler dan genset.",
+        "kenapa_di_sini": "Kolektor (header) memusatkan banyak sambungan pada satu pipa induk sehingga pompa cadangan dapat menggantikan pompa utama tanpa mengubah pipa.",
+        "tersambung": [
+          "Lihat port tiap ujung di panel"
+        ],
+        "bila_gagal": "Bocor atau katup isolasi tertutup memutus semua pemakai di hilir kolektor."
+      }
     },
     {
       "id": "hdr-sw-dg",
@@ -491,10 +600,10 @@
         "air-laut"
       ],
       "sumbu": "x",
-      "dari": 6.0,
-      "ke": 17.4,
-      "y": 5.0,
-      "z": -5.4,
+      "dari": 2.0,
+      "ke": 19.8,
+      "y": 8.4,
+      "z": -5.0,
       "dn": 100,
       "media": "sea_water",
       "aliran": "ke-dari",
@@ -505,15 +614,28 @@
         },
         {
           "id": "dg1",
-          "x": 8.1,
+          "x": 6.1,
           "sisi": "bawah"
         },
         {
           "id": "dg2",
-          "x": 14.9,
+          "x": 12.3,
+          "sisi": "bawah"
+        },
+        {
+          "id": "dg3",
+          "x": 18.5,
           "sisi": "bawah"
         }
-      ]
+      ],
+      "makna": {
+        "fungsi": "Pipa induk air laut ke tiga genset di geladak 2.",
+        "kenapa_di_sini": "Kolektor (header) memusatkan banyak sambungan pada satu pipa induk sehingga pompa cadangan dapat menggantikan pompa utama tanpa mengubah pipa.",
+        "tersambung": [
+          "Lihat port tiap ujung di panel"
+        ],
+        "bila_gagal": "Bocor atau katup isolasi tertutup memutus semua pemakai di hilir kolektor."
+      }
     },
     {
       "id": "hdr-sw-buang-kiri",
@@ -523,29 +645,42 @@
         "air-laut"
       ],
       "sumbu": "x",
-      "dari": 6.4,
-      "ke": 16.8,
-      "y": 4.6,
-      "z": -9.2,
+      "dari": 2.4,
+      "ke": 20.4,
+      "y": 8.9,
+      "z": -5.6,
       "dn": 125,
       "media": "sea_water",
       "aliran": "dari-ke",
       "tap": [
         {
           "id": "dg1",
-          "x": 7.7,
-          "sisi": "atas"
+          "x": 5.7,
+          "sisi": "bawah"
         },
         {
           "id": "dg2",
-          "x": 14.5,
-          "sisi": "atas"
+          "x": 11.9,
+          "sisi": "bawah"
+        },
+        {
+          "id": "dg3",
+          "x": 18.1,
+          "sisi": "bawah"
         },
         {
           "id": "ob",
           "sisi": "ujung-ke"
         }
-      ]
+      ],
+      "makna": {
+        "fungsi": "Pipa buang air laut genset menuju overboard kiri.",
+        "kenapa_di_sini": "Kolektor (header) memusatkan banyak sambungan pada satu pipa induk sehingga pompa cadangan dapat menggantikan pompa utama tanpa mengubah pipa.",
+        "tersambung": [
+          "Lihat port tiap ujung di panel"
+        ],
+        "bila_gagal": "Bocor atau katup isolasi tertutup memutus semua pemakai di hilir kolektor."
+      }
     },
     {
       "id": "hdr-fw-isap",
@@ -588,7 +723,15 @@
           "x": 13.5,
           "sisi": "atas"
         }
-      ]
+      ],
+      "makna": {
+        "fungsi": "Pipa induk isap air tawar jacket ke pompa.",
+        "kenapa_di_sini": "Kolektor (header) memusatkan banyak sambungan pada satu pipa induk sehingga pompa cadangan dapat menggantikan pompa utama tanpa mengubah pipa.",
+        "tersambung": [
+          "Lihat port tiap ujung di panel"
+        ],
+        "bila_gagal": "Bocor atau katup isolasi tertutup memutus semua pemakai di hilir kolektor."
+      }
     },
     {
       "id": "hdr-fw-tekan",
@@ -620,7 +763,15 @@
           "id": "mesin",
           "sisi": "ujung-dari"
         }
-      ]
+      ],
+      "makna": {
+        "fungsi": "Pipa induk tekan air tawar jacket ke M/E.",
+        "kenapa_di_sini": "Kolektor (header) memusatkan banyak sambungan pada satu pipa induk sehingga pompa cadangan dapat menggantikan pompa utama tanpa mengubah pipa.",
+        "tersambung": [
+          "Lihat port tiap ujung di panel"
+        ],
+        "bila_gagal": "Bocor atau katup isolasi tertutup memutus semua pemakai di hilir kolektor."
+      }
     },
     {
       "id": "hdr-lo-isap",
@@ -652,7 +803,15 @@
           "x": 8.65,
           "sisi": "atas"
         }
-      ]
+      ],
+      "makna": {
+        "fungsi": "Pipa isap LO dari sump ke pompa LO.",
+        "kenapa_di_sini": "Kolektor (header) memusatkan banyak sambungan pada satu pipa induk sehingga pompa cadangan dapat menggantikan pompa utama tanpa mengubah pipa.",
+        "tersambung": [
+          "Lihat port tiap ujung di panel"
+        ],
+        "bila_gagal": "Bocor atau katup isolasi tertutup memutus semua pemakai di hilir kolektor."
+      }
     },
     {
       "id": "hdr-lo-tekan",
@@ -684,7 +843,15 @@
           "id": "filter",
           "sisi": "ujung-ke"
         }
-      ]
+      ],
+      "makna": {
+        "fungsi": "Pipa tekan LO ke filter, cooler dan M/E.",
+        "kenapa_di_sini": "Kolektor (header) memusatkan banyak sambungan pada satu pipa induk sehingga pompa cadangan dapat menggantikan pompa utama tanpa mengubah pipa.",
+        "tersambung": [
+          "Lihat port tiap ujung di panel"
+        ],
+        "bila_gagal": "Bocor atau katup isolasi tertutup memutus semua pemakai di hilir kolektor."
+      }
     },
     {
       "id": "hdr-udara-isi",
@@ -694,35 +861,43 @@
         "udara-start"
       ],
       "sumbu": "x",
-      "dari": 1.0,
-      "ke": 5.4,
+      "dari": 7.8,
+      "ke": 15.0,
       "y": 4.3,
-      "z": -5.3,
+      "z": -6.4,
       "dn": 40,
       "media": "start_air",
       "aliran": "dari-ke",
       "tap": [
         {
           "id": "k1",
-          "x": 2.25,
+          "x": 8.65,
           "sisi": "bawah"
         },
         {
           "id": "k2",
-          "x": 1.4,
+          "x": 11.25,
           "sisi": "bawah"
         },
         {
           "id": "b1",
-          "x": 3.48,
+          "x": 13.08,
           "sisi": "bawah"
         },
         {
           "id": "b2",
-          "x": 4.48,
+          "x": 14.18,
           "sisi": "bawah"
         }
-      ]
+      ],
+      "makna": {
+        "fungsi": "Pipa pengisian dari kompresor ke botol angin.",
+        "kenapa_di_sini": "Kolektor (header) memusatkan banyak sambungan pada satu pipa induk sehingga pompa cadangan dapat menggantikan pompa utama tanpa mengubah pipa.",
+        "tersambung": [
+          "Lihat port tiap ujung di panel"
+        ],
+        "bila_gagal": "Bocor atau katup isolasi tertutup memutus semua pemakai di hilir kolektor."
+      }
     },
     {
       "id": "hdr-udara-start",
@@ -733,7 +908,7 @@
       ],
       "sumbu": "x",
       "dari": 3.2,
-      "ke": 14.0,
+      "ke": 17.4,
       "y": 4.0,
       "z": -3.8,
       "dn": 65,
@@ -742,18 +917,18 @@
       "tap": [
         {
           "id": "b1",
-          "x": 3.72,
+          "x": 13.32,
           "sisi": "bawah"
         },
         {
           "id": "b2",
-          "x": 4.72,
+          "x": 14.42,
           "sisi": "bawah"
         },
         {
           "id": "dg1",
-          "x": 6.5,
-          "sisi": "bawah"
+          "x": 4.5,
+          "sisi": "atas"
         },
         {
           "id": "me",
@@ -762,10 +937,23 @@
         },
         {
           "id": "dg2",
-          "x": 13.3,
-          "sisi": "bawah"
+          "x": 10.7,
+          "sisi": "atas"
+        },
+        {
+          "id": "dg3",
+          "x": 16.9,
+          "sisi": "atas"
         }
-      ]
+      ],
+      "makna": {
+        "fungsi": "Pipa udara start dari botol ke M/E dan genset.",
+        "kenapa_di_sini": "Kolektor (header) memusatkan banyak sambungan pada satu pipa induk sehingga pompa cadangan dapat menggantikan pompa utama tanpa mengubah pipa.",
+        "tersambung": [
+          "Lihat port tiap ujung di panel"
+        ],
+        "bila_gagal": "Bocor atau katup isolasi tertutup memutus semua pemakai di hilir kolektor."
+      }
     }
   ],
   "slot": [
@@ -778,29 +966,80 @@
         0.0,
         0.0
       ],
-      "rot_y": 0
+      "rot_y": 0,
+      "makna": {
+        "fungsi": "Mesin diesel dua-tak crosshead yang memutar poros baling-baling secara langsung untuk menggerakkan kapal.",
+        "kenapa_di_sini": "Ditaruh di tengah dan serendah mungkin pada garis poros agar poros pendek, beban tertumpu di double bottom, dan stabilitas kapal terjaga.",
+        "tersambung": [
+          "Poros baling-baling",
+          "Sistem LO, air tawar jacket, udara start",
+          "Bahan bakar (fase 2)"
+        ],
+        "bila_gagal": "Kapal kehilangan propulsi; bila terjadi di alur sempit kapal bisa kandas atau tubrukan."
+      }
     },
     {
       "id": "generator-1",
       "nama": "Generator No.1",
       "peran": "generator",
       "pos": [
+        4.87,
         6.2,
-        1.3,
-        -7.0
+        -7.3
       ],
-      "rot_y": 0
+      "rot_y": 180,
+      "makna": {
+        "fungsi": "Diesel generator yang menghasilkan listrik kapal untuk pompa, penerangan, navigasi dan akomodasi.",
+        "kenapa_di_sini": "Di geladak 2 sisi kiri, berderet tiga unit dekat ECR/MSB agar kabel daya pendek dan mudah diawasi.",
+        "tersambung": [
+          "MSB di ECR",
+          "Air laut pendingin",
+          "Udara start"
+        ],
+        "bila_gagal": "Bila satu unit trip, unit standby harus mengambil beban; tanpa cadangan terjadi blackout."
+      }
     },
     {
       "id": "generator-2",
       "nama": "Generator No.2",
       "peran": "generator",
       "pos": [
-        13.0,
-        1.3,
-        -7.0
+        11.81,
+        6.2,
+        -7.3
       ],
-      "rot_y": 0
+      "rot_y": 180,
+      "makna": {
+        "fungsi": "Diesel generator kedua untuk berbagi beban atau standby.",
+        "kenapa_di_sini": "Satu deret dengan No.1 dan No.3 supaya perawatan dan pipa layanan dipusatkan.",
+        "tersambung": [
+          "MSB di ECR",
+          "Air laut pendingin",
+          "Udara start"
+        ],
+        "bila_gagal": "Kapasitas listrik berkurang; beban besar seperti bow thruster tidak bisa dijalankan bersamaan."
+      }
+    },
+    {
+      "id": "generator-3",
+      "nama": "Generator No.3",
+      "peran": "generator",
+      "pos": [
+        18.75,
+        6.2,
+        -7.3
+      ],
+      "rot_y": 180,
+      "makna": {
+        "fungsi": "Diesel generator ketiga (N+1) sebagai cadangan saat satu unit overhaul.",
+        "kenapa_di_sini": "Melengkapi deret genset; tiga unit memungkinkan satu dirawat, satu jalan, satu standby.",
+        "tersambung": [
+          "MSB di ECR",
+          "Air laut pendingin",
+          "Udara start"
+        ],
+        "bila_gagal": "Tanpa unit ketiga, perawatan genset lain membuat kapal tanpa cadangan listrik."
+      }
     },
     {
       "id": "pompa-air-laut-1",
@@ -811,7 +1050,16 @@
         1.3,
         7.6
       ],
-      "rot_y": 0
+      "rot_y": 0,
+      "makna": {
+        "fungsi": "Pompa sentrifugal yang menghisap air laut dari sea chest dan mendorongnya ke cooler.",
+        "kenapa_di_sini": "Di lantai 1 dekat sea chest rendah agar suction pendek dan pompa selalu tergenang.",
+        "tersambung": [
+          "Saringan air laut (suction)",
+          "Kolektor tekan air laut (discharge)"
+        ],
+        "bila_gagal": "Aliran air laut berhenti, cooler tidak mendingin, suhu LO dan jacket water naik sampai alarm/slowdown."
+      }
     },
     {
       "id": "pompa-air-laut-2",
@@ -822,7 +1070,16 @@
         1.3,
         7.6
       ],
-      "rot_y": 0
+      "rot_y": 0,
+      "makna": {
+        "fungsi": "Pompa air laut cadangan (standby) yang start otomatis bila tekanan turun.",
+        "kenapa_di_sini": "Bersebelahan dengan pompa No.1 pada kolektor yang sama supaya bisa saling menggantikan.",
+        "tersambung": [
+          "Saringan air laut (suction)",
+          "Kolektor tekan air laut (discharge)"
+        ],
+        "bila_gagal": "Bila No.1 juga gagal, tidak ada pendinginan air laut sama sekali."
+      }
     },
     {
       "id": "pompa-air-tawar-1",
@@ -833,7 +1090,17 @@
         1.3,
         7.6
       ],
-      "rot_y": 0
+      "rot_y": 0,
+      "makna": {
+        "fungsi": "Pompa sirkulasi air tawar jacket yang mengalirkan air pendingin tertutup melalui mesin induk.",
+        "kenapa_di_sini": "Di lantai 1 di bawah M/E dan dekat JW cooler agar suction tergenang dan pipa pendek.",
+        "tersambung": [
+          "Kolektor isap air tawar",
+          "Mesin induk (jacket)",
+          "JW cooler"
+        ],
+        "bila_gagal": "Suhu jacket naik cepat; M/E slowdown atau shutdown untuk mencegah liner dan cylinder cover retak."
+      }
     },
     {
       "id": "pompa-air-tawar-2",
@@ -844,7 +1111,16 @@
         1.3,
         7.6
       ],
-      "rot_y": 0
+      "rot_y": 0,
+      "makna": {
+        "fungsi": "Pompa air tawar jacket standby.",
+        "kenapa_di_sini": "Paralel dengan No.1 pada kolektor yang sama.",
+        "tersambung": [
+          "Kolektor isap air tawar",
+          "Kolektor tekan air tawar"
+        ],
+        "bila_gagal": "Tanpa cadangan, kegagalan satu pompa langsung menghentikan pendinginan jacket."
+      }
     },
     {
       "id": "pompa-lo-1",
@@ -855,7 +1131,18 @@
         1.3,
         7.6
       ],
-      "rot_y": 0
+      "rot_y": 0,
+      "makna": {
+        "fungsi": "Pompa minyak lumas utama yang mengisap dari sump tank dan menekan LO ke bantalan M/E.",
+        "kenapa_di_sini": "Tepat di atas tangki sump LO di double bottom agar suction pendek dan tidak kehilangan prime.",
+        "tersambung": [
+          "Tangki sump LO",
+          "Filter LO",
+          "LO cooler",
+          "Bantalan M/E"
+        ],
+        "bila_gagal": "Tekanan LO turun; M/E trip otomatis untuk mencegah bantalan meleleh."
+      }
     },
     {
       "id": "pompa-lo-2",
@@ -866,7 +1153,16 @@
         1.3,
         7.6
       ],
-      "rot_y": 0
+      "rot_y": 0,
+      "makna": {
+        "fungsi": "Pompa LO standby yang start otomatis saat tekanan turun.",
+        "kenapa_di_sini": "Paralel dengan pompa No.1 di atas sump tank.",
+        "tersambung": [
+          "Tangki sump LO",
+          "Kolektor tekan LO"
+        ],
+        "bila_gagal": "Tanpa cadangan, satu kegagalan pompa langsung menghentikan M/E."
+      }
     },
     {
       "id": "saringan-1",
@@ -877,7 +1173,16 @@
         0.0,
         7.6
       ],
-      "rot_y": 180
+      "rot_y": 180,
+      "makna": {
+        "fungsi": "Saringan air laut (sea strainer) yang menahan sampah, kerang dan lumpur sebelum masuk pompa.",
+        "kenapa_di_sini": "Langsung setelah katup sea chest dan sebelum suction pompa, di bawah floor plate.",
+        "tersambung": [
+          "Sea chest rendah",
+          "Kolektor isap air laut"
+        ],
+        "bila_gagal": "Tersumbat: tekanan suction turun, pompa kavitasi, cooler kurang air."
+      }
     },
     {
       "id": "saringan-2",
@@ -888,7 +1193,16 @@
         0.0,
         -8.7
       ],
-      "rot_y": 270
+      "rot_y": 270,
+      "makna": {
+        "fungsi": "Saringan air laut sea chest tinggi (kiri), dipakai di perairan dangkal agar tidak menghisap lumpur.",
+        "kenapa_di_sini": "Di sisi kiri dekat sea chest tinggi; dihubungkan crossover ke kolektor isap.",
+        "tersambung": [
+          "Sea chest tinggi",
+          "Crossover ke kolektor isap"
+        ],
+        "bila_gagal": "Saat sea chest rendah tersumbat lumpur, tidak ada sumber air laut cadangan."
+      }
     },
     {
       "id": "cooler-lo",
@@ -899,7 +1213,16 @@
         1.3,
         5.0
       ],
-      "rot_y": 0
+      "rot_y": 0,
+      "makna": {
+        "fungsi": "Penukar panas yang mendinginkan minyak lumas M/E dengan air laut; dua media tetap terpisah oleh dinding tabung/pelat.",
+        "kenapa_di_sini": "Didahulukan pada jalur air laut karena LO butuh air paling dingin; dekat pompa LO dan filter.",
+        "tersambung": [
+          "Pompa LO / filter LO",
+          "Air laut dari kolektor tekan"
+        ],
+        "bila_gagal": "LO terlalu panas, viskositas turun, film pelumas bantalan menipis."
+      }
     },
     {
       "id": "cooler-jw",
@@ -910,7 +1233,16 @@
         1.3,
         5.0
       ],
-      "rot_y": 0
+      "rot_y": 0,
+      "makna": {
+        "fungsi": "Penukar panas yang membuang panas air tawar jacket ke air laut.",
+        "kenapa_di_sini": "Setelah LO cooler pada jalur air laut dan dekat katup termostatik.",
+        "tersambung": [
+          "Air tawar jacket",
+          "Air laut"
+        ],
+        "bila_gagal": "Suhu jacket naik; bila tabung bocor, air laut mencemari sistem tertutup."
+      }
     },
     {
       "id": "katup-termostatik",
@@ -921,7 +1253,16 @@
         1.3,
         3.7
       ],
-      "rot_y": 0
+      "rot_y": 0,
+      "makna": {
+        "fungsi": "Katup tiga arah yang membagi air tawar antara cooler dan bypass agar suhu jacket stabil sekitar setpoint.",
+        "kenapa_di_sini": "Di keluaran mesin sebelum JW cooler, tempat aliran bisa dipisah.",
+        "tersambung": [
+          "JW cooler",
+          "Bypass ke pompa air tawar"
+        ],
+        "bila_gagal": "Macet terbuka: mesin kedinginan; macet tertutup: overheat."
+      }
     },
     {
       "id": "tangki-ekspansi",
@@ -932,7 +1273,16 @@
         10.6,
         4.2
       ],
-      "rot_y": 0
+      "rot_y": 0,
+      "makna": {
+        "fungsi": "Tangki ekspansi menampung pemuaian air tawar, membuang udara, dan menjaga tekanan statis sistem tertutup.",
+        "kenapa_di_sini": "Di titik tertinggi sistem (geladak 3) agar udara naik ke sini dan pompa mendapat tekanan isap positif.",
+        "tersambung": [
+          "Kolektor isap air tawar (static line)",
+          "Vent dari mesin"
+        ],
+        "bila_gagal": "Level turun berarti bocor; tanpa tangki, kantong udara dan kavitasi pompa terjadi."
+      }
     },
     {
       "id": "filter-lo",
@@ -943,7 +1293,17 @@
         1.3,
         5.0
       ],
-      "rot_y": 0
+      "rot_y": 0,
+      "makna": {
+        "fungsi": "Filter duplex yang menyaring partikel dari LO; satu sisi bisa dibersihkan tanpa menghentikan mesin.",
+        "kenapa_di_sini": "Setelah pompa LO dan sebelum masuk M/E.",
+        "tersambung": [
+          "Pompa LO",
+          "LO cooler",
+          "M/E"
+        ],
+        "bila_gagal": "Filter tersumbat: beda tekanan naik dan tekanan LO ke bantalan turun."
+      }
     },
     {
       "id": "purifier-lo",
@@ -954,51 +1314,127 @@
         6.2,
         7.2
       ],
-      "rot_y": 0
+      "rot_y": 0,
+      "makna": {
+        "fungsi": "Separator sentrifugal yang membersihkan LO M/E dari air dan kotoran secara terus-menerus (bypass).",
+        "kenapa_di_sini": "Di purifier room geladak 2, ruang tertutup karena risiko kebakaran minyak panas.",
+        "tersambung": [
+          "Tangki sump LO",
+          "Sludge tank"
+        ],
+        "bila_gagal": "Air dan kotoran menumpuk di LO; bantalan aus dan risiko korosi."
+      }
     },
     {
       "id": "kompresor-1",
       "nama": "Kompresor udara start No.1",
       "peran": "kompresor-udara",
       "pos": [
-        1.6,
+        8.0,
         1.3,
-        -4.0
+        -7.75
       ],
-      "rot_y": 0
+      "rot_y": 0,
+      "makna": {
+        "fungsi": "Kompresor udara bertingkat yang mengisi botol angin sampai sekitar 30 bar untuk start mesin.",
+        "kenapa_di_sini": "Di ruang udara tekan lantai 1 kiri, dekat botol angin agar pipa isi pendek.",
+        "tersambung": [
+          "Kolektor pengisian botol angin",
+          "Pendingin kompresor"
+        ],
+        "bila_gagal": "Botol tidak terisi; setelah beberapa kali start, mesin tidak bisa di-start lagi."
+      }
     },
     {
       "id": "kompresor-2",
       "nama": "Kompresor udara start No.2",
       "peran": "kompresor-udara",
       "pos": [
-        1.6,
+        10.6,
         1.3,
-        -6.0
+        -7.75
       ],
-      "rot_y": 0
+      "rot_y": 0,
+      "makna": {
+        "fungsi": "Kompresor udara start kedua; aturan kelas mensyaratkan minimal dua.",
+        "kenapa_di_sini": "Bersebelahan dengan No.1 berbagi kolektor pengisian.",
+        "tersambung": [
+          "Kolektor pengisian botol angin"
+        ],
+        "bila_gagal": "Tanpa kompresor kedua, kegagalan satu unit membuat kapal tidak bisa start setelah botol habis."
+      }
     },
     {
       "id": "botol-angin-1",
       "nama": "Botol angin No.1",
       "peran": "botol-angin",
       "pos": [
-        3.6,
+        13.2,
         1.3,
-        -4.6
+        -7.6
       ],
-      "rot_y": 0
+      "rot_y": 0,
+      "makna": {
+        "fungsi": "Botol angin (air receiver) yang menyimpan udara bertekanan untuk start M/E dan genset.",
+        "kenapa_di_sini": "Dekat kompresor dan di sisi kiri dekat port udara start M/E.",
+        "tersambung": [
+          "Kolektor pengisian",
+          "Kolektor udara start"
+        ],
+        "bila_gagal": "Tekanan kurang: jumlah start yang tersisa menipis; drain lalai menimbulkan air dan minyak di udara start."
+      }
     },
     {
       "id": "botol-angin-2",
       "nama": "Botol angin No.2",
       "peran": "botol-angin",
       "pos": [
-        4.6,
+        14.3,
         1.3,
-        -4.6
+        -7.6
       ],
-      "rot_y": 0
+      "rot_y": 0,
+      "makna": {
+        "fungsi": "Botol angin kedua; dua botol memungkinkan satu diperiksa sementara satu siap.",
+        "kenapa_di_sini": "Bersebelahan dengan botol No.1.",
+        "tersambung": [
+          "Kolektor pengisian",
+          "Kolektor udara start"
+        ],
+        "bila_gagal": "Cadangan start berkurang separuh."
+      }
+    }
+  ],
+  "zona": [
+    {
+      "id": "me-lantai"
+    },
+    {
+      "id": "pompa-kanan"
+    },
+    {
+      "id": "pompa-kiri"
+    },
+    {
+      "id": "udara-tekan"
+    },
+    {
+      "id": "ows"
+    },
+    {
+      "id": "genset"
+    },
+    {
+      "id": "fwg"
+    },
+    {
+      "id": "purifier"
+    },
+    {
+      "id": "boiler"
+    },
+    {
+      "id": "ecr"
     }
   ]
 }

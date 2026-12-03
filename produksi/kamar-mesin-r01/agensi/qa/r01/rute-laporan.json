@@ -1,13 +1,13 @@
 {
   "schema": "kamar-mesin/laporan-rute@1",
-  "rute_sha256": "3b3f0111af484fbb7bea727aa195680b04684fbb92f81c1684e0a4abbef3ba96",
+  "rute_sha256": "b2e13eec789f1afa68df0c4e4de8b3f5f8a2385b68962e43f7fc30ccc96f20a4",
   "konfigurasi": "standar",
   "ringkasan": {
-    "ok": 46,
+    "ok": 49,
     "bentrok": 0,
     "putus": 0,
-    "panjang_m": 224.2434,
-    "link": 46
+    "panjang_m": 288.749841,
+    "link": 49
   },
   "data_salah": [],
   "port_bebas": [
@@ -55,14 +55,29 @@
       "port": "generator-2.gas_buang",
       "sistem": "gas-buang",
       "fase": 2
+    },
+    {
+      "port": "generator-3.bb_masuk",
+      "sistem": "bahan-bakar",
+      "fase": 2
+    },
+    {
+      "port": "generator-3.bb_kembali",
+      "sistem": "bahan-bakar",
+      "fase": 2
+    },
+    {
+      "port": "generator-3.gas_buang",
+      "sistem": "gas-buang",
+      "fase": 2
     }
   ],
-  "waktu_ms": 152,
+  "waktu_ms": 195,
   "link": [
     {
       "id": "fw-01",
       "status": "ok",
-      "panjang_m": 8.701758,
+      "panjang_m": 8.131695,
       "belokan": 3,
       "penetrasi": 1,
       "bentrok": [],
@@ -143,9 +158,9 @@
     {
       "id": "fw-10",
       "status": "ok",
-      "panjang_m": 10.741617,
+      "panjang_m": 13.148316,
       "belokan": 3,
-      "penetrasi": 0,
+      "penetrasi": 1,
       "bentrok": [],
       "alasan": null
     },
@@ -215,8 +230,8 @@
     {
       "id": "lo-08",
       "status": "ok",
-      "panjang_m": 6.194217,
-      "belokan": 4,
+      "panjang_m": 5.701289,
+      "belokan": 2,
       "penetrasi": 1,
       "bentrok": [],
       "alasan": null
@@ -341,17 +356,17 @@
     {
       "id": "sw-12",
       "status": "ok",
-      "panjang_m": 15.441739,
-      "belokan": 2,
-      "penetrasi": 0,
+      "panjang_m": 17.055781,
+      "belokan": 4,
+      "penetrasi": 1,
       "bentrok": [],
       "alasan": null
     },
     {
       "id": "sw-13",
       "status": "ok",
-      "panjang_m": 3.735018,
-      "belokan": 1,
+      "panjang_m": 9.88438,
+      "belokan": 4,
       "penetrasi": 0,
       "bentrok": [],
       "alasan": null
@@ -359,8 +374,8 @@
     {
       "id": "sw-14",
       "status": "ok",
-      "panjang_m": 3.735018,
-      "belokan": 1,
+      "panjang_m": 9.14438,
+      "belokan": 4,
       "penetrasi": 0,
       "bentrok": [],
       "alasan": null
@@ -368,8 +383,8 @@
     {
       "id": "sw-15",
       "status": "ok",
-      "panjang_m": 5.862018,
-      "belokan": 1,
+      "panjang_m": 7.91708,
+      "belokan": 4,
       "penetrasi": 0,
       "bentrok": [],
       "alasan": null
@@ -377,8 +392,8 @@
     {
       "id": "sw-16",
       "status": "ok",
-      "panjang_m": 5.862018,
-      "belokan": 1,
+      "panjang_m": 7.17708,
+      "belokan": 4,
       "penetrasi": 0,
       "bentrok": [],
       "alasan": null
@@ -386,8 +401,26 @@
     {
       "id": "sw-17",
       "status": "ok",
-      "panjang_m": 2.724897,
+      "panjang_m": 9.624897,
       "belokan": 3,
+      "penetrasi": 1,
+      "bentrok": [],
+      "alasan": null
+    },
+    {
+      "id": "sw-18",
+      "status": "ok",
+      "panjang_m": 8.40438,
+      "belokan": 4,
+      "penetrasi": 0,
+      "bentrok": [],
+      "alasan": null
+    },
+    {
+      "id": "sw-19",
+      "status": "ok",
+      "panjang_m": 6.43708,
+      "belokan": 4,
       "penetrasi": 0,
       "bentrok": [],
       "alasan": null
@@ -395,8 +428,8 @@
     {
       "id": "ud-01",
       "status": "ok",
-      "panjang_m": 3.933735,
-      "belokan": 3,
+      "panjang_m": 2.844429,
+      "belokan": 1,
       "penetrasi": 0,
       "bentrok": [],
       "alasan": null
@@ -404,8 +437,8 @@
     {
       "id": "ud-02",
       "status": "ok",
-      "panjang_m": 3.013009,
-      "belokan": 2,
+      "panjang_m": 2.844429,
+      "belokan": 1,
       "penetrasi": 0,
       "bentrok": [],
       "alasan": null
@@ -413,7 +446,7 @@
     {
       "id": "ud-03",
       "status": "ok",
-      "panjang_m": 1.324914,
+      "panjang_m": 1.824914,
       "belokan": 2,
       "penetrasi": 0,
       "bentrok": [],
@@ -422,7 +455,7 @@
     {
       "id": "ud-04",
       "status": "ok",
-      "panjang_m": 1.324914,
+      "panjang_m": 1.824914,
       "belokan": 2,
       "penetrasi": 0,
       "bentrok": [],
@@ -431,7 +464,7 @@
     {
       "id": "ud-05",
       "status": "ok",
-      "panjang_m": 1.103208,
+      "panjang_m": 4.103208,
       "belokan": 2,
       "penetrasi": 0,
       "bentrok": [],
@@ -440,7 +473,7 @@
     {
       "id": "ud-06",
       "status": "ok",
-      "panjang_m": 1.103208,
+      "panjang_m": 4.103208,
       "belokan": 2,
       "penetrasi": 0,
       "bentrok": [],
@@ -449,7 +482,7 @@
     {
       "id": "ud-07",
       "status": "ok",
-      "panjang_m": 5.283171,
+      "panjang_m": 5.133171,
       "belokan": 2,
       "penetrasi": 1,
       "bentrok": [],
@@ -458,18 +491,27 @@
     {
       "id": "ud-08",
       "status": "ok",
-      "panjang_m": 3.930529,
-      "belokan": 1,
-      "penetrasi": 0,
+      "panjang_m": 8.309109,
+      "belokan": 2,
+      "penetrasi": 1,
       "bentrok": [],
       "alasan": null
     },
     {
       "id": "ud-09",
       "status": "ok",
-      "panjang_m": 3.930529,
-      "belokan": 1,
-      "penetrasi": 0,
+      "panjang_m": 9.049109,
+      "belokan": 2,
+      "penetrasi": 1,
+      "bentrok": [],
+      "alasan": null
+    },
+    {
+      "id": "ud-10",
+      "status": "ok",
+      "panjang_m": 9.789109,
+      "belokan": 2,
+      "penetrasi": 1,
       "bentrok": [],
       "alasan": null
     }

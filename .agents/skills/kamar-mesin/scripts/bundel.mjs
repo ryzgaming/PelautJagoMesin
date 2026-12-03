@@ -2,7 +2,7 @@
 // Gabungkan ui-workspace paket + pustaka + data menjadi satu HTML (untuk artefak review atau dibuka tanpa server).
 //   node .agents/skills/kamar-mesin/scripts/bundel.mjs [produksi/kamar-mesin-r01] [--keluar <file.html>]
 // Berkas hasil adalah turunan; jangan di-commit. Sumber kanonis tetap paket + skill.
-import {readFileSync, writeFileSync} from 'node:fs';
+import {existsSync, readFileSync, writeFileSync} from 'node:fs';
 import {resolve, dirname, join, relative} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
@@ -18,7 +18,7 @@ const J = (p) => JSON.parse(readFileSync(join(paket, p), 'utf8'));
 
 const man = J('runtime/manifest.json'), konf = J(man.data.konfigurasi);
 const berkas = {'runtime/manifest.json': man};
-for (const p of [man.data.ga, man.data.konfigurasi, ...man.data.kartu, ...man.data.aset, ...konf.sistem.map((s) => 'model/' + s)]) berkas[p] = J(p);
+for (const p of [man.data.ga, man.data.konfigurasi, ...man.data.kartu, ...man.data.aset, ...(man.data.zona || []).filter((p) => existsSync(join(paket, p))), ...konf.sistem.map((s) => 'model/' + s)]) berkas[p] = J(p);
 for (const r of [man.gaya, man.preset_tempa].filter(Boolean)) berkas[r] = JSON.parse(readFileSync(join(repo, r), 'utf8'));
 
 let html = readFileSync(join(ui, 'index.html'), 'utf8');

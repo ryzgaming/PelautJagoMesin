@@ -111,6 +111,8 @@
         dn: p.dn, od: od(p.dn), sistem: p.sistem, fase: p.fase, basis: p.basis});
       alat.set(s.id, {id: s.id, jenis: 'slot', nama: s.nama, slot: s, kartu: k, kotak: boxXform(k.kotak, s), port, sistem: []});
     }
+    // rintangan non-rute (peralatan zona, dinding ruang tertutup): ikut dihindari router
+    for (const zb of data.rintangan || []) alat.set(zb.id, {id: zb.id, jenis: 'zona', nama: zb.id, kotak: {min: zb.min, max: zb.max}, port: new Map(), sistem: []});
     const links = [];
     for (const sys of sistem) for (const l of sys.link) {
       links.push(Object.assign({}, l, {sistem: sys.id, medium: l.media || sys.media}));

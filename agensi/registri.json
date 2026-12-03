@@ -103,6 +103,56 @@
       "id": "spesialis_visibilitas_anotasi",
       "path": ".codex/agents/spesialis_visibilitas_anotasi.toml",
       "responsibility": "Menentukan keterlihatan mekanisme, rute, target panah, X-ray dan ruang label tanpa mengubah makna teknis."
+    },
+    {
+      "id": "arsitek_tata_letak_kamar_mesin",
+      "path": ".codex/agents/arsitek_tata_letak_kamar_mesin.toml",
+      "responsibility": "Arsitek machinery arrangement kamar mesin: pembagian zona per geladak, akses, jalan keluar, ventilasi, varian ukuran mengikuti M/E."
+    },
+    {
+      "id": "spesialis_zona_mesin_induk",
+      "path": ".codex/agents/spesialis_zona_mesin_induk.toml",
+      "responsibility": "Spesialis area M/E lantai 1 dan poros (dua-tak direct drive / empat-tak + gearbox): bentuk, perlengkapan sekitar, skala ruang."
+    },
+    {
+      "id": "spesialis_zona_pompa",
+      "path": ".codex/agents/spesialis_zona_pompa.toml",
+      "responsibility": "Spesialis pump flat lantai 1: SW/FW cooling, ballast, fire & GS, bilge, valve chest, sea valve, EBS."
+    },
+    {
+      "id": "spesialis_zona_purifier",
+      "path": ".codex/agents/spesialis_zona_purifier.toml",
+      "responsibility": "Spesialis purifier room: HFO/MDO/LO separator, heater, feed pump, sludge, ruang tertutup dan proteksi kebakaran lokal."
+    },
+    {
+      "id": "spesialis_zona_genset",
+      "path": ".codex/agents/spesialis_zona_genset.toml",
+      "responsibility": "Spesialis generator area: tiga diesel generator, alternator, gas buang, crane overhaul, kabel ke MSB."
+    },
+    {
+      "id": "spesialis_zona_udara_tekan",
+      "path": ".codex/agents/spesialis_zona_udara_tekan.toml",
+      "responsibility": "Spesialis ruang kompresor dan botol angin: starting air 30 bar, service/control air, dryer, reducing station."
+    },
+    {
+      "id": "spesialis_zona_fwg",
+      "path": ".codex/agents/spesialis_zona_fwg.toml",
+      "responsibility": "Spesialis fresh water generator area: vacuum evaporator berpanas jacket water, ejector, salinometer, hydrophore."
+    },
+    {
+      "id": "spesialis_zona_ows",
+      "path": ".codex/agents/spesialis_zona_ows.toml",
+      "responsibility": "Spesialis OWS dan pengelolaan bilge/sludge (MARPOL Annex I): separator 15 ppm, bilge holding, sludge pump."
+    },
+    {
+      "id": "spesialis_zona_boiler",
+      "path": ".codex/agents/spesialis_zona_boiler.toml",
+      "responsibility": "Spesialis boiler area: auxiliary boiler oil-fired, burner, feed water, hot well, economizer di casing."
+    },
+    {
+      "id": "spesialis_zona_ecr",
+      "path": ".codex/agents/spesialis_zona_ecr.toml",
+      "responsibility": "Spesialis engine control room: konsol, MSB, alarm monitoring, UMS, dua jalan keluar."
     }
   ],
   "skills": [

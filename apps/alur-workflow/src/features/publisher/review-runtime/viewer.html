@@ -203,6 +203,15 @@
 @media(max-height:550px) and (max-width:899px){
  #simroot.tour-active.studio{overflow:auto;grid-template-rows:auto minmax(360px,1fr) auto}
  #simroot.tour-active.tour-details-open.studio{grid-template-rows:auto minmax(360px,1fr) 180px auto}
+ /* The Tempa canvas resizes to the remaining iframe height. Keep its transport
+    in view instead of applying the legacy minimum canvas height. */
+ #simroot.tempa-reconstruction.tour-active.studio{overflow:hidden;grid-template-rows:auto minmax(0,1fr) auto}
+ #simroot.tempa-reconstruction.tour-active.tour-details-open.studio{grid-template-rows:auto minmax(0,1fr) min(26dvh,150px) auto}
+}
+@media(max-height:550px) and (max-width:899px) and (orientation:landscape){
+ #simroot.tempa-reconstruction.tour-active.tour-details-open.studio{grid-template:auto minmax(0,1fr) auto / minmax(0,1fr) minmax(230px,32vw)}
+ #simroot.tempa-reconstruction.tour-active.tour-details-open #tour-box{grid-area:2 / 2;max-height:none;min-height:0;height:100%;overflow:auto;grid-template-rows:auto minmax(0,1fr) auto}
+ #simroot.tempa-reconstruction.tour-active.tour-details-open .studio-footer{grid-area:3 / 1 / 4 / -1}
 }
 </style><style id="om-r11-css">/* R11: one contextual label, a dedicated lane, and no automatic explorer pane. */
 #simroot:not(.tour-active).om-label-open .center{display:flex;flex-direction:row;min-width:0;min-height:0;align-items:stretch;overflow:hidden;background:#1d252a}
@@ -1198,7 +1207,7 @@ function tempaMaterialSnapshot(mats){
   controls.screenSpacePanning=true;
   if(window.__omPreservedScene){await window.OrangMesinPreservedScene.mount({T,stage,sim,scene,renderer,canvas,camera,controls});return;}
   if((data.id==='shinko-gj-sim'||data.id==='cooler-heater-shell-tube-r01')&&window.__omTempaReconstruction){
-    await window.TempaReconstruction.mount({T,stage,sim,scene,renderer,canvas,camera,controls});return;
+    await window.TempaReconstruction.mount({T,stage,sim,scene,renderer,canvas,camera,controls,tourLabelPlacement,chooseTourCamera});return;
   }
   const bytes=fflate.gunzipSync(Uint8Array.from(atob(data.glb),c=>c.charCodeAt(0)));
   // Embedded PNGs use the image element loader so the private iframe needs only img-src blob:.

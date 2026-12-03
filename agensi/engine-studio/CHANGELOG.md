@@ -1,10 +1,18 @@
 # Riwayat OrangMesin Engine Studio
 
+## 1.1.2 — 3 Desember 2026
+
+- Mempertahankan kamera yang disimpan ketika keluar tur MAN meskipun perubahan footer memicu ResizeObserver berulang; resize/orientasi viewport nyata tetap menyesuaikan framing.
+- Merekonsiliasi perubahan ini dengan rilis produksi 1.1.1 `29518d7`; mempertahankan integrasi Shinko dan bukti sesi lain. Nomor patch kandidat lokal diperbarui agar tidak menimpa rilis tersebut.
+- Geometri, payload kandidat, recipe tur dan hak akses tidak berubah. Uji fokus pada loader `1842d55d` menunjukkan delta posisi/target kamera nol dan pemulihan fase aliran nonnol; kasus filled-sentinel bukan pengujian partial-fill.
+- Lock sebelumnya tetap di riwayat Git; order lama tidak diubah otomatis. Kelulusan perangkat/runtime bukan kelulusan seluruh model atau katalog.
+
 ## 1.1.1 — 3 Desember 2026
 
-- Mempertahankan kamera yang disimpan ketika keluar dari tur MAN meskipun perubahan footer memicu ResizeObserver berulang; resize/orientasi viewport nyata tetap menyesuaikan framing.
-- Geometri, metadata kandidat, recipe tur, clock dan hak akses tidak berubah. Pengujian pemulihan aktual dicatat terpisah dari audit 144 frame versi sebelumnya.
-- Snapshot 1.1.0 tetap tersedia di commit `60a964fca7d8d92fa66dd11124eceb39ba77a8ac`; perubahan runtime ini memerlukan lock 1.1.1, bukan pengubahan diam-diam order lama.
+- Meninjau dan merekonsiliasi sumber kanonis setelah integrasi PR #74 dan #78 pada `1a970cea9a6720bf4b7ab5e211952f6223cd223c`: flow clock, binding/tur Tempa, layout landscape khusus rekonstruksi, catatan proyek serta lima audit Shinko.
+- Lock 1.1.0 tertinggal dari lima berkas yang berubah dan lima audit baru; pemeriksaan integritas tetap menolak drift. Rilis patch memperbarui versi, provenance dan lock melalui perintah resmi, tanpa mengubah validator atau melonggarkan gerbang.
+- Validasi: `studio.py verify`, tujuh tes Engine Studio (termasuk penolakan source drift), dan pemeriksaan struktur/diff. Kelulusan ini hanya untuk identitas perangkat; status geometri, QA visual dan persetujuan katalog tetap terpisah.
+- Tidak mengubah sumber/aset model MAN atau Yanmar, order lama, katalog, akses, runtime tambahan atau layanan. Lock 1.1.0 tetap dapat diambil dari commit `d7b5926cd4c8c37ae27f45e9c12fffc3b172b1ec`.
 
 ## 1.1.0 — 3 Desember 2026
 

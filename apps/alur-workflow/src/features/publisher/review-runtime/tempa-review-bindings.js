@@ -78,6 +78,15 @@
        span('discharge','upper_bore',[[.021,.835,0],[.021,1.49,0]])])
    }};
  }
+ // Describes this actual Tempa reconstruction, not the legacy R04 gland packing.
+ const tourSteps=[
+   {step_id:'tempa-motor',target:'motor',groups:['motor'],context:['guard','bracket'],mode:'rakitan',duration_sec:6,label:'Motor memutar poros penggerak pompa.',detail:'Motor dan poros dimodelkan secara visual; putaran diperlihatkan dalam gerak lambat.'},
+   {step_id:'tempa-coupling',target:'coupling',groups:['hubP','hubM'],context:['motor','bracket'],mode:'potongan',duration_sec:6,label:'Kopling meneruskan putaran motor ke pompa.',detail:'Pelindung kopling dibuka melalui mode potongan. Putaran mengikuti poros, bukan simulasi beban.'},
+   {step_id:'tempa-suction',target:'suction',route:'suction_demo',groups:['suction'],context:['casing'],mode:'potongan',duration_sec:6,label:'Fluida masuk melalui suction menuju impeller.',detail:'Pita netral menandai jalur pipa instalasi estimasi. Jenis fluida dan lintasan mata impeller belum terverifikasi.'},
+   {step_id:'tempa-impeller',target:'impeller',groups:['impeller'],context:['casing','cover'],mode:'potongan',duration_sec:6,label:'Impeller menambah energi pada fluida.',detail:'Putaran impeller ditampilkan. Lintasan di antara sudu belum diverifikasi, sehingga tidak digambar.'},
+   {step_id:'tempa-volute',target:'casing',groups:['casing'],context:['impeller','discharge'],mode:'potongan',duration_sec:6,label:'Volute mengarahkan fluida menuju discharge.',detail:'Bentuk spiral merupakan rekonstruksi; aliran internal dan konversi tekanan tidak disimulasikan secara kuantitatif.'},
+   {step_id:'tempa-discharge',target:'discharge',route:'discharge_demo',groups:['discharge'],context:['casing'],mode:'potongan',duration_sec:6,label:'Fluida keluar melalui discharge menuju sistem.',detail:'Pita aliran melewati sisi butterfly valve yang dimodelkan tetap terbuka. Sambungan ke sistem kapal tidak dimodelkan.'}
+ ];
  function targetMeshes(model,id){
    const baked=[...(model.meshByName[id]||[]),...(model.meshByName[id+'_cut']||[])];
    return (baked.length?baked:model.pickables.filter(o=>o.userData.part===id)).filter(o=>!o.isInstancedMesh&&isVisible(o));
@@ -252,5 +261,5 @@
    return {fit,box,targets,anchor:valid?best.anchor:null,quality:valid?'candidate-clear':'needs-visual-review',
      candidates:candidates.map(x=>({az:x.az,el:x.el,zoom:x.zoom,...x.metrics})),selected:best?{az:best.az,el:best.el,zoom:best.zoom,fov:best.fit.fov||camera.fov,score:best.score,validatedDirection:!!preferred,localInspection}:null};
  }
- root.TempaReviewBindings={fitView,visibleCoreBounds,visibleModelBounds,framing,pipeRoutes,targetMeshes,boxOf,project,screenRect,visibleSurface,routeSamplePoints,visibleRoutePoints,routeAnchor,routeVisibility,planTour};
+ root.TempaReviewBindings={fitView,visibleCoreBounds,visibleModelBounds,framing,pipeRoutes,tourSteps,targetMeshes,boxOf,project,screenRect,visibleSurface,routeSamplePoints,visibleRoutePoints,routeAnchor,routeVisibility,planTour};
 })(typeof window!=='undefined'?window:globalThis);

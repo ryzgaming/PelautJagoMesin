@@ -56,3 +56,45 @@ test('rute wajib dan opsi sembunyikan estimasi', () => {
   assert.throws(() => Flow.create(THREE, {}), /routes.links/);
   assert.deepEqual(Flow.create(THREE, {routes, scope, showEstimated: false}).links().map(l => l.id), ['jw']);
 });
+
+test('illustrated exchanger gradient remains opt-in and does not leak across routes', () => {
+  const f = Flow.create(THREE, {routes, scope, illustratedRoutes: {jw: {inlet: '#ff491c', outlet: '#ffcc44'}}});
+  const [exposed, hidden, normal] = f.group.children;
+  assert.equal(exposed.material.uniforms.uIllustratedLength.value, 2);
+  assert.equal(hidden.material.uniforms.uIllustratedLength.value, 2);
+  assert.equal(exposed.material.uniforms.uColor.value.getHexString(), 'ff491c');
+  assert.equal(exposed.material.uniforms.uOutlet.value.getHexString(), 'ffcc44');
+  assert.equal(exposed.material.depthTest, false);
+  assert.equal(normal.material.uniforms.uIllustratedLength.value, 0);
+  assert.equal(normal.material.depthTest, true);
+  assert.equal(normal.material.uniforms.uEstimated.value, 1);
+  f.dispose();
+});
+
+test('flow clock restores partial fill, phase, X-ray and tracked probe across a demonstration', () => {
+  const f = Flow.create(THREE, {routes, scope, illustratedRoutes: {jw: {inlet: '#ff491c', outlet: '#ffcc44'}}});
+  f.start({fillSeconds: 2}); f.setXray(true);
+  f.update(.1); f.update(.1); f.pause();
+  const snapshot = () => f.group.children.map(({material: m}) => [m.uniforms.uPhase.value, m.uniforms.uFill.value, m.uniforms.uVisible.value]);
+  const before = snapshot(), probe = f.probe('jw'), token = f.saveClock();
+  f.setXray(false); f.setRpm(500, 1000); f.resume(); f.seekDemoSeconds(4); f.update(.1);
+  f.restoreClock(token);
+  assert.deepEqual(snapshot(), before);
+  assert.deepEqual(f.probe('jw'), probe);
+  assert.equal(f.running, false);
+  assert.throws(() => f.restoreClock(token), /Invalid or consumed/);
+  assert.throws(() => f.seekDemoSeconds(-1), /Invalid demonstration time/);
+  f.resume(); f.update(.1);
+  assert.ok(f.probe('jw').phase_m > probe.phase_m);
+  f.dispose();
+});
+
+test('direction marks require opt-in, an estimated route and unknown medium', () => {
+  for (const options of [{}, {estimatedArrows:true}, {estimatedArrows:true, scope}]) {
+    const flow = Flow.create(THREE, {routes, ...options});
+    const marked = flow.group.children.map(mesh => Boolean(mesh.material.defines.OM_ESTIMATED_ARROWS));
+    assert.deepEqual(marked, [false, false, Boolean(options.estimatedArrows && !options.scope)]);
+    assert.ok(flow.group.children.every(mesh => mesh.material.depthTest || mesh.material.userData.hidden));
+    flow.dispose();
+  }
+});

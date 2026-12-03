@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "studioVersion": "1.1.1",
-  "manifestSha256": "1e89ad6239a50aa9bec84810adb6454b99e44a194c70040d742f866536189ec7",
+  "studioVersion": "1.1.2",
+  "manifestSha256": "fb8657489e6671ecc9a16326417ff92529ffa243862af7e52c465ac0b263a627",
   "groups": {
     "canonical-agency": [
       ".agents/skills/animasi-aliran-mesin/SKILL.md",
@@ -124,6 +124,11 @@
       "tools/gpt-production/PROVENANCE.json",
       "tools/gpt-production/README.md",
       "tools/gpt-production/assembly_scope.py",
+      "tools/gpt-production/audit_shinko_discharge_fasteners.mjs",
+      "tools/gpt-production/audit_shinko_lab_flow.mjs",
+      "tools/gpt-production/audit_shinko_nozzle_candidate.mjs",
+      "tools/gpt-production/audit_shinko_nozzle_joint.py",
+      "tools/gpt-production/audit_shinko_tour_evidence.py",
       "tools/gpt-production/check_cooler_heater.py",
       "tools/gpt-production/check_shinko_tempa_b1.py",
       "tools/gpt-production/docs/FLOW-ROUTING.md",
@@ -278,8 +283,8 @@
       "size": 6241
     },
     ".agents/skills/animasi-aliran-mesin/scripts/flow-ribbons.js": {
-      "sha256": "1b9d2eab384894f7d3cc9c426dafe4fcbc63f178d92018b9df8a78269a62bce3",
-      "size": 19920
+      "sha256": "f712747b23c4f373fab3d38b7b49ede1ae7d38ec928578522a5b961e46e1a060",
+      "size": 20621
     },
     ".agents/skills/animasi-aliran-mesin/scripts/lab.html": {
       "sha256": "c5b81910feb746d90cbb2d46fbd9b8cd00beef5d0631a84e0936f4b56909ccc2",
@@ -538,12 +543,12 @@
       "size": 7002
     },
     "agensi/engine-studio/CHANGELOG.md": {
-      "sha256": "23e54c88e3cb201fbd35bad66104565f6229264d3bb06707a74b920f5572a5ed",
-      "size": 2553
+      "sha256": "92175f7606bf7039e9d52b8b4f4fc87d1674c404937de9adb9c34cd29892fc52",
+      "size": 3738
     },
     "agensi/engine-studio/README.md": {
-      "sha256": "0c8366d63f104c92db8fbdf0120c4049df4cf8a7a25af582156a97353a0016a9",
-      "size": 8657
+      "sha256": "fae4c3a9bda0aaa65260bc6c9d1e1aa344a2848a473c26ea3475446dbb177c1a",
+      "size": 9002
     },
     "agensi/engine-studio/lifecycle.json": {
       "sha256": "a7a001a0f6b781045cd127cc6d7ca08f1e3e171634ad8bc482d0d12029c38c9d",
@@ -618,20 +623,20 @@
       "size": 23842
     },
     "apps/alur-workflow/src/features/publisher/review-runtime/tempa-reconstruction.js": {
-      "sha256": "0bcdefee1510d051ee985ee6da7f7761dc657748db2e9fe0349db28ad0002871",
-      "size": 27411
+      "sha256": "f6f94c8c711222bb79b1b6ddc3f88a16f9f6d22c58e08342b8f4c9dc2e8dac5c",
+      "size": 31438
     },
     "apps/alur-workflow/src/features/publisher/review-runtime/tempa-review-bindings.js": {
-      "sha256": "789996da4561a9c79e98789c2671ada0c62d3dfa1a98776a691b40e714cc61c1",
-      "size": 16904
+      "sha256": "b7f4ce4c600b8aa63799dfe9c3620b9afd71d85ae9c5e1e489fc703f4d970662",
+      "size": 18783
     },
     "apps/alur-workflow/src/features/publisher/review-runtime/tours.json": {
       "sha256": "931cf36214f0b9b927ad5ab908788a58063e42db64646f831b073ae2eb3a8112",
       "size": 34812
     },
     "apps/alur-workflow/src/features/publisher/review-runtime/viewer.html": {
-      "sha256": "b1e7fe0542d06a68a620edd41b6af5b0c92d697e968ddfb5ded9c8a757023e43",
-      "size": 221693
+      "sha256": "bd35e76c0ed35382a30fada250b273abd44a11e0e2a3a36a4523444edf6b3a5c",
+      "size": 222625
     },
     "apps/alur-workflow/worker/README.md": {
       "sha256": "68d0be2a0b3311ac48b9ac069dafe2dda47130c467a8361f79fcb05912607366",
@@ -670,8 +675,8 @@
       "size": 6613
     },
     "docs/PROJECT_MEMORY.md": {
-      "sha256": "d7b86924bdb92cdb35c613f52674c689f3a4b3d48b9493237fc1f48c839e8091",
-      "size": 37706
+      "sha256": "8a1f79d74e75eff04a02076d2c68a5136cad3a55e9558ecde2c0c7f63a8b85a8",
+      "size": 38528
     },
     "docs/REPOSITORY.md": {
       "sha256": "b60405480d5f4f2d2aa4dcb0e92cb87cec17ce76397261892480ad328a3da447",
@@ -876,6 +881,26 @@
     "tools/gpt-production/assembly_scope.py": {
       "sha256": "1aa35d6c26baccae1f484f68b4d4bcddb46cc22e065f9e50875426a53a92b37c",
       "size": 12448
+    },
+    "tools/gpt-production/audit_shinko_discharge_fasteners.mjs": {
+      "sha256": "bc0b59d73b52a85df0c940c8bcbc47b04d5091204a4eaa1b5763c9c77afc78e0",
+      "size": 6621
+    },
+    "tools/gpt-production/audit_shinko_lab_flow.mjs": {
+      "sha256": "89350dffd4c1de257190ede0496134813fc844b867231532f24f11191f5ba288",
+      "size": 2282
+    },
+    "tools/gpt-production/audit_shinko_nozzle_candidate.mjs": {
+      "sha256": "8099efdf20be8c63f815f2a99b01d4b451e57a91c807834183b42ca29889cd6d",
+      "size": 4935
+    },
+    "tools/gpt-production/audit_shinko_nozzle_joint.py": {
+      "sha256": "122d0248002c4d0fb16d614da3aadfd5fc019633f5d64cec29b9ce7039a4ebd8",
+      "size": 4851
+    },
+    "tools/gpt-production/audit_shinko_tour_evidence.py": {
+      "sha256": "58ebe542141481f9f66c4df607fcbbdb4e7d849297b0886002e02c59d7d0f477",
+      "size": 7767
     },
     "tools/gpt-production/check_cooler_heater.py": {
       "sha256": "806e486dd5566bd02a04dd17caba1cb8deae8b946781f2a9a05e05e74d85b566",

@@ -86,7 +86,7 @@ def saddles(x,y,z):
         d=np.minimum(d,smin(pad,web,.008))
     return d
 
-PARTS=[Part('shell',shell_body,(-L-.008,H-R-.01,-.256),(L+.008,H+R+.12,.256),.004,42000,'hx_gray',cavity=shell_cav,cut=True,cut_target=26000),
+PARTS=[Part('shell',shell_body,(-L-.008,H-.256,-.256),(L+.008,H+R+.12,.256),.004,42000,'hx_gray',cavity=shell_cav,cut=True,cut_target=26000),
        Part('saddles',saddles,(-.67,-.007,-.25),(.67,H-.028,.25),.004,11000,'hx_gray')]
 for s,name in [(-1,'front'),(1,'rear')]:
     a,b=sorted([s*(L-.007),s*(L+.034)])

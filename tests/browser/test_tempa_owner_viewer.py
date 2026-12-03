@@ -42,7 +42,7 @@ const p=JSON.parse(read('.agents/skills/tempa/references/preset-material.json'))
 const pack=JSON.parse(read('dist/alur/tempa/shinko/'+(process.argv[1]==='full'?'shinko_gj_80_25.json':'shinko_gj_80_25-lite.json')));
 let libraries=['tempa-material.js','contact-ao.js','tempa-stage.js','tempa-casting.js','tempa-model.js','mesin/shinko_gj_80_25.js'].map(x=>read(t+x)).join('\n')+'\n'+read('.agents/skills/animasi-aliran-mesin/scripts/flow-ribbons.js')+'\nwindow.__omTempaFlowStyle='+read('.agents/skills/animasi-aliran-mesin/references/gaya-efek.json')+';\n'+read(root+'tempa-review-bindings.js')+'\n'+read(root+'tempa-reconstruction.js');
 if(process.argv[2]==='fallback')libraries+='\nwindow.TempaStage.create=()=>{throw Error("fixture stage init failure")};';
-process.stdout.write(m.exports.assembleReview('shinko-gj-sim',source,read(root+'viewer.html'),JSON.parse(read(root+'tours.json')),{source:libraries,presets:p.preset,environment:p.lingkungan,reconstruction:pack}));
+fs.writeFileSync(1,m.exports.assembleReview('shinko-gj-sim',source,read(root+'viewer.html'),JSON.parse(read(root+'tours.json')),{source:libraries,presets:p.preset,environment:p.lingkungan,reconstruction:pack}));
 """
 
 def wait_eval(frame, predicate, timeout, arg=None, errors=None):
@@ -67,7 +67,12 @@ def wait_eval(frame, predicate, timeout, arg=None, errors=None):
 def run(browser, width, height, pack, fallback=False, shell=False):
     name = ("shell-tube-" if shell else "") + f"{width}x{height}" + ("-fallback" if fallback else "")
     html = subprocess.check_output(["node", "--input-type=module", "-e", COMPOSE, pack, "fallback" if fallback else "normal", "shell" if shell else "shinko"], cwd=ROOT, text=True)
-    assert html.rstrip().endswith("</html>") and "window.__omTempaReconstructionProbe" in html, "Incomplete composed viewer HTML"
+    # The adapter is an IIFE passed window as its root argument. Check its
+    # actual assignment, not the window-qualified expression used by Playwright.
+    # The runtime readiness assertion below still verifies the real global function.
+    assert html.rstrip().endswith("</script></body></html>"), f"Truncated composed viewer HTML ({len(html)} chars, {name})"
+    assert html.count("root.__omTempaReconstructionProbe=()=>") == 1, f"Missing/duplicate reconstruction adapter ({name})"
+    assert html.count('id="om-tempa-model"') == 1, f"Missing/duplicate geometry payload ({name})"
     ctx = browser.new_context(viewport={"width": width, "height": height}, device_scale_factor=1, is_mobile=width<500, has_touch=width<500)
     page = ctx.new_page()
     errors = []

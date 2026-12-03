@@ -11,3 +11,8 @@
 ## Checkpoint 3 Desember 2026 — seal dan framing
 
 Baseline evidence: [run 47051041947](https://github.com/ryzgaming/PelautJagoMesin/actions/runs/47051041947), [artefak shell](https://github.com/ryzgaming/PelautJagoMesin/actions/runs/47051041947/artifacts/15692243298). Perubahan: dua gasket water box, gap head-tube sheet, framing urai/potongan/sudut QA. Checker ditambah; hasil revisi belum ada. Tidak ada klaim kekedapan, hasil termal, model OEM, preview admin, atau QA independen.
+
+
+### Framing adaptif — tindak lanjut bukti 58e23f6
+
+Pertahankan perubahan seal dan cutaway paralel pada commit 93b6fea. Ganti framing lab khusus kedua definisi exchanger dengan fit berdasarkan bounds mesh/instance terlihat dan pose akhir urai. Sudut tetap mengikuti definisi foto, tetapi jarak kamera menyesuaikan aspek; abaikan instance yang disembunyikan dengan skala nol. Tambah regresi Three.js untuk desktop/HP/landscape dan metadata opt-in. Eksekusi langsung dua tes fixture menggunakan Three r128 repo lulus (9 kombinasi sudut/aspek, termasuk instance dan pose urai); bukan render bake revisi. Render ulang pada job matrix diperlukan untuk memeriksa perbaikan. Tidak mengubah runtime Alur, model lain, hak akses atau katalog; QA independen tetap UNVERIFIED.

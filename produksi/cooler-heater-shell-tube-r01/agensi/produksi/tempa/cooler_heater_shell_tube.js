@@ -2,6 +2,7 @@
 (function(){'use strict';
 const def={
   "id": "cooler_heater_shell_tube",
+  "fitVisibleBounds": true,
   "judul": "Shell-and-Tube Cooler / Heater",
   "catatan": "Model generik edukatif. Dimensi, material dan jumlah estimasi. OEM, revisi bake dan QA independen belum terverifikasi.",
   "data": {

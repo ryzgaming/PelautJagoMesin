@@ -2,6 +2,7 @@
 (function(){'use strict';
 const def={
   "id": "cooler_heater_plate",
+  "fitVisibleBounds": true,
   "judul": "Plate Heat Exchanger",
   "catatan": "Model generik edukatif. Dimensi, material dan jumlah estimasi. OEM, revisi bake dan QA independen belum terverifikasi.",
   "data": {

@@ -32,6 +32,8 @@ import "../artifacts/artifacts.css";
 import "./machine-model-workspace.css";
 import OwnerMachinePreview from "./OwnerMachinePreview";
 import {isReviewProduct,isTempaDraftProduct} from "./review-runtime/assemble";
+import {isObjectDraftProduct} from "./review-runtime/object-payload";
+import {isRoomDraftProduct} from "./review-runtime/room-payload";
 import manReview from "../../../../../produksi/man-l2330h-r02/model/review-manifest.json";
 
 type Props = {
@@ -95,6 +97,8 @@ export default function MachineModelWorkspace(props: Props) {
   const manCandidateView=manDraft&&manPreview==="candidate";
   const manModelHash=(manReview.refs as Record<string,string>)[manReview.entry];
   const tempaDraft=!!artifact&&artifact.id===id&&isTempaDraftProduct(id);
+  const objectDraft=!!artifact&&artifact.id===id&&isObjectDraftProduct(id);
+  const roomDraft=!!artifact&&artifact.id===id&&isRoomDraftProduct(id);
   const [tab, setTab] = useState<"preview" | "source" | "handoff">("preview"),
     [catalog, setCatalog] = useState<CatalogSources | null>(null),
     [sourceError, setSourceError] = useState(""),
@@ -149,7 +153,7 @@ export default function MachineModelWorkspace(props: Props) {
   const result = sessionResult(sessions[0]?.result_url);
   const versionLabel =
     (manCandidateView ? "R02 · kandidat belum disetujui" : sourceVersion?.label) ||
-    (tempaDraft ? "R01 · draf geometri Tempa" : candidate
+    (roomDraft ? "R01 · Kamar Mesin representatif" : objectDraft ? "Kandidat geometri · belum disetujui" : tempaDraft ? "R01 · draf geometri Tempa" : candidate
       ? candidate.versionId + " · kandidat sumber"
       : product
         ? "Workspace aktif · versi model belum tercatat"
@@ -298,7 +302,7 @@ export default function MachineModelWorkspace(props: Props) {
         </p>
       )}
       <div hidden={tab !== "preview"}>
-        {!tempaDraft&&!isReviewProduct(product?.id || "") && <div className="artifact-compare-controls">
+        {!tempaDraft&&!objectDraft&&!roomDraft&&!isReviewProduct(product?.id || "") && <div className="artifact-compare-controls">
           <button disabled aria-describedby={"compare-note-" + id}>
             <Columns2 size={16} />
             Bandingkan versi
@@ -323,7 +327,7 @@ export default function MachineModelWorkspace(props: Props) {
           )}
         </div>}
         <p id={"compare-note-" + id} className="artifact-inline-note">
-          {manCandidateView ? "Kandidat R02 memakai runtime bersama dan aset privat terikat checksum. Model katalog aktif tersedia sebagai pilihan terpisah." : tempaDraft ? "Preview draf melalui runtime bersama; checksum paket diperiksa saat dimuat." : isReviewProduct(product?.id || "") ? "Satu preview privat R12 melalui runtime bersama. Revisi lama tidak dijalankan." : "Perbandingan memerlukan dua versi model dengan preview yang terikat ke sumbernya. Snapshot repositori saja belum menjadi dua versi model."}
+          {manCandidateView ? "Kandidat R02 memakai runtime bersama dan aset privat terikat checksum. Model katalog aktif tersedia sebagai pilihan terpisah." : tempaDraft||objectDraft||roomDraft ? "Preview draf melalui runtime bersama; checksum paket diperiksa saat dimuat. Kandidat belum disetujui untuk katalog." : isReviewProduct(product?.id || "") ? "Satu preview privat R12 melalui runtime bersama. Revisi lama tidak dijalankan." : "Perbandingan memerlukan dua versi model dengan preview yang terikat ke sumbernya. Snapshot repositori saja belum menjadi dua versi model."}
         </p>
         {manDraft && <label className="artifact-inline-note">Model yang ditinjau
           <select aria-label="Versi preview MAN" value={manPreview} onChange={e=>setManPreview(e.target.value as "candidate"|"active")}>
@@ -332,7 +336,7 @@ export default function MachineModelWorkspace(props: Props) {
           </select>
           <span>Kandidat belum menggantikan model katalog. Hash sumber diperiksa saat preview dibuka.</span>
         </label>}
-        {product?.sourceReady || tempaDraft || manDraft ? (
+        {product?.sourceReady || tempaDraft || objectDraft || roomDraft || manDraft ? (
           <OwnerMachinePreview
             key={manDraft ? manPreview : product?.id || id}
             productId={manDraft && manPreview==="candidate" ? "man-l2330h-r02" : product?.id || id}

@@ -66,3 +66,5 @@ python3 agensi/engine-studio/studio.py verify
 ```
 
 `lock` hanya merekam identitas file yang tersedia saat itu. Keberhasilan lock, prepare atau verify bukan kelulusan geometri, aktivasi agent, persetujuan pemilik, deployment, atau sertifikasi manufaktur. Order menyimpan versi Studio, hash lock dan commit repo agar AI lain dapat melanjutkan proses yang sama.
+
+Rilis 1.1.3 menambahkan kandidat geometri privat dan mode Kamar Mesin di viewer kanonis, beserta perbaikan tur, flow dan kontrol yang tercatat pada [laporan review 4 Desember](../../docs/workspace/REVIEW-SEMUA-MESIN-2026-12-04.md). Manifest kandidat masuk resource lock, tetapi kelulusan lock tetap hanya pemeriksaan integritas perangkat.

@@ -1,0 +1,4835 @@
+{
+  "started": "2026-12-03T18:56:34.881Z",
+  "method": "Actual MAN R02 preserved GLB package, verified raw file bytes, current canonical assembler/adapters in sandbox iframe; native WebGL SwiftShader, no live Alur or physical phone. QA handle exposes native camera, roots and clock only.",
+  "hashes": {
+    "apps/alur-workflow/src/features/publisher/review-runtime/assemble.ts": "5272fdb3f3e8217527308169f959e7795be851c846d60af4c02a064d862ba4d9",
+    "privateManifest": "977d68723cb41959c2483ec69d30d914c1a426ef5b8a92623a4bcf704d08556a",
+    ".agents/skills/tempa/scripts/tempa-material.js": "2f3ed9c588efee9da206c2caed226045d011127cb7aa76b48d286f972d3dbb8e",
+    "apps/alur-workflow/src/features/publisher/review-runtime/preserved-stage.js": "876a4d0b2a0046d01590dfd8b1e486068a74ef1dd9d426feba54c08da4fb447c",
+    "apps/alur-workflow/src/features/publisher/review-runtime/preserved-materials.js": "9804b1d5fd8e4376238cf009586c1ce22619dc26534e02e9ff603920f5b1dc28",
+    "apps/alur-workflow/src/features/publisher/review-runtime/preserved-audio.js": "de0f7d62b1fc7c41bf2766a84c26dff2d8ab169e2821cf711263834b731485ed",
+    ".agents/skills/tempa/scripts/tempa-stage.js": "bca4d010a8eb0648e2e3826b732556fef7c3fd916b91a508d4337bba86505acb",
+    "apps/alur-workflow/src/features/publisher/review-runtime/preserved-scene-core.js": "0d7ccb904c3a42b6d6604e35893b58044bb070a8ada1012028ff42c6c7d56fd0",
+    "apps/alur-workflow/src/features/publisher/review-runtime/tempa-review-bindings.js": "b7f4ce4c600b8aa63799dfe9c3620b9afd71d85ae9c5e1e489fc703f4d970662",
+    ".agents/skills/animasi-aliran-mesin/scripts/combustion-glow.js": "46df6bfb3200b34d411d825c069f904c37375d6106c53c8ed464b575747fc7fb",
+    ".agents/skills/animasi-aliran-mesin/scripts/flow-ribbons.js": "f712747b23c4f373fab3d38b7b49ede1ae7d38ec928578522a5b961e46e1a060",
+    "apps/alur-workflow/src/features/publisher/review-runtime/preserved-scene.js": "656eebff9fe4f516b3aeea56deaba22dd84098614075c8cb02c2df326493aac2",
+    ".agents/skills/animasi-aliran-mesin/references/gaya-efek.json": "fd652cf84eab52ee8df1b33938e5c0d4754157ffe726ce1fd825b156269c0a87",
+    "apps/alur-workflow/src/features/publisher/review-runtime/viewer.html": "b9c0e8bf501c68473ab51916321baeb8b4afde48d471cb8f097888d196e681e7"
+  },
+  "checks": [
+    {
+      "run": "man-current-desktop",
+      "id": "native-load",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "probe": {
+          "snapshot": {
+            "mode": "",
+            "selected": null,
+            "isolated": null,
+            "spread": 0,
+            "overviewSpread": 0.5,
+            "xray": false,
+            "flow": true,
+            "loaded": true,
+            "operation": {
+              "phase": "stopped",
+              "paused": false,
+              "turningGear": false,
+              "elapsed": 0,
+              "crank": 0,
+              "rpm": 0,
+              "displayRpm": 12,
+              "engagement": 0,
+              "starter": false
+            },
+            "revision": "R02 kandidat",
+            "components": 914,
+            "moving": 299
+          },
+          "assembly": null,
+          "assemblyParts": [],
+          "renderer": "WebGL",
+          "presentation": {
+            "active": true,
+            "look": "tempa-engine-room",
+            "floorVisible": true,
+            "realShadows": true,
+            "shadowMap": 2048,
+            "physicalLights": true,
+            "exposure": 0.9,
+            "ambient": {
+              "sky": "#e5eceb",
+              "ground": "#a5aaa8",
+              "intensity": 0.5
+            },
+            "floor": {
+              "color": "#454c4e",
+              "metalness": 0.25,
+              "roughness": 0.8,
+              "normalScale": 0.18,
+              "envMapIntensity": 0.4
+            },
+            "scope": "MAN presentation only; geometry unchanged"
+          },
+          "material": {
+            "meshes": 914,
+            "materials": 914,
+            "auxVertices": 413513,
+            "auxBytes": 1654052,
+            "unmapped": 0,
+            "nodeMapped": 60,
+            "bakedAO": false,
+            "contactAO": false,
+            "geometryPositionIndexNormalChanged": false
+          },
+          "camera": {
+            "position": [
+              -4.248403136841031,
+              3.480748390868934,
+              5.395480631956585
+            ],
+            "target": [
+              -0.009499946234275969,
+              1.22000002254533,
+              0.16750003020825222
+            ],
+            "fov": 36,
+            "aspect": 1.921921921921922,
+            "stage": [
+              1280,
+              666
+            ]
+          },
+          "tour": null,
+          "qa": "UNVERIFIED"
+        },
+        "viewport": [
+          1280,
+          800
+        ]
+      }
+    },
+    {
+      "run": "man-current-desktop",
+      "id": "start-pause-resume-stop",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "a": {
+          "snapshot": {
+            "mode": "",
+            "selected": null,
+            "isolated": null,
+            "spread": 0,
+            "overviewSpread": 0.5,
+            "xray": false,
+            "flow": true,
+            "loaded": true,
+            "operation": {
+              "phase": "running",
+              "paused": true,
+              "turningGear": false,
+              "elapsed": 5.1999999999999975,
+              "crank": 469.51199999999955,
+              "rpm": 750,
+              "displayRpm": 12,
+              "engagement": 0,
+              "starter": false
+            },
+            "revision": "R02 kandidat",
+            "components": 914,
+            "moving": 299
+          },
+          "assembly": null,
+          "assemblyParts": [],
+          "renderer": "WebGL",
+          "presentation": {
+            "active": true,
+            "look": "tempa-engine-room",
+            "floorVisible": true,
+            "realShadows": true,
+            "shadowMap": 2048,
+            "physicalLights": true,
+            "exposure": 0.9,
+            "ambient": {
+              "sky": "#e5eceb",
+              "ground": "#a5aaa8",
+              "intensity": 0.5
+            },
+            "floor": {
+              "color": "#454c4e",
+              "metalness": 0.25,
+              "roughness": 0.8,
+              "normalScale": 0.18,
+              "envMapIntensity": 0.4
+            },
+            "scope": "MAN presentation only; geometry unchanged"
+          },
+          "material": {
+            "meshes": 914,
+            "materials": 914,
+            "auxVertices": 413513,
+            "auxBytes": 1654052,
+            "unmapped": 0,
+            "nodeMapped": 60,
+            "bakedAO": false,
+            "contactAO": false,
+            "geometryPositionIndexNormalChanged": false
+          },
+          "camera": {
+            "position": [
+              -4.248403136841031,
+              3.480748390868934,
+              5.395480631956585
+            ],
+            "target": [
+              -0.009499946234275969,
+              1.22000002254533,
+              0.16750003020825222
+            ],
+            "fov": 36,
+            "aspect": 1.921921921921922,
+            "stage": [
+              1280,
+              666
+            ]
+          },
+          "tour": null,
+          "qa": "UNVERIFIED"
+        },
+        "b": {
+          "snapshot": {
+            "mode": "",
+            "selected": null,
+            "isolated": null,
+            "spread": 0,
+            "overviewSpread": 0.5,
+            "xray": false,
+            "flow": true,
+            "loaded": true,
+            "operation": {
+              "phase": "running",
+              "paused": true,
+              "turningGear": false,
+              "elapsed": 5.1999999999999975,
+              "crank": 469.51199999999955,
+              "rpm": 750,
+              "displayRpm": 12,
+              "engagement": 0,
+              "starter": false
+            },
+            "revision": "R02 kandidat",
+            "components": 914,
+            "moving": 299
+          },
+          "assembly": null,
+          "assemblyParts": [],
+          "renderer": "WebGL",
+          "presentation": {
+            "active": true,
+            "look": "tempa-engine-room",
+            "floorVisible": true,
+            "realShadows": true,
+            "shadowMap": 2048,
+            "physicalLights": true,
+            "exposure": 0.9,
+            "ambient": {
+              "sky": "#e5eceb",
+              "ground": "#a5aaa8",
+              "intensity": 0.5
+            },
+            "floor": {
+              "color": "#454c4e",
+              "metalness": 0.25,
+              "roughness": 0.8,
+              "normalScale": 0.18,
+              "envMapIntensity": 0.4
+            },
+            "scope": "MAN presentation only; geometry unchanged"
+          },
+          "material": {
+            "meshes": 914,
+            "materials": 914,
+            "auxVertices": 413513,
+            "auxBytes": 1654052,
+            "unmapped": 0,
+            "nodeMapped": 60,
+            "bakedAO": false,
+            "contactAO": false,
+            "geometryPositionIndexNormalChanged": false
+          },
+          "camera": {
+            "position": [
+              -4.248403136841031,
+              3.480748390868934,
+              5.395480631956585
+            ],
+            "target": [
+              -0.009499946234275969,
+              1.22000002254533,
+              0.16750003020825222
+            ],
+            "fov": 36,
+            "aspect": 1.921921921921922,
+            "stage": [
+              1280,
+              666
+            ]
+          },
+          "tour": null,
+          "qa": "UNVERIFIED"
+        },
+        "c": {
+          "snapshot": {
+            "mode": "",
+            "selected": null,
+            "isolated": null,
+            "spread": 0,
+            "overviewSpread": 0.5,
+            "xray": false,
+            "flow": true,
+            "loaded": true,
+            "operation": {
+              "phase": "running",
+              "paused": false,
+              "turningGear": false,
+              "elapsed": 5.229600000000746,
+              "crank": 471.6432000000534,
+              "rpm": 750,
+              "displayRpm": 12,
+              "engagement": 0,
+              "starter": false
+            },
+            "revision": "R02 kandidat",
+            "components": 914,
+            "moving": 299
+          },
+          "assembly": null,
+          "assemblyParts": [],
+          "renderer": "WebGL",
+          "presentation": {
+            "active": true,
+            "look": "tempa-engine-room",
+            "floorVisible": true,
+            "realShadows": true,
+            "shadowMap": 2048,
+            "physicalLights": true,
+            "exposure": 0.9,
+            "ambient": {
+              "sky": "#e5eceb",
+              "ground": "#a5aaa8",
+              "intensity": 0.5
+            },
+            "floor": {
+              "color": "#454c4e",
+              "metalness": 0.25,
+              "roughness": 0.8,
+              "normalScale": 0.18,
+              "envMapIntensity": 0.4
+            },
+            "scope": "MAN presentation only; geometry unchanged"
+          },
+          "material": {
+            "meshes": 914,
+            "materials": 914,
+            "auxVertices": 413513,
+            "auxBytes": 1654052,
+            "unmapped": 0,
+            "nodeMapped": 60,
+            "bakedAO": false,
+            "contactAO": false,
+            "geometryPositionIndexNormalChanged": false
+          },
+          "camera": {
+            "position": [
+              -4.248403136841031,
+              3.480748390868934,
+              5.395480631956585
+            ],
+            "target": [
+              -0.009499946234275969,
+              1.22000002254533,
+              0.16750003020825222
+            ],
+            "fov": 36,
+            "aspect": 1.921921921921922,
+            "stage": [
+              1280,
+              666
+            ]
+          },
+          "tour": null,
+          "qa": "UNVERIFIED"
+        },
+        "d": {
+          "snapshot": {
+            "mode": "",
+            "selected": null,
+            "isolated": null,
+            "spread": 0,
+            "overviewSpread": 0.5,
+            "xray": false,
+            "flow": true,
+            "loaded": true,
+            "operation": {
+              "phase": "stopped",
+              "paused": false,
+              "turningGear": false,
+              "elapsed": 0,
+              "crank": 751.2408000000551,
+              "rpm": 0,
+              "displayRpm": 12,
+              "engagement": 0,
+              "starter": false
+            },
+            "revision": "R02 kandidat",
+            "components": 914,
+            "moving": 299
+          },
+          "assembly": null,
+          "assemblyParts": [],
+          "renderer": "WebGL",
+          "presentation": {
+            "active": true,
+            "look": "tempa-engine-room",
+            "floorVisible": true,
+            "realShadows": true,
+            "shadowMap": 2048,
+            "physicalLights": true,
+            "exposure": 0.9,
+            "ambient": {
+              "sky": "#e5eceb",
+              "ground": "#a5aaa8",
+              "intensity": 0.5
+            },
+            "floor": {
+              "color": "#454c4e",
+              "metalness": 0.25,
+              "roughness": 0.8,
+              "normalScale": 0.18,
+              "envMapIntensity": 0.4
+            },
+            "scope": "MAN presentation only; geometry unchanged"
+          },
+          "material": {
+            "meshes": 914,
+            "materials": 914,
+            "auxVertices": 413513,
+            "auxBytes": 1654052,
+            "unmapped": 0,
+            "nodeMapped": 60,
+            "bakedAO": false,
+            "contactAO": false,
+            "geometryPositionIndexNormalChanged": false
+          },
+          "camera": {
+            "position": [
+              -4.248403136841031,
+              3.480748390868934,
+              5.395480631956585
+            ],
+            "target": [
+              -0.009499946234275969,
+              1.22000002254533,
+              0.16750003020825222
+            ],
+            "fov": 36,
+            "aspect": 1.921921921921922,
+            "stage": [
+              1280,
+              666
+            ]
+          },
+          "tour": null,
+          "qa": "UNVERIFIED"
+        }
+      }
+    },
+    {
+      "run": "man-current-desktop",
+      "id": "xray-and-explode",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "a": {
+          "snapshot": {
+            "mode": "",
+            "selected": null,
+            "isolated": null,
+            "spread": 0,
+            "overviewSpread": 0.5,
+            "xray": 70,
+            "flow": true,
+            "loaded": true,
+            "operation": {
+              "phase": "stopped",
+              "paused": false,
+              "turningGear": false,
+              "elapsed": 0,
+              "crank": 751.2408000000551,
+              "rpm": 0,
+              "displayRpm": 12,
+              "engagement": 0,
+              "starter": false
+            },
+            "revision": "R02 kandidat",
+            "components": 914,
+            "moving": 299
+          },
+          "assembly": null,
+          "assemblyParts": [],
+          "renderer": "WebGL",
+          "presentation": {
+            "active": true,
+            "look": "tempa-engine-room",
+            "floorVisible": true,
+            "realShadows": true,
+            "shadowMap": 2048,
+            "physicalLights": true,
+            "exposure": 0.9,
+            "ambient": {
+              "sky": "#e5eceb",
+              "ground": "#a5aaa8",
+              "intensity": 0.5
+            },
+            "floor": {
+              "color": "#454c4e",
+              "metalness": 0.25,
+              "roughness": 0.8,
+              "normalScale": 0.18,
+              "envMapIntensity": 0.4
+            },
+            "scope": "MAN presentation only; geometry unchanged"
+          },
+          "material": {
+            "meshes": 914,
+            "materials": 914,
+            "auxVertices": 413513,
+            "auxBytes": 1654052,
+            "unmapped": 0,
+            "nodeMapped": 60,
+            "bakedAO": false,
+            "contactAO": false,
+            "geometryPositionIndexNormalChanged": false
+          },
+          "camera": {
+            "position": [
+              -4.248403136841031,
+              3.480748390868934,
+              5.395480631956585
+            ],
+            "target": [
+              -0.009499946234275969,
+              1.22000002254533,
+              0.16750003020825222
+            ],
+            "fov": 36,
+            "aspect": 1.921921921921922,
+            "stage": [
+              1280,
+              666
+            ]
+          },
+          "tour": null,
+          "qa": "UNVERIFIED"
+        },
+        "b": {
+          "snapshot": {
+            "mode": "explore",
+            "selected": null,
+            "isolated": null,
+            "spread": 1,
+            "overviewSpread": 1,
+            "xray": 70,
+            "flow": true,
+            "loaded": true,
+            "operation": {
+              "phase": "stopped",
+              "paused": false,
+              "turningGear": false,
+              "elapsed": 0,
+              "crank": 751.2408000000551,
+              "rpm": 0,
+              "displayRpm": 12,
+              "engagement": 0,
+              "starter": false
+            },
+            "revision": "R02 kandidat",
+            "components": 914,
+            "moving": 299
+          },
+          "assembly": null,
+          "assemblyParts": [],
+          "renderer": "WebGL",
+          "presentation": {
+            "active": true,
+            "look": "tempa-engine-room",
+            "floorVisible": true,
+            "realShadows": false,
+            "shadowMap": 2048,
+            "physicalLights": true,
+            "exposure": 0.9,
+            "ambient": {
+              "sky": "#e5eceb",
+              "ground": "#a5aaa8",
+              "intensity": 0.5
+            },
+            "floor": {
+              "color": "#454c4e",
+              "metalness": 0.25,
+              "roughness": 0.8,
+              "normalScale": 0.18,
+              "envMapIntensity": 0.4
+            },
+            "scope": "MAN presentation only; geometry unchanged"
+          },
+          "material": {
+            "meshes": 914,
+            "materials": 914,
+            "auxVertices": 413513,
+            "auxBytes": 1654052,
+            "unmapped": 0,
+            "nodeMapped": 60,
+            "bakedAO": false,
+            "contactAO": false,
+            "geometryPositionIndexNormalChanged": false
+          },
+          "camera": {
+            "position": [
+              -5.624147502936349,
+              4.722154630615556,
+              7.172448670657625
+            ],
+            "target": [
+              0.3450000950694083,
+              1.5386092450124844,
+              -0.18950003354947798
+            ],
+            "fov": 36,
+            "aspect": 2.088890022184257,
+            "stage": [
+              1280,
+              613
+            ]
+          },
+          "tour": null,
+          "qa": "UNVERIFIED"
+        },
+        "scope": "Cut control intentionally unavailable in this preserved candidate"
+      }
+    },
+    {
+      "run": "man-current-desktop",
+      "id": "tour-steps",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "rows": [
+          {
+            "index": 0,
+            "label": "Pinion starter masuk ke ring gear sebelum mesin diputar.",
+            "probe": {
+              "snapshot": {
+                "mode": "",
+                "selected": null,
+                "isolated": null,
+                "spread": 0,
+                "overviewSpread": 1,
+                "xray": 70,
+                "flow": true,
+                "loaded": true,
+                "operation": {
+                  "phase": "engaging",
+                  "paused": true,
+                  "turningGear": false,
+                  "elapsed": 0,
+                  "crank": 0,
+                  "rpm": 0,
+                  "displayRpm": 12,
+                  "engagement": 0,
+                  "starter": false
+                },
+                "revision": "R02 kandidat",
+                "components": 914,
+                "moving": 299
+              },
+              "assembly": null,
+              "assemblyParts": [],
+              "renderer": "WebGL",
+              "presentation": {
+                "active": true,
+                "look": "tempa-engine-room",
+                "floorVisible": true,
+                "realShadows": false,
+                "shadowMap": 2048,
+                "physicalLights": true,
+                "exposure": 0.9,
+                "ambient": {
+                  "sky": "#e5eceb",
+                  "ground": "#a5aaa8",
+                  "intensity": 0.5
+                },
+                "floor": {
+                  "color": "#454c4e",
+                  "metalness": 0.25,
+                  "roughness": 0.8,
+                  "normalScale": 0.18,
+                  "envMapIntensity": 0.4
+                },
+                "scope": "MAN presentation only; geometry unchanged"
+              },
+              "material": {
+                "meshes": 914,
+                "materials": 914,
+                "auxVertices": 413513,
+                "auxBytes": 1654052,
+                "unmapped": 0,
+                "nodeMapped": 60,
+                "bakedAO": false,
+                "contactAO": false,
+                "geometryPositionIndexNormalChanged": false
+              },
+              "camera": {
+                "position": [
+                  0.5168393761481349,
+                  0.6398676402481632,
+                  1.100648265387549
+                ],
+                "target": [
+                  0.5649999976158142,
+                  0.4099999964237213,
+                  0.4179999977350235
+                ],
+                "fov": 28.60489938753644,
+                "aspect": 1.9875776397515528,
+                "stage": [
+                  1280,
+                  644
+                ]
+              },
+              "tour": {
+                "index": 0,
+                "playing": false,
+                "quality": "candidate-clear",
+                "selected": {
+                  "az": 35,
+                  "el": 0,
+                  "zoom": 1,
+                  "fov": 28.60489938753644,
+                  "score": 1590.1481779564945,
+                  "validatedDirection": false,
+                  "localInspection": false
+                },
+                "evalDurationMs": 120.19999999925494,
+                "label": {
+                  "target": "INT-STARTER-PINION",
+                  "route": null,
+                  "anchor": [
+                    640.0000000000001,
+                    322.0000000000003
+                  ],
+                  "rect": [
+                    700,
+                    288,
+                    220,
+                    69
+                  ]
+                }
+              },
+              "qa": "UNVERIFIED"
+            }
+          },
+          {
+            "index": 1,
+            "label": "Udara tekan memutar turbin starter untuk mengengkol mesin.",
+            "probe": {
+              "snapshot": {
+                "mode": "",
+                "selected": null,
+                "isolated": null,
+                "spread": 0,
+                "overviewSpread": 1,
+                "xray": 70,
+                "flow": true,
+                "loaded": true,
+                "operation": {
+                  "phase": "cranking",
+                  "paused": true,
+                  "turningGear": false,
+                  "elapsed": 0,
+                  "crank": 0,
+                  "rpm": 140,
+                  "displayRpm": 12,
+                  "engagement": 1,
+                  "starter": true
+                },
+                "revision": "R02 kandidat",
+                "components": 914,
+                "moving": 299
+              },
+              "assembly": null,
+              "assemblyParts": [],
+              "renderer": "WebGL",
+              "presentation": {
+                "active": true,
+                "look": "tempa-engine-room",
+                "floorVisible": true,
+                "realShadows": false,
+                "shadowMap": 2048,
+                "physicalLights": true,
+                "exposure": 0.9,
+                "ambient": {
+                  "sky": "#e5eceb",
+                  "ground": "#a5aaa8",
+                  "intensity": 0.5
+                },
+                "floor": {
+                  "color": "#454c4e",
+                  "metalness": 0.25,
+                  "roughness": 0.8,
+                  "normalScale": 0.18,
+                  "envMapIntensity": 0.4
+                },
+                "scope": "MAN presentation only; geometry unchanged"
+              },
+              "material": {
+                "meshes": 914,
+                "materials": 914,
+                "auxVertices": 413513,
+                "auxBytes": 1654052,
+                "unmapped": 0,
+                "nodeMapped": 60,
+                "bakedAO": false,
+                "contactAO": false,
+                "geometryPositionIndexNormalChanged": false
+              },
+              "camera": {
+                "position": [
+                  0.42000000178813934,
+                  0.581235449344776,
+                  1.1026114953790582
+                ],
+                "target": [
+                  0.42000000178813934,
+                  0.4099999964237213,
+                  0.4176696836948395
+                ],
+                "fov": 22.421982623817676,
+                "aspect": 1.9875776397515528,
+                "stage": [
+                  1280,
+                  644
+                ]
+              },
+              "tour": {
+                "index": 1,
+                "playing": false,
+                "quality": "candidate-clear",
+                "selected": {
+                  "az": 90,
+                  "el": 0,
+                  "zoom": 1,
+                  "fov": 22.421982623817676,
+                  "score": 1632.6918273745737,
+                  "validatedDirection": false,
+                  "localInspection": false
+                },
+                "evalDurationMs": 35.69999999925494,
+                "label": {
+                  "target": "INT-STARTER-TURBINE",
+                  "route": null,
+                  "anchor": [
+                    640.0000000000001,
+                    322
+                  ],
+                  "rect": [
+                    700,
+                    278,
+                    220,
+                    88
+                  ]
+                }
+              },
+              "qa": "UNVERIFIED"
+            }
+          },
+          {
+            "index": 2,
+            "label": "Kompresor turbo menaikkan tekanan udara menuju charge air cooler.",
+            "probe": {
+              "snapshot": {
+                "mode": "",
+                "selected": null,
+                "isolated": null,
+                "spread": 0,
+                "overviewSpread": 1,
+                "xray": 75,
+                "flow": true,
+                "loaded": true,
+                "operation": {
+                  "phase": "running",
+                  "paused": true,
+                  "turningGear": false,
+                  "elapsed": 0,
+                  "crank": 0,
+                  "rpm": 750,
+                  "displayRpm": 12,
+                  "engagement": 0,
+                  "starter": false
+                },
+                "revision": "R02 kandidat",
+                "components": 914,
+                "moving": 299
+              },
+              "assembly": null,
+              "assemblyParts": [],
+              "renderer": "WebGL",
+              "presentation": {
+                "active": true,
+                "look": "tempa-engine-room",
+                "floorVisible": true,
+                "realShadows": false,
+                "shadowMap": 2048,
+                "physicalLights": true,
+                "exposure": 0.9,
+                "ambient": {
+                  "sky": "#e5eceb",
+                  "ground": "#a5aaa8",
+                  "intensity": 0.5
+                },
+                "floor": {
+                  "color": "#454c4e",
+                  "metalness": 0.25,
+                  "roughness": 0.8,
+                  "normalScale": 0.18,
+                  "envMapIntensity": 0.4
+                },
+                "scope": "MAN presentation only; geometry unchanged"
+              },
+              "material": {
+                "meshes": 914,
+                "materials": 914,
+                "auxVertices": 413513,
+                "auxBytes": 1654052,
+                "unmapped": 0,
+                "nodeMapped": 60,
+                "bakedAO": false,
+                "contactAO": false,
+                "geometryPositionIndexNormalChanged": false
+              },
+              "camera": {
+                "position": [
+                  -1.2664872136788716,
+                  2.6413064369842973,
+                  -0.03500105720013375
+                ],
+                "target": [
+                  -2.460537059137833,
+                  2.24023180705224,
+                  -0.03500105720013383
+                ],
+                "fov": 36,
+                "aspect": 1.9875776397515528,
+                "stage": [
+                  1280,
+                  644
+                ]
+              },
+              "tour": {
+                "index": 2,
+                "playing": false,
+                "quality": "candidate-clear",
+                "selected": {
+                  "az": 129.03551289874687,
+                  "el": 0,
+                  "zoom": 1,
+                  "fov": 36,
+                  "score": 1640.7481046237065,
+                  "validatedDirection": false,
+                  "localInspection": false
+                },
+                "evalDurationMs": 62.19999999925494,
+                "label": {
+                  "target": "INT-TURBO-COMPRESSOR",
+                  "route": null,
+                  "anchor": [
+                    640.0000000000002,
+                    322.00000000000034
+                  ],
+                  "rect": [
+                    700,
+                    278,
+                    220,
+                    88
+                  ]
+                }
+              },
+              "qa": "UNVERIFIED"
+            }
+          },
+          {
+            "index": 3,
+            "label": "Charge air cooler mendinginkan udara sebelum masuk silinder.",
+            "probe": {
+              "snapshot": {
+                "mode": "",
+                "selected": null,
+                "isolated": null,
+                "spread": 0,
+                "overviewSpread": 1,
+                "xray": 75,
+                "flow": true,
+                "loaded": true,
+                "operation": {
+                  "phase": "running",
+                  "paused": true,
+                  "turningGear": false,
+                  "elapsed": 0,
+                  "crank": 0,
+                  "rpm": 750,
+                  "displayRpm": 12,
+                  "engagement": 0,
+                  "starter": false
+                },
+                "revision": "R02 kandidat",
+                "components": 914,
+                "moving": 299
+              },
+              "assembly": null,
+              "assemblyParts": [],
+              "renderer": "WebGL",
+              "presentation": {
+                "active": true,
+                "look": "tempa-engine-room",
+                "floorVisible": true,
+                "realShadows": false,
+                "shadowMap": 2048,
+                "physicalLights": true,
+                "exposure": 0.9,
+                "ambient": {
+                  "sky": "#e5eceb",
+                  "ground": "#a5aaa8",
+                  "intensity": 0.5
+                },
+                "floor": {
+                  "color": "#454c4e",
+                  "metalness": 0.25,
+                  "roughness": 0.8,
+                  "normalScale": 0.18,
+                  "envMapIntensity": 0.4
+                },
+                "scope": "MAN presentation only; geometry unchanged"
+              },
+              "material": {
+                "meshes": 914,
+                "materials": 914,
+                "auxVertices": 413513,
+                "auxBytes": 1654052,
+                "unmapped": 0,
+                "nodeMapped": 60,
+                "bakedAO": false,
+                "contactAO": false,
+                "geometryPositionIndexNormalChanged": false
+              },
+              "camera": {
+                "position": [
+                  -5.0592659589964715,
+                  2.5129277898857882,
+                  -1.1566939863236934
+                ],
+                "target": [
+                  -2.6449999809265137,
+                  1.6250000286102295,
+                  -0.07999999076128006
+                ],
+                "fov": 36,
+                "aspect": 1.9875776397515528,
+                "stage": [
+                  1280,
+                  644
+                ]
+              },
+              "tour": {
+                "index": 3,
+                "playing": false,
+                "quality": "candidate-clear",
+                "selected": {
+                  "az": -75,
+                  "el": 0,
+                  "zoom": 1,
+                  "fov": 36,
+                  "score": 1733.7133608252818,
+                  "validatedDirection": false,
+                  "localInspection": false
+                },
+                "evalDurationMs": 46.30000000074506,
+                "label": {
+                  "target": "EXT_MAN_AIRCOOLER_BODY",
+                  "route": "AIR-CAC",
+                  "anchor": [
+                    688.9952561396761,
+                    329.8931460762417
+                  ],
+                  "rect": [
+                    749,
+                    286,
+                    220,
+                    88
+                  ]
+                }
+              },
+              "qa": "UNVERIFIED"
+            }
+          },
+          {
+            "index": 4,
+            "label": "Mist catcher menahan tetesan air agar tidak masuk silinder.",
+            "probe": {
+              "snapshot": {
+                "mode": "",
+                "selected": null,
+                "isolated": null,
+                "spread": 0,
+                "overviewSpread": 1,
+                "xray": 80,
+                "flow": true,
+                "loaded": true,
+                "operation": {
+                  "phase": "running",
+                  "paused": true,
+                  "turningGear": false,
+                  "elapsed": 0,
+                  "crank": 0,
+                  "rpm": 750,
+                  "displayRpm": 12,
+                  "engagement": 0,
+                  "starter": false
+                },
+                "revision": "R02 kandidat",
+                "components": 914,
+                "moving": 299
+              },
+              "assembly": null,
+              "assemblyParts": [],
+              "renderer": "WebGL",
+              "presentation": {
+                "active": true,
+                "look": "tempa-engine-room",
+                "floorVisible": true,
+                "realShadows": false,
+                "shadowMap": 2048,
+                "physicalLights": true,
+                "exposure": 0.9,
+                "ambient": {
+                  "sky": "#e5eceb",
+                  "ground": "#a5aaa8",
+                  "intensity": 0.5
+                },
+                "floor": {
+                  "color": "#454c4e",
+                  "metalness": 0.25,
+                  "roughness": 0.8,
+                  "normalScale": 0.18,
+                  "envMapIntensity": 0.4
+                },
+                "scope": "MAN presentation only; geometry unchanged"
+              },
+              "material": {
+                "meshes": 914,
+                "materials": 914,
+                "auxVertices": 413513,
+                "auxBytes": 1654052,
+                "unmapped": 0,
+                "nodeMapped": 60,
+                "bakedAO": false,
+                "contactAO": false,
+                "geometryPositionIndexNormalChanged": false
+              },
+              "camera": {
+                "position": [
+                  -1.7626840096960374,
+                  1.7919018349515117,
+                  -0.8689134755126416
+                ],
+                "target": [
+                  -2.384999990463257,
+                  1.4599999785423279,
+                  -0.10139043256640434
+                ],
+                "fov": 36,
+                "aspect": 1.9875776397515528,
+                "stage": [
+                  1280,
+                  644
+                ]
+              },
+              "tour": {
+                "index": 4,
+                "playing": false,
+                "quality": "candidate-clear",
+                "selected": {
+                  "az": 0,
+                  "el": 0,
+                  "zoom": 1,
+                  "fov": 36,
+                  "validatedDirection": true,
+                  "localInspection": true
+                },
+                "evalDurationMs": 137.10000000149012,
+                "label": {
+                  "target": "INT-CAC-MIST-04",
+                  "route": null,
+                  "anchor": [
+                    639.999999999999,
+                    322
+                  ],
+                  "rect": [
+                    360,
+                    278,
+                    220,
+                    88
+                  ]
+                }
+              },
+              "qa": "UNVERIFIED"
+            }
+          },
+          {
+            "index": 5,
+            "label": "Udara dari receiver masuk saat katup isap terbuka.",
+            "probe": {
+              "snapshot": {
+                "mode": "",
+                "selected": null,
+                "isolated": null,
+                "spread": 0,
+                "overviewSpread": 1,
+                "xray": 80,
+                "flow": true,
+                "loaded": true,
+                "operation": {
+                  "phase": "running",
+                  "paused": true,
+                  "turningGear": false,
+                  "elapsed": 0,
+                  "crank": 470,
+                  "rpm": 750,
+                  "displayRpm": 12,
+                  "engagement": 0,
+                  "starter": false
+                },
+                "revision": "R02 kandidat",
+                "components": 914,
+                "moving": 299
+              },
+              "assembly": null,
+              "assemblyParts": [],
+              "renderer": "WebGL",
+              "presentation": {
+                "active": true,
+                "look": "tempa-engine-room",
+                "floorVisible": true,
+                "realShadows": false,
+                "shadowMap": 2048,
+                "physicalLights": true,
+                "exposure": 0.9,
+                "ambient": {
+                  "sky": "#e5eceb",
+                  "ground": "#a5aaa8",
+                  "intensity": 0.5
+                },
+                "floor": {
+                  "color": "#454c4e",
+                  "metalness": 0.25,
+                  "roughness": 0.8,
+                  "normalScale": 0.18,
+                  "envMapIntensity": 0.4
+                },
+                "scope": "MAN presentation only; geometry unchanged"
+              },
+              "material": {
+                "meshes": 914,
+                "materials": 914,
+                "auxVertices": 413513,
+                "auxBytes": 1654052,
+                "unmapped": 0,
+                "nodeMapped": 60,
+                "bakedAO": false,
+                "contactAO": false,
+                "geometryPositionIndexNormalChanged": false
+              },
+              "camera": {
+                "position": [
+                  -1.6550000262260436,
+                  2.420667016910036,
+                  -2.169271770444084
+                ],
+                "target": [
+                  -1.6550000262260438,
+                  1.7264499909628237,
+                  -0.1024999761581421
+                ],
+                "fov": 36,
+                "aspect": 1.9875776397515528,
+                "stage": [
+                  1280,
+                  644
+                ]
+              },
+              "tour": {
+                "index": 5,
+                "playing": false,
+                "quality": "candidate-clear",
+                "selected": {
+                  "az": 219.03551289874687,
+                  "el": 0,
+                  "zoom": 1,
+                  "fov": 36,
+                  "score": 1741.463735420041,
+                  "validatedDirection": false,
+                  "localInspection": false
+                },
+                "evalDurationMs": 254.5,
+                "label": {
+                  "target": "FLOW-INLET-BEND-01",
+                  "route": "AIR-CYL-1-0",
+                  "anchor": [
+                    650.4534108791463,
+                    435.80176416632827
+                  ],
+                  "rect": [
+                    370,
+                    401,
+                    220,
+                    69
+                  ]
+                }
+              },
+              "qa": "UNVERIFIED"
+            }
+          },
+          {
+            "index": 6,
+            "label": "Rack mengatur jumlah bahan bakar melalui putaran plunger.",
+            "probe": {
+              "snapshot": {
+                "mode": "",
+                "selected": null,
+                "isolated": null,
+                "spread": 0,
+                "overviewSpread": 1,
+                "xray": 80,
+                "flow": true,
+                "loaded": true,
+                "operation": {
+                  "phase": "running",
+                  "paused": true,
+                  "turningGear": false,
+                  "elapsed": 0,
+                  "crank": 0,
+                  "rpm": 750,
+                  "displayRpm": 12,
+                  "engagement": 0,
+                  "starter": false
+                },
+                "revision": "R02 kandidat",
+                "components": 914,
+                "moving": 299
+              },
+              "assembly": null,
+              "assemblyParts": [],
+              "renderer": "WebGL",
+              "presentation": {
+                "active": true,
+                "look": "tempa-engine-room",
+                "floorVisible": true,
+                "realShadows": false,
+                "shadowMap": 2048,
+                "physicalLights": true,
+                "exposure": 0.9,
+                "ambient": {
+                  "sky": "#e5eceb",
+                  "ground": "#a5aaa8",
+                  "intensity": 0.5
+                },
+                "floor": {
+                  "color": "#454c4e",
+                  "metalness": 0.25,
+                  "roughness": 0.8,
+                  "normalScale": 0.18,
+                  "envMapIntensity": 0.4
+                },
+                "scope": "MAN presentation only; geometry unchanged"
+              },
+              "material": {
+                "meshes": 914,
+                "materials": 914,
+                "auxVertices": 413513,
+                "auxBytes": 1654052,
+                "unmapped": 0,
+                "nodeMapped": 60,
+                "bakedAO": false,
+                "contactAO": false,
+                "geometryPositionIndexNormalChanged": false
+              },
+              "camera": {
+                "position": [
+                  -0.704380083574393,
+                  1.9376639824477628,
+                  -0.7489062366113588
+                ],
+                "target": [
+                  -1.6150000095367432,
+                  1.4520000219345093,
+                  0.3741916720755398
+                ],
+                "fov": 9.841504468003711,
+                "aspect": 1.9875776397515528,
+                "stage": [
+                  1280,
+                  644
+                ]
+              },
+              "tour": {
+                "index": 6,
+                "playing": false,
+                "quality": "candidate-clear",
+                "selected": {
+                  "az": 180,
+                  "el": 0,
+                  "zoom": 1,
+                  "fov": 9.841504468003711,
+                  "score": 1626.4480974924538,
+                  "validatedDirection": false,
+                  "localInspection": false
+                },
+                "evalDurationMs": 49.19999999925494,
+                "label": {
+                  "target": "INT-FUEL-RACK-01",
+                  "route": null,
+                  "anchor": [
+                    586.8575400843274,
+                    335.71988514473566
+                  ],
+                  "rect": [
+                    477,
+                    396,
+                    220,
+                    88
+                  ]
+                }
+              },
+              "qa": "UNVERIFIED"
+            }
+          },
+          {
+            "index": 7,
+            "label": "Jarum nosel membuka agar bahan bakar masuk ruang bakar.",
+            "probe": {
+              "snapshot": {
+                "mode": "",
+                "selected": null,
+                "isolated": null,
+                "spread": 0,
+                "overviewSpread": 1,
+                "xray": 85,
+                "flow": true,
+                "loaded": true,
+                "operation": {
+                  "phase": "running",
+                  "paused": true,
+                  "turningGear": false,
+                  "elapsed": 0,
+                  "crank": 0,
+                  "rpm": 750,
+                  "displayRpm": 12,
+                  "engagement": 0,
+                  "starter": false
+                },
+                "revision": "R02 kandidat",
+                "components": 914,
+                "moving": 299
+              },
+              "assembly": null,
+              "assemblyParts": [],
+              "renderer": "WebGL",
+              "presentation": {
+                "active": true,
+                "look": "tempa-engine-room",
+                "floorVisible": true,
+                "realShadows": false,
+                "shadowMap": 2048,
+                "physicalLights": true,
+                "exposure": 0.9,
+                "ambient": {
+                  "sky": "#e5eceb",
+                  "ground": "#a5aaa8",
+                  "intensity": 0.5
+                },
+                "floor": {
+                  "color": "#454c4e",
+                  "metalness": 0.25,
+                  "roughness": 0.8,
+                  "normalScale": 0.18,
+                  "envMapIntensity": 0.4
+                },
+                "scope": "MAN presentation only; geometry unchanged"
+              },
+              "material": {
+                "meshes": 914,
+                "materials": 914,
+                "auxVertices": 413513,
+                "auxBytes": 1654052,
+                "unmapped": 0,
+                "nodeMapped": 60,
+                "bakedAO": false,
+                "contactAO": false,
+                "geometryPositionIndexNormalChanged": false
+              },
+              "camera": {
+                "position": [
+                  -1.0077787366086146,
+                  2.085006818963531,
+                  -0.7489062366113587
+                ],
+                "target": [
+                  -1.6150000095367432,
+                  1.7611554734018624,
+                  0
+                ],
+                "fov": 21.32420687840733,
+                "aspect": 1.9875776397515528,
+                "stage": [
+                  1280,
+                  644
+                ]
+              },
+              "tour": {
+                "index": 7,
+                "playing": false,
+                "quality": "candidate-clear",
+                "selected": {
+                  "az": 180,
+                  "el": 0,
+                  "zoom": 1.32,
+                  "fov": 21.32420687840733,
+                  "score": 1628.7936349747167,
+                  "validatedDirection": false,
+                  "localInspection": false
+                },
+                "evalDurationMs": 93,
+                "label": {
+                  "target": "INT-INJECTOR-NEEDLE-01",
+                  "route": null,
+                  "anchor": [
+                    640.0000000000005,
+                    322.00000000000034
+                  ],
+                  "rect": [
+                    700,
+                    278,
+                    220,
+                    88
+                  ]
+                }
+              },
+              "qa": "UNVERIFIED"
+            }
+          },
+          {
+            "index": 8,
+            "label": "Tekanan gas pembakaran mendorong piston dan memutar crankshaft.",
+            "probe": {
+              "snapshot": {
+                "mode": "",
+                "selected": null,
+                "isolated": null,
+                "spread": 0,
+                "overviewSpread": 1,
+                "xray": 80,
+                "flow": true,
+                "loaded": true,
+                "operation": {
+                  "phase": "running",
+                  "paused": true,
+                  "turningGear": false,
+                  "elapsed": 0,
+                  "crank": 35,
+                  "rpm": 750,
+                  "displayRpm": 12,
+                  "engagement": 0,
+                  "starter": false
+                },
+                "revision": "R02 kandidat",
+                "components": 914,
+                "moving": 299
+              },
+              "assembly": null,
+              "assemblyParts": [],
+              "renderer": "WebGL",
+              "presentation": {
+                "active": true,
+                "look": "tempa-engine-room",
+                "floorVisible": true,
+                "realShadows": false,
+                "shadowMap": 2048,
+                "physicalLights": true,
+                "exposure": 0.9,
+                "ambient": {
+                  "sky": "#e5eceb",
+                  "ground": "#a5aaa8",
+                  "intensity": 0.5
+                },
+                "floor": {
+                  "color": "#454c4e",
+                  "metalness": 0.25,
+                  "roughness": 0.8,
+                  "normalScale": 0.18,
+                  "envMapIntensity": 0.4
+                },
+                "scope": "MAN presentation only; geometry unchanged"
+              },
+              "material": {
+                "meshes": 914,
+                "materials": 914,
+                "auxVertices": 413513,
+                "auxBytes": 1654052,
+                "unmapped": 0,
+                "nodeMapped": 60,
+                "bakedAO": false,
+                "contactAO": false,
+                "geometryPositionIndexNormalChanged": false
+              },
+              "camera": {
+                "position": [
+                  -2.276054286221349,
+                  2.473366636305535,
+                  0.8153002745776804
+                ],
+                "target": [
+                  -1.6150000095367432,
+                  1.6364560575824083,
+                  0
+                ],
+                "fov": 36,
+                "aspect": 1.9875776397515528,
+                "stage": [
+                  1280,
+                  644
+                ]
+              },
+              "tour": {
+                "index": 8,
+                "playing": false,
+                "quality": "candidate-clear",
+                "selected": {
+                  "az": 0,
+                  "el": 20,
+                  "zoom": 1.32,
+                  "fov": 36,
+                  "score": 1631.4436650551283,
+                  "validatedDirection": false,
+                  "localInspection": false
+                },
+                "evalDurationMs": 84.19999999925494,
+                "label": {
+                  "target": "INT-PISTON-CROWN-01",
+                  "route": null,
+                  "anchor": [
+                    669.0580735810454,
+                    307.31165862881517
+                  ],
+                  "rect": [
+                    559,
+                    133,
+                    220,
+                    88
+                  ]
+                }
+              },
+              "qa": "UNVERIFIED"
+            }
+          },
+          {
+            "index": 9,
+            "label": "Gas buang mengalir dari silinder menuju turbin.",
+            "probe": {
+              "snapshot": {
+                "mode": "",
+                "selected": null,
+                "isolated": null,
+                "spread": 0,
+                "overviewSpread": 1,
+                "xray": 75,
+                "flow": true,
+                "loaded": true,
+                "operation": {
+                  "phase": "running",
+                  "paused": true,
+                  "turningGear": false,
+                  "elapsed": 0,
+                  "crank": 250,
+                  "rpm": 750,
+                  "displayRpm": 12,
+                  "engagement": 0,
+                  "starter": false
+                },
+                "revision": "R02 kandidat",
+                "components": 914,
+                "moving": 299
+              },
+              "assembly": null,
+              "assemblyParts": [],
+              "renderer": "WebGL",
+              "presentation": {
+                "active": true,
+                "look": "tempa-engine-room",
+                "floorVisible": true,
+                "realShadows": false,
+                "shadowMap": 2048,
+                "physicalLights": true,
+                "exposure": 0.9,
+                "ambient": {
+                  "sky": "#e5eceb",
+                  "ground": "#a5aaa8",
+                  "intensity": 0.5
+                },
+                "floor": {
+                  "color": "#454c4e",
+                  "metalness": 0.25,
+                  "roughness": 0.8,
+                  "normalScale": 0.18,
+                  "envMapIntensity": 0.4
+                },
+                "scope": "MAN presentation only; geometry unchanged"
+              },
+              "material": {
+                "meshes": 914,
+                "materials": 914,
+                "auxVertices": 413513,
+                "auxBytes": 1654052,
+                "unmapped": 0,
+                "nodeMapped": 60,
+                "bakedAO": false,
+                "contactAO": false,
+                "geometryPositionIndexNormalChanged": false
+              },
+              "camera": {
+                "position": [
+                  -1.8841259988135437,
+                  2.667975498917909,
+                  -2.175974236954748
+                ],
+                "target": [
+                  -1.884125998813544,
+                  2.02390749851693,
+                  -0.2585024275956544
+                ],
+                "fov": 36,
+                "aspect": 1.9875776397515528,
+                "stage": [
+                  1280,
+                  644
+                ]
+              },
+              "tour": {
+                "index": 9,
+                "playing": false,
+                "quality": "candidate-clear",
+                "selected": {
+                  "az": 0,
+                  "el": 0,
+                  "zoom": 1,
+                  "fov": 36,
+                  "validatedDirection": true,
+                  "localInspection": true
+                },
+                "evalDurationMs": 39.30000000074506,
+                "label": {
+                  "target": "FLOW-EXHAUST-BRANCH-01",
+                  "route": "EXHAUST-CYL-1-0",
+                  "anchor": [
+                    557.1362621231269,
+                    386.71103703385967
+                  ],
+                  "rect": [
+                    447,
+                    466,
+                    220,
+                    69
+                  ]
+                }
+              },
+              "qa": "UNVERIFIED"
+            }
+          },
+          {
+            "index": 10,
+            "label": "Gas buang memutar turbin yang menggerakkan kompresor turbo.",
+            "probe": {
+              "snapshot": {
+                "mode": "",
+                "selected": null,
+                "isolated": null,
+                "spread": 0,
+                "overviewSpread": 1,
+                "xray": 80,
+                "flow": true,
+                "loaded": true,
+                "operation": {
+                  "phase": "running",
+                  "paused": true,
+                  "turningGear": false,
+                  "elapsed": 0,
+                  "crank": 0,
+                  "rpm": 750,
+                  "displayRpm": 12,
+                  "engagement": 0,
+                  "starter": false
+                },
+                "revision": "R02 kandidat",
+                "components": 914,
+                "moving": 299
+              },
+              "assembly": null,
+              "assemblyParts": [],
+              "renderer": "WebGL",
+              "presentation": {
+                "active": true,
+                "look": "tempa-engine-room",
+                "floorVisible": true,
+                "realShadows": false,
+                "shadowMap": 2048,
+                "physicalLights": true,
+                "exposure": 0.9,
+                "ambient": {
+                  "sky": "#e5eceb",
+                  "ground": "#a5aaa8",
+                  "intensity": 0.5
+                },
+                "floor": {
+                  "color": "#454c4e",
+                  "metalness": 0.25,
+                  "roughness": 0.8,
+                  "normalScale": 0.18,
+                  "envMapIntensity": 0.4
+                },
+                "scope": "MAN presentation only; geometry unchanged"
+              },
+              "material": {
+                "meshes": 914,
+                "materials": 914,
+                "auxVertices": 413513,
+                "auxBytes": 1654052,
+                "unmapped": 0,
+                "nodeMapped": 60,
+                "bakedAO": false,
+                "contactAO": false,
+                "geometryPositionIndexNormalChanged": false
+              },
+              "camera": {
+                "position": [
+                  -2.459990863189301,
+                  2.5092182579774978,
+                  -1.1300023015323646
+                ],
+                "target": [
+                  -2.459990863189301,
+                  2.238822511757916,
+                  -0.32500000298023224
+                ],
+                "fov": 36,
+                "aspect": 1.9875776397515528,
+                "stage": [
+                  1280,
+                  644
+                ]
+              },
+              "tour": {
+                "index": 10,
+                "playing": false,
+                "quality": "candidate-clear",
+                "selected": {
+                  "az": 219.03551289874687,
+                  "el": 0,
+                  "zoom": 1,
+                  "fov": 36,
+                  "score": 1640.8041553170005,
+                  "validatedDirection": false,
+                  "localInspection": false
+                },
+                "evalDurationMs": 40.19999999925494,
+                "label": {
+                  "target": "INT-TURBO-TURBINE",
+                  "route": null,
+                  "anchor": [
+                    640.0000000000006,
+                    321.9999999999995
+                  ],
+                  "rect": [
+                    530,
+                    470,
+                    220,
+                    88
+                  ]
+                }
+              },
+              "qa": "UNVERIFIED"
+            }
+          },
+          {
+            "index": 11,
+            "label": "Pompa gear mengalirkan LO dari sump menuju sistem pelumasan.",
+            "probe": {
+              "snapshot": {
+                "mode": "",
+                "selected": null,
+                "isolated": null,
+                "spread": 0,
+                "overviewSpread": 1,
+                "xray": 85,
+                "flow": true,
+                "loaded": true,
+                "operation": {
+                  "phase": "running",
+                  "paused": true,
+                  "turningGear": false,
+                  "elapsed": 0,
+                  "crank": 0,
+                  "rpm": 750,
+                  "displayRpm": 12,
+                  "engagement": 0,
+                  "starter": false
+                },
+                "revision": "R02 kandidat",
+                "components": 914,
+                "moving": 299
+              },
+              "assembly": null,
+              "assemblyParts": [],
+              "renderer": "WebGL",
+              "presentation": {
+                "active": true,
+                "look": "tempa-engine-room",
+                "floorVisible": true,
+                "realShadows": false,
+                "shadowMap": 2048,
+                "physicalLights": true,
+                "exposure": 0.9,
+                "ambient": {
+                  "sky": "#e5eceb",
+                  "ground": "#a5aaa8",
+                  "intensity": 0.5
+                },
+                "floor": {
+                  "color": "#454c4e",
+                  "metalness": 0.25,
+                  "roughness": 0.8,
+                  "normalScale": 0.18,
+                  "envMapIntensity": 0.4
+                },
+                "scope": "MAN presentation only; geometry unchanged"
+              },
+              "material": {
+                "meshes": 914,
+                "materials": 914,
+                "auxVertices": 413513,
+                "auxBytes": 1654052,
+                "unmapped": 0,
+                "nodeMapped": 60,
+                "bakedAO": false,
+                "contactAO": false,
+                "geometryPositionIndexNormalChanged": false
+              },
+              "camera": {
+                "position": [
+                  -2.607662271734025,
+                  0.7415324650756411,
+                  -0.10309588705160339
+                ],
+                "target": [
+                  -2.1999999284744263,
+                  0.6599999964237213,
+                  0.03958593308925628
+                ],
+                "fov": 36,
+                "aspect": 1.9875776397515528,
+                "stage": [
+                  1280,
+                  644
+                ]
+              },
+              "tour": {
+                "index": 11,
+                "playing": false,
+                "quality": "candidate-clear",
+                "selected": {
+                  "az": 0,
+                  "el": 0,
+                  "zoom": 1,
+                  "fov": 36,
+                  "validatedDirection": true,
+                  "localInspection": true
+                },
+                "evalDurationMs": 165.19999999925494,
+                "label": {
+                  "target": "INT-OIL-PUMP-GEAR-0",
+                  "route": null,
+                  "anchor": [
+                    572.9900297839498,
+                    321.2745433784997
+                  ],
+                  "rect": [
+                    293,
+                    277,
+                    220,
+                    88
+                  ]
+                }
+              },
+              "qa": "UNVERIFIED"
+            }
+          },
+          {
+            "index": 12,
+            "label": "Termostat mengarahkan LO melalui cooler saat oli menghangat.",
+            "probe": {
+              "snapshot": {
+                "mode": "",
+                "selected": null,
+                "isolated": null,
+                "spread": 0,
+                "overviewSpread": 1,
+                "xray": 80,
+                "flow": true,
+                "loaded": true,
+                "operation": {
+                  "phase": "running",
+                  "paused": true,
+                  "turningGear": false,
+                  "elapsed": 0,
+                  "crank": 0,
+                  "rpm": 750,
+                  "displayRpm": 12,
+                  "engagement": 0,
+                  "starter": false
+                },
+                "revision": "R02 kandidat",
+                "components": 914,
+                "moving": 299
+              },
+              "assembly": null,
+              "assemblyParts": [],
+              "renderer": "WebGL",
+              "presentation": {
+                "active": true,
+                "look": "tempa-engine-room",
+                "floorVisible": true,
+                "realShadows": false,
+                "shadowMap": 2048,
+                "physicalLights": true,
+                "exposure": 0.9,
+                "ambient": {
+                  "sky": "#e5eceb",
+                  "ground": "#a5aaa8",
+                  "intensity": 0.5
+                },
+                "floor": {
+                  "color": "#454c4e",
+                  "metalness": 0.25,
+                  "roughness": 0.8,
+                  "normalScale": 0.18,
+                  "envMapIntensity": 0.4
+                },
+                "scope": "MAN presentation only; geometry unchanged"
+              },
+              "material": {
+                "meshes": 914,
+                "materials": 914,
+                "auxVertices": 413513,
+                "auxBytes": 1654052,
+                "unmapped": 0,
+                "nodeMapped": 60,
+                "bakedAO": false,
+                "contactAO": false,
+                "geometryPositionIndexNormalChanged": false
+              },
+              "camera": {
+                "position": [
+                  -2.872717983311843,
+                  1.0665734830390385,
+                  -0.025313071475002502
+                ],
+                "target": [
+                  -2.6299999952316284,
+                  1.1100000143051147,
+                  -0.26000000536441803
+                ],
+                "fov": 36,
+                "aspect": 1.9875776397515528,
+                "stage": [
+                  1280,
+                  644
+                ]
+              },
+              "tour": {
+                "index": 12,
+                "playing": false,
+                "quality": "candidate-clear",
+                "selected": {
+                  "az": 0,
+                  "el": 0,
+                  "zoom": 1,
+                  "fov": 36,
+                  "validatedDirection": true,
+                  "localInspection": true
+                },
+                "evalDurationMs": 15.900000002235174,
+                "label": {
+                  "target": "INT-OIL-THERMOSTAT-ELEMENT-1",
+                  "route": null,
+                  "anchor": [
+                    639.9999999999986,
+                    322
+                  ],
+                  "rect": [
+                    360,
+                    278,
+                    220,
+                    88
+                  ]
+                }
+              },
+              "qa": "UNVERIFIED"
+            }
+          },
+          {
+            "index": 13,
+            "label": "Filter dupleks menyaring LO sebelum mencapai titik pelumasan.",
+            "probe": {
+              "snapshot": {
+                "mode": "",
+                "selected": null,
+                "isolated": null,
+                "spread": 0,
+                "overviewSpread": 1,
+                "xray": 85,
+                "flow": true,
+                "loaded": true,
+                "operation": {
+                  "phase": "running",
+                  "paused": true,
+                  "turningGear": false,
+                  "elapsed": 0,
+                  "crank": 0,
+                  "rpm": 750,
+                  "displayRpm": 12,
+                  "engagement": 0,
+                  "starter": false
+                },
+                "revision": "R02 kandidat",
+                "components": 914,
+                "moving": 299
+              },
+              "assembly": null,
+              "assemblyParts": [],
+              "renderer": "WebGL",
+              "presentation": {
+                "active": true,
+                "look": "tempa-engine-room",
+                "floorVisible": true,
+                "realShadows": false,
+                "shadowMap": 2048,
+                "physicalLights": true,
+                "exposure": 0.9,
+                "ambient": {
+                  "sky": "#e5eceb",
+                  "ground": "#a5aaa8",
+                  "intensity": 0.5
+                },
+                "floor": {
+                  "color": "#454c4e",
+                  "metalness": 0.25,
+                  "roughness": 0.8,
+                  "normalScale": 0.18,
+                  "envMapIntensity": 0.4
+                },
+                "scope": "MAN presentation only; geometry unchanged"
+              },
+              "material": {
+                "meshes": 914,
+                "materials": 914,
+                "auxVertices": 413513,
+                "auxBytes": 1654052,
+                "unmapped": 0,
+                "nodeMapped": 60,
+                "bakedAO": false,
+                "contactAO": false,
+                "geometryPositionIndexNormalChanged": false
+              },
+              "camera": {
+                "position": [
+                  -2.5799999237060547,
+                  1.1977314204483274,
+                  -0.7050116247524896
+                ],
+                "target": [
+                  -2.5799999237060547,
+                  0.8400000035762787,
+                  0.35999999940395355
+                ],
+                "fov": 36,
+                "aspect": 1.9875776397515528,
+                "stage": [
+                  1280,
+                  644
+                ]
+              },
+              "tour": {
+                "index": 13,
+                "playing": false,
+                "quality": "candidate-clear",
+                "selected": {
+                  "az": 219.03551289874687,
+                  "el": 0,
+                  "zoom": 1,
+                  "fov": 36,
+                  "score": 1643.5303764179976,
+                  "validatedDirection": false,
+                  "localInspection": false
+                },
+                "evalDurationMs": 65.60000000149012,
+                "label": {
+                  "target": "INT-OIL-FILTER-CARTRIDGE-1",
+                  "route": null,
+                  "anchor": [
+                    640,
+                    322.00000000000006
+                  ],
+                  "rect": [
+                    700,
+                    278,
+                    220,
+                    88
+                  ]
+                }
+              },
+              "qa": "UNVERIFIED"
+            }
+          },
+          {
+            "index": 14,
+            "label": "Pompa HT mengalirkan air tawar ke jaket silinder.",
+            "probe": {
+              "snapshot": {
+                "mode": "",
+                "selected": null,
+                "isolated": null,
+                "spread": 0,
+                "overviewSpread": 1,
+                "xray": 80,
+                "flow": true,
+                "loaded": true,
+                "operation": {
+                  "phase": "running",
+                  "paused": true,
+                  "turningGear": false,
+                  "elapsed": 0,
+                  "crank": 0,
+                  "rpm": 750,
+                  "displayRpm": 12,
+                  "engagement": 0,
+                  "starter": false
+                },
+                "revision": "R02 kandidat",
+                "components": 914,
+                "moving": 299
+              },
+              "assembly": null,
+              "assemblyParts": [],
+              "renderer": "WebGL",
+              "presentation": {
+                "active": true,
+                "look": "tempa-engine-room",
+                "floorVisible": true,
+                "realShadows": false,
+                "shadowMap": 2048,
+                "physicalLights": true,
+                "exposure": 0.9,
+                "ambient": {
+                  "sky": "#e5eceb",
+                  "ground": "#a5aaa8",
+                  "intensity": 0.5
+                },
+                "floor": {
+                  "color": "#454c4e",
+                  "metalness": 0.25,
+                  "roughness": 0.8,
+                  "normalScale": 0.18,
+                  "envMapIntensity": 0.4
+                },
+                "scope": "MAN presentation only; geometry unchanged"
+              },
+              "material": {
+                "meshes": 914,
+                "materials": 914,
+                "auxVertices": 413513,
+                "auxBytes": 1654052,
+                "unmapped": 0,
+                "nodeMapped": 60,
+                "bakedAO": false,
+                "contactAO": false,
+                "geometryPositionIndexNormalChanged": false
+              },
+              "camera": {
+                "position": [
+                  2.084221170125108,
+                  2.465473009289835,
+                  -0.25775332748889895
+                ],
+                "target": [
+                  -2.2199995517730713,
+                  1.0197094678878784,
+                  -0.25775332748889923
+                ],
+                "fov": 8,
+                "aspect": 1.9875776397515528,
+                "stage": [
+                  1280,
+                  644
+                ]
+              },
+              "tour": {
+                "index": 14,
+                "playing": false,
+                "quality": "candidate-clear",
+                "selected": {
+                  "az": 129.03551289874687,
+                  "el": 0,
+                  "zoom": 1,
+                  "fov": 8,
+                  "score": 1628.522900169976,
+                  "validatedDirection": false,
+                  "localInspection": false
+                },
+                "evalDurationMs": 68.40000000223517,
+                "label": {
+                  "target": "INT-HT-IMPELLER",
+                  "route": null,
+                  "anchor": [
+                    640.0000000000013,
+                    287.61757319809743
+                  ],
+                  "rect": [
+                    530,
+                    159,
+                    220,
+                    69
+                  ]
+                }
+              },
+              "qa": "UNVERIFIED"
+            }
+          },
+          {
+            "index": 15,
+            "label": "Air tawar LT menyerap panas udara di charge air cooler.",
+            "probe": {
+              "snapshot": {
+                "mode": "",
+                "selected": null,
+                "isolated": null,
+                "spread": 0,
+                "overviewSpread": 1,
+                "xray": 85,
+                "flow": true,
+                "loaded": true,
+                "operation": {
+                  "phase": "running",
+                  "paused": true,
+                  "turningGear": false,
+                  "elapsed": 0,
+                  "crank": 0,
+                  "rpm": 750,
+                  "displayRpm": 12,
+                  "engagement": 0,
+                  "starter": false
+                },
+                "revision": "R02 kandidat",
+                "components": 914,
+                "moving": 299
+              },
+              "assembly": null,
+              "assemblyParts": [],
+              "renderer": "WebGL",
+              "presentation": {
+                "active": true,
+                "look": "tempa-engine-room",
+                "floorVisible": true,
+                "realShadows": false,
+                "shadowMap": 2048,
+                "physicalLights": true,
+                "exposure": 0.9,
+                "ambient": {
+                  "sky": "#e5eceb",
+                  "ground": "#a5aaa8",
+                  "intensity": 0.5
+                },
+                "floor": {
+                  "color": "#454c4e",
+                  "metalness": 0.25,
+                  "roughness": 0.8,
+                  "normalScale": 0.18,
+                  "envMapIntensity": 0.4
+                },
+                "scope": "MAN presentation only; geometry unchanged"
+              },
+              "material": {
+                "meshes": 914,
+                "materials": 914,
+                "auxVertices": 413513,
+                "auxBytes": 1654052,
+                "unmapped": 0,
+                "nodeMapped": 60,
+                "bakedAO": false,
+                "contactAO": false,
+                "geometryPositionIndexNormalChanged": false
+              },
+              "camera": {
+                "position": [
+                  -1.303632164251272,
+                  2.1833961994110407,
+                  -1.7528536229231568
+                ],
+                "target": [
+                  -2.659999966621399,
+                  1.4600000381469727,
+                  -0.07999999999999999
+                ],
+                "fov": 36,
+                "aspect": 1.9875776397515528,
+                "stage": [
+                  1280,
+                  644
+                ]
+              },
+              "tour": {
+                "index": 15,
+                "playing": false,
+                "quality": "candidate-clear",
+                "selected": {
+                  "az": 180,
+                  "el": 0,
+                  "zoom": 1,
+                  "fov": 36,
+                  "score": 1652.6333143037398,
+                  "validatedDirection": false,
+                  "localInspection": false
+                },
+                "evalDurationMs": 93.70000000298023,
+                "label": {
+                  "target": "INT-CAC-TUBE-01",
+                  "route": "LT-TUBE-01",
+                  "anchor": [
+                    776.958063319662,
+                    397.9962561879785
+                  ],
+                  "rect": [
+                    837,
+                    354,
+                    220,
+                    88
+                  ]
+                }
+              },
+              "qa": "UNVERIFIED"
+            }
+          }
+        ],
+        "scope": "All 16 steps entered; visual review and full autoplay remain separate"
+      }
+    },
+    {
+      "run": "man-current-desktop",
+      "id": "runtime-errors",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "errors": []
+      }
+    },
+    {
+      "run": "man-current-portrait",
+      "id": "native-load",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "probe": {
+          "snapshot": {
+            "mode": "",
+            "selected": null,
+            "isolated": null,
+            "spread": 0,
+            "overviewSpread": 0.5,
+            "xray": false,
+            "flow": true,
+            "loaded": true,
+            "operation": {
+              "phase": "stopped",
+              "paused": false,
+              "turningGear": false,
+              "elapsed": 0,
+              "crank": 0,
+              "rpm": 0,
+              "displayRpm": 12,
+              "engagement": 0,
+              "starter": false
+            },
+            "revision": "R02 kandidat",
+            "components": 914,
+            "moving": 299
+          },
+          "assembly": null,
+          "assemblyParts": [],
+          "renderer": "WebGL",
+          "presentation": {
+            "active": true,
+            "look": "tempa-engine-room",
+            "floorVisible": true,
+            "realShadows": true,
+            "shadowMap": 1024,
+            "physicalLights": true,
+            "exposure": 0.9,
+            "ambient": {
+              "sky": "#e5eceb",
+              "ground": "#a5aaa8",
+              "intensity": 0.5
+            },
+            "floor": {
+              "color": "#454c4e",
+              "metalness": 0.25,
+              "roughness": 0.8,
+              "normalScale": 0.18,
+              "envMapIntensity": 0.4
+            },
+            "scope": "MAN presentation only; geometry unchanged"
+          },
+          "material": {
+            "meshes": 914,
+            "materials": 914,
+            "auxVertices": 413513,
+            "auxBytes": 1654052,
+            "unmapped": 0,
+            "nodeMapped": 60,
+            "bakedAO": false,
+            "contactAO": false,
+            "geometryPositionIndexNormalChanged": false
+          },
+          "camera": {
+            "position": [
+              -8.36672078101426,
+              4.980749398196323,
+              3.092527322381246
+            ],
+            "target": [
+              -0.009499946234275969,
+              1.22000002254533,
+              0.16750003020825222
+            ],
+            "fov": 36,
+            "aspect": 0.7184801381692574,
+            "stage": [
+              390,
+              543
+            ]
+          },
+          "tour": null,
+          "qa": "UNVERIFIED"
+        },
+        "viewport": [
+          390,
+          844
+        ]
+      }
+    },
+    {
+      "run": "man-current-portrait",
+      "id": "start-pause-resume-stop",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "a": {
+          "snapshot": {
+            "mode": "",
+            "selected": null,
+            "isolated": null,
+            "spread": 0,
+            "overviewSpread": 0.5,
+            "xray": false,
+            "flow": true,
+            "loaded": true,
+            "operation": {
+              "phase": "running",
+              "paused": true,
+              "turningGear": false,
+              "elapsed": 4.716700000000004,
+              "crank": 434.7143999999999,
+              "rpm": 750,
+              "displayRpm": 12,
+              "engagement": 0,
+              "starter": false
+            },
+            "revision": "R02 kandidat",
+            "components": 914,
+            "moving": 299
+          },
+          "assembly": null,
+          "assemblyParts": [],
+          "renderer": "WebGL",
+          "presentation": {
+            "active": true,
+            "look": "tempa-engine-room",
+            "floorVisible": true,
+            "realShadows": true,
+            "shadowMap": 1024,
+            "physicalLights": true,
+            "exposure": 0.9,
+            "ambient": {
+              "sky": "#e5eceb",
+              "ground": "#a5aaa8",
+              "intensity": 0.5
+            },
+            "floor": {
+              "color": "#454c4e",
+              "metalness": 0.25,
+              "roughness": 0.8,
+              "normalScale": 0.18,
+              "envMapIntensity": 0.4
+            },
+            "scope": "MAN presentation only; geometry unchanged"
+          },
+          "material": {
+            "meshes": 914,
+            "materials": 914,
+            "auxVertices": 413513,
+            "auxBytes": 1654052,
+            "unmapped": 0,
+            "nodeMapped": 60,
+            "bakedAO": false,
+            "contactAO": false,
+            "geometryPositionIndexNormalChanged": false
+          },
+          "camera": {
+            "position": [
+              -8.36672078101426,
+              4.980749398196323,
+              3.092527322381246
+            ],
+            "target": [
+              -0.009499946234275969,
+              1.22000002254533,
+              0.16750003020825222
+            ],
+            "fov": 36,
+            "aspect": 0.7184801381692574,
+            "stage": [
+              390,
+              543
+            ]
+          },
+          "tour": null,
+          "qa": "UNVERIFIED"
+        },
+        "b": {
+          "snapshot": {
+            "mode": "",
+            "selected": null,
+            "isolated": null,
+            "spread": 0,
+            "overviewSpread": 0.5,
+            "xray": false,
+            "flow": true,
+            "loaded": true,
+            "operation": {
+              "phase": "running",
+              "paused": true,
+              "turningGear": false,
+              "elapsed": 4.716700000000004,
+              "crank": 434.7143999999999,
+              "rpm": 750,
+              "displayRpm": 12,
+              "engagement": 0,
+              "starter": false
+            },
+            "revision": "R02 kandidat",
+            "components": 914,
+            "moving": 299
+          },
+          "assembly": null,
+          "assemblyParts": [],
+          "renderer": "WebGL",
+          "presentation": {
+            "active": true,
+            "look": "tempa-engine-room",
+            "floorVisible": true,
+            "realShadows": true,
+            "shadowMap": 1024,
+            "physicalLights": true,
+            "exposure": 0.9,
+            "ambient": {
+              "sky": "#e5eceb",
+              "ground": "#a5aaa8",
+              "intensity": 0.5
+            },
+            "floor": {
+              "color": "#454c4e",
+              "metalness": 0.25,
+              "roughness": 0.8,
+              "normalScale": 0.18,
+              "envMapIntensity": 0.4
+            },
+            "scope": "MAN presentation only; geometry unchanged"
+          },
+          "material": {
+            "meshes": 914,
+            "materials": 914,
+            "auxVertices": 413513,
+            "auxBytes": 1654052,
+            "unmapped": 0,
+            "nodeMapped": 60,
+            "bakedAO": false,
+            "contactAO": false,
+            "geometryPositionIndexNormalChanged": false
+          },
+          "camera": {
+            "position": [
+              -8.36672078101426,
+              4.980749398196323,
+              3.092527322381246
+            ],
+            "target": [
+              -0.009499946234275969,
+              1.22000002254533,
+              0.16750003020825222
+            ],
+            "fov": 36,
+            "aspect": 0.7184801381692574,
+            "stage": [
+              390,
+              543
+            ]
+          },
+          "tour": null,
+          "qa": "UNVERIFIED"
+        },
+        "c": {
+          "snapshot": {
+            "mode": "",
+            "selected": null,
+            "isolated": null,
+            "spread": 0,
+            "overviewSpread": 0.5,
+            "xray": false,
+            "flow": true,
+            "loaded": true,
+            "operation": {
+              "phase": "running",
+              "paused": false,
+              "turningGear": false,
+              "elapsed": 4.829900000000745,
+              "crank": 442.8648000000531,
+              "rpm": 750,
+              "displayRpm": 12,
+              "engagement": 0,
+              "starter": false
+            },
+            "revision": "R02 kandidat",
+            "components": 914,
+            "moving": 299
+          },
+          "assembly": null,
+          "assemblyParts": [],
+          "renderer": "WebGL",
+          "presentation": {
+            "active": true,
+            "look": "tempa-engine-room",
+            "floorVisible": true,
+            "realShadows": true,
+            "shadowMap": 1024,
+            "physicalLights": true,
+            "exposure": 0.9,
+            "ambient": {
+              "sky": "#e5eceb",
+              "ground": "#a5aaa8",
+              "intensity": 0.5
+            },
+            "floor": {
+              "color": "#454c4e",
+              "metalness": 0.25,
+              "roughness": 0.8,
+              "normalScale": 0.18,
+              "envMapIntensity": 0.4
+            },
+            "scope": "MAN presentation only; geometry unchanged"
+          },
+          "material": {
+            "meshes": 914,
+            "materials": 914,
+            "auxVertices": 413513,
+            "auxBytes": 1654052,
+            "unmapped": 0,
+            "nodeMapped": 60,
+            "bakedAO": false,
+            "contactAO": false,
+            "geometryPositionIndexNormalChanged": false
+          },
+          "camera": {
+            "position": [
+              -8.36672078101426,
+              4.980749398196323,
+              3.092527322381246
+            ],
+            "target": [
+              -0.009499946234275969,
+              1.22000002254533,
+              0.16750003020825222
+            ],
+            "fov": 36,
+            "aspect": 0.7184801381692574,
+            "stage": [
+              390,
+              543
+            ]
+          },
+          "tour": null,
+          "qa": "UNVERIFIED"
+        },
+        "d": {
+          "snapshot": {
+            "mode": "",
+            "selected": null,
+            "isolated": null,
+            "spread": 0,
+            "overviewSpread": 0.5,
+            "xray": false,
+            "flow": true,
+            "loaded": true,
+            "operation": {
+              "phase": "stopped",
+              "paused": false,
+              "turningGear": false,
+              "elapsed": 0,
+              "crank": 712.8576000000547,
+              "rpm": 0,
+              "displayRpm": 12,
+              "engagement": 0,
+              "starter": false
+            },
+            "revision": "R02 kandidat",
+            "components": 914,
+            "moving": 299
+          },
+          "assembly": null,
+          "assemblyParts": [],
+          "renderer": "WebGL",
+          "presentation": {
+            "active": true,
+            "look": "tempa-engine-room",
+            "floorVisible": true,
+            "realShadows": true,
+            "shadowMap": 1024,
+            "physicalLights": true,
+            "exposure": 0.9,
+            "ambient": {
+              "sky": "#e5eceb",
+              "ground": "#a5aaa8",
+              "intensity": 0.5
+            },
+            "floor": {
+              "color": "#454c4e",
+              "metalness": 0.25,
+              "roughness": 0.8,
+              "normalScale": 0.18,
+              "envMapIntensity": 0.4
+            },
+            "scope": "MAN presentation only; geometry unchanged"
+          },
+          "material": {
+            "meshes": 914,
+            "materials": 914,
+            "auxVertices": 413513,
+            "auxBytes": 1654052,
+            "unmapped": 0,
+            "nodeMapped": 60,
+            "bakedAO": false,
+            "contactAO": false,
+            "geometryPositionIndexNormalChanged": false
+          },
+          "camera": {
+            "position": [
+              -8.36672078101426,
+              4.980749398196323,
+              3.092527322381246
+            ],
+            "target": [
+              -0.009499946234275969,
+              1.22000002254533,
+              0.16750003020825222
+            ],
+            "fov": 36,
+            "aspect": 0.7184801381692574,
+            "stage": [
+              390,
+              543
+            ]
+          },
+          "tour": null,
+          "qa": "UNVERIFIED"
+        }
+      }
+    },
+    {
+      "run": "man-current-portrait",
+      "id": "xray-and-explode",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "a": {
+          "snapshot": {
+            "mode": "",
+            "selected": null,
+            "isolated": null,
+            "spread": 0,
+            "overviewSpread": 0.5,
+            "xray": 70,
+            "flow": true,
+            "loaded": true,
+            "operation": {
+              "phase": "stopped",
+              "paused": false,
+              "turningGear": false,
+              "elapsed": 0,
+              "crank": 712.8576000000547,
+              "rpm": 0,
+              "displayRpm": 12,
+              "engagement": 0,
+              "starter": false
+            },
+            "revision": "R02 kandidat",
+            "components": 914,
+            "moving": 299
+          },
+          "assembly": null,
+          "assemblyParts": [],
+          "renderer": "WebGL",
+          "presentation": {
+            "active": true,
+            "look": "tempa-engine-room",
+            "floorVisible": true,
+            "realShadows": true,
+            "shadowMap": 1024,
+            "physicalLights": true,
+            "exposure": 0.9,
+            "ambient": {
+              "sky": "#e5eceb",
+              "ground": "#a5aaa8",
+              "intensity": 0.5
+            },
+            "floor": {
+              "color": "#454c4e",
+              "metalness": 0.25,
+              "roughness": 0.8,
+              "normalScale": 0.18,
+              "envMapIntensity": 0.4
+            },
+            "scope": "MAN presentation only; geometry unchanged"
+          },
+          "material": {
+            "meshes": 914,
+            "materials": 914,
+            "auxVertices": 413513,
+            "auxBytes": 1654052,
+            "unmapped": 0,
+            "nodeMapped": 60,
+            "bakedAO": false,
+            "contactAO": false,
+            "geometryPositionIndexNormalChanged": false
+          },
+          "camera": {
+            "position": [
+              -8.36672078101426,
+              4.980749398196323,
+              3.092527322381246
+            ],
+            "target": [
+              -0.009499946234275969,
+              1.22000002254533,
+              0.16750003020825222
+            ],
+            "fov": 36,
+            "aspect": 0.7184801381692574,
+            "stage": [
+              390,
+              543
+            ]
+          },
+          "tour": null,
+          "qa": "UNVERIFIED"
+        },
+        "b": {
+          "snapshot": {
+            "mode": "explore",
+            "selected": null,
+            "isolated": null,
+            "spread": 1,
+            "overviewSpread": 1,
+            "xray": 70,
+            "flow": true,
+            "loaded": true,
+            "operation": {
+              "phase": "stopped",
+              "paused": false,
+              "turningGear": false,
+              "elapsed": 0,
+              "crank": 712.8576000000547,
+              "rpm": 0,
+              "displayRpm": 12,
+              "engagement": 0,
+              "starter": false
+            },
+            "revision": "R02 kandidat",
+            "components": 914,
+            "moving": 299
+          },
+          "assembly": null,
+          "assemblyParts": [],
+          "renderer": "WebGL",
+          "presentation": {
+            "active": true,
+            "look": "tempa-engine-room",
+            "floorVisible": true,
+            "realShadows": false,
+            "shadowMap": 1024,
+            "physicalLights": true,
+            "exposure": 0.9,
+            "ambient": {
+              "sky": "#e5eceb",
+              "ground": "#a5aaa8",
+              "intensity": 0.5
+            },
+            "floor": {
+              "color": "#454c4e",
+              "metalness": 0.25,
+              "roughness": 0.8,
+              "normalScale": 0.18,
+              "envMapIntensity": 0.4
+            },
+            "scope": "MAN presentation only; geometry unchanged"
+          },
+          "material": {
+            "meshes": 914,
+            "materials": 914,
+            "auxVertices": 413513,
+            "auxBytes": 1654052,
+            "unmapped": 0,
+            "nodeMapped": 60,
+            "bakedAO": false,
+            "contactAO": false,
+            "geometryPositionIndexNormalChanged": false
+          },
+          "camera": {
+            "position": [
+              -9.741158020582477,
+              6.078058637435389,
+              3.340655306928681
+            ],
+            "target": [
+              0.3450000950694083,
+              1.5392874853920404,
+              -0.18950003354947798
+            ],
+            "fov": 36,
+            "aspect": 0.9057589723119353,
+            "stage": [
+              390,
+              431
+            ]
+          },
+          "tour": null,
+          "qa": "UNVERIFIED"
+        },
+        "scope": "Cut control intentionally unavailable in this preserved candidate"
+      }
+    },
+    {
+      "run": "man-current-portrait",
+      "id": "tour-steps",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "rows": [
+          {
+            "index": 0,
+            "label": "Pinion starter masuk ke ring gear sebelum mesin diputar.",
+            "probe": {
+              "snapshot": {
+                "mode": "",
+                "selected": null,
+                "isolated": null,
+                "spread": 0,
+                "overviewSpread": 1,
+                "xray": 70,
+                "flow": true,
+                "loaded": true,
+                "operation": {
+                  "phase": "engaging",
+                  "paused": true,
+                  "turningGear": false,
+                  "elapsed": 0,
+                  "crank": 0,
+                  "rpm": 0,
+                  "displayRpm": 12,
+                  "engagement": 0,
+                  "starter": false
+                },
+                "revision": "R02 kandidat",
+                "components": 914,
+                "moving": 299
+              },
+              "assembly": null,
+              "assemblyParts": [],
+              "renderer": "WebGL",
+              "presentation": {
+                "active": true,
+                "look": "tempa-engine-room",
+                "floorVisible": true,
+                "realShadows": false,
+                "shadowMap": 1024,
+                "physicalLights": true,
+                "exposure": 0.9,
+                "ambient": {
+                  "sky": "#e5eceb",
+                  "ground": "#a5aaa8",
+                  "intensity": 0.5
+                },
+                "floor": {
+                  "color": "#454c4e",
+                  "metalness": 0.25,
+                  "roughness": 0.8,
+                  "normalScale": 0.18,
+                  "envMapIntensity": 0.4
+                },
+                "scope": "MAN presentation only; geometry unchanged"
+              },
+              "material": {
+                "meshes": 914,
+                "materials": 914,
+                "auxVertices": 413513,
+                "auxBytes": 1654052,
+                "unmapped": 0,
+                "nodeMapped": 60,
+                "bakedAO": false,
+                "contactAO": false,
+                "geometryPositionIndexNormalChanged": false
+              },
+              "camera": {
+                "position": [
+                  0.015996538327696985,
+                  0.388192172934558,
+                  1.0951042641903683
+                ],
+                "target": [
+                  0.5649999976158142,
+                  0.4099999964237213,
+                  0.4179999977350235
+                ],
+                "fov": 36,
+                "aspect": 0.6707693961463008,
+                "stage": [
+                  390,
+                  581
+                ]
+              },
+              "tour": {
+                "index": 0,
+                "playing": false,
+                "quality": "candidate-clear",
+                "selected": {
+                  "az": 0,
+                  "el": -20,
+                  "zoom": 1.32,
+                  "fov": 36,
+                  "score": 1628.8047271630196,
+                  "validatedDirection": false,
+                  "localInspection": false
+                },
+                "evalDurationMs": 120.09999999776483,
+                "label": {
+                  "target": "INT-STARTER-PINION",
+                  "route": null,
+                  "anchor": [
+                    195.00000000000014,
+                    318.5702250843722
+                  ],
+                  "rect": [
+                    107,
+                    379,
+                    176,
+                    59
+                  ]
+                }
+              },
+              "qa": "UNVERIFIED"
+            }
+          },
+          {
+            "index": 6,
+            "label": "Rack mengatur jumlah bahan bakar melalui putaran plunger.",
+            "probe": {
+              "snapshot": {
+                "mode": "",
+                "selected": null,
+                "isolated": null,
+                "spread": 0,
+                "overviewSpread": 1,
+                "xray": 80,
+                "flow": true,
+                "loaded": true,
+                "operation": {
+                  "phase": "running",
+                  "paused": true,
+                  "turningGear": false,
+                  "elapsed": 0,
+                  "crank": 0,
+                  "rpm": 750,
+                  "displayRpm": 12,
+                  "engagement": 0,
+                  "starter": false
+                },
+                "revision": "R02 kandidat",
+                "components": 914,
+                "moving": 299
+              },
+              "assembly": null,
+              "assemblyParts": [],
+              "renderer": "WebGL",
+              "presentation": {
+                "active": true,
+                "look": "tempa-engine-room",
+                "floorVisible": true,
+                "realShadows": false,
+                "shadowMap": 1024,
+                "physicalLights": true,
+                "exposure": 0.9,
+                "ambient": {
+                  "sky": "#e5eceb",
+                  "ground": "#a5aaa8",
+                  "intensity": 0.5
+                },
+                "floor": {
+                  "color": "#454c4e",
+                  "metalness": 0.25,
+                  "roughness": 0.8,
+                  "normalScale": 0.18,
+                  "envMapIntensity": 0.4
+                },
+                "scope": "MAN presentation only; geometry unchanged"
+              },
+              "material": {
+                "meshes": 914,
+                "materials": 914,
+                "auxVertices": 413513,
+                "auxBytes": 1654052,
+                "unmapped": 0,
+                "nodeMapped": 60,
+                "bakedAO": false,
+                "contactAO": false,
+                "geometryPositionIndexNormalChanged": false
+              },
+              "camera": {
+                "position": [
+                  -1.6150000095367432,
+                  1.6960758644285567,
+                  1.1008362919550194
+                ],
+                "target": [
+                  -1.6150000095367432,
+                  1.4520000219345093,
+                  0.3741916720755398
+                ],
+                "fov": 30.923120370710976,
+                "aspect": 0.6707693961463008,
+                "stage": [
+                  390,
+                  581
+                ]
+              },
+              "tour": {
+                "index": 6,
+                "playing": false,
+                "quality": "candidate-clear",
+                "selected": {
+                  "az": 39.03551289874688,
+                  "el": 0,
+                  "zoom": 1,
+                  "fov": 30.923120370710976,
+                  "score": 1638.6086153284673,
+                  "validatedDirection": false,
+                  "localInspection": false
+                },
+                "evalDurationMs": 51.399999998509884,
+                "label": {
+                  "target": "INT-FUEL-RACK-01",
+                  "route": null,
+                  "anchor": [
+                    157.1575416382648,
+                    290.50000000000034
+                  ],
+                  "rect": [
+                    69,
+                    157,
+                    176,
+                    74
+                  ]
+                }
+              },
+              "qa": "UNVERIFIED"
+            }
+          },
+          {
+            "index": 10,
+            "label": "Gas buang memutar turbin yang menggerakkan kompresor turbo.",
+            "probe": {
+              "snapshot": {
+                "mode": "",
+                "selected": null,
+                "isolated": null,
+                "spread": 0,
+                "overviewSpread": 1,
+                "xray": 80,
+                "flow": true,
+                "loaded": true,
+                "operation": {
+                  "phase": "running",
+                  "paused": true,
+                  "turningGear": false,
+                  "elapsed": 0,
+                  "crank": 0,
+                  "rpm": 750,
+                  "displayRpm": 12,
+                  "engagement": 0,
+                  "starter": false
+                },
+                "revision": "R02 kandidat",
+                "components": 914,
+                "moving": 299
+              },
+              "assembly": null,
+              "assemblyParts": [],
+              "renderer": "WebGL",
+              "presentation": {
+                "active": true,
+                "look": "tempa-engine-room",
+                "floorVisible": true,
+                "realShadows": false,
+                "shadowMap": 1024,
+                "physicalLights": true,
+                "exposure": 0.9,
+                "ambient": {
+                  "sky": "#e5eceb",
+                  "ground": "#a5aaa8",
+                  "intensity": 0.5
+                },
+                "floor": {
+                  "color": "#454c4e",
+                  "metalness": 0.25,
+                  "roughness": 0.8,
+                  "normalScale": 0.18,
+                  "envMapIntensity": 0.4
+                },
+                "scope": "MAN presentation only; geometry unchanged"
+              },
+              "material": {
+                "meshes": 914,
+                "materials": 914,
+                "auxVertices": 413513,
+                "auxBytes": 1654052,
+                "unmapped": 0,
+                "nodeMapped": 60,
+                "bakedAO": false,
+                "contactAO": false,
+                "geometryPositionIndexNormalChanged": false
+              },
+              "camera": {
+                "position": [
+                  -2.4611441282191713,
+                  2.6033230530293796,
+                  0.757487599981751
+                ],
+                "target": [
+                  -2.4611441282191713,
+                  2.2397215531295673,
+                  -0.32500000298023224
+                ],
+                "fov": 36,
+                "aspect": 0.6707693961463008,
+                "stage": [
+                  390,
+                  581
+                ]
+              },
+              "tour": {
+                "index": 10,
+                "playing": false,
+                "quality": "candidate-clear",
+                "selected": {
+                  "az": 39.03551289874688,
+                  "el": 0,
+                  "zoom": 1,
+                  "fov": 36,
+                  "score": 1641.7711778968737,
+                  "validatedDirection": false,
+                  "localInspection": false
+                },
+                "evalDurationMs": 46.600000001490116,
+                "label": {
+                  "target": "INT-TURBO-TURBINE",
+                  "route": null,
+                  "anchor": [
+                    177.24384056846463,
+                    312.4452152240955
+                  ],
+                  "rect": [
+                    89,
+                    391,
+                    176,
+                    74
+                  ]
+                }
+              },
+              "qa": "UNVERIFIED"
+            }
+          },
+          {
+            "index": 15,
+            "label": "Air tawar LT menyerap panas udara di charge air cooler.",
+            "probe": {
+              "snapshot": {
+                "mode": "",
+                "selected": null,
+                "isolated": null,
+                "spread": 0,
+                "overviewSpread": 1,
+                "xray": 85,
+                "flow": true,
+                "loaded": true,
+                "operation": {
+                  "phase": "running",
+                  "paused": true,
+                  "turningGear": false,
+                  "elapsed": 0,
+                  "crank": 0,
+                  "rpm": 750,
+                  "displayRpm": 12,
+                  "engagement": 0,
+                  "starter": false
+                },
+                "revision": "R02 kandidat",
+                "components": 914,
+                "moving": 299
+              },
+              "assembly": null,
+              "assemblyParts": [],
+              "renderer": "WebGL",
+              "presentation": {
+                "active": true,
+                "look": "tempa-engine-room",
+                "floorVisible": true,
+                "realShadows": false,
+                "shadowMap": 1024,
+                "physicalLights": true,
+                "exposure": 0.9,
+                "ambient": {
+                  "sky": "#e5eceb",
+                  "ground": "#a5aaa8",
+                  "intensity": 0.5
+                },
+                "floor": {
+                  "color": "#454c4e",
+                  "metalness": 0.25,
+                  "roughness": 0.8,
+                  "normalScale": 0.18,
+                  "envMapIntensity": 0.4
+                },
+                "scope": "MAN presentation only; geometry unchanged"
+              },
+              "material": {
+                "meshes": 914,
+                "materials": 914,
+                "auxVertices": 413513,
+                "auxBytes": 1654052,
+                "unmapped": 0,
+                "nodeMapped": 60,
+                "bakedAO": false,
+                "contactAO": false,
+                "geometryPositionIndexNormalChanged": false
+              },
+              "camera": {
+                "position": [
+                  -5.231233179337686,
+                  2.3236628183743866,
+                  -0.07999999999999811
+                ],
+                "target": [
+                  -2.659999966621399,
+                  1.4600000381469727,
+                  -0.07999999999999999
+                ],
+                "fov": 36,
+                "aspect": 0.6707693961463008,
+                "stage": [
+                  390,
+                  581
+                ]
+              },
+              "tour": {
+                "index": 15,
+                "playing": false,
+                "quality": "candidate-clear",
+                "selected": {
+                  "az": 309.0355128987469,
+                  "el": 0,
+                  "zoom": 1,
+                  "fov": 36,
+                  "score": 1671.2239447626885,
+                  "validatedDirection": false,
+                  "localInspection": false
+                },
+                "evalDurationMs": 60.400000002235174,
+                "label": {
+                  "target": "INT-CAC-TUBE-01",
+                  "route": "LT-TUBE-01",
+                  "anchor": [
+                    98.63749634591689,
+                    354.60891705248144
+                  ],
+                  "rect": [
+                    11,
+                    415,
+                    176,
+                    74
+                  ]
+                }
+              },
+              "qa": "UNVERIFIED"
+            }
+          }
+        ],
+        "scope": "Four representative steps 0,6,10,15; not every mobile step"
+      }
+    },
+    {
+      "run": "man-current-portrait",
+      "id": "runtime-errors",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "errors": []
+      }
+    },
+    {
+      "run": "man-current-landscape",
+      "id": "native-load",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "probe": {
+          "snapshot": {
+            "mode": "",
+            "selected": null,
+            "isolated": null,
+            "spread": 0,
+            "overviewSpread": 0.5,
+            "xray": false,
+            "flow": true,
+            "loaded": true,
+            "operation": {
+              "phase": "stopped",
+              "paused": false,
+              "turningGear": false,
+              "elapsed": 0,
+              "crank": 0,
+              "rpm": 0,
+              "displayRpm": 12,
+              "engagement": 0,
+              "starter": false
+            },
+            "revision": "R02 kandidat",
+            "components": 914,
+            "moving": 299
+          },
+          "assembly": null,
+          "assemblyParts": [],
+          "renderer": "WebGL",
+          "presentation": {
+            "active": true,
+            "look": "tempa-engine-room",
+            "floorVisible": true,
+            "realShadows": true,
+            "shadowMap": 1024,
+            "physicalLights": true,
+            "exposure": 0.9,
+            "ambient": {
+              "sky": "#e5eceb",
+              "ground": "#a5aaa8",
+              "intensity": 0.5
+            },
+            "floor": {
+              "color": "#454c4e",
+              "metalness": 0.25,
+              "roughness": 0.8,
+              "normalScale": 0.18,
+              "envMapIntensity": 0.4
+            },
+            "scope": "MAN presentation only; geometry unchanged"
+          },
+          "material": {
+            "meshes": 914,
+            "materials": 914,
+            "auxVertices": 413513,
+            "auxBytes": 1654052,
+            "unmapped": 0,
+            "nodeMapped": 60,
+            "bakedAO": false,
+            "contactAO": false,
+            "geometryPositionIndexNormalChanged": false
+          },
+          "camera": {
+            "position": [
+              -4.248403136841031,
+              3.480748390868934,
+              5.395480631956585
+            ],
+            "target": [
+              -0.009499946234275969,
+              1.22000002254533,
+              0.16750003020825222
+            ],
+            "fov": 36,
+            "aspect": 3.6379310344827585,
+            "stage": [
+              844,
+              232
+            ]
+          },
+          "tour": null,
+          "qa": "UNVERIFIED"
+        },
+        "viewport": [
+          844,
+          390
+        ]
+      }
+    },
+    {
+      "run": "man-current-landscape",
+      "id": "start-pause-resume-stop",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "a": {
+          "snapshot": {
+            "mode": "",
+            "selected": null,
+            "isolated": null,
+            "spread": 0,
+            "overviewSpread": 0.5,
+            "xray": false,
+            "flow": true,
+            "loaded": true,
+            "operation": {
+              "phase": "running",
+              "paused": true,
+              "turningGear": false,
+              "elapsed": 3.3000000000000016,
+              "crank": 332.71199999999976,
+              "rpm": 750,
+              "displayRpm": 12,
+              "engagement": 0,
+              "starter": false
+            },
+            "revision": "R02 kandidat",
+            "components": 914,
+            "moving": 299
+          },
+          "assembly": null,
+          "assemblyParts": [],
+          "renderer": "WebGL",
+          "presentation": {
+            "active": true,
+            "look": "tempa-engine-room",
+            "floorVisible": true,
+            "realShadows": true,
+            "shadowMap": 1024,
+            "physicalLights": true,
+            "exposure": 0.9,
+            "ambient": {
+              "sky": "#e5eceb",
+              "ground": "#a5aaa8",
+              "intensity": 0.5
+            },
+            "floor": {
+              "color": "#454c4e",
+              "metalness": 0.25,
+              "roughness": 0.8,
+              "normalScale": 0.18,
+              "envMapIntensity": 0.4
+            },
+            "scope": "MAN presentation only; geometry unchanged"
+          },
+          "material": {
+            "meshes": 914,
+            "materials": 914,
+            "auxVertices": 413513,
+            "auxBytes": 1654052,
+            "unmapped": 0,
+            "nodeMapped": 60,
+            "bakedAO": false,
+            "contactAO": false,
+            "geometryPositionIndexNormalChanged": false
+          },
+          "camera": {
+            "position": [
+              -4.248403136841031,
+              3.480748390868934,
+              5.395480631956585
+            ],
+            "target": [
+              -0.009499946234275969,
+              1.22000002254533,
+              0.16750003020825222
+            ],
+            "fov": 36,
+            "aspect": 3.6379310344827585,
+            "stage": [
+              844,
+              232
+            ]
+          },
+          "tour": null,
+          "qa": "UNVERIFIED"
+        },
+        "b": {
+          "snapshot": {
+            "mode": "",
+            "selected": null,
+            "isolated": null,
+            "spread": 0,
+            "overviewSpread": 0.5,
+            "xray": false,
+            "flow": true,
+            "loaded": true,
+            "operation": {
+              "phase": "running",
+              "paused": true,
+              "turningGear": false,
+              "elapsed": 3.3000000000000016,
+              "crank": 332.71199999999976,
+              "rpm": 750,
+              "displayRpm": 12,
+              "engagement": 0,
+              "starter": false
+            },
+            "revision": "R02 kandidat",
+            "components": 914,
+            "moving": 299
+          },
+          "assembly": null,
+          "assemblyParts": [],
+          "renderer": "WebGL",
+          "presentation": {
+            "active": true,
+            "look": "tempa-engine-room",
+            "floorVisible": true,
+            "realShadows": true,
+            "shadowMap": 1024,
+            "physicalLights": true,
+            "exposure": 0.9,
+            "ambient": {
+              "sky": "#e5eceb",
+              "ground": "#a5aaa8",
+              "intensity": 0.5
+            },
+            "floor": {
+              "color": "#454c4e",
+              "metalness": 0.25,
+              "roughness": 0.8,
+              "normalScale": 0.18,
+              "envMapIntensity": 0.4
+            },
+            "scope": "MAN presentation only; geometry unchanged"
+          },
+          "material": {
+            "meshes": 914,
+            "materials": 914,
+            "auxVertices": 413513,
+            "auxBytes": 1654052,
+            "unmapped": 0,
+            "nodeMapped": 60,
+            "bakedAO": false,
+            "contactAO": false,
+            "geometryPositionIndexNormalChanged": false
+          },
+          "camera": {
+            "position": [
+              -4.248403136841031,
+              3.480748390868934,
+              5.395480631956585
+            ],
+            "target": [
+              -0.009499946234275969,
+              1.22000002254533,
+              0.16750003020825222
+            ],
+            "fov": 36,
+            "aspect": 3.6379310344827585,
+            "stage": [
+              844,
+              232
+            ]
+          },
+          "tour": null,
+          "qa": "UNVERIFIED"
+        },
+        "c": {
+          "snapshot": {
+            "mode": "",
+            "selected": null,
+            "isolated": null,
+            "spread": 0,
+            "overviewSpread": 0.5,
+            "xray": false,
+            "flow": true,
+            "loaded": true,
+            "operation": {
+              "phase": "running",
+              "paused": false,
+              "turningGear": false,
+              "elapsed": 3.3735999999999997,
+              "crank": 338.01119999999963,
+              "rpm": 750,
+              "displayRpm": 12,
+              "engagement": 0,
+              "starter": false
+            },
+            "revision": "R02 kandidat",
+            "components": 914,
+            "moving": 299
+          },
+          "assembly": null,
+          "assemblyParts": [],
+          "renderer": "WebGL",
+          "presentation": {
+            "active": true,
+            "look": "tempa-engine-room",
+            "floorVisible": true,
+            "realShadows": true,
+            "shadowMap": 1024,
+            "physicalLights": true,
+            "exposure": 0.9,
+            "ambient": {
+              "sky": "#e5eceb",
+              "ground": "#a5aaa8",
+              "intensity": 0.5
+            },
+            "floor": {
+              "color": "#454c4e",
+              "metalness": 0.25,
+              "roughness": 0.8,
+              "normalScale": 0.18,
+              "envMapIntensity": 0.4
+            },
+            "scope": "MAN presentation only; geometry unchanged"
+          },
+          "material": {
+            "meshes": 914,
+            "materials": 914,
+            "auxVertices": 413513,
+            "auxBytes": 1654052,
+            "unmapped": 0,
+            "nodeMapped": 60,
+            "bakedAO": false,
+            "contactAO": false,
+            "geometryPositionIndexNormalChanged": false
+          },
+          "camera": {
+            "position": [
+              -4.248403136841031,
+              3.480748390868934,
+              5.395480631956585
+            ],
+            "target": [
+              -0.009499946234275969,
+              1.22000002254533,
+              0.16750003020825222
+            ],
+            "fov": 36,
+            "aspect": 3.6379310344827585,
+            "stage": [
+              844,
+              232
+            ]
+          },
+          "tour": null,
+          "qa": "UNVERIFIED"
+        },
+        "d": {
+          "snapshot": {
+            "mode": "",
+            "selected": null,
+            "isolated": null,
+            "spread": 0,
+            "overviewSpread": 0.5,
+            "xray": false,
+            "flow": true,
+            "loaded": true,
+            "operation": {
+              "phase": "stopped",
+              "paused": false,
+              "turningGear": false,
+              "elapsed": 0,
+              "crank": 671.6088000000005,
+              "rpm": 0,
+              "displayRpm": 12,
+              "engagement": 0,
+              "starter": false
+            },
+            "revision": "R02 kandidat",
+            "components": 914,
+            "moving": 299
+          },
+          "assembly": null,
+          "assemblyParts": [],
+          "renderer": "WebGL",
+          "presentation": {
+            "active": true,
+            "look": "tempa-engine-room",
+            "floorVisible": true,
+            "realShadows": true,
+            "shadowMap": 1024,
+            "physicalLights": true,
+            "exposure": 0.9,
+            "ambient": {
+              "sky": "#e5eceb",
+              "ground": "#a5aaa8",
+              "intensity": 0.5
+            },
+            "floor": {
+              "color": "#454c4e",
+              "metalness": 0.25,
+              "roughness": 0.8,
+              "normalScale": 0.18,
+              "envMapIntensity": 0.4
+            },
+            "scope": "MAN presentation only; geometry unchanged"
+          },
+          "material": {
+            "meshes": 914,
+            "materials": 914,
+            "auxVertices": 413513,
+            "auxBytes": 1654052,
+            "unmapped": 0,
+            "nodeMapped": 60,
+            "bakedAO": false,
+            "contactAO": false,
+            "geometryPositionIndexNormalChanged": false
+          },
+          "camera": {
+            "position": [
+              -4.248403136841031,
+              3.480748390868934,
+              5.395480631956585
+            ],
+            "target": [
+              -0.009499946234275969,
+              1.22000002254533,
+              0.16750003020825222
+            ],
+            "fov": 36,
+            "aspect": 3.6379310344827585,
+            "stage": [
+              844,
+              232
+            ]
+          },
+          "tour": null,
+          "qa": "UNVERIFIED"
+        }
+      }
+    },
+    {
+      "run": "man-current-landscape",
+      "id": "xray-and-explode",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "a": {
+          "snapshot": {
+            "mode": "",
+            "selected": null,
+            "isolated": null,
+            "spread": 0,
+            "overviewSpread": 0.5,
+            "xray": 70,
+            "flow": true,
+            "loaded": true,
+            "operation": {
+              "phase": "stopped",
+              "paused": false,
+              "turningGear": false,
+              "elapsed": 0,
+              "crank": 671.6088000000005,
+              "rpm": 0,
+              "displayRpm": 12,
+              "engagement": 0,
+              "starter": false
+            },
+            "revision": "R02 kandidat",
+            "components": 914,
+            "moving": 299
+          },
+          "assembly": null,
+          "assemblyParts": [],
+          "renderer": "WebGL",
+          "presentation": {
+            "active": true,
+            "look": "tempa-engine-room",
+            "floorVisible": true,
+            "realShadows": true,
+            "shadowMap": 1024,
+            "physicalLights": true,
+            "exposure": 0.9,
+            "ambient": {
+              "sky": "#e5eceb",
+              "ground": "#a5aaa8",
+              "intensity": 0.5
+            },
+            "floor": {
+              "color": "#454c4e",
+              "metalness": 0.25,
+              "roughness": 0.8,
+              "normalScale": 0.18,
+              "envMapIntensity": 0.4
+            },
+            "scope": "MAN presentation only; geometry unchanged"
+          },
+          "material": {
+            "meshes": 914,
+            "materials": 914,
+            "auxVertices": 413513,
+            "auxBytes": 1654052,
+            "unmapped": 0,
+            "nodeMapped": 60,
+            "bakedAO": false,
+            "contactAO": false,
+            "geometryPositionIndexNormalChanged": false
+          },
+          "camera": {
+            "position": [
+              -4.248403136841031,
+              3.480748390868934,
+              5.395480631956585
+            ],
+            "target": [
+              -0.009499946234275969,
+              1.22000002254533,
+              0.16750003020825222
+            ],
+            "fov": 36,
+            "aspect": 3.6379310344827585,
+            "stage": [
+              844,
+              232
+            ]
+          },
+          "tour": null,
+          "qa": "UNVERIFIED"
+        },
+        "b": {
+          "snapshot": {
+            "mode": "explore",
+            "selected": null,
+            "isolated": null,
+            "spread": 1,
+            "overviewSpread": 1,
+            "xray": 70,
+            "flow": true,
+            "loaded": true,
+            "operation": {
+              "phase": "stopped",
+              "paused": false,
+              "turningGear": false,
+              "elapsed": 0,
+              "crank": 671.6088000000005,
+              "rpm": 0,
+              "displayRpm": 12,
+              "engagement": 0,
+              "starter": false
+            },
+            "revision": "R02 kandidat",
+            "components": 914,
+            "moving": 299
+          },
+          "assembly": null,
+          "assemblyParts": [],
+          "renderer": "WebGL",
+          "presentation": {
+            "active": true,
+            "look": "tempa-engine-room",
+            "floorVisible": true,
+            "realShadows": false,
+            "shadowMap": 1024,
+            "physicalLights": true,
+            "exposure": 0.9,
+            "ambient": {
+              "sky": "#e5eceb",
+              "ground": "#a5aaa8",
+              "intensity": 0.5
+            },
+            "floor": {
+              "color": "#454c4e",
+              "metalness": 0.25,
+              "roughness": 0.8,
+              "normalScale": 0.18,
+              "envMapIntensity": 0.4
+            },
+            "scope": "MAN presentation only; geometry unchanged"
+          },
+          "material": {
+            "meshes": 914,
+            "materials": 914,
+            "auxVertices": 413513,
+            "auxBytes": 1654052,
+            "unmapped": 0,
+            "nodeMapped": 60,
+            "bakedAO": false,
+            "contactAO": false,
+            "geometryPositionIndexNormalChanged": false
+          },
+          "camera": {
+            "position": [
+              -5.621701408686186,
+              4.719403558749543,
+              7.169431821082422
+            ],
+            "target": [
+              0.3450000950694083,
+              1.5371627567465587,
+              -0.18950003354947798
+            ],
+            "fov": 36,
+            "aspect": 4.885231075336891,
+            "stage": [
+              844,
+              173
+            ]
+          },
+          "tour": null,
+          "qa": "UNVERIFIED"
+        },
+        "scope": "Cut control intentionally unavailable in this preserved candidate"
+      }
+    },
+    {
+      "run": "man-current-landscape",
+      "id": "tour-steps",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "rows": [
+          {
+            "index": 0,
+            "label": "Pinion starter masuk ke ring gear sebelum mesin diputar.",
+            "probe": {
+              "snapshot": {
+                "mode": "",
+                "selected": null,
+                "isolated": null,
+                "spread": 0,
+                "overviewSpread": 1,
+                "xray": 70,
+                "flow": true,
+                "loaded": true,
+                "operation": {
+                  "phase": "engaging",
+                  "paused": true,
+                  "turningGear": false,
+                  "elapsed": 0,
+                  "crank": 0,
+                  "rpm": 0,
+                  "displayRpm": 12,
+                  "engagement": 0,
+                  "starter": false
+                },
+                "revision": "R02 kandidat",
+                "components": 914,
+                "moving": 299
+              },
+              "assembly": null,
+              "assemblyParts": [],
+              "renderer": "WebGL",
+              "presentation": {
+                "active": true,
+                "look": "tempa-engine-room",
+                "floorVisible": true,
+                "realShadows": false,
+                "shadowMap": 1024,
+                "physicalLights": true,
+                "exposure": 0.9,
+                "ambient": {
+                  "sky": "#e5eceb",
+                  "ground": "#a5aaa8",
+                  "intensity": 0.5
+                },
+                "floor": {
+                  "color": "#454c4e",
+                  "metalness": 0.25,
+                  "roughness": 0.8,
+                  "normalScale": 0.18,
+                  "envMapIntensity": 0.4
+                },
+                "scope": "MAN presentation only; geometry unchanged"
+              },
+              "material": {
+                "meshes": 914,
+                "materials": 914,
+                "auxVertices": 413513,
+                "auxBytes": 1654052,
+                "unmapped": 0,
+                "nodeMapped": 60,
+                "bakedAO": false,
+                "contactAO": false,
+                "geometryPositionIndexNormalChanged": false
+              },
+              "camera": {
+                "position": [
+                  0.033443359371827075,
+                  1.082963457106608,
+                  1.073586518235941
+                ],
+                "target": [
+                  0.5649999976158142,
+                  0.4099999964237213,
+                  0.4179999977350235
+                ],
+                "fov": 20.547572997401385,
+                "aspect": 3.5914893617021275,
+                "stage": [
+                  844,
+                  235
+                ]
+              },
+              "tour": {
+                "index": 0,
+                "playing": false,
+                "quality": "candidate-clear",
+                "selected": {
+                  "az": 0,
+                  "el": 20,
+                  "zoom": 1,
+                  "fov": 20.547572997401385,
+                  "score": 1590.1072302234027,
+                  "validatedDirection": false,
+                  "localInspection": false
+                },
+                "evalDurationMs": 126.5,
+                "label": {
+                  "target": "INT-STARTER-PINION",
+                  "route": null,
+                  "anchor": [
+                    424.7818774508214,
+                    116.09381023533764
+                  ],
+                  "rect": [
+                    485,
+                    87,
+                    220,
+                    59
+                  ]
+                }
+              },
+              "qa": "UNVERIFIED"
+            }
+          },
+          {
+            "index": 6,
+            "label": "Rack mengatur jumlah bahan bakar melalui putaran plunger.",
+            "probe": {
+              "snapshot": {
+                "mode": "",
+                "selected": null,
+                "isolated": null,
+                "spread": 0,
+                "overviewSpread": 1,
+                "xray": 80,
+                "flow": true,
+                "loaded": true,
+                "operation": {
+                  "phase": "running",
+                  "paused": true,
+                  "turningGear": false,
+                  "elapsed": 0,
+                  "crank": 0,
+                  "rpm": 750,
+                  "displayRpm": 12,
+                  "engagement": 0,
+                  "starter": false
+                },
+                "revision": "R02 kandidat",
+                "components": 914,
+                "moving": 299
+              },
+              "assembly": null,
+              "assemblyParts": [],
+              "renderer": "WebGL",
+              "presentation": {
+                "active": true,
+                "look": "tempa-engine-room",
+                "floorVisible": true,
+                "realShadows": false,
+                "shadowMap": 1024,
+                "physicalLights": true,
+                "exposure": 0.9,
+                "ambient": {
+                  "sky": "#e5eceb",
+                  "ground": "#a5aaa8",
+                  "intensity": 0.5
+                },
+                "floor": {
+                  "color": "#454c4e",
+                  "metalness": 0.25,
+                  "roughness": 0.8,
+                  "normalScale": 0.18,
+                  "envMapIntensity": 0.4
+                },
+                "scope": "MAN presentation only; geometry unchanged"
+              },
+              "material": {
+                "meshes": 914,
+                "materials": 914,
+                "auxVertices": 413513,
+                "auxBytes": 1654052,
+                "unmapped": 0,
+                "nodeMapped": 60,
+                "bakedAO": false,
+                "contactAO": false,
+                "geometryPositionIndexNormalChanged": false
+              },
+              "camera": {
+                "position": [
+                  -1.0982386862564257,
+                  1.747559432277602,
+                  1.0863804839986138
+                ],
+                "target": [
+                  -1.6150000095367432,
+                  1.4520000219345093,
+                  0.3741916720755398
+                ],
+                "fov": 15.883523849723183,
+                "aspect": 3.5914893617021275,
+                "stage": [
+                  844,
+                  235
+                ]
+              },
+              "tour": {
+                "index": 6,
+                "playing": false,
+                "quality": "candidate-clear",
+                "selected": {
+                  "az": 75,
+                  "el": 0,
+                  "zoom": 1,
+                  "fov": 15.883523849723183,
+                  "score": 1623.9262559639885,
+                  "validatedDirection": false,
+                  "localInspection": false
+                },
+                "evalDurationMs": 55.900000002235174,
+                "label": {
+                  "target": "INT-FUEL-RACK-01",
+                  "route": null,
+                  "anchor": [
+                    422.00000000000017,
+                    117.5
+                  ],
+                  "rect": [
+                    482,
+                    88,
+                    220,
+                    59
+                  ]
+                }
+              },
+              "qa": "UNVERIFIED"
+            }
+          },
+          {
+            "index": 10,
+            "label": "Gas buang memutar turbin yang menggerakkan kompresor turbo.",
+            "probe": {
+              "snapshot": {
+                "mode": "",
+                "selected": null,
+                "isolated": null,
+                "spread": 0,
+                "overviewSpread": 1,
+                "xray": 80,
+                "flow": true,
+                "loaded": true,
+                "operation": {
+                  "phase": "running",
+                  "paused": true,
+                  "turningGear": false,
+                  "elapsed": 0,
+                  "crank": 0,
+                  "rpm": 750,
+                  "displayRpm": 12,
+                  "engagement": 0,
+                  "starter": false
+                },
+                "revision": "R02 kandidat",
+                "components": 914,
+                "moving": 299
+              },
+              "assembly": null,
+              "assemblyParts": [],
+              "renderer": "WebGL",
+              "presentation": {
+                "active": true,
+                "look": "tempa-engine-room",
+                "floorVisible": true,
+                "realShadows": false,
+                "shadowMap": 1024,
+                "physicalLights": true,
+                "exposure": 0.9,
+                "ambient": {
+                  "sky": "#e5eceb",
+                  "ground": "#a5aaa8",
+                  "intensity": 0.5
+                },
+                "floor": {
+                  "color": "#454c4e",
+                  "metalness": 0.25,
+                  "roughness": 0.8,
+                  "normalScale": 0.18,
+                  "envMapIntensity": 0.4
+                },
+                "scope": "MAN presentation only; geometry unchanged"
+              },
+              "material": {
+                "meshes": 914,
+                "materials": 914,
+                "auxVertices": 413513,
+                "auxBytes": 1654052,
+                "unmapped": 0,
+                "nodeMapped": 60,
+                "bakedAO": false,
+                "contactAO": false,
+                "geometryPositionIndexNormalChanged": false
+              },
+              "camera": {
+                "position": [
+                  -1.9821289607321688,
+                  2.5146575916841627,
+                  0.33417744059640986
+                ],
+                "target": [
+                  -2.4604254494110664,
+                  2.2410979776136974,
+                  -0.32500000298023224
+                ],
+                "fov": 36,
+                "aspect": 3.5914893617021275,
+                "stage": [
+                  844,
+                  235
+                ]
+              },
+              "tour": {
+                "index": 10,
+                "playing": false,
+                "quality": "candidate-clear",
+                "selected": {
+                  "az": 75,
+                  "el": 0,
+                  "zoom": 1,
+                  "fov": 36,
+                  "score": 1639.1366077480966,
+                  "validatedDirection": false,
+                  "localInspection": false
+                },
+                "evalDurationMs": 45.80000000074506,
+                "label": {
+                  "target": "INT-TURBO-TURBINE",
+                  "route": null,
+                  "anchor": [
+                    422,
+                    117.4999999999998
+                  ],
+                  "rect": [
+                    482,
+                    88,
+                    220,
+                    59
+                  ]
+                }
+              },
+              "qa": "UNVERIFIED"
+            }
+          },
+          {
+            "index": 15,
+            "label": "Air tawar LT menyerap panas udara di charge air cooler.",
+            "probe": {
+              "snapshot": {
+                "mode": "",
+                "selected": null,
+                "isolated": null,
+                "spread": 0,
+                "overviewSpread": 1,
+                "xray": 85,
+                "flow": true,
+                "loaded": true,
+                "operation": {
+                  "phase": "running",
+                  "paused": true,
+                  "turningGear": false,
+                  "elapsed": 0,
+                  "crank": 0,
+                  "rpm": 750,
+                  "displayRpm": 12,
+                  "engagement": 0,
+                  "starter": false
+                },
+                "revision": "R02 kandidat",
+                "components": 914,
+                "moving": 299
+              },
+              "assembly": null,
+              "assemblyParts": [],
+              "renderer": "WebGL",
+              "presentation": {
+                "active": true,
+                "look": "tempa-engine-room",
+                "floorVisible": true,
+                "realShadows": false,
+                "shadowMap": 1024,
+                "physicalLights": true,
+                "exposure": 0.9,
+                "ambient": {
+                  "sky": "#e5eceb",
+                  "ground": "#a5aaa8",
+                  "intensity": 0.5
+                },
+                "floor": {
+                  "color": "#454c4e",
+                  "metalness": 0.25,
+                  "roughness": 0.8,
+                  "normalScale": 0.18,
+                  "envMapIntensity": 0.4
+                },
+                "scope": "MAN presentation only; geometry unchanged"
+              },
+              "material": {
+                "meshes": 914,
+                "materials": 914,
+                "auxVertices": 413513,
+                "auxBytes": 1654052,
+                "unmapped": 0,
+                "nodeMapped": 60,
+                "bakedAO": false,
+                "contactAO": false,
+                "geometryPositionIndexNormalChanged": false
+              },
+              "camera": {
+                "position": [
+                  -2.659999966621399,
+                  2.0812519290291287,
+                  1.7695453687125222
+                ],
+                "target": [
+                  -2.659999966621399,
+                  1.4600000381469727,
+                  -0.07999999999999999
+                ],
+                "fov": 36,
+                "aspect": 3.5914893617021275,
+                "stage": [
+                  844,
+                  235
+                ]
+              },
+              "tour": {
+                "index": 15,
+                "playing": false,
+                "quality": "candidate-clear",
+                "selected": {
+                  "az": 39.03551289874688,
+                  "el": 0,
+                  "zoom": 1,
+                  "fov": 36,
+                  "score": 1655.9289051889668,
+                  "validatedDirection": false,
+                  "localInspection": false
+                },
+                "evalDurationMs": 68.19999999925494,
+                "label": {
+                  "target": "INT-CAC-TUBE-01",
+                  "route": "LT-TUBE-01",
+                  "anchor": [
+                    387.2836557529442,
+                    164.03236878811782
+                  ],
+                  "rect": [
+                    107,
+                    135,
+                    220,
+                    59
+                  ]
+                }
+              },
+              "qa": "UNVERIFIED"
+            }
+          }
+        ],
+        "scope": "Four representative steps 0,6,10,15; not every mobile step"
+      }
+    },
+    {
+      "run": "man-current-landscape",
+      "id": "runtime-errors",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "errors": []
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "run": "man-current-desktop",
+      "key": "initial",
+      "file": "man-current-desktop-initial.png"
+    },
+    {
+      "run": "man-current-desktop",
+      "key": "running-paused",
+      "file": "man-current-desktop-running-paused.png"
+    },
+    {
+      "run": "man-current-desktop",
+      "key": "xray",
+      "file": "man-current-desktop-xray.png"
+    },
+    {
+      "run": "man-current-desktop",
+      "key": "exploded",
+      "file": "man-current-desktop-exploded.png"
+    },
+    {
+      "run": "man-current-desktop",
+      "key": "tour-0",
+      "file": "man-current-desktop-tour-0.png"
+    },
+    {
+      "run": "man-current-desktop",
+      "key": "tour-1",
+      "file": "man-current-desktop-tour-1.png"
+    },
+    {
+      "run": "man-current-desktop",
+      "key": "tour-2",
+      "file": "man-current-desktop-tour-2.png"
+    },
+    {
+      "run": "man-current-desktop",
+      "key": "tour-3",
+      "file": "man-current-desktop-tour-3.png"
+    },
+    {
+      "run": "man-current-desktop",
+      "key": "tour-4",
+      "file": "man-current-desktop-tour-4.png"
+    },
+    {
+      "run": "man-current-desktop",
+      "key": "tour-5",
+      "file": "man-current-desktop-tour-5.png"
+    },
+    {
+      "run": "man-current-desktop",
+      "key": "tour-6",
+      "file": "man-current-desktop-tour-6.png"
+    },
+    {
+      "run": "man-current-desktop",
+      "key": "tour-7",
+      "file": "man-current-desktop-tour-7.png"
+    },
+    {
+      "run": "man-current-desktop",
+      "key": "tour-8",
+      "file": "man-current-desktop-tour-8.png"
+    },
+    {
+      "run": "man-current-desktop",
+      "key": "tour-9",
+      "file": "man-current-desktop-tour-9.png"
+    },
+    {
+      "run": "man-current-desktop",
+      "key": "tour-10",
+      "file": "man-current-desktop-tour-10.png"
+    },
+    {
+      "run": "man-current-desktop",
+      "key": "tour-11",
+      "file": "man-current-desktop-tour-11.png"
+    },
+    {
+      "run": "man-current-desktop",
+      "key": "tour-12",
+      "file": "man-current-desktop-tour-12.png"
+    },
+    {
+      "run": "man-current-desktop",
+      "key": "tour-13",
+      "file": "man-current-desktop-tour-13.png"
+    },
+    {
+      "run": "man-current-desktop",
+      "key": "tour-14",
+      "file": "man-current-desktop-tour-14.png"
+    },
+    {
+      "run": "man-current-desktop",
+      "key": "tour-15",
+      "file": "man-current-desktop-tour-15.png"
+    },
+    {
+      "run": "man-current-portrait",
+      "key": "initial",
+      "file": "man-current-portrait-initial.png"
+    },
+    {
+      "run": "man-current-portrait",
+      "key": "running-paused",
+      "file": "man-current-portrait-running-paused.png"
+    },
+    {
+      "run": "man-current-portrait",
+      "key": "xray",
+      "file": "man-current-portrait-xray.png"
+    },
+    {
+      "run": "man-current-portrait",
+      "key": "exploded",
+      "file": "man-current-portrait-exploded.png"
+    },
+    {
+      "run": "man-current-portrait",
+      "key": "tour-0",
+      "file": "man-current-portrait-tour-0.png"
+    },
+    {
+      "run": "man-current-portrait",
+      "key": "tour-6",
+      "file": "man-current-portrait-tour-6.png"
+    },
+    {
+      "run": "man-current-portrait",
+      "key": "tour-10",
+      "file": "man-current-portrait-tour-10.png"
+    },
+    {
+      "run": "man-current-portrait",
+      "key": "tour-15",
+      "file": "man-current-portrait-tour-15.png"
+    },
+    {
+      "run": "man-current-landscape",
+      "key": "initial",
+      "file": "man-current-landscape-initial.png"
+    },
+    {
+      "run": "man-current-landscape",
+      "key": "running-paused",
+      "file": "man-current-landscape-running-paused.png"
+    },
+    {
+      "run": "man-current-landscape",
+      "key": "xray",
+      "file": "man-current-landscape-xray.png"
+    },
+    {
+      "run": "man-current-landscape",
+      "key": "exploded",
+      "file": "man-current-landscape-exploded.png"
+    },
+    {
+      "run": "man-current-landscape",
+      "key": "tour-0",
+      "file": "man-current-landscape-tour-0.png"
+    },
+    {
+      "run": "man-current-landscape",
+      "key": "tour-6",
+      "file": "man-current-landscape-tour-6.png"
+    },
+    {
+      "run": "man-current-landscape",
+      "key": "tour-10",
+      "file": "man-current-landscape-tour-10.png"
+    },
+    {
+      "run": "man-current-landscape",
+      "key": "tour-15",
+      "file": "man-current-landscape-tour-15.png"
+    }
+  ],
+  "runs": [
+    {
+      "run": "man-current-desktop",
+      "viewport": {
+        "id": "desktop",
+        "w": 1280,
+        "h": 800
+      },
+      "errors": []
+    },
+    {
+      "run": "man-current-portrait",
+      "viewport": {
+        "id": "portrait",
+        "w": 390,
+        "h": 844
+      },
+      "errors": []
+    },
+    {
+      "run": "man-current-landscape",
+      "viewport": {
+        "id": "landscape",
+        "w": 844,
+        "h": 390
+      },
+      "errors": []
+    }
+  ],
+  "finished": "2026-12-03T19:07:02.291Z"
+}

@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "modelId": "cooler_heater_plate",
+  "checked_date": "2026-12-04",
+  "base_commit": "82281e1e85718c4f8d0d6f8c5731dfce9936b367",
+  "scope": "unchanged source geometry baked with canonical Tempa tool",
+  "result": "BAKE_COMPLETED",
+  "overall_review_status": "UNVERIFIED",
+  "tools": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scikit-image": "0.26.0",
+    "pyfqmr": "?"
+  },
+  "duration_s": 73.1,
+  "outputs": {
+    "cooler_heater_plate.json": {
+      "bytes": 4510368,
+      "sha256": "cca7c197a49ec3e738b2c7c2380a7fd2a699c70d8a47f5aee106e1bd32762db6"
+    },
+    "cooler_heater_plate-lite.json": {
+      "bytes": 2928823,
+      "sha256": "0acc09c496154d87c898125b3b77fdddc6cf48e11b7d2af11a2d7926d394a7ac"
+    },
+    "cooler_heater_plate.glb": {
+      "bytes": 10276272,
+      "sha256": "4424bb91d5b86268944a4b5f5046725837cf414b590c617b2eab357d2fab50aa"
+    }
+  },
+  "counts": {
+    "full": {
+      "mesh_count": 60,
+      "triangles_all_modes": 464280,
+      "triangles_assembled": 332380
+    },
+    "lite": {
+      "mesh_count": 60,
+      "triangles_all_modes": 319868,
+      "triangles_assembled": 247326
+    }
+  },
+  "source_sha256": {
+    "produksi/cooler-heater-plate-r01/agensi/produksi/tempa/cooler_heater_plate.py": "d788381b51e81f6286ba5b0aac72067b6cce82a4f7c9417e33627e77201aa4a7",
+    "produksi/cooler-heater-plate-r01/agensi/produksi/tempa/cooler_heater_plate.js": "bd584ed116d0e00f84fb053227c7fe4e3fe2b437a4b700bc75d877eab705f82c",
+    "produksi/cooler-heater-plate-r01/model/assets/design.json": "56b029cdcc9fe640e96a5da19080f5ebe347a1bdf66b54b400810c49ca0cf4fa"
+  },
+  "limits": [
+    "Local bake uses recorded installed tool versions; CI pinned versions may produce different asset hashes.",
+    "These are mesh counts, not OEM component quantities.",
+    "GLB contains SDF geometry; procedural tie bolt hardware is added by the unchanged JS detail builder.",
+    "Successful bake does not prove visual quality, flow clearance against simplified meshes or owner approval."
+  ]
+}

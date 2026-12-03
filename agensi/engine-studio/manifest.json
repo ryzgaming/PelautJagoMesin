@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "orangmesin-engine-studio",
   "name": "OrangMesin Engine Studio",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "purpose": "Wrapper rilis dan perintah untuk pusat keahlian kanonis agensi/KEAHLIAN.md dan agensi/registri.json; bukan registri agen kedua.",
   "resourceBase": "repository-root",
   "lockFile": "resources.lock.json",
@@ -161,6 +161,111 @@
       "id": "preserved-look-tests",
       "path": "tests/viewer/preserved-look.test.mjs",
       "kind": "file"
+    },
+    {
+      "id": "artifact-registry",
+      "path": "agensi/artefak/registry.json",
+      "kind": "file"
+    },
+    {
+      "id": "production-registry",
+      "path": "produksi/REGISTRY.json",
+      "kind": "file"
+    },
+    {
+      "id": "model-workspace",
+      "path": "apps/alur-workflow/src/features/publisher/MachineModelWorkspace.tsx",
+      "kind": "file"
+    },
+    {
+      "id": "machine-library",
+      "path": "apps/alur-workflow/src/features/publisher/UnifiedMachineLibrary.tsx",
+      "kind": "file"
+    },
+    {
+      "id": "private-review-api",
+      "path": "apps/alur-workflow/functions/api/model-review.ts",
+      "kind": "file"
+    },
+    {
+      "id": "private-draft-schema",
+      "path": "supabase/migrations/20261203183735_private_draft_geometry_review.sql",
+      "kind": "file"
+    },
+    {
+      "id": "review-build",
+      "path": "scripts/build-alur.mjs",
+      "kind": "file"
+    },
+    {
+      "id": "tempa-bake-build",
+      "path": "scripts/build-tempa.mjs",
+      "kind": "file"
+    },
+    {
+      "id": "object-review-build",
+      "path": "scripts/build-object-review.mjs",
+      "kind": "file"
+    },
+    {
+      "id": "room-metadata-build",
+      "path": "scripts/build-room-metadata.mjs",
+      "kind": "file"
+    },
+    {
+      "id": "room-private-packager",
+      "path": "scripts/build-room-review.mjs",
+      "kind": "file"
+    },
+    {
+      "id": "object-review-tests",
+      "path": "tests/viewer/object-review.test.mjs",
+      "kind": "file"
+    },
+    {
+      "id": "room-review-tests",
+      "path": "tests/viewer/room-review.test.mjs",
+      "kind": "file"
+    },
+    {
+      "id": "shared-flow-tests",
+      "path": "tests/viewer/flow-ribbons.test.mjs",
+      "kind": "file"
+    },
+    {
+      "id": "desmi-nslh-review-descriptor",
+      "path": "produksi/desmi-nslh-review/model/review-manifest.json",
+      "kind": "file"
+    },
+    {
+      "id": "taiko-hd300b-review-descriptor",
+      "path": "produksi/taiko-hd300b-review/model/review-manifest.json",
+      "kind": "file"
+    },
+    {
+      "id": "mitsubishi-sjh-review-descriptor",
+      "path": "produksi/mitsubishi-sjh-review/model/review-manifest.json",
+      "kind": "file"
+    },
+    {
+      "id": "cat-3512c-review-descriptor",
+      "path": "produksi/cat-3512c-review/model/review-manifest.json",
+      "kind": "file"
+    },
+    {
+      "id": "jwp-26-c80-review-descriptor",
+      "path": "produksi/jwp-26-c80-review/model/review-manifest.json",
+      "kind": "file"
+    },
+    {
+      "id": "man-l2330h-r02-descriptor",
+      "path": "produksi/man-l2330h-r02/model/review-manifest.json",
+      "kind": "file"
+    },
+    {
+      "id": "room-review-descriptor",
+      "path": "produksi/kamar-mesin-r01/runtime/review-manifest.json",
+      "kind": "file"
     }
   ],
   "qualityReference": {
@@ -221,11 +326,11 @@
     "legacyMigrationRequiresActualQa": true
   },
   "releaseProvenance": {
-    "previousVersion": "1.1.1",
-    "previousReleaseCommit": "29518d7e27c3c15dde02b19f94b9d22ad84f7a04",
+    "previousVersion": "1.1.2",
+    "previousReleaseCommit": "82281e1e85718c4f8d0d6f8c5731dfce9936b367",
     "policyBaseCommit": "8b782d823e584bdc9cfdd5e90e8f73b4767e04fe",
-    "migration": "Rilis 1.1.2 menambahkan guard pemulihan kamera serta adapter material/stage MAN pada runtime kanonis di atas rilis produksi 1.1.1. Kandidat geometri MAN memiliki provenance dan QA tersendiri; tidak mengubah katalog atau order lama.",
-    "integrationBaseCommit": "29518d7e27c3c15dde02b19f94b9d22ad84f7a04"
+    "integrationBaseCommit": "82281e1e85718c4f8d0d6f8c5731dfce9936b367",
+    "migration": "Kandidat review seluruh mesin: loader geometri privat, mode native Kamar Mesin pada viewer kanonis, perbaikan tur/clock dan metadata provenance. Lock mengikat perangkat serta manifest kandidat; tidak menggantikan QA model, keputusan pemilik, produk aktif atau hak akses."
   },
   "releaseHistory": [
     {
@@ -239,6 +344,10 @@
     {
       "version": "1.1.1",
       "sourceCommit": "29518d7e27c3c15dde02b19f94b9d22ad84f7a04"
+    },
+    {
+      "version": "1.1.2",
+      "sourceCommit": "82281e1e85718c4f8d0d6f8c5731dfce9936b367"
     }
   ]
 }

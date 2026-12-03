@@ -26,9 +26,9 @@
  function installationFlowVisible(mode,amount,running,paused,isolated){
    return !isolated&&(running||paused)&&(mode==='potongan'||(mode==='rakitan'&&amount>0));
  }
- function createShellXray(model,exchanger=false){
+ function createShellXray(model,exchanger=false,xrayGroups=null){
    // Only named SDF shells; do not ghost shaft, impeller, seals or fasteners.
-   const names=exchanger?['shell','head_front','head_rear']:['casing','cover','bracket','guard','suction','discharge'];
+   const names=xrayGroups||(exchanger?['shell','head_front','head_rear']:['casing','cover','bracket','guard','suction','discharge']);
    const materials=[...new Set(names.map(id=>model.partMat[id]).filter(Boolean))];
    const original=materials.map(m=>({m,opacity:m.opacity,transparent:m.transparent,depthWrite:m.depthWrite}));
    let amount=0;
@@ -46,10 +46,12 @@
  }
  async function mount({T,stage,sim,scene,renderer,canvas,camera,controls,tourLabelPlacement,chooseTourCamera}){
    const $=id=>document.getElementById(id),payload=root.__omTempaReconstruction;
-   const exchanger=payload?.id==='cooler_heater_shell_tube';
-   const id=exchanger?'cooler_heater_shell_tube':'shinko_gj_80_25',def=root.TempaModel?.machines[id];
+   const plate=payload?.id==='cooler_heater_plate';
+   const exchanger=plate||payload?.id==='cooler_heater_shell_tube';
+   const id=payload?.id,def=root.TempaModel?.machines[id];
+   if(!['shinko_gj_80_25','cooler_heater_shell_tube','cooler_heater_plate'].includes(id))throw Error('Identitas model Tempa tidak terdaftar.');
    if(!def||!root.__omTempaReconstruction)throw Error('Definisi model Tempa tidak tersedia.');
-   if(renderer.isSoftware)throw Error(exchanger?'Preview Shell-and-Tube membutuhkan WebGL; renderer CPU belum didukung.':'Model Tempa ini membutuhkan WebGL. Pilih Simulasi lama untuk mode ringan.');
+   if(renderer.isSoftware)throw Error(exchanger?'Preview heat exchanger membutuhkan WebGL; renderer CPU belum didukung.':'Model Tempa ini membutuhkan WebGL. Pilih Simulasi lama untuk mode ringan.');
    $('status').textContent='Memuat geometri cor Tempa…';
    const quality=matchMedia('(pointer:coarse), (max-width:760px)').matches?'hemat':'tinggi';
    const pack=await root.TempaModel.decodePack(T,root.__omTempaReconstruction);
@@ -59,6 +61,9 @@
    }
    const modelRoot=new T.Group();modelRoot.name=id+'_tempa_reconstruction';scene.add(modelRoot);
    const model=root.TempaModel.buildReconstruction(T,modelRoot,def,pack,root.__omTempaPresets,root.__omTempaEnvironment,quality,camera,renderer);
+   // A gasket's bounding-box center is empty. Use actual triangle surfaces for
+   // the Plate tour's anchor search, keeping the same target and occlusion test.
+   model.sampleSurfaceTriangles=plate;
    sim.classList.add('tempa-reconstruction');
    renderer.localClippingEnabled=true;
    const entries=[];modelRoot.traverse(o=>{if(o.isMesh)entries.push({o,mats:Array.isArray(o.material)?o.material:[o.material]});});
@@ -86,11 +91,12 @@
    // Actual SDF geometry, not old GLB coordinates. Discharge follows the open
    // side of the fixed valve disc. Rotating impeller/volute remains unverified.
    let flow=null,flowWarning='',tourActive=false,tourEngine=null,tourSaved=null,tourPlan=null,tourView='detail',tourLabels=true,tourFinished=false,tourLabelProbe=null,renderedTour=null,lastLabelCheck=-Infinity;
-   const routes=exchanger?root.__omShellTubeRoutes:binding.pipeRoutes();
-   const illustratedRoutes=exchanger ? {
+   const routes=exchanger?(root.__omExchangerRoutes||root.__omShellTubeRoutes):binding.pipeRoutes();
+   const presentation=routes?.presentation||{};
+   const illustratedRoutes=presentation.illustratedRoutes||(exchanger ? {
      shell_demo:{inlet:'#ff491c',outlet:'#ffcc44',label:'LO · panas → mendingin'},
      tube_demo:{inlet:'#208cff',outlet:'#56e9d2',label:'FW · dingin → menghangat'}
-   } : undefined;
+   } : undefined);
    try{
      if(!tempaFlow)throw Error('Pustaka aliran tidak tersedia');
      if(exchanger&&routes?.modelId!==def.id)throw Error('Rute exchanger tidak cocok.');
@@ -100,7 +106,10 @@
      root.__flow=flow;
    }catch(err){flowWarning=' · Aliran belum tersedia';console.warn('Tempa flow:',err);}
    function syncFlowVisibility(){
-     if(flow)flow.group.visible=installationFlowVisible(mode,exchanger?0:xrayAmount,running,paused,tourActive&&tourView==='isolate');
+     if(flow){
+       flow.group.visible=installationFlowVisible(mode,exchanger&&!plate?0:xrayAmount,running,paused,tourActive&&tourView==='isolate');
+       flow.setXray?.(mode==='potongan'||xrayAmount>0,{immediate:tourActive});
+     }
      if(exchanger){
        $('key').hidden=!flow?.group.visible;
        sim.classList.toggle('r08-show-labels',!!flow?.group.visible);
@@ -133,7 +142,7 @@
    controls.addEventListener('start',()=>{autoView=false;});
    $('r12-instrument-strip').append(viewSelect);
    function showStageNote(){
-     $('r12-instrument-strip').querySelector('small').textContent=(exchanger?'Rekonstruksi edukatif · fixed tubesheet · bukan ukuran OEM':'Rekonstruksi visual · mechanical seal · bukan ukuran OEM')+(stageWarning?' · '+stageWarning:'')+flowWarning;
+     $('r12-instrument-strip').querySelector('small').textContent=(plate?'Rekonstruksi edukatif · pelat bergasket · bukan ukuran OEM':exchanger?'Rekonstruksi edukatif · fixed tubesheet · bukan ukuran OEM':'Rekonstruksi visual · mechanical seal · bukan ukuran OEM')+(stageWarning?' · '+stageWarning:'')+flowWarning;
    }
    showStageNote();
    $('r12-phase').textContent='Draf Tempa · model geometri';
@@ -155,13 +164,13 @@
    $('r08-inspect-tools').hidden=true;$('cut-panel').hidden=true;
    $('om-label-more').hidden=true;
    $('solo').hidden=true;$('assembly').hidden=true;$('focus').hidden=true;
-   $('r05-inspect-note').textContent=exchanger?'Fixed tubesheet, satu pass, 37 tube ilustratif. Belum ada verifikasi OEM, kekedapan atau kapasitas termal.':'Rekonstruksi visual sumber Tempa. Varian mechanical seal; tidak mewarisi BOM gland packing dari simulator lama.';
-   $('notes').textContent=def.catatan+' '+$('r05-inspect-note').textContent+(exchanger?' Ilustrasi LO cooler: LO shell side, FW tube side. Dua lintasan representatif mengikuti ruang annular/baffle dan lumen tube pusat. Bukan CFD, data servis OEM, debit atau suhu nyata.':' Aliran pada potongan atau X-ray rakitan hanya segmen pipa instalasi estimasi. Media belum dikonfirmasi; jalur buang melalui sisi butterfly valve yang dimodelkan terbuka; jalur impeller dan volute belum dipetakan. Indikasi manometer hanya demonstrasi, bukan tekanan kerja atau setpoint.');
+   $('r05-inspect-note').textContent=plate?'Susunan 12 pelat ilustratif dengan channel bergantian. Belum ada verifikasi OEM, kekedapan atau kapasitas termal.':exchanger?'Fixed tubesheet, satu pass, 37 tube ilustratif. Belum ada verifikasi OEM, kekedapan atau kapasitas termal.':'Rekonstruksi visual sumber Tempa. Varian mechanical seal; tidak mewarisi BOM gland packing dari simulator lama.';
+   $('notes').textContent=def.catatan+' '+$('r05-inspect-note').textContent+(plate?' '+routes.scenario+' Dua channel representatif; distribusi seluruh channel tidak dihitung. Bukan CFD, debit atau suhu nyata.':exchanger?' Ilustrasi LO cooler: LO shell side, FW tube side. Dua lintasan representatif mengikuti ruang annular/baffle dan lumen tube pusat. Bukan CFD, data servis OEM, debit atau suhu nyata.':' Aliran pada potongan atau X-ray rakitan hanya segmen pipa instalasi estimasi. Media belum dikonfirmasi; jalur buang melalui sisi butterfly valve yang dimodelkan terbuka; jalur impeller dan volute belum dipetakan. Indikasi manometer hanya demonstrasi, bukan tekanan kerja atau setpoint.');
    $('detail-summary').textContent=Object.keys(def.bagian).length+' kelompok bagian pada definisi Tempa (bukan jumlah suku cadang OEM).';
    $('back').onclick=e=>{e.preventDefault();parent.postMessage({type:'orangmesin:close-review'},'*');};
    const explore=document.querySelector('[data-mode=explore]'),system=document.querySelector('[data-mode=system]');
    explore.textContent='Urai rakitan';system.textContent='Potongan';
-   const shellXray=createShellXray(model,exchanger);
+   const shellXray=createShellXray(model,exchanger,presentation.xrayGroups);
    let xrayAmount=0;
    function syncXrayReveal(){
      if(!exchanger)syncImpellerVisibility(model,mode,xrayAmount,tourActive&&tourView==='isolate'?stepAt().groups:null);
@@ -185,7 +194,7 @@
      mode=next;model.setMode(next,exchanger?spreadValue:1);syncXrayReveal();
      if(exchanger)$('spread-panel').hidden=next!=='urai';syncFlowVisibility();explore.setAttribute('aria-pressed',String(next==='urai'));system.setAttribute('aria-pressed',String(next==='potongan'));
      selected=null;$('om-part-caption').hidden=true;sim.classList.remove('om-label-open');
-     $('r12-phase').textContent=next==='potongan'?(exchanger?'Potongan SDF · dua sirkuit (ilustrasi LO cooler)':'Potongan SDF · aliran pipa parsial (ilustrasi)'):next==='urai'?'Urai rakitan · ilustrasi':'Draf Tempa · model geometri';
+     $('r12-phase').textContent=next==='potongan'?(plate?'Potongan SDF · inspeksi pelat dan gasket':exchanger?'Potongan SDF · dua sirkuit (ilustrasi LO cooler)':'Potongan SDF · aliran pipa parsial (ilustrasi)'):next==='urai'?'Urai rakitan · ilustrasi':'Draf Tempa · model geometri';
      viewSelect.value='default';if(refit)cameraView('default');
    }
    explore.onclick=()=>{if(!tourActive)setMode(mode==='urai'?'rakitan':'urai');};
@@ -225,7 +234,8 @@
    function start(){
      if(tourActive||running||(exchanger&&!flow))return;
      // Reveal the installation on a fresh start. Respect manual views on resume.
-     if(exchanger?mode!=='potongan':flow&&!paused&&mode==='rakitan'&&xrayAmount===0)setMode('potongan');
+     if(plate&&!paused){setMode(presentation.startMode||'rakitan');setXray(presentation.startXray||85);}
+     else if(exchanger?mode!=='potongan':flow&&!paused&&mode==='rakitan'&&xrayAmount===0)setMode('potongan');
      if(paused)flow?.resume();else flow?.start({fillSeconds:0});
      running=true;paused=false;syncFlowVisibility();model.extra?.setDemoLoad?.(.30);sync();dirty=true;
    }
@@ -235,7 +245,7 @@
 
    // The universal engine drives the same viewer and borrows one flow clock.
    // Camera shots use actual visible target surfaces or the local sampled route.
-   const tourData=exchanger?root.__omShellTubeTour:{modelId:def.id,steps:binding.tourSteps};
+   const tourData=exchanger?(root.__omExchangerTour||root.__omShellTubeTour):{modelId:def.id,steps:binding.tourSteps};
    const tourTotal=tourData?.steps.reduce((n,s)=>n+s.duration_sec,0)||0;
    const stepAt=()=>tourData.steps[tourEngine.stepIndex];
    const elapsed=()=>tourData.steps.slice(0,tourEngine.stepIndex).reduce((n,s)=>n+s.duration_sec,0)+Math.min(stepAt().duration_sec,tourEngine.elapsedInStep);
@@ -281,7 +291,7 @@
      const link=step.route&&flow?.group.visible?routes.links[step.route]:null;
      if(exchanger&&step.route&&!link){hideTourLabel();return;}
      const samples=binding.routeSamplePoints(T,link,7,step.route_range||[0,1]);
-     const anchor=link?binding.routeAnchor(samples,binding.visibleRoutePoints(T,samples,entries,camera,w,h)):binding.visibleSurface(T,targets,entries,camera.position,box);
+     const anchor=link?binding.routeAnchor(samples,binding.visibleRoutePoints(T,samples,entries,camera,w,h)):binding.visibleSurface(T,targets,entries,camera.position,box,!!model.sampleSurfaceTriangles);
      const q=anchor&&binding.project(T,camera,anchor.point,w,h);
      if(!q?.on){hideTourLabel();return;}
      const label=$('tour-live'),svg=$('tour-step-leader');label.hidden=false;
@@ -346,9 +356,11 @@
      tourEngine=new root.OrangMesinTourEngine({flowApi:{},onStepChange:({step,index,total})=>{
        $('tour-count').textContent=(index+1)+' / '+total+' · Ilustrasi';$('tour-live-count').textContent='Langkah '+(index+1)+'/'+total;
        $('tour-head').textContent=step.label;$('tour-detail-summary').textContent=step.detail;
-       $('academy-source').textContent=exchanger?'Tempa · fixed tubesheet satu pass; bukan data OEM.':'Sumber: definisi Tempa Shinko · rekonstruksi; bukan prosedur OEM.';
+       $('academy-source').textContent=plate?'Tempa · dua channel representatif; dimensi dan media ilustratif.':exchanger?'Tempa · fixed tubesheet satu pass; bukan data OEM.':'Sumber: definisi Tempa Shinko · rekonstruksi; bukan prosedur OEM.';
        $('tour-focus-back').hidden=true;$('tour-label-toggle').hidden=true;$('tour-pins').replaceChildren();
-       $('academy-step').value=String(index);setMode(step.mode,false);setTourView('detail');lastLabelCheck=-Infinity;
+       $('academy-step').value=String(index);setMode(step.mode,false);
+       if(plate)setXray(Number.isFinite(step.xray)?step.xray:(presentation.startXray||85));
+       setTourView('detail');lastLabelCheck=-Infinity;
      }});
      const menu=$('academy-step');
      menu.replaceChildren(...tourData.steps.map((s,i)=>{const e=document.createElement('option');e.value=String(i);e.textContent=(i+1)+'. '+s.label;return e;}));
@@ -370,7 +382,7 @@
 
    controls.addEventListener('change',()=>{dirty=true;lastLabelCheck=-Infinity;});
    sync();cameraView('tigaperempat');$('status').textContent='';
-   root.__omTempaReconstructionProbe=()=>({source:'canonical-sdf-pack',model:def.id,mode,quality,groups:Object.keys(model.groups),parts:Object.keys(def.bagian),bakedMeshes:Object.keys(pack.meta),running,paused,spin,xray:exchanger?xrayAmount:shellXray.probe(),spread:mode==='urai'?(exchanger?spreadValue:1):0,renderer:'WebGL',flow:flow?(exchanger?'partial-estimated-exchanger':'partial-estimated-installation'):'not-integrated',flowVisible:!!flow?.group.visible,flowProbe:flow?.probe('suction_demo')||null,dischargeProbe:flow?.probe('discharge_demo')||null,tubeProbe:exchanger?flow?.probe('tube_demo')||null:null,shellProbe:exchanger?flow?.probe('shell_demo')||null:null,framing:binding.framing(T,camera,fitBox),qa:'UNVERIFIED',look:stageRig?.probe()||{active:false,look:'standard-lighting',warning:stageWarning},triangles:renderer.info.render.triangles,drawCalls:renderer.info.render.calls});
+   root.__omTempaReconstructionProbe=()=>({source:'canonical-sdf-pack',model:def.id,mode,quality,groups:Object.keys(model.groups),parts:Object.keys(def.bagian),bakedMeshes:Object.keys(pack.meta),running,paused,spin,xray:exchanger?xrayAmount:shellXray.probe(),spread:mode==='urai'?(exchanger?spreadValue:1):0,renderer:'WebGL',flow:flow?(exchanger?'partial-estimated-exchanger':'partial-estimated-installation'):'not-integrated',flowVisible:!!flow?.group.visible,flowProbe:flow?.probe('suction_demo')||null,dischargeProbe:flow?.probe('discharge_demo')||null,tubeProbe:exchanger?flow?.probe(plate?'a_demo':'tube_demo')||null:null,shellProbe:exchanger?flow?.probe(plate?'b_demo':'shell_demo')||null:null,framing:binding.framing(T,camera,fitBox),qa:'UNVERIFIED',look:stageRig?.probe()||{active:false,look:'standard-lighting',warning:stageWarning},triangles:renderer.info.render.triangles,drawCalls:renderer.info.render.calls});
    function frame(now){
      requestAnimationFrame(frame);const tick=advanceFrameClock(now,last),dt=tick.dt;last=tick.last;
      if(tourActive&&tourEngine.playing){

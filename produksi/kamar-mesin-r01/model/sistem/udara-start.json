@@ -1,0 +1,129 @@
+{
+  "schema": "kamar-mesin/sistem@1",
+  "id": "udara-start",
+  "nama": "Udara start",
+  "media": "start_air",
+  "varian": "dua kompresor, dua botol angin, kolektor ke mesin induk dan genset",
+  "kolektor": [
+    "hdr-udara-isi",
+    "hdr-udara-start"
+  ],
+  "link": [
+    {
+      "id": "ud-01",
+      "dari": "kompresor-1.udara_keluar",
+      "ke": "hdr-udara-isi.k1",
+      "dn": 40,
+      "label": "Keluaran kompresor No.1"
+    },
+    {
+      "id": "ud-02",
+      "dari": "kompresor-2.udara_keluar",
+      "ke": "hdr-udara-isi.k2",
+      "dn": 40,
+      "label": "Keluaran kompresor No.2"
+    },
+    {
+      "id": "ud-03",
+      "dari": "hdr-udara-isi.b1",
+      "ke": "botol-angin-1.masuk",
+      "dn": 40,
+      "label": "Mengisi botol angin No.1"
+    },
+    {
+      "id": "ud-04",
+      "dari": "hdr-udara-isi.b2",
+      "ke": "botol-angin-2.masuk",
+      "dn": 40,
+      "label": "Mengisi botol angin No.2"
+    },
+    {
+      "id": "ud-05",
+      "dari": "botol-angin-1.keluar",
+      "ke": "hdr-udara-start.b1",
+      "dn": 50,
+      "label": "Keluar botol angin No.1"
+    },
+    {
+      "id": "ud-06",
+      "dari": "botol-angin-2.keluar",
+      "ke": "hdr-udara-start.b2",
+      "dn": 50,
+      "label": "Keluar botol angin No.2"
+    },
+    {
+      "id": "ud-07",
+      "dari": "hdr-udara-start.me",
+      "ke": "mesin-induk.udara_start",
+      "dn": 65,
+      "label": "Ke katup start utama mesin induk",
+      "katup": [
+        {
+          "di": "akhir",
+          "jenis": "start-utama",
+          "jarak_m": 0.35
+        }
+      ]
+    },
+    {
+      "id": "ud-08",
+      "dari": "hdr-udara-start.dg1",
+      "ke": "generator-1.udara_start",
+      "dn": 40,
+      "label": "Ke generator No.1"
+    },
+    {
+      "id": "ud-09",
+      "dari": "hdr-udara-start.dg2",
+      "ke": "generator-2.udara_start",
+      "dn": 40,
+      "label": "Ke generator No.2"
+    },
+    {
+      "id": "ud-10",
+      "dari": "hdr-udara-start.dg3",
+      "ke": "generator-3.udara_start",
+      "dn": 40,
+      "label": "Ke generator No.3"
+    }
+  ],
+  "tur": [
+    {
+      "target": {
+        "jenis": "alat",
+        "id": "kompresor-1"
+      },
+      "teks": "Kompresor mengisi udara bertekanan ke botol angin."
+    },
+    {
+      "target": {
+        "jenis": "alat",
+        "id": "botol-angin-1"
+      },
+      "teks": "Botol angin menyimpan udara start untuk menghidupkan mesin."
+    },
+    {
+      "target": {
+        "jenis": "alat",
+        "id": "hdr-udara-start"
+      },
+      "teks": "Kolektor udara start membagi ke mesin induk dan generator."
+    },
+    {
+      "target": {
+        "jenis": "port",
+        "id": "mesin-induk.udara_start"
+      },
+      "teks": "Udara start memutar mesin induk saat start."
+    },
+    {
+      "target": {
+        "jenis": "alat",
+        "id": "generator-1"
+      },
+      "teks": "Generator juga di-start memakai udara dari botol yang sama."
+    }
+  ],
+  "status": "REPRESENTATIF",
+  "basis": "Topologi buku ajar sistem konvensional; urutan peralatan dan ukuran pipa estimasi. Cocokkan dengan diagram pipa kapal dan manual pabrikan sebelum dipakai sebagai materi resmi."
+}

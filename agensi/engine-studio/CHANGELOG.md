@@ -1,5 +1,14 @@
 # Riwayat OrangMesin Engine Studio
 
+## 1.1.3 — 4 Desember 2026
+
+- Menambahkan kandidat geometri DESMI, Taiko, purifier berlabel Mitsubishi, CAT dan JWP melalui satu adapter Object3D di viewer Alur kanonis. Model, inventaris dan gerak terikat checksum; geometri tidak dimasukkan ke bundle publik.
+- Memisahkan penyimpanan kandidat privat dari tabel produk: izin admin diperiksa pada endpoint dan RPC. Tidak menambah produk, mengubah harga, akses pembeli atau persetujuan pemilik.
+- Mengadopsi sumber Kamar Mesin PR #76 dengan provenance. Mode native berjalan di iframe yang sama, sebelum renderer mesin individual dibuat; satu renderer aktif. Data dan status representatif tetap terlihat.
+- Memperbaiki aliran saat tur jeda, penunjuk permukaan gasket Plate, X-ray tur R12 dari posisi nol, semua media Yanmar R07 pada satu Start, serta kontrol air/label/landscape HATLAPA. Yanmar R06 acuan tidak berubah.
+- Memperjelas tiga kamera tur MAN dengan data recipe; 43 dari 45 blob termasuk seluruh geometri, gerak dan aliran identik. Kedua blob baru disimpan privat, versi lama tetap dalam riwayat.
+- Merekam resource lock setelah rekonsiliasi dengan baseline 1.1.2 `82281e1e`. QA berlaku per snapshot dan cakupan; preview lokal, akses pemilik di situs, pemeriksaan OEM dan persetujuan tayang dipisahkan dalam laporan review.
+
 ## 1.1.2 — 3 Desember 2026
 
 - Mempertahankan kamera yang disimpan ketika keluar tur MAN meskipun perubahan footer memicu ResizeObserver berulang; resize/orientasi viewport nyata tetap menyesuaikan framing.

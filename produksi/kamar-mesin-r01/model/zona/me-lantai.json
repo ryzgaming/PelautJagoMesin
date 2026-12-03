@@ -1,0 +1,2287 @@
+{
+ "schema": "kamar-mesin/zona@1",
+ "id": "me-lantai",
+ "nama": "Lantai mesin induk dan garis poros",
+ "lantai": "lantai",
+ "area": {
+  "x": [
+   0.3,
+   18.6
+  ],
+  "z": [
+   -3.2,
+   3.2
+  ],
+  "tinggi_m": 4.6,
+  "dasar_m": -1.3
+ },
+ "status": "REPRESENTATIF",
+ "makna": {
+  "fungsi": "Area tempat tenaga M/E diubah menjadi putaran poros dan dorongan ke lambung: poros antara, bantalan, seal stern tube, earthing dan jalan aman di sekitar sumur M/E.",
+  "kenapa_di_sini": "M/E direct drive harus segaris dengan baling-baling, di tengah dan serendah mungkin di atas double bottom; poros berjalan dari flens M/E ke sekat belakang.",
+  "bila_gagal": "Masalah di garis poros (bantalan panas, seal bocor, poros retak) langsung menghentikan propulsi kapal."
+ },
+ "material": {
+  "cat": {
+   "preset": "cat_mesin",
+   "warna": "#a3c9b0"
+  },
+  "cat_gelap": {
+   "preset": "cat_mesin",
+   "warna": "#88ad96"
+  },
+  "bed": {
+   "preset": "cat_bed",
+   "warna": "#59625f"
+  },
+  "oksida": {
+   "preset": "cat_merah",
+   "warna": "#8a3b2b",
+   "rough": 0.55
+  },
+  "poros": {
+   "preset": "baja_poros"
+  },
+  "gelap": {
+   "preset": "baja_gelap"
+  },
+  "baut": {
+   "preset": "baja_gelap"
+  },
+  "seng": {
+   "preset": "baja_seng"
+  },
+  "tembaga": {
+   "preset": "perunggu",
+   "warna": "#b8733f"
+  },
+  "perak": {
+   "preset": "baja_tahan_karat",
+   "warna": "#d9dcdd"
+  },
+  "karbon": {
+   "preset": "karbon"
+  },
+  "kuning": {
+   "preset": "cat_pelindung"
+  },
+  "merah": {
+   "preset": "cat_merah"
+  },
+  "abu": {
+   "preset": "cat_motor",
+   "warna": "#8f989b"
+  },
+  "manometer": {
+   "preset": "rumah_manometer"
+  },
+  "p_lo": {
+   "preset": "cat_pipa",
+   "warna": "#c9871c"
+  },
+  "kabel": {
+   "preset": "karet"
+  }
+ },
+ "item": [
+  {
+   "id": "poros-antara",
+   "tag": "SH-IS",
+   "nama": "Poros antara (intermediate shaft) dan flens kopling",
+   "kategori": "poros",
+   "pos": [
+    3.2,
+    0.0,
+    3.2
+   ],
+   "rot_y": 0,
+   "bentuk": [
+    {
+     "p": "silinder",
+     "a": [
+      -2.55,
+      0.2,
+      0
+     ],
+     "b": [
+      -1.75,
+      0.2,
+      0
+     ],
+     "r": 0.27,
+     "m": "poros"
+    },
+    {
+     "p": "silinder",
+     "a": [
+      -1.75,
+      0.2,
+      0
+     ],
+     "b": [
+      -1.65,
+      0.2,
+      0
+     ],
+     "r": 0.45,
+     "m": "poros",
+     "seg": 32
+    },
+    {
+     "p": "silinder",
+     "a": [
+      -1.65,
+      0.2,
+      0
+     ],
+     "b": [
+      -1.55,
+      0.2,
+      0
+     ],
+     "r": 0.45,
+     "m": "poros",
+     "seg": 32
+    },
+    {
+     "p": "cincin",
+     "c": [
+      -1.65,
+      0.2,
+      0
+     ],
+     "sumbu": [
+      1,
+      0,
+      0
+     ],
+     "R": 0.452,
+     "t": 0.006,
+     "m": "gelap"
+    },
+    {
+     "p": "silinder",
+     "a": [
+      -1.79,
+      0.5424,
+      0.1112
+     ],
+     "b": [
+      -1.51,
+      0.5424,
+      0.1112
+     ],
+     "r": 0.032,
+     "m": "baut",
+     "seg": 6
+    },
+    {
+     "p": "silinder",
+     "a": [
+      -1.79,
+      0.4116,
+      0.2912
+     ],
+     "b": [
+      -1.51,
+      0.4116,
+      0.2912
+     ],
+     "r": 0.032,
+     "m": "baut",
+     "seg": 6
+    },
+    {
+     "p": "silinder",
+     "a": [
+      -1.79,
+      0.2,
+      0.36
+     ],
+     "b": [
+      -1.51,
+      0.2,
+      0.36
+     ],
+     "r": 0.032,
+     "m": "baut",
+     "seg": 6
+    },
+    {
+     "p": "silinder",
+     "a": [
+      -1.79,
+      -0.0116,
+      0.2912
+     ],
+     "b": [
+      -1.51,
+      -0.0116,
+      0.2912
+     ],
+     "r": 0.032,
+     "m": "baut",
+     "seg": 6
+    },
+    {
+     "p": "silinder",
+     "a": [
+      -1.79,
+      -0.1424,
+      0.1112
+     ],
+     "b": [
+      -1.51,
+      -0.1424,
+      0.1112
+     ],
+     "r": 0.032,
+     "m": "baut",
+     "seg": 6
+    },
+    {
+     "p": "silinder",
+     "a": [
+      -1.79,
+      -0.1424,
+      -0.1112
+     ],
+     "b": [
+      -1.51,
+      -0.1424,
+      -0.1112
+     ],
+     "r": 0.032,
+     "m": "baut",
+     "seg": 6
+    },
+    {
+     "p": "silinder",
+     "a": [
+      -1.79,
+      -0.0116,
+      -0.2912
+     ],
+     "b": [
+      -1.51,
+      -0.0116,
+      -0.2912
+     ],
+     "r": 0.032,
+     "m": "baut",
+     "seg": 6
+    },
+    {
+     "p": "silinder",
+     "a": [
+      -1.79,
+      0.2,
+      -0.36
+     ],
+     "b": [
+      -1.51,
+      0.2,
+      -0.36
+     ],
+     "r": 0.032,
+     "m": "baut",
+     "seg": 6
+    },
+    {
+     "p": "silinder",
+     "a": [
+      -1.79,
+      0.4116,
+      -0.2912
+     ],
+     "b": [
+      -1.51,
+      0.4116,
+      -0.2912
+     ],
+     "r": 0.032,
+     "m": "baut",
+     "seg": 6
+    },
+    {
+     "p": "silinder",
+     "a": [
+      -1.79,
+      0.5424,
+      -0.1112
+     ],
+     "b": [
+      -1.51,
+      0.5424,
+      -0.1112
+     ],
+     "r": 0.032,
+     "m": "baut",
+     "seg": 6
+    },
+    {
+     "p": "silinder",
+     "a": [
+      -1.55,
+      0.2,
+      0
+     ],
+     "b": [
+      2.45,
+      0.2,
+      0
+     ],
+     "r": 0.25,
+     "m": "poros"
+    },
+    {
+     "p": "silinder",
+     "a": [
+      2.0,
+      0.2,
+      0
+     ],
+     "b": [
+      2.2,
+      0.2,
+      0
+     ],
+     "r": 0.45,
+     "m": "poros",
+     "seg": 32
+    },
+    {
+     "p": "cincin",
+     "c": [
+      -0.6,
+      0.2,
+      0
+     ],
+     "sumbu": [
+      1,
+      0,
+      0
+     ],
+     "R": 0.252,
+     "t": 0.012,
+     "m": "kuning"
+    },
+    {
+     "p": "cincin",
+     "c": [
+      1.6,
+      0.2,
+      0
+     ],
+     "sumbu": [
+      1,
+      0,
+      0
+     ],
+     "R": 0.252,
+     "t": 0.012,
+     "m": "kuning"
+    }
+   ],
+   "kartu": {
+    "fungsi": "Meneruskan torsi dan dorongan baling-baling dari flens mesin induk ke propeller shaft di stern tube.",
+    "kenapa_di_sini": "Segaris dengan poros engkol M/E dan boss baling-baling (z 0), pusat poros sekitar 0,2 m di atas floor plates karena M/E duduk rendah di atas double bottom.",
+    "tersambung": [
+     "Flens kopling M/E (mesin-induk, ujung belakang)",
+     "Bantalan antara SH-IB",
+     "Propeller shaft di stern tube",
+     "Shaft earthing SH-EA"
+    ],
+    "bila_gagal": "Poros retak atau baut flens kendor membuat kapal kehilangan propulsi. Alignment yang salah memanaskan bantalan antara dan stern tube bearing."
+   },
+   "basis": "ESTIMATED",
+   "sumber": [
+    "S1",
+    "S2",
+    "S5"
+   ],
+   "menempel": [
+    "seal-stern-tube",
+    "bantalan-antara",
+    "shaft-earthing",
+    "pelindung-poros",
+    "tangga-seberang-poros"
+   ]
+  },
+  {
+   "id": "bantalan-antara",
+   "tag": "SH-IB",
+   "nama": "Bantalan antara (plummer bearing, half-case)",
+   "kategori": "bantalan",
+   "pos": [
+    3.6,
+    0.0,
+    3.2
+   ],
+   "rot_y": 0,
+   "bentuk": [
+    {
+     "p": "kotak",
+     "a": [
+      -0.5,
+      -1.3,
+      -0.75
+     ],
+     "b": [
+      0.5,
+      -0.5,
+      0.75
+     ],
+     "m": "bed",
+     "r": 0.02
+    },
+    {
+     "p": "kotak",
+     "a": [
+      -0.45,
+      -0.5,
+      -0.7
+     ],
+     "b": [
+      0.45,
+      -0.4,
+      0.7
+     ],
+     "m": "cat_gelap",
+     "r": 0.01
+    },
+    {
+     "p": "kotak",
+     "a": [
+      -0.35,
+      -0.4,
+      -0.6
+     ],
+     "b": [
+      0.35,
+      0.2,
+      0.6
+     ],
+     "m": "cat",
+     "r": 0.03
+    },
+    {
+     "p": "kotak",
+     "a": [
+      -0.4,
+      0.17,
+      -0.66
+     ],
+     "b": [
+      0.4,
+      0.23,
+      0.66
+     ],
+     "m": "cat_gelap",
+     "r": 0.01
+    },
+    {
+     "p": "silinder",
+     "a": [
+      -0.3,
+      0.2,
+      0
+     ],
+     "b": [
+      0.3,
+      0.2,
+      0
+     ],
+     "r": 0.55,
+     "m": "cat"
+    },
+    {
+     "p": "silinder",
+     "a": [
+      -0.23,
+      0.23,
+      -0.52
+     ],
+     "b": [
+      -0.23,
+      0.35,
+      -0.52
+     ],
+     "r": 0.035,
+     "m": "baut",
+     "seg": 6
+    },
+    {
+     "p": "silinder",
+     "a": [
+      -0.23,
+      -0.4,
+      -0.62
+     ],
+     "b": [
+      -0.23,
+      -0.32,
+      -0.62
+     ],
+     "r": 0.04,
+     "m": "baut",
+     "seg": 6
+    },
+    {
+     "p": "silinder",
+     "a": [
+      -0.23,
+      0.23,
+      0.52
+     ],
+     "b": [
+      -0.23,
+      0.35,
+      0.52
+     ],
+     "r": 0.035,
+     "m": "baut",
+     "seg": 6
+    },
+    {
+     "p": "silinder",
+     "a": [
+      -0.23,
+      -0.4,
+      0.62
+     ],
+     "b": [
+      -0.23,
+      -0.32,
+      0.62
+     ],
+     "r": 0.04,
+     "m": "baut",
+     "seg": 6
+    },
+    {
+     "p": "silinder",
+     "a": [
+      0.23,
+      0.23,
+      -0.52
+     ],
+     "b": [
+      0.23,
+      0.35,
+      -0.52
+     ],
+     "r": 0.035,
+     "m": "baut",
+     "seg": 6
+    },
+    {
+     "p": "silinder",
+     "a": [
+      0.23,
+      -0.4,
+      -0.62
+     ],
+     "b": [
+      0.23,
+      -0.32,
+      -0.62
+     ],
+     "r": 0.04,
+     "m": "baut",
+     "seg": 6
+    },
+    {
+     "p": "silinder",
+     "a": [
+      0.23,
+      0.23,
+      0.52
+     ],
+     "b": [
+      0.23,
+      0.35,
+      0.52
+     ],
+     "r": 0.035,
+     "m": "baut",
+     "seg": 6
+    },
+    {
+     "p": "silinder",
+     "a": [
+      0.23,
+      -0.4,
+      0.62
+     ],
+     "b": [
+      0.23,
+      -0.32,
+      0.62
+     ],
+     "r": 0.04,
+     "m": "baut",
+     "seg": 6
+    },
+    {
+     "p": "cincin",
+     "c": [
+      -0.33,
+      0.2,
+      0
+     ],
+     "sumbu": [
+      1,
+      0,
+      0
+     ],
+     "R": 0.27,
+     "t": 0.025,
+     "m": "karbon"
+    },
+    {
+     "p": "cincin",
+     "c": [
+      0.33,
+      0.2,
+      0
+     ],
+     "sumbu": [
+      1,
+      0,
+      0
+     ],
+     "R": 0.27,
+     "t": 0.025,
+     "m": "karbon"
+    },
+    {
+     "p": "kaca",
+     "a": [
+      -0.15,
+      0.03,
+      0.6
+     ],
+     "b": [
+      0.15,
+      0.16,
+      0.625
+     ]
+    },
+    {
+     "p": "kotak",
+     "a": [
+      -0.17,
+      0.01,
+      0.6
+     ],
+     "b": [
+      0.17,
+      0.18,
+      0.61
+     ],
+     "m": "gelap",
+     "r": 0.005
+    },
+    {
+     "p": "silinder",
+     "a": [
+      0.12,
+      0.7,
+      0.2
+     ],
+     "b": [
+      0.12,
+      1.02,
+      0.2
+     ],
+     "r": 0.022,
+     "m": "seng"
+    },
+    {
+     "p": "cincin",
+     "c": [
+      0.12,
+      1.08,
+      0.2
+     ],
+     "sumbu": [
+      0,
+      0,
+      1
+     ],
+     "R": 0.055,
+     "t": 0.012,
+     "m": "manometer"
+    },
+    {
+     "p": "papan",
+     "c": [
+      0.12,
+      1.08,
+      0.215
+     ],
+     "n": [
+      0,
+      0,
+      1
+     ],
+     "w": 0.1,
+     "h": 0.1,
+     "teks": "°C",
+     "warna": "#f4f4ee",
+     "warna_teks": "#111111"
+    },
+    {
+     "p": "silinder",
+     "a": [
+      -0.15,
+      0.7,
+      -0.15
+     ],
+     "b": [
+      -0.15,
+      0.85,
+      -0.15
+     ],
+     "r": 0.05,
+     "m": "merah"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      -0.06,
+      0.68,
+      0.3
+     ],
+     "b": [
+      0.06,
+      0.8,
+      0.42
+     ],
+     "m": "abu",
+     "r": 0.01
+    },
+    {
+     "p": "pipa",
+     "titik": [
+      [
+       0.0,
+       0.8,
+       0.36
+      ],
+      [
+       0.0,
+       0.95,
+       0.36
+      ],
+      [
+       0.0,
+       0.95,
+       0.75
+      ],
+      [
+       0.0,
+       0.02,
+       0.75
+      ]
+     ],
+     "r": 0.012,
+     "m": "kabel"
+    },
+    {
+     "p": "papan",
+     "c": [
+      0.0,
+      0.45,
+      0.5
+     ],
+     "n": [
+      0,
+      0,
+      1
+     ],
+     "w": 0.5,
+     "h": 0.08,
+     "teks": "INTERMEDIATE BEARING"
+    }
+   ],
+   "kartu": {
+    "fungsi": "Menyangga berat poros antara di antara flens M/E dan stern tube agar poros tidak melendut.",
+    "kenapa_di_sini": "Di tengah bentang poros antara, di atas stool yang dilas ke tank top; posisi akhirnya ditentukan perhitungan shaft alignment.",
+    "tersambung": [
+     "Poros antara SH-IS",
+     "Sensor suhu ke alarm ECR",
+     "Oli bak sendiri (sight glass)"
+    ],
+    "bila_gagal": "Oli habis atau alignment berubah membuat white metal meleleh, suhu bantalan alarm dan M/E harus diperlambat."
+   },
+   "basis": "GENERIC_ONLY",
+   "sumber": [
+    "S2",
+    "S5"
+   ],
+   "menempel": [
+    "poros-antara",
+    "pelindung-poros"
+   ]
+  },
+  {
+   "id": "seal-stern-tube",
+   "tag": "ST-FS",
+   "nama": "Seal depan stern tube (forward seal) dan ujung stern tube",
+   "kategori": "seal",
+   "pos": [
+    0.45,
+    0.0,
+    3.2
+   ],
+   "rot_y": 0,
+   "bentuk": [
+    {
+     "p": "kotak",
+     "a": [
+      -0.45,
+      -0.5,
+      -0.7
+     ],
+     "b": [
+      -0.39,
+      0.9,
+      0.7
+     ],
+     "m": "oksida",
+     "r": 0.01
+    },
+    {
+     "p": "silinder",
+     "a": [
+      -0.39,
+      -0.4,
+      -0.6
+     ],
+     "b": [
+      -0.33,
+      -0.4,
+      -0.6
+     ],
+     "r": 0.03,
+     "m": "baut",
+     "seg": 6
+    },
+    {
+     "p": "silinder",
+     "a": [
+      -0.39,
+      -0.4,
+      0.6
+     ],
+     "b": [
+      -0.33,
+      -0.4,
+      0.6
+     ],
+     "r": 0.03,
+     "m": "baut",
+     "seg": 6
+    },
+    {
+     "p": "silinder",
+     "a": [
+      -0.39,
+      0.8,
+      -0.6
+     ],
+     "b": [
+      -0.33,
+      0.8,
+      -0.6
+     ],
+     "r": 0.03,
+     "m": "baut",
+     "seg": 6
+    },
+    {
+     "p": "silinder",
+     "a": [
+      -0.39,
+      0.8,
+      0.6
+     ],
+     "b": [
+      -0.33,
+      0.8,
+      0.6
+     ],
+     "r": 0.03,
+     "m": "baut",
+     "seg": 6
+    },
+    {
+     "p": "kotak",
+     "a": [
+      -0.39,
+      -0.22,
+      -0.42
+     ],
+     "b": [
+      0.15,
+      0.62,
+      0.42
+     ],
+     "m": "oksida",
+     "r": 0.16
+    },
+    {
+     "p": "silinder",
+     "a": [
+      0.15,
+      0.2,
+      0
+     ],
+     "b": [
+      0.3,
+      0.2,
+      0
+     ],
+     "r": 0.55,
+     "m": "oksida",
+     "seg": 32
+    },
+    {
+     "p": "silinder",
+     "a": [
+      0.3,
+      0.2,
+      0
+     ],
+     "b": [
+      0.5,
+      0.2,
+      0
+     ],
+     "r": 0.45,
+     "m": "oksida",
+     "seg": 32
+    },
+    {
+     "p": "silinder",
+     "a": [
+      0.3,
+      0.683,
+      0.1294
+     ],
+     "b": [
+      0.35,
+      0.683,
+      0.1294
+     ],
+     "r": 0.025,
+     "m": "baut",
+     "seg": 6
+    },
+    {
+     "p": "silinder",
+     "a": [
+      0.3,
+      0.5536,
+      0.3536
+     ],
+     "b": [
+      0.35,
+      0.5536,
+      0.3536
+     ],
+     "r": 0.025,
+     "m": "baut",
+     "seg": 6
+    },
+    {
+     "p": "silinder",
+     "a": [
+      0.3,
+      0.3294,
+      0.483
+     ],
+     "b": [
+      0.35,
+      0.3294,
+      0.483
+     ],
+     "r": 0.025,
+     "m": "baut",
+     "seg": 6
+    },
+    {
+     "p": "silinder",
+     "a": [
+      0.3,
+      0.0706,
+      0.483
+     ],
+     "b": [
+      0.35,
+      0.0706,
+      0.483
+     ],
+     "r": 0.025,
+     "m": "baut",
+     "seg": 6
+    },
+    {
+     "p": "silinder",
+     "a": [
+      0.3,
+      -0.1536,
+      0.3536
+     ],
+     "b": [
+      0.35,
+      -0.1536,
+      0.3536
+     ],
+     "r": 0.025,
+     "m": "baut",
+     "seg": 6
+    },
+    {
+     "p": "silinder",
+     "a": [
+      0.3,
+      -0.283,
+      0.1294
+     ],
+     "b": [
+      0.35,
+      -0.283,
+      0.1294
+     ],
+     "r": 0.025,
+     "m": "baut",
+     "seg": 6
+    },
+    {
+     "p": "silinder",
+     "a": [
+      0.3,
+      -0.283,
+      -0.1294
+     ],
+     "b": [
+      0.35,
+      -0.283,
+      -0.1294
+     ],
+     "r": 0.025,
+     "m": "baut",
+     "seg": 6
+    },
+    {
+     "p": "silinder",
+     "a": [
+      0.3,
+      -0.1536,
+      -0.3536
+     ],
+     "b": [
+      0.35,
+      -0.1536,
+      -0.3536
+     ],
+     "r": 0.025,
+     "m": "baut",
+     "seg": 6
+    },
+    {
+     "p": "silinder",
+     "a": [
+      0.3,
+      0.0706,
+      -0.483
+     ],
+     "b": [
+      0.35,
+      0.0706,
+      -0.483
+     ],
+     "r": 0.025,
+     "m": "baut",
+     "seg": 6
+    },
+    {
+     "p": "silinder",
+     "a": [
+      0.3,
+      0.3294,
+      -0.483
+     ],
+     "b": [
+      0.35,
+      0.3294,
+      -0.483
+     ],
+     "r": 0.025,
+     "m": "baut",
+     "seg": 6
+    },
+    {
+     "p": "silinder",
+     "a": [
+      0.3,
+      0.5536,
+      -0.3536
+     ],
+     "b": [
+      0.35,
+      0.5536,
+      -0.3536
+     ],
+     "r": 0.025,
+     "m": "baut",
+     "seg": 6
+    },
+    {
+     "p": "silinder",
+     "a": [
+      0.3,
+      0.683,
+      -0.1294
+     ],
+     "b": [
+      0.35,
+      0.683,
+      -0.1294
+     ],
+     "r": 0.025,
+     "m": "baut",
+     "seg": 6
+    },
+    {
+     "p": "cincin",
+     "c": [
+      0.505,
+      0.2,
+      0
+     ],
+     "sumbu": [
+      1,
+      0,
+      0
+     ],
+     "R": 0.29,
+     "t": 0.02,
+     "m": "karbon"
+    },
+    {
+     "p": "pipa",
+     "titik": [
+      [
+       0.4,
+       0.65,
+       0.15
+      ],
+      [
+       0.4,
+       0.9,
+       0.15
+      ],
+      [
+       0.4,
+       0.9,
+       0.75
+      ],
+      [
+       0.4,
+       4.55,
+       0.75
+      ]
+     ],
+     "r": 0.022,
+     "m": "p_lo"
+    },
+    {
+     "p": "silinder",
+     "a": [
+      0.4,
+      1.6,
+      0.75
+     ],
+     "b": [
+      0.4,
+      1.75,
+      0.75
+     ],
+     "r": 0.04,
+     "m": "p_lo"
+    },
+    {
+     "p": "cincin",
+     "c": [
+      0.4,
+      1.82,
+      0.75
+     ],
+     "sumbu": [
+      0,
+      1,
+      0
+     ],
+     "R": 0.06,
+     "t": 0.008,
+     "m": "merah"
+    },
+    {
+     "p": "pipa",
+     "titik": [
+      [
+       0.35,
+       -0.25,
+       -0.15
+      ],
+      [
+       0.35,
+       -1.0,
+       -0.15
+      ]
+     ],
+     "r": 0.018,
+     "m": "p_lo"
+    },
+    {
+     "p": "papan",
+     "c": [
+      -0.13,
+      0.8,
+      0.43
+     ],
+     "n": [
+      0,
+      0,
+      1
+     ],
+     "w": 0.4,
+     "h": 0.08,
+     "teks": "STERN TUBE SEAL"
+    },
+    {
+     "p": "papan",
+     "c": [
+      0.47,
+      1.3,
+      0.75
+     ],
+     "n": [
+      1,
+      0,
+      0
+     ],
+     "w": 0.36,
+     "h": 0.07,
+     "teks": "KE HEADER TANK",
+     "warna": "#c9871c",
+     "warna_teks": "#111111"
+    }
+   ],
+   "kartu": {
+    "fungsi": "Menahan oli pelumas stern tube agar tidak bocor ke kamar mesin di titik poros keluar dari stern tube.",
+    "kenapa_di_sini": "Di sekat belakang kamar mesin (aft peak bulkhead), tempat stern tube berakhir dan poros masuk ke kamar mesin.",
+    "tersambung": [
+     "Header tank stern tube di geladak 3 belakang (gravitasi, di luar zona)",
+     "Tangki drain stern tube",
+     "Poros SH-IS / propeller shaft"
+    ],
+    "bila_gagal": "Oli bocor ke bilga dan header tank cepat turun. Bila tekanan oli hilang, air laut dapat masuk ke bearing stern tube."
+   },
+   "basis": "GENERIC_ONLY",
+   "sumber": [
+    "S3"
+   ],
+   "menempel": [
+    "poros-antara"
+   ]
+  },
+  {
+   "id": "shaft-earthing",
+   "tag": "SH-EA",
+   "nama": "Shaft earthing device (slip ring + sikat)",
+   "kategori": "listrik",
+   "pos": [
+    2.1,
+    0.0,
+    3.7
+   ],
+   "rot_y": 0,
+   "bentuk": [
+    {
+     "p": "silinder",
+     "a": [
+      -0.06,
+      0.2,
+      -0.5
+     ],
+     "b": [
+      0.06,
+      0.2,
+      -0.5
+     ],
+     "r": 0.31,
+     "m": "tembaga",
+     "seg": 32
+    },
+    {
+     "p": "cincin",
+     "c": [
+      0.0,
+      0.2,
+      -0.5
+     ],
+     "sumbu": [
+      1,
+      0,
+      0
+     ],
+     "R": 0.31,
+     "t": 0.02,
+     "m": "perak"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      -0.12,
+      0.0,
+      -0.05
+     ],
+     "b": [
+      0.12,
+      1.15,
+      0.07
+     ],
+     "m": "abu",
+     "r": 0.01
+    },
+    {
+     "p": "kotak",
+     "a": [
+      -0.2,
+      0.0,
+      -0.12
+     ],
+     "b": [
+      0.2,
+      0.04,
+      0.14
+     ],
+     "m": "bed",
+     "r": 0.005
+    },
+    {
+     "p": "kotak",
+     "a": [
+      -0.04,
+      0.7,
+      -0.62
+     ],
+     "b": [
+      0.04,
+      0.78,
+      -0.05
+     ],
+     "m": "abu",
+     "r": 0.005
+    },
+    {
+     "p": "kotak",
+     "a": [
+      -0.03,
+      0.51,
+      -0.605
+     ],
+     "b": [
+      0.03,
+      0.7,
+      -0.555
+     ],
+     "m": "karbon",
+     "r": 0.003
+    },
+    {
+     "p": "kotak",
+     "a": [
+      -0.03,
+      0.51,
+      -0.445
+     ],
+     "b": [
+      0.03,
+      0.7,
+      -0.395
+     ],
+     "m": "karbon",
+     "r": 0.003
+    },
+    {
+     "p": "kotak",
+     "a": [
+      -0.13,
+      0.82,
+      0.07
+     ],
+     "b": [
+      0.13,
+      1.1,
+      0.16
+     ],
+     "m": "abu",
+     "r": 0.01
+    },
+    {
+     "p": "papan",
+     "c": [
+      0.0,
+      0.99,
+      0.165
+     ],
+     "n": [
+      0,
+      0,
+      1
+     ],
+     "w": 0.12,
+     "h": 0.1,
+     "teks": "mV",
+     "warna": "#f4f4ee",
+     "warna_teks": "#111111"
+    },
+    {
+     "p": "pipa",
+     "titik": [
+      [
+       0.0,
+       0.9,
+       0.01
+      ],
+      [
+       0.0,
+       0.0,
+       0.01
+      ]
+     ],
+     "r": 0.012,
+     "m": "kabel"
+    },
+    {
+     "p": "papan",
+     "c": [
+      0.0,
+      1.0,
+      -0.06
+     ],
+     "n": [
+      0,
+      0,
+      -1
+     ],
+     "w": 0.4,
+     "h": 0.07,
+     "teks": "SHAFT EARTHING"
+    }
+   ],
+   "kartu": {
+    "fungsi": "Mengalirkan muatan listrik poros ke lambung lewat sikat perak-grafit pada slip ring tembaga, sehingga proteksi katodik juga melindungi baling-baling.",
+    "kenapa_di_sini": "Di poros dekat stern tube, di depan flens kopling, agar arus tidak lewat bearing stern tube; tiang dudukan di sisi kanan agar jalur seberang tetap bebas.",
+    "tersambung": [
+     "Poros SH-IS",
+     "Kabel earthing ke lambung",
+     "mV-meter (tegangan poros-lambung)"
+    ],
+    "bila_gagal": "Sikat aus atau ring kotor membuat tegangan poros naik dan arus mengalir lewat bearing, permukaan bearing berlubang (pitting)."
+   },
+   "basis": "DOCUMENTED",
+   "sumber": [
+    "S4"
+   ],
+   "menempel": [
+    "poros-antara"
+   ]
+  },
+  {
+   "id": "pelindung-poros",
+   "tag": "SH-GD",
+   "nama": "Pelindung poros dan coupling guard",
+   "kategori": "pengaman",
+   "pos": [
+    4.1,
+    0.0,
+    3.2
+   ],
+   "rot_y": 0,
+   "bentuk": [
+    {
+     "p": "grating",
+     "a": [
+      -1.8,
+      0.62,
+      -0.46
+     ],
+     "b": [
+      -0.95,
+      0.65,
+      0.46
+     ]
+    },
+    {
+     "p": "grating",
+     "a": [
+      -1.8,
+      0.0,
+      -0.475
+     ],
+     "b": [
+      -0.95,
+      0.62,
+      -0.445
+     ]
+    },
+    {
+     "p": "kotak",
+     "a": [
+      -1.8,
+      0.62,
+      -0.49
+     ],
+     "b": [
+      -0.95,
+      0.66,
+      -0.43
+     ],
+     "m": "kuning",
+     "r": 0.005
+    },
+    {
+     "p": "grating",
+     "a": [
+      -1.8,
+      0.0,
+      0.445
+     ],
+     "b": [
+      -0.95,
+      0.62,
+      0.475
+     ]
+    },
+    {
+     "p": "kotak",
+     "a": [
+      -1.8,
+      0.62,
+      0.43
+     ],
+     "b": [
+      -0.95,
+      0.66,
+      0.49
+     ],
+     "m": "kuning",
+     "r": 0.005
+    },
+    {
+     "p": "papan",
+     "c": [
+      -1.375,
+      0.32,
+      0.48
+     ],
+     "n": [
+      0,
+      0,
+      1
+     ],
+     "w": 0.5,
+     "h": 0.12,
+     "teks": "AWAS POROS BERPUTAR",
+     "warna": "#f2c14e",
+     "warna_teks": "#111111"
+    },
+    {
+     "p": "grating",
+     "a": [
+      0.0,
+      0.62,
+      -0.46
+     ],
+     "b": [
+      0.9,
+      0.65,
+      0.46
+     ]
+    },
+    {
+     "p": "grating",
+     "a": [
+      0.0,
+      0.0,
+      -0.475
+     ],
+     "b": [
+      0.9,
+      0.62,
+      -0.445
+     ]
+    },
+    {
+     "p": "kotak",
+     "a": [
+      0.0,
+      0.62,
+      -0.49
+     ],
+     "b": [
+      0.9,
+      0.66,
+      -0.43
+     ],
+     "m": "kuning",
+     "r": 0.005
+    },
+    {
+     "p": "grating",
+     "a": [
+      0.0,
+      0.0,
+      0.445
+     ],
+     "b": [
+      0.9,
+      0.62,
+      0.475
+     ]
+    },
+    {
+     "p": "kotak",
+     "a": [
+      0.0,
+      0.62,
+      0.43
+     ],
+     "b": [
+      0.9,
+      0.66,
+      0.49
+     ],
+     "m": "kuning",
+     "r": 0.005
+    },
+    {
+     "p": "papan",
+     "c": [
+      0.45,
+      0.32,
+      0.48
+     ],
+     "n": [
+      0,
+      0,
+      1
+     ],
+     "w": 0.5,
+     "h": 0.12,
+     "teks": "AWAS POROS BERPUTAR",
+     "warna": "#f2c14e",
+     "warna_teks": "#111111"
+    },
+    {
+     "p": "kotak",
+     "a": [
+      0.9,
+      0.77,
+      -0.62
+     ],
+     "b": [
+      1.8,
+      0.8,
+      0.62
+     ],
+     "m": "kuning",
+     "r": 0.005
+    },
+    {
+     "p": "kotak",
+     "a": [
+      0.9,
+      -0.4,
+      -0.635
+     ],
+     "b": [
+      1.8,
+      0.8,
+      -0.605
+     ],
+     "m": "kuning",
+     "r": 0.005
+    },
+    {
+     "p": "kotak",
+     "a": [
+      0.9,
+      -0.4,
+      0.605
+     ],
+     "b": [
+      1.8,
+      0.8,
+      0.635
+     ],
+     "m": "kuning",
+     "r": 0.005
+    },
+    {
+     "p": "kotak",
+     "a": [
+      0.9,
+      -0.4,
+      -0.62
+     ],
+     "b": [
+      0.93,
+      0.8,
+      -0.28
+     ],
+     "m": "kuning",
+     "r": 0.005
+    },
+    {
+     "p": "kotak",
+     "a": [
+      0.9,
+      -0.4,
+      0.28
+     ],
+     "b": [
+      0.93,
+      0.8,
+      0.62
+     ],
+     "m": "kuning",
+     "r": 0.005
+    },
+    {
+     "p": "papan",
+     "c": [
+      1.35,
+      0.45,
+      0.64
+     ],
+     "n": [
+      0,
+      0,
+      1
+     ],
+     "w": 0.5,
+     "h": 0.12,
+     "teks": "COUPLING GUARD",
+     "warna": "#f2c14e",
+     "warna_teks": "#111111"
+    }
+   ],
+   "kartu": {
+    "fungsi": "Mencegah pakaian, kain majun atau tangan tertarik poros dan baut flens yang berputar.",
+    "kenapa_di_sini": "Menutup bagian poros yang terbuka di atas floor plates; dibuka di bantalan antara dan shaft earthing agar bisa diperiksa saat jaga.",
+    "tersambung": [
+     "Poros SH-IS",
+     "Coupling guard M/E (kartu mesin-induk)",
+     "Tangga seberang poros"
+    ],
+    "bila_gagal": "Tanpa pelindung, awak mesin bisa terlilit poros: kecelakaan berat. Guard yang lepas bisa menyentuh poros dan menimbulkan bunyi/panas."
+   },
+   "basis": "GENERIC_ONLY",
+   "sumber": [
+    "S5"
+   ],
+   "menempel": [
+    "poros-antara",
+    "bantalan-antara",
+    "tangga-seberang-poros",
+    "shaft-earthing"
+   ]
+  },
+  {
+   "id": "tangga-seberang-poros",
+   "tag": "SH-SO",
+   "nama": "Tangga seberang poros (step-over bridge)",
+   "kategori": "akses",
+   "pos": [
+    2.73,
+    0.0,
+    3.2
+   ],
+   "rot_y": 0,
+   "bentuk": [
+    {
+     "p": "grating",
+     "a": [
+      -0.28,
+      0.9,
+      -0.62
+     ],
+     "b": [
+      0.27,
+      0.95,
+      0.62
+     ]
+    },
+    {
+     "p": "grating",
+     "a": [
+      -0.28,
+      0.55,
+      -0.62
+     ],
+     "b": [
+      0.27,
+      0.6,
+      -0.88
+     ]
+    },
+    {
+     "p": "grating",
+     "a": [
+      -0.28,
+      0.25,
+      -0.88
+     ],
+     "b": [
+      0.27,
+      0.3,
+      -1.14
+     ]
+    },
+    {
+     "p": "kotak",
+     "a": [
+      -0.3,
+      0.0,
+      -1.16
+     ],
+     "b": [
+      -0.26,
+      0.95,
+      -1.12
+     ],
+     "m": "kuning",
+     "r": 0.004
+    },
+    {
+     "p": "kotak",
+     "a": [
+      0.25,
+      0.0,
+      -1.16
+     ],
+     "b": [
+      0.29,
+      0.95,
+      -1.12
+     ],
+     "m": "kuning",
+     "r": 0.004
+    },
+    {
+     "p": "grating",
+     "a": [
+      -0.28,
+      0.55,
+      0.62
+     ],
+     "b": [
+      0.27,
+      0.6,
+      0.88
+     ]
+    },
+    {
+     "p": "grating",
+     "a": [
+      -0.28,
+      0.25,
+      0.88
+     ],
+     "b": [
+      0.27,
+      0.3,
+      1.14
+     ]
+    },
+    {
+     "p": "kotak",
+     "a": [
+      -0.3,
+      0.0,
+      1.12
+     ],
+     "b": [
+      -0.26,
+      0.95,
+      1.16
+     ],
+     "m": "kuning",
+     "r": 0.004
+    },
+    {
+     "p": "kotak",
+     "a": [
+      0.25,
+      0.0,
+      1.12
+     ],
+     "b": [
+      0.29,
+      0.95,
+      1.16
+     ],
+     "m": "kuning",
+     "r": 0.004
+    },
+    {
+     "p": "kotak",
+     "a": [
+      -0.305,
+      0.8,
+      -0.62
+     ],
+     "b": [
+      -0.275,
+      0.95,
+      0.62
+     ],
+     "m": "kuning",
+     "r": 0.004
+    },
+    {
+     "p": "pagar",
+     "titik": [
+      [
+       -0.29,
+       0.3,
+       -1.14
+      ],
+      [
+       -0.29,
+       0.95,
+       -0.62
+      ],
+      [
+       -0.29,
+       0.95,
+       0.62
+      ],
+      [
+       -0.29,
+       0.3,
+       1.14
+      ]
+     ],
+     "tinggi": 1.0
+    },
+    {
+     "p": "kotak",
+     "a": [
+      0.265,
+      0.8,
+      -0.62
+     ],
+     "b": [
+      0.295,
+      0.95,
+      0.62
+     ],
+     "m": "kuning",
+     "r": 0.004
+    },
+    {
+     "p": "pagar",
+     "titik": [
+      [
+       0.28,
+       0.3,
+       -1.14
+      ],
+      [
+       0.28,
+       0.95,
+       -0.62
+      ],
+      [
+       0.28,
+       0.95,
+       0.62
+      ],
+      [
+       0.28,
+       0.3,
+       1.14
+      ]
+     ],
+     "tinggi": 1.0
+    }
+   ],
+   "kartu": {
+    "fungsi": "Jalan aman menyeberangi poros dari sisi kiri (OWS, kompresor) ke sisi kanan (pompa) di belakang M/E.",
+    "kenapa_di_sini": "Di bentang poros antara yang bebas, di antara shaft earthing dan bantalan antara, sehingga orang tidak melangkahi pelindung poros.",
+    "tersambung": [
+     "Floor plates lantai 1 kiri dan kanan",
+     "Pelindung poros SH-GD"
+    ],
+    "bila_gagal": "Tanpa tangga, awak melangkahi atau berdiri di atas guard poros yang berputar; risiko tergelincir dan terlilit."
+   },
+   "basis": "GENERIC_ONLY",
+   "sumber": [
+    "S5"
+   ],
+   "menempel": [
+    "pelindung-poros",
+    "poros-antara",
+    "shaft-earthing",
+    "bantalan-antara"
+   ]
+  },
+  {
+   "id": "jembatan-sumur-kanan",
+   "tag": "ME-FP1",
+   "nama": "Pelat jembatan tepi sumur M/E kanan (sisi kendali)",
+   "kategori": "platform",
+   "pos": [
+    11.7,
+    0.0,
+    6.06
+   ],
+   "rot_y": 0,
+   "bentuk": [
+    {
+     "p": "grating",
+     "a": [
+      -5.8,
+      -0.05,
+      -0.14
+     ],
+     "b": [
+      5.8,
+      0.0,
+      0.14
+     ]
+    },
+    {
+     "p": "kotak",
+     "a": [
+      -5.8,
+      0.0,
+      0.12
+     ],
+     "b": [
+      5.8,
+      0.005,
+      0.14
+     ],
+     "m": "kuning",
+     "r": 0.0
+    },
+    {
+     "p": "kotak",
+     "a": [
+      -5.43,
+      -0.12,
+      -0.14
+     ],
+     "b": [
+      -5.37,
+      -0.05,
+      0.14
+     ],
+     "m": "bed",
+     "r": 0.004
+    },
+    {
+     "p": "kotak",
+     "a": [
+      -0.03,
+      -0.12,
+      -0.14
+     ],
+     "b": [
+      0.03,
+      -0.05,
+      0.14
+     ],
+     "m": "bed",
+     "r": 0.004
+    },
+    {
+     "p": "kotak",
+     "a": [
+      5.37,
+      -0.12,
+      -0.14
+     ],
+     "b": [
+      5.43,
+      -0.05,
+      0.14
+     ],
+     "m": "bed",
+     "r": 0.004
+    }
+   ],
+   "kartu": {
+    "fungsi": "Menutup celah antara galeri lantai M/E dan tepi floor plates sehingga jalan di samping M/E menyatu.",
+    "kenapa_di_sini": "Sepanjang tepi sumur M/E di lantai 1; celah ini muncul karena lebar M/E (±2,7 m) lebih sempit dari bukaan sumur (±3,0 m).",
+    "tersambung": [
+     "Galeri lantai mesin induk (kartu mesin-induk)",
+     "Floor plates lantai 1"
+    ],
+    "bila_gagal": "Celah terbuka ke dasar sumur M/E: awak bisa terperosok saat memeriksa pintu crankcase atau scavenge drain."
+   },
+   "basis": "ESTIMATED",
+   "sumber": [
+    "S5"
+   ],
+   "rintangan": false
+  },
+  {
+   "id": "jembatan-sumur-kiri",
+   "tag": "ME-FP2",
+   "nama": "Pelat jembatan tepi sumur M/E kiri (sisi buang)",
+   "kategori": "platform",
+   "pos": [
+    11.7,
+    0.0,
+    0.34
+   ],
+   "rot_y": 0,
+   "bentuk": [
+    {
+     "p": "grating",
+     "a": [
+      -5.8,
+      -0.05,
+      -0.14
+     ],
+     "b": [
+      5.8,
+      0.0,
+      0.14
+     ]
+    },
+    {
+     "p": "kotak",
+     "a": [
+      -5.8,
+      0.0,
+      -0.14
+     ],
+     "b": [
+      5.8,
+      0.005,
+      -0.12
+     ],
+     "m": "kuning",
+     "r": 0.0
+    },
+    {
+     "p": "kotak",
+     "a": [
+      -5.43,
+      -0.12,
+      -0.14
+     ],
+     "b": [
+      -5.37,
+      -0.05,
+      0.14
+     ],
+     "m": "bed",
+     "r": 0.004
+    },
+    {
+     "p": "kotak",
+     "a": [
+      -0.03,
+      -0.12,
+      -0.14
+     ],
+     "b": [
+      0.03,
+      -0.05,
+      0.14
+     ],
+     "m": "bed",
+     "r": 0.004
+    },
+    {
+     "p": "kotak",
+     "a": [
+      5.37,
+      -0.12,
+      -0.14
+     ],
+     "b": [
+      5.43,
+      -0.05,
+      0.14
+     ],
+     "m": "bed",
+     "r": 0.004
+    }
+   ],
+   "kartu": {
+    "fungsi": "Menutup celah antara galeri lantai M/E dan tepi floor plates sehingga jalan di samping M/E menyatu.",
+    "kenapa_di_sini": "Sepanjang tepi sumur M/E di lantai 1; celah ini muncul karena lebar M/E (±2,7 m) lebih sempit dari bukaan sumur (±3,0 m).",
+    "tersambung": [
+     "Galeri lantai mesin induk (kartu mesin-induk)",
+     "Floor plates lantai 1"
+    ],
+    "bila_gagal": "Celah terbuka ke dasar sumur M/E: awak bisa terperosok saat memeriksa pintu crankcase atau scavenge drain."
+   },
+   "basis": "ESTIMATED",
+   "sumber": [
+    "S5"
+   ],
+   "rintangan": false
+  }
+ ],
+ "sumber": [
+  {
+   "id": "S1",
+   "judul": "Everllence/MAN ES — ME engine description 50-35ME-C9 (199 05 61-7)",
+   "url": "https://man-es.com/applications/projectguides/2stroke/content/199056174.pdf",
+   "dipakai_untuk": "Flens ujung belakang poros engkol untuk turning wheel dan kopling intermediate shaft; thrust diteruskan ke lambung lewat bedplate",
+   "batas": "Dibaca lewat ringkasan; tidak memberi ukuran poros"
+  },
+  {
+   "id": "S2",
+   "judul": "Marine Insight — Marine propeller shaft design and construction",
+   "url": "https://www.marineinsight.com/naval-architecture/marine-propeller-shaft-design-and-construction/",
+   "dipakai_untuk": "Urutan thrust shaft–intermediate shaft–tail shaft, bantalan half-case",
+   "batas": "Artikel populer tanpa angka ukuran"
+  },
+  {
+   "id": "S3",
+   "judul": "Marine Insight — Understanding stern tube arrangement on ships",
+   "url": "https://www.marineinsight.com/understanding-stern-tube-arrangement-on-ships/",
+   "dipakai_untuk": "Seal stern tube, header tank 2–3 m di atas garis air",
+   "batas": "Artikel populer; letak seal depan/belakang tidak dirinci"
+  },
+  {
+   "id": "S4",
+   "judul": "Wärtsilä Encyclopedia — Shaft earthing device",
+   "url": "https://www.wartsila.com/encyclopedia/term/shaft-earthing-device",
+   "dipakai_untuk": "Slip ring tembaga berjalur perak, sepasang sikat perak-grafit, alasan earthing",
+   "batas": "Posisi di poros tidak disebut; ukuran estimasi"
+  },
+  {
+   "id": "S5",
+   "judul": "Riset zona me-lantai (produksi/kamar-mesin-r01/agensi/referensi/zona/me-lantai.md)",
+   "dipakai_untuk": "Tata letak, ukuran estimasi dan keputusan koordinator (poros y 1,5, lebar M/E ±2,7)",
+   "batas": "Ringkasan riset internal; ukuran ESTIMATED/GENERIC_ONLY"
+  }
+ ]
+}

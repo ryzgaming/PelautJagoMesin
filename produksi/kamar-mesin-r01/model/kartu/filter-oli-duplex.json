@@ -1,0 +1,58 @@
+{
+  "schema": "kamar-mesin/kartu@1",
+  "id": "filter-oli-duplex",
+  "nama": "Filter LO duplex (bentuk perwakilan)",
+  "peran": [
+    "filter-oli"
+  ],
+  "status": "BENTUK_PERWAKILAN",
+  "basis": "Dua rumah filter dengan katup pindah; ukuran estimasi.",
+  "kotak": {
+    "min": [
+      -0.45,
+      0.0,
+      -0.25
+    ],
+    "max": [
+      0.45,
+      1.0,
+      0.25
+    ]
+  },
+  "bentuk": {
+    "jenis": "filter-duplex",
+    "warna": "#7fa98d"
+  },
+  "port": [
+    {
+      "id": "masuk",
+      "pos": [
+        -0.45,
+        0.55,
+        0.0
+      ],
+      "normal": [
+        -1,
+        0,
+        0
+      ],
+      "dn": 80,
+      "basis": "ESTIMASI"
+    },
+    {
+      "id": "keluar",
+      "pos": [
+        0.45,
+        0.55,
+        0.0
+      ],
+      "normal": [
+        1,
+        0,
+        0
+      ],
+      "dn": 80,
+      "basis": "ESTIMASI"
+    }
+  ]
+}

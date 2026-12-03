@@ -26,6 +26,16 @@ test('MAN candidate blobs remain admin-only, content-addressed and streamed unch
  }
  const other=handler();assert.equal((await call(other,'tanabe-h74',revision)).status,404);assert.equal(other.requests.length,0);
 });
+test('new geometry drafts use the separate admin RPC without changing active products',async()=>{
+ const hash='c'.repeat(64),revision='blob-'+hash;
+ for(const id of ['desmi-nslh-review','taiko-hd300b-review','mitsubishi-sjh-review','cat-3512c-review','jwp-26-c80-review','kamar-mesin-review']){
+  const f=handler(),response=await call(f,id,revision);assert.equal(response.status,200);assert.equal(f.touched(),0);
+  assert.equal(f.requests[0].url,'https://db.invalid/rest/v1/rpc/alur_read_draft_review');
+  assert.deepEqual(JSON.parse(f.requests[0].opts.body),{p_model:id,p_hash:hash});
+  for(const status of [401,403]){const denied=handler(status);assert.equal((await call(denied,id,revision)).status,status);assert.equal(denied.requests.length,0);}
+ }
+ for(const id of ['pending-cat-3512c-review','desmi-nslh','unlisted-review']){const f=handler();assert.equal((await call(f,id,revision)).status,404);assert.equal(f.requests.length,0);}
+});
 test('canonical shell has no private model data and no stacked revisions',()=>{const root='apps/alur-workflow/src/features/publisher/review-runtime/';const shell=fs.readFileSync(root+'viewer.html','utf8'),tours=JSON.parse(fs.readFileSync(root+'tours.json','utf8'));assert(shell.length<250000);assert(!shell.includes('"glb":"'));assert(!shell.includes('"catalog":{"parts"'));assert.equal((shell.match(/@@OM_PAYLOAD@@/g)||[]).length,1);assert.deepEqual(Object.values(tours).map(t=>t.steps.length).sort((a,b)=>a-b),[6,9,9]);const edge=fs.readFileSync('apps/alur-workflow/functions/api/model-review.ts','utf8');assert(!/buildR\d+Review|\.json\(\)|\.text\(\)|DecompressionStream|atob\(/.test(edge));});
 
 test('shared tour defaults to focus without isolation and keeps a single transport outside optional details',()=>{const shell=fs.readFileSync('apps/alur-workflow/src/features/publisher/review-runtime/viewer.html','utf8');assert(shell.includes("tourView=focusRecipeIds().length?'detail':'context'"));assert(shell.includes("r11Sync();setTourDetails(false);$('tour-transport').hidden=false"));assert(shell.includes("if(!tourActive||!tourStep||tourView!=='isolate')return true"));for(const id of ['tour-box','tour-transport','tour-progress','tour-controls','tour-play','tour-close','tour-details-toggle'])assert.equal((shell.match(new RegExp('id="'+id+'"','g'))||[]).length,1,id);const detail=/<section id="tour-box" hidden[\s\S]*?<\/section>/.exec(shell);const transport=/<div id="tour-transport" hidden[\s\S]*?<button id="tour-close">/.exec(shell);assert(detail&&transport);assert(!detail[0].includes('id="tour-progress"'));assert(!detail[0].includes('id="tour-controls"'));assert(shell.includes('aria-expanded="false" aria-controls="tour-box"'));});
@@ -429,7 +439,7 @@ test('Shell-and-Tube shares the private template without using a legacy model en
  const m={exports:{}};
  new Function('module','exports',transformSync(read(root+'assemble.ts'),{loader:'ts',format:'cjs'}).code)(m,m.exports);
  const api=m.exports,id='cooler-heater-shell-tube-r01';
- assert(api.isTempaDraftProduct(id));assert(!api.isReviewProduct(id));assert(!api.isTempaDraftProduct('cooler-heater-plate-r01'));
+ assert(api.isTempaDraftProduct(id));assert(!api.isReviewProduct(id));assert(api.isTempaDraftProduct('cooler-heater-plate-r01'));assert(!api.isTempaDraftProduct('unregistered-exchanger'));
  const p={source:'window.TempaMaterial={};',presets:{},reconstruction:{id:'cooler_heater_shell_tube',label:'</script><script>bad</script>'}};
  const html=api.assembleTempaDraft(id,read(root+'viewer.html'),p,{three:'/*three*/',orbit:'/*orbit*/'});
  assert(html.includes('id="om-tempa-model"'));assert(html.includes('Shell-and-Tube Cooler / Heater'));assert(!html.includes('</script><script>bad</script>'));

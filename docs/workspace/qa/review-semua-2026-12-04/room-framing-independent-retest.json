@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-04",
+  "payload_sha256": "6975b423ab1c0318dbfc41959b68e8211b6238ebbac727b655505e886f7d7297",
+  "reviewer": "penjaga_konteks_orangmesin",
+  "frames": [
+    {
+      "file": "qa-loaded-desktop-tour-pump.png",
+      "sha256": "cbba68a3501dc0433a6593d00b3a036298d5db43a2d597bc80a0c45eb730c28c",
+      "status": "PASS",
+      "scope": "Independent visual retest of specified framing issue only"
+    },
+    {
+      "file": "qa-loaded-portrait-overview.png",
+      "sha256": "7e1d251afc623c00722bdc615d919961d7a8f95c3ea48c26d9d879f8bc8db69b",
+      "status": "PASS",
+      "scope": "Independent visual retest of specified framing issue only"
+    }
+  ],
+  "resolved": [
+    "Desktop step4 target obstructed by deck/columns",
+    "Portrait overview/labels clipped at viewport edges"
+  ],
+  "runtime_16_checks": "Reported PASS by pemulihan_model_sumber, not independently executed here",
+  "live_owner_browser": "UNVERIFIED",
+  "oem": "UNVERIFIED"
+}

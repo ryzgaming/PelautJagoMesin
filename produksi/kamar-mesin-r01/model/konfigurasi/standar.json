@@ -1,0 +1,37 @@
+{
+  "schema": "kamar-mesin/konfigurasi@1",
+  "id": "standar",
+  "nama": "Konfigurasi standar R01",
+  "ga": "ga.json",
+  "sistem": [
+    "sistem/air-laut.json",
+    "sistem/air-tawar-jacket.json",
+    "sistem/minyak-lumas.json",
+    "sistem/udara-start.json"
+  ],
+  "isi": {
+    "mesin-induk": "mesin-induk-2tak-estimasi",
+    "generator-1": "man-l23-30h",
+    "generator-2": "man-l23-30h",
+    "generator-3": "man-l23-30h",
+    "pompa-air-laut-1": "shinko-gj-80-25",
+    "pompa-air-laut-2": "shinko-gj-80-25",
+    "pompa-air-tawar-1": "pompa-sentrifugal-generik",
+    "pompa-air-tawar-2": "pompa-sentrifugal-generik",
+    "pompa-lo-1": "pompa-ulir-generik",
+    "pompa-lo-2": "pompa-ulir-generik",
+    "saringan-1": "saringan-air-laut",
+    "saringan-2": "saringan-air-laut",
+    "cooler-lo": "cooler-shell-tube",
+    "cooler-jw": "cooler-shell-tube",
+    "katup-termostatik": "katup-termostatik-3-arah",
+    "tangki-ekspansi": "tangki-ekspansi",
+    "filter-lo": "filter-oli-duplex",
+    "purifier-lo": "alfa-laval-mab-206s-24",
+    "kompresor-1": "tanabe-h-74",
+    "kompresor-2": "tanabe-h-74",
+    "botol-angin-1": "botol-angin",
+    "botol-angin-2": "botol-angin"
+  },
+  "catatan": "Kandidat tukar dihitung dari peran kartu yang cocok dengan peran slot."
+}

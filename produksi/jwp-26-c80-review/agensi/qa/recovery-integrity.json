@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "scope": "New bounded structural interpretation from inspected OEM drawings; not a recovered exact OEM solid",
+  "sourceSha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+  "sceneSha256": "45aa4ae2166655210f6bed9feb41c5a9203661c414f1fe7878da28ff6ecb9d1a",
+  "sceneBytes": 18402291,
+  "gzipSha256": "865c54406ac258ddbff63457539bd8cdbb479794fb521bbfa0688077653ade15",
+  "gzipBytes": 902448,
+  "counts": {
+    "assemblies": 10,
+    "meshes": 130,
+    "triangles": 34000,
+    "vertices": 70918,
+    "bomPositions": 51,
+    "bomPositionsWithGeometry": 33,
+    "individualPlateCount": null
+  },
+  "checks": {
+    "sourceVisualInspection": "PASS",
+    "sourceInventoryTranscription": "UNVERIFIED",
+    "geometryReimport": "PASS",
+    "installedTransforms": "PASS",
+    "silhouette": "UNVERIFIED",
+    "independentQA": "UNVERIFIED",
+    "ownerUnitApplicability": "UNVERIFIED",
+    "flows": "N/A: not implemented",
+    "motion": "N/A: static candidate",
+    "mobile": "UNVERIFIED",
+    "integration": "UNVERIFIED"
+  },
+  "maxVertexError": 0,
+  "maxTransformError": 0,
+  "bounds": {
+    "min": [
+      -0.5084999799728394,
+      -1.490116086078075e-10,
+      -0.4724999999441206
+    ],
+    "max": [
+      0.5084999799728394,
+      1.3069999987483025,
+      0.5245000123977661
+    ],
+    "size": [
+      1.0169999599456787,
+      1.3069999988973142,
+      0.9970000123418867
+    ]
+  },
+  "dimensionChecks": [
+    {
+      "id": "cover-width",
+      "feature": "Front-cover flange outer width",
+      "sourceMm": 1017,
+      "modelMm": 1016.9999599456787,
+      "sourcePage": 54,
+      "evidence": "DOCUMENTED",
+      "scope": "nominal width only; profile estimated",
+      "nominalDeltaMm": -0.0000400543212890625,
+      "method": "World bounds of ObjectLoader reimported named geometry"
+    },
+    {
+      "id": "frame-width",
+      "feature": "Foot outer span",
+      "sourceMm": 1010,
+      "modelMm": 1009.9999964237214,
+      "sourcePage": 54,
+      "evidence": "DOCUMENTED",
+      "nominalDeltaMm": -0.0000035762785728365998,
+      "method": "World bounds of ObjectLoader reimported named geometry"
+    },
+    {
+      "id": "frame-depth",
+      "feature": "Foot side span",
+      "sourceMm": 740,
+      "modelMm": 740.0000095367432,
+      "sourcePage": 54,
+      "evidence": "DOCUMENTED",
+      "nominalDeltaMm": 0.0000095367431640625,
+      "method": "World bounds of ObjectLoader reimported named geometry"
+    },
+    {
+      "id": "height",
+      "feature": "Highest vent top above mounting plane",
+      "sourceMm": 1307,
+      "modelMm": 1306.9999988973143,
+      "sourcePage": 54,
+      "evidence": "DOCUMENTED",
+      "scope": "position of highest point is estimated",
+      "nominalDeltaMm": -0.0000011026857009710511,
+      "method": "World bounds of ObjectLoader reimported named geometry"
+    },
+    {
+      "id": "depth",
+      "feature": "Overall depth",
+      "sourceMm": 997,
+      "modelMm": 997,
+      "sourcePage": 54,
+      "nominalDeltaMm": 0,
+      "evidence": "ESTIMATED",
+      "scope": "Envelope reference; local routing still reviewable, no dimensional PASS",
+      "method": "World bounds of ObjectLoader reimported named geometry"
+    },
+    {
+      "id": "flange-DIN",
+      "feature": "C1/C3/C4/B7 OD / bore / PCD / holes",
+      "sourceMm": {
+        "OD": 200,
+        "bore": 80,
+        "PCD": 160,
+        "holeDiameter": 18,
+        "holeCount": 8
+      },
+      "modelMm": {
+        "OD": 200,
+        "bore": 80,
+        "PCD": 160,
+        "holeDiameter": 18,
+        "holeCount": 8
+      },
+      "sourcePage": 54,
+      "evidence": "DOCUMENTED",
+      "scope": "DIN connection option only;22mm thickness estimated",
+      "method": "Constrained construction parameters; bore/PCD topology inspection pending"
+    },
+    {
+      "id": "clamp-length",
+      "feature": "Clamping bolt and supporting shaft nominal length",
+      "sourceMm": 435,
+      "modelMm": 435.0000023841858,
+      "sourcePages": [
+        69,
+        70
+      ],
+      "evidence": "DOCUMENTED",
+      "scope": "Thread/head detail not reconstructed",
+      "nominalDeltaMm": 0.000002384185791015625,
+      "method": "World bounds of ObjectLoader reimported named geometry"
+    }
+  ],
+  "criterion": "Numerical JSON/reimport equality is not an OEM dimensional tolerance. Drawing notes±5mm apply only to drawing dimensions.",
+  "limits": [
+    "Kandidat struktur dari manual OEM historis order N7947; kecocokan unit pemilik belum diketahui.",
+    "Siluet cover, support, casting, pipe bend radius, wall thickness and local placement estimated from orthographic drawings.",
+    "DIN flange OD200/bore80/PCD160/8×Ø18 and specified435mm clamp/support length are constrained; no universal dimensional accuracy claim.",
+    "Two plate-pack envelopes are not individual plates; plate quantities, compressed dimensions, channels, gaskets and internal fasteners remain UNKNOWN.",
+    "51 source BOM positions are inventoried; source rows not represented remain catalogue-only, not deleted or claimed complete.",
+    "Static geometry only. Rotation, vacuum/thermal behaviour, flows, controls, trips and salinity response are not simulated.",
+    "Blue frame colour is a visual choice from the family colour options, not verified paint of owner unit.",
+    "The separate ejector pump, control panel and dosing equipment are outside this bounded distiller model; their interfaces remain documented, not fabricated."
+  ]
+}

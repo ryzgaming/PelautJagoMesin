@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "scope": "Numerical source recovery and ObjectLoader reimport; no visual/OEM review",
+  "source": {
+    "sourceRepository": "ryzgaming/PelautJagoMesin",
+    "commit": "9c760f8138bbafb530322453d7b6818c62370272",
+    "path": "desmi-nslh.html",
+    "sha256": "3ed2d52ef241a0a0f0770455ea1756d36cb448213850930d1bf8653b7372c653",
+    "modelScriptSha256": "7f04271e993b1920b996ee237168e2f4b66956bcb512d68ee67dfc14c7bb0fc9",
+    "geometryHelpersSha256": "4ceac345d0c221c77c5a8ba45fa00f2ce56b5b92bf005ad8ab0d08dc533d1491",
+    "threeSha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
+    "threeRevision": "128",
+    "unit": "historical-display-coordinates; engineering scale UNVERIFIED",
+    "applicability": "NSLH, Ø215/265, combination 02, as reported by the historical source. Exact installed unit UNKNOWN.",
+    "limits": [
+      "Dimensions and counts in the 3D model are visual estimates; not an OEM BOM.",
+      "Motor and bed are illustrative.",
+      "Historical manual references have not been revalidated by this recovery."
+    ]
+  },
+  "counts": {
+    "assemblies": 9,
+    "meshes": 138,
+    "triangles": 18760,
+    "vertices": 20740
+  },
+  "checks": {
+    "sourcePinned": "PASS",
+    "originalHelpersExecuted": "PASS",
+    "geometryReimport": "PASS",
+    "installedTransforms": "PASS",
+    "textureSerialization": "PASS",
+    "visual": "UNVERIFIED",
+    "oem": "UNVERIFIED",
+    "motion": "UNVERIFIED",
+    "flows": "UNVERIFIED",
+    "mobile": "UNVERIFIED",
+    "integration": "UNVERIFIED"
+  },
+  "textureChecks": [
+    {
+      "uuid": "EBD6B6EF-5AE5-453F-BDDA-E0734446E918",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "sha256": "141ffb98623bdc3c9e24de0a02c4520b1ff24ab4262dff1e2519468609a63e50",
+      "status": "PASS",
+      "scope": "Actual original canvas PNG decodes at original dimensions; browser texture rendering separately required"
+    }
+  ],
+  "transformMaxAbsError": 8.881784197001251e-16,
+  "transformCriterion": "64 × Float64 epsilon × max(1,abs(source matrix entries)); numerical roundoff only",
+  "snapshotSha256": "4fb356eda07c53b12b6f8028b162f353d1e28fce8dbbc396ebf83ef159d66af0",
+  "scene": {
+    "sha256": "e268607414a0f022178b2bcd55320944231ef64c3c0ee2215c383eff55e74b90",
+    "bytes": 5829191,
+    "gzipSha256": "8a9c60e5e5b15500d1ac85ee025722e076d03654d70c1a384584559e0b27bd7f",
+    "gzipBytes": 352518
+  }
+}

@@ -264,6 +264,12 @@
 }
 
 #simroot.preserved-scene .studio-dock [data-mode="operation"]{display:inline-flex!important}
+#simroot.object-scene .studio-dock [data-mode="operation"]{display:none!important}
+#simroot.object-scene #cut-toggle{display:inline-flex!important}
+#simroot.object-scene #r12-instrument-strip select{width:auto;max-width:145px;min-height:30px;margin:0;padding:3px 7px;font-size:11px}
+#simroot.object-scene #r12-instrument-strip input[type="range"]{margin:0}
+#simroot.object-scene #r12-instrument-strip #reset{min-height:30px;margin:0;padding:3px 9px;font-size:11px}
+#simroot.object-scene #r12-instrument-strip>small{order:2;flex-basis:100%;text-align:center}
 #simroot.preserved-scene #r12-assembly-list{display:flex;flex-direction:column;gap:5px}
 #simroot.preserved-scene #r12-assembly-list .r12-assembly-name{flex:0 0 auto;min-height:44px;height:auto;white-space:normal;overflow-wrap:anywhere;line-height:1.35}
 #simroot.preserved-scene .preserved-marker-leaders{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;stroke:#9edcc5;stroke-width:1.2;opacity:.85}
@@ -1180,6 +1186,7 @@ function tempaMaterialSnapshot(mats){
   }
 
 (async function boot(){
+  if(window.__omRoomScene){await window.OrangMesinRoomScene.mount();return;}
   const $=id=>document.getElementById(id);
   const data=JSON.parse($('payload').textContent), db=data.catalog, parts=db.parts;
   const T=THREE,stage=$('stage'), sim=$('simroot'), scene=new T.Scene();
@@ -1209,8 +1216,9 @@ function tempaMaterialSnapshot(mats){
   }
   const camera=new T.PerspectiveCamera(36,1,.001,120),controls=new T.OrbitControls(camera,canvas);
   controls.screenSpacePanning=true;
+  if(window.__omObjectScene){await window.OrangMesinObjectScene.mount({T,stage,sim,scene,renderer,canvas,camera,controls});return;}
   if(window.__omPreservedScene){await window.OrangMesinPreservedScene.mount({T,stage,sim,scene,renderer,canvas,camera,controls});return;}
-  if((data.id==='shinko-gj-sim'||data.id==='cooler-heater-shell-tube-r01')&&window.__omTempaReconstruction){
+  if((data.id==='shinko-gj-sim'||data.id==='cooler-heater-shell-tube-r01'||data.id==='cooler-heater-plate-r01')&&window.__omTempaReconstruction){
     await window.TempaReconstruction.mount({T,stage,sim,scene,renderer,canvas,camera,controls,tourLabelPlacement,chooseTourCamera});return;
   }
   const bytes=fflate.gunzipSync(Uint8Array.from(atob(data.glb),c=>c.charCodeAt(0)));
@@ -1899,6 +1907,9 @@ function tempaMaterialSnapshot(mats){
   }
   function tourReveal(step){
     const vs=step.visual_state,v=activeView();xray=tourView!=='isolate'&&vs.xray_opacity>0;
+    // A pre-tour 0% slider must not turn the authored internal view opaque.
+    // tourSaved restores the user's original intensity when the tour closes.
+    if(xray&&r12Xray===0)r12Xray=Math.max(1,Math.min(100,Math.round(vs.xray_opacity*100)));
     cutState.enabled=tourView!=='isolate'&&vs.cutaway_plane!=='none';cutState.mode='housing';cutState.scope='machine';cutState.axis=step.viewer_binding.cut_axis||'z';
     cutState.side=(v?.direction?.[2]??1)>=0?-1:1;cutState.percent=50;
     if(cutState.enabled&&v){const box=tourBoxFor(v.focus),a=cutState.axis,span=bounds.max[a]-bounds.min[a];cutState.percent=span>0?Math.max(0,Math.min(100,(box.getCenter(new T.Vector3())[a]-bounds.min[a])/span*100)):50;}
@@ -2072,5 +2083,5 @@ function tempaMaterialSnapshot(mats){
     tourPins();r11Leader();dirty=false;
   }
   requestAnimationFrame(frame);
-})().catch(err=>{document.getElementById('status').textContent='Model belum dapat dibuka. '+err.message;console.error(err);});
+})().catch(err=>{const el=document.getElementById('status')||document.getElementById('km-memuat');if(el)el.textContent='Model belum dapat dibuka. '+err.message;console.error(err);});
 </script></body></html>

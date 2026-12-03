@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "id": "taiko-hd300b-review",
+  "revision": "recovered-8d3022a45ed5",
+  "representation": "three-object-json",
+  "entry": "manifest.json",
+  "refs": {
+    "manifest.json": "eae78aef0c39d356bbfaf4aacdb5fe3a3ce1dfcb2ae21bb857f0d0b4591a4d92",
+    "scene.json": "89795fc6391f188a87cf7513e1565f0542d85fd2530dae4a8281d840dd2c36fe",
+    "inventory.json": "3e0139d1ae37b18bed7e140826b7930dc053ab353cfdca3318c15a1c7049281e",
+    "motion.json": "28b3582e40bb8ddb18eb30c214c39e46f593d11944793acfb48feda2e992fa5a"
+  },
+  "blobs": {
+    "eae78aef0c39d356bbfaf4aacdb5fe3a3ce1dfcb2ae21bb857f0d0b4591a4d92": {
+      "bytes": 1840,
+      "gzipBytes": 906,
+      "gzipSha256": "58e75e6f2aa89538fddf666c157fdcf1bea8bc756dc9a2f7066d815f101a2c2e",
+      "type": "json"
+    },
+    "89795fc6391f188a87cf7513e1565f0542d85fd2530dae4a8281d840dd2c36fe": {
+      "bytes": 10999752,
+      "gzipBytes": 653507,
+      "gzipSha256": "89e79419d0411d8311d20f0d420b99f17876c913b52e393199ae5b947f0ad148",
+      "type": "json"
+    },
+    "3e0139d1ae37b18bed7e140826b7930dc053ab353cfdca3318c15a1c7049281e": {
+      "bytes": 277615,
+      "gzipBytes": 8328,
+      "gzipSha256": "4d06da153077d62df5948c61c773c9930c414e28ec4795230d6bd043b5daf533",
+      "type": "json"
+    },
+    "28b3582e40bb8ddb18eb30c214c39e46f593d11944793acfb48feda2e992fa5a": {
+      "bytes": 1445,
+      "gzipBytes": 423,
+      "gzipSha256": "abaf619817d73368533bd5042358b62974bce201d6388c071001a9b9315c864e",
+      "type": "json"
+    }
+  },
+  "renderer": {
+    "three.min.js": {
+      "bytes": 603445,
+      "sha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2"
+    },
+    "OrbitControls.js": {
+      "bytes": 26504,
+      "sha256": "996731f581cb499aca3518a700b70cd1dec7946f0c291b2cba939b6e47cad128"
+    }
+  },
+  "counts": {
+    "assemblies": 17,
+    "selectableNodes": 248
+  },
+  "totals": {
+    "rawBytes": 11280652,
+    "gzipBytes": 663164
+  },
+  "catalogApproval": null
+}

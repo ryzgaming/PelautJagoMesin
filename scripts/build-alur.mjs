@@ -24,3 +24,7 @@ await import('./build-tempa.mjs');
 // Publish hash metadata only; MAN payloads remain in the existing private store.
 const {buildPreservedReview}=await import('./build-preserved-review.mjs');
 await buildPreservedReview(new URL('../',import.meta.url).pathname);
+const {buildObjectReview}=await import('./build-object-review.mjs');
+await buildObjectReview(new URL('../',import.meta.url).pathname);
+const {buildRoomMetadata}=await import('./build-room-metadata.mjs');
+await buildRoomMetadata(new URL('../',import.meta.url).pathname);

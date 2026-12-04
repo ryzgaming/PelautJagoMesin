@@ -1,5 +1,5 @@
 """Original educational blockout, not OEM CAD. SI metres, +Z up, +X along bank."""
-import bpy, math, json
+import bpy, math, json, os
 from mathutils import Vector
 from pathlib import Path
 D=Path(__file__).resolve().parent
@@ -87,6 +87,20 @@ for ob in bpy.context.selected_objects:ob.select_set(False)
 for ob in fixed+dynamic:ob.select_set(True)
 bpy.context.view_layer.objects.active=fixed[0]
 bpy.ops.export_scene.gltf(filepath=str(D/'HiMSEN-6H21-32-R00.glb'),export_format='GLB',use_selection=True,export_nla_strips=True,export_frame_range=True,export_animations=True)
+# Auto-assess the actual GLB on every candidate build. Drafts retain their failure
+# evidence; explicit review gates (--strict) block promotion. Do not infer OEM fit.
+from runpy import run_path
+gate_path=D.parent/'qa'/'auto'
+if not gate_path.exists():gate_path=D/'auto-qa'
+qa=run_path(str(gate_path/'review.py'))
+blob=(D/'HiMSEN-6H21-32-R00.glb').read_bytes()
+checks=qa['report'](blob,json.loads((gate_path/'references.json').read_text()),gate_path.resolve())
+(D/'audit-auto.json').write_text(json.dumps(checks,indent=2)+'\n')
+print('HiMSEN AUTO-QA:',checks['gate'],checks['totals'])
+if os.environ.get('HIMSEN_STRICT_QA')=='1' and checks['gate']!='PASS':
+    # Blender returns a nonzero process code with --python-exit-code 2.
+    raise RuntimeError('HiMSEN review gate blocked. See audit-auto.json.')
+
 ground=box('studio-floor',graphite,(0,0,-.055),(200,200,.07));ground.hide_select=True
 def aim(o,p):o.rotation_euler=(Vector(p)-o.location).to_track_quat('-Z','Y').to_euler()
 def area(n,at,power,clr,size,p):

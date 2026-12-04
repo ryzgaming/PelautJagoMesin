@@ -98,6 +98,74 @@
       "All dimensions/counts are educational estimated model values, not OEM",
       "No thread pitch, material certificate, torque, allowable stress or leak-tightness certification",
       "Cut/exploded preview and mesh interference need independent visual QA"
-    ]
+    ],
+    "explodedView": {
+      "status": "ILLUSTRATIVE_UNVERIFIED",
+      "axis": "X",
+      "rule": "inlet/front hardware follows -X; outlet/rear hardware follows +X; one group per side and fastener kind",
+      "sides": {
+        "inlet": {
+          "groups": [
+            "fasteners",
+            "head_washers",
+            "nut_washers",
+            "nuts"
+          ],
+          "offsets_m": [
+            [
+              -0.8,
+              0,
+              0
+            ],
+            [
+              -0.65,
+              0,
+              0
+            ],
+            [
+              -0.16,
+              0,
+              0
+            ],
+            [
+              -0.22,
+              0,
+              0
+            ]
+          ]
+        },
+        "outlet": {
+          "groups": [
+            "rear_fasteners",
+            "rear_head_washers",
+            "rear_nut_washers",
+            "rear_nuts"
+          ],
+          "offsets_m": [
+            [
+              0.8,
+              0,
+              0
+            ],
+            [
+              0.65,
+              0,
+              0
+            ],
+            [
+              0.16,
+              0,
+              0
+            ],
+            [
+              0.22,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "limits": "Disassembly spacing is a visual teaching aid, not a verified safe overhaul procedure."
+    }
   }
 }

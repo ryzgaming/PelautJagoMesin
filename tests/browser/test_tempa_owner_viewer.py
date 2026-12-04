@@ -277,7 +277,23 @@ def run(browser, width, height, pack, fallback=False, shell=False):
             assert before["paused"] and after["paused"] and after["spin"]==0
             assert before["tubeProbe"]["phase_m"]==after["tubeProbe"]["phase_m"]
             assert before["shellProbe"]["phase_m"]==after["shellProbe"]["phase_m"]
-            page.locator("#model").screenshot(path=str(OUT/f"{name}-both-circuits.png"),timeout=120000,animations="disabled")
+            # The Alur fixture consists of one viewport-filling iframe. With
+            # software WebGL, locator.screenshot can wait indefinitely for the
+            # iframe element to be stable after the two flow clocks are paused.
+            # Capture the same real pixels from the host viewport, but first
+            # assert that the iframe fills it, so a blank host cannot pass QA.
+            iframe_rect = page.evaluate("""() => {
+                const box = document.querySelector('#model').getBoundingClientRect();
+                return {x: box.x, y: box.y, width: box.width, height: box.height};
+            }""")
+            assert all(abs(iframe_rect[key] - expected) <= 1 for key, expected in (
+                ("x", 0), ("y", 0), ("width", width), ("height", height)
+            )), iframe_rect
+            shot_path = OUT/f"{name}-both-circuits.png"
+            page.screenshot(path=str(shot_path), timeout=120000,
+                            animations="disabled", full_page=False)
+            with Image.open(shot_path) as captured:
+                assert captured.size == (width, height), captured.size
             f.locator("#r12-pause").click(timeout=60000)
             wait_eval(f,"(phase)=>window.__omTempaReconstructionProbe().tubeProbe.phase_m>phase",arg=after["tubeProbe"]["phase_m"],timeout=120000,errors=errors)
             f.locator("#r12-stop").click(timeout=60000)

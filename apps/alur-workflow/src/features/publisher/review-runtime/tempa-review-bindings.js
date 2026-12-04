@@ -184,7 +184,20 @@
    }
    return best?{point:best.clone(),kind:'route'}:null;
  }
- function planTour(T,model,entries,camera,step,w,h,view,choose,place,showRoutes=true,routeData=pipeRoutes()){
+ // MAN's validated local view is a preference, not permission to cover the target.
+ // Keep it when readable; otherwise allow only equally informative, non-occluding
+ // cameras. Never trade away a real anchor, installed context or active flow.
+ function preferClearCaptionCamera(candidates,preferred,choose){
+   if(!preferred||!(preferred.metrics?.labelCover>0))return preferred;
+   const base=preferred.metrics;
+   const clean=candidates.filter(c=>{
+     const m=c.metrics;
+     return m.anchorClear&&m.anchorOnscreen&&m.labelFits&&!m.cameraInside
+       &&m.labelCover===0&&m.contextVisible>=base.contextVisible&&m.routeVisible>=base.routeVisible;
+   });
+   return clean.length?choose(clean)||preferred:preferred;
+ }
+ function planTour(T,model,entries,camera,step,w,h,view,choose,place,showRoutes=true,routeData=pipeRoutes(),labelHeight=65){
    const targets=targetMeshes(model,step.target),box=boxOf(T,targets);
    const context=step.context.flatMap(id=>targetMeshes(model,id));
    const core=visibleCoreBounds(T,model);
@@ -239,7 +252,7 @@
        c.position.copy(fit.position);c.lookAt(fit.target);c.updateMatrixWorld(true);
        const clear=visibleRoutePoints(T,samples,entries,c,w,h);
        const anchor=routeLink?routeAnchor(samples,clear):visibleSurface(T,targets,entries,c.position,box,!!model.sampleSurfaceTriangles),q=anchor&&project(T,c,anchor.point,w,h);
-       const rect=screenRect(T,c,step.route_range&&routeLink?focus:box,w,h),lw=Math.min(w-16,w<=600?176:220),lh=65;
+       const rect=screenRect(T,c,step.route_range&&routeLink?focus:box,w,h),lw=Math.min(w-16,w<=600?176:220),lh=Math.max(1,Math.min(h-16,Math.max(65,Number.isFinite(labelHeight)?labelHeight:65)));
        const layout=q?.on?place(w,h,lw,lh,q.x,q.y,rect):null;
        const cover=layout&&rect?Math.max(0,Math.min(layout.x+lw,rect.right)-Math.max(layout.x,rect.left))*Math.max(0,Math.min(layout.y+lh,rect.bottom)-Math.max(layout.y,rect.top))/(lw*lh):1;
        const contextVisible=context.length?context.filter(o=>project(T,c,new T.Box3().setFromObject(o).getCenter(new T.Vector3()),w,h)?.on).length/context.length:1;
@@ -252,14 +265,14 @@
    }
    const safe=candidates.filter(x=>!x.metrics.cameraInside);
    const preferred=localInspection&&step.prefer_validated_direction===true?safe.find(x=>x.az===0&&x.el===0&&x.zoom===1&&x.metrics.anchorClear&&x.metrics.anchorOnscreen&&x.metrics.labelFits):null;
-   const best=preferred||choose(safe);
+   const best=preferred?preferClearCaptionCamera(safe,preferred,choose):choose(safe);
    const valid=best&&best.metrics.anchorClear&&best.metrics.anchorOnscreen&&best.metrics.labelFits;
    // In isolation the coupling is procedural, so its baked core box can be empty.
    // If no candidate survives, fit all *visible* physical meshes instead.
    const fallback=boxOf(T,entries.filter(e=>isVisible(e.o)&&!e.o.isInstancedMesh).map(e=>e.o));
    const fit=best?.fit||fitView(T,fallback.isEmpty()?(core.isEmpty()?model.coreBounds:core):fallback,view,c.aspect,c.fov);
    return {fit,box,targets,anchor:valid?best.anchor:null,quality:valid?'candidate-clear':'needs-visual-review',
-     candidates:candidates.map(x=>({az:x.az,el:x.el,zoom:x.zoom,...x.metrics})),selected:best?{az:best.az,el:best.el,zoom:best.zoom,fov:best.fit.fov||camera.fov,score:best.score,validatedDirection:!!preferred,localInspection}:null};
+     candidates:candidates.map(x=>({az:x.az,el:x.el,zoom:x.zoom,...x.metrics})),selected:best?{az:best.az,el:best.el,zoom:best.zoom,fov:best.fit.fov||camera.fov,score:best.score,validatedDirection:best===preferred&&!!preferred,localInspection,predictedLabelCover:best.metrics.labelCover}:null};
  }
- root.TempaReviewBindings={fitView,visibleCoreBounds,visibleModelBounds,framing,pipeRoutes,tourSteps,targetMeshes,boxOf,project,screenRect,visibleSurface,routeSamplePoints,visibleRoutePoints,routeAnchor,routeVisibility,planTour};
+ root.TempaReviewBindings={fitView,visibleCoreBounds,visibleModelBounds,framing,pipeRoutes,tourSteps,targetMeshes,boxOf,project,screenRect,visibleSurface,routeSamplePoints,visibleRoutePoints,routeAnchor,routeVisibility,planTour,preferClearCaptionCamera};
 })(typeof window!=='undefined'?window:globalThis);

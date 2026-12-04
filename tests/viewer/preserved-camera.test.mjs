@@ -35,3 +35,26 @@ test('scoped validated inspection recipe keeps real anchors and opaque-camera re
  const legacy=b.planTour(T,{...model,cameraBoundary:null},entries.slice(0,1),camera,step,600,600,{p:[0,0,1],t:[0,0,0]},choose,place,false,{links:{}});
  assert.equal(legacy.selected.localInspection,false);assert.equal(legacy.candidates.length,16);
 });
+
+test('MAN local camera avoids predicted caption overlap without sacrificing context or flow',()=>{
+ const metric={anchorClear:true,anchorOnscreen:true,labelFits:true,cameraInside:false,labelCover:.112129,contextVisible:2/3,routeVisible:.5,focusSpan:.466367};
+ const preferred={id:'original',metrics:{...metric}};
+ const blocked={id:'blocked',metrics:{...metric,labelCover:0,cameraInside:true}};
+ const poorContext={id:'less-context',metrics:{...metric,labelCover:0,contextVisible:0}};
+ const poorFlow={id:'less-flow',metrics:{...metric,labelCover:0,routeVisible:.25}};
+ const clean={id:'zero-cover',metrics:{...metric,labelCover:0,focusSpan:.344711}};
+ const choose=cs=>cs[0];
+ assert.equal(b.preferClearCaptionCamera([preferred,blocked,poorContext,poorFlow,clean],preferred,choose),clean);
+ assert.equal(b.preferClearCaptionCamera([clean,preferred],clean,choose),clean);
+ assert.equal(b.preferClearCaptionCamera([preferred,blocked,poorContext,poorFlow],preferred,choose),preferred);
+ assert.equal(b.preferClearCaptionCamera([clean],null,choose),null);
+});
+test('preserved camera footprint uses measured caption height rather than fixed 65px',()=>{
+ const o=new T.Mesh(new T.BoxGeometry(.6,.6,.6),new T.MeshStandardMaterial());o.updateMatrixWorld(true);
+ const camera=new T.PerspectiveCamera(36,390/600,.01,100);camera.position.set(0,0,4);camera.lookAt(0,0,0);camera.updateMatrixWorld(true);
+ const model={meshByName:{rotor:[o]},pickables:[o],coreBounds:new T.Box3().setFromObject(o),cameraBoundary:null,sampleSurfaceTriangles:true},seen=[];
+ const plan=b.planTour(T,model,[{o,mats:[o.material]}],camera,{target:'rotor',context:[]},390,600,{p:[0,.1,1],t:[0,0,0]},cs=>cs[0],(w,h,lw,lh)=>{seen.push(lh);return{x:8,y:8};},false,{links:{}},88);
+ assert.equal(plan.candidates.length,16);
+ assert(seen.length>0);
+ assert(seen.every(h=>h===88));
+});

@@ -112,9 +112,19 @@ async function mount(host){
  const step=()=>tourData.steps[tour.stepIndex];
  function tourDetails(on){hideLabel();sim.classList.toggle('tour-details-open',!!on);$('tour-box').hidden=!on;$('tour-details-toggle').setAttribute('aria-expanded',String(on));}
  function applyTourPose(deferApply=false){const s=step(),sec=tour.elapsedInStep||0,phase=s.operation_phase||'running',moving=['cranking','running'].includes(phase);session.poseTour(phase,(s.crank_deg||0)+(moving?sec*session.operation.state.displayRpm*6:0),!tour.playing,deferApply,Math.min(1,sec/1.2));}
+ function measuredTourLabelHeight(){
+   const label=$('tour-live'),wasHidden=label.hidden,wasPositioned=label.dataset.positioned;
+   // Measure the actual rendered caption before fitting the camera. It remains
+   // invisible during this synchronous layout read, including when previously hidden.
+   label.hidden=false;label.dataset.positioned='false';
+   const height=label.offsetHeight;
+   label.hidden=wasHidden;
+   if(wasPositioned===undefined)delete label.dataset.positioned;else label.dataset.positioned=wasPositioned;
+   return height>0?height:65;
+ }
  function fitTour(){if(!tour)return;session.root.updateMatrixWorld(true);const s=step(),view={p:s.view_hint||[-.6,.32,.74],t:[0,0,0]};
   camera.fov=36;camera.updateProjectionMatrix();if(tourView==='context'){tourPlan=null;session.frame();return;}
-  camera.fov=36;camera.updateProjectionMatrix();const planStarted=performance.now();tourPlan=binding.planTour(T,model,meshEntries,camera,{...s,context:s.context||[]},stage.clientWidth,stage.clientHeight,view,chooseTourCamera,tourLabelPlacement,!!session.flow,routes);
+  camera.fov=36;camera.updateProjectionMatrix();const planStarted=performance.now(),captionHeight=s.prefer_validated_direction?measuredTourLabelHeight():65;tourPlan=binding.planTour(T,model,meshEntries,camera,{...s,context:s.context||[]},stage.clientWidth,stage.clientHeight,view,chooseTourCamera,tourLabelPlacement,!!session.flow,routes,captionHeight);
   tourPlan.evalDurationMs=performance.now()-planStarted;camera.fov=tourPlan.fit.fov||36;camera.updateProjectionMatrix();camera.position.copy(tourPlan.fit.position);controls.target.copy(tourPlan.fit.target);controls.update();lastLabel=0;
  }
  function setTourView(view){if(!tour)return;tourView=view;session.state.isolated=null;session.setSpread(0);if(view==='isolate'){const a=findAssembly(step().target);session.state.isolated=a?.id||byId.get(step().target)?.group;session.setSpread(0);}for(const b of $('tour-view-controls').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.tourView===view));fitTour();}

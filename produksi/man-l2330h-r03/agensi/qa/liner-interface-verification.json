@@ -1,0 +1,123 @@
+{
+  "scope": "source-bound GLB and recorded data; no Alur or physical device certification",
+  "r02_sha256": "4689e3a52fed8fe9b303fadd4d21c9ef26ef6ad7f4341f4b632cebfb7c561ca8",
+  "r03_sha256": "154f5e7085a28061526bc1045560eeeb0c443f5962c5feb500ca96e5ba723a1d",
+  "changed_meshes": [
+    "INT-HEAD-GASKET-01",
+    "INT-HEAD-GASKET-02",
+    "INT-HEAD-GASKET-03",
+    "INT-HEAD-GASKET-04",
+    "INT-HEAD-GASKET-05",
+    "INT-HEAD-GASKET-06",
+    "INT-LINER-01",
+    "INT-LINER-02",
+    "INT-LINER-03",
+    "INT-LINER-04",
+    "INT-LINER-05",
+    "INT-LINER-06",
+    "INT-LINER-SEAL-01-3",
+    "INT-LINER-SEAL-02-3",
+    "INT-LINER-SEAL-03-3",
+    "INT-LINER-SEAL-04-3",
+    "INT-LINER-SEAL-05-3",
+    "INT-LINER-SEAL-06-3"
+  ],
+  "unchanged_meshes": 422,
+  "all_node_records_preserved": true,
+  "liner_sections": [
+    {
+      "cylinder": 1,
+      "x_m": -1.615,
+      "samples": 288,
+      "max_land_gap_mm": 0.0,
+      "min_head_gap_mm": 0.018835067749023438,
+      "max_head_gap_mm": 17.482399940490723,
+      "gaps_above_0p1mm": 286,
+      "missing_head_hits": 0,
+      "bore_mm": 225,
+      "gasket_obstructions": 0
+    },
+    {
+      "cylinder": 2,
+      "x_m": -1.245,
+      "samples": 288,
+      "max_land_gap_mm": 0.0,
+      "min_head_gap_mm": 0.018835067749023438,
+      "max_head_gap_mm": 17.482399940490723,
+      "gaps_above_0p1mm": 286,
+      "missing_head_hits": 0,
+      "bore_mm": 225,
+      "gasket_obstructions": 0
+    },
+    {
+      "cylinder": 3,
+      "x_m": -0.875,
+      "samples": 288,
+      "max_land_gap_mm": 0.0,
+      "min_head_gap_mm": 0.018715858459472656,
+      "max_head_gap_mm": 17.482399940490723,
+      "gaps_above_0p1mm": 286,
+      "missing_head_hits": 0,
+      "bore_mm": 225,
+      "gasket_obstructions": 0
+    },
+    {
+      "cylinder": 4,
+      "x_m": -0.505,
+      "samples": 288,
+      "max_land_gap_mm": 0.0,
+      "min_head_gap_mm": 0.018835067749023438,
+      "max_head_gap_mm": 17.482399940490723,
+      "gaps_above_0p1mm": 286,
+      "missing_head_hits": 0,
+      "bore_mm": 225,
+      "gasket_obstructions": 0
+    },
+    {
+      "cylinder": 5,
+      "x_m": -0.135,
+      "samples": 288,
+      "max_land_gap_mm": 0.0,
+      "min_head_gap_mm": 0.018835067749023438,
+      "max_head_gap_mm": 17.482399940490723,
+      "gaps_above_0p1mm": 286,
+      "missing_head_hits": 0,
+      "bore_mm": 225,
+      "gasket_obstructions": 0
+    },
+    {
+      "cylinder": 6,
+      "x_m": 0.235,
+      "samples": 288,
+      "max_land_gap_mm": 0.0,
+      "min_head_gap_mm": 0.018835067749023438,
+      "max_head_gap_mm": 17.482399940490723,
+      "gaps_above_0p1mm": 286,
+      "missing_head_hits": 0,
+      "bore_mm": 225,
+      "gasket_obstructions": 0
+    }
+  ],
+  "face_contact": "FAIL_NOT_CONTINUOUS_ON_CURRENT_HEAD_MESH",
+  "recorded_motion": {
+    "frames": 145,
+    "step_deg": 5,
+    "firing_order": [
+      "c1",
+      "c4",
+      "c2",
+      "c6",
+      "c3",
+      "c5"
+    ],
+    "tested": "six crown/skirt pairs at expected firing TDC; 300 mm stroke each"
+  },
+  "recorded_flow": {
+    "routes": 62,
+    "ports": 36,
+    "max_coordinate_gap_m": 0.0,
+    "not_tested": "carrier volume/interference, start/pause/stop in signed-in Alur"
+  },
+  "exploded_view": "UNVERIFIED; inherited removal ordering needs a swept-mesh test",
+  "alur_review": "NOT_REGISTERED_HEAD_INTERFACE_FAILED"
+}

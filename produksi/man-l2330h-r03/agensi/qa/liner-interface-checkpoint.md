@@ -1,0 +1,18 @@
+# MAN L23/30H Mk3 R03 — liner flange fit checkpoint
+
+**Candidate built; not registered in Alur.** The earlier R03 source candidate cut a radial side groove at top minus 68 mm. It made the seal visible but did not model a cylinder-head joint. This later experiment starts from the actual hash-pinned R02 GLB, not the side-groove candidate.
+
+## Evidence and scope
+
+- Everllence Mk3 IMO Project Guide, PDF p.419, table P50610 confirms one sealing ring 031 and two cylinder-liner O-rings 043. Older MAN working card 506-01.45, PDF p.278, places a separate ring at the liner flange and head sealing face. The older card is an interface lead, not exact Mk3 manufacturing geometry.
+- A private Blender 4.3.2 build moved the six third rings to an estimated annular groove on the liner flange face and added room in the estimated head-gasket apertures. The twelve lower O-ring meshes were left unchanged. The old R03 script is retained as the historical side-groove experiment, not the recommended build.
+- The splice replaces exactly 18 mesh definitions. All non-target nodes, meshes, accessors and buffer bytes were retained; counts and hashes are in the verification JSON. Local geometry estimates are not dimensions for a real engine or maintenance.
+- 288 ray samples per cylinder from the reimported GLB checked the groove/upper ring and adjacent original head. All six ring bases meet the liner groove and retain the 225 mm nominal bore. Gasket obstructions: zero in the sample. In the existing head, 286 of 288 samples per cylinder show a gap greater than 0.1 mm, with a maximum distance to the next head mesh hit of 17.49 mm (may be a recessed surface, not a sealing gap dimension). This is a clear visualization/fit defect, not a manufacturing tolerance comparison. **Do not claim continuous sealing or adjust the ring arbitrarily to hide it.**
+- Independently of the seal, checked the preserved data: 145 crank samples, 300 mm stroke on all six crown/skirt pairs, firing-order TDC sequence 1–4–2–6–3–5, and exact data-coordinate continuity on 62 illustrative links. This does not verify physical flow, timing, moving-mesh collisions, continuous browser playback, or start/pause/stop.
+- Next gating input: a Mk3 cylinder-head/liner interface section or P50610 exploded plate matched against the corresponding head parts plate, with a traceable seating datum. Rebuild or identify the mating land in the head, validate complete contact and gas/coolant boundaries in all six slices, and assess the vertical liner/ring swept envelope in exploded view. Test the composite Alur candidate as an authenticated owner on desktop and phone. Do not overwrite R02, merge, publish, or write private GLBs to Git.
+
+Primary references: [Mk3 P50610](https://man-es.com/applications/projectguides/4stroke/Genset/PG_G-IMO_L2330H%20Mk3.pdf#page=419), [older MAN service card](https://maredu.hcg.gr/modules/document/file.php/MAK330/MANUALS/L23-30H_GenSet_TierII.pdf#page=278), [Mk3 firing order](https://www.everllence.com/applications/projectguides/4stroke/Genset/PG_G-IMO_L2330H%20Mk3.pdf#page=99).
+
+## Reproduction
+
+Run `refit_interface.py` in Blender with `--internal`, `--r02-source` and a new private `--output` directory. Run `splice_interface.py` in Python with `--original`, `--donor` and a new `--output`. Then run the QA script `check_sections.py` in Blender with positional arguments original GLB, revised GLB and sections JSON. Run `check_preserved.py` in Python with the two GLBs, sections JSON, and the original manifest-bound motion, combustion and routes files. A section overlay can be drawn with `render_sections.py`.

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "studioVersion": "1.1.5",
-  "manifestSha256": "955048ea31e98a39ee67334fbb7fd5c21b1ee14de5806338099eda3e6823df5a",
+  "studioVersion": "1.1.6",
+  "manifestSha256": "4894a675ec44174d52fdb8452814d64472fa399de71c063d4e542fcc9d65cc49",
   "groups": {
     "canonical-agency": [
       ".agents/skills/animasi-aliran-mesin/SKILL.md",
@@ -348,6 +348,12 @@
     ],
     "room-review-descriptor": [
       "produksi/kamar-mesin-r01/runtime/review-manifest.json"
+    ],
+    "man-l2330h-r03-descriptor": [
+      "produksi/man-l2330h-r03/model/review-manifest.json"
+    ],
+    "preserved-review-build": [
+      "scripts/build-preserved-review.mjs"
     ]
   },
   "files": {
@@ -688,8 +694,8 @@
       "size": 11104
     },
     "agensi/engine-studio/CHANGELOG.md": {
-      "sha256": "18f6b5b5831065ecf01ad03ebf5e6ac3b5e69f0c4749655b06e58315462c87a5",
-      "size": 7375
+      "sha256": "16bdfc98d549c40e0d618bfb6b8926e016957f148cc77f3018d2776b179e352c",
+      "size": 7471
     },
     "agensi/engine-studio/README.md": {
       "sha256": "1edecb0da225a613819fb99f9150cb7fb4aba2f16d5bfb2eaf644e152289602a",
@@ -740,12 +746,12 @@
       "size": 2481
     },
     "apps/alur-workflow/src/features/publisher/MachineModelWorkspace.tsx": {
-      "sha256": "ff935ac8c524042fff0df389c495ecb8c67916a149e82e19cafff74efced3465",
-      "size": 20965
+      "sha256": "b81bd584e1f54f90261b4ee7ccf4d37583603dec2c9793d3e0bb545a92b5f4bb",
+      "size": 21525
     },
     "apps/alur-workflow/src/features/publisher/OwnerMachinePreview.tsx": {
-      "sha256": "57a92075a8dd250080380193342099d2d54d24184e082272bcc0448194c8b082",
-      "size": 10427
+      "sha256": "011030ca06cbe3ede568fd1108327c3d758fa47ab339fc0acf990d21fb30f372",
+      "size": 10506
     },
     "apps/alur-workflow/src/features/publisher/UnifiedMachineLibrary.tsx": {
       "sha256": "876868b4514e7a2d737b63cd8ba69483f6f582a49e71cdf6a946b75a89a31027",
@@ -776,8 +782,8 @@
       "size": 2302
     },
     "apps/alur-workflow/src/features/publisher/review-runtime/preserved-payload.ts": {
-      "sha256": "7a3d87386f69726122ee0fe870955375d82fa636a6da644f19df0e49e8cf7bed",
-      "size": 6182
+      "sha256": "e7eeaafe250e698252addc28e4a32b13e9ce705243051632764e19b52cb8ee2e",
+      "size": 6276
     },
     "apps/alur-workflow/src/features/publisher/review-runtime/preserved-scene-core.js": {
       "sha256": "0d7ccb904c3a42b6d6604e35893b58044bb070a8ada1012028ff42c6c7d56fd0",
@@ -910,6 +916,10 @@
     "produksi/man-l2330h-r02/model/review-manifest.json": {
       "sha256": "0e256ca806ef1789b96fe7af27f4096fc08512dfcf303ae0a2ca0a419e373f9e",
       "size": 15558
+    },
+    "produksi/man-l2330h-r03/model/review-manifest.json": {
+      "sha256": "19237e97694916f20ae3087f96a88914247d1682ab668ae2ab8cdc08b02bacda",
+      "size": 15565
     },
     "produksi/mitsubishi-sjh-review/model/review-manifest.json": {
       "sha256": "ea7bb098a3ee5dc8ff27080207384ce6b9e300e8f60a365d127c688bc5e8c40c",
@@ -1090,6 +1100,10 @@
     "scripts/build-object-review.mjs": {
       "sha256": "b7d4384bf6148b1136df3a44ee45882c8185086b787d0f96eaa294e811547c9a",
       "size": 1712
+    },
+    "scripts/build-preserved-review.mjs": {
+      "sha256": "bec10ba5b8a7f17e633137d783668fd5526b04c8cc6f841b4fe34eadee65b92c",
+      "size": 3175
     },
     "scripts/build-room-metadata.mjs": {
       "sha256": "5910dde49cbeac12bde9bfedf326c4002262882b7661d9850fc8902562f5ac95",

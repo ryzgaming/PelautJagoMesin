@@ -204,7 +204,7 @@ export default function OwnerMachinePreview({
       }
     >
       <div>
-        <strong>{title} · {isRoomDraftProduct(productId)?"Kamar Mesin · review privat":isObjectDraftProduct(productId)?"Kandidat geometri · review privat":productId==="shinko-gj-sim"&&variant==="tempa"?"Draf model Tempa":isPreservedDraftProduct(productId) ? "Kandidat MAN R02 · review privat" : isTempaDraftProduct(productId) ? "Draf Tempa R01 · geometri" : isReviewProduct(productId) ? "R12 review privat" : "workspace aktif"}</strong>
+        <strong>{title} · {isRoomDraftProduct(productId)?"Kamar Mesin · review privat":isObjectDraftProduct(productId)?"Kandidat geometri · review privat":productId==="shinko-gj-sim"&&variant==="tempa"?"Draf model Tempa":isPreservedDraftProduct(productId) ? (productId==="man-l2330h-r03" ? "Kandidat MAN R03 edukasi · review privat" : "Kandidat MAN R02 · review privat") : isTempaDraftProduct(productId) ? "Draf Tempa R01 · geometri" : isReviewProduct(productId) ? "R12 review privat" : "workspace aktif"}</strong>
         {productId==="shinko-gj-sim"&&<select aria-label="Model Shinko" value={variant} onChange={e=>{closePreview();setVariant(e.target.value==="simulation"?"simulation":"tempa");}}><option value="tempa">Model Tempa (draf)</option><option value="simulation">Simulasi lama (R12)</option></select>}
         {html && (
           <button

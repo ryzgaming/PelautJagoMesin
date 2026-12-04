@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "orangmesin-engine-studio",
   "name": "OrangMesin Engine Studio",
-  "version": "1.1.5",
+  "version": "1.1.6",
   "purpose": "Wrapper rilis dan perintah untuk pusat keahlian kanonis agensi/KEAHLIAN.md dan agensi/registri.json; bukan registri agen kedua.",
   "resourceBase": "repository-root",
   "lockFile": "resources.lock.json",
@@ -266,6 +266,16 @@
       "id": "room-review-descriptor",
       "path": "produksi/kamar-mesin-r01/runtime/review-manifest.json",
       "kind": "file"
+    },
+    {
+      "id": "man-l2330h-r03-descriptor",
+      "path": "produksi/man-l2330h-r03/model/review-manifest.json",
+      "kind": "file"
+    },
+    {
+      "id": "preserved-review-build",
+      "path": "scripts/build-preserved-review.mjs",
+      "kind": "file"
     }
   ],
   "qualityReference": {
@@ -326,11 +336,11 @@
     "legacyMigrationRequiresActualQa": true
   },
   "releaseProvenance": {
-    "previousVersion": "1.1.4",
-    "previousReleaseCommit": "349ffe5a09c0e2a10bf07431215088fccb3f3d82",
+    "previousVersion": "1.1.5",
+    "previousReleaseCommit": "67a5bb22220190711d3e8f0af80943ca753f917e",
     "policyBaseCommit": "8b782d823e584bdc9cfdd5e90e8f73b4767e04fe",
     "integrationBaseCommit": "82281e1e85718c4f8d0d6f8c5731dfce9936b367",
-    "migration": "Fail-closed tour QA: a projected caption/target overlap now sets needs-visual-review rather than candidate-clear while preserving camera, true anchor, motion and flow. 21 Shell & Tube frames reviewed; 3 predicted overlaps remain open for visual QA. No model/payload/OEM/physical phone approval or publication."
+    "migration": "Add opt-in MAN R03 educational private preview. R02 and public products remain unchanged; model QA remains partial."
   },
   "releaseHistory": [
     {
@@ -356,6 +366,10 @@
     {
       "version": "1.1.4",
       "sourceCommit": "349ffe5a09c0e2a10bf07431215088fccb3f3d82"
+    },
+    {
+      "version": "1.1.5",
+      "sourceCommit": "67a5bb22220190711d3e8f0af80943ca753f917e"
     }
   ]
 }

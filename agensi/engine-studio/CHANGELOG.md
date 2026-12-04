@@ -1,5 +1,9 @@
 # Riwayat OrangMesin Engine Studio
 
+## 1.1.6
+
+- MAN R03 edukasi sebagai pilihan review admin yang terpisah. R02 dan katalog tetap.
+
 ## 1.1.5 — 4 Desember 2026
 
 - Memperketat klasifikasi QA kamera tur Tempa: kandidat dengan label yang diprediksi menimpa proyeksi target tidak lagi mendapat `candidate-clear`, melainkan `needs-visual-review`. Anchor/leader tetap berasal dari komponen atau rute asli; sudut kamera, geometri, mekanisme dan aliran tidak diubah. Toleransi `1e-6` hanya menghindari derau numerik pada perhitungan luas overlap.

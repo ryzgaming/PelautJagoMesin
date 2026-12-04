@@ -34,7 +34,8 @@ import OwnerMachinePreview from "./OwnerMachinePreview";
 import {isReviewProduct,isTempaDraftProduct} from "./review-runtime/assemble";
 import {isObjectDraftProduct} from "./review-runtime/object-payload";
 import {isRoomDraftProduct} from "./review-runtime/room-payload";
-import manReview from "../../../../../produksi/man-l2330h-r02/model/review-manifest.json";
+import manR03Review from "../../../../../produksi/man-l2330h-r03/model/review-manifest.json";
+import manR02Review from "../../../../../produksi/man-l2330h-r02/model/review-manifest.json";
 
 type Props = {
   id: string;
@@ -93,8 +94,11 @@ export default function MachineModelWorkspace(props: Props) {
     template = "studio-dark",
   } = props;
   const manDraft=id==="man-l2330h"&&artifact?.id===id;
-  const [manPreview,setManPreview]=useState<"candidate"|"active">("candidate");
-  const manCandidateView=manDraft&&manPreview==="candidate";
+  const [manPreview,setManPreview]=useState<"candidate"|"education"|"active">("candidate");
+  const manCandidateView=manDraft&&manPreview!=="active";
+  const manEducation=manPreview==="education";
+  const manReview=manEducation?manR03Review:manR02Review;
+  const manLabel=manEducation?"R03 edukasi":"R02";
   const manModelHash=(manReview.refs as Record<string,string>)[manReview.entry];
   const tempaDraft=!!artifact&&artifact.id===id&&isTempaDraftProduct(id);
   const objectDraft=!!artifact&&artifact.id===id&&isObjectDraftProduct(id);
@@ -152,7 +156,7 @@ export default function MachineModelWorkspace(props: Props) {
   );
   const result = sessionResult(sessions[0]?.result_url);
   const versionLabel =
-    (manCandidateView ? "R02 · kandidat belum disetujui" : sourceVersion?.label) ||
+    (manCandidateView ? manLabel+" · kandidat belum disetujui" : sourceVersion?.label) ||
     (roomDraft ? "R01 · Kamar Mesin representatif" : objectDraft ? "Kandidat geometri · belum disetujui" : tempaDraft ? "R01 · draf geometri Tempa" : candidate
       ? candidate.versionId + " · kandidat sumber"
       : product
@@ -178,7 +182,7 @@ export default function MachineModelWorkspace(props: Props) {
   const handoff = useMemo(
     () =>
       manCandidateView
-        ? draftHandoff(props,provider,task)+`\n## Kandidat MAN R02\nSHA manifest model: ${manModelHash}\n${manReview.componentCount} node mesh dapat dipilih; bukan jumlah BOM OEM.\nPayload privat dimuat melalui runtime kanonis dan endpoint admin Alur, bukan HTML/GLB publik.\nSumber kandidat: ${artifact?.sourceUrl || "Metadata sumber belum dimuat"}\nMaster Blender hanya untuk patch; master seluruh mesin tidak tersedia.\nNomor seri, dimensi detail, timing ilustratif dan seluruh jalur fluida belum terverifikasi.\nKandidat belum disetujui; model katalog aktif, harga dan akses pembeli tetap.\n`
+        ? draftHandoff(props,provider,task)+`\n## Kandidat MAN ${manLabel}\nSHA manifest model: ${manModelHash}\n${manReview.componentCount} node mesh dapat dipilih; bukan jumlah BOM OEM.\nPayload privat dimuat melalui runtime kanonis dan endpoint admin Alur, bukan HTML/GLB publik.\nSumber kandidat: ${artifact?.sourceUrl || "Metadata sumber belum dimuat"}\nMaster Blender hanya untuk patch; master seluruh mesin tidak tersedia.\nNomor seri, dimensi detail, timing ilustratif dan seluruh jalur fluida belum terverifikasi.\nKandidat belum disetujui; model katalog aktif, harga dan akses pembeli tetap.\n`
         : source && catalog
         ? makeCatalogHandoff(catalog, source, provider, task, sourceVersion?.id)
         : draftHandoff(props, provider, task),
@@ -195,6 +199,8 @@ export default function MachineModelWorkspace(props: Props) {
       sessions,
       manCandidateView,
       manModelHash,
+      manLabel,
+      manReview.componentCount,
     ],
   );
   async function copy() {
@@ -327,11 +333,12 @@ export default function MachineModelWorkspace(props: Props) {
           )}
         </div>}
         <p id={"compare-note-" + id} className="artifact-inline-note">
-          {manCandidateView ? "Kandidat R02 memakai runtime bersama dan aset privat terikat checksum. Model katalog aktif tersedia sebagai pilihan terpisah." : tempaDraft||objectDraft||roomDraft ? "Preview draf melalui runtime bersama; checksum paket diperiksa saat dimuat. Kandidat belum disetujui untuk katalog." : isReviewProduct(product?.id || "") ? "Satu preview privat R12 melalui runtime bersama. Revisi lama tidak dijalankan." : "Perbandingan memerlukan dua versi model dengan preview yang terikat ke sumbernya. Snapshot repositori saja belum menjadi dua versi model."}
+          {manCandidateView ? manEducation ? "R03 edukasi: dudukan kepala dan seal adalah estimasi, bukan dimensi OEM. R02 dan katalog tetap terpisah." : "Kandidat R02 memakai runtime bersama dan aset privat terikat checksum. Model katalog aktif tersedia sebagai pilihan terpisah." : tempaDraft||objectDraft||roomDraft ? "Preview draf melalui runtime bersama; checksum paket diperiksa saat dimuat. Kandidat belum disetujui untuk katalog." : isReviewProduct(product?.id || "") ? "Satu preview privat R12 melalui runtime bersama. Revisi lama tidak dijalankan." : "Perbandingan memerlukan dua versi model dengan preview yang terikat ke sumbernya. Snapshot repositori saja belum menjadi dua versi model."}
         </p>
         {manDraft && <label className="artifact-inline-note">Model yang ditinjau
-          <select aria-label="Versi preview MAN" value={manPreview} onChange={e=>setManPreview(e.target.value as "candidate"|"active")}>
+          <select aria-label="Versi preview MAN" value={manPreview} onChange={e=>setManPreview(e.target.value as "candidate"|"education"|"active")}>
             <option value="candidate">Kandidat R02 (belum disetujui)</option>
+            <option value="education">Kandidat R03 edukasi (belum disetujui)</option>
             <option value="active">Model katalog aktif</option>
           </select>
           <span>Kandidat belum menggantikan model katalog. Hash sumber diperiksa saat preview dibuka.</span>
@@ -339,7 +346,7 @@ export default function MachineModelWorkspace(props: Props) {
         {product?.sourceReady || tempaDraft || objectDraft || roomDraft || manDraft ? (
           <OwnerMachinePreview
             key={manDraft ? manPreview : product?.id || id}
-            productId={manDraft && manPreview==="candidate" ? "man-l2330h-r02" : product?.id || id}
+            productId={manCandidateView ? manEducation ? "man-l2330h-r03" : "man-l2330h-r02" : product?.id || id}
             title={title}
             template={chosenTemplate}
             onTemplateChange={setChosenTemplate}

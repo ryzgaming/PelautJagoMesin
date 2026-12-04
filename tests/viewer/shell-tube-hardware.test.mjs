@@ -80,7 +80,8 @@ test('exploded hardware travels outward on the correct inlet/outlet axis',()=>{
  const rear=front.map(id=>'rear_'+id);
  assert.equal(design.hardwareLayout.explodedView.axis,'X');
  for(const [sign,ids] of [[-1,front],[1,rear]]){
-   const magnitudes=[.80,.65,.16,.22];
+   // Bolts/head-side washers withdraw outward, inner nuts/washer inward.
+   const magnitudes=[.80,.65,-.09,-.16];
    ids.forEach((id,i)=>{
      const delta=def.urai[id];
      close(delta[0],sign*magnitudes[i]);close(delta[1],0);close(delta[2],0);
@@ -96,8 +97,23 @@ test('exploded hardware travels outward on the correct inlet/outlet axis',()=>{
      return sign*pos.x; // distance outward from model centre
    };
    assert(worldX(ids[0])>worldX(ids[1]),'bolt head must withdraw beyond its head washer');
-   assert(worldX(ids[3])>worldX(ids[2]),'nut must separate beyond its inner washer');
+   assert(worldX(ids[3])<worldX(ids[2]),'nut must withdraw toward the centre beyond its inner washer');
  }
+});
+
+
+test('fixed-tubesheet core cannot be removed like a floating-head cartridge',()=>{
+ assert.match(design.variant,/fixed.tubesheet/i);
+ assert.equal(design.hardwareLayout.explodedView.status,'ILLUSTRATIVE_UNVERIFIED');
+ const core=design.hardwareLayout.explodedView.fixedCoreGroupIds;
+ assert.deepEqual(core,['shell','saddles','sheet_front','sheet_rear','baffle_01','baffle_02','baffle_03','tube_bundle']);
+ for(const id of core)assert.deepEqual(def.urai[id],[0,0,0],id+' must remain installed');
+ const headFront=def.urai.head_front,headRear=def.urai.head_rear;
+ assert(headFront[0]<0&&headRear[0]>0,'removable bonnets leave axially from both ends');
+ assert(def.urai.seal_front[0]<0&&def.urai.seal_rear[0]>0,'front/rear gaskets follow bonnet removal');
+ assert(def.urai.nut_washers[0]>0&&def.urai.nuts[0]>0,'inlet inner hardware moves toward centre');
+ assert(def.urai.rear_nut_washers[0]<0&&def.urai.rear_nuts[0]<0,'outlet inner hardware moves toward centre');
+ assert.match(def.catatanMode.urai,/fixed core/);
 });
 
 test('3D washer and hex nut have real through-bores and surrounding solid rims',()=>{

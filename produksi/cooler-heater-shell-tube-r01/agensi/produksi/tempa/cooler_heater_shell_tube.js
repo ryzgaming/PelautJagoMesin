@@ -197,21 +197,21 @@ const def={
   "urai": {
     "shell": [
       0,
-      0.42,
+      0,
       0
     ],
     "saddles": [
       0,
-      -0.12,
+      0,
       0
     ],
     "sheet_front": [
-      -0.28,
+      0,
       0,
       0
     ],
     "sheet_rear": [
-      0.28,
+      0,
       0,
       0
     ],
@@ -226,24 +226,24 @@ const def={
       0
     ],
     "baffle_01": [
-      -0.2,
-      0.12,
+      0,
+      0,
       0
     ],
     "baffle_02": [
       0,
-      0.12,
+      0,
       0
     ],
     "baffle_03": [
-      0.2,
-      0.12,
+      0,
+      0,
       0
     ],
     "tube_bundle": [
       0,
       0,
-      -0.38
+      0
     ],
     "fasteners": [
       -0.8,
@@ -256,12 +256,12 @@ const def={
       0
     ],
     "nut_washers": [
-      -0.16,
+      0.09,
       0,
       0
     ],
     "nuts": [
-      -0.22,
+      0.16,
       0,
       0
     ],
@@ -286,12 +286,12 @@ const def={
       0
     ],
     "rear_nut_washers": [
-      0.16,
+      -0.09,
       0,
       0
     ],
     "rear_nuts": [
-      0.22,
+      -0.16,
       0,
       0
     ]
@@ -414,7 +414,7 @@ const def={
   "labels": [],
   "catatanMode": {
     "rakitan": "Rakitan terpasang (estimasi).",
-    "urai": "Ilustrasi urai rakitan, bukan prosedur overhaul.",
+    "urai": "Bonnet/head, gasket dan pengikat dilepas sepanjang sumbu X. Shell, tube sheet, tube dan baffle tetap sebagai fixed core; X-ray untuk inspeksi dalam. Ilustrasi edukatif, bukan prosedur overhaul OEM.",
     "potongan": "Muka potong dan komponen dalam.",
     "animasi": "Heat exchanger statis; dua rute fluida belum terverifikasi."
   }

@@ -60,10 +60,10 @@ function composeViewer(template:string,slots:Record<string,string>,tempa:TempaIn
 }
 
 /** Preserve source GLBs; mount into the one canonical shell before legacy geometry hooks. */
-export function assemblePreservedDraft(title:string,template:string,payload:unknown,libs:{three:string,orbit:string,gltf:string},adapter:string){
+export function assemblePreservedDraft(title:string,template:string,payload:unknown,libs:{three:string,orbit:string,gltf:string},adapter:string,id:"man-l2330h-r02"|"man-l2330h-r03"="man-l2330h-r02"){
  for(const v of Object.values(libs))if(!v||/<\/script/i.test(v))throw Error('Pustaka renderer tidak valid.');
  if(!adapter||/<\/script/i.test(adapter))throw Error('Adapter model tidak valid.');
- const slots:Record<string,string>={TITLE:title.replace(/[<>&]/g,''),PAYLOAD:JSON.stringify({id:'man-l2330h-r02',catalog:{parts:[]}}),TOUR:'{}'};
+ const slots:Record<string,string>={TITLE:title.replace(/[<>&]/g,''),PAYLOAD:JSON.stringify({id,catalog:{parts:[]}}),TOUR:'{}'};
  for(const i of [1,2,3,4,5,7,8,10,11])slots['BASE_'+i]='';
  slots.BASE_1=libs.three;slots.BASE_2=libs.orbit;slots.BASE_3=libs.gltf;
  const html=composeViewer(template,slots,undefined,false);

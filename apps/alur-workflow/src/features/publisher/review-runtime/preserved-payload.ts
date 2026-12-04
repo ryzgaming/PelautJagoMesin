@@ -54,5 +54,5 @@ export async function loadPreservedPayload(base:string,id:PreservedDraftProduct,
  const files:Record<string,unknown>=Object.create(null);for(const [path,hash] of Object.entries(m.refs))files[path]=decoded.get(hash);
  const manifest=files[m.entry] as {id?:unknown,sceneAssets?:unknown,inventory?:unknown};
  if(!manifest||manifest.id!==preservedDraftManifest[id].sourceProduct||!Array.isArray(manifest.sceneAssets)||typeof manifest.inventory!=='string'||!files[manifest.inventory])throw Error('Identitas atau inventaris model tidak cocok.');
- return {payload:{manifest,files,sourceHashes:m.refs,revision:m.revision},libs:{three:String(decoded.get(m.renderer.three)),orbit:String(decoded.get(m.renderer.orbit)),gltf:String(decoded.get(m.renderer.gltf))}};
+ return {payload:{manifest,files,sourceHashes:m.refs,revision:m.revision,candidateId:m.id},libs:{three:String(decoded.get(m.renderer.three)),orbit:String(decoded.get(m.renderer.orbit)),gltf:String(decoded.get(m.renderer.gltf))}};
 }

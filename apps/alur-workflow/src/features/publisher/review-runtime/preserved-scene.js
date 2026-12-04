@@ -83,7 +83,7 @@ async function mount(host){
  $('solo').hidden=true;$('r08-inspect-tools').hidden=true;$('cut-panel').hidden=true;$('cut-toggle').hidden=true;
  $('r05-inspect-note').textContent='Bagian internal dan gerak tertentu masih ilustratif. Pilihan model bukan daftar suku cadang OEM lengkap.';
  $('detail-summary').textContent=entries.length+' bagian dapat dipilih · sumber dan ketidakpastian tercatat';for(const [path,sha] of Object.entries(payload.sourceHashes||{})){const li=element('li',path+' · SHA-256 '+sha);li.style.overflowWrap='anywhere';$('sources').append(li);}
- document.querySelector('.brand small span').textContent=' / MAN R02 DRAF';
+ document.querySelector('.brand small span').textContent=payload.candidateId==='man-l2330h-r03'?' / MAN R03 EDUKASI':' / MAN R02 DRAF';
  $('r12-instrument-strip').querySelector('small').textContent='750 rpm nominal · gerak diperlambat · bukan simulasi tekanan';
  function setXray(value){const n=Math.max(0,Math.min(100,Number(value)));session.setXray(n);$('r12-xray').value=String(n);$('r12-xray-value').textContent=n+'%';lastLabel=0;}
  $('r12-xray').oninput=e=>setXray(e.target.value);$('r12-xray').onchange=()=>{if(tour)fitTour();};

@@ -31,6 +31,8 @@ for part in inv['parts']:
     part['notes']+=' Alur annular atas adalah estimasi model edukasi.'
  if n.startswith('INT-LINER-SEAL'):
     part['name']='Sealing ring flange liner '+n.removeprefix('INT-LINER-SEAL-').split('-')[0]
+    # Withdraw upward relative to the liner in isolated assembly. The overview remains group-bound.
+    part['explosion']={'axis':[0,1,0],'offset_m':.43,'status':'ILLUSTRATIVE_SPREAD_NOT_SERVICE_TRAVEL'}
     part['source_refs']=['Mk3 P50610:031, guide PDF p419','L23/30H Working Card 506-01.45 p278']
     part['notes']='Terpisah dari O-ring frame dan flame ring. Profil, ukuran dan warna ring edukatif; tidak mewakili spesifikasi Mk3.'
 assert count==24

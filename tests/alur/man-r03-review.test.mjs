@@ -40,3 +40,12 @@ test('building both MAN revisions writes metadata only, with distinct URLs',asyn
    }
  } finally {rmSync(root,{recursive:true,force:true});}
 });
+
+test('both candidate identities follow the verified manifest into the embedded viewer',()=>{
+ const path='apps/alur-workflow/src/features/publisher/review-runtime/';
+ const src=f=>readFileSync(path+f,'utf8');
+ assert.match(src('preserved-payload.ts'),/candidateId:m\.id/);
+ assert.match(src('load.ts'),/assemblePreservedDraft\(preservedDraftManifest\[product\]\.title,template,payload,libs,source,product\)/);
+ assert.match(src('assemble.ts'),/JSON\.stringify\(\{id,catalog:\{parts:\[\]\}\}\)/);
+ assert.match(src('preserved-scene.js'),/payload\.candidateId==='man-l2330h-r03'\?' \/ MAN R03 EDUKASI':' \/ MAN R02 DRAF'/);
+});

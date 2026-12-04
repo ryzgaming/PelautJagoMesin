@@ -28,7 +28,7 @@
     "flow/routes.json": "22abfbad07ae979fceb3250a0f205caa847f571c2c1af2761db1aa55f4ad0d05",
     "flow/scope.json": "8cac026dd912486c7c2891aa32fc38af60ffe64a9253fe0baafb58838efb4753",
     "inventory.json": "2d9b3afab508bfc4d09ac539f6ea910071fb2895b0f53fa0e3b0178cd992a75a",
-    "manifest.json": "37a3b0883898e01db9c009f0b67fd4d40198491ec96d579b45b197af671286cb",
+    "manifest.json": "a00a93f0da2fe6762a18a578f4cc732515e9a3415f0ed5e286b15380775d921b",
     "materials.json": "9a776e906bbdecbd9491d23442ea0cfab6308db68086c98e42e90d2b9bfcae05",
     "motion/runtime-channels.json": "6532756c03d4adc3671665fbbe57db9cc3577f892daebaf8a6fe148df9aa58c7",
     "patches/exterior/exterior-patch.glb": "756e43b332dcf62d11a8e0b78d86cac518f2494f0ce2d207428895228bce315e",
@@ -40,7 +40,7 @@
     "patches/flow/ports.json": "2f10afee5f8bced8532a9b290960f42ca383ad4bd3390ee6274ce9ba0258eebd",
     "patches/flow/replacements.json": "798cf75086c9521bda45eaa67534fa55344ca2b3d798447942d84cfe2cfbe1b1",
     "patches/internal/internal.glb": "c2af084130ffd1528b53cf662747b9906dfb4d02bcc96716d1db9e438b2a9bed",
-    "patches/internal/inventory.json": "89a8f2b186fe4271eee968b788c2ce3821071066ceae8a220a004447c7c1f5a6",
+    "patches/internal/inventory.json": "d5d2058b183de7edbf7b59887d963e8f7e5f95e8126bec3bf6be1ee6f498eca2",
     "patches/internal/ports.json": "cd29002d4cb7861fcdd1139d0df14e8a44daa19f27809cd8efeec9358412462c",
     "patches/internal/replacements.json": "db0aa70f9755c74476c59f4a66e593c8e461980bb37bd5be297c89385dd6b1f3",
     "patches/internal/subassemblies.json": "e1c653f18d6848a3dd58edb22fb1b87dff5e02f2d938da9605adb240d1b361ad",
@@ -310,16 +310,16 @@
       "gzipBytes": 2793935,
       "type": "glb"
     },
-    "89a8f2b186fe4271eee968b788c2ce3821071066ceae8a220a004447c7c1f5a6": {
-      "gzipSha256": "c0bd2b7745e82b19947bcb6a6db5be1d9c8ebc2211249767e82151cf35b9e303",
-      "bytes": 326456,
-      "gzipBytes": 23879,
+    "d5d2058b183de7edbf7b59887d963e8f7e5f95e8126bec3bf6be1ee6f498eca2": {
+      "gzipSha256": "67ceb514148a3238bdee7ae24b60cc3524fd6d121ed8fc2d99eb3bbec45bd3cd",
+      "bytes": 326750,
+      "gzipBytes": 23926,
       "type": "json"
     },
-    "37a3b0883898e01db9c009f0b67fd4d40198491ec96d579b45b197af671286cb": {
-      "gzipSha256": "40bbc10ae3d93774df2581fe1219bf017d74fb74d0b290c5cb4ccd9aa72d3676",
+    "a00a93f0da2fe6762a18a578f4cc732515e9a3415f0ed5e286b15380775d921b": {
+      "gzipSha256": "2754737d197ea26f41556d8fe09521617bda82665bfdbc034bfb4026fafc74b4",
       "bytes": 8800,
-      "gzipBytes": 3546,
+      "gzipBytes": 3547,
       "type": "json"
     }
   },
@@ -331,7 +331,7 @@
   "componentCount": 914,
   "componentCountUnit": "selectable-nodes",
   "totals": {
-    "rawBytes": 28726539,
-    "gzipBytes": 5196797
+    "rawBytes": 28726833,
+    "gzipBytes": 5196845
   }
 }

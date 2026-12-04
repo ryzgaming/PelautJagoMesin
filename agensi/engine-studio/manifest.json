@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "orangmesin-engine-studio",
   "name": "OrangMesin Engine Studio",
-  "version": "1.1.3",
+  "version": "1.1.4",
   "purpose": "Wrapper rilis dan perintah untuk pusat keahlian kanonis agensi/KEAHLIAN.md dan agensi/registri.json; bukan registri agen kedua.",
   "resourceBase": "repository-root",
   "lockFile": "resources.lock.json",
@@ -326,11 +326,11 @@
     "legacyMigrationRequiresActualQa": true
   },
   "releaseProvenance": {
-    "previousVersion": "1.1.2",
-    "previousReleaseCommit": "82281e1e85718c4f8d0d6f8c5731dfce9936b367",
+    "previousVersion": "1.1.3",
+    "previousReleaseCommit": "d42d8dae4fc4b6c128ec0288e915e3f0b95536c6",
     "policyBaseCommit": "8b782d823e584bdc9cfdd5e90e8f73b4767e04fe",
     "integrationBaseCommit": "82281e1e85718c4f8d0d6f8c5731dfce9936b367",
-    "migration": "Kandidat review seluruh mesin: loader geometri privat, mode native Kamar Mesin pada viewer kanonis, perbaikan tur/clock dan metadata provenance. Lock mengikat perangkat serta manifest kandidat; tidak menggantikan QA model, keputusan pemilik, produk aktif atau hak akses."
+    "migration": "Patch MAN local-inspection tour: pilih kamera tanpa overlap prediksi jika target/konteks/aliran tetap terbaca, dan ukur tinggi caption DOM aktual sebelum fit. Lock dan riwayat sumber diperbarui; bukan klaim QA visual/OEM/HP fisik atau izin katalog."
   },
   "releaseHistory": [
     {
@@ -348,6 +348,10 @@
     {
       "version": "1.1.2",
       "sourceCommit": "82281e1e85718c4f8d0d6f8c5731dfce9936b367"
+    },
+    {
+      "version": "1.1.3",
+      "sourceCommit": "d42d8dae4fc4b6c128ec0288e915e3f0b95536c6"
     }
   ]
 }

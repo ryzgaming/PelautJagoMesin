@@ -1,5 +1,11 @@
 # Riwayat OrangMesin Engine Studio
 
+## 1.1.4 — 4 Desember 2026
+
+- Patch kamera inspeksi lokal MAN: preferensi sudut tidak lagi memaksa caption menutupi target jika kandidat tanpa overlap prediksi mempertahankan anchor, konteks, dan rute. Viewer mengukur tinggi kartu aktual sebelum perencanaan, hanya untuk recipe yang memilih arah tervalidasi.
+- Dua tes regresi baru menjaga pemilihan kamera aman dan ukuran kartu 88px. Run CI #222 pada commit `384e9b9` mencatat 272 unit test PASS; tujuh tes Engine Studio berhenti pada drift lock yang terdeteksi sebagaimana dirancang. Validator tidak diubah.
+- Manifest 1.1.4 dan lock baru disusun dari byte source terbaru serta dicatat rantai release 1.1.3. Belum ada render ulang MAN, QA visual independen, tes HP fisik, validasi OEM, perubahan GLB/motion/flow, merge atau persetujuan katalog.
+
 ## 1.1.3 — 4 Desember 2026
 
 - Menambahkan kandidat geometri DESMI, Taiko, purifier berlabel Mitsubishi, CAT dan JWP melalui satu adapter Object3D di viewer Alur kanonis. Model, inventaris dan gerak terikat checksum; geometri tidak dimasukkan ke bundle publik.

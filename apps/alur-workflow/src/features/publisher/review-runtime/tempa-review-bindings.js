@@ -271,7 +271,7 @@
    // If no candidate survives, fit all *visible* physical meshes instead.
    const fallback=boxOf(T,entries.filter(e=>isVisible(e.o)&&!e.o.isInstancedMesh).map(e=>e.o));
    const fit=best?.fit||fitView(T,fallback.isEmpty()?(core.isEmpty()?model.coreBounds:core):fallback,view,c.aspect,c.fov);
-   return {fit,box,targets,anchor:valid?best.anchor:null,quality:valid?'candidate-clear':'needs-visual-review',
+   return {fit,box,targets,anchor:valid?best.anchor:null,quality:valid&&best.metrics.labelCover<=1e-6?'candidate-clear':'needs-visual-review',
      candidates:candidates.map(x=>({az:x.az,el:x.el,zoom:x.zoom,...x.metrics})),selected:best?{az:best.az,el:best.el,zoom:best.zoom,fov:best.fit.fov||camera.fov,score:best.score,validatedDirection:best===preferred&&!!preferred,localInspection,predictedLabelCover:best.metrics.labelCover}:null};
  }
  root.TempaReviewBindings={fitView,visibleCoreBounds,visibleModelBounds,framing,pipeRoutes,tourSteps,targetMeshes,boxOf,project,screenRect,visibleSurface,routeSamplePoints,visibleRoutePoints,routeAnchor,routeVisibility,planTour,preferClearCaptionCamera};

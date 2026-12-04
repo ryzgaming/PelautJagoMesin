@@ -58,3 +58,15 @@ test('preserved camera footprint uses measured caption height rather than fixed 
  assert(seen.length>0);
  assert(seen.every(h=>h===88));
 });
+
+test('tour caption projected onto a real target is flagged for visual review without hiding the anchor',()=>{
+ const o=new T.Mesh(new T.BoxGeometry(1,1,1),new T.MeshStandardMaterial());o.updateMatrixWorld(true);
+ const camera=new T.PerspectiveCamera(36,1,.01,100);camera.position.set(0,0,4);camera.lookAt(0,0,0);camera.updateMatrixWorld(true);
+ const model={meshByName:{rotor:[o]},pickables:[o],coreBounds:new T.Box3().setFromObject(o),cameraBoundary:null,sampleSurfaceTriangles:true};
+ const place=(w,h,lw,lh,ax,ay)=>({x:ax-lw/2,y:ay-lh/2});
+ const choose=cs=>cs.find(c=>c.metrics.anchorClear&&c.metrics.anchorOnscreen&&c.metrics.labelCover>0&&!c.metrics.cameraInside)||cs[0];
+ const plan=b.planTour(T,model,[{o,mats:[o.material]}],camera,{target:'rotor',context:[]},600,600,{p:[0,0,1],t:[0,0,0]},choose,place,false,{links:{}});
+ assert(plan.selected.predictedLabelCover>0,'the fixture must actually overlap its projected target');
+ assert(plan.anchor,'a truthful visible anchor remains available');
+ assert.equal(plan.quality,'needs-visual-review');
+});

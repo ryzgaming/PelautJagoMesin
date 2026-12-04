@@ -1,5 +1,11 @@
 # Riwayat OrangMesin Engine Studio
 
+## 1.1.5 — 4 Desember 2026
+
+- Memperketat klasifikasi QA kamera tur Tempa: kandidat dengan label yang diprediksi menimpa proyeksi target tidak lagi mendapat `candidate-clear`, melainkan `needs-visual-review`. Anchor/leader tetap berasal dari komponen atau rute asli; sudut kamera, geometri, mekanisme dan aliran tidak diubah. Toleransi `1e-6` hanya menghindari derau numerik pada perhitungan luas overlap.
+- Bukti GitHub Actions #224: 21 frame tur Shell & Tube (7 langkah × desktop/HP portrait/HP landscape) diperiksa. Tiga overlap prediksi masih terbuka: `hx-lo-in` desktop 0,02508, `hx-seal` portrait 0,06550, `hx-baffle` landscape 0,00548. Ini fraksi area kartu terhadap proyeksi target, bukan persentase bagian mesin tertutup secara piksel. Tambah regresi dengan mesh nyata yang menjaga anchor dan mewajibkan status review.
+- Status seluruh mesin, validasi OEM, HP fisik dan QA independen tetap `UNVERIFIED`; commit rilis bukan kelulusan visual atau izin merge/publikasi. CI untuk commit ini perlu diverifikasi terpisah.
+
 ## 1.1.4 — 4 Desember 2026
 
 - Patch kamera inspeksi lokal MAN: preferensi sudut tidak lagi memaksa caption menutupi target jika kandidat tanpa overlap prediksi mempertahankan anchor, konteks, dan rute. Viewer mengukur tinggi kartu aktual sebelum perencanaan, hanya untuk recipe yang memilih arah tervalidasi.

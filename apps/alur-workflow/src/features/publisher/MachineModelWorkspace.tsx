@@ -90,6 +90,7 @@ export default function MachineModelWorkspace(props: Props) {
     sessions = [],
     template = "studio-dark",
   } = props;
+  const himsenDraft=id==="himsen-6h21-32-review"&&artifact?.id===id;
   const manDraft=id==="man-l2330h"&&artifact?.id===id;
   const [manPreview,setManPreview]=useState<"candidate"|"active">("candidate");
   const manCandidateView=manDraft&&manPreview==="candidate";
@@ -298,7 +299,7 @@ export default function MachineModelWorkspace(props: Props) {
         </p>
       )}
       <div hidden={tab !== "preview"}>
-        {!tempaDraft&&!isReviewProduct(product?.id || "") && <div className="artifact-compare-controls">
+        {!himsenDraft&&!tempaDraft&&!isReviewProduct(product?.id || "") && <div className="artifact-compare-controls">
           <button disabled aria-describedby={"compare-note-" + id}>
             <Columns2 size={16} />
             Bandingkan versi
@@ -323,7 +324,7 @@ export default function MachineModelWorkspace(props: Props) {
           )}
         </div>}
         <p id={"compare-note-" + id} className="artifact-inline-note">
-          {manCandidateView ? "Kandidat R02 memakai runtime bersama dan aset privat terikat checksum. Model katalog aktif tersedia sebagai pilihan terpisah." : tempaDraft ? "Preview draf melalui runtime bersama; checksum paket diperiksa saat dimuat." : isReviewProduct(product?.id || "") ? "Satu preview privat R12 melalui runtime bersama. Revisi lama tidak dijalankan." : "Perbandingan memerlukan dua versi model dengan preview yang terikat ke sumbernya. Snapshot repositori saja belum menjadi dua versi model."}
+          {himsenDraft ? "Draf HiMSEN: potongan, gerak ilustratif dan bongkar rakit. Tidak ditayangkan." : manCandidateView ? "Kandidat R02 memakai runtime bersama dan aset privat terikat checksum. Model katalog aktif tersedia sebagai pilihan terpisah." : tempaDraft ? "Preview draf melalui runtime bersama; checksum paket diperiksa saat dimuat." : isReviewProduct(product?.id || "") ? "Satu preview privat R12 melalui runtime bersama. Revisi lama tidak dijalankan." : "Perbandingan memerlukan dua versi model dengan preview yang terikat ke sumbernya. Snapshot repositori saja belum menjadi dua versi model."}
         </p>
         {manDraft && <label className="artifact-inline-note">Model yang ditinjau
           <select aria-label="Versi preview MAN" value={manPreview} onChange={e=>setManPreview(e.target.value as "candidate"|"active")}>
@@ -332,7 +333,7 @@ export default function MachineModelWorkspace(props: Props) {
           </select>
           <span>Kandidat belum menggantikan model katalog. Hash sumber diperiksa saat preview dibuka.</span>
         </label>}
-        {product?.sourceReady || tempaDraft || manDraft ? (
+        {product?.sourceReady || tempaDraft || manDraft || himsenDraft ? (
           <OwnerMachinePreview
             key={manDraft ? manPreview : product?.id || id}
             productId={manDraft && manPreview==="candidate" ? "man-l2330h-r02" : product?.id || id}

@@ -9,12 +9,15 @@ export const onRequest: PagesFunction=async({request})=>{
  const p=new URL(request.url).searchParams,product=p.get('product')||'',revision=p.get('revision')||'';
  // MAN candidate assets are content-addressed, private data. This path does not
  // replace the active product or run a second viewer / revision pipeline.
+ const himsen=product==='himsen-6h21-32-review'&&/^blob-[a-f0-9]{64}$/.test(revision);
  const preserved=product==='man-l2330h'&&/^blob-[a-f0-9]{64}$/.test(revision);
- if(!preserved&&(!products.has(product)||revision!=='r12'))return error(404,'Model aktif belum tersedia.');
+ if(!himsen&&!preserved&&(!products.has(product)||revision!=='r12'))return error(404,'Model aktif belum tersedia.');
  const token=cookie(request,'alur_access');const status=await adminStatus(token);
  if(status!==200)return error(status,errorText(status));
  try{
-  const upstream=await fetch(url+'/rest/v1/rpc/alur_read_model_review',{method:'POST',headers:{apikey:apiKey,Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({p_product:product,p_revision:preserved?revision:'r04'}),signal:AbortSignal.timeout(30000)});
+  const rpc=himsen?'alur_read_draft_review':'alur_read_model_review';
+  const args=himsen?{p_model:product,p_hash:revision.slice(5)}:{p_product:product,p_revision:preserved?revision:'r04'};
+  const upstream=await fetch(url+'/rest/v1/rpc/'+rpc,{method:'POST',headers:{apikey:apiKey,Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(args),signal:AbortSignal.timeout(30000)});
   if(!upstream.ok)return error([401,403].includes(upstream.status)?upstream.status:503,'Model privat belum tersedia.');
   if(!upstream.body||!upstream.headers.get('Content-Type')?.includes('application/json'))return error(503,'Format paket tidak valid.');
   // No body read, base64 decode, decompression, hashing, HTML replacement or revision imports at the edge.

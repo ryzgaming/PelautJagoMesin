@@ -1,0 +1,106 @@
+{
+  "baseline": "Hyundai 6H21/32 genset",
+  "unit_in_playlist_verified": false,
+  "assumed_identity_note": "The playlist and metadata do not verify the exact recorded unit.",
+  "sources": {
+    "S1": {
+      "type": "OEM product specifications",
+      "url": "https://www.hyundai-engine.com/en/products/detail/42",
+      "location": "6H21/32 main-data row and Bore/Stroke"
+    },
+    "S2": {
+      "type": "OEM instruction book",
+      "url": "https://www.manualslib.com/manual/2054074/Hyundai-Himsen-H21-32.html?page=140",
+      "location": "A15000 1B, p.140, part 211"
+    },
+    "S3": {
+      "type": "OEM instruction book",
+      "url": "https://www.manualslib.com/manual/2054074/Hyundai-Himsen-H21-32.html?page=141",
+      "location": "A15000 1B, p.141, parts 111/122/191"
+    },
+    "V1": {
+      "type": "playlist, generic title only",
+      "url": "https://www.youtube.com/playlist?list=PL8oFvj8tKsM0SVfE09gHuEyTlYNPeEEDW",
+      "location": "11 clips; frame/unit not established"
+    },
+    "X1": {
+      "type": "real_photo",
+      "url": "https://www.marine-experts.gr/himsen-h21-32-overhauling/",
+      "location": "PB140290, observed oblique view from above: two open liner mouths, long studs and nearby piping. Family H21/32 from repairer; exact cylinder count and scale not shown.",
+      "visual_status": "OBSERVED_NOT_CALIBRATED"
+    },
+    "X2": {
+      "type": "real_photo",
+      "url": "https://injegov.gr/main-auxiliary-engine-overhaul-man-bw-6s50mc-c-himsen-6h21-32/",
+      "location": "Gallery image HIMSEN-6H21_32.jpg; repairer identifies 6H21/32 auxiliary unit, separate from MAN gallery.",
+      "visual_status": "LABEL_IDENTIFIED_NOT_CALIBRATED"
+    },
+    "X3": {
+      "type": "real overhaul project",
+      "url": "https://www.albwardydamen.com/insights-center/articles/successful-completion-of-himsen-engine-overhauls-on-lpg-tanker",
+      "location": "Repairer identifies three 6H21/32 units; project gallery provides leads, not photos of the playlist unit.",
+      "visual_status": "SOURCE_IDENTIFIED"
+    },
+    "X4": {
+      "type": "real_video_frame",
+      "url": "https://www.youtube.com/watch?v=NaPmNjFR9qo",
+      "location": "Uploader names 6H21/32 1200 kW at 900 rpm. No frame or nameplate verified.",
+      "visual_status": "METADATA_ONLY"
+    },
+    "S4": {
+      "type": "OEM instruction book",
+      "url": "https://www.manualslib.com/manual/2054074/Hyundai-Himsen-H21-32.html?page=15",
+      "location": "G01210 engine cross-section; system relationships, not scale copying."
+    }
+  },
+  "cylinders": 6,
+  "bore_mm": 210,
+  "stroke_mm": 320,
+  "digital_comparison_tolerance_mm": 0.05,
+  "component_checks": [
+    {
+      "type": "liner",
+      "oem_id": "A15000/111",
+      "node_suffix": "liner-210-mm",
+      "source": "S3"
+    },
+    {
+      "type": "cooling water jacket",
+      "oem_id": "A15000/211",
+      "node_suffix": "water-jacket",
+      "source": "S2"
+    },
+    {
+      "type": "flame ring",
+      "oem_id": "A15000/122",
+      "node_suffix": "flame-ring",
+      "source": "S3"
+    },
+    {
+      "type": "sealing ring",
+      "oem_id": "A15000/191",
+      "node_suffix": "sealing-ring",
+      "source": "S3"
+    }
+  ],
+  "visual": {
+    "exterior": {
+      "views": [
+        "front",
+        "rear",
+        "left",
+        "right",
+        "top",
+        "three-quarter"
+      ],
+      "pairs": {}
+    },
+    "interior": {
+      "views": [
+        "cylinder-axial-section",
+        "head-liner-interface"
+      ],
+      "pairs": {}
+    }
+  }
+}

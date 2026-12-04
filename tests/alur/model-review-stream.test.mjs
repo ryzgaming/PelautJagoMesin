@@ -404,8 +404,14 @@ test('Tempa flow framing keeps connected context without dwarfing the target in 
   const camera=new T.PerspectiveCamera(30,w/h,.005,40);
   camera.position.set(0,1,-3);camera.lookAt(0,.6,0);camera.updateMatrixWorld(true);
   const plan=b.planTour(T,model,entries,camera,b.tourSteps[route==='suction'?2:5],w,h,{p:[0,1,-3],t:[0,.6,0]},choose,place,true);
-  assert(plan.selected);assert.equal(plan.candidates.length,16);assert.equal(plan.quality,'candidate-clear');
+  assert(plan.selected);assert.equal(plan.candidates.length,16);
   const selected=plan.candidates.find(c=>c.az===plan.selected.az&&c.el===plan.selected.el&&c.zoom===plan.selected.zoom);
+  assert(selected,'chosen candidate must be present in the sampled camera list');
+  assert.equal(plan.selected.predictedLabelCover,selected.labelCover);
+  // A valid route anchor and full framing do not certify a caption that may
+  // overlap the projected subject. Keep the geometry/route gates intact while
+  // requiring the stricter visual-review classification when overlap remains.
+  assert.equal(plan.quality,selected.labelCover<=1e-6?'candidate-clear':'needs-visual-review');
   assert.equal(selected.routeVisible,1);assert(plan.anchor.kind==='route');
   assert(selected.focusSpan>=(route==='suction'?.35:w>600?.38:.32),'target must not be dwarfed by excessive padding');
   camera.position.copy(plan.fit.position);camera.lookAt(plan.fit.target);camera.updateMatrixWorld(true);

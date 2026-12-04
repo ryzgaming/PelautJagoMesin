@@ -124,10 +124,31 @@ const def={
       "k": false
     },
     "fasteners": {
-      "n": "Baut flange, mur dan ring",
-      "f": "Mengikat head, tube sheet dan shell.",
+      "n": "Baut flange tembus (24 posisi ilustratif)",
+      "f": "Mengikat head dan tube sheet pada flange shell.",
       "m": "Baja (estimasi)",
-      "e": "Jumlah visual, belum part number OEM.",
+      "e": "Panjang/jumlah dari konstruksi visual, bukan part OEM.",
+      "k": false
+    },
+    "head_washers": {
+      "n": "Ring di bawah kepala baut (24 ilustratif)",
+      "f": "Menyebarkan gaya tekan kepala baut pada water box.",
+      "m": "Baja (estimasi)",
+      "e": "Ring berlubang terpisah, bukan part number OEM.",
+      "k": false
+    },
+    "nut_washers": {
+      "n": "Ring sisi mur (24 ilustratif)",
+      "f": "Menyebarkan gaya tekan mur ke flange shell.",
+      "m": "Baja (estimasi)",
+      "e": "Tebal/posisi perkiraan untuk pembelajaran.",
+      "k": false
+    },
+    "nuts": {
+      "n": "Mur heksagonal berlubang (24 ilustratif)",
+      "f": "Menjepit rakitan flange melalui batang baut.",
+      "m": "Baja (estimasi)",
+      "e": "Lubang asli model, tanpa ulir/akurasi OEM.",
       "k": false
     },
     "seal_front": {
@@ -201,6 +222,9 @@ const def={
       0.15,
       0
     ],
+    "head_washers": [0, 0.12, 0.10],
+    "nut_washers": [0, 0.20, -0.10],
+    "nuts": [0, 0.25, 0],
     "seal_front": [
       -0.41,
       0,
@@ -338,6 +362,7 @@ const def={
 def.build=function(c){
 const {THREE,G,grp,mat,mesh,addInst,polarPlaces}=c;
     const tubeGroup=grp('tube_bundle'),metal=mat('baja_tahan_karat'),steel=mat('baja_seng'),g=grp('fasteners');
+    const headWashers=grp('head_washers'),nutWashers=grp('nut_washers'),nuts=grp('nuts');
     const tube=G.ring(.0125,.016,-.947,.947,32,.0004);
     // Section the central tube physically, exposing its lumen and two wall lands.
     // This is a display cut, not a tube deformation or a leak.
@@ -355,9 +380,27 @@ const {THREE,G,grp,mat,mesh,addInst,polarPlaces}=c;
         const cut=mesh(section,metal,tubeGroup,'tube_bundle');cut.position.copy(o.position);c.both(o,cut);
       }
     }
+    // Educational joint, not an OEM schedule. Existing head flange seat |X|=.975
+    // and inner shell flange seat |X|=.884 retain their SDF geometry.
+    const outerFace=.92+.055,innerFace=.92-.036,headT=.0025,tailT=.003,nutT=.012;
+    const washerHead=G.washerGeom(.0073,.0135,headT),washerNut=G.washerGeom(.0073,.0135,tailT);
+    const hex=new THREE.Shape(),rHex=.022/Math.sqrt(3);
+    for(let k=0;k<6;k++){
+      const a=k*Math.PI/3+Math.PI/6,xx=rHex*Math.cos(a),yy=rHex*Math.sin(a);
+      if(k===0)hex.moveTo(xx,yy);else hex.lineTo(xx,yy);
+    }
+    hex.closePath();
+    // A bored hexagon does not falsely intersect the solid bolt shank.
+    const hole=new THREE.Path();hole.absarc(0,0,.0073,0,2*Math.PI,true);hex.holes.push(hole);
+    const nutGeo=G.withAux(new THREE.ExtrudeGeometry(hex,{
+      depth:nutT,steps:1,bevelEnabled:false,curveSegments:24
+    }).rotateX(-Math.PI/2),.95);
     for(const s of [-1,1]){
-      const x=s*(0.92+.055);
-      c.tag(addInst(g,G.boltGeom(.022,.010,.007,.086),steel,polarPlaces(12,.226,Math.PI/12,'x',[x,0.34,0],[s,0,0])),'fasteners');
+      const stations=x=>polarPlaces(12,.226,Math.PI/12,'x',[s*x,.34,0],[s,0,0]);
+      c.tag(addInst(g,G.boltGeom(.022,.010,.007,.110),steel,stations(outerFace+headT)),'fasteners');
+      c.tag(addInst(headWashers,washerHead,steel,stations(outerFace)),'head_washers');
+      c.tag(addInst(nutWashers,washerNut,steel,stations(innerFace-tailT)),'nut_washers');
+      c.tag(addInst(nuts,nutGeo,steel,stations(innerFace-tailT-nutT)),'nuts');
     }
     return {};
 };

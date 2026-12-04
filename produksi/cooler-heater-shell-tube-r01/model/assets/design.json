@@ -68,5 +68,36 @@
     "ringInnerRadius": 0.191,
     "ringOuterRadius": 0.212,
     "connection": "fixed tube sheet; two head-side annular seals; shell-sheet joint not claimed weld-qualified"
+  },
+  "hardwareLayout": {
+    "status": "ILLUSTRATIVE_UNVERIFIED",
+    "description": "Two twelve-station through-bolt joints: independent bolt/head washer/nut washer/bored hex nut; no threads",
+    "sourceBasis": "Existing fixed tubesheet SDF with 12 bolt bores per flange face; not a unit-specific OEM parts catalog",
+    "sides": 2,
+    "stationsPerSide": 12,
+    "counts": {
+      "bolts": 24,
+      "headWashers": 24,
+      "nutWashers": 24,
+      "nuts": 24
+    },
+    "axis": "X",
+    "boltCircleRadius_m": 0.226,
+    "boltShankRadius_m": 0.007,
+    "washerBoreRadius_m": 0.0073,
+    "washerOuterRadius_m": 0.0135,
+    "headWasherThickness_m": 0.0025,
+    "nutWasherThickness_m": 0.003,
+    "nutAcrossFlats_m": 0.022,
+    "nutThickness_m": 0.012,
+    "boltShankLength_m": 0.11,
+    "headOuterSeatAbsX_m": 0.975,
+    "shellInnerSeatAbsX_m": 0.884,
+    "nutInnerStartAbsX_m": 0.869,
+    "limitations": [
+      "All dimensions/counts are educational estimated model values, not OEM",
+      "No thread pitch, material certificate, torque, allowable stress or leak-tightness certification",
+      "Cut/exploded preview and mesh interference need independent visual QA"
+    ]
   }
 }

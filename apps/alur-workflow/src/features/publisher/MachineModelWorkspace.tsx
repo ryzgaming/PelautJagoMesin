@@ -91,6 +91,7 @@ export default function MachineModelWorkspace(props: Props) {
     template = "studio-dark",
   } = props;
   const himsenDraft=(id==="himsen-6h21-32-review"||id==="himsen-6h21-32-r01-review")&&artifact?.id===id;
+  const himsenR01=himsenDraft&&id==="himsen-6h21-32-r01-review";
   const manDraft=id==="man-l2330h"&&artifact?.id===id;
   const [manPreview,setManPreview]=useState<"candidate"|"active">("candidate");
   const manCandidateView=manDraft&&manPreview==="candidate";
@@ -150,7 +151,7 @@ export default function MachineModelWorkspace(props: Props) {
   const result = sessionResult(sessions[0]?.result_url);
   const versionLabel =
     (manCandidateView ? "R02 · kandidat belum disetujui" : sourceVersion?.label) ||
-    (tempaDraft ? "R01 · draf geometri Tempa" : candidate
+    (himsenR01 ? "R01 · review privat" : tempaDraft ? "R01 · draf geometri Tempa" : candidate
       ? candidate.versionId + " · kandidat sumber"
       : product
         ? "Workspace aktif · versi model belum tercatat"
@@ -278,10 +279,12 @@ export default function MachineModelWorkspace(props: Props) {
             <code title="Commit kandidat sumber">
               {candidate.commit.slice(0, 7)}
             </code>
+          ) : himsenR01 ? (
+            <span>Aset privat diperiksa saat dimuat</span>
           ) : (
             <span>Belum ada commit model terverifikasi</span>
           )}
-          <span>{manCandidateView ? manReview.componentCount+" node mesh dapat dipilih" : "Jumlah komponen belum tercatat"}</span>
+          {!himsenR01&&<span>{manCandidateView ? manReview.componentCount+" node mesh dapat dipilih" : "Jumlah komponen belum tercatat"}</span>}
         </div>
       </div>
       {loading && (

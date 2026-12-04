@@ -1,0 +1,35 @@
+/* HiMSEN adapter to the shared Studio Gelap layout, including safe-area mobile docks. */
+#simroot.studio {grid-template: auto minmax(0,1fr) auto / minmax(0,1fr) auto}
+#simroot [hidden] {display:none!important}
+.studio .studio-brand {display:flex;justify-content:space-between;align-items:center;max-width:none;width:auto;min-height:52px;height:auto;padding:5px 10px}
+.studio-brand .brand {min-width:0}
+.studio-brand small {display:block;color:var(--muted);font-size:10px}
+.studio-brand button {flex-shrink:0}
+.studio .studio-brand h1 {white-space:normal}
+.studio #view {height:100%;min-height:0}
+.studio #shop {display:flex;flex-direction:column;background:var(--surface)}
+.studio-panel-head {display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 10px;border-bottom:1px solid var(--line)}
+.studio #pbody {padding:8px 10px}
+.studio #pbody p {margin:5px 0}
+.studio #pbody button {margin:2px}
+.studio button,.studio select {min-height:44px;font:inherit}
+.studio .studio-spread:not([hidden]) {display:grid}
+.studio .studio-dock {gap:4px;box-shadow:none}
+.studio #state,.studio #part {position:absolute;z-index:1;margin:0;max-width:calc(100% - 20px);padding:4px 8px;background:var(--glass);font-size:11px;pointer-events:none;border-radius:8px}
+.studio #state {left:10px;bottom:7px}
+.studio #part {left:10px;top:7px;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:760px) and (orientation:portrait) {
+  #simroot.studio {grid-template:auto minmax(0,1fr) auto auto / minmax(0,1fr)}
+  .studio #shop {height:min(29dvh,260px);width:calc(100% - 12px);margin:0 6px}
+}
+@media (max-height:450px) {
+  .studio .studio-footer {flex-wrap:nowrap}
+  .studio .studio-brand {min-height:44px;padding:0 6px}
+  .studio .studio-brand small:first-child {display:none}
+  .studio .studio-spread:not([hidden]) {flex:1 1 110px;padding:2px 4px}
+}
+@media (max-width:760px) and (orientation:portrait) {
+  .studio.studio-overview #shop {height:auto;max-height:27dvh}
+  .studio-overview .studio-spread {padding:5px 12px;gap:0 8px}
+  .studio-overview .studio-spread input {height:24px}
+}

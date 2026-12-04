@@ -27,6 +27,26 @@ test('MAN candidate blobs remain admin-only, content-addressed and streamed unch
  }
  const other=handler();assert.equal((await call(other,'tanabe-h74',revision)).status,404);assert.equal(other.requests.length,0);
 });
+test('all three HiMSEN R01 workspace views remain restricted to exact owner hashes',async()=>{
+ for(const asset of Object.values(himsenR01.assets)){
+  const revision='blob-'+asset.sha256;
+  for(const status of [401,403,503]){
+   const denied=handler(status);
+   assert.equal((await call(denied,himsenR01.id,revision)).status,status);
+   assert.equal(denied.requests.length,0);
+  }
+  const owner=handler();
+  const response=await call(owner,himsenR01.id,revision);
+  assert.equal(response.status,200);
+  assert.equal(response.headers.get('cache-control'),'private, no-store');
+  assert.equal(await response.text(),owner.data);
+  assert.equal(owner.touched(),0);
+  assert.deepEqual(JSON.parse(owner.requests[0].opts.body),{p_model:himsenR01.id,p_hash:asset.sha256});
+ }
+ const unsupported=handler();
+ assert.equal((await call(unsupported,himsenR01.id,'blob-'+'0'.repeat(64))).status,404);
+ assert.equal(unsupported.requests.length,0);
+});
 test('canonical shell has no private model data and no stacked revisions',()=>{const root='apps/alur-workflow/src/features/publisher/review-runtime/';const shell=fs.readFileSync(root+'viewer.html','utf8'),tours=JSON.parse(fs.readFileSync(root+'tours.json','utf8'));assert(shell.length<250000);assert(!shell.includes('"glb":"'));assert(!shell.includes('"catalog":{"parts"'));assert.equal((shell.match(/@@OM_PAYLOAD@@/g)||[]).length,1);assert.deepEqual(Object.values(tours).map(t=>t.steps.length).sort((a,b)=>a-b),[6,9,9]);const edge=fs.readFileSync('apps/alur-workflow/functions/api/model-review.ts','utf8');assert(!/buildR\d+Review|\.json\(\)|\.text\(\)|DecompressionStream|atob\(/.test(edge));});
 
 test('shared tour defaults to focus without isolation and keeps a single transport outside optional details',()=>{const shell=fs.readFileSync('apps/alur-workflow/src/features/publisher/review-runtime/viewer.html','utf8');assert(shell.includes("tourView=focusRecipeIds().length?'detail':'context'"));assert(shell.includes("r11Sync();setTourDetails(false);$('tour-transport').hidden=false"));assert(shell.includes("if(!tourActive||!tourStep||tourView!=='isolate')return true"));for(const id of ['tour-box','tour-transport','tour-progress','tour-controls','tour-play','tour-close','tour-details-toggle'])assert.equal((shell.match(new RegExp('id="'+id+'"','g'))||[]).length,1,id);const detail=/<section id="tour-box" hidden[\s\S]*?<\/section>/.exec(shell);const transport=/<div id="tour-transport" hidden[\s\S]*?<button id="tour-close">/.exec(shell);assert(detail&&transport);assert(!detail[0].includes('id="tour-progress"'));assert(!detail[0].includes('id="tour-controls"'));assert(shell.includes('aria-expanded="false" aria-controls="tour-box"'));});

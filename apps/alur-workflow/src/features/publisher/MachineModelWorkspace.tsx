@@ -90,7 +90,7 @@ export default function MachineModelWorkspace(props: Props) {
     sessions = [],
     template = "studio-dark",
   } = props;
-  const himsenDraft=id==="himsen-6h21-32-review"&&artifact?.id===id;
+  const himsenDraft=(id==="himsen-6h21-32-review"||id==="himsen-6h21-32-r01-review")&&artifact?.id===id;
   const manDraft=id==="man-l2330h"&&artifact?.id===id;
   const [manPreview,setManPreview]=useState<"candidate"|"active">("candidate");
   const manCandidateView=manDraft&&manPreview==="candidate";

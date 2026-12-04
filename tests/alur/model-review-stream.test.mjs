@@ -3,10 +3,11 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {transformSync} from 'esbuild';
 const code=transformSync(fs.readFileSync('apps/alur-workflow/functions/api/model-review.ts','utf8'),{loader:'ts',format:'cjs'}).code;
+const himsenR01=JSON.parse(fs.readFileSync('produksi/himsen-6h21-32-r01/model/review-manifest.json','utf8'));
 function handler(status=200,upstreamStatus=200){
  const requests=[];let touched=0;const mod={exports:{}};
  const data='{"data":"fixture","gzipSha256":"fixture"}';
- new Function('module','exports','require','fetch',code)(mod,mod.exports,name=>name.endsWith('session')?{adminStatus:async()=>status,cookie:()=> 'fixture-token',errorText:()=> 'Denied'}:{url:'https://db.invalid',apiKey:'fixture-key'},async (url,opts)=>{
+ new Function('module','exports','require','fetch',code)(mod,mod.exports,name=>name.endsWith('review-manifest.json')?himsenR01:name.endsWith('session')?{adminStatus:async()=>status,cookie:()=> 'fixture-token',errorText:()=> 'Denied'}:{url:'https://db.invalid',apiKey:'fixture-key'},async (url,opts)=>{
   requests.push({url,opts});const response=new Response(data,{status:upstreamStatus,headers:{'Content-Type':'application/json'}});
   for(const method of ['text','json','arrayBuffer','blob','formData'])response[method]=()=>{touched++;throw Error('Edge must not consume the upstream body')};
   return response;

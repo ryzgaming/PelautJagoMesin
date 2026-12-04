@@ -1,6 +1,8 @@
+import himsenR01 from '../../../../produksi/himsen-6h21-32-r01/model/review-manifest.json';
 import {url,apiKey} from '../config';
 import {adminStatus,cookie,errorText} from './session';
 
+const approvedHimsenR01=new Set(Object.values(himsenR01.assets).map(a=>'blob-'+a.sha256));
 const products=new Set(['tanabe-h74','alfa-laval-mab206s','shinko-gj-sim']);
 const headers={'Cache-Control':'private, no-store','Vary':'Cookie','X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex, nofollow','Content-Type':'application/json; charset=utf-8','Content-Security-Policy':"default-src 'none'; frame-ancestors 'none'; sandbox"};
 const error=(status:number,message:string)=>Response.json({error:message},{status,headers});
@@ -9,7 +11,10 @@ export const onRequest: PagesFunction=async({request})=>{
  const p=new URL(request.url).searchParams,product=p.get('product')||'',revision=p.get('revision')||'';
  // MAN candidate assets are content-addressed, private data. This path does not
  // replace the active product or run a second viewer / revision pipeline.
- const himsen=product==='himsen-6h21-32-review'&&/^blob-[a-f0-9]{64}$/.test(revision);
+ const himsenR00=product==='himsen-6h21-32-review'&&/^blob-[a-f0-9]{64}$/.test(revision);
+ // The R01 draft ID may have older staged blobs. Only the exact current three
+ // content pins are eligible at the edge; R00 behavior is unchanged.
+ const himsen=himsenR00||(product===himsenR01.id&&approvedHimsenR01.has(revision));
  const preserved=product==='man-l2330h'&&/^blob-[a-f0-9]{64}$/.test(revision);
  if(!himsen&&!preserved&&(!products.has(product)||revision!=='r12'))return error(404,'Model aktif belum tersedia.');
  const token=cookie(request,'alur_access');const status=await adminStatus(token);

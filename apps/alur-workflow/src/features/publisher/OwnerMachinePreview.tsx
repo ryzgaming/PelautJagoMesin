@@ -35,6 +35,7 @@ export default function OwnerMachinePreview({
     [expanded, setExpanded] = useState(false),
     [nativeFullscreen, setNativeFullscreen] = useState(false);
   const [variant,setVariant]=useState<"tempa"|"simulation">("tempa");
+  const [himsenMode,setHimsenMode]=useState<"lite"|"detail"|"internal">("lite");
   const frame = useRef<HTMLIFrameElement>(null),
     container = useRef<HTMLDivElement>(null),
     controller = useRef<AbortController | null>(null),
@@ -101,6 +102,12 @@ export default function OwnerMachinePreview({
     setError("");
     setHtml("");
     try {
+      if(productId==='himsen-6h21-32-r01-review'){
+        const {loadHimsenR01}=await import("./review-runtime/himsen");
+        const prepared=await loadHimsenR01(alurBase,current.signal,himsenMode);
+        if(!current.signal.aborted)setHtml(prepared);
+        return;
+      }
       if(productId==='himsen-6h21-32-review'){
         const {loadHimsenReview}=await import("./review-runtime/himsen");
         const prepared=await loadHimsenReview(alurBase,current.signal);
@@ -208,8 +215,9 @@ export default function OwnerMachinePreview({
       }
     >
       <div>
-        <strong>{title} · {productId==="shinko-gj-sim"&&variant==="tempa"?"Draf model Tempa":isPreservedDraftProduct(productId) ? "Kandidat MAN R02 · review privat" : isTempaDraftProduct(productId) ? "Draf Tempa R01 · geometri" : isReviewProduct(productId) ? "R12 review privat" : productId==="himsen-6h21-32-review" ? "R00 · review privat" : "workspace aktif"}</strong>
+        <strong>{title} · {productId==="shinko-gj-sim"&&variant==="tempa"?"Draf model Tempa":isPreservedDraftProduct(productId) ? "Kandidat MAN R02 · review privat" : isTempaDraftProduct(productId) ? "Draf Tempa R01 · geometri" : isReviewProduct(productId) ? "R12 review privat" : productId==="himsen-6h21-32-review" ? "R00 · review privat" : productId==="himsen-6h21-32-r01-review" ? "R01 · studi privat" : "workspace aktif"}</strong>
         {productId==="shinko-gj-sim"&&<select aria-label="Model Shinko" value={variant} onChange={e=>{closePreview();setVariant(e.target.value==="simulation"?"simulation":"tempa");}}><option value="tempa">Model Tempa (draf)</option><option value="simulation">Simulasi lama (R12)</option></select>}
+        {productId==="himsen-6h21-32-r01-review"&&<select aria-label="Bagian model HiMSEN R01" value={himsenMode} onChange={e=>{closePreview();setHimsenMode(e.target.value as "lite"|"detail"|"internal");}}><option value="lite">Tampak luar ringan</option><option value="detail">Detail luar per komponen</option><option value="internal">Potongan bergerak dan bongkar rakit</option></select>}
         {html && (
           <button
             onClick={() => void fullscreen()}

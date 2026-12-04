@@ -82,5 +82,18 @@ test('private GLB + actual viewer JS: start, pause, resume, isolate, spread and 
  assert.ok(pos('C03-head-section').every((v,i)=>Math.abs(v-head[i])<1e-8));
  el('explode').click();tick(230);assert.deepEqual(pos('C03-piston'),rest);
  el('explode').click();el('play').click();tick(240);assert.equal(w.himsenProbe().exploded,false);assert.equal(w.himsenProbe().playing,true);
+ el('stop').click();el('tour').click();tick(250);tick(920);
+ assert.equal(w.himsenProbe().tour,0);assert.equal(w.himsenProbe().spread,63);
+ assert.match(el('lessonTitle').textContent,/Head dan katup/);
+ tick(8800);tick(8820);assert.equal(w.himsenProbe().tour,1);
+ assert.match(el('lessonText').textContent,/Cincin piston/);
+ el('next').click();tick(8840);assert.equal(w.himsenProbe().tour,2);assert.equal(w.himsenProbe().exploded,false);
+ el('next').click();tick(8860);assert.equal(w.himsenProbe().tour,3);assert.equal(w.himsenProbe().playing,true);
+ el('tourPause').click();assert.equal(w.himsenProbe().playing,false);
+ assert.match(el('tourPause').textContent,/Lanjut tur/);
+ el('tourPause').click();assert.equal(w.himsenProbe().playing,true);
+ el('tourClose').click();tick(8900);assert.equal(w.himsenProbe().tour,null);assert.equal(w.himsenProbe().playing,false);
+ assert.equal(el('focus').value,'3');assert.equal(el('lesson').hidden,true);
+
  } finally {dom.window.close();}
 });

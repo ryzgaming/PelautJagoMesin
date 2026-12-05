@@ -1,6 +1,6 @@
 import preservedMaterials from './preserved-materials.js?raw';
 import preservedStage from './preserved-stage.js?raw';
-import {isPreservedDraftProduct,loadPreservedPayload} from './preserved-payload';
+import {isPreservedDraftProduct,loadPreservedPayload,preservedDraftManifest} from './preserved-payload';
 import {assemblePreservedDraft} from './assemble';
 import preservedCore from './preserved-scene-core.js?raw';
 import preservedUI from './preserved-scene.js?raw';
@@ -48,7 +48,7 @@ export async function loadReview(base:string,product:string,signal:AbortSignal,v
  if(isPreservedDraftProduct(product)){
    const {payload,libs}=await loadPreservedPayload(base,product,signal);signal.throwIfAborted();
    const source=[tempaSource,tempaStageSource,preservedStage,preservedMaterials,preservedCore,educationalSystems,preservedUI,preservedAudio,reconstructionBindings,flowSource,fireSource,'window.__omPreservedStyle='+JSON.stringify(flowStyle).replace(/</g,'\\u003c')+';'].join('\n');
-   return assemblePreservedDraft('MAN L23/30H Mk3 · kandidat R02',template,payload,libs,source);
+   return assemblePreservedDraft(preservedDraftManifest[product].title,template,payload,libs,source);
  }
  if(isTempaDraftProduct(product)){
    const {pack,manifest}=await loadTempaPack(base,signal,product,tempaDraftManifest[product].modelId,shellTubeDefinition);

@@ -92,6 +92,7 @@ async function mount(host){
  function mode(next){if(tour)return;assemblyClose();session.setMode(next);for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',String(b.dataset.mode===next));$('spread-panel').hidden=next!=='explore';panel(next==='system'?'system':next==='operation'?'operation':'');}
  for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>mode(session.state.mode===b.dataset.mode?'':b.dataset.mode);
  $('spread').oninput=e=>{session.setOverviewSpread(Number(e.target.value)/100);$('distance').textContent=e.target.value+'%';};
+ if(session.manifest.id==='himsen-6h21-32'){$('spread').onchange=()=>session.frame();$('r12-assembly-spread').onchange=()=>session.frame();}
  $('stage-description').textContent=educational?'Start memperagakan persiapan pelumasan, starter udara dan gerakan mesin. Waktu serta injeksi adalah ilustrasi, bukan prosedur atau parameter operasi nyata.':'Start menjalankan prelubrikasi, engagement pinion, air starter, lalu pembakaran. Demo prelubrikasi 3 detik mewakili 120 detik; bukan prosedur operasi nyata.';
  $('phase').max='720';$('phase').step='1';$('phase').previousElementSibling.querySelector('label').textContent='Sudut engkol ilustratif';
  $('phase').oninput=e=>{session.pause();session.setCrank(Number(e.target.value));sync();};$('speed').onchange=e=>{session.operation.state.displayRpm=12*Number(e.target.value);};

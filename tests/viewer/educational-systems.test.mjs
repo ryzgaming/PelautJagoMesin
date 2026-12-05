@@ -8,3 +8,14 @@ const r={schema:'om.educational-system-register.v1',nodes,systems:{},fluid_edges
 test('cycle gates and explicit no-flow stopped',()=>{validate(r);assert.equal(edgeState(r,edge,{phase:'running',crank:0}),true);assert.equal(edgeState(r,edge,{phase:'running',crank:1}),false);assert.equal(edgeState(r,edge,{phase:'cranking',crank:0}),false);assert.equal(edgeState(r,edge,{phase:'stopped',crank:0}),false);assert.equal(edgeState(r,edge,{phase:'running',crank:720}),true);});
 test('duplex alternatives do not animate together',()=>{const e={...edge,activity:'oil_circuit',condition:'selected_filter_B'};assert.equal(edgeState(r,e,{phase:'running',crank:0},{filter:'A'}),false);assert.equal(edgeState(r,e,{phase:'running',crank:0},{filter:'B'}),true);});
 test('reject false spatial routes',()=>assert.throws(()=>validate({...r,fluid_edges:[{...edge,world_path:[[0,0,0],[1,0,0]]}]})));
+
+test('model indicators are concurrent, layer-bound, phase-gated and never invent anchors',()=>{
+ const {activeModelAnchors}=globalThis.OrangMesinEducationalSystems;
+ const a={...r,systems:{LO:{medium:'LO'},FO:{medium:'FO'}},nodes:{a:{anchors:[{asset:'internal',node_id:'pump'}],label:'Oil pump'},'cyl.C01':{anchors:[{asset:'internal',node_id:'injector'}],label:'Injector'},b:{anchors:[{asset:'exterior',node_id:'filter'}],label:'Filter'},c:{anchors:[]}},fluid_edges:[{...edge,medium:'FO'},{...edge,id:'lo',from:'a',to:'b',medium:'LO',activity:'oil_circuit'},{...edge,id:'missing',from:'a',to:'c',medium:'LO',activity:'oil_circuit'}]};
+ const run={phase:'running',crank:0,paused:false};
+ assert.deepEqual(activeModelAnchors(a,run,'internal').map(v=>v.system+':'+v.nodeId),['FO:pump','FO:injector','LO:pump']);
+ assert.deepEqual(activeModelAnchors(a,{...run,paused:true},'internal'),activeModelAnchors(a,run,'internal'));
+ assert.deepEqual(activeModelAnchors(a,{...run,phase:'stopped'},'internal'),[]);
+ assert.deepEqual(activeModelAnchors(a,{...run,crank:1},'exterior').map(v=>v.nodeId),['filter']);
+ assert.deepEqual(activeModelAnchors(a,run,'internal','A',1).map(v=>v.system),['FO','LO']);
+});

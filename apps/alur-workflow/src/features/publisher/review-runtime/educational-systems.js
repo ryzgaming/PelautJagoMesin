@@ -18,9 +18,71 @@ function edgeState(register,e,op,options={filter:'A',prelubeStopped:false}){
  const kind=cycleTypes[e.activity];if(kind){const cyl=(e.from+' '+e.to).match(/C0[1-6]/)?.[0];const angle=((Math.floor(Number(op.crank)||0)%720)+720)%720;return !!cyl&&register.phaseBinding.gates[cyl][kind][angle]==='1';}
  return true;
 }
-function mount({register,session,container,onAnchor}){
+
+const systemColors={LO:'#f5b66b',HT:'#ff8b83',LT:'#53c9fd',FO:'#e9ce68',AIR:'#86e4ed',EXH:'#b9b0a7',START:'#d3b0ff',MECH:'#8ee7aa'};
+// Component reference indicators, NOT spatial fluid routing. Same operation state as the system panel.
+function activeModelAnchors(register,op,layer,filter='A',maxPerSystem=3){
+ const result=[],seen=new Set(),counts=new Map(),systemsByMedium=new Map(Object.entries(register.systems).map(([id,s])=>[s.medium,id]));
+ for(const edge of register.fluid_edges){
+  if(!edgeState(register,edge,op,{filter}))continue;
+  const system=systemsByMedium.get(edge.medium);
+  if(!system||!Object.hasOwn(systemColors,system))continue;
+  for(const id of [edge.from,edge.to]){
+   if((counts.get(system)||0)>=maxPerSystem)break;
+   const node=register.nodes[id],a=node?.anchors?.find(v=>v.asset===layer&&typeof v.node_id==='string'&&v.node_id);
+   if(!a)continue;
+   const key=system+':'+a.node_id;
+   if(seen.has(key))continue;
+   seen.add(key);counts.set(system,(counts.get(system)||0)+1);
+   result.push({system,nodeId:a.node_id,label:node.label,asset:a.asset});
+  }
+ }
+ return result;
+}
+function mountIndicators({register,session,modelView}){
+ const {T,stage,canvas,camera}=modelView,doc=stage.ownerDocument;
+ const overlay=doc.createElement('div');overlay.className='om-edu-model-indicators';overlay.setAttribute('aria-hidden','true');overlay.hidden=true;
+ overlay.style.cssText='position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:3;';
+ const legend=doc.createElement('div');legend.textContent='INDIKATOR SKEMATIK • bukan jalur pipa';
+ legend.style.cssText='position:absolute;top:8px;left:50%;transform:translateX(-50%);padding:4px 8px;background:#111b22df;color:#dae7eb;font:600 9px system-ui;border-radius:5px;white-space:nowrap;max-width:95%;';
+ overlay.append(legend);stage.append(overlay);
+ const entries=new Map(session.entries.map(e=>[e.id,e])),localCenters=new Map(),labels=new Map();
+ let displayed=[];
+ const visible=e=>{for(let o=e.obj;o;o=o.parent)if(!o.visible)return false;return true;};
+ function localCenter(e){
+  if(localCenters.has(e.id))return localCenters.get(e.id);
+  const box=new T.Box3().setFromObject(e.obj);if(box.isEmpty())return null;
+  const p=e.obj.worldToLocal(box.getCenter(new T.Vector3()));localCenters.set(e.id,p);return p;
+ }
+ function draw(op,filter){
+  const state=session.state,show=state.flow!==false&&!state.spread&&!state.isolated&&op.phase!=='stopped'&&['system','operation'].includes(state.mode);
+  overlay.hidden=!show;displayed=[];if(!show)return;
+  const rect=canvas.getBoundingClientRect(),bounds=stage.getBoundingClientRect();
+  for(const el of labels.values())el.hidden=true;
+  if(rect.width<1||rect.height<1)return;
+  const occupied=[];camera.updateMatrixWorld();
+  for(const a of activeModelAnchors(register,op,state.layer,filter)){
+   const e=entries.get(a.nodeId);if(!e||e.layer!==a.asset||!visible(e))continue;
+   const center=localCenter(e);if(!center)continue;
+   const p=e.obj.localToWorld(center.clone()).project(camera);
+   if(![p.x,p.y,p.z].every(Number.isFinite)||Math.abs(p.x)>1||Math.abs(p.y)>1||p.z< -1||p.z>1)continue;
+   const x=rect.left-bounds.left+(p.x+1)*rect.width/2,y=rect.top-bounds.top+(1-p.y)*rect.height/2;
+   // Reference tags at mesh centers. Hide collisions instead of inventing pipe routes.
+   const w=a.system==='START'?49:34,h=20;
+   if(x<w/2||x>stage.clientWidth-w/2||y<34||y>stage.clientHeight-h/2||occupied.some(b=>Math.abs(x-b.x)<(w+b.w)/2+3&&Math.abs(y-b.y)<h+3))continue;
+   occupied.push({x,y,w});
+   const key=a.system+':'+a.nodeId;let el=labels.get(key);
+   if(!el){el=doc.createElement('span');el.textContent=a.system;el.style.cssText='position:absolute;transform:translate(-50%,-50%);padding:2px 5px;border:1px solid currentColor;background:#101820e8;border-radius:8px;font:700 10px system-ui;white-space:nowrap;';el.style.color=systemColors[a.system];el.title=a.label+' — referensi skematik';overlay.append(el);labels.set(key,el);}
+   el.hidden=false;el.style.left=x+'px';el.style.top=y+'px';displayed.push(key);
+  }
+  legend.textContent='INDIKATOR SKEMATIK • '+displayed.length+' titik'+(op.paused?' · JEDA':'')+' • bukan jalur pipa';
+ }
+ return {draw,probe:()=>[...displayed],dispose:()=>overlay.remove()};
+}
+
+function mount({register,session,container,onAnchor,modelView}){
  validate(register);const doc=container.ownerDocument;let chosen='LO',filter='A',lastKey='',lastOp={phase:'stopped',crank:0,paused:false};
- const colors={LO:'#f5b66b',HT:'#ff8b83',LT:'#53c9fd',FO:'#e9ce68',AIR:'#86e4ed',EXH:'#b9b0a7',START:'#d3b0ff',MECH:'#8ee7aa'};
+ const colors=systemColors,indicators=modelView?mountIndicators({register,session,modelView}):null;
  function el(tag,text,parent){const n=doc.createElement(tag);if(text)n.textContent=text;if(parent)parent.append(n);return n;}
  const panel=el('div','',container);panel.className='om-education-systems';
  const style=el('style','',panel);style.textContent='.om-education-systems{font-size:12px;min-width:0}.om-edu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.om-edu-grid button{min-height:44px;text-align:left;white-space:normal;overflow-wrap:anywhere;border-left:3px solid var(--edu-color)}.om-edu-grid button[data-active="1"]{box-shadow:inset 0 0 0 1px var(--edu-color)}.om-edu-edges{display:grid;gap:4px;max-height:245px;overflow:auto}.om-edu-edge{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);align-items:center;gap:3px;opacity:.55}.om-edu-edge[data-active="1"]{opacity:1}.om-edu-edge button{min-height:42px;white-space:normal;overflow-wrap:anywhere;font-size:11px;text-align:left}.om-edu-arrow{text-align:center;font-weight:bold;color:var(--edu-color)}.om-edu-edge[data-active="1"][data-playing="1"] .om-edu-arrow{animation:omEduPulse .65s linear infinite alternate}@keyframes omEduPulse{from{opacity:.45;transform:translateX(-3px)}to{opacity:1;transform:translateX(3px)}}@media(prefers-reduced-motion:reduce){.om-edu-arrow{animation:none!important}}';
@@ -34,12 +96,12 @@ function mount({register,session,container,onAnchor}){
  function sys(e){return Object.keys(register.systems).find(k=>register.systems[k].medium===e.medium);}
  function render(){head.textContent=register.systems[chosen].label;desc.textContent=register.systems[chosen].description;selector.hidden=chosen!=='LO';notice.textContent='';edges.replaceChildren();rows=[];
   for(const [id,b] of cards)b.setAttribute('aria-pressed',String(id===chosen));
-  if(chosen==='MECH'){for(const d of register.dependencies.filter(d=>register.nodes[d.from]?.system==='MECH'||register.nodes[d.to]?.system==='MECH')){const row=el('div','',edges);row.className='om-edu-edge';row.style.setProperty('--edu-color',colors.MECH);row.dataset.active='1';btn(d.from,row);const a=el('span','→',row);a.className='om-edu-arrow';btn(d.to,row);row.title=d.note||d.kind;}return;}
+  if(chosen==='MECH'){el('p','Hubungan mekanis tetap (bukan indikasi bahwa setiap bagian bergerak). Status aktual demo ditampilkan pada kartu MECH.',edges);for(const d of register.dependencies.filter(d=>register.nodes[d.from]?.system==='MECH'||register.nodes[d.to]?.system==='MECH')){const row=el('div','',edges);row.className='om-edu-edge';row.style.setProperty('--edu-color',colors.MECH);row.style.opacity='1';row.dataset.active='0';row.dataset.playing='0';btn(d.from,row);const a=el('span','→',row);a.className='om-edu-arrow';btn(d.to,row);row.title=d.note||d.kind;}return;}
   for(const e of register.fluid_edges.filter(e=>sys(e)===chosen)){const row=el('div','',edges);row.className='om-edu-edge';row.style.setProperty('--edu-color',colors[chosen]);btn(e.from,row);const arrow=el('span','→',row);arrow.className='om-edu-arrow';btn(e.to,row);row.title=e.condition||'Arah logis';rows.push([e,row]);}}
  function update(op,force=false){lastOp={...op};const key=op.phase+':'+Math.floor(op.crank||0)+':'+!!op.paused+':'+chosen+':'+filter;if(key===lastKey&&!force)return;lastKey=key;
   const active=register.fluid_edges.filter(e=>edgeState(register,e,op,{filter}));const ids=new Set(active.map(e=>e.id));for(const [id,b] of cards){const n=active.filter(e=>sys(e)===id).length;const moving=id==='MECH'&&['cranking','running'].includes(op.phase);b.dataset.active=n||moving?'1':'0';const label=register.systems[id].label+' · '+(id==='MECH'?(moving?'BERGERAK':'DIAM'):(n?n+' jalur aktif':'tidak aktif'));if(b.textContent!==label)b.textContent=label;}
   for(const [e,row] of rows){row.dataset.active=ids.has(e.id)?'1':'0';row.dataset.playing=op.paused?'0':'1';}stateLabel.textContent=(phaseKey[op.phase]||'STOPPED')+(op.paused?' · JEDA':'')+' · '+(((Math.floor(op.crank||0)%720)+720)%720)+'° model';}
- render();update(session.operation.state,true);return {update,dispose:()=>panel.remove(),probe:()=>({system:chosen,filter,active:register.fluid_edges.filter(e=>edgeState(register,e,lastOp,{filter})).map(e=>e.id),phase:lastOp.phase,paused:!!lastOp.paused})};
+ render();update(session.operation.state,true);return {update,drawIndicators:()=>indicators?.draw(lastOp,filter),dispose:()=>{indicators?.dispose();panel.remove();},probe:()=>({system:chosen,filter,active:register.fluid_edges.filter(e=>edgeState(register,e,lastOp,{filter})).map(e=>e.id),modelIndicators:indicators?.probe()||[],phase:lastOp.phase,paused:!!lastOp.paused})};
 }
-root.OrangMesinEducationalSystems={validate,edgeState,mount};
+root.OrangMesinEducationalSystems={validate,edgeState,activeModelAnchors,mount};
 })(globalThis);

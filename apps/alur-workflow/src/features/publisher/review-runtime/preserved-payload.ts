@@ -1,6 +1,6 @@
 /** Private, content-addressed original geometry. Browser verifies and inflates each asset once. */
 import {sha256} from './assemble';
-export const preservedDraftManifest={'man-l2330h-r02':{title:'MAN L23/30H Mk3 · kandidat R02',sourceProduct:'man-l2330h'},'himsen-6h21-32-r21':{title:'HiMSEN 6H21/32 · simulator edukatif R21',sourceProduct:'himsen-6h21-32'}} as const;
+export const preservedDraftManifest={'man-l2330h-r02':{title:'MAN L23/30H Mk3 · kandidat R02',reviewLabel:'Kandidat MAN R02 · review privat',sourceProduct:'man-l2330h'},'himsen-6h21-32-r21':{title:'HiMSEN 6H21/32',reviewLabel:'Model R21 · tampilan R22 · review privat',sourceProduct:'himsen-6h21-32'}} as const;
 export type PreservedDraftProduct=keyof typeof preservedDraftManifest;
 export function isPreservedDraftProduct(id:string):id is PreservedDraftProduct{return Object.hasOwn(preservedDraftManifest,id)}
 const MB=1024*1024,HASH=/^[a-f0-9]{64}$/;

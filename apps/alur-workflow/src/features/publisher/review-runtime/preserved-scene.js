@@ -39,6 +39,7 @@ async function mount(host){
  const educational=!!payload.manifest.educationalSystems;let educationPanel=null;
  if(renderer.isSoftware)throw Error('Kandidat model asli memerlukan WebGL. Coba perangkat yang mendukung WebGL.');
  sim.classList.add('preserved-scene');
+ if(educational&&payload.manifest.id==='himsen-6h21-32')sim.classList.add('himsen-review');
  $('notes').textContent=(payload.manifest.gaps||[]).join('\n');
  const sources=payload.files[payload.manifest.inventory]?.hierarchy?.sources||[];
  for(const source of sources){const li=document.createElement('li');li.textContent=[source.id,source.title,source.url].filter(Boolean).join(' · ');$('sources').append(li);}
@@ -84,7 +85,7 @@ async function mount(host){
  $('solo').hidden=true;$('r08-inspect-tools').hidden=true;$('cut-panel').hidden=true;$('cut-toggle').hidden=true;
  $('r05-inspect-note').textContent='Bagian internal dan gerak tertentu masih ilustratif. Pilihan model bukan daftar suku cadang OEM lengkap.';
  $('detail-summary').textContent=entries.length+' bagian dapat dipilih · sumber dan ketidakpastian tercatat';for(const [path,sha] of Object.entries(payload.sourceHashes||{})){const li=element('li',path+' · SHA-256 '+sha);li.style.overflowWrap='anywhere';$('sources').append(li);}
- document.querySelector('.brand small span').textContent=educational?' / HiMSEN · EDUKATIF':' / MAN R02 DRAF';
+ document.querySelector('.brand small span').textContent=educational?' / HiMSEN · R21 · TAMPILAN R22 · EDUKATIF':' / MAN R02 DRAF';
  $('r12-instrument-strip').querySelector('small').textContent=educational?'Gerak diperlambat · skema edukatif · bukan parameter operasi':'750 rpm nominal · gerak diperlambat · bukan simulasi tekanan';
  if(educational){$('r12-xray-box').querySelector('label').textContent='Luar / Dalam';$('r12-xray').step='100';$('r12-xray').setAttribute('aria-label','Pilih model eksterior atau internal terpisah');}
  function setXray(value){const n=Math.max(0,Math.min(100,Number(value)));session.setXray(n);$('r12-xray').value=String(educational?Number(session.state.xray):n);$('r12-xray-value').textContent=educational?(session.state.layer==='internal'?'Dalam':'Luar'):n+'%';lastLabel=0;}

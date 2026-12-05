@@ -236,6 +236,7 @@
     ],
     "canonical-review-runtime": [
       "apps/alur-workflow/src/features/publisher/review-runtime/assemble.ts",
+      "apps/alur-workflow/src/features/publisher/review-runtime/educational-systems.js",
       "apps/alur-workflow/src/features/publisher/review-runtime/load.ts",
       "apps/alur-workflow/src/features/publisher/review-runtime/preserved-audio.js",
       "apps/alur-workflow/src/features/publisher/review-runtime/preserved-materials.js",
@@ -605,9 +606,13 @@
       "sha256": "0264f74f2d274d32c3ab140649fae4c1ef80ff6b63e87062f9ad104a362c0de8",
       "size": 6909
     },
+    "apps/alur-workflow/src/features/publisher/review-runtime/educational-systems.js": {
+      "sha256": "a7b8ee86ecb3855006dbf7a546e2a7b882f759d5b2b7d6f9985527a0d920309d",
+      "size": 6867
+    },
     "apps/alur-workflow/src/features/publisher/review-runtime/load.ts": {
-      "sha256": "0b1d6ca38741c34a5de25ebed6c5e46cb6fc6bdc98046e9cdcaae667cd4f94ae",
-      "size": 7733
+      "sha256": "cf521435fd5bc76fc1c94dbd7850b26743e6c1992cdce4617c45c72aee3d473f",
+      "size": 7842
     },
     "apps/alur-workflow/src/features/publisher/review-runtime/preserved-audio.js": {
       "sha256": "de0f7d62b1fc7c41bf2766a84c26dff2d8ab169e2821cf711263834b731485ed",
@@ -618,16 +623,16 @@
       "size": 2302
     },
     "apps/alur-workflow/src/features/publisher/review-runtime/preserved-payload.ts": {
-      "sha256": "7a3d87386f69726122ee0fe870955375d82fa636a6da644f19df0e49e8cf7bed",
-      "size": 6182
+      "sha256": "75ccce36a7686c24801df8bd6366c422e91d067ce992c8a0a395189ebc7a9c1a",
+      "size": 6350
     },
     "apps/alur-workflow/src/features/publisher/review-runtime/preserved-scene-core.js": {
-      "sha256": "0d7ccb904c3a42b6d6604e35893b58044bb070a8ada1012028ff42c6c7d56fd0",
-      "size": 24022
+      "sha256": "dd6d46a09ec3008229028e44fab1ee24d92737fc0f6423e5b62106a723df757b",
+      "size": 26935
     },
     "apps/alur-workflow/src/features/publisher/review-runtime/preserved-scene.js": {
-      "sha256": "656eebff9fe4f516b3aeea56deaba22dd84098614075c8cb02c2df326493aac2",
-      "size": 24741
+      "sha256": "baef67c379dc73f7a6ec079cf1685275f12e3d93e99b16384847dd17480d569f",
+      "size": 26222
     },
     "apps/alur-workflow/src/features/publisher/review-runtime/preserved-stage.js": {
       "sha256": "876a4d0b2a0046d01590dfd8b1e486068a74ef1dd9d426feba54c08da4fb447c",

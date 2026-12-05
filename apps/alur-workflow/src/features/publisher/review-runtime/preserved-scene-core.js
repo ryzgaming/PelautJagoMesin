@@ -201,11 +201,118 @@ function preserveNodeIds(gltf) {
 }
 
 
+// Source animation on a non-rendered clone sharing geometry; one clock only.
+function createEmbeddedMotion(T,loaded,entries){
+ const rigs=loaded.map(g=>{const mixer=new T.AnimationMixer(g.clone),clip=g.clip;const action=mixer.clipAction(clip);action.setLoop(T.LoopRepeat,Infinity).play();const tracks=new Set(clip.tracks.map(t=>T.PropertyBinding.parseTrackName(t.name).nodeName));const pairs=entries.flatMap(e=>{const source=g.objects.get(e.obj);return source?[{e,source}]:[];});let count=0;for(const {source} of pairs){for(let p=source;p;p=p.parent){if(tracks.has(p.name)||tracks.has(p.uuid)){count++;break;}}}return {mixer,clip,pairs,clone:g.clone,count};});
+ return {count:rigs.reduce((n,r)=>n+r.count,0),apply(degree){const phase=((degree%720)+720)%720;for(const r of rigs){r.mixer.setTime(phase/720*r.clip.duration);r.clone.updateMatrixWorld(true);for(const {e,source} of r.pairs)e.poseWorld.copy(source.matrixWorld);}},dispose(){for(const r of rigs){r.mixer.stopAllAction();r.mixer.uncacheRoot(r.clone);}}};
+}
+
+// HiMSEN R22 presentation profile, from the owner's existing R22 review candidate.
+// Only appearance and illustrative assembly separation; no geometry, OEM material or service claim.
+const himsenExteriorPBR={"Welded skid":[0.035,0.065,0.13,0.08,0.53],"Cast frame · blue":[0.045,0.13,0.27,0.13,0.48],"Rubber and vent void":[0.014,0.019,0.025,0,0.76],"Paint · dark Hyundai-family study blue":[0.064,0.18,0.36,0.12,0.44],"Machined alloy":[0.38,0.42,0.47,0.76,0.31],"Insulated cover alloy":[0.43,0.48,0.52,0.61,0.51],"Turbine iron dark · visual estimate":[0.1,0.105,0.12,0.48,0.61],"Electrical harness jacket":[0.018,0.022,0.026,0,0.68],"Protected gauge glass":[0.1,0.25,0.21,0.06,0.19],"Illustrative control indicator":[0.54,0.29,0.035,0.05,0.38],"Emergency button paint · visual estimate":[0.52,0.025,0.022,0.04,0.41],"Gauge instrument flexible jacket":[0.034,0.037,0.04,0,0.73],"Gauge unnumbered dial ceramic":[0.76,0.78,0.75,0.03,0.58]};
+const himsenInternalPBR={"Crankcase and frame":[0.13,0.52],"Cast · estimated":[0.13,0.52],"Liner · visual":[0.65,0.41],"Section / ring contrast":[0.34,0.49],"Piston · visual":[0.69,0.41],"Presentation · machined grey":[0.68,0.3],"Section face ink, not material":[0.34,0.49],"Presentation · muted sea green":[0.13,0.52],"Presentation · flame ring dark steel":[0.69,0.41],"Presentation · gasket contrast":[0.18,0.67],"Presentation · O-ring contrast":[0.05,0.67],"Head casting / visual blue":[0.13,0.52],"Intake identification / matte blue":[0.34,0.49],"Valve guide / visual alloy":[0.66,0.41],"Machined steel / visual":[0.65,0.3],"Exhaust identification / matte copper":[0.34,0.49],"Injector identification / brass visual":[0.34,0.49],"Skirt bright aluminium visual":[0.66,0.41],"Oil scraper identification":[0.34,0.49],"Conrod forged steel visual":[0.66,0.41],"Bushing identification":[0.34,0.49],"Fastener surface":[0.65,0.41],"LT casting blue":[0.13,0.52],"LT assembly machined steel":[0.66,0.3],"LT tube metal":[0.65,0.41],"LT edge seals":[0.08,0.67],"Machined steel - provisional":[0.87,0.3],"Bearing lining - visual only":[0.75,0.41],"Forged steel - provisional":[0.8,0.41],"Cap cast iron — provisional":[0.13,0.52],"Machined fastener — provisional":[0.82,0.3],"Thrust lining — provisional":[0.68,0.41],"Machined shaft — provisional":[0.87,0.3],"Main bearing lining — provisional":[0.75,0.41],"Seal rubber — provisional":[0,0.67],"Counterweight forged steel — provisional":[0.78,0.41],"Counterweight fastener steel — provisional":[0.84,0.41],"Locating pin steel — provisional":[0.8,0.3],"Timing gear steel — provisional":[0.82,0.41],"Idle bronze bush — provisional":[0.72,0.41],"Support machined steel — provisional":[0.77,0.3],"Ground camshaft steel (candidate)":[0.84,0.3],"Cam bearing alloy (candidate)":[0.7,0.41],"Cam adapter steel (candidate)":[0.83,0.41],"A32000 big-end bearing - aluminium appearance estimate":[0.72,0.41],"A32000 M30 fastener steel visual estimate":[0.75,0.41]};
+function applyHiMSENLook(material,layer){
+  if(!material?.isMeshStandardMaterial)return false;
+  const name=material.name||"";
+  if(layer==="exterior"){
+    const v=Object.hasOwn(himsenExteriorPBR,name)?himsenExteriorPBR[name]:null;
+    if(!v)return false;
+    material.color.setRGB(v[0],v[1],v[2]);material.metalness=v[3];material.roughness=v[4];return true;
+  }
+  if(layer!=="internal")return false;
+  const key=name.replace(/\.\d{3}$/,"");
+  const v=Object.hasOwn(himsenInternalPBR,key)?himsenInternalPBR[key]:null;
+  if(!v)return false;
+  material.metalness=v[0];material.roughness=v[1];return true;
+}
+// The offsets below are display-space metres, not installation dimensions.
+// Use known semantic assemblies; unknown nodes retain the existing inventory fallback.
+function hiMSENExplodeOffset(entry,isolated=false){
+  const id=entry.id.toLowerCase(),g=entry.group||"";
+  const cyl=id.match(/(?:^|-)c0([1-6])-/);
+  if(entry.layer==="exterior"){
+    if(g==="exterior-skid"||/^(genset-alternator-foundation|genset-soleplate-mount)/.test(id))return [0,0,0];
+    if(id==="lubricating-oil-sump")return [0,-.26,0];
+    if(cyl){
+      if(/a21100.*(803|804|retaining-nut|center-o-ring)/.test(id))return [0,1.25,0];
+      if(/peripheral-sealing-ring/.test(id))return [0,.89,0];
+      if(/rocker-cover|cover-raised-center/.test(id))return [0,1.05,0];
+      if(/head-casting/.test(id))return [0,.57,0];
+      if(/a19300-(cam|exhaust)-/.test(id)){
+        const sign=id.includes("a19300-cam-")?1:-1;
+        return [0,0,sign*(id.includes("seal")?.45:id.includes("fastener")?.76:.62)];
+      }
+      if(/exhaust-branch/.test(id))return [0,.37,-.7];
+    }
+    if(g==="exterior-engine-frame")return [0,0,0];
+    if(g==="exterior-gear-end")return [id.includes("bolt")?-.72:-.52,0,0];
+    if(g==="exterior-alternator"){
+      if(/terminal-lid/.test(id))return [1.4,.66,0];
+      if(/terminal-box/.test(id))return [1.4,.35,0];
+      if(/service-.*vent/.test(id))return [1.4,.12,.52];
+      if(/other-.*vent/.test(id))return [1.4,.12,-.52];
+      if(/end-guard|bearing-end-cover/.test(id))return [1.88,.12,0];
+      return [1.4,.12,0];
+    }
+    if(g==="exterior-coupling")return [.58,.08,0];
+    if(g==="exterior-turbo")return [-1.05,.58,-.32];
+    if(g==="exterior-controls")return [0,.45,1.95];
+    if(g==="exterior-instrumentation")return [-.05,.1,1.75];
+    if(g==="exterior-lube")return [0,/bowl|bottom-cap/.test(id)?-.26:0.06,1.15];
+    if(g==="exterior-exhaust")return [0,.82,-1.02];
+    if(g==="exterior-intake")return id.includes("plenum")?[0,.1,-1.13]:[-1.32,.26,0];
+    if(g==="exterior-cooling")return [0,id.includes("upper")?.35:-.02,1.28];
+  }else if(entry.layer==="internal"){
+    if(cyl){
+      const x=(Number(cyl[1])-3.5)*.14;
+      if(/piston-ring-153/.test(id))return [x,1.41,0];
+      if(/piston-ring-152/.test(id))return [x,1.59,0];
+      if(/piston-ring-151/.test(id))return [x,1.77,0];
+      if(/pin-retainer/.test(id))return [x,1.08,.42];
+      if(/wrist-pin/.test(id))return [x,1.08,.28];
+      if(/piston/.test(id))return [x,1.19,0];
+      if(/rod-big.*lower/.test(id))return [x,.63,.19];
+      if(/connecting-rod|rod-/.test(id))return [x,.86,0];
+      if(/cylinder-liner/.test(id))return [x,.62,-.64];
+      if(/water-jacket/.test(id))return [x,.62,-1.04];
+      if(/flame-ring|sealing-ring/.test(id))return [x,.98,-.64];
+      if(/head-section/.test(id))return [x,2.07,0];
+      const valve=id.match(/-(seat|guide|valve|spring)-(intake|exhaust)-/);
+      if(valve)return [x,({seat:2.1,guide:2.24,valve:2.37,spring:2.53})[valve[1]],valve[2]==="intake"?.27:-.27];
+      if(/rocker|yoke/.test(id))return [x,2.72,0];
+      if(/injector-bush/.test(id))return [x,2.15,0];
+      if(/injector/.test(id))return [x,2.52,0];
+      if(/head-stud/.test(id))return [x,2.32,-.23];
+      if(/ht-transfer|ht-check-hole/.test(id))return [x,.57,-1.04];
+    }
+    if(g==="internal-01_Bedplate")return [0,0,0];
+    if(g==="internal-02_Crankcase_rear")return [0,0,-1.18];
+    if(g==="internal-03_Head_deck_rear")return [0,.55,-1.42];
+    if(g==="internal-05_Main_bearing_webs")return [0,.02,-.73];
+    const plate=g.match(/^internal-08_LT_LOC_plate_(\d\d)(_gasket)?$/);
+    if(plate)return [-1.5+Number(plate[1])*.055+(plate[2]?.027:0),-.08,1.43];
+    if(g==="internal-08_LT_LOC_moving_end_plate")return [-.62,-.08,1.43];
+    if(g.startsWith("internal-08_LT_LOC_"))return [-1.5,-.08,g.includes("tie_bar")?1.81:1.43];
+    if(g.startsWith("internal-07_LT_CAC_")){
+      const y=g.endsWith("fin_pack")?1.35:g.endsWith("water_tubes")?1.01:g.endsWith("mist_catcher")?1:.63;
+      return [g.endsWith("waterbox_left")?-1.49:g.endsWith("waterbox_right")?-.82:-1.15,y,g.endsWith("mist_catcher")?.08:-.35];
+    }
+    if(g.startsWith("internal-06_LT_"))return [-1.15,.02,-.15];
+    if(g==="internal-A13250")return [0,.08,-.87];
+    if(g==="internal-cranktrain")return [0,.44,0];
+    if(g==="internal-camshaft")return [0,.45,.94];
+    if(g==="internal-timing")return [-.64,.35,-.12];
+  }
+  return null;
+}
+
 async function createSession({T,stage,sim,scene,renderer,canvas,camera,controls,payload,onChange=()=>{},onSelect=()=>{}}) {
-  const manifest=payload.manifest, data=payload.files[manifest.inventory];
+  const manifest=payload.manifest, data=payload.files[manifest.inventory], hiMSEN=manifest.id==='himsen-6h21-32';
   if(!data?.nodes)throw Error('Inventaris model tidak tersedia.');
   const read=async path=>{const v=payload.files[path];if(!v)throw Error('Data model tidak tersedia: '+path);return v;};
-  const state={mode:'',selected:null,isolated:null,spread:0,overviewSpread:.5,xray:false,flow:true,loaded:false};
+  const layerViews=manifest.layerViews,embedded=[];
+  if(layerViews&&(!Array.isArray(layerViews.values)||!layerViews.values.includes(layerViews.initial)||layerViews.values.length!==2))throw Error('Lapisan model tidak valid.');
+  const state={mode:'',selected:null,isolated:null,spread:0,overviewSpread:.5,xray:false,flow:true,loaded:false,...(layerViews?{layer:layerViews.initial}:{})};
   const root=new T.Group();scene.add(root);
   controls.enableDamping=true;controls.dampingFactor=.12;
   const loader = new T.GLTFLoader(), entries = [], entryById = /* @__PURE__ */ new Map(), hier = new Map((data.hierarchy?.parts || []).map((p) => [(p.source_node || p.id).replace(/^SM_/, ""), p])), groupMeta = new Map((data.hierarchy?.groups || []).map((g) => [g.id, g]));
@@ -230,7 +337,10 @@ async function createSession({T,stage,sim,scene,renderer,canvas,camera,controls,
     try { const raw=payload.files[asset.url];if(typeof raw!=='string')throw Error('GLB tidak tersedia');const bytes=Uint8Array.from(atob(raw),c=>c.charCodeAt(0));gltf=await new Promise((ok,no)=>loader.parse(bytes.buffer,'',ok,no)); }
     catch(error) { const status=error?.target?.status; throw new Error(`Aset ${asset.url} gagal dimuat${status ? ` (HTTP ${status})` : ""}. Periksa koneksi dan kelengkapan paket.`, {cause:error}); }
     preserveNodeIds(gltf);
-    gltf.scene.traverse(o=>{o.userData.sourceAsset=asset.url.includes("/patches/")?asset.url.split("/")[1]:asset.url.startsWith("patches/")?asset.url.split("/")[1]:"baseline";});root.add(gltf.scene);
+    if(layerViews&&!layerViews.values.includes(asset.layer))throw Error('Identitas lapisan GLB tidak valid.');
+    gltf.scene.traverse(o=>{o.userData.sourceAsset=asset.url.includes("/patches/")?asset.url.split("/")[1]:asset.url.startsWith("patches/")?asset.url.split("/")[1]:"baseline";if(layerViews)o.userData.omLayer=asset.layer;});
+    if(asset.embeddedClip){if(gltf.animations.length!==1||!(gltf.animations[0].duration>0))throw Error('Klip gerak sumber tidak tersedia.');const clone=gltf.scene.clone(true),originals=[],copies=[];gltf.scene.traverse(o=>originals.push(o));clone.traverse(o=>copies.push(o));if(originals.length!==copies.length)throw Error('Hierarchy klip tidak cocok.');embedded.push({clone,clip:gltf.animations[0],objects:new Map(originals.map((o,i)=>[o,copies[i]]))});}
+    root.add(gltf.scene);
   }
   root.updateMatrixWorld(true);
   const objects = [];
@@ -245,9 +355,13 @@ async function createSession({T,stage,sim,scene,renderer,canvas,camera,controls,
     if (!n) continue;
     const meta = hier.get(id.replace(/^SM_/, "")) || n;
     const entry = { id, group: n.group || n.assembly || meta.parent, component: n.component || id, name: n.name || data.names[n.component] || meta.name || id, status: n.status || meta.status || "ILLUSTRATIVE", source_refs: n.source_refs || meta.source_refs || [], meta, motion_source: n.motion_source, obj: o, bindWorld: o.matrixWorld.clone(), poseWorld: o.matrixWorld.clone(), shell: n.shell ?? ["frame", "head", "liner", "alt"].includes(n.group), meshes: [] };
+    if(layerViews)entry.layer=o.userData.omLayer;
+    if(hiMSEN)entry.reviewOffset=hiMSENExplodeOffset(entry);
     o.traverse((m) => {
       if (!m.isMesh) return;
+      if(layerViews){for(let p=m;p&&p!==o;p=p.parent){const key=p.userData.instance_id||p.name;if(nodes.has(key)&&key!==id)return;}}
       m.material = m.material.clone();
+      if(hiMSEN)applyHiMSENLook(m.material,entry.layer);
       if (manifest.materialOverrides?.[m.material.name]) {
         const color = manifest.materialOverrides[m.material.name];
         m.material.color.setRGB(...color);
@@ -263,7 +377,8 @@ async function createSession({T,stage,sim,scene,renderer,canvas,camera,controls,
   const missing = [...nodes.keys()].filter((id) => !replaced.has(id) && !entryById.has(id));
   if (missing.length) throw Error("Node model tidak ditemukan: " + missing.join(", "));
   root.updateMatrixWorld(true);
-  const audio = window.OrangMesinAudio?.create(), operation = createOperation(), motion = manifest.motion ? createMotion(T, await read(manifest.motion), entries) : null;
+  if(embedded.length&&manifest.motion)throw Error('Pilih satu sumber gerak.');
+  const audio = manifest.educationalSystems?null:window.OrangMesinAudio?.create(), operation = createOperation(), motion = embedded.length?createEmbeddedMotion(T,embedded,entries):manifest.motion ? createMotion(T, await read(manifest.motion), entries) : null;
   const channels = manifest.motionChannels ? createChannels(T, await read(manifest.motionChannels), entries) : null;
   const invParent = new T.Matrix4(), world = new T.Matrix4(), shift = new T.Vector3();
   let disposed = false, last = performance.now(), flow = null, fire = null, flowScope = null, flowRoutes = null, flowStarted = false;
@@ -287,13 +402,14 @@ async function createSession({T,stage,sim,scene,renderer,canvas,camera,controls,
     motion?.apply(operation.state.crank);
     channels?.apply();
     for (const e of entries) {
-      const active = !state.isolated || isInAssembly(e, state.isolated);
+      const active = (!layerViews||e.layer===state.layer)&&(!state.isolated || isInAssembly(e, state.isolated));
       e.obj.visible = active;
       let v = [0, 0, 0];
       if (state.spread) {
         const meta = state.isolated ? e.meta.explosion || e.meta : groupMeta.get(e.group);
         const a = meta?.axis || [0, 1, 0], d = meta?.offset_m || 0;
-        v = a.map((x) => x * d * state.spread);
+        // Preserve the source pose; isolated assemblies use the same semantic offset.
+        v = e.reviewOffset ? e.reviewOffset.map(x=>x*state.spread) : a.map(x=>x*d*state.spread);
       }
       shift.set(...v);
       world.copy(e.poseWorld);
@@ -377,6 +493,7 @@ async function createSession({T,stage,sim,scene,renderer,canvas,camera,controls,
     }
   });
   function select(id) {
+    if(layerViews&&entryById.has(id)&&entryById.get(id).layer!==state.layer)setLayer(entryById.get(id).layer);
     state.selected = id;
     apply();
     onChange(snapshot());
@@ -411,7 +528,8 @@ async function createSession({T,stage,sim,scene,renderer,canvas,camera,controls,
   frame();
   state.loaded = true;
 
-  const api = { manifest, data, tick, flow, fire,
+  function setLayer(layer){if(!layerViews||!layerViews.values.includes(layer))return false;if(state.layer!==layer){state.layer=layer;state.xray=layer===layerViews.initial?0:100;state.isolated=null;state.selected=null;state.spread=0;apply();frame();onChange(snapshot());}return true;}
+  const api = { manifest, data, tick, flow, fire, setLayer,
     save:()=>({state:{...state},operation:{...operation.state},channels:channels?.save(),flow:flow?.saveClock(),flowStarted}),
     restore(saved){Object.assign(state,saved.state);Object.assign(operation.state,saved.operation);if(saved.channels)channels.restore(saved.channels);if(saved.flow)flow.restoreClock(saved.flow);flowStarted=saved.flowStarted;apply();last=performance.now();},
     poseTour(phase,crank,paused,deferApply=false,engagement=1){if(operation.state.paused!==paused)last=performance.now();Object.assign(operation.state,{phase,paused,crank,rpm:phase==='running'?750:phase==='cranking'?140:0,engagement:phase==='engaging'?Math.max(0,Math.min(1,engagement)):phase==='cranking'?1:0,starter:phase==='cranking'});channels?.tick(0,{...operation.state,paused:false});if(paused)flow?.pause();else if(flowStarted)flow?.resume();if(!deferApply){apply();fire?.setCrank(crank,0);}},
@@ -424,6 +542,7 @@ async function createSession({T,stage,sim,scene,renderer,canvas,camera,controls,
     apply();
     fire?.setCrank(degree, 0);
   }, isInAssembly, inventory: () => entries.map((e) => ({ id: e.id, group: e.group, component: e.component, name: e.name, status: e.status, source_refs: e.source_refs })), setXray(on) {
+    if(layerViews){setLayer(Number(on)>0?layerViews.values.find(x=>x!==layerViews.initial):layerViews.initial);return;}
     state.xray = typeof on === "number" ? Math.max(0,Math.min(100,on)) : on ? 100 : 0;
     apply();
     onChange(snapshot());
@@ -457,6 +576,7 @@ async function createSession({T,stage,sim,scene,renderer,canvas,camera,controls,
     state.selected = null;
     state.spread = 0;
     state.mode = "";
+    if(layerViews){state.layer=layerViews.initial;state.xray=0;}
     for (const e of entries) e.poseWorld.copy(e.bindWorld);
     apply();
     frame();
@@ -494,6 +614,7 @@ async function createSession({T,stage,sim,scene,renderer,canvas,camera,controls,
     disposed = true;
     ro.disconnect();
     audio?.dispose();
+    motion?.dispose?.();
     flow?.dispose();
     fire?.dispose();
   } };
@@ -501,5 +622,5 @@ async function createSession({T,stage,sim,scene,renderer,canvas,camera,controls,
 }
 
 
-window.OrangMesinPreservedCore={createSession,createMotion,cycleSample,createOperation,advanceTime,createChannels,pulseAmount,routeEnabled,preserveNodeIds};
+window.OrangMesinPreservedCore={createSession,createMotion,cycleSample,createOperation,advanceTime,createChannels,pulseAmount,routeEnabled,preserveNodeIds,applyHiMSENLook,hiMSENExplodeOffset};
 })(globalThis);

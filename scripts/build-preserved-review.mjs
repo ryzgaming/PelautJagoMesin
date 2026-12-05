@@ -4,17 +4,17 @@ import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
 
-export function validateManifest(m){
+export function validateManifest(m,expected={id:'man-l2330h-r02',productId:'man-l2330h'}){
  const sha=v=>typeof v==='string'&&/^[a-f0-9]{64}$/.test(v);
- if(m?.schema!==1||m.id!=='man-l2330h-r02'||m.productId!=='man-l2330h'||m.entry!=='manifest.json'||m.catalogApproval!==null)throw Error('Invalid MAN candidate identity/approval metadata');
- if(!m.refs||!m.blobs||!m.renderer)throw Error('Missing MAN candidate asset metadata');
+ if(m?.schema!==1||m.id!==expected.id||m.productId!==expected.productId||m.entry!=='manifest.json'||m.catalogApproval!==null)throw Error('Invalid preserved candidate identity/approval metadata');
+ if(!m.refs||!m.blobs||!m.renderer)throw Error('Missing preserved candidate asset metadata');
  let raw=0,packed=0;
  for(const [key,b] of Object.entries(m.blobs)){
   if(!sha(key)||!sha(b?.gzipSha256)||!Number.isSafeInteger(b.bytes)||b.bytes<=0||b.bytes>12*1024*1024||!Number.isSafeInteger(b.gzipBytes)||b.gzipBytes<16||b.gzipBytes>8*1024*1024||!['json','glb','javascript'].includes(b.type))throw Error('Invalid asset checksum or size');
   if(Object.keys(b).some(k=>!['gzipSha256','bytes','gzipBytes','type'].includes(k)))throw Error('Metadata must not contain payload data');
   raw+=b.bytes;packed+=b.gzipBytes;
  }
- if(raw>40*1024*1024||packed>12*1024*1024||raw!==m.totals?.rawBytes||packed!==m.totals?.gzipBytes)throw Error('MAN asset budget mismatch');
+ if(raw>40*1024*1024||packed>12*1024*1024||raw!==m.totals?.rawBytes||packed!==m.totals?.gzipBytes)throw Error('Preserved asset budget mismatch');
  for(const [path,hash] of Object.entries(m.refs)){
   if(path.startsWith('/')||path.includes('\\')||path.split('/').some(p=>!p||p==='.'||p==='..')||!sha(hash)||!m.blobs[hash]||!['json','glb'].includes(m.blobs[hash].type))throw Error('Invalid model reference');
  }
@@ -38,5 +38,13 @@ export async function buildPreservedReview(root){
  await mkdir(destination,{recursive:true});
  await writeFile(resolve(destination,'manifest.json'),JSON.stringify({...manifest,sourceCommit})+'\n');
  console.log('MAN review metadata verified; no private payload copied into build.');
+ const registry=JSON.parse(await readFile(resolve(root,'agensi/artefak/registry.json'),'utf8'));
+ if(registry.artifacts.some(a=>a.id==='himsen-6h21-32-r21')){
+  const id='himsen-6h21-32-r21',productId='himsen-6h21-32';
+  const manifest=validateManifest(JSON.parse(await readFile(resolve(root,'produksi/'+id+'/model/review-manifest.json'),'utf8')),{id,productId});
+  const destination=resolve(root,'dist/alur/preserved/'+id);await mkdir(destination,{recursive:true});
+  await writeFile(resolve(destination,'manifest.json'),JSON.stringify({...manifest,sourceCommit})+'\n');
+  console.log('HiMSEN private review metadata verified; no private payload copied into build.');
+ }
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))await buildPreservedReview(fileURLToPath(new URL('../',import.meta.url)));

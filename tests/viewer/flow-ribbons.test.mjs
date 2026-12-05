@@ -98,3 +98,17 @@ test('direction marks require opt-in, an estimated route and unknown medium', ()
     flow.dispose();
   }
 });
+
+test('paused absolute tour reveals hidden spans without advancing or borrowing a second clock', () => {
+  const hidden={links:{inside:{medium:'fresh_water',status:'PARTIAL',geometry_basis:'ESTIMATED',spans:[{kind:'hidden',points:[[0,0,0],[1,0,0]]}]}}};
+  const f=Flow.create(THREE,{routes:hidden});f.stop();const saved=f.saveClock();
+  f.seekDemoSeconds(3);const phase=f.probe('inside').phase_m;
+  assert.equal(f.probe('inside').visible,false);assert.equal(f.running,false);
+  f.setXray(true,{immediate:true});
+  assert.equal(f.probe('inside').visible,true);assert.equal(f.probe('inside').phase_m,phase);assert.equal(f.running,false);
+  f.seekDemoSeconds(1);const sought=f.probe('inside').phase_m;f.setXray(true,{immediate:true});assert.equal(f.probe('inside').phase_m,sought);
+  f.setXray(false,{immediate:true});assert.equal(f.probe('inside').visible,false);
+  f.restoreClock(saved);assert.equal(f.probe('inside').phase_m,0);assert.equal(f.group.children[0].material.uniforms.uFill.value,0);assert.equal(f.probe('inside').visible,false);
+  f.setXray(true);assert.equal(f.probe('inside').visible,false);f.update(.1);assert.equal(f.probe('inside').visible,true);assert.equal(f.probe('inside').phase_m,0);
+  f.dispose();
+});

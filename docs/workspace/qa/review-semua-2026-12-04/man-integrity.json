@@ -1,0 +1,311 @@
+{
+  "sourceManifestSha256": "977d68723cb41959c2483ec69d30d914c1a426ef5b8a92623a4bcf704d08556a",
+  "result": "PASS",
+  "scope": "Actual local MAN package raw file bytes match refs and sizes; not visual/function/OEM QA. Gzip blobs not rechecked here.",
+  "refs": 42,
+  "bytes": 23873213,
+  "rows": [
+    {
+      "file": "assembly-fragments/cooling-pump-valve.json",
+      "bytes": 13553,
+      "expectedBytes": 13553,
+      "sha256": "b807d2426e8ca23a90f5a122bf309999810ff90c268d616e363176b0d23dbbc9",
+      "match": true
+    },
+    {
+      "file": "assembly-fragments/cooling.json",
+      "bytes": 14498,
+      "expectedBytes": 14498,
+      "sha256": "bbfd2a525e915677960097d0de862d8d4d583a7dc8848c5aa8482a6f620a0409",
+      "match": true
+    },
+    {
+      "file": "assembly-fragments/core-mechanics.json",
+      "bytes": 33514,
+      "expectedBytes": 33514,
+      "sha256": "08a7c126f0e47b2185da1d291d6a98f439c8cd6457b57269a324d57672c86907",
+      "match": true
+    },
+    {
+      "file": "assembly-fragments/fuel.json",
+      "bytes": 55167,
+      "expectedBytes": 55167,
+      "sha256": "b8f56b86f0a77c66c382cb6f66b8fc428cc840b833bb46b7c3b5a06e27c486dd",
+      "match": true
+    },
+    {
+      "file": "assembly-fragments/head.json",
+      "bytes": 22165,
+      "expectedBytes": 22165,
+      "sha256": "f6d388d03d08572b0f66ec686b702e64152d7f6f9cfb273e0dbaafb470002f60",
+      "match": true
+    },
+    {
+      "file": "assembly-fragments/lubrication.json",
+      "bytes": 38951,
+      "expectedBytes": 38951,
+      "sha256": "5606f7cd3a1dae846eeed053a5eee542cb417ab790bf6d97774f1067eb4b1ec2",
+      "match": true
+    },
+    {
+      "file": "assembly-fragments/starting.json",
+      "bytes": 37099,
+      "expectedBytes": 37099,
+      "sha256": "f4d4a7e37c9d288f84b09dacec0f5936c253651d41942ef532c8c8ab74c6a577",
+      "match": true
+    },
+    {
+      "file": "assembly-fragments/timing.json",
+      "bytes": 6510,
+      "expectedBytes": 6510,
+      "sha256": "585bd5cb4a33e7b5e1c54864b08ba65a01627d68a4f06203a9cc1f25565390c6",
+      "match": true
+    },
+    {
+      "file": "assembly-fragments/turbo.json",
+      "bytes": 20527,
+      "expectedBytes": 20527,
+      "sha256": "c7f8806a47a7cc03c72f563d782c3d9efe9c1d9c70dd09c81b8fc86adec3af0b",
+      "match": true
+    },
+    {
+      "file": "assembly-plan.json",
+      "bytes": 529349,
+      "expectedBytes": 529349,
+      "sha256": "867e69b1460eefb2b3419d41bc8144f3176cf0f329150f714da8407660777332",
+      "match": true
+    },
+    {
+      "file": "assets/baseline.glb",
+      "bytes": 7935056,
+      "expectedBytes": 7935056,
+      "sha256": "98f39b187b2d454a6de109929783fd5fb937b2be6b8b8ca4b14180023348424c",
+      "match": true,
+      "nodes": 428,
+      "meshes": 213
+    },
+    {
+      "file": "baseline-inventory.json",
+      "bytes": 203352,
+      "expectedBytes": 203352,
+      "sha256": "f723878b394a4aa325ec8d1f9d0a0d6623ceeb06b5d71d2119fa8b632c05a3ea",
+      "match": true
+    },
+    {
+      "file": "baseline-motion.json",
+      "bytes": 3982843,
+      "expectedBytes": 3982843,
+      "sha256": "50450333289a460c9688b1c8c75b1dbc7e6298403cd9c707535bc5c76b5ea20b",
+      "match": true
+    },
+    {
+      "file": "baseline.json",
+      "bytes": 1320,
+      "expectedBytes": 1320,
+      "sha256": "24fafae2db4c6d45baf3ea70f069ab849b4d78974ddd9274bf149e9f9a6accc2",
+      "match": true
+    },
+    {
+      "file": "combustion.json",
+      "bytes": 2239,
+      "expectedBytes": 2239,
+      "sha256": "9dbd588b993c5e059eb0db8ab127708c7550ae738f670dc07c91943e6df44e15",
+      "match": true
+    },
+    {
+      "file": "datum.json",
+      "bytes": 17896,
+      "expectedBytes": 17896,
+      "sha256": "1c38b707a0caa62ce83ea5dfda340344d72d068b91fbf15d9c798131ecea0129",
+      "match": true
+    },
+    {
+      "file": "dimensions.json",
+      "bytes": 20733,
+      "expectedBytes": 20733,
+      "sha256": "8b8d348eec12be2687d4e6b20a1609958bb5e721ad78007088e0ea00ac266844",
+      "match": true
+    },
+    {
+      "file": "flow/routes.json",
+      "bytes": 249235,
+      "expectedBytes": 249235,
+      "sha256": "22abfbad07ae979fceb3250a0f205caa847f571c2c1af2761db1aa55f4ad0d05",
+      "match": true
+    },
+    {
+      "file": "flow/scope.json",
+      "bytes": 55475,
+      "expectedBytes": 55475,
+      "sha256": "8cac026dd912486c7c2891aa32fc38af60ffe64a9253fe0baafb58838efb4753",
+      "match": true
+    },
+    {
+      "file": "inventory.json",
+      "bytes": 372301,
+      "expectedBytes": 372301,
+      "sha256": "2d9b3afab508bfc4d09ac539f6ea910071fb2895b0f53fa0e3b0178cd992a75a",
+      "match": true
+    },
+    {
+      "file": "manifest.json",
+      "bytes": 10181,
+      "expectedBytes": 10181,
+      "sha256": "428bd1b9d7490aed050fc8bfff83153088524d4195993fe03f91a6888bdd7d5f",
+      "match": true
+    },
+    {
+      "file": "materials.json",
+      "bytes": 28872,
+      "expectedBytes": 28872,
+      "sha256": "9a776e906bbdecbd9491d23442ea0cfab6308db68086c98e42e90d2b9bfcae05",
+      "match": true
+    },
+    {
+      "file": "motion/runtime-channels.json",
+      "bytes": 20418,
+      "expectedBytes": 20418,
+      "sha256": "6532756c03d4adc3671665fbbe57db9cc3577f892daebaf8a6fe148df9aa58c7",
+      "match": true
+    },
+    {
+      "file": "patches/exterior/exterior-patch.glb",
+      "bytes": 2261508,
+      "expectedBytes": 2261508,
+      "sha256": "756e43b332dcf62d11a8e0b78d86cac518f2494f0ce2d207428895228bce315e",
+      "match": true,
+      "nodes": 164,
+      "meshes": 149
+    },
+    {
+      "file": "patches/exterior/inventory.json",
+      "bytes": 142060,
+      "expectedBytes": 142060,
+      "sha256": "ddd71ab424e246214b5e1f2ef9421218cd37468b9194790803e871e729cd4df0",
+      "match": true
+    },
+    {
+      "file": "patches/exterior/ports.json",
+      "bytes": 4398,
+      "expectedBytes": 4398,
+      "sha256": "5876cbc829873297b48a3df536f96b68f2ff9e704f9d62ba2545ec1286e77307",
+      "match": true
+    },
+    {
+      "file": "patches/exterior/replacements.json",
+      "bytes": 493,
+      "expectedBytes": 493,
+      "sha256": "ff5609d4bea154e722e4f894c40b15c310d1554cdf269bc0c19540540770ff48",
+      "match": true
+    },
+    {
+      "file": "patches/flow/flow-patch.glb",
+      "bytes": 443004,
+      "expectedBytes": 443004,
+      "sha256": "102f8e80e93b7780c23ba2786e1d23b6e9c3111ca25b272198123c867a701dd3",
+      "match": true,
+      "nodes": 49,
+      "meshes": 17
+    },
+    {
+      "file": "patches/flow/inventory.json",
+      "bytes": 14788,
+      "expectedBytes": 14788,
+      "sha256": "6273ffd2e7d8d49b9f4fa8599c7220bc7111ea949d0ce7f94730902cbd07d26d",
+      "match": true
+    },
+    {
+      "file": "patches/flow/ports.json",
+      "bytes": 12371,
+      "expectedBytes": 12371,
+      "sha256": "2f10afee5f8bced8532a9b290960f42ca383ad4bd3390ee6274ce9ba0258eebd",
+      "match": true
+    },
+    {
+      "file": "patches/flow/replacements.json",
+      "bytes": 132,
+      "expectedBytes": 132,
+      "sha256": "798cf75086c9521bda45eaa67534fa55344ca2b3d798447942d84cfe2cfbe1b1",
+      "match": true
+    },
+    {
+      "file": "patches/internal/internal.glb",
+      "bytes": 6580288,
+      "expectedBytes": 6580288,
+      "sha256": "4689e3a52fed8fe9b303fadd4d21c9ef26ef6ad7f4341f4b632cebfb7c561ca8",
+      "match": true,
+      "nodes": 549,
+      "meshes": 440
+    },
+    {
+      "file": "patches/internal/inventory.json",
+      "bytes": 467500,
+      "expectedBytes": 467500,
+      "sha256": "e907bf5dba83688dcb93ed195d25e93eadc41ac01b4a0e01c19b49f71fc5d8e9",
+      "match": true
+    },
+    {
+      "file": "patches/internal/ports.json",
+      "bytes": 1249,
+      "expectedBytes": 1249,
+      "sha256": "cd29002d4cb7861fcdd1139d0df14e8a44daa19f27809cd8efeec9358412462c",
+      "match": true
+    },
+    {
+      "file": "patches/internal/replacements.json",
+      "bytes": 2180,
+      "expectedBytes": 2180,
+      "sha256": "db0aa70f9755c74476c59f4a66e593c8e461980bb37bd5be297c89385dd6b1f3",
+      "match": true
+    },
+    {
+      "file": "patches/internal/subassemblies.json",
+      "bytes": 7802,
+      "expectedBytes": 7802,
+      "sha256": "e1c653f18d6848a3dd58edb22fb1b87dff5e02f2d938da9605adb240d1b361ad",
+      "match": true
+    },
+    {
+      "file": "systems/cooling.json",
+      "bytes": 17279,
+      "expectedBytes": 17279,
+      "sha256": "556f7de8b11e22f0bc87aae5ad4e6647e1ab8218b836f919e67307f486c77949",
+      "match": true
+    },
+    {
+      "file": "systems/fuel.json",
+      "bytes": 58964,
+      "expectedBytes": 58964,
+      "sha256": "8264d91847ab85bae1649da361796f0824d79fde5ab86359d36bda44d8e214a4",
+      "match": true
+    },
+    {
+      "file": "systems/lubrication.json",
+      "bytes": 88039,
+      "expectedBytes": 88039,
+      "sha256": "ecf4f01d14dfd1b08953a5e4564a8841bfd5720227edeb9190df013f00ef593c",
+      "match": true
+    },
+    {
+      "file": "systems/starting.json",
+      "bytes": 43188,
+      "expectedBytes": 43188,
+      "sha256": "36cf8bbc3b062c303fa19a2badc4ff1ce0faafa412b3aa8319d0f5e30417d796",
+      "match": true
+    },
+    {
+      "file": "systems/turbo.json",
+      "bytes": 34876,
+      "expectedBytes": 34876,
+      "sha256": "64c9655b6cec1bb95ae65bec56e9844d98293f265a0f0aadadf564d518d09c25",
+      "match": true
+    },
+    {
+      "file": "tour.json",
+      "bytes": 21840,
+      "expectedBytes": 21840,
+      "sha256": "5afc8a430ba6f56884458e407d270befb6d899961759b1ffb4552b7a7dc763de",
+      "match": true
+    }
+  ]
+}

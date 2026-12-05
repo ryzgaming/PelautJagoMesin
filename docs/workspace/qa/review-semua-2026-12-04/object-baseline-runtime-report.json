@@ -1,0 +1,4080 @@
+{
+  "started": "2026-12-03T18:46:25.953Z",
+  "method": "Actual WebGL/SwiftShader. Current shared composer, renderer and source Object3D payload. No geometry/mock replacement. Fixture is not a live admin login or a physical phone.",
+  "sourceHashes": {
+    "viewer": "b9c0e8bf501c68473ab51916321baeb8b4afde48d471cb8f097888d196e681e7",
+    "adapter": "41bcd064f1d8d978a3861321b6b9f138b3fac6754e61c0a2010c0d72536fc8ac",
+    "desmi-nslh-review": "e268607414a0f022178b2bcd55320944231ef64c3c0ee2215c383eff55e74b90",
+    "taiko-hd300b-review": "89795fc6391f188a87cf7513e1565f0542d85fd2530dae4a8281d840dd2c36fe",
+    "mitsubishi-sjh-review": "53b08be711b5072b477cfa6aedb6cbc61045163fec4393e18d0db44dec8e5f39",
+    "cat-3512c-review": "a9b74c90a609b480292790e2072eee7e7078bac0ca3ccff191bdb29acc32da11"
+  },
+  "checks": [
+    {
+      "run": "desmi-nslh-review-desktop",
+      "name": "load-and-frame",
+      "status": "PASS",
+      "details": {
+        "id": "desmi-nslh-review",
+        "revision": "recovered-3ed2d52ef241",
+        "meshes": 138,
+        "parts": 138,
+        "groups": 9,
+        "mode": "rakitan",
+        "xray": 0,
+        "cut": false,
+        "isolated": false,
+        "selected": null,
+        "running": false,
+        "paused": false,
+        "elapsed": 0,
+        "rotations": [
+          {
+            "node": "desmi-nslh__impeller__rotation",
+            "axis": "x",
+            "angle": 0
+          },
+          {
+            "node": "desmi-nslh__shaft__rotation",
+            "axis": "x",
+            "angle": 0
+          },
+          {
+            "node": "desmi-nslh__motor__rotation",
+            "axis": "x",
+            "angle": 0
+          }
+        ],
+        "framing": {
+          "maxX": 0.36248683699195827,
+          "maxY": 0.8263999736291133,
+          "allInFrame": true
+        },
+        "triangles": 11708,
+        "drawCalls": 97,
+        "reviewStatus": "UNVERIFIED",
+        "pass": true
+      }
+    },
+    {
+      "run": "desmi-nslh-review-desktop",
+      "name": "view-depan",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "framing": {
+          "maxX": 0.49016562160694593,
+          "maxY": 0.8272135693442679,
+          "allInFrame": true
+        }
+      }
+    },
+    {
+      "run": "desmi-nslh-review-desktop",
+      "name": "view-belakang",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "framing": {
+          "maxX": 0.49016562160694577,
+          "maxY": 0.8272135693442676,
+          "allInFrame": true
+        }
+      }
+    },
+    {
+      "run": "desmi-nslh-review-desktop",
+      "name": "view-kiri",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "framing": {
+          "maxX": 0.1744660944946925,
+          "maxY": 0.8213849963977923,
+          "allInFrame": true
+        }
+      }
+    },
+    {
+      "run": "desmi-nslh-review-desktop",
+      "name": "view-kanan",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "framing": {
+          "maxX": 0.17446609449469247,
+          "maxY": 0.8213849963977918,
+          "allInFrame": true
+        }
+      }
+    },
+    {
+      "run": "desmi-nslh-review-desktop",
+      "name": "view-atas",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "framing": {
+          "maxX": 0.766772623360598,
+          "maxY": 0.8195549751811406,
+          "allInFrame": true
+        }
+      }
+    },
+    {
+      "run": "desmi-nslh-review-desktop",
+      "name": "select-and-isolate",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "selected": "desmi-nslh__casing__mesh_001"
+      }
+    },
+    {
+      "run": "desmi-nslh-review-desktop",
+      "name": "xray-cut-explode",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "cut": {
+          "id": "desmi-nslh-review",
+          "revision": "recovered-3ed2d52ef241",
+          "meshes": 138,
+          "parts": 138,
+          "groups": 9,
+          "mode": "rakitan",
+          "xray": 80,
+          "cut": true,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": false,
+          "elapsed": 0,
+          "rotations": [
+            {
+              "node": "desmi-nslh__impeller__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "desmi-nslh__shaft__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "desmi-nslh__motor__rotation",
+              "axis": "x",
+              "angle": 0
+            }
+          ],
+          "framing": {
+            "maxX": 0.766772623360598,
+            "maxY": 0.8195549751811406,
+            "allInFrame": true
+          },
+          "triangles": 18760,
+          "drawCalls": 140,
+          "reviewStatus": "UNVERIFIED"
+        },
+        "exploded": {
+          "id": "desmi-nslh-review",
+          "revision": "recovered-3ed2d52ef241",
+          "meshes": 138,
+          "parts": 138,
+          "groups": 9,
+          "mode": "urai",
+          "xray": 80,
+          "cut": false,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": false,
+          "elapsed": 0,
+          "rotations": [
+            {
+              "node": "desmi-nslh__impeller__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "desmi-nslh__shaft__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "desmi-nslh__motor__rotation",
+              "axis": "x",
+              "angle": 0
+            }
+          ],
+          "framing": {
+            "maxX": 0.8211983047509545,
+            "maxY": 0.6118820424134025,
+            "allInFrame": true
+          },
+          "triangles": 18760,
+          "drawCalls": 140,
+          "reviewStatus": "UNVERIFIED"
+        }
+      }
+    },
+    {
+      "run": "desmi-nslh-review-desktop",
+      "name": "shared-clock-play-pause-seek-stop",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "pause": {
+          "id": "desmi-nslh-review",
+          "revision": "recovered-3ed2d52ef241",
+          "meshes": 138,
+          "parts": 138,
+          "groups": 9,
+          "mode": "rakitan",
+          "xray": 0,
+          "cut": false,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": true,
+          "elapsed": 0.14989999999999964,
+          "rotations": [
+            {
+              "node": "desmi-nslh__impeller__rotation",
+              "axis": "x",
+              "angle": 0.7063871081596633
+            },
+            {
+              "node": "desmi-nslh__shaft__rotation",
+              "axis": "x",
+              "angle": 0.7063871081596633
+            },
+            {
+              "node": "desmi-nslh__motor__rotation",
+              "axis": "x",
+              "angle": 0.7063871081596633
+            }
+          ],
+          "framing": {
+            "maxX": 0.766772623360598,
+            "maxY": 0.8195549751811406,
+            "allInFrame": true
+          },
+          "triangles": 11708,
+          "drawCalls": 97,
+          "reviewStatus": "UNVERIFIED"
+        },
+        "seek": {
+          "id": "desmi-nslh-review",
+          "revision": "recovered-3ed2d52ef241",
+          "meshes": 138,
+          "parts": 138,
+          "groups": 9,
+          "mode": "rakitan",
+          "xray": 0,
+          "cut": false,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": true,
+          "elapsed": 3,
+          "rotations": [
+            {
+              "node": "desmi-nslh__impeller__rotation",
+              "axis": "x",
+              "angle": 14.137166941154069
+            },
+            {
+              "node": "desmi-nslh__shaft__rotation",
+              "axis": "x",
+              "angle": 14.137166941154069
+            },
+            {
+              "node": "desmi-nslh__motor__rotation",
+              "axis": "x",
+              "angle": 14.137166941154069
+            }
+          ],
+          "framing": {
+            "maxX": 0.766772623360598,
+            "maxY": 0.8195549751811406,
+            "allInFrame": true
+          },
+          "triangles": 11708,
+          "drawCalls": 97,
+          "reviewStatus": "UNVERIFIED"
+        },
+        "stop": {
+          "id": "desmi-nslh-review",
+          "revision": "recovered-3ed2d52ef241",
+          "meshes": 138,
+          "parts": 138,
+          "groups": 9,
+          "mode": "rakitan",
+          "xray": 0,
+          "cut": false,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": false,
+          "elapsed": 0,
+          "rotations": [
+            {
+              "node": "desmi-nslh__impeller__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "desmi-nslh__shaft__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "desmi-nslh__motor__rotation",
+              "axis": "x",
+              "angle": 0
+            }
+          ],
+          "framing": {
+            "maxX": 0.766772623360598,
+            "maxY": 0.8195549751811406,
+            "allInFrame": true
+          },
+          "triangles": 11708,
+          "drawCalls": 97,
+          "reviewStatus": "UNVERIFIED"
+        }
+      }
+    },
+    {
+      "run": "desmi-nslh-review-desktop",
+      "name": "no-runtime-errors",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "errors": []
+      }
+    },
+    {
+      "run": "desmi-nslh-review-portrait",
+      "name": "load-and-frame",
+      "status": "PASS",
+      "details": {
+        "id": "desmi-nslh-review",
+        "revision": "recovered-3ed2d52ef241",
+        "meshes": 138,
+        "parts": 138,
+        "groups": 9,
+        "mode": "rakitan",
+        "xray": 0,
+        "cut": false,
+        "isolated": false,
+        "selected": null,
+        "running": false,
+        "paused": false,
+        "elapsed": 0,
+        "rotations": [
+          {
+            "node": "desmi-nslh__impeller__rotation",
+            "axis": "x",
+            "angle": 0
+          },
+          {
+            "node": "desmi-nslh__shaft__rotation",
+            "axis": "x",
+            "angle": 0
+          },
+          {
+            "node": "desmi-nslh__motor__rotation",
+            "axis": "x",
+            "angle": 0
+          }
+        ],
+        "framing": {
+          "maxX": 0.8291363438485482,
+          "maxY": 0.7319278920601818,
+          "allInFrame": true
+        },
+        "triangles": 11708,
+        "drawCalls": 97,
+        "reviewStatus": "UNVERIFIED",
+        "pass": true
+      }
+    },
+    {
+      "run": "desmi-nslh-review-portrait",
+      "name": "select-and-isolate",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "selected": "desmi-nslh__casing__mesh_001"
+      }
+    },
+    {
+      "run": "desmi-nslh-review-portrait",
+      "name": "xray-cut-explode",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "cut": {
+          "id": "desmi-nslh-review",
+          "revision": "recovered-3ed2d52ef241",
+          "meshes": 138,
+          "parts": 138,
+          "groups": 9,
+          "mode": "rakitan",
+          "xray": 80,
+          "cut": true,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": false,
+          "elapsed": 0,
+          "rotations": [
+            {
+              "node": "desmi-nslh__impeller__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "desmi-nslh__shaft__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "desmi-nslh__motor__rotation",
+              "axis": "x",
+              "angle": 0
+            }
+          ],
+          "framing": {
+            "maxX": 0.8291363438485482,
+            "maxY": 0.7319278920601818,
+            "allInFrame": true
+          },
+          "triangles": 18760,
+          "drawCalls": 140,
+          "reviewStatus": "UNVERIFIED"
+        },
+        "exploded": {
+          "id": "desmi-nslh-review",
+          "revision": "recovered-3ed2d52ef241",
+          "meshes": 138,
+          "parts": 138,
+          "groups": 9,
+          "mode": "urai",
+          "xray": 80,
+          "cut": false,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": false,
+          "elapsed": 0,
+          "rotations": [
+            {
+              "node": "desmi-nslh__impeller__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "desmi-nslh__shaft__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "desmi-nslh__motor__rotation",
+              "axis": "x",
+              "angle": 0
+            }
+          ],
+          "framing": {
+            "maxX": 0.7786928072425027,
+            "maxY": 0.8260162788551888,
+            "allInFrame": true
+          },
+          "triangles": 18760,
+          "drawCalls": 140,
+          "reviewStatus": "UNVERIFIED"
+        }
+      }
+    },
+    {
+      "run": "desmi-nslh-review-portrait",
+      "name": "shared-clock-play-pause-seek-stop",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "pause": {
+          "id": "desmi-nslh-review",
+          "revision": "recovered-3ed2d52ef241",
+          "meshes": 138,
+          "parts": 138,
+          "groups": 9,
+          "mode": "rakitan",
+          "xray": 0,
+          "cut": false,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": true,
+          "elapsed": 0.14990000000000012,
+          "rotations": [
+            {
+              "node": "desmi-nslh__impeller__rotation",
+              "axis": "x",
+              "angle": 0.7063871081596655
+            },
+            {
+              "node": "desmi-nslh__shaft__rotation",
+              "axis": "x",
+              "angle": 0.7063871081596655
+            },
+            {
+              "node": "desmi-nslh__motor__rotation",
+              "axis": "x",
+              "angle": 0.7063871081596655
+            }
+          ],
+          "framing": {
+            "maxX": 0.8291363438485482,
+            "maxY": 0.7319278920601818,
+            "allInFrame": true
+          },
+          "triangles": 11708,
+          "drawCalls": 97,
+          "reviewStatus": "UNVERIFIED"
+        },
+        "seek": {
+          "id": "desmi-nslh-review",
+          "revision": "recovered-3ed2d52ef241",
+          "meshes": 138,
+          "parts": 138,
+          "groups": 9,
+          "mode": "rakitan",
+          "xray": 0,
+          "cut": false,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": true,
+          "elapsed": 3,
+          "rotations": [
+            {
+              "node": "desmi-nslh__impeller__rotation",
+              "axis": "x",
+              "angle": 14.137166941154069
+            },
+            {
+              "node": "desmi-nslh__shaft__rotation",
+              "axis": "x",
+              "angle": 14.137166941154069
+            },
+            {
+              "node": "desmi-nslh__motor__rotation",
+              "axis": "x",
+              "angle": 14.137166941154069
+            }
+          ],
+          "framing": {
+            "maxX": 0.8291363438485482,
+            "maxY": 0.7319278920601818,
+            "allInFrame": true
+          },
+          "triangles": 11708,
+          "drawCalls": 97,
+          "reviewStatus": "UNVERIFIED"
+        },
+        "stop": {
+          "id": "desmi-nslh-review",
+          "revision": "recovered-3ed2d52ef241",
+          "meshes": 138,
+          "parts": 138,
+          "groups": 9,
+          "mode": "rakitan",
+          "xray": 0,
+          "cut": false,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": false,
+          "elapsed": 0,
+          "rotations": [
+            {
+              "node": "desmi-nslh__impeller__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "desmi-nslh__shaft__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "desmi-nslh__motor__rotation",
+              "axis": "x",
+              "angle": 0
+            }
+          ],
+          "framing": {
+            "maxX": 0.8291363438485482,
+            "maxY": 0.7319278920601818,
+            "allInFrame": true
+          },
+          "triangles": 11708,
+          "drawCalls": 97,
+          "reviewStatus": "UNVERIFIED"
+        }
+      }
+    },
+    {
+      "run": "desmi-nslh-review-portrait",
+      "name": "no-runtime-errors",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "errors": []
+      }
+    },
+    {
+      "run": "desmi-nslh-review-landscape",
+      "name": "load-and-frame",
+      "status": "PASS",
+      "details": {
+        "id": "desmi-nslh-review",
+        "revision": "recovered-3ed2d52ef241",
+        "meshes": 138,
+        "parts": 138,
+        "groups": 9,
+        "mode": "rakitan",
+        "xray": 0,
+        "cut": false,
+        "isolated": false,
+        "selected": null,
+        "running": false,
+        "paused": false,
+        "elapsed": 0,
+        "rotations": [
+          {
+            "node": "desmi-nslh__impeller__rotation",
+            "axis": "x",
+            "angle": 0
+          },
+          {
+            "node": "desmi-nslh__shaft__rotation",
+            "axis": "x",
+            "angle": 0
+          },
+          {
+            "node": "desmi-nslh__motor__rotation",
+            "axis": "x",
+            "angle": 0
+          }
+        ],
+        "framing": {
+          "maxX": 0.1080890180543739,
+          "maxY": 0.8263999736291133,
+          "allInFrame": true
+        },
+        "triangles": 11708,
+        "drawCalls": 97,
+        "reviewStatus": "UNVERIFIED",
+        "pass": true
+      }
+    },
+    {
+      "run": "desmi-nslh-review-landscape",
+      "name": "select-and-isolate",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "selected": "desmi-nslh__casing__mesh_001"
+      }
+    },
+    {
+      "run": "desmi-nslh-review-landscape",
+      "name": "xray-cut-explode",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "cut": {
+          "id": "desmi-nslh-review",
+          "revision": "recovered-3ed2d52ef241",
+          "meshes": 138,
+          "parts": 138,
+          "groups": 9,
+          "mode": "rakitan",
+          "xray": 80,
+          "cut": true,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": false,
+          "elapsed": 0,
+          "rotations": [
+            {
+              "node": "desmi-nslh__impeller__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "desmi-nslh__shaft__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "desmi-nslh__motor__rotation",
+              "axis": "x",
+              "angle": 0
+            }
+          ],
+          "framing": {
+            "maxX": 0.1080890180543739,
+            "maxY": 0.8263999736291133,
+            "allInFrame": true
+          },
+          "triangles": 18760,
+          "drawCalls": 140,
+          "reviewStatus": "UNVERIFIED"
+        },
+        "exploded": {
+          "id": "desmi-nslh-review",
+          "revision": "recovered-3ed2d52ef241",
+          "meshes": 138,
+          "parts": 138,
+          "groups": 9,
+          "mode": "urai",
+          "xray": 80,
+          "cut": false,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": false,
+          "elapsed": 0,
+          "rotations": [
+            {
+              "node": "desmi-nslh__impeller__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "desmi-nslh__shaft__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "desmi-nslh__motor__rotation",
+              "axis": "x",
+              "angle": 0
+            }
+          ],
+          "framing": {
+            "maxX": 0.05740359040610589,
+            "maxY": 0.8260162788551888,
+            "allInFrame": true
+          },
+          "triangles": 18760,
+          "drawCalls": 140,
+          "reviewStatus": "UNVERIFIED"
+        }
+      }
+    },
+    {
+      "run": "desmi-nslh-review-landscape",
+      "name": "shared-clock-play-pause-seek-stop",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "pause": {
+          "id": "desmi-nslh-review",
+          "revision": "recovered-3ed2d52ef241",
+          "meshes": 138,
+          "parts": 138,
+          "groups": 9,
+          "mode": "rakitan",
+          "xray": 0,
+          "cut": false,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": true,
+          "elapsed": 0.15,
+          "rotations": [
+            {
+              "node": "desmi-nslh__impeller__rotation",
+              "axis": "x",
+              "angle": 0.7068583470577035
+            },
+            {
+              "node": "desmi-nslh__shaft__rotation",
+              "axis": "x",
+              "angle": 0.7068583470577035
+            },
+            {
+              "node": "desmi-nslh__motor__rotation",
+              "axis": "x",
+              "angle": 0.7068583470577035
+            }
+          ],
+          "framing": {
+            "maxX": 0.1080890180543739,
+            "maxY": 0.8263999736291133,
+            "allInFrame": true
+          },
+          "triangles": 11708,
+          "drawCalls": 97,
+          "reviewStatus": "UNVERIFIED"
+        },
+        "seek": {
+          "id": "desmi-nslh-review",
+          "revision": "recovered-3ed2d52ef241",
+          "meshes": 138,
+          "parts": 138,
+          "groups": 9,
+          "mode": "rakitan",
+          "xray": 0,
+          "cut": false,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": true,
+          "elapsed": 3,
+          "rotations": [
+            {
+              "node": "desmi-nslh__impeller__rotation",
+              "axis": "x",
+              "angle": 14.137166941154069
+            },
+            {
+              "node": "desmi-nslh__shaft__rotation",
+              "axis": "x",
+              "angle": 14.137166941154069
+            },
+            {
+              "node": "desmi-nslh__motor__rotation",
+              "axis": "x",
+              "angle": 14.137166941154069
+            }
+          ],
+          "framing": {
+            "maxX": 0.1080890180543739,
+            "maxY": 0.8263999736291133,
+            "allInFrame": true
+          },
+          "triangles": 11708,
+          "drawCalls": 97,
+          "reviewStatus": "UNVERIFIED"
+        },
+        "stop": {
+          "id": "desmi-nslh-review",
+          "revision": "recovered-3ed2d52ef241",
+          "meshes": 138,
+          "parts": 138,
+          "groups": 9,
+          "mode": "rakitan",
+          "xray": 0,
+          "cut": false,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": false,
+          "elapsed": 0,
+          "rotations": [
+            {
+              "node": "desmi-nslh__impeller__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "desmi-nslh__shaft__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "desmi-nslh__motor__rotation",
+              "axis": "x",
+              "angle": 0
+            }
+          ],
+          "framing": {
+            "maxX": 0.1080890180543739,
+            "maxY": 0.8263999736291133,
+            "allInFrame": true
+          },
+          "triangles": 11708,
+          "drawCalls": 97,
+          "reviewStatus": "UNVERIFIED"
+        }
+      }
+    },
+    {
+      "run": "desmi-nslh-review-landscape",
+      "name": "no-runtime-errors",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "errors": []
+      }
+    },
+    {
+      "run": "taiko-hd300b-review-desktop",
+      "name": "load-and-frame",
+      "status": "PASS",
+      "details": {
+        "id": "taiko-hd300b-review",
+        "revision": "recovered-8d3022a45ed5",
+        "meshes": 248,
+        "parts": 248,
+        "groups": 17,
+        "mode": "rakitan",
+        "xray": 0,
+        "cut": false,
+        "isolated": false,
+        "selected": null,
+        "running": false,
+        "paused": false,
+        "elapsed": 0,
+        "rotations": [
+          {
+            "node": "taiko-hd300b__impeller__rotation",
+            "axis": "x",
+            "angle": 0
+          },
+          {
+            "node": "taiko-hd300b__shaft__rotation",
+            "axis": "x",
+            "angle": 0
+          },
+          {
+            "node": "taiko-hd300b__sleeves__rotation",
+            "axis": "x",
+            "angle": 0
+          },
+          {
+            "node": "taiko-hd300b__coupling__rotation",
+            "axis": "x",
+            "angle": 0
+          },
+          {
+            "node": "taiko-hd300b__motor__rotation",
+            "axis": "x",
+            "angle": 0
+          }
+        ],
+        "framing": {
+          "maxX": 0.43499695875311756,
+          "maxY": 0.8243026860157081,
+          "allInFrame": true
+        },
+        "triangles": 23324,
+        "drawCalls": 196,
+        "reviewStatus": "UNVERIFIED",
+        "pass": true
+      }
+    },
+    {
+      "run": "taiko-hd300b-review-desktop",
+      "name": "view-depan",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "framing": {
+          "maxX": 0.6885994535636497,
+          "maxY": 0.8252376907803662,
+          "allInFrame": true
+        }
+      }
+    },
+    {
+      "run": "taiko-hd300b-review-desktop",
+      "name": "view-belakang",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "framing": {
+          "maxX": 0.6885994535636499,
+          "maxY": 0.8252376907803665,
+          "allInFrame": true
+        }
+      }
+    },
+    {
+      "run": "taiko-hd300b-review-desktop",
+      "name": "view-kiri",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "framing": {
+          "maxX": 0.24287762276228164,
+          "maxY": 0.817689832350082,
+          "allInFrame": true
+        }
+      }
+    },
+    {
+      "run": "taiko-hd300b-review-desktop",
+      "name": "view-kanan",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "framing": {
+          "maxX": 0.2428776227622816,
+          "maxY": 0.817689832350082,
+          "allInFrame": true
+        }
+      }
+    },
+    {
+      "run": "taiko-hd300b-review-desktop",
+      "name": "view-atas",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "framing": {
+          "maxX": 0.7517163849779491,
+          "maxY": 0.8232540149703699,
+          "allInFrame": true
+        }
+      }
+    },
+    {
+      "run": "taiko-hd300b-review-desktop",
+      "name": "select-and-isolate",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "selected": "taiko-hd300b__casing__mesh_001"
+      }
+    },
+    {
+      "run": "taiko-hd300b-review-desktop",
+      "name": "xray-cut-explode",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "cut": {
+          "id": "taiko-hd300b-review",
+          "revision": "recovered-8d3022a45ed5",
+          "meshes": 248,
+          "parts": 248,
+          "groups": 17,
+          "mode": "rakitan",
+          "xray": 80,
+          "cut": true,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": false,
+          "elapsed": 0,
+          "rotations": [
+            {
+              "node": "taiko-hd300b__impeller__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "taiko-hd300b__shaft__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "taiko-hd300b__sleeves__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "taiko-hd300b__coupling__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "taiko-hd300b__motor__rotation",
+              "axis": "x",
+              "angle": 0
+            }
+          ],
+          "framing": {
+            "maxX": 0.7517163849779491,
+            "maxY": 0.8232540149703699,
+            "allInFrame": true
+          },
+          "triangles": 36820,
+          "drawCalls": 248,
+          "reviewStatus": "UNVERIFIED"
+        },
+        "exploded": {
+          "id": "taiko-hd300b-review",
+          "revision": "recovered-8d3022a45ed5",
+          "meshes": 248,
+          "parts": 248,
+          "groups": 17,
+          "mode": "urai",
+          "xray": 80,
+          "cut": false,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": false,
+          "elapsed": 0,
+          "rotations": [
+            {
+              "node": "taiko-hd300b__impeller__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "taiko-hd300b__shaft__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "taiko-hd300b__sleeves__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "taiko-hd300b__coupling__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "taiko-hd300b__motor__rotation",
+              "axis": "x",
+              "angle": 0
+            }
+          ],
+          "framing": {
+            "maxX": 0.8202011523276168,
+            "maxY": 0.7423028791330497,
+            "allInFrame": true
+          },
+          "triangles": 36820,
+          "drawCalls": 248,
+          "reviewStatus": "UNVERIFIED"
+        }
+      }
+    },
+    {
+      "run": "taiko-hd300b-review-desktop",
+      "name": "shared-clock-play-pause-seek-stop",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "pause": {
+          "id": "taiko-hd300b-review",
+          "revision": "recovered-8d3022a45ed5",
+          "meshes": 248,
+          "parts": 248,
+          "groups": 17,
+          "mode": "rakitan",
+          "xray": 0,
+          "cut": false,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": true,
+          "elapsed": 0.18330000000000019,
+          "rotations": [
+            {
+              "node": "taiko-hd300b__impeller__rotation",
+              "axis": "x",
+              "angle": 0.8637809001045145
+            },
+            {
+              "node": "taiko-hd300b__shaft__rotation",
+              "axis": "x",
+              "angle": 0.8637809001045145
+            },
+            {
+              "node": "taiko-hd300b__sleeves__rotation",
+              "axis": "x",
+              "angle": 0.8637809001045145
+            },
+            {
+              "node": "taiko-hd300b__coupling__rotation",
+              "axis": "x",
+              "angle": 0.8637809001045145
+            },
+            {
+              "node": "taiko-hd300b__motor__rotation",
+              "axis": "x",
+              "angle": 0.8637809001045145
+            }
+          ],
+          "framing": {
+            "maxX": 0.7517163849779491,
+            "maxY": 0.8232540149703699,
+            "allInFrame": true
+          },
+          "triangles": 23324,
+          "drawCalls": 196,
+          "reviewStatus": "UNVERIFIED"
+        },
+        "seek": {
+          "id": "taiko-hd300b-review",
+          "revision": "recovered-8d3022a45ed5",
+          "meshes": 248,
+          "parts": 248,
+          "groups": 17,
+          "mode": "rakitan",
+          "xray": 0,
+          "cut": false,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": true,
+          "elapsed": 3,
+          "rotations": [
+            {
+              "node": "taiko-hd300b__impeller__rotation",
+              "axis": "x",
+              "angle": 14.137166941154069
+            },
+            {
+              "node": "taiko-hd300b__shaft__rotation",
+              "axis": "x",
+              "angle": 14.137166941154069
+            },
+            {
+              "node": "taiko-hd300b__sleeves__rotation",
+              "axis": "x",
+              "angle": 14.137166941154069
+            },
+            {
+              "node": "taiko-hd300b__coupling__rotation",
+              "axis": "x",
+              "angle": 14.137166941154069
+            },
+            {
+              "node": "taiko-hd300b__motor__rotation",
+              "axis": "x",
+              "angle": 14.137166941154069
+            }
+          ],
+          "framing": {
+            "maxX": 0.7517163849779491,
+            "maxY": 0.8232540149703699,
+            "allInFrame": true
+          },
+          "triangles": 23324,
+          "drawCalls": 196,
+          "reviewStatus": "UNVERIFIED"
+        },
+        "stop": {
+          "id": "taiko-hd300b-review",
+          "revision": "recovered-8d3022a45ed5",
+          "meshes": 248,
+          "parts": 248,
+          "groups": 17,
+          "mode": "rakitan",
+          "xray": 0,
+          "cut": false,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": false,
+          "elapsed": 0,
+          "rotations": [
+            {
+              "node": "taiko-hd300b__impeller__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "taiko-hd300b__shaft__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "taiko-hd300b__sleeves__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "taiko-hd300b__coupling__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "taiko-hd300b__motor__rotation",
+              "axis": "x",
+              "angle": 0
+            }
+          ],
+          "framing": {
+            "maxX": 0.7517163849779491,
+            "maxY": 0.8232540149703699,
+            "allInFrame": true
+          },
+          "triangles": 23324,
+          "drawCalls": 196,
+          "reviewStatus": "UNVERIFIED"
+        }
+      }
+    },
+    {
+      "run": "taiko-hd300b-review-desktop",
+      "name": "no-runtime-errors",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "errors": []
+      }
+    },
+    {
+      "run": "taiko-hd300b-review-portrait",
+      "name": "load-and-frame",
+      "status": "PASS",
+      "details": {
+        "id": "taiko-hd300b-review",
+        "revision": "recovered-8d3022a45ed5",
+        "meshes": 248,
+        "parts": 248,
+        "groups": 17,
+        "mode": "rakitan",
+        "xray": 0,
+        "cut": false,
+        "isolated": false,
+        "selected": null,
+        "running": false,
+        "paused": false,
+        "elapsed": 0,
+        "rotations": [
+          {
+            "node": "taiko-hd300b__impeller__rotation",
+            "axis": "x",
+            "angle": 0
+          },
+          {
+            "node": "taiko-hd300b__shaft__rotation",
+            "axis": "x",
+            "angle": 0
+          },
+          {
+            "node": "taiko-hd300b__sleeves__rotation",
+            "axis": "x",
+            "angle": 0
+          },
+          {
+            "node": "taiko-hd300b__coupling__rotation",
+            "axis": "x",
+            "angle": 0
+          },
+          {
+            "node": "taiko-hd300b__motor__rotation",
+            "axis": "x",
+            "angle": 0
+          }
+        ],
+        "framing": {
+          "maxX": 0.8298471746351528,
+          "maxY": 0.5887061764987089,
+          "allInFrame": true
+        },
+        "triangles": 23324,
+        "drawCalls": 196,
+        "reviewStatus": "UNVERIFIED",
+        "pass": true
+      }
+    },
+    {
+      "run": "taiko-hd300b-review-portrait",
+      "name": "select-and-isolate",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "selected": "taiko-hd300b__casing__mesh_001"
+      }
+    },
+    {
+      "run": "taiko-hd300b-review-portrait",
+      "name": "xray-cut-explode",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "cut": {
+          "id": "taiko-hd300b-review",
+          "revision": "recovered-8d3022a45ed5",
+          "meshes": 248,
+          "parts": 248,
+          "groups": 17,
+          "mode": "rakitan",
+          "xray": 80,
+          "cut": true,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": false,
+          "elapsed": 0,
+          "rotations": [
+            {
+              "node": "taiko-hd300b__impeller__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "taiko-hd300b__shaft__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "taiko-hd300b__sleeves__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "taiko-hd300b__coupling__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "taiko-hd300b__motor__rotation",
+              "axis": "x",
+              "angle": 0
+            }
+          ],
+          "framing": {
+            "maxX": 0.8298471746351528,
+            "maxY": 0.5887061764987089,
+            "allInFrame": true
+          },
+          "triangles": 36820,
+          "drawCalls": 248,
+          "reviewStatus": "UNVERIFIED"
+        },
+        "exploded": {
+          "id": "taiko-hd300b-review",
+          "revision": "recovered-8d3022a45ed5",
+          "meshes": 248,
+          "parts": 248,
+          "groups": 17,
+          "mode": "urai",
+          "xray": 80,
+          "cut": false,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": false,
+          "elapsed": 0,
+          "rotations": [
+            {
+              "node": "taiko-hd300b__impeller__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "taiko-hd300b__shaft__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "taiko-hd300b__sleeves__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "taiko-hd300b__coupling__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "taiko-hd300b__motor__rotation",
+              "axis": "x",
+              "angle": 0
+            }
+          ],
+          "framing": {
+            "maxX": 0.829087502338219,
+            "maxY": 0.6514849224424993,
+            "allInFrame": true
+          },
+          "triangles": 36820,
+          "drawCalls": 248,
+          "reviewStatus": "UNVERIFIED"
+        }
+      }
+    },
+    {
+      "run": "taiko-hd300b-review-portrait",
+      "name": "shared-clock-play-pause-seek-stop",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "pause": {
+          "id": "taiko-hd300b-review",
+          "revision": "recovered-8d3022a45ed5",
+          "meshes": 248,
+          "parts": 248,
+          "groups": 17,
+          "mode": "rakitan",
+          "xray": 0,
+          "cut": false,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": true,
+          "elapsed": 0.19990000000000013,
+          "rotations": [
+            {
+              "node": "taiko-hd300b__impeller__rotation",
+              "axis": "x",
+              "angle": 0.9420065571789001
+            },
+            {
+              "node": "taiko-hd300b__shaft__rotation",
+              "axis": "x",
+              "angle": 0.9420065571789001
+            },
+            {
+              "node": "taiko-hd300b__sleeves__rotation",
+              "axis": "x",
+              "angle": 0.9420065571789001
+            },
+            {
+              "node": "taiko-hd300b__coupling__rotation",
+              "axis": "x",
+              "angle": 0.9420065571789001
+            },
+            {
+              "node": "taiko-hd300b__motor__rotation",
+              "axis": "x",
+              "angle": 0.9420065571789001
+            }
+          ],
+          "framing": {
+            "maxX": 0.8298471746351528,
+            "maxY": 0.5887061764987089,
+            "allInFrame": true
+          },
+          "triangles": 23324,
+          "drawCalls": 196,
+          "reviewStatus": "UNVERIFIED"
+        },
+        "seek": {
+          "id": "taiko-hd300b-review",
+          "revision": "recovered-8d3022a45ed5",
+          "meshes": 248,
+          "parts": 248,
+          "groups": 17,
+          "mode": "rakitan",
+          "xray": 0,
+          "cut": false,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": true,
+          "elapsed": 3,
+          "rotations": [
+            {
+              "node": "taiko-hd300b__impeller__rotation",
+              "axis": "x",
+              "angle": 14.137166941154069
+            },
+            {
+              "node": "taiko-hd300b__shaft__rotation",
+              "axis": "x",
+              "angle": 14.137166941154069
+            },
+            {
+              "node": "taiko-hd300b__sleeves__rotation",
+              "axis": "x",
+              "angle": 14.137166941154069
+            },
+            {
+              "node": "taiko-hd300b__coupling__rotation",
+              "axis": "x",
+              "angle": 14.137166941154069
+            },
+            {
+              "node": "taiko-hd300b__motor__rotation",
+              "axis": "x",
+              "angle": 14.137166941154069
+            }
+          ],
+          "framing": {
+            "maxX": 0.8298471746351528,
+            "maxY": 0.5887061764987089,
+            "allInFrame": true
+          },
+          "triangles": 23324,
+          "drawCalls": 196,
+          "reviewStatus": "UNVERIFIED"
+        },
+        "stop": {
+          "id": "taiko-hd300b-review",
+          "revision": "recovered-8d3022a45ed5",
+          "meshes": 248,
+          "parts": 248,
+          "groups": 17,
+          "mode": "rakitan",
+          "xray": 0,
+          "cut": false,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": false,
+          "elapsed": 0,
+          "rotations": [
+            {
+              "node": "taiko-hd300b__impeller__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "taiko-hd300b__shaft__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "taiko-hd300b__sleeves__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "taiko-hd300b__coupling__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "taiko-hd300b__motor__rotation",
+              "axis": "x",
+              "angle": 0
+            }
+          ],
+          "framing": {
+            "maxX": 0.8298471746351528,
+            "maxY": 0.5887061764987089,
+            "allInFrame": true
+          },
+          "triangles": 23324,
+          "drawCalls": 196,
+          "reviewStatus": "UNVERIFIED"
+        }
+      }
+    },
+    {
+      "run": "taiko-hd300b-review-portrait",
+      "name": "no-runtime-errors",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "errors": []
+      }
+    },
+    {
+      "run": "taiko-hd300b-review-landscape",
+      "name": "load-and-frame",
+      "status": "PASS",
+      "details": {
+        "id": "taiko-hd300b-review",
+        "revision": "recovered-8d3022a45ed5",
+        "meshes": 248,
+        "parts": 248,
+        "groups": 17,
+        "mode": "rakitan",
+        "xray": 0,
+        "cut": false,
+        "isolated": false,
+        "selected": null,
+        "running": false,
+        "paused": false,
+        "elapsed": 0,
+        "rotations": [
+          {
+            "node": "taiko-hd300b__impeller__rotation",
+            "axis": "x",
+            "angle": 0
+          },
+          {
+            "node": "taiko-hd300b__shaft__rotation",
+            "axis": "x",
+            "angle": 0
+          },
+          {
+            "node": "taiko-hd300b__sleeves__rotation",
+            "axis": "x",
+            "angle": 0
+          },
+          {
+            "node": "taiko-hd300b__coupling__rotation",
+            "axis": "x",
+            "angle": 0
+          },
+          {
+            "node": "taiko-hd300b__motor__rotation",
+            "axis": "x",
+            "angle": 0
+          }
+        ],
+        "framing": {
+          "maxX": 0.1297106248558939,
+          "maxY": 0.8243026860157081,
+          "allInFrame": true
+        },
+        "triangles": 23324,
+        "drawCalls": 196,
+        "reviewStatus": "UNVERIFIED",
+        "pass": true
+      }
+    },
+    {
+      "run": "taiko-hd300b-review-landscape",
+      "name": "select-and-isolate",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "selected": "taiko-hd300b__casing__mesh_001"
+      }
+    },
+    {
+      "run": "taiko-hd300b-review-landscape",
+      "name": "xray-cut-explode",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "cut": {
+          "id": "taiko-hd300b-review",
+          "revision": "recovered-8d3022a45ed5",
+          "meshes": 248,
+          "parts": 248,
+          "groups": 17,
+          "mode": "rakitan",
+          "xray": 80,
+          "cut": true,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": false,
+          "elapsed": 0,
+          "rotations": [
+            {
+              "node": "taiko-hd300b__impeller__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "taiko-hd300b__shaft__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "taiko-hd300b__sleeves__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "taiko-hd300b__coupling__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "taiko-hd300b__motor__rotation",
+              "axis": "x",
+              "angle": 0
+            }
+          ],
+          "framing": {
+            "maxX": 0.1297106248558939,
+            "maxY": 0.8243026860157081,
+            "allInFrame": true
+          },
+          "triangles": 36820,
+          "drawCalls": 248,
+          "reviewStatus": "UNVERIFIED"
+        },
+        "exploded": {
+          "id": "taiko-hd300b-review",
+          "revision": "recovered-8d3022a45ed5",
+          "meshes": 248,
+          "parts": 248,
+          "groups": 17,
+          "mode": "urai",
+          "xray": 80,
+          "cut": false,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": false,
+          "elapsed": 0,
+          "rotations": [
+            {
+              "node": "taiko-hd300b__impeller__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "taiko-hd300b__shaft__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "taiko-hd300b__sleeves__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "taiko-hd300b__coupling__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "taiko-hd300b__motor__rotation",
+              "axis": "x",
+              "angle": 0
+            }
+          ],
+          "framing": {
+            "maxX": 0.053115816180533085,
+            "maxY": 0.8260776345802789,
+            "allInFrame": true
+          },
+          "triangles": 36820,
+          "drawCalls": 248,
+          "reviewStatus": "UNVERIFIED"
+        }
+      }
+    },
+    {
+      "run": "taiko-hd300b-review-landscape",
+      "name": "shared-clock-play-pause-seek-stop",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "pause": {
+          "id": "taiko-hd300b-review",
+          "revision": "recovered-8d3022a45ed5",
+          "meshes": 248,
+          "parts": 248,
+          "groups": 17,
+          "mode": "rakitan",
+          "xray": 0,
+          "cut": false,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": true,
+          "elapsed": 0.1499000000000001,
+          "rotations": [
+            {
+              "node": "taiko-hd300b__impeller__rotation",
+              "axis": "x",
+              "angle": 0.7063871081596654
+            },
+            {
+              "node": "taiko-hd300b__shaft__rotation",
+              "axis": "x",
+              "angle": 0.7063871081596654
+            },
+            {
+              "node": "taiko-hd300b__sleeves__rotation",
+              "axis": "x",
+              "angle": 0.7063871081596654
+            },
+            {
+              "node": "taiko-hd300b__coupling__rotation",
+              "axis": "x",
+              "angle": 0.7063871081596654
+            },
+            {
+              "node": "taiko-hd300b__motor__rotation",
+              "axis": "x",
+              "angle": 0.7063871081596654
+            }
+          ],
+          "framing": {
+            "maxX": 0.1297106248558939,
+            "maxY": 0.8243026860157081,
+            "allInFrame": true
+          },
+          "triangles": 23324,
+          "drawCalls": 196,
+          "reviewStatus": "UNVERIFIED"
+        },
+        "seek": {
+          "id": "taiko-hd300b-review",
+          "revision": "recovered-8d3022a45ed5",
+          "meshes": 248,
+          "parts": 248,
+          "groups": 17,
+          "mode": "rakitan",
+          "xray": 0,
+          "cut": false,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": true,
+          "elapsed": 3,
+          "rotations": [
+            {
+              "node": "taiko-hd300b__impeller__rotation",
+              "axis": "x",
+              "angle": 14.137166941154069
+            },
+            {
+              "node": "taiko-hd300b__shaft__rotation",
+              "axis": "x",
+              "angle": 14.137166941154069
+            },
+            {
+              "node": "taiko-hd300b__sleeves__rotation",
+              "axis": "x",
+              "angle": 14.137166941154069
+            },
+            {
+              "node": "taiko-hd300b__coupling__rotation",
+              "axis": "x",
+              "angle": 14.137166941154069
+            },
+            {
+              "node": "taiko-hd300b__motor__rotation",
+              "axis": "x",
+              "angle": 14.137166941154069
+            }
+          ],
+          "framing": {
+            "maxX": 0.1297106248558939,
+            "maxY": 0.8243026860157081,
+            "allInFrame": true
+          },
+          "triangles": 23324,
+          "drawCalls": 196,
+          "reviewStatus": "UNVERIFIED"
+        },
+        "stop": {
+          "id": "taiko-hd300b-review",
+          "revision": "recovered-8d3022a45ed5",
+          "meshes": 248,
+          "parts": 248,
+          "groups": 17,
+          "mode": "rakitan",
+          "xray": 0,
+          "cut": false,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": false,
+          "elapsed": 0,
+          "rotations": [
+            {
+              "node": "taiko-hd300b__impeller__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "taiko-hd300b__shaft__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "taiko-hd300b__sleeves__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "taiko-hd300b__coupling__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "taiko-hd300b__motor__rotation",
+              "axis": "x",
+              "angle": 0
+            }
+          ],
+          "framing": {
+            "maxX": 0.1297106248558939,
+            "maxY": 0.8243026860157081,
+            "allInFrame": true
+          },
+          "triangles": 23324,
+          "drawCalls": 196,
+          "reviewStatus": "UNVERIFIED"
+        }
+      }
+    },
+    {
+      "run": "taiko-hd300b-review-landscape",
+      "name": "no-runtime-errors",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "errors": []
+      }
+    },
+    {
+      "run": "mitsubishi-sjh-review-desktop",
+      "name": "load-and-frame",
+      "status": "PASS",
+      "details": {
+        "id": "mitsubishi-sjh-review",
+        "revision": "recovered-58daea718f5e",
+        "meshes": 204,
+        "parts": 204,
+        "groups": 13,
+        "mode": "rakitan",
+        "xray": 0,
+        "cut": false,
+        "isolated": false,
+        "selected": null,
+        "running": false,
+        "paused": false,
+        "elapsed": 0,
+        "rotations": [
+          {
+            "node": "mitsubishi-sjh__spindle__rotation",
+            "axis": "y",
+            "angle": 0
+          },
+          {
+            "node": "mitsubishi-sjh__drive__rotation",
+            "axis": "x",
+            "angle": 0
+          },
+          {
+            "node": "mitsubishi-sjh__drive__mesh_040",
+            "axis": "x",
+            "angle": 0
+          },
+          {
+            "node": "mitsubishi-sjh__bowl__rotation",
+            "axis": "y",
+            "angle": 0
+          },
+          {
+            "node": "mitsubishi-sjh__discs__rotation",
+            "axis": "y",
+            "angle": 0
+          },
+          {
+            "node": "mitsubishi-sjh__bowlbody__rotation",
+            "axis": "y",
+            "angle": 0
+          },
+          {
+            "node": "mitsubishi-sjh__pilot__rotation",
+            "axis": "y",
+            "angle": 0
+          },
+          {
+            "node": "mitsubishi-sjh__gearpump__mesh_003",
+            "axis": "x",
+            "angle": 0
+          },
+          {
+            "node": "mitsubishi-sjh__gearpump__mesh_004",
+            "axis": "x",
+            "angle": 0
+          }
+        ],
+        "framing": {
+          "maxX": 0.2786714509099145,
+          "maxY": 0.8273912915612441,
+          "allInFrame": true
+        },
+        "triangles": 11344,
+        "drawCalls": 123,
+        "reviewStatus": "UNVERIFIED",
+        "pass": true
+      }
+    },
+    {
+      "run": "mitsubishi-sjh-review-desktop",
+      "name": "view-depan",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "framing": {
+          "maxX": 0.30655322877295904,
+          "maxY": 0.8281198534767167,
+          "allInFrame": true
+        }
+      }
+    },
+    {
+      "run": "mitsubishi-sjh-review-desktop",
+      "name": "view-belakang",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "framing": {
+          "maxX": 0.30655322877295904,
+          "maxY": 0.8281198534767163,
+          "allInFrame": true
+        }
+      }
+    },
+    {
+      "run": "mitsubishi-sjh-review-desktop",
+      "name": "view-kiri",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "framing": {
+          "maxX": 0.1457019921128229,
+          "maxY": 0.8249408921871776,
+          "allInFrame": true
+        }
+      }
+    },
+    {
+      "run": "mitsubishi-sjh-review-desktop",
+      "name": "view-kanan",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "framing": {
+          "maxX": 0.1457019921128229,
+          "maxY": 0.8249408921871777,
+          "allInFrame": true
+        }
+      }
+    },
+    {
+      "run": "mitsubishi-sjh-review-desktop",
+      "name": "view-atas",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "framing": {
+          "maxX": 0.598710876933585,
+          "maxY": 0.816512679340694,
+          "allInFrame": true
+        }
+      }
+    },
+    {
+      "run": "mitsubishi-sjh-review-desktop",
+      "name": "select-and-isolate",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "selected": "mitsubishi-sjh__frame__mesh_001"
+      }
+    },
+    {
+      "run": "mitsubishi-sjh-review-desktop",
+      "name": "xray-cut-explode",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "cut": {
+          "id": "mitsubishi-sjh-review",
+          "revision": "recovered-58daea718f5e",
+          "meshes": 204,
+          "parts": 204,
+          "groups": 13,
+          "mode": "rakitan",
+          "xray": 80,
+          "cut": true,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": false,
+          "elapsed": 0,
+          "rotations": [
+            {
+              "node": "mitsubishi-sjh__spindle__rotation",
+              "axis": "y",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__drive__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__drive__mesh_040",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__bowl__rotation",
+              "axis": "y",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__discs__rotation",
+              "axis": "y",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__bowlbody__rotation",
+              "axis": "y",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__pilot__rotation",
+              "axis": "y",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__gearpump__mesh_003",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__gearpump__mesh_004",
+              "axis": "x",
+              "angle": 0
+            }
+          ],
+          "framing": {
+            "maxX": 0.598710876933585,
+            "maxY": 0.816512679340694,
+            "allInFrame": true
+          },
+          "triangles": 34728,
+          "drawCalls": 204,
+          "reviewStatus": "UNVERIFIED"
+        },
+        "exploded": {
+          "id": "mitsubishi-sjh-review",
+          "revision": "recovered-58daea718f5e",
+          "meshes": 204,
+          "parts": 204,
+          "groups": 13,
+          "mode": "urai",
+          "xray": 80,
+          "cut": false,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": false,
+          "elapsed": 0,
+          "rotations": [
+            {
+              "node": "mitsubishi-sjh__spindle__rotation",
+              "axis": "y",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__drive__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__drive__mesh_040",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__bowl__rotation",
+              "axis": "y",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__discs__rotation",
+              "axis": "y",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__bowlbody__rotation",
+              "axis": "y",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__pilot__rotation",
+              "axis": "y",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__gearpump__mesh_003",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__gearpump__mesh_004",
+              "axis": "x",
+              "angle": 0
+            }
+          ],
+          "framing": {
+            "maxX": 0.5922328495685322,
+            "maxY": 0.8116236691357648,
+            "allInFrame": true
+          },
+          "triangles": 34728,
+          "drawCalls": 204,
+          "reviewStatus": "UNVERIFIED"
+        }
+      }
+    },
+    {
+      "run": "mitsubishi-sjh-review-desktop",
+      "name": "shared-clock-play-pause-seek-stop",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "pause": {
+          "id": "mitsubishi-sjh-review",
+          "revision": "recovered-58daea718f5e",
+          "meshes": 204,
+          "parts": 204,
+          "groups": 13,
+          "mode": "rakitan",
+          "xray": 0,
+          "cut": false,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": true,
+          "elapsed": 0.18319999999999984,
+          "rotations": [
+            {
+              "node": "mitsubishi-sjh__spindle__rotation",
+              "axis": "y",
+              "angle": 0.8633096612064743
+            },
+            {
+              "node": "mitsubishi-sjh__drive__rotation",
+              "axis": "x",
+              "angle": 0.21582741530161859
+            },
+            {
+              "node": "mitsubishi-sjh__drive__mesh_040",
+              "axis": "x",
+              "angle": 0.21582741530161859
+            },
+            {
+              "node": "mitsubishi-sjh__bowl__rotation",
+              "axis": "y",
+              "angle": 0.8633096612064743
+            },
+            {
+              "node": "mitsubishi-sjh__discs__rotation",
+              "axis": "y",
+              "angle": 0.8633096612064743
+            },
+            {
+              "node": "mitsubishi-sjh__bowlbody__rotation",
+              "axis": "y",
+              "angle": 0.8633096612064743
+            },
+            {
+              "node": "mitsubishi-sjh__pilot__rotation",
+              "axis": "y",
+              "angle": 0.8633096612064743
+            },
+            {
+              "node": "mitsubishi-sjh__gearpump__mesh_003",
+              "axis": "x",
+              "angle": 0.21582741530161859
+            },
+            {
+              "node": "mitsubishi-sjh__gearpump__mesh_004",
+              "axis": "x",
+              "angle": -0.21582741530161859
+            }
+          ],
+          "framing": {
+            "maxX": 0.598710876933585,
+            "maxY": 0.816512679340694,
+            "allInFrame": true
+          },
+          "triangles": 11344,
+          "drawCalls": 123,
+          "reviewStatus": "UNVERIFIED"
+        },
+        "seek": {
+          "id": "mitsubishi-sjh-review",
+          "revision": "recovered-58daea718f5e",
+          "meshes": 204,
+          "parts": 204,
+          "groups": 13,
+          "mode": "rakitan",
+          "xray": 0,
+          "cut": false,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": true,
+          "elapsed": 3,
+          "rotations": [
+            {
+              "node": "mitsubishi-sjh__spindle__rotation",
+              "axis": "y",
+              "angle": 14.137166941154069
+            },
+            {
+              "node": "mitsubishi-sjh__drive__rotation",
+              "axis": "x",
+              "angle": 3.5342917352885173
+            },
+            {
+              "node": "mitsubishi-sjh__drive__mesh_040",
+              "axis": "x",
+              "angle": 3.5342917352885173
+            },
+            {
+              "node": "mitsubishi-sjh__bowl__rotation",
+              "axis": "y",
+              "angle": 14.137166941154069
+            },
+            {
+              "node": "mitsubishi-sjh__discs__rotation",
+              "axis": "y",
+              "angle": 14.137166941154069
+            },
+            {
+              "node": "mitsubishi-sjh__bowlbody__rotation",
+              "axis": "y",
+              "angle": 14.137166941154069
+            },
+            {
+              "node": "mitsubishi-sjh__pilot__rotation",
+              "axis": "y",
+              "angle": 14.137166941154069
+            },
+            {
+              "node": "mitsubishi-sjh__gearpump__mesh_003",
+              "axis": "x",
+              "angle": 3.5342917352885173
+            },
+            {
+              "node": "mitsubishi-sjh__gearpump__mesh_004",
+              "axis": "x",
+              "angle": -3.5342917352885173
+            }
+          ],
+          "framing": {
+            "maxX": 0.598710876933585,
+            "maxY": 0.816512679340694,
+            "allInFrame": true
+          },
+          "triangles": 11344,
+          "drawCalls": 123,
+          "reviewStatus": "UNVERIFIED"
+        },
+        "stop": {
+          "id": "mitsubishi-sjh-review",
+          "revision": "recovered-58daea718f5e",
+          "meshes": 204,
+          "parts": 204,
+          "groups": 13,
+          "mode": "rakitan",
+          "xray": 0,
+          "cut": false,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": false,
+          "elapsed": 0,
+          "rotations": [
+            {
+              "node": "mitsubishi-sjh__spindle__rotation",
+              "axis": "y",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__drive__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__drive__mesh_040",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__bowl__rotation",
+              "axis": "y",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__discs__rotation",
+              "axis": "y",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__bowlbody__rotation",
+              "axis": "y",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__pilot__rotation",
+              "axis": "y",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__gearpump__mesh_003",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__gearpump__mesh_004",
+              "axis": "x",
+              "angle": 0
+            }
+          ],
+          "framing": {
+            "maxX": 0.598710876933585,
+            "maxY": 0.816512679340694,
+            "allInFrame": true
+          },
+          "triangles": 11344,
+          "drawCalls": 123,
+          "reviewStatus": "UNVERIFIED"
+        }
+      }
+    },
+    {
+      "run": "mitsubishi-sjh-review-desktop",
+      "name": "no-runtime-errors",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "errors": []
+      }
+    },
+    {
+      "run": "mitsubishi-sjh-review-portrait",
+      "name": "load-and-frame",
+      "status": "PASS",
+      "details": {
+        "id": "mitsubishi-sjh-review",
+        "revision": "recovered-58daea718f5e",
+        "meshes": 204,
+        "parts": 204,
+        "groups": 13,
+        "mode": "rakitan",
+        "xray": 0,
+        "cut": false,
+        "isolated": false,
+        "selected": null,
+        "running": false,
+        "paused": false,
+        "elapsed": 0,
+        "rotations": [
+          {
+            "node": "mitsubishi-sjh__spindle__rotation",
+            "axis": "y",
+            "angle": 0
+          },
+          {
+            "node": "mitsubishi-sjh__drive__rotation",
+            "axis": "x",
+            "angle": 0
+          },
+          {
+            "node": "mitsubishi-sjh__drive__mesh_040",
+            "axis": "x",
+            "angle": 0
+          },
+          {
+            "node": "mitsubishi-sjh__bowl__rotation",
+            "axis": "y",
+            "angle": 0
+          },
+          {
+            "node": "mitsubishi-sjh__discs__rotation",
+            "axis": "y",
+            "angle": 0
+          },
+          {
+            "node": "mitsubishi-sjh__bowlbody__rotation",
+            "axis": "y",
+            "angle": 0
+          },
+          {
+            "node": "mitsubishi-sjh__pilot__rotation",
+            "axis": "y",
+            "angle": 0
+          },
+          {
+            "node": "mitsubishi-sjh__gearpump__mesh_003",
+            "axis": "x",
+            "angle": 0
+          },
+          {
+            "node": "mitsubishi-sjh__gearpump__mesh_004",
+            "axis": "x",
+            "angle": 0
+          }
+        ],
+        "framing": {
+          "maxX": 0.7135149330176769,
+          "maxY": 0.8273912915612441,
+          "allInFrame": true
+        },
+        "triangles": 11344,
+        "drawCalls": 123,
+        "reviewStatus": "UNVERIFIED",
+        "pass": true
+      }
+    },
+    {
+      "run": "mitsubishi-sjh-review-portrait",
+      "name": "select-and-isolate",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "selected": "mitsubishi-sjh__frame__mesh_001"
+      }
+    },
+    {
+      "run": "mitsubishi-sjh-review-portrait",
+      "name": "xray-cut-explode",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "cut": {
+          "id": "mitsubishi-sjh-review",
+          "revision": "recovered-58daea718f5e",
+          "meshes": 204,
+          "parts": 204,
+          "groups": 13,
+          "mode": "rakitan",
+          "xray": 80,
+          "cut": true,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": false,
+          "elapsed": 0,
+          "rotations": [
+            {
+              "node": "mitsubishi-sjh__spindle__rotation",
+              "axis": "y",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__drive__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__drive__mesh_040",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__bowl__rotation",
+              "axis": "y",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__discs__rotation",
+              "axis": "y",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__bowlbody__rotation",
+              "axis": "y",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__pilot__rotation",
+              "axis": "y",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__gearpump__mesh_003",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__gearpump__mesh_004",
+              "axis": "x",
+              "angle": 0
+            }
+          ],
+          "framing": {
+            "maxX": 0.7135149330176769,
+            "maxY": 0.8273912915612441,
+            "allInFrame": true
+          },
+          "triangles": 34728,
+          "drawCalls": 204,
+          "reviewStatus": "UNVERIFIED"
+        },
+        "exploded": {
+          "id": "mitsubishi-sjh-review",
+          "revision": "recovered-58daea718f5e",
+          "meshes": 204,
+          "parts": 204,
+          "groups": 13,
+          "mode": "urai",
+          "xray": 80,
+          "cut": false,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": false,
+          "elapsed": 0,
+          "rotations": [
+            {
+              "node": "mitsubishi-sjh__spindle__rotation",
+              "axis": "y",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__drive__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__drive__mesh_040",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__bowl__rotation",
+              "axis": "y",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__discs__rotation",
+              "axis": "y",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__bowlbody__rotation",
+              "axis": "y",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__pilot__rotation",
+              "axis": "y",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__gearpump__mesh_003",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__gearpump__mesh_004",
+              "axis": "x",
+              "angle": 0
+            }
+          ],
+          "framing": {
+            "maxX": 0.5725541114595097,
+            "maxY": 0.8285920186274026,
+            "allInFrame": true
+          },
+          "triangles": 34728,
+          "drawCalls": 204,
+          "reviewStatus": "UNVERIFIED"
+        }
+      }
+    },
+    {
+      "run": "mitsubishi-sjh-review-portrait",
+      "name": "shared-clock-play-pause-seek-stop",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "pause": {
+          "id": "mitsubishi-sjh-review",
+          "revision": "recovered-58daea718f5e",
+          "meshes": 204,
+          "parts": 204,
+          "groups": 13,
+          "mode": "rakitan",
+          "xray": 0,
+          "cut": false,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": true,
+          "elapsed": 0.14990000000000012,
+          "rotations": [
+            {
+              "node": "mitsubishi-sjh__spindle__rotation",
+              "axis": "y",
+              "angle": 0.7063871081596655
+            },
+            {
+              "node": "mitsubishi-sjh__drive__rotation",
+              "axis": "x",
+              "angle": 0.17659677703991639
+            },
+            {
+              "node": "mitsubishi-sjh__drive__mesh_040",
+              "axis": "x",
+              "angle": 0.17659677703991639
+            },
+            {
+              "node": "mitsubishi-sjh__bowl__rotation",
+              "axis": "y",
+              "angle": 0.7063871081596655
+            },
+            {
+              "node": "mitsubishi-sjh__discs__rotation",
+              "axis": "y",
+              "angle": 0.7063871081596655
+            },
+            {
+              "node": "mitsubishi-sjh__bowlbody__rotation",
+              "axis": "y",
+              "angle": 0.7063871081596655
+            },
+            {
+              "node": "mitsubishi-sjh__pilot__rotation",
+              "axis": "y",
+              "angle": 0.7063871081596655
+            },
+            {
+              "node": "mitsubishi-sjh__gearpump__mesh_003",
+              "axis": "x",
+              "angle": 0.17659677703991639
+            },
+            {
+              "node": "mitsubishi-sjh__gearpump__mesh_004",
+              "axis": "x",
+              "angle": -0.17659677703991639
+            }
+          ],
+          "framing": {
+            "maxX": 0.7135149330176769,
+            "maxY": 0.8273912915612441,
+            "allInFrame": true
+          },
+          "triangles": 11344,
+          "drawCalls": 123,
+          "reviewStatus": "UNVERIFIED"
+        },
+        "seek": {
+          "id": "mitsubishi-sjh-review",
+          "revision": "recovered-58daea718f5e",
+          "meshes": 204,
+          "parts": 204,
+          "groups": 13,
+          "mode": "rakitan",
+          "xray": 0,
+          "cut": false,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": true,
+          "elapsed": 3,
+          "rotations": [
+            {
+              "node": "mitsubishi-sjh__spindle__rotation",
+              "axis": "y",
+              "angle": 14.137166941154069
+            },
+            {
+              "node": "mitsubishi-sjh__drive__rotation",
+              "axis": "x",
+              "angle": 3.5342917352885173
+            },
+            {
+              "node": "mitsubishi-sjh__drive__mesh_040",
+              "axis": "x",
+              "angle": 3.5342917352885173
+            },
+            {
+              "node": "mitsubishi-sjh__bowl__rotation",
+              "axis": "y",
+              "angle": 14.137166941154069
+            },
+            {
+              "node": "mitsubishi-sjh__discs__rotation",
+              "axis": "y",
+              "angle": 14.137166941154069
+            },
+            {
+              "node": "mitsubishi-sjh__bowlbody__rotation",
+              "axis": "y",
+              "angle": 14.137166941154069
+            },
+            {
+              "node": "mitsubishi-sjh__pilot__rotation",
+              "axis": "y",
+              "angle": 14.137166941154069
+            },
+            {
+              "node": "mitsubishi-sjh__gearpump__mesh_003",
+              "axis": "x",
+              "angle": 3.5342917352885173
+            },
+            {
+              "node": "mitsubishi-sjh__gearpump__mesh_004",
+              "axis": "x",
+              "angle": -3.5342917352885173
+            }
+          ],
+          "framing": {
+            "maxX": 0.7135149330176769,
+            "maxY": 0.8273912915612441,
+            "allInFrame": true
+          },
+          "triangles": 11344,
+          "drawCalls": 123,
+          "reviewStatus": "UNVERIFIED"
+        },
+        "stop": {
+          "id": "mitsubishi-sjh-review",
+          "revision": "recovered-58daea718f5e",
+          "meshes": 204,
+          "parts": 204,
+          "groups": 13,
+          "mode": "rakitan",
+          "xray": 0,
+          "cut": false,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": false,
+          "elapsed": 0,
+          "rotations": [
+            {
+              "node": "mitsubishi-sjh__spindle__rotation",
+              "axis": "y",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__drive__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__drive__mesh_040",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__bowl__rotation",
+              "axis": "y",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__discs__rotation",
+              "axis": "y",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__bowlbody__rotation",
+              "axis": "y",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__pilot__rotation",
+              "axis": "y",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__gearpump__mesh_003",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__gearpump__mesh_004",
+              "axis": "x",
+              "angle": 0
+            }
+          ],
+          "framing": {
+            "maxX": 0.7135149330176769,
+            "maxY": 0.8273912915612441,
+            "allInFrame": true
+          },
+          "triangles": 11344,
+          "drawCalls": 123,
+          "reviewStatus": "UNVERIFIED"
+        }
+      }
+    },
+    {
+      "run": "mitsubishi-sjh-review-portrait",
+      "name": "no-runtime-errors",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "errors": []
+      }
+    },
+    {
+      "run": "mitsubishi-sjh-review-landscape",
+      "name": "load-and-frame",
+      "status": "PASS",
+      "details": {
+        "id": "mitsubishi-sjh-review",
+        "revision": "recovered-58daea718f5e",
+        "meshes": 204,
+        "parts": 204,
+        "groups": 13,
+        "mode": "rakitan",
+        "xray": 0,
+        "cut": false,
+        "isolated": false,
+        "selected": null,
+        "running": false,
+        "paused": false,
+        "elapsed": 0,
+        "rotations": [
+          {
+            "node": "mitsubishi-sjh__spindle__rotation",
+            "axis": "y",
+            "angle": 0
+          },
+          {
+            "node": "mitsubishi-sjh__drive__rotation",
+            "axis": "x",
+            "angle": 0
+          },
+          {
+            "node": "mitsubishi-sjh__drive__mesh_040",
+            "axis": "x",
+            "angle": 0
+          },
+          {
+            "node": "mitsubishi-sjh__bowl__rotation",
+            "axis": "y",
+            "angle": 0
+          },
+          {
+            "node": "mitsubishi-sjh__discs__rotation",
+            "axis": "y",
+            "angle": 0
+          },
+          {
+            "node": "mitsubishi-sjh__bowlbody__rotation",
+            "axis": "y",
+            "angle": 0
+          },
+          {
+            "node": "mitsubishi-sjh__pilot__rotation",
+            "axis": "y",
+            "angle": 0
+          },
+          {
+            "node": "mitsubishi-sjh__gearpump__mesh_003",
+            "axis": "x",
+            "angle": 0
+          },
+          {
+            "node": "mitsubishi-sjh__gearpump__mesh_004",
+            "axis": "x",
+            "angle": 0
+          }
+        ],
+        "framing": {
+          "maxX": 0.08309632354818047,
+          "maxY": 0.8273912915612441,
+          "allInFrame": true
+        },
+        "triangles": 11344,
+        "drawCalls": 123,
+        "reviewStatus": "UNVERIFIED",
+        "pass": true
+      }
+    },
+    {
+      "run": "mitsubishi-sjh-review-landscape",
+      "name": "select-and-isolate",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "selected": "mitsubishi-sjh__frame__mesh_001"
+      }
+    },
+    {
+      "run": "mitsubishi-sjh-review-landscape",
+      "name": "xray-cut-explode",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "cut": {
+          "id": "mitsubishi-sjh-review",
+          "revision": "recovered-58daea718f5e",
+          "meshes": 204,
+          "parts": 204,
+          "groups": 13,
+          "mode": "rakitan",
+          "xray": 80,
+          "cut": true,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": false,
+          "elapsed": 0,
+          "rotations": [
+            {
+              "node": "mitsubishi-sjh__spindle__rotation",
+              "axis": "y",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__drive__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__drive__mesh_040",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__bowl__rotation",
+              "axis": "y",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__discs__rotation",
+              "axis": "y",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__bowlbody__rotation",
+              "axis": "y",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__pilot__rotation",
+              "axis": "y",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__gearpump__mesh_003",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__gearpump__mesh_004",
+              "axis": "x",
+              "angle": 0
+            }
+          ],
+          "framing": {
+            "maxX": 0.08309632354818047,
+            "maxY": 0.8273912915612441,
+            "allInFrame": true
+          },
+          "triangles": 34728,
+          "drawCalls": 204,
+          "reviewStatus": "UNVERIFIED"
+        },
+        "exploded": {
+          "id": "mitsubishi-sjh-review",
+          "revision": "recovered-58daea718f5e",
+          "meshes": 204,
+          "parts": 204,
+          "groups": 13,
+          "mode": "urai",
+          "xray": 80,
+          "cut": false,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": false,
+          "elapsed": 0,
+          "rotations": [
+            {
+              "node": "mitsubishi-sjh__spindle__rotation",
+              "axis": "y",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__drive__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__drive__mesh_040",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__bowl__rotation",
+              "axis": "y",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__discs__rotation",
+              "axis": "y",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__bowlbody__rotation",
+              "axis": "y",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__pilot__rotation",
+              "axis": "y",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__gearpump__mesh_003",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__gearpump__mesh_004",
+              "axis": "x",
+              "angle": 0
+            }
+          ],
+          "framing": {
+            "maxX": 0.06667995229400717,
+            "maxY": 0.8285920186274026,
+            "allInFrame": true
+          },
+          "triangles": 34728,
+          "drawCalls": 204,
+          "reviewStatus": "UNVERIFIED"
+        }
+      }
+    },
+    {
+      "run": "mitsubishi-sjh-review-landscape",
+      "name": "shared-clock-play-pause-seek-stop",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "pause": {
+          "id": "mitsubishi-sjh-review",
+          "revision": "recovered-58daea718f5e",
+          "meshes": 204,
+          "parts": 204,
+          "groups": 13,
+          "mode": "rakitan",
+          "xray": 0,
+          "cut": false,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": true,
+          "elapsed": 0.16669999999999982,
+          "rotations": [
+            {
+              "node": "mitsubishi-sjh__spindle__rotation",
+              "axis": "y",
+              "angle": 0.7855552430301269
+            },
+            {
+              "node": "mitsubishi-sjh__drive__rotation",
+              "axis": "x",
+              "angle": 0.19638881075753173
+            },
+            {
+              "node": "mitsubishi-sjh__drive__mesh_040",
+              "axis": "x",
+              "angle": 0.19638881075753173
+            },
+            {
+              "node": "mitsubishi-sjh__bowl__rotation",
+              "axis": "y",
+              "angle": 0.7855552430301269
+            },
+            {
+              "node": "mitsubishi-sjh__discs__rotation",
+              "axis": "y",
+              "angle": 0.7855552430301269
+            },
+            {
+              "node": "mitsubishi-sjh__bowlbody__rotation",
+              "axis": "y",
+              "angle": 0.7855552430301269
+            },
+            {
+              "node": "mitsubishi-sjh__pilot__rotation",
+              "axis": "y",
+              "angle": 0.7855552430301269
+            },
+            {
+              "node": "mitsubishi-sjh__gearpump__mesh_003",
+              "axis": "x",
+              "angle": 0.19638881075753173
+            },
+            {
+              "node": "mitsubishi-sjh__gearpump__mesh_004",
+              "axis": "x",
+              "angle": -0.19638881075753173
+            }
+          ],
+          "framing": {
+            "maxX": 0.08309632354818047,
+            "maxY": 0.8273912915612441,
+            "allInFrame": true
+          },
+          "triangles": 11344,
+          "drawCalls": 123,
+          "reviewStatus": "UNVERIFIED"
+        },
+        "seek": {
+          "id": "mitsubishi-sjh-review",
+          "revision": "recovered-58daea718f5e",
+          "meshes": 204,
+          "parts": 204,
+          "groups": 13,
+          "mode": "rakitan",
+          "xray": 0,
+          "cut": false,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": true,
+          "elapsed": 3,
+          "rotations": [
+            {
+              "node": "mitsubishi-sjh__spindle__rotation",
+              "axis": "y",
+              "angle": 14.137166941154069
+            },
+            {
+              "node": "mitsubishi-sjh__drive__rotation",
+              "axis": "x",
+              "angle": 3.5342917352885173
+            },
+            {
+              "node": "mitsubishi-sjh__drive__mesh_040",
+              "axis": "x",
+              "angle": 3.5342917352885173
+            },
+            {
+              "node": "mitsubishi-sjh__bowl__rotation",
+              "axis": "y",
+              "angle": 14.137166941154069
+            },
+            {
+              "node": "mitsubishi-sjh__discs__rotation",
+              "axis": "y",
+              "angle": 14.137166941154069
+            },
+            {
+              "node": "mitsubishi-sjh__bowlbody__rotation",
+              "axis": "y",
+              "angle": 14.137166941154069
+            },
+            {
+              "node": "mitsubishi-sjh__pilot__rotation",
+              "axis": "y",
+              "angle": 14.137166941154069
+            },
+            {
+              "node": "mitsubishi-sjh__gearpump__mesh_003",
+              "axis": "x",
+              "angle": 3.5342917352885173
+            },
+            {
+              "node": "mitsubishi-sjh__gearpump__mesh_004",
+              "axis": "x",
+              "angle": -3.5342917352885173
+            }
+          ],
+          "framing": {
+            "maxX": 0.08309632354818047,
+            "maxY": 0.8273912915612441,
+            "allInFrame": true
+          },
+          "triangles": 11344,
+          "drawCalls": 123,
+          "reviewStatus": "UNVERIFIED"
+        },
+        "stop": {
+          "id": "mitsubishi-sjh-review",
+          "revision": "recovered-58daea718f5e",
+          "meshes": 204,
+          "parts": 204,
+          "groups": 13,
+          "mode": "rakitan",
+          "xray": 0,
+          "cut": false,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": false,
+          "elapsed": 0,
+          "rotations": [
+            {
+              "node": "mitsubishi-sjh__spindle__rotation",
+              "axis": "y",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__drive__rotation",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__drive__mesh_040",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__bowl__rotation",
+              "axis": "y",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__discs__rotation",
+              "axis": "y",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__bowlbody__rotation",
+              "axis": "y",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__pilot__rotation",
+              "axis": "y",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__gearpump__mesh_003",
+              "axis": "x",
+              "angle": 0
+            },
+            {
+              "node": "mitsubishi-sjh__gearpump__mesh_004",
+              "axis": "x",
+              "angle": 0
+            }
+          ],
+          "framing": {
+            "maxX": 0.08309632354818047,
+            "maxY": 0.8273912915612441,
+            "allInFrame": true
+          },
+          "triangles": 11344,
+          "drawCalls": 123,
+          "reviewStatus": "UNVERIFIED"
+        }
+      }
+    },
+    {
+      "run": "mitsubishi-sjh-review-landscape",
+      "name": "no-runtime-errors",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "errors": []
+      }
+    },
+    {
+      "run": "cat-3512c-review-desktop",
+      "name": "load-and-frame",
+      "status": "PASS",
+      "details": {
+        "id": "cat-3512c-review",
+        "revision": "toolkit-6728153b76d3-a9b74c90a609",
+        "meshes": 600,
+        "parts": 600,
+        "groups": 25,
+        "mode": "rakitan",
+        "xray": 0,
+        "cut": false,
+        "isolated": false,
+        "selected": null,
+        "running": false,
+        "paused": false,
+        "elapsed": 0,
+        "rotations": [],
+        "framing": {
+          "maxX": 0.3041674243990493,
+          "maxY": 0.8256848804121636,
+          "allInFrame": true
+        },
+        "triangles": 386740,
+        "drawCalls": 2618,
+        "reviewStatus": "UNVERIFIED",
+        "pass": true
+      }
+    },
+    {
+      "run": "cat-3512c-review-desktop",
+      "name": "view-depan",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "framing": {
+          "maxX": 0.4184297197309758,
+          "maxY": 0.8254176714946023,
+          "allInFrame": true
+        }
+      }
+    },
+    {
+      "run": "cat-3512c-review-desktop",
+      "name": "view-belakang",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "framing": {
+          "maxX": 0.41842971973097587,
+          "maxY": 0.8254176714946022,
+          "allInFrame": true
+        }
+      }
+    },
+    {
+      "run": "cat-3512c-review-desktop",
+      "name": "view-kiri",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "framing": {
+          "maxX": 0.2568781049501195,
+          "maxY": 0.8224570646186796,
+          "allInFrame": true
+        }
+      }
+    },
+    {
+      "run": "cat-3512c-review-desktop",
+      "name": "view-kanan",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "framing": {
+          "maxX": 0.2568781049501194,
+          "maxY": 0.8224570646186794,
+          "allInFrame": true
+        }
+      }
+    },
+    {
+      "run": "cat-3512c-review-desktop",
+      "name": "view-atas",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "framing": {
+          "maxX": 0.46969188749073937,
+          "maxY": 0.8230125748504525,
+          "allInFrame": true
+        }
+      }
+    },
+    {
+      "run": "cat-3512c-review-desktop",
+      "name": "select-and-isolate",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "selected": "EXT-REL-R"
+      }
+    },
+    {
+      "run": "cat-3512c-review-desktop",
+      "name": "xray-cut-explode",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "cut": {
+          "id": "cat-3512c-review",
+          "revision": "toolkit-6728153b76d3-a9b74c90a609",
+          "meshes": 600,
+          "parts": 600,
+          "groups": 25,
+          "mode": "rakitan",
+          "xray": 80,
+          "cut": true,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": false,
+          "elapsed": 0,
+          "rotations": [],
+          "framing": {
+            "maxX": 0.46969188749073937,
+            "maxY": 0.8230125748504525,
+            "allInFrame": true
+          },
+          "triangles": 386740,
+          "drawCalls": 2618,
+          "reviewStatus": "UNVERIFIED"
+        },
+        "exploded": {
+          "id": "cat-3512c-review",
+          "revision": "toolkit-6728153b76d3-a9b74c90a609",
+          "meshes": 600,
+          "parts": 600,
+          "groups": 25,
+          "mode": "urai",
+          "xray": 80,
+          "cut": false,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": false,
+          "elapsed": 0,
+          "rotations": [],
+          "framing": {
+            "maxX": 0.4827764613676118,
+            "maxY": 0.8211762378499815,
+            "allInFrame": true
+          },
+          "triangles": 386740,
+          "drawCalls": 2618,
+          "reviewStatus": "UNVERIFIED"
+        }
+      }
+    },
+    {
+      "run": "cat-3512c-review-desktop",
+      "name": "no-invented-operation",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "motionStatus": "UNSUPPORTED_IN_SHARED_ADAPTER"
+      }
+    },
+    {
+      "run": "cat-3512c-review-desktop",
+      "name": "no-runtime-errors",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "errors": []
+      }
+    },
+    {
+      "run": "cat-3512c-review-portrait",
+      "name": "load-and-frame",
+      "status": "PASS",
+      "details": {
+        "id": "cat-3512c-review",
+        "revision": "toolkit-6728153b76d3-a9b74c90a609",
+        "meshes": 600,
+        "parts": 600,
+        "groups": 25,
+        "mode": "rakitan",
+        "xray": 0,
+        "cut": false,
+        "isolated": false,
+        "selected": null,
+        "running": false,
+        "paused": false,
+        "elapsed": 0,
+        "rotations": [],
+        "framing": {
+          "maxX": 0.7787952398338969,
+          "maxY": 0.8256848804121636,
+          "allInFrame": true
+        },
+        "triangles": 386740,
+        "drawCalls": 2618,
+        "reviewStatus": "UNVERIFIED",
+        "pass": true
+      }
+    },
+    {
+      "run": "cat-3512c-review-portrait",
+      "name": "select-and-isolate",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "selected": "EXT-REL-R"
+      }
+    },
+    {
+      "run": "cat-3512c-review-portrait",
+      "name": "xray-cut-explode",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "cut": {
+          "id": "cat-3512c-review",
+          "revision": "toolkit-6728153b76d3-a9b74c90a609",
+          "meshes": 600,
+          "parts": 600,
+          "groups": 25,
+          "mode": "rakitan",
+          "xray": 80,
+          "cut": true,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": false,
+          "elapsed": 0,
+          "rotations": [],
+          "framing": {
+            "maxX": 0.7787952398338969,
+            "maxY": 0.8256848804121636,
+            "allInFrame": true
+          },
+          "triangles": 386740,
+          "drawCalls": 2618,
+          "reviewStatus": "UNVERIFIED"
+        },
+        "exploded": {
+          "id": "cat-3512c-review",
+          "revision": "toolkit-6728153b76d3-a9b74c90a609",
+          "meshes": 600,
+          "parts": 600,
+          "groups": 25,
+          "mode": "urai",
+          "xray": 80,
+          "cut": false,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": false,
+          "elapsed": 0,
+          "rotations": [],
+          "framing": {
+            "maxX": 0.7174981044869423,
+            "maxY": 0.8266167153710655,
+            "allInFrame": true
+          },
+          "triangles": 386740,
+          "drawCalls": 2618,
+          "reviewStatus": "UNVERIFIED"
+        }
+      }
+    },
+    {
+      "run": "cat-3512c-review-portrait",
+      "name": "no-invented-operation",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "motionStatus": "UNSUPPORTED_IN_SHARED_ADAPTER"
+      }
+    },
+    {
+      "run": "cat-3512c-review-portrait",
+      "name": "no-runtime-errors",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "errors": []
+      }
+    },
+    {
+      "run": "cat-3512c-review-landscape",
+      "name": "load-and-frame",
+      "status": "PASS",
+      "details": {
+        "id": "cat-3512c-review",
+        "revision": "toolkit-6728153b76d3-a9b74c90a609",
+        "meshes": 600,
+        "parts": 600,
+        "groups": 25,
+        "mode": "rakitan",
+        "xray": 0,
+        "cut": false,
+        "isolated": false,
+        "selected": null,
+        "running": false,
+        "paused": false,
+        "elapsed": 0,
+        "rotations": [],
+        "framing": {
+          "maxX": 0.09069890233876442,
+          "maxY": 0.8256848804121636,
+          "allInFrame": true
+        },
+        "triangles": 386740,
+        "drawCalls": 2618,
+        "reviewStatus": "UNVERIFIED",
+        "pass": true
+      }
+    },
+    {
+      "run": "cat-3512c-review-landscape",
+      "name": "select-and-isolate",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "selected": "EXT-REL-R"
+      }
+    },
+    {
+      "run": "cat-3512c-review-landscape",
+      "name": "xray-cut-explode",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "cut": {
+          "id": "cat-3512c-review",
+          "revision": "toolkit-6728153b76d3-a9b74c90a609",
+          "meshes": 600,
+          "parts": 600,
+          "groups": 25,
+          "mode": "rakitan",
+          "xray": 80,
+          "cut": true,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": false,
+          "elapsed": 0,
+          "rotations": [],
+          "framing": {
+            "maxX": 0.09069890233876442,
+            "maxY": 0.8256848804121636,
+            "allInFrame": true
+          },
+          "triangles": 386740,
+          "drawCalls": 2618,
+          "reviewStatus": "UNVERIFIED"
+        },
+        "exploded": {
+          "id": "cat-3512c-review",
+          "revision": "toolkit-6728153b76d3-a9b74c90a609",
+          "meshes": 600,
+          "parts": 600,
+          "groups": 25,
+          "mode": "urai",
+          "xray": 80,
+          "cut": false,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": false,
+          "elapsed": 0,
+          "rotations": [],
+          "framing": {
+            "maxX": 0.03683837029356339,
+            "maxY": 0.8266167153710655,
+            "allInFrame": true
+          },
+          "triangles": 386740,
+          "drawCalls": 2618,
+          "reviewStatus": "UNVERIFIED"
+        }
+      }
+    },
+    {
+      "run": "cat-3512c-review-landscape",
+      "name": "no-invented-operation",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "motionStatus": "UNSUPPORTED_IN_SHARED_ADAPTER"
+      }
+    },
+    {
+      "run": "cat-3512c-review-landscape",
+      "name": "no-runtime-errors",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "errors": []
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "run": "desmi-nslh-review-desktop",
+      "file": "object-desmi-nslh-review-desktop-assembled.png"
+    },
+    {
+      "run": "desmi-nslh-review-desktop",
+      "file": "object-desmi-nslh-review-desktop-depan.png"
+    },
+    {
+      "run": "desmi-nslh-review-desktop",
+      "file": "object-desmi-nslh-review-desktop-belakang.png"
+    },
+    {
+      "run": "desmi-nslh-review-desktop",
+      "file": "object-desmi-nslh-review-desktop-kiri.png"
+    },
+    {
+      "run": "desmi-nslh-review-desktop",
+      "file": "object-desmi-nslh-review-desktop-kanan.png"
+    },
+    {
+      "run": "desmi-nslh-review-desktop",
+      "file": "object-desmi-nslh-review-desktop-atas.png"
+    },
+    {
+      "run": "desmi-nslh-review-desktop",
+      "file": "object-desmi-nslh-review-desktop-cut.png"
+    },
+    {
+      "run": "desmi-nslh-review-desktop",
+      "file": "object-desmi-nslh-review-desktop-exploded.png"
+    },
+    {
+      "run": "desmi-nslh-review-portrait",
+      "file": "object-desmi-nslh-review-portrait-assembled.png"
+    },
+    {
+      "run": "desmi-nslh-review-portrait",
+      "file": "object-desmi-nslh-review-portrait-cut.png"
+    },
+    {
+      "run": "desmi-nslh-review-portrait",
+      "file": "object-desmi-nslh-review-portrait-exploded.png"
+    },
+    {
+      "run": "desmi-nslh-review-landscape",
+      "file": "object-desmi-nslh-review-landscape-assembled.png"
+    },
+    {
+      "run": "desmi-nslh-review-landscape",
+      "file": "object-desmi-nslh-review-landscape-cut.png"
+    },
+    {
+      "run": "desmi-nslh-review-landscape",
+      "file": "object-desmi-nslh-review-landscape-exploded.png"
+    },
+    {
+      "run": "taiko-hd300b-review-desktop",
+      "file": "object-taiko-hd300b-review-desktop-assembled.png"
+    },
+    {
+      "run": "taiko-hd300b-review-desktop",
+      "file": "object-taiko-hd300b-review-desktop-depan.png"
+    },
+    {
+      "run": "taiko-hd300b-review-desktop",
+      "file": "object-taiko-hd300b-review-desktop-belakang.png"
+    },
+    {
+      "run": "taiko-hd300b-review-desktop",
+      "file": "object-taiko-hd300b-review-desktop-kiri.png"
+    },
+    {
+      "run": "taiko-hd300b-review-desktop",
+      "file": "object-taiko-hd300b-review-desktop-kanan.png"
+    },
+    {
+      "run": "taiko-hd300b-review-desktop",
+      "file": "object-taiko-hd300b-review-desktop-atas.png"
+    },
+    {
+      "run": "taiko-hd300b-review-desktop",
+      "file": "object-taiko-hd300b-review-desktop-cut.png"
+    },
+    {
+      "run": "taiko-hd300b-review-desktop",
+      "file": "object-taiko-hd300b-review-desktop-exploded.png"
+    },
+    {
+      "run": "taiko-hd300b-review-portrait",
+      "file": "object-taiko-hd300b-review-portrait-assembled.png"
+    },
+    {
+      "run": "taiko-hd300b-review-portrait",
+      "file": "object-taiko-hd300b-review-portrait-cut.png"
+    },
+    {
+      "run": "taiko-hd300b-review-portrait",
+      "file": "object-taiko-hd300b-review-portrait-exploded.png"
+    },
+    {
+      "run": "taiko-hd300b-review-landscape",
+      "file": "object-taiko-hd300b-review-landscape-assembled.png"
+    },
+    {
+      "run": "taiko-hd300b-review-landscape",
+      "file": "object-taiko-hd300b-review-landscape-cut.png"
+    },
+    {
+      "run": "taiko-hd300b-review-landscape",
+      "file": "object-taiko-hd300b-review-landscape-exploded.png"
+    },
+    {
+      "run": "mitsubishi-sjh-review-desktop",
+      "file": "object-mitsubishi-sjh-review-desktop-assembled.png"
+    },
+    {
+      "run": "mitsubishi-sjh-review-desktop",
+      "file": "object-mitsubishi-sjh-review-desktop-depan.png"
+    },
+    {
+      "run": "mitsubishi-sjh-review-desktop",
+      "file": "object-mitsubishi-sjh-review-desktop-belakang.png"
+    },
+    {
+      "run": "mitsubishi-sjh-review-desktop",
+      "file": "object-mitsubishi-sjh-review-desktop-kiri.png"
+    },
+    {
+      "run": "mitsubishi-sjh-review-desktop",
+      "file": "object-mitsubishi-sjh-review-desktop-kanan.png"
+    },
+    {
+      "run": "mitsubishi-sjh-review-desktop",
+      "file": "object-mitsubishi-sjh-review-desktop-atas.png"
+    },
+    {
+      "run": "mitsubishi-sjh-review-desktop",
+      "file": "object-mitsubishi-sjh-review-desktop-cut.png"
+    },
+    {
+      "run": "mitsubishi-sjh-review-desktop",
+      "file": "object-mitsubishi-sjh-review-desktop-exploded.png"
+    },
+    {
+      "run": "mitsubishi-sjh-review-portrait",
+      "file": "object-mitsubishi-sjh-review-portrait-assembled.png"
+    },
+    {
+      "run": "mitsubishi-sjh-review-portrait",
+      "file": "object-mitsubishi-sjh-review-portrait-cut.png"
+    },
+    {
+      "run": "mitsubishi-sjh-review-portrait",
+      "file": "object-mitsubishi-sjh-review-portrait-exploded.png"
+    },
+    {
+      "run": "mitsubishi-sjh-review-landscape",
+      "file": "object-mitsubishi-sjh-review-landscape-assembled.png"
+    },
+    {
+      "run": "mitsubishi-sjh-review-landscape",
+      "file": "object-mitsubishi-sjh-review-landscape-cut.png"
+    },
+    {
+      "run": "mitsubishi-sjh-review-landscape",
+      "file": "object-mitsubishi-sjh-review-landscape-exploded.png"
+    },
+    {
+      "run": "cat-3512c-review-desktop",
+      "file": "object-cat-3512c-review-desktop-assembled.png"
+    },
+    {
+      "run": "cat-3512c-review-desktop",
+      "file": "object-cat-3512c-review-desktop-depan.png"
+    },
+    {
+      "run": "cat-3512c-review-desktop",
+      "file": "object-cat-3512c-review-desktop-belakang.png"
+    },
+    {
+      "run": "cat-3512c-review-desktop",
+      "file": "object-cat-3512c-review-desktop-kiri.png"
+    },
+    {
+      "run": "cat-3512c-review-desktop",
+      "file": "object-cat-3512c-review-desktop-kanan.png"
+    },
+    {
+      "run": "cat-3512c-review-desktop",
+      "file": "object-cat-3512c-review-desktop-atas.png"
+    },
+    {
+      "run": "cat-3512c-review-desktop",
+      "file": "object-cat-3512c-review-desktop-cut.png"
+    },
+    {
+      "run": "cat-3512c-review-desktop",
+      "file": "object-cat-3512c-review-desktop-exploded.png"
+    },
+    {
+      "run": "cat-3512c-review-portrait",
+      "file": "object-cat-3512c-review-portrait-assembled.png"
+    },
+    {
+      "run": "cat-3512c-review-portrait",
+      "file": "object-cat-3512c-review-portrait-cut.png"
+    },
+    {
+      "run": "cat-3512c-review-portrait",
+      "file": "object-cat-3512c-review-portrait-exploded.png"
+    },
+    {
+      "run": "cat-3512c-review-landscape",
+      "file": "object-cat-3512c-review-landscape-assembled.png"
+    },
+    {
+      "run": "cat-3512c-review-landscape",
+      "file": "object-cat-3512c-review-landscape-cut.png"
+    },
+    {
+      "run": "cat-3512c-review-landscape",
+      "file": "object-cat-3512c-review-landscape-exploded.png"
+    }
+  ],
+  "finished": "2026-12-03T18:48:20.995Z"
+}

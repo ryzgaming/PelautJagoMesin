@@ -1,0 +1,94 @@
+{
+  "date": "2026-12-04",
+  "timezone": "Asia/Jakarta",
+  "status": "APPLIED_AND_TARGETED_RETEST_COMPLETE_WITH_OPEN_PORTRAIT_LABEL_FINDING",
+  "scope": "Data-only camera proposals from current native mesh and planner; no geometry, transforms, shell flags, opacity algorithm, timing or teaching text changes. focus_margin_m is visual framing, not OEM tolerance.",
+  "reviewer": "penjaga_konteks_orangmesin",
+  "base_private_manifest_sha256": "977d68723cb41959c2483ec69d30d914c1a426ef5b8a92623a4bcf704d08556a",
+  "base_tour_sha256": "5afc8a430ba6f56884458e407d270befb6d899961759b1ffb4552b7a7dc763de",
+  "source_hashes": {
+    "apps/alur-workflow/src/features/publisher/review-runtime/preserved-scene.js": "656eebff9fe4f516b3aeea56deaba22dd84098614075c8cb02c2df326493aac2",
+    "apps/alur-workflow/src/features/publisher/review-runtime/tempa-review-bindings.js": "b7f4ce4c600b8aa63799dfe9c3620b9afd71d85ae9c5e1e489fc703f4d970662",
+    "apps/alur-workflow/src/features/publisher/review-runtime/viewer.html": "791184818d5b68b73bbdf1c6953f91928fe7d7eb2a5803e074ddfd19aa3f3da8"
+  },
+  "recipes": [
+    {
+      "step_id": "fuel-metering",
+      "index": 6,
+      "target": "INT-FUEL-RACK-01",
+      "recipe": {
+        "view_hint": [
+          -0.5624379695174985,
+          0.19611613513818404,
+          0.8032446650824984
+        ],
+        "focus_context": [
+          "INT-FUEL-PUMP-M112-01",
+          "INT-FUEL-PUMP-M110-01"
+        ],
+        "focus_margin_m": 0.035,
+        "camera_envelope": "opaque_geometry_only",
+        "prefer_validated_direction": true
+      },
+      "evidence": "man-camera-candidates-step-6-primary.png",
+      "note": "Actual selected direction derived from rendered camera. Exact pinned view_hint still requires final package retest."
+    },
+    {
+      "step_id": "fuel-nozzle",
+      "index": 7,
+      "target": "INT-INJECTOR-NEEDLE-01",
+      "recipe": {
+        "view_hint": [
+          0,
+          0.1,
+          -1
+        ],
+        "focus_context": [
+          "INT-INJECTOR-M120-01"
+        ],
+        "focus_margin_m": 0.025,
+        "camera_envelope": "opaque_geometry_only",
+        "prefer_validated_direction": true
+      },
+      "evidence": "man-camera-needle-close-step-7-primary.png",
+      "note": "Exact view_hint rendered; needle and tip visible between valve assemblies."
+    },
+    {
+      "step_id": "ht-circulation",
+      "index": 14,
+      "target": "INT-HT-IMPELLER",
+      "recipe": {
+        "view_hint": [
+          0.9479524573448495,
+          0.31841190086719634,
+          0
+        ],
+        "focus_context": [
+          "INT-HT-CASING",
+          "INT-HT-SHAFT"
+        ],
+        "focus_margin_m": 0.035,
+        "camera_envelope": "opaque_geometry_only",
+        "prefer_validated_direction": true
+      },
+      "evidence": "man-camera-candidates-step-14-auto.png",
+      "note": "Actual selected direction derived from rendered camera. Full impeller readable; final package retest still required."
+    }
+  ],
+  "owner_decision": "PENDING",
+  "publication": "NOT_AUTHORIZED_BY_QA",
+  "final_review_manifest_sha256": "0e256ca806ef1789b96fe7af27f4096fc08512dfcf303ae0a2ca0a419e373f9e",
+  "retest": {
+    "report": "man-camera-acceptance-report.json",
+    "checks_passed": 12,
+    "checks_failed": 0,
+    "frames_reviewed": 9,
+    "viewports": [
+      "1280x800",
+      "390x844",
+      "844x390"
+    ],
+    "scope": "Native planner/anchor/viewport/exit-errors and visual framing, not OEM or live owner login",
+    "open_finding": "Portrait fuel-nozzle caption partly covers upper needle; lower shaft/tip remain clear. labelCover 0.112."
+  }
+}

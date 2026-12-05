@@ -37,12 +37,17 @@ recipes={
  'exhaust-transfer':{'view_hint':[0,.3184119008671965,-.9479524573448495],'route_range':[0,1]},
  'lo-pump':{'view_hint':[-1,.2,-.35],'focus_context':['INT-OIL-PUMP-GEAR-1'],'focus_margin_m':.045},
  'lo-temperature':{'view_hint':[-.7130262382857243,-.12757297666876888,.6894336219970557]},
+ 'fuel-metering':{'view_hint':[-.5624379695174985,.19611613513818404,.8032446650824984],'focus_context':['INT-FUEL-PUMP-M112-01','INT-FUEL-PUMP-M110-01'],'focus_margin_m':.035},
+ 'fuel-nozzle':{'view_hint':[0,.1,-1],'focus_context':['INT-INJECTOR-M120-01'],'focus_margin_m':.025},
+ 'ht-circulation':{'view_hint':[.9479524573448495,.31841190086719634,0],'focus_context':['INT-HT-CASING','INT-HT-SHAFT'],'focus_margin_m':.035},
 }
 for step in steps:
  if step['step_id'] in recipes:
   step.update(recipes[step['step_id']])
   step.update(camera_envelope='opaque_geometry_only',prefer_validated_direction=True)
   step['view_hint_evidence']={'status':'RENDERED_DESKTOP_CANDIDATE_PENDING_FINAL_QA','date':'2026-12-03','role':'spesialis_sinematografi_tur','evidence':'qa/tour-camera/camera-recipes-candidate.json','note':'Local inspection view only for this step. Retain installed geometry, real triangle anchors and opaque camera checks; use a direct cut and re-evaluate on resize/X-ray.'}
+  if step['step_id'] in ('fuel-metering','fuel-nozzle','ht-circulation'):
+   step['view_hint_evidence']={'status':'RENDERED_CANDIDATE_DESKTOP_REVIEWED','date':'2026-12-04','role':'penjaga_konteks_orangmesin','cross_review':'root','evidence':'docs/workspace/qa/review-semua-2026-12-04/man-camera-recommendations.json','note':'Three local framing corrections reviewed on actual meshes. Keep installed geometry, actual surface anchors and opaque-camera checks; re-evaluate on resize/X-ray. Framing margins are visual, not OEM tolerances. Final package retest remains separate.'}
 out={'schema_version':1,'modelId':'man-l2330h','revision':'r02-language-2026-12-03','title':'Tur proses MAN L23/30H Mk3','language':'id','author_role':'spesialis_bahasa_maritim','agent_id':'/root/man_tour_language','status':'UNVERIFIED_VIEWER','sources':[source],'notes':['Tur adalah materi belajar, bukan prosedur operasi atau perawatan kapal.','Konfigurasi referensi enam silinder 750 rpm, cooling System 1; nomor seri tidak tersedia.','Target adalah mesh nyata dari baseline dan patch aktif, bukan titik rekaan atau nama rakitan abstrak.','Semua pose dan efek diperlambat/diilustrasikan; sumber tidak membuktikan ukuran setiap komponen.','Keberadaan node/rute bukan kelulusan visibilitas, kontinuitas aliran atau QA browser.','Label harus tetap mengikuti clock simulator; pemilihan bab tur bukan pengganti interlock start.'],'steps':steps}
 args.output.write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n')
 print(f'Wrote {len(steps)} steps')

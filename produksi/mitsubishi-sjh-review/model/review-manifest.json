@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "id": "mitsubishi-sjh-review",
+  "revision": "recovered-58daea718f5e",
+  "representation": "three-object-json",
+  "entry": "manifest.json",
+  "refs": {
+    "manifest.json": "4ca84614e19382c98a6c8f86cd7d867f6f67a463d73ba5c29c02fc4e188f3194",
+    "scene.json": "53b08be711b5072b477cfa6aedb6cbc61045163fec4393e18d0db44dec8e5f39",
+    "inventory.json": "a188b0726b250945e46f69e3e97371db6313b02a030ff2a1af8964068fb79621",
+    "motion.json": "5546829a56479a360a81c09394eeee5b628950645a0fd4da4ced32a04609886f"
+  },
+  "blobs": {
+    "4ca84614e19382c98a6c8f86cd7d867f6f67a463d73ba5c29c02fc4e188f3194": {
+      "bytes": 2041,
+      "gzipBytes": 995,
+      "gzipSha256": "77aca6f75757eb8941b4cea0f5cb668dc5c69ff54cde45ea731937a44b2153b0",
+      "type": "json"
+    },
+    "53b08be711b5072b477cfa6aedb6cbc61045163fec4393e18d0db44dec8e5f39": {
+      "bytes": 10879363,
+      "gzipBytes": 541150,
+      "gzipSha256": "7b935178e980cfe3855cf540e57200b6054f399a7ba6f79edbf844ce4b8e396c",
+      "type": "json"
+    },
+    "a188b0726b250945e46f69e3e97371db6313b02a030ff2a1af8964068fb79621": {
+      "bytes": 305731,
+      "gzipBytes": 10570,
+      "gzipSha256": "f99334fc8e0c7efd856933186da88bc21e369f8844b529a0eac537d250a1032f",
+      "type": "json"
+    },
+    "5546829a56479a360a81c09394eeee5b628950645a0fd4da4ced32a04609886f": {
+      "bytes": 2345,
+      "gzipBytes": 507,
+      "gzipSha256": "440f1f5712ef9cc4135e011210378b8678287f8503aecb94863738dfc36c54e3",
+      "type": "json"
+    }
+  },
+  "renderer": {
+    "three.min.js": {
+      "bytes": 603445,
+      "sha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2"
+    },
+    "OrbitControls.js": {
+      "bytes": 26504,
+      "sha256": "996731f581cb499aca3518a700b70cd1dec7946f0c291b2cba939b6e47cad128"
+    }
+  },
+  "counts": {
+    "assemblies": 13,
+    "selectableNodes": 204
+  },
+  "totals": {
+    "rawBytes": 11189480,
+    "gzipBytes": 553222
+  },
+  "catalogApproval": null
+}

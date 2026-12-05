@@ -9,6 +9,7 @@ export function isReviewProduct(product:string):product is ReviewProduct{return 
 // Generated model drafts use the same shell, not the legacy private-source endpoint.
 export const tempaDraftManifest={
  'cooler-heater-shell-tube-r01':{title:'Shell-and-Tube Cooler / Heater',modelId:'cooler_heater_shell_tube'},
+ 'cooler-heater-plate-r01':{title:'Plate Heat Exchanger',modelId:'cooler_heater_plate'},
 } as const;
 export type TempaDraftProduct=keyof typeof tempaDraftManifest;
 export function isTempaDraftProduct(product:string):product is TempaDraftProduct{return Object.hasOwn(tempaDraftManifest,product)}
@@ -59,12 +60,31 @@ function composeViewer(template:string,slots:Record<string,string>,tempa:TempaIn
 }
 
 /** Preserve source GLBs; mount into the one canonical shell before legacy geometry hooks. */
-export function assemblePreservedDraft(title:string,template:string,payload:unknown,libs:{three:string,orbit:string,gltf:string},adapter:string){
+export function assemblePreservedDraft(title:string,template:string,payload:unknown,libs:{three:string,orbit:string,gltf:string},adapter:string,id:"man-l2330h-r02"|"man-l2330h-r03"="man-l2330h-r02"){
  for(const v of Object.values(libs))if(!v||/<\/script/i.test(v))throw Error('Pustaka renderer tidak valid.');
  if(!adapter||/<\/script/i.test(adapter))throw Error('Adapter model tidak valid.');
- const slots:Record<string,string>={TITLE:title.replace(/[<>&]/g,''),PAYLOAD:JSON.stringify({id:'man-l2330h-r02',catalog:{parts:[]}}),TOUR:'{}'};
+ const slots:Record<string,string>={TITLE:title.replace(/[<>&]/g,''),PAYLOAD:JSON.stringify({id,catalog:{parts:[]}}),TOUR:'{}'};
  for(const i of [1,2,3,4,5,7,8,10,11])slots['BASE_'+i]='';
  slots.BASE_1=libs.three;slots.BASE_2=libs.orbit;slots.BASE_3=libs.gltf;
  const html=composeViewer(template,slots,undefined,false);
  return html.replace('</head>',()=>'<script>'+adapter+'</script><script type="application/json" id="om-preserved-model">'+JSON.stringify(payload).replace(/</g,'\\u003c')+'</script><script>window.__omPreservedScene=JSON.parse(document.getElementById("om-preserved-model").textContent);</script></head>');
+}
+
+/** Data-only Object3D recovery uses the same renderer, camera, controls and shell. */
+export function assembleObjectDraft(id:string,title:string,template:string,payload:unknown,libs:{three:string,orbit:string},adapter:string){
+ if(!/^[a-z0-9-]+-review$/.test(id))throw Error('Identitas kandidat tidak valid.');
+ for(const v of Object.values(libs))if(!v||/<\/script/i.test(v))throw Error('Pustaka renderer tidak valid.');
+ if(!adapter||/<\/script/i.test(adapter))throw Error('Adapter kandidat tidak valid.');
+ const slots:Record<string,string>={TITLE:title.replace(/[<>&]/g,''),PAYLOAD:JSON.stringify({id,catalog:{parts:[]}}),TOUR:'{}'};
+ for(const i of [1,2,3,4,5,7,8,10,11])slots['BASE_'+i]='';
+ slots.BASE_1=libs.three;slots.BASE_2=libs.orbit;
+ return composeViewer(template,slots,undefined,false).replace('</head>',()=>'<script>'+adapter+'</script><script type="application/json" id="om-object-model">'+JSON.stringify(payload).replace(/</g,'\\u003c')+'</script><script>window.__omObjectScene=JSON.parse(document.getElementById("om-object-model").textContent);</script></head>');
+}
+
+/** Existing native room owns its renderer; this mode returns before machine boot. */
+export function assembleRoomDraft(title:string,template:string,payload:unknown,adapter:string){
+ if(!adapter||/<\/script/i.test(adapter))throw Error('Adapter Kamar Mesin tidak valid.');
+ const slots:Record<string,string>={TITLE:title.replace(/[<>&]/g,''),PAYLOAD:JSON.stringify({id:'kamar-mesin-r01',catalog:{parts:[]}}),TOUR:'{}'};
+ for(const i of [1,2,3,4,5,7,8,10,11])slots['BASE_'+i]='';
+ return composeViewer(template,slots,undefined,false).replace('</head>',()=>'<script>'+adapter+'</script><script type="application/json" id="om-room-model">'+JSON.stringify(payload).replace(/</g,'\\u003c')+'</script><script>window.__omRoomScene=JSON.parse(document.getElementById("om-room-model").textContent);</script></head>');
 }

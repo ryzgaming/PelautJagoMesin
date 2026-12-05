@@ -124,10 +124,31 @@ const def={
       "k": false
     },
     "fasteners": {
-      "n": "Baut flange, mur dan ring",
-      "f": "Mengikat head, tube sheet dan shell.",
+      "n": "Baut tembus flange inlet (12 ilustratif)",
+      "f": "Mengikat head dan tube sheet pada flange shell.",
       "m": "Baja (estimasi)",
-      "e": "Jumlah visual, belum part number OEM.",
+      "e": "Panjang/jumlah dari konstruksi visual, bukan part OEM. Sisi inlet (-X).",
+      "k": false
+    },
+    "head_washers": {
+      "n": "Ring kepala baut flange inlet (12 ilustratif)",
+      "f": "Menyebarkan gaya tekan kepala baut pada water box.",
+      "m": "Baja (estimasi)",
+      "e": "Ring berlubang terpisah, bukan part number OEM. Sisi inlet (-X).",
+      "k": false
+    },
+    "nut_washers": {
+      "n": "Ring sisi mur flange inlet (12 ilustratif)",
+      "f": "Menyebarkan gaya tekan mur ke flange shell.",
+      "m": "Baja (estimasi)",
+      "e": "Tebal/posisi perkiraan untuk pembelajaran. Sisi inlet (-X).",
+      "k": false
+    },
+    "nuts": {
+      "n": "Mur flange inlet berlubang (12 ilustratif)",
+      "f": "Menjepit rakitan flange melalui batang baut.",
+      "m": "Baja (estimasi)",
+      "e": "Lubang asli model, tanpa ulir/akurasi OEM. Sisi inlet (-X).",
       "k": false
     },
     "seal_front": {
@@ -143,26 +164,54 @@ const def={
       "m": "Material perapat (estimasi)",
       "e": "Susunan generik edukatif; bukan part OEM.",
       "k": false
+    },
+    "rear_fasteners": {
+      "n": "Baut tembus flange outlet (12 ilustratif)",
+      "f": "Mengikat head dan tube sheet pada flange shell.",
+      "m": "Baja (estimasi)",
+      "e": "Panjang/jumlah dari konstruksi visual, bukan part OEM. Sisi outlet (+X).",
+      "k": false
+    },
+    "rear_head_washers": {
+      "n": "Ring kepala baut flange outlet (12 ilustratif)",
+      "f": "Menyebarkan gaya tekan kepala baut pada water box.",
+      "m": "Baja (estimasi)",
+      "e": "Ring berlubang terpisah, bukan part number OEM. Sisi outlet (+X).",
+      "k": false
+    },
+    "rear_nut_washers": {
+      "n": "Ring sisi mur flange outlet (12 ilustratif)",
+      "f": "Menyebarkan gaya tekan mur ke flange shell.",
+      "m": "Baja (estimasi)",
+      "e": "Tebal/posisi perkiraan untuk pembelajaran. Sisi outlet (+X).",
+      "k": false
+    },
+    "rear_nuts": {
+      "n": "Mur flange outlet berlubang (12 ilustratif)",
+      "f": "Menjepit rakitan flange melalui batang baut.",
+      "m": "Baja (estimasi)",
+      "e": "Lubang asli model, tanpa ulir/akurasi OEM. Sisi outlet (+X).",
+      "k": false
     }
   },
   "urai": {
     "shell": [
       0,
-      0.42,
+      0,
       0
     ],
     "saddles": [
       0,
-      -0.12,
+      0,
       0
     ],
     "sheet_front": [
-      -0.28,
+      0,
       0,
       0
     ],
     "sheet_rear": [
-      0.28,
+      0,
       0,
       0
     ],
@@ -177,28 +226,43 @@ const def={
       0
     ],
     "baffle_01": [
-      -0.2,
-      0.12,
+      0,
+      0,
       0
     ],
     "baffle_02": [
       0,
-      0.12,
+      0,
       0
     ],
     "baffle_03": [
-      0.2,
-      0.12,
+      0,
+      0,
       0
     ],
     "tube_bundle": [
       0,
       0,
-      -0.38
+      0
     ],
     "fasteners": [
+      -0.8,
       0,
-      0.15,
+      0
+    ],
+    "head_washers": [
+      -0.65,
+      0,
+      0
+    ],
+    "nut_washers": [
+      0.09,
+      0,
+      0
+    ],
+    "nuts": [
+      0.16,
+      0,
       0
     ],
     "seal_front": [
@@ -208,6 +272,26 @@ const def={
     ],
     "seal_rear": [
       0.41,
+      0,
+      0
+    ],
+    "rear_fasteners": [
+      0.8,
+      0,
+      0
+    ],
+    "rear_head_washers": [
+      0.65,
+      0,
+      0
+    ],
+    "rear_nut_washers": [
+      -0.09,
+      0,
+      0
+    ],
+    "rear_nuts": [
+      -0.16,
       0,
       0
     ]
@@ -330,7 +414,7 @@ const def={
   "labels": [],
   "catatanMode": {
     "rakitan": "Rakitan terpasang (estimasi).",
-    "urai": "Ilustrasi urai rakitan, bukan prosedur overhaul.",
+    "urai": "Bonnet/head, gasket dan pengikat dilepas sepanjang sumbu X. Shell, tube sheet, tube dan baffle tetap sebagai fixed core; X-ray untuk inspeksi dalam. Ilustrasi edukatif, bukan prosedur overhaul OEM.",
     "potongan": "Muka potong dan komponen dalam.",
     "animasi": "Heat exchanger statis; dua rute fluida belum terverifikasi."
   }
@@ -338,6 +422,9 @@ const def={
 def.build=function(c){
 const {THREE,G,grp,mat,mesh,addInst,polarPlaces}=c;
     const tubeGroup=grp('tube_bundle'),metal=mat('baja_tahan_karat'),steel=mat('baja_seng'),g=grp('fasteners');
+    const headWashers=grp('head_washers'),nutWashers=grp('nut_washers'),nuts=grp('nuts');
+    const rearBolts=grp('rear_fasteners'),rearHeadWashers=grp('rear_head_washers');
+    const rearNutWashers=grp('rear_nut_washers'),rearNuts=grp('rear_nuts');
     const tube=G.ring(.0125,.016,-.947,.947,32,.0004);
     // Section the central tube physically, exposing its lumen and two wall lands.
     // This is a display cut, not a tube deformation or a leak.
@@ -355,9 +442,34 @@ const {THREE,G,grp,mat,mesh,addInst,polarPlaces}=c;
         const cut=mesh(section,metal,tubeGroup,'tube_bundle');cut.position.copy(o.position);c.both(o,cut);
       }
     }
-    for(const s of [-1,1]){
-      const x=s*(0.92+.055);
-      c.tag(addInst(g,G.boltGeom(.022,.010,.007,.086),steel,polarPlaces(12,.226,Math.PI/12,'x',[x,0.34,0],[s,0,0])),'fasteners');
+    // Educational joint, not an OEM schedule. Existing head flange seat |X|=.975
+    // and inner shell flange seat |X|=.884 retain their SDF geometry.
+    const outerFace=.92+.055,innerFace=.92-.036,headT=.0025,tailT=.003,nutT=.012;
+    const washerHead=G.washerGeom(.0073,.0135,headT),washerNut=G.washerGeom(.0073,.0135,tailT);
+    const hex=new THREE.Shape(),rHex=.022/Math.sqrt(3);
+    for(let k=0;k<6;k++){
+      const a=k*Math.PI/3+Math.PI/6,xx=rHex*Math.cos(a),yy=rHex*Math.sin(a);
+      if(k===0)hex.moveTo(xx,yy);else hex.lineTo(xx,yy);
+    }
+    hex.closePath();
+    // A bored hexagon does not falsely intersect the solid bolt shank.
+    const hole=new THREE.Path();hole.absarc(0,0,.0073,0,2*Math.PI,true);hex.holes.push(hole);
+    const nutGeo=G.withAux(new THREE.ExtrudeGeometry(hex,{
+      depth:nutT,steps:1,bevelEnabled:false,curveSegments:24
+    }).rotateX(-Math.PI/2),.95);
+    // The two end connections are separate assemblies: the inlet dismantles
+    // toward -X and the outlet toward +X. Never translate both ends upward.
+    const sides=[
+      {s:-1,groups:[g,headWashers,nutWashers,nuts],ids:['fasteners','head_washers','nut_washers','nuts']},
+      {s:1,groups:[rearBolts,rearHeadWashers,rearNutWashers,rearNuts],
+       ids:['rear_fasteners','rear_head_washers','rear_nut_washers','rear_nuts']}
+    ];
+    for(const {s,groups,ids} of sides){
+      const stations=x=>polarPlaces(12,.226,Math.PI/12,'x',[s*x,.34,0],[s,0,0]);
+      c.tag(addInst(groups[0],G.boltGeom(.022,.010,.007,.110),steel,stations(outerFace+headT)),ids[0]);
+      c.tag(addInst(groups[1],washerHead,steel,stations(outerFace)),ids[1]);
+      c.tag(addInst(groups[2],washerNut,steel,stations(innerFace-tailT)),ids[2]);
+      c.tag(addInst(groups[3],nutGeo,steel,stations(innerFace-tailT-nutT)),ids[3]);
     }
     return {};
 };

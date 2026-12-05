@@ -20,6 +20,8 @@ import { alurBase } from "../../paths";
 import ArtifactWorkspace from "../artifacts/ArtifactWorkspace";
 import MachineModelWorkspace from "./MachineModelWorkspace";
 import {isTempaDraftProduct} from "./review-runtime/assemble";
+import {isObjectDraftProduct} from "./review-runtime/object-payload";
+import {isRoomDraftProduct} from "./review-runtime/room-payload";
 import SessionArtifacts from "../artifacts/SessionArtifacts";
 import {
   readArtifactRegistry,
@@ -344,7 +346,7 @@ export default function UnifiedMachineLibrary({
                         ? "Kartu tampil pada draf"
                         : "Terdaftar · kartu tersembunyi"
                       : entry.artifact?.status === "incomplete"
-                        ? isTempaDraftProduct(entry.id) ? "Draf · preview geometri" : "Preview Alur belum tersedia"
+                        ? isRoomDraftProduct(entry.id) ? "Draf · Kamar Mesin" : entry.id==="man-l2330h" ? "Draf · preview MAN R02" : isTempaDraftProduct(entry.id)||isObjectDraftProduct(entry.id) ? "Draf · preview geometri" : "Preview Alur belum tersedia"
                         : entry.artifact || entry.candidate
                           ? "Draf · menunggu review"
                           : statusLabels[

@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "id": "jwp-26-c80-review",
+  "productId": "jwp-26-c80",
+  "title": "Alfa Laval JWP-26-C80 · kandidat struktur",
+  "representation": "three-object-json",
+  "revision": "source-structure-20261204",
+  "authoringSha256": "ee32e7ca2f1c388b34ee6de2fc81ef80863ef79a507d2021eff3387544612734",
+  "workflowStatus": "IN_PROGRESS",
+  "reviewStatus": "UNVERIFIED",
+  "ownerDecision": "PENDING",
+  "integrationStatus": "NOT_INTEGRATED",
+  "catalogApproval": null,
+  "source": {
+    "id": "JWP-OEM-001",
+    "publisher": "Alfa Laval Separation ApS / Alfa Laval Desalt A/S",
+    "host": "Fornaes public mirror of OEM manual",
+    "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+    "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+    "bytes": 3448327,
+    "pdfPages": 93,
+    "title": "Instruction Manual for Freshwater Generator Type JWP-26-C80/100",
+    "document": "026WE07PT4",
+    "order": "ON7947/R:00/97.05.01",
+    "hull": "C721275 Hull B170/1/9 (manual cover)",
+    "variant": "JWP-26-C80(B); parts drawing JWP-26-C80 DIN",
+    "ownerUnit": null,
+    "applicability": "UNVERIFIED: reference order only",
+    "inspectedPages": [
+      2,
+      52,
+      53,
+      54,
+      60,
+      67,
+      68,
+      69,
+      70
+    ],
+    "method": "Local PDF raster pages opened and visually inspected; OCR not used alone for critical dimensions/part values",
+    "drawings": [
+      {
+        "pdfPage": 54,
+        "document": "9.2.2.5.1 Edition96.04",
+        "drawing": "98517313 R00",
+        "type": "Dimensional drawing",
+        "scope": "JWP-26-C80(B)"
+      },
+      {
+        "pdfPage": 60,
+        "drawing": "98470139 R00",
+        "type": "Assembly scheme P-26-C",
+        "scope": "Plate patterns only; not order-specific counts"
+      },
+      {
+        "pdfPage": 67,
+        "drawing": "98516349 R02",
+        "type": "Spare part drawing",
+        "scope": "JWP-26-C80 DIN"
+      },
+      {
+        "pdfPages": [
+          68,
+          69,
+          70
+        ],
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "printed": "96.01.24",
+        "type": "Parts list",
+        "scope": "51 positions"
+      }
+    ]
+  },
+  "camera": {
+    "position": [
+      2,
+      1.6,
+      2.7
+    ],
+    "target": [
+      0,
+      0.65,
+      0
+    ]
+  },
+  "units": "m",
+  "datum": {
+    "origin": "centre of frame footprint on mounting plane",
+    "axes": {
+      "x": "width",
+      "y": "up",
+      "z": "toward front cover"
+    },
+    "pose": "installed"
+  },
+  "counts": {
+    "assemblies": 10,
+    "meshes": 130,
+    "triangles": 34000,
+    "vertices": 70918,
+    "bomPositions": 51,
+    "bomPositionsWithGeometry": 33,
+    "individualPlateCount": null
+  },
+  "plateCounts": {
+    "condenser": null,
+    "evaporator": null,
+    "basis": "Owner/order-specific plate-stack specifications not established. The two model pack meshes are envelopes, not plate counts."
+  },
+  "limits": [
+    "Kandidat struktur dari manual OEM historis order N7947; kecocokan unit pemilik belum diketahui.",
+    "Siluet cover, support, casting, pipe bend radius, wall thickness and local placement estimated from orthographic drawings.",
+    "DIN flange OD200/bore80/PCD160/8×Ø18 and specified435mm clamp/support length are constrained; no universal dimensional accuracy claim.",
+    "Two plate-pack envelopes are not individual plates; plate quantities, compressed dimensions, channels, gaskets and internal fasteners remain UNKNOWN.",
+    "51 source BOM positions are inventoried; source rows not represented remain catalogue-only, not deleted or claimed complete.",
+    "Static geometry only. Rotation, vacuum/thermal behaviour, flows, controls, trips and salinity response are not simulated.",
+    "Blue frame colour is a visual choice from the family colour options, not verified paint of owner unit.",
+    "The separate ejector pump, control panel and dosing equipment are outside this bounded distiller model; their interfaces remain documented, not fabricated."
+  ],
+  "privatePayload": {
+    "sceneSha256": "45aa4ae2166655210f6bed9feb41c5a9203661c414f1fe7878da28ff6ecb9d1a",
+    "bytes": 18402291,
+    "gzipSha256": "865c54406ac258ddbff63457539bd8cdbb479794fb521bbfa0688077653ade15",
+    "gzipBytes": 902448
+  }
+}

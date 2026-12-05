@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "id": "mitsubishi-sjh-review",
+  "productId": "mitsubishi-sjh",
+  "title": "Mitsubishi SJ-H · ilustrasi historis purifier",
+  "representation": "three-object-json",
+  "revision": "recovered-58daea718f5e",
+  "workflowStatus": "IN_PROGRESS",
+  "reviewStatus": "UNVERIFIED",
+  "ownerDecision": "PENDING",
+  "integrationStatus": "NOT_INTEGRATED",
+  "catalogApproval": null,
+  "source": {
+    "sourceRepository": "ryzgaming/PelautJagoMesin",
+    "commit": "9c760f8138bbafb530322453d7b6818c62370272",
+    "path": "mitsubishi-sjh.html",
+    "sha256": "58daea718f5ebef4b921b9c27932969a33eafa53abd9576777efbeaef2356718",
+    "modelScriptSha256": "62dde4ec32dbdea1f62782889e61af75adffbec3dc1ad6316fe4d7d55c3217eb",
+    "geometryHelpersSha256": "70598c3dc24d9269b72e995d2cac80ee7e30fe59fca058fbb310710187cde8b2",
+    "threeSha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
+    "threeRevision": "128",
+    "unit": "historical-display-coordinates; engineering scale UNVERIFIED",
+    "applicability": "Generic self-cleaning disc-stack purifier illustration associated with SJ-H learning notes; geometry is not documented as an SJ-H unit.",
+    "limits": [
+      "The historical source explicitly says this is not an SJ-H dimensional drawing.",
+      "M1–M62 are model positions, not OEM part numbers.",
+      "Geometry, quantities, material and motion are illustrative or UNKNOWN; no OEM completeness claim."
+    ]
+  },
+  "camera": {
+    "target": [
+      0,
+      4.6,
+      0
+    ],
+    "offset": [
+      -6.5,
+      4.5,
+      17.5
+    ]
+  },
+  "counts": {
+    "assemblies": 13,
+    "meshes": 204,
+    "triangles": 34728,
+    "vertices": 41217
+  },
+  "limits": [
+    "The historical source explicitly says this is not an SJ-H dimensional drawing.",
+    "M1–M62 are model positions, not OEM part numbers.",
+    "Geometry, quantities, material and motion are illustrative or UNKNOWN; no OEM completeness claim."
+  ],
+  "privatePayload": {
+    "sceneSha256": "53b08be711b5072b477cfa6aedb6cbc61045163fec4393e18d0db44dec8e5f39",
+    "bytes": 10879363,
+    "gzipSha256": "7b935178e980cfe3855cf540e57200b6054f399a7ba6f79edbf844ce4b8e396c",
+    "gzipBytes": 541150
+  }
+}

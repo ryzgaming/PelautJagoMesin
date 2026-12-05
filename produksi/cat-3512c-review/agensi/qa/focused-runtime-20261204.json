@@ -1,0 +1,314 @@
+{
+  "schema": 1,
+  "scope": "Actual shared renderer: 3/4 internal Xray/cut and selected piston/crank; no OEM or complete interaction verdict",
+  "revision": "toolkit-6728153b76d3-a9b74c90a609",
+  "sceneSha256": "a9b74c90a609b480292790e2072eee7e7078bac0ca3ccff191bdb29acc32da11",
+  "runtimeHashes": {
+    "viewer": "b9c0e8bf501c68473ab51916321baeb8b4afde48d471cb8f097888d196e681e7",
+    "adapter": "e0cd9ffb96f791ad5553f2d731d9d2513708516a34398b3d0ffe0bc66f951d96"
+  },
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "method": "Playwright Chromium native WebGL via SwiftShader; actual shared controls and source geometry. No render or DOM substitutions.",
+  "checks": [
+    {
+      "name": "cut-housing-only",
+      "status": "PASS",
+      "expected": 143,
+      "state": {
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "constant": 0,
+        "kind": "housing",
+        "scope": "machine",
+        "clippedMeshes": 143
+      }
+    },
+    {
+      "name": "cut-all-meshes",
+      "status": "PASS",
+      "state": {
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "constant": 0,
+        "kind": "all",
+        "scope": "machine",
+        "clippedMeshes": 600
+      }
+    },
+    {
+      "name": "cut-reverse",
+      "status": "PASS",
+      "before": {
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "constant": 0,
+        "kind": "all",
+        "scope": "machine",
+        "clippedMeshes": 600
+      },
+      "after": {
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "constant": 0,
+        "kind": "all",
+        "scope": "machine",
+        "clippedMeshes": 600
+      }
+    },
+    {
+      "name": "cut-hide-control",
+      "status": "PASS"
+    },
+    {
+      "name": "cut-off",
+      "status": "PASS"
+    },
+    {
+      "name": "cut-selected-assembly",
+      "status": "PASS",
+      "expected": 60,
+      "state": {
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "constant": 0.016324833035469055,
+        "kind": "all",
+        "scope": "part",
+        "clippedMeshes": 60
+      }
+    },
+    {
+      "name": "global-reset-state",
+      "status": "PASS",
+      "controls": {
+        "cut-scope": "machine",
+        "cut-kind": "housing",
+        "cut-axis": "z",
+        "cut-position": "50"
+      },
+      "state": {
+        "id": "cat-3512c-review",
+        "revision": "toolkit-6728153b76d3-a9b74c90a609",
+        "meshes": 600,
+        "parts": 600,
+        "groups": 25,
+        "mode": "rakitan",
+        "xray": 0,
+        "cut": false,
+        "cutPlane": {
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "constant": 0,
+          "kind": "housing",
+          "scope": "machine",
+          "clippedMeshes": 0
+        },
+        "isolated": false,
+        "selected": null,
+        "running": false,
+        "paused": false,
+        "elapsed": 0,
+        "rotations": [],
+        "framing": {
+          "maxX": 0.2720144197057037,
+          "maxY": 0.8256848804121636,
+          "allInFrame": true
+        },
+        "triangles": 386740,
+        "drawCalls": 2618,
+        "reviewStatus": "UNVERIFIED"
+      }
+    },
+    {
+      "name": "isolate-INT-PISTON-01",
+      "status": "PASS"
+    },
+    {
+      "name": "isolate-INT-CRANK-01",
+      "status": "PASS"
+    },
+    {
+      "name": "uncaught-runtime-errors",
+      "status": "PASS"
+    }
+  ],
+  "images": [
+    {
+      "file": "internal-xray-3quarter.png",
+      "sha256": "a1a830ecd4c89dee4110c1d0e444f59e9619933116d1013f2553f5321d50bdc2",
+      "state": {
+        "id": "cat-3512c-review",
+        "revision": "toolkit-6728153b76d3-a9b74c90a609",
+        "meshes": 600,
+        "parts": 600,
+        "groups": 25,
+        "mode": "rakitan",
+        "xray": 85,
+        "cut": false,
+        "cutPlane": {
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "constant": 0,
+          "kind": "housing",
+          "scope": "machine",
+          "clippedMeshes": 0
+        },
+        "isolated": false,
+        "selected": null,
+        "running": false,
+        "paused": false,
+        "elapsed": 0,
+        "rotations": [],
+        "framing": {
+          "maxX": 0.2720144197057037,
+          "maxY": 0.8256848804121636,
+          "allInFrame": true
+        },
+        "triangles": 386740,
+        "drawCalls": 2618,
+        "reviewStatus": "UNVERIFIED"
+      }
+    },
+    {
+      "file": "internal-cut-xray-3quarter.png",
+      "sha256": "6b10039561ec1ca6aee2e0e59ea450d9f88205d1375f2c4b0da0a514d8e37a52",
+      "state": {
+        "id": "cat-3512c-review",
+        "revision": "toolkit-6728153b76d3-a9b74c90a609",
+        "meshes": 600,
+        "parts": 600,
+        "groups": 25,
+        "mode": "rakitan",
+        "xray": 85,
+        "cut": true,
+        "cutPlane": {
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "constant": 0,
+          "kind": "housing",
+          "scope": "machine",
+          "clippedMeshes": 143
+        },
+        "isolated": false,
+        "selected": null,
+        "running": false,
+        "paused": false,
+        "elapsed": 0,
+        "rotations": [],
+        "framing": {
+          "maxX": 0.2720144197057037,
+          "maxY": 0.8256848804121636,
+          "allInFrame": true
+        },
+        "triangles": 386740,
+        "drawCalls": 2618,
+        "reviewStatus": "UNVERIFIED"
+      }
+    },
+    {
+      "file": "isolate-piston-01.png",
+      "sha256": "90ac41f198536b76d54e23f4073a1378529abf5f14f1a99598e51a985b2fd63c",
+      "state": {
+        "id": "cat-3512c-review",
+        "revision": "toolkit-6728153b76d3-a9b74c90a609",
+        "meshes": 600,
+        "parts": 600,
+        "groups": 25,
+        "mode": "rakitan",
+        "xray": 0,
+        "cut": false,
+        "cutPlane": {
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "constant": 0,
+          "kind": "housing",
+          "scope": "machine",
+          "clippedMeshes": 0
+        },
+        "isolated": true,
+        "selected": "INT-PISTON-01",
+        "running": false,
+        "paused": false,
+        "elapsed": 0,
+        "rotations": [],
+        "framing": {
+          "maxX": 0.2875453187294929,
+          "maxY": 0.8273176878129606,
+          "allInFrame": true
+        },
+        "triangles": 2488,
+        "drawCalls": 1,
+        "reviewStatus": "UNVERIFIED"
+      }
+    },
+    {
+      "file": "isolate-crank-01.png",
+      "sha256": "704d6d188f4d470b8436a6ce8166c395bac00b0477e871327043820222548b47",
+      "state": {
+        "id": "cat-3512c-review",
+        "revision": "toolkit-6728153b76d3-a9b74c90a609",
+        "meshes": 600,
+        "parts": 600,
+        "groups": 25,
+        "mode": "rakitan",
+        "xray": 0,
+        "cut": false,
+        "cutPlane": {
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "constant": 0,
+          "kind": "housing",
+          "scope": "machine",
+          "clippedMeshes": 0
+        },
+        "isolated": true,
+        "selected": "INT-CRANK-01",
+        "running": false,
+        "paused": false,
+        "elapsed": 0,
+        "rotations": [],
+        "framing": {
+          "maxX": 0.6192910148793265,
+          "maxY": 0.8204636010055337,
+          "allInFrame": true
+        },
+        "triangles": 3944,
+        "drawCalls": 1,
+        "reviewStatus": "UNVERIFIED"
+      }
+    }
+  ],
+  "errors": []
+}

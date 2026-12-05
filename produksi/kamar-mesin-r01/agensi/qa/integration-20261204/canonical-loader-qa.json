@@ -1,0 +1,1831 @@
+{
+  "schema": 1,
+  "scope": "Actual loadReview / preserved gzip checksum / canonical viewer iframe; authenticated endpoint mocked with exact private bytes",
+  "method": "Chromium 143 SwiftShader, desktop and two emulated touch viewports. UI click handlers invoked through DOM with visibility/bounds checked. Native RAF is allowed a bounded number of frames between actions to avoid continuous software-GPU capture stalls; no runtime source or pose replacement. No live admin session or physical HP performance claim.",
+  "payloadSha256": "6975b423ab1c0318dbfc41959b68e8211b6238ebbac727b655505e886f7d7297",
+  "manifestSha256": "a3060da057c587b789d47c278415d0f7ae6db123098abeb70241b14d2cb5a622",
+  "bundleSha256": "5c6b03c9afe3bb1a77902d0450305ee1f2b9640f2f1dabcd3582f7489ba90e78",
+  "sourceHashes": {
+    "apps/alur-workflow/src/features/publisher/review-runtime/preserved-materials.js": "9804b1d5fd8e4376238cf009586c1ce22619dc26534e02e9ff603920f5b1dc28",
+    "apps/alur-workflow/src/features/publisher/review-runtime/preserved-stage.js": "876a4d0b2a0046d01590dfd8b1e486068a74ef1dd9d426feba54c08da4fb447c",
+    "apps/alur-workflow/src/features/publisher/review-runtime/assemble.ts": "719580befd5329a7ee4b8edcc6969e09c7d421c494edb8c4ec84dd828850ce13",
+    "apps/alur-workflow/src/features/publisher/review-runtime/preserved-payload.ts": "7a3d87386f69726122ee0fe870955375d82fa636a6da644f19df0e49e8cf7bed",
+    "apps/alur-workflow/src/features/publisher/review-runtime/preserved-scene-core.js": "0d7ccb904c3a42b6d6604e35893b58044bb070a8ada1012028ff42c6c7d56fd0",
+    "apps/alur-workflow/src/features/publisher/review-runtime/preserved-scene.js": "656eebff9fe4f516b3aeea56deaba22dd84098614075c8cb02c2df326493aac2",
+    "apps/alur-workflow/src/features/publisher/review-runtime/preserved-audio.js": "de0f7d62b1fc7c41bf2766a84c26dff2d8ab169e2821cf711263834b731485ed",
+    "apps/alur-workflow/src/features/publisher/review-runtime/object-scene.js": "fef847a2857e700154999c67846e5eb14c8070754b0234acec1fd3e6824ac073",
+    "apps/alur-workflow/src/features/publisher/review-runtime/object-payload.ts": "e2bc863a51850ebc671dd959116c5f7da6d9b28a397b44bc2bc329535a33db13",
+    "apps/alur-workflow/src/features/publisher/review-runtime/room-payload.ts": "16fdb2d8247c0d8cf9ec8128ab64e14c35ffa34c74994400ae05e5329bcaeb27",
+    "apps/alur-workflow/src/features/publisher/review-runtime/room-scene.js": "da61328531d2ec7b758db5cc06746e8cbdddf52ae3fcc1c21b06adda1fa28b0a",
+    ".agents/skills/animasi-aliran-mesin/scripts/combustion-glow.js": "46df6bfb3200b34d411d825c069f904c37375d6106c53c8ed464b575747fc7fb",
+    "apps/alur-workflow/src/features/publisher/review-runtime/viewer.html": "c1a45882fed112db90e4d6640a1f3b2d2c782c90bac4570365224f60fe64aecf",
+    "apps/alur-workflow/src/features/publisher/review-runtime/tours.json": "931cf36214f0b9b927ad5ab908788a58063e42db64646f831b073ae2eb3a8112",
+    ".agents/skills/tempa/scripts/tempa-material.js": "2f3ed9c588efee9da206c2caed226045d011127cb7aa76b48d286f972d3dbb8e",
+    ".agents/skills/tempa/scripts/contact-ao.js": "9df51be997cc97f55026bba2ee01ea311f2fa25d95001408f348e7b1f9129d1a",
+    ".agents/skills/tempa/scripts/tempa-stage.js": "bca4d010a8eb0648e2e3826b732556fef7c3fd916b91a508d4337bba86505acb",
+    ".agents/skills/tempa/scripts/tempa-casting.js": "8ec3b0aa8e549bccc5290f563fe23404f40ed7a0b9ea366c4f757d7902ad7cfa",
+    ".agents/skills/tempa/references/preset-material.json": "2aeb52edf59232ae7e1b175ef6179189704fea732d28b8e56b6f1641ddd6a439",
+    ".agents/skills/tempa/scripts/tempa-model.js": "8f6d50eaa084af53bd9b306e8dded845219c301324fc35fdc7537416ba8f9a29",
+    ".agents/skills/tempa/scripts/mesin/shinko_gj_80_25.js": "3a918eca665d5a9ea6dfa0fa161547f05eedd60411af2f64e093be73497d27cc",
+    "produksi/cooler-heater-shell-tube-r01/model/assets/tour.json": "f703193ea7d56619a2db1d2a577532388b96044431074d983a97023872cbac48",
+    "produksi/cooler-heater-shell-tube-r01/model/assets/routes.json": "299059d77002a9050b531456faca98f50e634f2ad04d4b29a980cb0be3fee9cc",
+    "produksi/cooler-heater-shell-tube-r01/agensi/produksi/tempa/cooler_heater_shell_tube.js": "5900f7bb1f223c358e612b24eeb39592bb72cc1644ccc5402eef084cd5188cbd",
+    "produksi/cooler-heater-plate-r01/model/assets/tour.json": "2431fb8ec8d2bbda82a26616f16f20c337c1f07c739f8b3bab789036e663e6b6",
+    "produksi/cooler-heater-plate-r01/model/assets/routes.json": "d440a659b44288802d5cfdd680b5013a9d724aa5b2bcc2b4d2ab5a5deae846cd",
+    "produksi/cooler-heater-plate-r01/agensi/produksi/tempa/cooler_heater_plate.js": "bd584ed116d0e00f84fb053227c7fe4e3fe2b437a4b700bc75d877eab705f82c",
+    "apps/alur-workflow/src/features/publisher/review-runtime/tempa-reconstruction.js": "73bb1946c23bf18f5fc669b8c8db18369f69d3dcb198757fd7ce642a80bb0cb7",
+    "apps/alur-workflow/src/features/publisher/review-runtime/tempa-review-bindings.js": "b7f4ce4c600b8aa63799dfe9c3620b9afd71d85ae9c5e1e489fc703f4d970662",
+    ".agents/skills/animasi-aliran-mesin/scripts/flow-ribbons.js": "a5622405b726b701f7e0e500cf72622128f14142f9437e5073040dea3b906e92",
+    ".agents/skills/animasi-aliran-mesin/references/gaya-efek.json": "fd652cf84eab52ee8df1b33938e5c0d4754157ffe726ce1fd825b156269c0a87",
+    "apps/alur-workflow/src/features/publisher/review-runtime/load.ts": "34f5675536c088e713ab62d7ccd62b9823878a8c84b0ae723100b8f757ea28d3"
+  },
+  "runs": [
+    {
+      "name": "desktop",
+      "viewport": {
+        "id": "desktop",
+        "width": 1280,
+        "height": 800,
+        "touch": false
+      },
+      "errors": [],
+      "warnings": [
+        "zona tidak termuat model/zona/fwg.json Error: Data tidak tersedia dalam kandidat privat: model/zona/fwg.json\n    at ambilJSON (<anonymous>:12:13)\n    at mulai (<anonymous>:46:66)",
+        "THREE.Material: 'emissive' parameter is undefined.",
+        "THREE.Material: 'emissive' parameter is undefined.",
+        "THREE.Material: 'emissive' parameter is undefined.",
+        "THREE.Material: 'emissive' parameter is undefined.",
+        "THREE.Material: 'emissive' parameter is undefined.",
+        "THREE.Material: 'emissive' parameter is undefined.",
+        "THREE.Material: 'emissive' parameter is undefined.",
+        "THREE.Material: 'emissive' parameter is undefined.",
+        "THREE.Material: 'emissive' parameter is undefined."
+      ],
+      "requests": [
+        "/",
+        "/qa/loader.js",
+        "/alur/drafts/kamar-mesin-review/manifest.json",
+        "/alur/api/model-review?product=kamar-mesin-review&revision=blob-6975b423ab1c0318dbfc41959b68e8211b6238ebbac727b655505e886f7d7297"
+      ],
+      "blocked": [],
+      "loader": {
+        "bytes": 4970602
+      }
+    },
+    {
+      "name": "portrait",
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "touch": true
+      },
+      "errors": [],
+      "warnings": [
+        "zona tidak termuat model/zona/fwg.json Error: Data tidak tersedia dalam kandidat privat: model/zona/fwg.json\n    at ambilJSON (<anonymous>:12:13)\n    at mulai (<anonymous>:46:66)",
+        "THREE.Material: 'emissive' parameter is undefined.",
+        "THREE.Material: 'emissive' parameter is undefined.",
+        "THREE.Material: 'emissive' parameter is undefined.",
+        "THREE.Material: 'emissive' parameter is undefined."
+      ],
+      "requests": [
+        "/",
+        "/qa/loader.js",
+        "/alur/drafts/kamar-mesin-review/manifest.json",
+        "/alur/api/model-review?product=kamar-mesin-review&revision=blob-6975b423ab1c0318dbfc41959b68e8211b6238ebbac727b655505e886f7d7297"
+      ],
+      "blocked": [],
+      "loader": {
+        "bytes": 4970602
+      }
+    },
+    {
+      "name": "landscape",
+      "viewport": {
+        "id": "landscape",
+        "width": 844,
+        "height": 390,
+        "touch": true
+      },
+      "errors": [],
+      "warnings": [
+        "zona tidak termuat model/zona/fwg.json Error: Data tidak tersedia dalam kandidat privat: model/zona/fwg.json\n    at ambilJSON (<anonymous>:12:13)\n    at mulai (<anonymous>:46:66)",
+        "THREE.Material: 'emissive' parameter is undefined.",
+        "THREE.Material: 'emissive' parameter is undefined.",
+        "THREE.Material: 'emissive' parameter is undefined.",
+        "THREE.Material: 'emissive' parameter is undefined."
+      ],
+      "requests": [
+        "/",
+        "/qa/loader.js",
+        "/alur/drafts/kamar-mesin-review/manifest.json",
+        "/alur/api/model-review?product=kamar-mesin-review&revision=blob-6975b423ab1c0318dbfc41959b68e8211b6238ebbac727b655505e886f7d7297"
+      ],
+      "blocked": [],
+      "loader": {
+        "bytes": 4970602
+      }
+    }
+  ],
+  "checks": [
+    {
+      "run": "desktop",
+      "name": "actual-canonical-native-load",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "p": {
+          "room": {
+            "mode": "native-room",
+            "canvases": 1,
+            "ready": true,
+            "status": {
+              "mode": "pov",
+              "level": "geladak-3",
+              "sistem": null,
+              "xray": false,
+              "label": true,
+              "alir": true,
+              "tur": null,
+              "ringkasan": {
+                "ok": 49,
+                "bentrok": 0,
+                "putus": 0,
+                "panjang_m": 284.559969,
+                "link": 49
+              },
+              "frames": 2,
+              "ao": {
+                "ms": 2133,
+                "voxel": 0.1,
+                "sel": 11685840,
+                "vertex": 882520,
+                "mesh": 620
+              },
+              "kalori": {
+                "frame": 36,
+                "calls": 516,
+                "triangles": 627050,
+                "points": 0,
+                "lines": 0
+              },
+              "isi": {
+                "mesin-induk": "mesin-induk-2tak-estimasi",
+                "generator-1": "man-l23-30h",
+                "generator-2": "man-l23-30h",
+                "generator-3": "man-l23-30h",
+                "pompa-air-laut-1": "shinko-gj-80-25",
+                "pompa-air-laut-2": "shinko-gj-80-25",
+                "pompa-air-tawar-1": "pompa-sentrifugal-generik",
+                "pompa-air-tawar-2": "pompa-sentrifugal-generik",
+                "pompa-lo-1": "pompa-ulir-generik",
+                "pompa-lo-2": "pompa-ulir-generik",
+                "saringan-1": "saringan-air-laut",
+                "saringan-2": "saringan-air-laut",
+                "cooler-lo": "cooler-shell-tube",
+                "cooler-jw": "cooler-shell-tube",
+                "katup-termostatik": "katup-termostatik-3-arah",
+                "tangki-ekspansi": "tangki-ekspansi",
+                "filter-lo": "filter-oli-duplex",
+                "purifier-lo": "alfa-laval-mab-206s-24",
+                "kompresor-1": "tanabe-h-74",
+                "kompresor-2": "tanabe-h-74",
+                "botol-angin-1": "botol-angin",
+                "botol-angin-2": "botol-angin"
+              },
+              "flow": {
+                "aktif": false,
+                "links": 59,
+                "warnings": []
+              }
+            },
+            "missingOptionalData": [
+              "model/zona/fwg.json"
+            ],
+            "ownerDecision": "PENDING",
+            "limits": [
+              "Tata letak, dimensi, DN dan topologi adalah representatif/estimasi, bukan instalasi kapal tertentu.",
+              "Model selain LOD Shinko tetap bentuk perwakilan; preview ini tidak mengganti label menjadi OEM terverifikasi.",
+              "Sumber PR76 tidak digabung otomatis; hanya path paket/skill diadopsi pada commit sumber yang dicatat.",
+              "QA sumber historis tetap historis. Pemeriksaan integrasi dan visual revision ini harus dicatat terpisah.",
+              "Gerak aliran adalah ilustrasi ESTIMATED putus-putus dari pustaka bersama; bukan solver thermofluid.",
+              "Zona FWG belum ada pada source snapshot; tidak dibuat placeholder."
+            ]
+          },
+          "camera": {
+            "pos": [
+              20.4,
+              12.219999999999999,
+              -3.4
+            ],
+            "target": [
+              14,
+              6.600000083446503,
+              0
+            ],
+            "animating": false,
+            "overview": null,
+            "aspect": 1.6,
+            "fov": 62,
+            "framing": {
+              "corners": [],
+              "inside": false
+            }
+          },
+          "webgl": 1,
+          "canonicalMachineProbe": false,
+          "overflow": false,
+          "buttons": [
+            {
+              "label": "Sistem",
+              "inside": true
+            },
+            {
+              "label": "Telusuri",
+              "inside": true
+            },
+            {
+              "label": "Slot",
+              "inside": true
+            },
+            {
+              "label": "Label",
+              "inside": true
+            },
+            {
+              "label": "X-ray",
+              "inside": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "run": "desktop",
+      "name": "controls-and-viewport",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "systems": 5,
+        "xray": true,
+        "p": {
+          "room": {
+            "mode": "native-room",
+            "canvases": 1,
+            "ready": true,
+            "status": {
+              "mode": "pov",
+              "level": "geladak-3",
+              "sistem": "air-laut",
+              "xray": false,
+              "label": true,
+              "alir": true,
+              "tur": null,
+              "ringkasan": {
+                "ok": 49,
+                "bentrok": 0,
+                "putus": 0,
+                "panjang_m": 284.559969,
+                "link": 49
+              },
+              "frames": 3,
+              "ao": {
+                "ms": 2133,
+                "voxel": 0.1,
+                "sel": 11685840,
+                "vertex": 882520,
+                "mesh": 620
+              },
+              "kalori": {
+                "frame": 37,
+                "calls": 516,
+                "triangles": 627050,
+                "points": 0,
+                "lines": 0
+              },
+              "isi": {
+                "mesin-induk": "mesin-induk-2tak-estimasi",
+                "generator-1": "man-l23-30h",
+                "generator-2": "man-l23-30h",
+                "generator-3": "man-l23-30h",
+                "pompa-air-laut-1": "shinko-gj-80-25",
+                "pompa-air-laut-2": "shinko-gj-80-25",
+                "pompa-air-tawar-1": "pompa-sentrifugal-generik",
+                "pompa-air-tawar-2": "pompa-sentrifugal-generik",
+                "pompa-lo-1": "pompa-ulir-generik",
+                "pompa-lo-2": "pompa-ulir-generik",
+                "saringan-1": "saringan-air-laut",
+                "saringan-2": "saringan-air-laut",
+                "cooler-lo": "cooler-shell-tube",
+                "cooler-jw": "cooler-shell-tube",
+                "katup-termostatik": "katup-termostatik-3-arah",
+                "tangki-ekspansi": "tangki-ekspansi",
+                "filter-lo": "filter-oli-duplex",
+                "purifier-lo": "alfa-laval-mab-206s-24",
+                "kompresor-1": "tanabe-h-74",
+                "kompresor-2": "tanabe-h-74",
+                "botol-angin-1": "botol-angin",
+                "botol-angin-2": "botol-angin"
+              },
+              "flow": {
+                "aktif": true,
+                "links": 59,
+                "warnings": []
+              }
+            },
+            "missingOptionalData": [
+              "model/zona/fwg.json"
+            ],
+            "ownerDecision": "PENDING",
+            "limits": [
+              "Tata letak, dimensi, DN dan topologi adalah representatif/estimasi, bukan instalasi kapal tertentu.",
+              "Model selain LOD Shinko tetap bentuk perwakilan; preview ini tidak mengganti label menjadi OEM terverifikasi.",
+              "Sumber PR76 tidak digabung otomatis; hanya path paket/skill diadopsi pada commit sumber yang dicatat.",
+              "QA sumber historis tetap historis. Pemeriksaan integrasi dan visual revision ini harus dicatat terpisah.",
+              "Gerak aliran adalah ilustrasi ESTIMATED putus-putus dari pustaka bersama; bukan solver thermofluid.",
+              "Zona FWG belum ada pada source snapshot; tidak dibuat placeholder."
+            ]
+          },
+          "camera": {
+            "pos": [
+              20.4,
+              12.219999999999999,
+              -3.4
+            ],
+            "target": [
+              14,
+              6.600000083446503,
+              0
+            ],
+            "animating": false,
+            "overview": null,
+            "aspect": 1.6,
+            "fov": 62,
+            "framing": {
+              "corners": [],
+              "inside": false
+            }
+          },
+          "webgl": 1,
+          "canonicalMachineProbe": false,
+          "overflow": false,
+          "buttons": [
+            {
+              "label": "Sistem",
+              "inside": true
+            },
+            {
+              "label": "Telusuri",
+              "inside": true
+            },
+            {
+              "label": "Slot",
+              "inside": true
+            },
+            {
+              "label": "Label",
+              "inside": true
+            },
+            {
+              "label": "X-ray",
+              "inside": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "run": "desktop",
+      "name": "tour-close-reopen",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "first": true,
+        "closed": 0,
+        "reopened": true,
+        "state": {
+          "sistem": "air-laut",
+          "i": 3,
+          "pilihan": {
+            "az": 90,
+            "el": 22,
+            "jarak": 3.88,
+            "terlihat": 1,
+            "kandidat": 48
+          }
+        }
+      }
+    },
+    {
+      "run": "desktop",
+      "name": "slot-swap-missing-port",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "state": {
+          "status": {
+            "mode": "orbit",
+            "level": "geladak-3",
+            "sistem": "air-tawar-jacket",
+            "xray": false,
+            "label": true,
+            "alir": true,
+            "tur": {
+              "sistem": "air-tawar-jacket",
+              "i": 0,
+              "pilihan": {
+                "tersedia": false,
+                "kandidat": 0,
+                "terlihat": 0,
+                "alasan": "Target tidak tersedia pada konfigurasi ini"
+              }
+            },
+            "ringkasan": {
+              "ok": 45,
+              "bentrok": 0,
+              "putus": 4,
+              "panjang_m": 252.412782,
+              "link": 49
+            },
+            "frames": 10,
+            "ao": {
+              "ms": 1836,
+              "voxel": 0.1,
+              "sel": 11685840,
+              "vertex": 810463,
+              "mesh": 596
+            },
+            "kalori": {
+              "frame": 44,
+              "calls": 176,
+              "triangles": 707524,
+              "points": 0,
+              "lines": 0
+            },
+            "isi": {
+              "mesin-induk": "yanmar-6aym-wet",
+              "generator-1": "man-l23-30h",
+              "generator-2": "man-l23-30h",
+              "generator-3": "man-l23-30h",
+              "pompa-air-laut-1": "shinko-gj-80-25",
+              "pompa-air-laut-2": "shinko-gj-80-25",
+              "pompa-air-tawar-1": "pompa-sentrifugal-generik",
+              "pompa-air-tawar-2": "pompa-sentrifugal-generik",
+              "pompa-lo-1": "pompa-ulir-generik",
+              "pompa-lo-2": "pompa-ulir-generik",
+              "saringan-1": "saringan-air-laut",
+              "saringan-2": "saringan-air-laut",
+              "cooler-lo": "cooler-shell-tube",
+              "cooler-jw": "cooler-shell-tube",
+              "katup-termostatik": "katup-termostatik-3-arah",
+              "tangki-ekspansi": "tangki-ekspansi",
+              "filter-lo": "filter-oli-duplex",
+              "purifier-lo": "alfa-laval-mab-206s-24",
+              "kompresor-1": "tanabe-h-74",
+              "kompresor-2": "tanabe-h-74",
+              "botol-angin-1": "botol-angin",
+              "botol-angin-2": "botol-angin"
+            },
+            "flow": {
+              "aktif": true,
+              "links": 55,
+              "warnings": []
+            }
+          },
+          "text": "Isi slot ditukar×Yanmar 6AYM-WET (kotak dimensi dari GLB R07)Kotak dimensi dari GLB\n        Ukuran (P × T × L): 2 × 1.54 × 1.3 m — standar slot 11.6 × 14.6 × 5.4 m\n        4 pipa tersambung ke slot ini; 4 pipa dirutekan ulang di seluruh ruang.\n        4 pipa putus: port tidak ada di kartu sambungan mesin ini.Keluar jacket mesin indukputusMasuk jacket mesin indukputusMasuk galeri utama mesin indukputusKe katup start utama mesin indukputus\n        \n        \n        Mesin kapal kecil; jauh lebih kecil dari amplop slot mesin induk kapal kargo ini. Dipakai untuk menunjukkan pemeriksaan kecocokan slot.\n        Kembalikan konfigurasi standar",
+          "annotationVisible": false
+        }
+      }
+    },
+    {
+      "run": "desktop",
+      "name": "overview-framing",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "camera": {
+          "pos": [
+            -19.521008586713315,
+            44.38731885392332,
+            47.53888490479342
+          ],
+          "target": [
+            14,
+            6.600000083446503,
+            0
+          ],
+          "animating": false,
+          "overview": "3/4",
+          "aspect": 1.6,
+          "fov": 40,
+          "framing": {
+            "corners": [
+              [
+                -0.40944316119667457,
+                -0.2343696137940988,
+                0.9992846321735626
+              ],
+              [
+                -0.14689527889883608,
+                -0.7468494713339965,
+                0.9989443881661
+              ],
+              [
+                -0.4651334526694146,
+                0.3090119906796443,
+                0.9991022958631282
+              ],
+              [
+                -0.17284195242740436,
+                -0.1317149497087797,
+                0.9986475007766399
+              ],
+              [
+                0.09917525389476116,
+                0.07557692675677471,
+                0.999490410901262
+              ],
+              [
+                0.41826506293573446,
+                -0.2778749173764107,
+                0.9992557482698948
+              ],
+              [
+                0.11036038885900555,
+                0.5610976655847828,
+                0.99936242819409
+              ],
+              [
+                0.4765518389116325,
+                0.272783333618649,
+                0.9990649107756476
+              ]
+            ],
+            "inside": true
+          }
+        }
+      }
+    },
+    {
+      "run": "desktop",
+      "name": "runtime-errors-and-single-renderer",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "p": {
+          "room": {
+            "mode": "native-room",
+            "canvases": 1,
+            "ready": true,
+            "status": {
+              "mode": "orbit",
+              "level": "geladak-3",
+              "sistem": null,
+              "xray": false,
+              "label": true,
+              "alir": true,
+              "tur": null,
+              "ringkasan": {
+                "ok": 49,
+                "bentrok": 0,
+                "putus": 0,
+                "panjang_m": 284.559969,
+                "link": 49
+              },
+              "frames": 12,
+              "ao": {
+                "ms": 2526,
+                "voxel": 0.1,
+                "sel": 11685840,
+                "vertex": 863472,
+                "mesh": 617
+              },
+              "kalori": {
+                "frame": 46,
+                "calls": 1336,
+                "triangles": 991658,
+                "points": 0,
+                "lines": 0
+              },
+              "isi": {
+                "mesin-induk": "mesin-induk-2tak-estimasi",
+                "generator-1": "man-l23-30h",
+                "generator-2": "man-l23-30h",
+                "generator-3": "man-l23-30h",
+                "pompa-air-laut-1": "shinko-gj-80-25",
+                "pompa-air-laut-2": "shinko-gj-80-25",
+                "pompa-air-tawar-1": "pompa-sentrifugal-generik",
+                "pompa-air-tawar-2": "pompa-sentrifugal-generik",
+                "pompa-lo-1": "pompa-ulir-generik",
+                "pompa-lo-2": "pompa-ulir-generik",
+                "saringan-1": "saringan-air-laut",
+                "saringan-2": "saringan-air-laut",
+                "cooler-lo": "cooler-shell-tube",
+                "cooler-jw": "cooler-shell-tube",
+                "katup-termostatik": "katup-termostatik-3-arah",
+                "tangki-ekspansi": "tangki-ekspansi",
+                "filter-lo": "filter-oli-duplex",
+                "purifier-lo": "alfa-laval-mab-206s-24",
+                "kompresor-1": "tanabe-h-74",
+                "kompresor-2": "tanabe-h-74",
+                "botol-angin-1": "botol-angin",
+                "botol-angin-2": "botol-angin"
+              },
+              "flow": {
+                "aktif": false,
+                "links": 59,
+                "warnings": []
+              }
+            },
+            "missingOptionalData": [
+              "model/zona/fwg.json"
+            ],
+            "ownerDecision": "PENDING",
+            "limits": [
+              "Tata letak, dimensi, DN dan topologi adalah representatif/estimasi, bukan instalasi kapal tertentu.",
+              "Model selain LOD Shinko tetap bentuk perwakilan; preview ini tidak mengganti label menjadi OEM terverifikasi.",
+              "Sumber PR76 tidak digabung otomatis; hanya path paket/skill diadopsi pada commit sumber yang dicatat.",
+              "QA sumber historis tetap historis. Pemeriksaan integrasi dan visual revision ini harus dicatat terpisah.",
+              "Gerak aliran adalah ilustrasi ESTIMATED putus-putus dari pustaka bersama; bukan solver thermofluid.",
+              "Zona FWG belum ada pada source snapshot; tidak dibuat placeholder."
+            ]
+          },
+          "camera": {
+            "pos": [
+              -19.521008586713315,
+              44.38731885392332,
+              47.53888490479342
+            ],
+            "target": [
+              14,
+              6.600000083446503,
+              0
+            ],
+            "animating": false,
+            "overview": "3/4",
+            "aspect": 1.6,
+            "fov": 40,
+            "framing": {
+              "corners": [
+                [
+                  -0.40944316119667457,
+                  -0.2343696137940988,
+                  0.9992846321735626
+                ],
+                [
+                  -0.14689527889883608,
+                  -0.7468494713339965,
+                  0.9989443881661
+                ],
+                [
+                  -0.4651334526694146,
+                  0.3090119906796443,
+                  0.9991022958631282
+                ],
+                [
+                  -0.17284195242740436,
+                  -0.1317149497087797,
+                  0.9986475007766399
+                ],
+                [
+                  0.09917525389476116,
+                  0.07557692675677471,
+                  0.999490410901262
+                ],
+                [
+                  0.41826506293573446,
+                  -0.2778749173764107,
+                  0.9992557482698948
+                ],
+                [
+                  0.11036038885900555,
+                  0.5610976655847828,
+                  0.99936242819409
+                ],
+                [
+                  0.4765518389116325,
+                  0.272783333618649,
+                  0.9990649107756476
+                ]
+              ],
+              "inside": true
+            }
+          },
+          "webgl": 1,
+          "canonicalMachineProbe": false,
+          "overflow": false,
+          "buttons": [
+            {
+              "label": "Sistem",
+              "inside": true
+            },
+            {
+              "label": "Telusuri",
+              "inside": true
+            },
+            {
+              "label": "Slot",
+              "inside": true
+            },
+            {
+              "label": "Label",
+              "inside": true
+            },
+            {
+              "label": "X-ray",
+              "inside": true
+            }
+          ]
+        },
+        "errors": [],
+        "blocked": []
+      }
+    },
+    {
+      "run": "portrait",
+      "name": "actual-canonical-native-load",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "p": {
+          "room": {
+            "mode": "native-room",
+            "canvases": 1,
+            "ready": true,
+            "status": {
+              "mode": "pov",
+              "level": "geladak-3",
+              "sistem": null,
+              "xray": false,
+              "label": true,
+              "alir": true,
+              "tur": null,
+              "ringkasan": {
+                "ok": 49,
+                "bentrok": 0,
+                "putus": 0,
+                "panjang_m": 284.559969,
+                "link": 49
+              },
+              "frames": 3,
+              "ao": {
+                "ms": 970,
+                "voxel": 0.14,
+                "sel": 4310625,
+                "vertex": 621896,
+                "mesh": 620
+              },
+              "kalori": {
+                "frame": 37,
+                "calls": 202,
+                "triangles": 317820,
+                "points": 0,
+                "lines": 0
+              },
+              "isi": {
+                "mesin-induk": "mesin-induk-2tak-estimasi",
+                "generator-1": "man-l23-30h",
+                "generator-2": "man-l23-30h",
+                "generator-3": "man-l23-30h",
+                "pompa-air-laut-1": "shinko-gj-80-25",
+                "pompa-air-laut-2": "shinko-gj-80-25",
+                "pompa-air-tawar-1": "pompa-sentrifugal-generik",
+                "pompa-air-tawar-2": "pompa-sentrifugal-generik",
+                "pompa-lo-1": "pompa-ulir-generik",
+                "pompa-lo-2": "pompa-ulir-generik",
+                "saringan-1": "saringan-air-laut",
+                "saringan-2": "saringan-air-laut",
+                "cooler-lo": "cooler-shell-tube",
+                "cooler-jw": "cooler-shell-tube",
+                "katup-termostatik": "katup-termostatik-3-arah",
+                "tangki-ekspansi": "tangki-ekspansi",
+                "filter-lo": "filter-oli-duplex",
+                "purifier-lo": "alfa-laval-mab-206s-24",
+                "kompresor-1": "tanabe-h-74",
+                "kompresor-2": "tanabe-h-74",
+                "botol-angin-1": "botol-angin",
+                "botol-angin-2": "botol-angin"
+              },
+              "flow": {
+                "aktif": false,
+                "links": 59,
+                "warnings": []
+              }
+            },
+            "missingOptionalData": [
+              "model/zona/fwg.json"
+            ],
+            "ownerDecision": "PENDING",
+            "limits": [
+              "Tata letak, dimensi, DN dan topologi adalah representatif/estimasi, bukan instalasi kapal tertentu.",
+              "Model selain LOD Shinko tetap bentuk perwakilan; preview ini tidak mengganti label menjadi OEM terverifikasi.",
+              "Sumber PR76 tidak digabung otomatis; hanya path paket/skill diadopsi pada commit sumber yang dicatat.",
+              "QA sumber historis tetap historis. Pemeriksaan integrasi dan visual revision ini harus dicatat terpisah.",
+              "Gerak aliran adalah ilustrasi ESTIMATED putus-putus dari pustaka bersama; bukan solver thermofluid.",
+              "Zona FWG belum ada pada source snapshot; tidak dibuat placeholder."
+            ]
+          },
+          "camera": {
+            "pos": [
+              20.4,
+              12.219999999999999,
+              -3.4
+            ],
+            "target": [
+              14,
+              6.600000083446503,
+              0
+            ],
+            "animating": false,
+            "overview": null,
+            "aspect": 0.46208530805687204,
+            "fov": 68,
+            "framing": {
+              "corners": [],
+              "inside": false
+            }
+          },
+          "webgl": 1,
+          "canonicalMachineProbe": false,
+          "overflow": false,
+          "buttons": [
+            {
+              "label": "Sistem",
+              "inside": true
+            },
+            {
+              "label": "Telusuri",
+              "inside": true
+            },
+            {
+              "label": "Slot",
+              "inside": true
+            },
+            {
+              "label": "Label",
+              "inside": true
+            },
+            {
+              "label": "X-ray",
+              "inside": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "run": "portrait",
+      "name": "controls-and-viewport",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "systems": 5,
+        "xray": true,
+        "p": {
+          "room": {
+            "mode": "native-room",
+            "canvases": 1,
+            "ready": true,
+            "status": {
+              "mode": "pov",
+              "level": "geladak-3",
+              "sistem": "air-laut",
+              "xray": false,
+              "label": true,
+              "alir": true,
+              "tur": null,
+              "ringkasan": {
+                "ok": 49,
+                "bentrok": 0,
+                "putus": 0,
+                "panjang_m": 284.559969,
+                "link": 49
+              },
+              "frames": 4,
+              "ao": {
+                "ms": 970,
+                "voxel": 0.14,
+                "sel": 4310625,
+                "vertex": 621896,
+                "mesh": 620
+              },
+              "kalori": {
+                "frame": 38,
+                "calls": 202,
+                "triangles": 317820,
+                "points": 0,
+                "lines": 0
+              },
+              "isi": {
+                "mesin-induk": "mesin-induk-2tak-estimasi",
+                "generator-1": "man-l23-30h",
+                "generator-2": "man-l23-30h",
+                "generator-3": "man-l23-30h",
+                "pompa-air-laut-1": "shinko-gj-80-25",
+                "pompa-air-laut-2": "shinko-gj-80-25",
+                "pompa-air-tawar-1": "pompa-sentrifugal-generik",
+                "pompa-air-tawar-2": "pompa-sentrifugal-generik",
+                "pompa-lo-1": "pompa-ulir-generik",
+                "pompa-lo-2": "pompa-ulir-generik",
+                "saringan-1": "saringan-air-laut",
+                "saringan-2": "saringan-air-laut",
+                "cooler-lo": "cooler-shell-tube",
+                "cooler-jw": "cooler-shell-tube",
+                "katup-termostatik": "katup-termostatik-3-arah",
+                "tangki-ekspansi": "tangki-ekspansi",
+                "filter-lo": "filter-oli-duplex",
+                "purifier-lo": "alfa-laval-mab-206s-24",
+                "kompresor-1": "tanabe-h-74",
+                "kompresor-2": "tanabe-h-74",
+                "botol-angin-1": "botol-angin",
+                "botol-angin-2": "botol-angin"
+              },
+              "flow": {
+                "aktif": true,
+                "links": 59,
+                "warnings": []
+              }
+            },
+            "missingOptionalData": [
+              "model/zona/fwg.json"
+            ],
+            "ownerDecision": "PENDING",
+            "limits": [
+              "Tata letak, dimensi, DN dan topologi adalah representatif/estimasi, bukan instalasi kapal tertentu.",
+              "Model selain LOD Shinko tetap bentuk perwakilan; preview ini tidak mengganti label menjadi OEM terverifikasi.",
+              "Sumber PR76 tidak digabung otomatis; hanya path paket/skill diadopsi pada commit sumber yang dicatat.",
+              "QA sumber historis tetap historis. Pemeriksaan integrasi dan visual revision ini harus dicatat terpisah.",
+              "Gerak aliran adalah ilustrasi ESTIMATED putus-putus dari pustaka bersama; bukan solver thermofluid.",
+              "Zona FWG belum ada pada source snapshot; tidak dibuat placeholder."
+            ]
+          },
+          "camera": {
+            "pos": [
+              20.4,
+              12.219999999999999,
+              -3.4
+            ],
+            "target": [
+              14,
+              6.600000083446503,
+              0
+            ],
+            "animating": false,
+            "overview": null,
+            "aspect": 0.46208530805687204,
+            "fov": 68,
+            "framing": {
+              "corners": [],
+              "inside": false
+            }
+          },
+          "webgl": 1,
+          "canonicalMachineProbe": false,
+          "overflow": false,
+          "buttons": [
+            {
+              "label": "Sistem",
+              "inside": true
+            },
+            {
+              "label": "Telusuri",
+              "inside": true
+            },
+            {
+              "label": "Slot",
+              "inside": true
+            },
+            {
+              "label": "Label",
+              "inside": true
+            },
+            {
+              "label": "X-ray",
+              "inside": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "run": "portrait",
+      "name": "tour-close-reopen",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "first": true,
+        "closed": 0,
+        "reopened": true,
+        "state": {
+          "sistem": "air-laut",
+          "i": 3,
+          "pilihan": {
+            "az": 90,
+            "el": 22,
+            "jarak": 6.04,
+            "terlihat": 1,
+            "kandidat": 48
+          }
+        }
+      }
+    },
+    {
+      "run": "portrait",
+      "name": "overview-framing",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "camera": {
+          "pos": [
+            -31.049391451555167,
+            57.38295044701776,
+            63.88822787675095
+          ],
+          "target": [
+            14,
+            6.600000083446503,
+            0
+          ],
+          "animating": false,
+          "overview": "3/4",
+          "aspect": 0.46208530805687204,
+          "fov": 52,
+          "framing": {
+            "corners": [
+              [
+                -0.8016787435117116,
+                -0.13252878881012306,
+                0.9995668829358498
+              ],
+              [
+                -0.27095717085406895,
+                -0.3978579738485889,
+                0.999382840920829
+              ],
+              [
+                -0.8816680334148703,
+                0.16916286390659388,
+                0.9994655304591334
+              ],
+              [
+                -0.30347875672239594,
+                -0.06679075932487452,
+                0.9992388315902778
+              ],
+              [
+                0.20168226470737116,
+                0.044387000090710546,
+                0.9996895981896341
+              ],
+              [
+                0.8146993991466864,
+                -0.15631380333575548,
+                0.999550384780926
+              ],
+              [
+                0.21916378818712842,
+                0.3218075404104135,
+                0.9996121879888052
+              ],
+              [
+                0.8974422091616717,
+                0.14835983861350827,
+                0.9994455433860886
+              ]
+            ],
+            "inside": true
+          }
+        }
+      }
+    },
+    {
+      "run": "portrait",
+      "name": "runtime-errors-and-single-renderer",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "p": {
+          "room": {
+            "mode": "native-room",
+            "canvases": 1,
+            "ready": true,
+            "status": {
+              "mode": "orbit",
+              "level": "geladak-3",
+              "sistem": null,
+              "xray": false,
+              "label": true,
+              "alir": true,
+              "tur": null,
+              "ringkasan": {
+                "ok": 49,
+                "bentrok": 0,
+                "putus": 0,
+                "panjang_m": 284.559969,
+                "link": 49
+              },
+              "frames": 13,
+              "ao": {
+                "ms": 970,
+                "voxel": 0.14,
+                "sel": 4310625,
+                "vertex": 621896,
+                "mesh": 620
+              },
+              "kalori": {
+                "frame": 47,
+                "calls": 1336,
+                "triangles": 615474,
+                "points": 0,
+                "lines": 0
+              },
+              "isi": {
+                "mesin-induk": "mesin-induk-2tak-estimasi",
+                "generator-1": "man-l23-30h",
+                "generator-2": "man-l23-30h",
+                "generator-3": "man-l23-30h",
+                "pompa-air-laut-1": "shinko-gj-80-25",
+                "pompa-air-laut-2": "shinko-gj-80-25",
+                "pompa-air-tawar-1": "pompa-sentrifugal-generik",
+                "pompa-air-tawar-2": "pompa-sentrifugal-generik",
+                "pompa-lo-1": "pompa-ulir-generik",
+                "pompa-lo-2": "pompa-ulir-generik",
+                "saringan-1": "saringan-air-laut",
+                "saringan-2": "saringan-air-laut",
+                "cooler-lo": "cooler-shell-tube",
+                "cooler-jw": "cooler-shell-tube",
+                "katup-termostatik": "katup-termostatik-3-arah",
+                "tangki-ekspansi": "tangki-ekspansi",
+                "filter-lo": "filter-oli-duplex",
+                "purifier-lo": "alfa-laval-mab-206s-24",
+                "kompresor-1": "tanabe-h-74",
+                "kompresor-2": "tanabe-h-74",
+                "botol-angin-1": "botol-angin",
+                "botol-angin-2": "botol-angin"
+              },
+              "flow": {
+                "aktif": false,
+                "links": 59,
+                "warnings": []
+              }
+            },
+            "missingOptionalData": [
+              "model/zona/fwg.json"
+            ],
+            "ownerDecision": "PENDING",
+            "limits": [
+              "Tata letak, dimensi, DN dan topologi adalah representatif/estimasi, bukan instalasi kapal tertentu.",
+              "Model selain LOD Shinko tetap bentuk perwakilan; preview ini tidak mengganti label menjadi OEM terverifikasi.",
+              "Sumber PR76 tidak digabung otomatis; hanya path paket/skill diadopsi pada commit sumber yang dicatat.",
+              "QA sumber historis tetap historis. Pemeriksaan integrasi dan visual revision ini harus dicatat terpisah.",
+              "Gerak aliran adalah ilustrasi ESTIMATED putus-putus dari pustaka bersama; bukan solver thermofluid.",
+              "Zona FWG belum ada pada source snapshot; tidak dibuat placeholder."
+            ]
+          },
+          "camera": {
+            "pos": [
+              -31.049391451555167,
+              57.38295044701776,
+              63.88822787675095
+            ],
+            "target": [
+              14,
+              6.600000083446503,
+              0
+            ],
+            "animating": false,
+            "overview": "3/4",
+            "aspect": 0.46208530805687204,
+            "fov": 52,
+            "framing": {
+              "corners": [
+                [
+                  -0.8016787435117116,
+                  -0.13252878881012306,
+                  0.9995668829358498
+                ],
+                [
+                  -0.27095717085406895,
+                  -0.3978579738485889,
+                  0.999382840920829
+                ],
+                [
+                  -0.8816680334148703,
+                  0.16916286390659388,
+                  0.9994655304591334
+                ],
+                [
+                  -0.30347875672239594,
+                  -0.06679075932487452,
+                  0.9992388315902778
+                ],
+                [
+                  0.20168226470737116,
+                  0.044387000090710546,
+                  0.9996895981896341
+                ],
+                [
+                  0.8146993991466864,
+                  -0.15631380333575548,
+                  0.999550384780926
+                ],
+                [
+                  0.21916378818712842,
+                  0.3218075404104135,
+                  0.9996121879888052
+                ],
+                [
+                  0.8974422091616717,
+                  0.14835983861350827,
+                  0.9994455433860886
+                ]
+              ],
+              "inside": true
+            }
+          },
+          "webgl": 1,
+          "canonicalMachineProbe": false,
+          "overflow": false,
+          "buttons": [
+            {
+              "label": "Sistem",
+              "inside": true
+            },
+            {
+              "label": "Telusuri",
+              "inside": true
+            },
+            {
+              "label": "Slot",
+              "inside": true
+            },
+            {
+              "label": "Label",
+              "inside": true
+            },
+            {
+              "label": "X-ray",
+              "inside": true
+            }
+          ]
+        },
+        "errors": [],
+        "blocked": []
+      }
+    },
+    {
+      "run": "landscape",
+      "name": "actual-canonical-native-load",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "p": {
+          "room": {
+            "mode": "native-room",
+            "canvases": 1,
+            "ready": true,
+            "status": {
+              "mode": "pov",
+              "level": "geladak-3",
+              "sistem": null,
+              "xray": false,
+              "label": true,
+              "alir": true,
+              "tur": null,
+              "ringkasan": {
+                "ok": 49,
+                "bentrok": 0,
+                "putus": 0,
+                "panjang_m": 284.559969,
+                "link": 49
+              },
+              "frames": 3,
+              "ao": {
+                "ms": 1448,
+                "voxel": 0.14,
+                "sel": 4310625,
+                "vertex": 621896,
+                "mesh": 620
+              },
+              "kalori": {
+                "frame": 37,
+                "calls": 588,
+                "triangles": 466610,
+                "points": 0,
+                "lines": 0
+              },
+              "isi": {
+                "mesin-induk": "mesin-induk-2tak-estimasi",
+                "generator-1": "man-l23-30h",
+                "generator-2": "man-l23-30h",
+                "generator-3": "man-l23-30h",
+                "pompa-air-laut-1": "shinko-gj-80-25",
+                "pompa-air-laut-2": "shinko-gj-80-25",
+                "pompa-air-tawar-1": "pompa-sentrifugal-generik",
+                "pompa-air-tawar-2": "pompa-sentrifugal-generik",
+                "pompa-lo-1": "pompa-ulir-generik",
+                "pompa-lo-2": "pompa-ulir-generik",
+                "saringan-1": "saringan-air-laut",
+                "saringan-2": "saringan-air-laut",
+                "cooler-lo": "cooler-shell-tube",
+                "cooler-jw": "cooler-shell-tube",
+                "katup-termostatik": "katup-termostatik-3-arah",
+                "tangki-ekspansi": "tangki-ekspansi",
+                "filter-lo": "filter-oli-duplex",
+                "purifier-lo": "alfa-laval-mab-206s-24",
+                "kompresor-1": "tanabe-h-74",
+                "kompresor-2": "tanabe-h-74",
+                "botol-angin-1": "botol-angin",
+                "botol-angin-2": "botol-angin"
+              },
+              "flow": {
+                "aktif": false,
+                "links": 59,
+                "warnings": []
+              }
+            },
+            "missingOptionalData": [
+              "model/zona/fwg.json"
+            ],
+            "ownerDecision": "PENDING",
+            "limits": [
+              "Tata letak, dimensi, DN dan topologi adalah representatif/estimasi, bukan instalasi kapal tertentu.",
+              "Model selain LOD Shinko tetap bentuk perwakilan; preview ini tidak mengganti label menjadi OEM terverifikasi.",
+              "Sumber PR76 tidak digabung otomatis; hanya path paket/skill diadopsi pada commit sumber yang dicatat.",
+              "QA sumber historis tetap historis. Pemeriksaan integrasi dan visual revision ini harus dicatat terpisah.",
+              "Gerak aliran adalah ilustrasi ESTIMATED putus-putus dari pustaka bersama; bukan solver thermofluid.",
+              "Zona FWG belum ada pada source snapshot; tidak dibuat placeholder."
+            ]
+          },
+          "camera": {
+            "pos": [
+              20.4,
+              12.219999999999999,
+              -3.4
+            ],
+            "target": [
+              14,
+              6.600000083446503,
+              0
+            ],
+            "animating": false,
+            "overview": null,
+            "aspect": 2.164102564102564,
+            "fov": 68,
+            "framing": {
+              "corners": [],
+              "inside": false
+            }
+          },
+          "webgl": 1,
+          "canonicalMachineProbe": false,
+          "overflow": false,
+          "buttons": [
+            {
+              "label": "Sistem",
+              "inside": true
+            },
+            {
+              "label": "Telusuri",
+              "inside": true
+            },
+            {
+              "label": "Slot",
+              "inside": true
+            },
+            {
+              "label": "Label",
+              "inside": true
+            },
+            {
+              "label": "X-ray",
+              "inside": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "run": "landscape",
+      "name": "controls-and-viewport",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "systems": 5,
+        "xray": true,
+        "p": {
+          "room": {
+            "mode": "native-room",
+            "canvases": 1,
+            "ready": true,
+            "status": {
+              "mode": "pov",
+              "level": "geladak-3",
+              "sistem": "air-laut",
+              "xray": false,
+              "label": true,
+              "alir": true,
+              "tur": null,
+              "ringkasan": {
+                "ok": 49,
+                "bentrok": 0,
+                "putus": 0,
+                "panjang_m": 284.559969,
+                "link": 49
+              },
+              "frames": 4,
+              "ao": {
+                "ms": 1448,
+                "voxel": 0.14,
+                "sel": 4310625,
+                "vertex": 621896,
+                "mesh": 620
+              },
+              "kalori": {
+                "frame": 38,
+                "calls": 588,
+                "triangles": 466610,
+                "points": 0,
+                "lines": 0
+              },
+              "isi": {
+                "mesin-induk": "mesin-induk-2tak-estimasi",
+                "generator-1": "man-l23-30h",
+                "generator-2": "man-l23-30h",
+                "generator-3": "man-l23-30h",
+                "pompa-air-laut-1": "shinko-gj-80-25",
+                "pompa-air-laut-2": "shinko-gj-80-25",
+                "pompa-air-tawar-1": "pompa-sentrifugal-generik",
+                "pompa-air-tawar-2": "pompa-sentrifugal-generik",
+                "pompa-lo-1": "pompa-ulir-generik",
+                "pompa-lo-2": "pompa-ulir-generik",
+                "saringan-1": "saringan-air-laut",
+                "saringan-2": "saringan-air-laut",
+                "cooler-lo": "cooler-shell-tube",
+                "cooler-jw": "cooler-shell-tube",
+                "katup-termostatik": "katup-termostatik-3-arah",
+                "tangki-ekspansi": "tangki-ekspansi",
+                "filter-lo": "filter-oli-duplex",
+                "purifier-lo": "alfa-laval-mab-206s-24",
+                "kompresor-1": "tanabe-h-74",
+                "kompresor-2": "tanabe-h-74",
+                "botol-angin-1": "botol-angin",
+                "botol-angin-2": "botol-angin"
+              },
+              "flow": {
+                "aktif": true,
+                "links": 59,
+                "warnings": []
+              }
+            },
+            "missingOptionalData": [
+              "model/zona/fwg.json"
+            ],
+            "ownerDecision": "PENDING",
+            "limits": [
+              "Tata letak, dimensi, DN dan topologi adalah representatif/estimasi, bukan instalasi kapal tertentu.",
+              "Model selain LOD Shinko tetap bentuk perwakilan; preview ini tidak mengganti label menjadi OEM terverifikasi.",
+              "Sumber PR76 tidak digabung otomatis; hanya path paket/skill diadopsi pada commit sumber yang dicatat.",
+              "QA sumber historis tetap historis. Pemeriksaan integrasi dan visual revision ini harus dicatat terpisah.",
+              "Gerak aliran adalah ilustrasi ESTIMATED putus-putus dari pustaka bersama; bukan solver thermofluid.",
+              "Zona FWG belum ada pada source snapshot; tidak dibuat placeholder."
+            ]
+          },
+          "camera": {
+            "pos": [
+              20.4,
+              12.219999999999999,
+              -3.4
+            ],
+            "target": [
+              14,
+              6.600000083446503,
+              0
+            ],
+            "animating": false,
+            "overview": null,
+            "aspect": 2.164102564102564,
+            "fov": 68,
+            "framing": {
+              "corners": [],
+              "inside": false
+            }
+          },
+          "webgl": 1,
+          "canonicalMachineProbe": false,
+          "overflow": false,
+          "buttons": [
+            {
+              "label": "Sistem",
+              "inside": true
+            },
+            {
+              "label": "Telusuri",
+              "inside": true
+            },
+            {
+              "label": "Slot",
+              "inside": true
+            },
+            {
+              "label": "Label",
+              "inside": true
+            },
+            {
+              "label": "X-ray",
+              "inside": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "run": "landscape",
+      "name": "tour-close-reopen",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "first": true,
+        "closed": 0,
+        "reopened": true,
+        "state": {
+          "sistem": "air-laut",
+          "i": 3,
+          "pilihan": {
+            "az": 90,
+            "el": 22,
+            "jarak": 3.03,
+            "terlihat": 1,
+            "kandidat": 48
+          }
+        }
+      }
+    },
+    {
+      "run": "landscape",
+      "name": "overview-framing",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "camera": {
+          "pos": [
+            -23.783487396635252,
+            49.19229496692624,
+            53.58385485340998
+          ],
+          "target": [
+            14,
+            6.600000083446503,
+            0
+          ],
+          "animating": false,
+          "overview": "3/4",
+          "aspect": 2.164102564102564,
+          "fov": 52,
+          "framing": {
+            "corners": [
+              [
+                -0.2020218680279555,
+                -0.15640978615620568,
+                0.9994263426959458
+              ],
+              [
+                -0.07058527651480757,
+                -0.4853971444797973,
+                0.99916134075503
+              ],
+              [
+                -0.2262468199280399,
+                0.2033003362666103,
+                0.9992825852466466
+              ],
+              [
+                -0.08120168472916978,
+                -0.08369679034117516,
+                0.9989411690851853
+              ],
+              [
+                0.049740828400990256,
+                0.0512692279718004,
+                0.9995936297981365
+              ],
+              [
+                0.20590567344804708,
+                -0.18502223661974573,
+                0.9994032951389034
+              ],
+              [
+                0.05478862522583735,
+                0.3767675575941998,
+                0.9994889445002916
+              ],
+              [
+                0.23112915960956024,
+                0.1789452933085065,
+                0.9992536121158794
+              ]
+            ],
+            "inside": true
+          }
+        }
+      }
+    },
+    {
+      "run": "landscape",
+      "name": "runtime-errors-and-single-renderer",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "p": {
+          "room": {
+            "mode": "native-room",
+            "canvases": 1,
+            "ready": true,
+            "status": {
+              "mode": "orbit",
+              "level": "geladak-3",
+              "sistem": null,
+              "xray": false,
+              "label": true,
+              "alir": true,
+              "tur": null,
+              "ringkasan": {
+                "ok": 49,
+                "bentrok": 0,
+                "putus": 0,
+                "panjang_m": 284.559969,
+                "link": 49
+              },
+              "frames": 13,
+              "ao": {
+                "ms": 1448,
+                "voxel": 0.14,
+                "sel": 4310625,
+                "vertex": 621896,
+                "mesh": 620
+              },
+              "kalori": {
+                "frame": 47,
+                "calls": 1336,
+                "triangles": 615474,
+                "points": 0,
+                "lines": 0
+              },
+              "isi": {
+                "mesin-induk": "mesin-induk-2tak-estimasi",
+                "generator-1": "man-l23-30h",
+                "generator-2": "man-l23-30h",
+                "generator-3": "man-l23-30h",
+                "pompa-air-laut-1": "shinko-gj-80-25",
+                "pompa-air-laut-2": "shinko-gj-80-25",
+                "pompa-air-tawar-1": "pompa-sentrifugal-generik",
+                "pompa-air-tawar-2": "pompa-sentrifugal-generik",
+                "pompa-lo-1": "pompa-ulir-generik",
+                "pompa-lo-2": "pompa-ulir-generik",
+                "saringan-1": "saringan-air-laut",
+                "saringan-2": "saringan-air-laut",
+                "cooler-lo": "cooler-shell-tube",
+                "cooler-jw": "cooler-shell-tube",
+                "katup-termostatik": "katup-termostatik-3-arah",
+                "tangki-ekspansi": "tangki-ekspansi",
+                "filter-lo": "filter-oli-duplex",
+                "purifier-lo": "alfa-laval-mab-206s-24",
+                "kompresor-1": "tanabe-h-74",
+                "kompresor-2": "tanabe-h-74",
+                "botol-angin-1": "botol-angin",
+                "botol-angin-2": "botol-angin"
+              },
+              "flow": {
+                "aktif": false,
+                "links": 59,
+                "warnings": []
+              }
+            },
+            "missingOptionalData": [
+              "model/zona/fwg.json"
+            ],
+            "ownerDecision": "PENDING",
+            "limits": [
+              "Tata letak, dimensi, DN dan topologi adalah representatif/estimasi, bukan instalasi kapal tertentu.",
+              "Model selain LOD Shinko tetap bentuk perwakilan; preview ini tidak mengganti label menjadi OEM terverifikasi.",
+              "Sumber PR76 tidak digabung otomatis; hanya path paket/skill diadopsi pada commit sumber yang dicatat.",
+              "QA sumber historis tetap historis. Pemeriksaan integrasi dan visual revision ini harus dicatat terpisah.",
+              "Gerak aliran adalah ilustrasi ESTIMATED putus-putus dari pustaka bersama; bukan solver thermofluid.",
+              "Zona FWG belum ada pada source snapshot; tidak dibuat placeholder."
+            ]
+          },
+          "camera": {
+            "pos": [
+              -23.783487396635252,
+              49.19229496692624,
+              53.58385485340998
+            ],
+            "target": [
+              14,
+              6.600000083446503,
+              0
+            ],
+            "animating": false,
+            "overview": "3/4",
+            "aspect": 2.164102564102564,
+            "fov": 52,
+            "framing": {
+              "corners": [
+                [
+                  -0.2020218680279555,
+                  -0.15640978615620568,
+                  0.9994263426959458
+                ],
+                [
+                  -0.07058527651480757,
+                  -0.4853971444797973,
+                  0.99916134075503
+                ],
+                [
+                  -0.2262468199280399,
+                  0.2033003362666103,
+                  0.9992825852466466
+                ],
+                [
+                  -0.08120168472916978,
+                  -0.08369679034117516,
+                  0.9989411690851853
+                ],
+                [
+                  0.049740828400990256,
+                  0.0512692279718004,
+                  0.9995936297981365
+                ],
+                [
+                  0.20590567344804708,
+                  -0.18502223661974573,
+                  0.9994032951389034
+                ],
+                [
+                  0.05478862522583735,
+                  0.3767675575941998,
+                  0.9994889445002916
+                ],
+                [
+                  0.23112915960956024,
+                  0.1789452933085065,
+                  0.9992536121158794
+                ]
+              ],
+              "inside": true
+            }
+          },
+          "webgl": 1,
+          "canonicalMachineProbe": false,
+          "overflow": false,
+          "buttons": [
+            {
+              "label": "Sistem",
+              "inside": true
+            },
+            {
+              "label": "Telusuri",
+              "inside": true
+            },
+            {
+              "label": "Slot",
+              "inside": true
+            },
+            {
+              "label": "Label",
+              "inside": true
+            },
+            {
+              "label": "X-ray",
+              "inside": true
+            }
+          ]
+        },
+        "errors": [],
+        "blocked": []
+      }
+    }
+  ],
+  "screens": [
+    {
+      "run": "desktop",
+      "file": "qa-loaded-desktop-tour-pump.png",
+      "sha256": "cbba68a3501dc0433a6593d00b3a036298d5db43a2d597bc80a0c45eb730c28c"
+    },
+    {
+      "run": "desktop",
+      "file": "qa-loaded-desktop-overview.png",
+      "sha256": "9bc2412793b911e38de9e2f0febf1cbbef1a7c8f77ca9f09df5ce7ecdc051d95"
+    },
+    {
+      "run": "portrait",
+      "file": "qa-loaded-portrait-overview.png",
+      "sha256": "7e1d251afc623c00722bdc615d919961d7a8f95c3ea48c26d9d879f8bc8db69b"
+    },
+    {
+      "run": "landscape",
+      "file": "qa-loaded-landscape-overview.png",
+      "sha256": "9713bc95e31701baa53233a713eddf44b7dfda1618d7ec6e48d5f651c9e1b756"
+    }
+  ]
+}

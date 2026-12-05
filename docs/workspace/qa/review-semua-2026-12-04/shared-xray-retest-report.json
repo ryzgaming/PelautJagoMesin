@@ -1,0 +1,1334 @@
+{
+  "started": "2026-12-03T18:49:14.216Z",
+  "baseCommit": "82281e1e85718c4f8d0d6f8c5731dfce9936b367",
+  "method": "Actual pinned private R04 source assembled in memory with current canonical shared viewer and Tempa libraries, sandbox allow-scripts iframe, Chromium native WebGL via SwiftShader; external requests blocked. Test-only object handle for six camera views and observations, no model or simulation edits. Viewports are emulation, not physical phones. No live Alur authentication.",
+  "sourceHashes": {
+    "apps/alur-workflow/src/features/publisher/review-runtime/assemble.ts": "5272fdb3f3e8217527308169f959e7795be851c846d60af4c02a064d862ba4d9",
+    "apps/alur-workflow/src/features/publisher/review-runtime/viewer.html": "b9c0e8bf501c68473ab51916321baeb8b4afde48d471cb8f097888d196e681e7",
+    "apps/alur-workflow/src/features/publisher/review-runtime/tours.json": "931cf36214f0b9b927ad5ab908788a58063e42db64646f831b073ae2eb3a8112",
+    ".agents/skills/tempa/references/preset-material.json": "2aeb52edf59232ae7e1b175ef6179189704fea732d28b8e56b6f1641ddd6a439",
+    ".agents/skills/tempa/scripts/tempa-material.js": "2f3ed9c588efee9da206c2caed226045d011127cb7aa76b48d286f972d3dbb8e",
+    ".agents/skills/tempa/scripts/tempa-stage.js": "bca4d010a8eb0648e2e3826b732556fef7c3fd916b91a508d4337bba86505acb",
+    ".agents/skills/tempa/scripts/tempa-casting.js": "8ec3b0aa8e549bccc5290f563fe23404f40ed7a0b9ea366c4f757d7902ad7cfa",
+    ".agents/skills/tempa/scripts/contact-ao.js": "9df51be997cc97f55026bba2ee01ea311f2fa25d95001408f348e7b1f9129d1a",
+    "private-pinned:shinko-gj-sim": "528f8210220663be660349b86f6f4eb9f0199425f0b56ac5cd68bcfef66050a2",
+    "private-pinned:tanabe-h74": "fa45bfa20eff0f84d5f734c52a9804d6ce3479a84576167a3c453cda10b7b0cc",
+    "private-pinned:alfa-laval-mab206s": "6614c1c1dac70b26812c959844d5d8580322fff82c3fb2aa2550e1fcdfb275cc"
+  },
+  "checks": [
+    {
+      "run": "shared-xray-retest-shinko-gj-sim",
+      "id": "xray-zero-before-tour-restores-after-exit",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "beforeViewport": [
+          390,
+          844
+        ],
+        "before": {
+          "renderer": "WebGL",
+          "started": false,
+          "playing": false,
+          "time": 0,
+          "xray": false,
+          "opacity": 0,
+          "coverOpacity": 1,
+          "cut": false,
+          "assembly": null,
+          "gauges": [
+            {
+              "id": "GJ_GAUGE_1__R06-POINTER",
+              "value": 0,
+              "angle": 1.5579483578053124,
+              "rotation": [
+                0,
+                0,
+                0.7025497791890608,
+                0.7116346027009942
+              ]
+            },
+            {
+              "id": "GJ_GAUGE_2__R06-POINTER",
+              "value": 0,
+              "angle": 2.947948148259687,
+              "rotation": [
+                0,
+                0,
+                0.9953163863071159,
+                0.09667104607142744
+              ]
+            }
+          ],
+          "drops": 0,
+          "dropPositions": [],
+          "routes": [],
+          "tourSteps": 6,
+          "duration": 73
+        },
+        "steps": [
+          {
+            "index": 0,
+            "expected": 0,
+            "pass": true,
+            "q": {
+              "r": {
+                "renderer": "WebGL",
+                "started": false,
+                "playing": false,
+                "time": 0,
+                "xray": false,
+                "opacity": 0,
+                "coverOpacity": 1,
+                "cut": false,
+                "assembly": null,
+                "gauges": [
+                  {
+                    "id": "GJ_GAUGE_1__R06-POINTER",
+                    "value": 0,
+                    "angle": 1.5579483578053124,
+                    "rotation": [
+                      0,
+                      0,
+                      0.7025497791890608,
+                      0.7116346027009942
+                    ]
+                  },
+                  {
+                    "id": "GJ_GAUGE_2__R06-POINTER",
+                    "value": 0,
+                    "angle": 2.947948148259687,
+                    "rotation": [
+                      0,
+                      0,
+                      0.9953163863071159,
+                      0.09667104607142744
+                    ]
+                  }
+                ],
+                "drops": 0,
+                "dropPositions": [],
+                "routes": [],
+                "tourSteps": 6,
+                "duration": 73
+              },
+              "t": {
+                "active": true,
+                "step": 0,
+                "playing": false,
+                "time": 0,
+                "simTime": 0,
+                "simPlaying": false,
+                "started": false,
+                "cut": {
+                  "enabled": false,
+                  "axis": "z",
+                  "side": -1,
+                  "percent": 50,
+                  "scope": "machine",
+                  "mode": "housing"
+                },
+                "fault": null,
+                "renderer": "WebGL",
+                "position": [
+                  -0.5886391961435382,
+                  1.0404960372403433,
+                  0.8185485423403512
+                ],
+                "target": [
+                  0.06099999323487282,
+                  0.3890577629208565,
+                  0.01605307310819626
+                ],
+                "fov": 36,
+                "ids": 168,
+                "activeRoutes": 0,
+                "palette": [
+                  {
+                    "id": "hydraulic",
+                    "medium": "pumped_water",
+                    "color": "#1E88E5"
+                  }
+                ]
+              },
+              "annotation": {
+                "enabled": true,
+                "visible": true,
+                "placement": {
+                  "step": "system-01",
+                  "kind": "node",
+                  "id": "GJ_CASING_01",
+                  "copy": "Ilustrasi priming: casing dan suction line terisi air.",
+                  "anchor": [
+                    194.99999999999991,
+                    290.5
+                  ],
+                  "leaderStart": [
+                    194.99999999999991,
+                    78
+                  ],
+                  "leaderLength": 212.5,
+                  "rect": [
+                    107,
+                    16,
+                    176,
+                    59
+                  ],
+                  "stage": [
+                    390,
+                    581
+                  ]
+                },
+                "leader": true
+              },
+              "covers": [
+                {
+                  "id": "GJ_CASING_01",
+                  "opacity": 1
+                },
+                {
+                  "id": "GJ_COVER_02",
+                  "opacity": 1
+                },
+                {
+                  "id": "GJ_CASE_FEET",
+                  "opacity": 1
+                },
+                {
+                  "id": "GJ_CASE_FEET",
+                  "opacity": 1
+                },
+                {
+                  "id": "GJ_CASE_FEET",
+                  "opacity": 1
+                },
+                {
+                  "id": "GJ_HOUSING_07",
+                  "opacity": 1
+                },
+                {
+                  "id": "GJ_HOUSING_07",
+                  "opacity": 1
+                },
+                {
+                  "id": "GJ_GUARD",
+                  "opacity": 1
+                },
+                {
+                  "id": "GJ_GUARD",
+                  "opacity": 1
+                },
+                {
+                  "id": "GJ_MOTOR",
+                  "opacity": 1
+                },
+                {
+                  "id": "GJ_MOTOR",
+                  "opacity": 1
+                },
+                {
+                  "id": "GJ_MOTOR__R05-FRAME",
+                  "opacity": 1
+                },
+                {
+                  "id": "GJ_MOTOR__R05-FINS",
+                  "opacity": 1
+                },
+                {
+                  "id": "GJ_TERMINAL__R05-LID",
+                  "opacity": 1
+                },
+                {
+                  "id": "GJ_TERMINAL__R05-BOX",
+                  "opacity": 1
+                },
+                {
+                  "id": "GJ_FAN_COWL",
+                  "opacity": 1
+                },
+                {
+                  "id": "GJ_FAN_COWL",
+                  "opacity": 1
+                },
+                {
+                  "id": "GJ_GAUGE_1__R06-CASE",
+                  "opacity": 1
+                },
+                {
+                  "id": "GJ_GAUGE_2__R06-CASE",
+                  "opacity": 1
+                }
+              ]
+            }
+          },
+          {
+            "index": 1,
+            "expected": 0.65,
+            "pass": true,
+            "q": {
+              "r": {
+                "renderer": "WebGL",
+                "started": true,
+                "playing": false,
+                "time": 0,
+                "xray": true,
+                "opacity": 65,
+                "coverOpacity": 0.4345,
+                "cut": false,
+                "assembly": null,
+                "gauges": [
+                  {
+                    "id": "GJ_GAUGE_1__R06-POINTER",
+                    "value": 0,
+                    "angle": 1.5579483578053124,
+                    "rotation": [
+                      0,
+                      0,
+                      0.7025497791890608,
+                      0.7116346027009942
+                    ]
+                  },
+                  {
+                    "id": "GJ_GAUGE_2__R06-POINTER",
+                    "value": 0,
+                    "angle": 2.947948148259687,
+                    "rotation": [
+                      0,
+                      0,
+                      0.9953163863071159,
+                      0.09667104607142744
+                    ]
+                  }
+                ],
+                "drops": 0,
+                "dropPositions": [],
+                "routes": [
+                  {
+                    "id": "hydraulic",
+                    "color": "#1E88E5"
+                  }
+                ],
+                "tourSteps": 6,
+                "duration": 73
+              },
+              "t": {
+                "active": true,
+                "step": 1,
+                "playing": false,
+                "time": 10,
+                "simTime": 0,
+                "simPlaying": false,
+                "started": true,
+                "cut": {
+                  "enabled": false,
+                  "axis": "z",
+                  "side": -1,
+                  "percent": 50,
+                  "scope": "machine",
+                  "mode": "housing"
+                },
+                "fault": null,
+                "renderer": "WebGL",
+                "position": [
+                  -0.5124109776725373,
+                  0.9260294213083233,
+                  0.7219194492182707
+                ],
+                "target": [
+                  0.07200000062584877,
+                  0.3399999984831193,
+                  5.437911260175454e-9
+                ],
+                "fov": 36,
+                "ids": 168,
+                "activeRoutes": 1,
+                "palette": [
+                  {
+                    "id": "hydraulic",
+                    "medium": "pumped_water",
+                    "color": "#1E88E5"
+                  }
+                ]
+              },
+              "annotation": {
+                "enabled": true,
+                "visible": true,
+                "placement": {
+                  "step": "system-02",
+                  "kind": "node",
+                  "id": "GJ_IMPELLER_16",
+                  "copy": "Impeller diputar motor melalui coupling dan shaft.",
+                  "anchor": [
+                    194.9999972145724,
+                    290.49999978704244
+                  ],
+                  "leaderStart": [
+                    194.9999972145724,
+                    145
+                  ],
+                  "leaderLength": 145.49999978704244,
+                  "rect": [
+                    107,
+                    83,
+                    176,
+                    59
+                  ],
+                  "stage": [
+                    390,
+                    581
+                  ]
+                },
+                "leader": true
+              },
+              "covers": [
+                {
+                  "id": "GJ_CASING_01",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_COVER_02",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_CASE_FEET",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_CASE_FEET",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_CASE_FEET",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_HOUSING_07",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_HOUSING_07",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_GUARD",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_GUARD",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_MOTOR",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_MOTOR",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_MOTOR__R05-FRAME",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_MOTOR__R05-FINS",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_TERMINAL__R05-LID",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_TERMINAL__R05-BOX",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_FAN_COWL",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_FAN_COWL",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_GAUGE_1__R06-CASE",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_GAUGE_2__R06-CASE",
+                  "opacity": 0.4345
+                }
+              ]
+            }
+          },
+          {
+            "index": 2,
+            "expected": 0.65,
+            "pass": true,
+            "q": {
+              "r": {
+                "renderer": "WebGL",
+                "started": true,
+                "playing": false,
+                "time": 3,
+                "xray": true,
+                "opacity": 65,
+                "coverOpacity": 0.4345,
+                "cut": false,
+                "assembly": null,
+                "gauges": [
+                  {
+                    "id": "GJ_GAUGE_1__R06-POINTER",
+                    "value": 0.22,
+                    "angle": 1.7238244499148536,
+                    "rotation": [
+                      0,
+                      0,
+                      0.7590887837799661,
+                      0.6509871107321955
+                    ]
+                  },
+                  {
+                    "id": "GJ_GAUGE_2__R06-POINTER",
+                    "value": 0.72,
+                    "angle": -0.4449719176172894,
+                    "rotation": [
+                      0,
+                      0,
+                      -0.22065498711432122,
+                      0.9753519245183139
+                    ]
+                  }
+                ],
+                "drops": 0,
+                "dropPositions": [],
+                "routes": [
+                  {
+                    "id": "hydraulic",
+                    "color": "#1E88E5"
+                  }
+                ],
+                "tourSteps": 6,
+                "duration": 73
+              },
+              "t": {
+                "active": true,
+                "step": 2,
+                "playing": false,
+                "time": 22,
+                "simTime": 3,
+                "simPlaying": false,
+                "started": true,
+                "cut": {
+                  "enabled": false,
+                  "axis": "z",
+                  "side": -1,
+                  "percent": 50,
+                  "scope": "machine",
+                  "mode": "housing"
+                },
+                "fault": null,
+                "renderer": "WebGL",
+                "position": [
+                  -0.3056683593729136,
+                  0.6204428648459543,
+                  0.3454726785627006
+                ],
+                "target": [
+                  -0.026000000536441803,
+                  0.3400000035762787,
+                  0
+                ],
+                "fov": 36,
+                "ids": 168,
+                "activeRoutes": 1,
+                "palette": [
+                  {
+                    "id": "hydraulic",
+                    "medium": "pumped_water",
+                    "color": "#1E88E5"
+                  }
+                ]
+              },
+              "annotation": {
+                "enabled": true,
+                "visible": true,
+                "placement": {
+                  "step": "system-03",
+                  "kind": "node",
+                  "id": "GJ_SUCT",
+                  "copy": "Air dari suction masuk ke impeller eye.",
+                  "anchor": [
+                    195,
+                    290.50000000000006
+                  ],
+                  "leaderStart": [
+                    184.14747250244164,
+                    69.9963731177915
+                  ],
+                  "leaderLength": 220.77052978442006,
+                  "rect": [
+                    8,
+                    8,
+                    176,
+                    59
+                  ],
+                  "stage": [
+                    390,
+                    581
+                  ]
+                },
+                "leader": true
+              },
+              "covers": [
+                {
+                  "id": "GJ_CASING_01",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_COVER_02",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_CASE_FEET",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_CASE_FEET",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_CASE_FEET",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_HOUSING_07",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_HOUSING_07",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_GUARD",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_GUARD",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_MOTOR",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_MOTOR",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_MOTOR__R05-FRAME",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_MOTOR__R05-FINS",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_TERMINAL__R05-LID",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_TERMINAL__R05-BOX",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_FAN_COWL",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_FAN_COWL",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_GAUGE_1__R06-CASE",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_GAUGE_2__R06-CASE",
+                  "opacity": 0.4345
+                }
+              ]
+            }
+          },
+          {
+            "index": 3,
+            "expected": 0.65,
+            "pass": true,
+            "q": {
+              "r": {
+                "renderer": "WebGL",
+                "started": true,
+                "playing": false,
+                "time": 5,
+                "xray": true,
+                "opacity": 65,
+                "coverOpacity": 0.4345,
+                "cut": false,
+                "assembly": null,
+                "gauges": [
+                  {
+                    "id": "GJ_GAUGE_1__R06-POINTER",
+                    "value": 0.22,
+                    "angle": 1.7238244499148536,
+                    "rotation": [
+                      0,
+                      0,
+                      0.7590887837799661,
+                      0.6509871107321955
+                    ]
+                  },
+                  {
+                    "id": "GJ_GAUGE_2__R06-POINTER",
+                    "value": 0.72,
+                    "angle": -0.4449719176172894,
+                    "rotation": [
+                      0,
+                      0,
+                      -0.22065498711432122,
+                      0.9753519245183139
+                    ]
+                  }
+                ],
+                "drops": 0,
+                "dropPositions": [],
+                "routes": [
+                  {
+                    "id": "hydraulic",
+                    "color": "#1E88E5"
+                  }
+                ],
+                "tourSteps": 6,
+                "duration": 73
+              },
+              "t": {
+                "active": true,
+                "step": 3,
+                "playing": false,
+                "time": 34,
+                "simTime": 5,
+                "simPlaying": false,
+                "started": true,
+                "cut": {
+                  "enabled": false,
+                  "axis": "z",
+                  "side": -1,
+                  "percent": 50,
+                  "scope": "machine",
+                  "mode": "housing"
+                },
+                "fault": null,
+                "renderer": "WebGL",
+                "position": [
+                  1.080026288338293,
+                  0.49120395126877303,
+                  -0.4536118235596581
+                ],
+                "target": [
+                  0.07200000062584877,
+                  0.34000000811190634,
+                  5.910941930364899e-9
+                ],
+                "fov": 36,
+                "ids": 168,
+                "activeRoutes": 1,
+                "palette": [
+                  {
+                    "id": "hydraulic",
+                    "medium": "pumped_water",
+                    "color": "#1E88E5"
+                  }
+                ]
+              },
+              "annotation": {
+                "enabled": true,
+                "visible": true,
+                "placement": {
+                  "step": "system-04",
+                  "kind": "node",
+                  "id": "GJ_IMPELLER_16",
+                  "copy": "Sudu impeller mendorong air ke arah luar.",
+                  "anchor": [
+                    195.00000467571027,
+                    290.5000097891939
+                  ],
+                  "leaderStart": [
+                    195.00000467571027,
+                    169
+                  ],
+                  "leaderLength": 121.50000978919388,
+                  "rect": [
+                    107,
+                    107,
+                    176,
+                    59
+                  ],
+                  "stage": [
+                    390,
+                    581
+                  ]
+                },
+                "leader": true
+              },
+              "covers": [
+                {
+                  "id": "GJ_CASING_01",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_COVER_02",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_CASE_FEET",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_CASE_FEET",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_CASE_FEET",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_HOUSING_07",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_HOUSING_07",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_GUARD",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_GUARD",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_MOTOR",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_MOTOR",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_MOTOR__R05-FRAME",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_MOTOR__R05-FINS",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_TERMINAL__R05-LID",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_TERMINAL__R05-BOX",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_FAN_COWL",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_FAN_COWL",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_GAUGE_1__R06-CASE",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_GAUGE_2__R06-CASE",
+                  "opacity": 0.4345
+                }
+              ]
+            }
+          },
+          {
+            "index": 4,
+            "expected": 0.65,
+            "pass": true,
+            "q": {
+              "r": {
+                "renderer": "WebGL",
+                "started": true,
+                "playing": false,
+                "time": 7,
+                "xray": true,
+                "opacity": 65,
+                "coverOpacity": 0.4345,
+                "cut": true,
+                "assembly": null,
+                "gauges": [
+                  {
+                    "id": "GJ_GAUGE_1__R06-POINTER",
+                    "value": 0.22,
+                    "angle": 1.7238244499148536,
+                    "rotation": [
+                      0,
+                      0,
+                      0.7590887837799661,
+                      0.6509871107321955
+                    ]
+                  },
+                  {
+                    "id": "GJ_GAUGE_2__R06-POINTER",
+                    "value": 0.72,
+                    "angle": -0.4449719176172894,
+                    "rotation": [
+                      0,
+                      0,
+                      -0.22065498711432122,
+                      0.9753519245183139
+                    ]
+                  }
+                ],
+                "drops": 0,
+                "dropPositions": [],
+                "routes": [
+                  {
+                    "id": "hydraulic",
+                    "color": "#1E88E5"
+                  }
+                ],
+                "tourSteps": 6,
+                "duration": 73
+              },
+              "t": {
+                "active": true,
+                "step": 4,
+                "playing": false,
+                "time": 49,
+                "simTime": 7,
+                "simPlaying": false,
+                "started": true,
+                "cut": {
+                  "enabled": true,
+                  "axis": "z",
+                  "side": -1,
+                  "percent": 53.45227376015771,
+                  "scope": "machine",
+                  "mode": "housing"
+                },
+                "fault": null,
+                "renderer": "WebGL",
+                "position": [
+                  -0.5886391961435382,
+                  1.0404960372403433,
+                  0.8185485423403512
+                ],
+                "target": [
+                  0.06099999323487282,
+                  0.3890577629208565,
+                  0.01605307310819626
+                ],
+                "fov": 36,
+                "ids": 168,
+                "activeRoutes": 1,
+                "palette": [
+                  {
+                    "id": "hydraulic",
+                    "medium": "pumped_water",
+                    "color": "#1E88E5"
+                  }
+                ]
+              },
+              "annotation": {
+                "enabled": true,
+                "visible": true,
+                "placement": {
+                  "step": "system-05",
+                  "kind": "node",
+                  "id": "GJ_CASING_01",
+                  "copy": "Volute mengubah sebagian energi aliran menjadi tekanan.",
+                  "anchor": [
+                    194.99999999999991,
+                    290.5
+                  ],
+                  "leaderStart": [
+                    184.15805357218656,
+                    84.99583361826372
+                  ],
+                  "leaderLength": 205.78996623401233,
+                  "rect": [
+                    8,
+                    8,
+                    176,
+                    74
+                  ],
+                  "stage": [
+                    390,
+                    581
+                  ]
+                },
+                "leader": true
+              },
+              "covers": [
+                {
+                  "id": "GJ_CASING_01",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_COVER_02",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_CASE_FEET",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_CASE_FEET",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_CASE_FEET",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_HOUSING_07",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_HOUSING_07",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_GUARD",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_GUARD",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_MOTOR",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_MOTOR",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_MOTOR__R05-FRAME",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_MOTOR__R05-FINS",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_TERMINAL__R05-LID",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_TERMINAL__R05-BOX",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_FAN_COWL",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_FAN_COWL",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_GAUGE_1__R06-CASE",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_GAUGE_2__R06-CASE",
+                  "opacity": 0.4345
+                }
+              ]
+            }
+          },
+          {
+            "index": 5,
+            "expected": 0.65,
+            "pass": true,
+            "q": {
+              "r": {
+                "renderer": "WebGL",
+                "started": true,
+                "playing": false,
+                "time": 8,
+                "xray": true,
+                "opacity": 65,
+                "coverOpacity": 0.4345,
+                "cut": false,
+                "assembly": null,
+                "gauges": [
+                  {
+                    "id": "GJ_GAUGE_1__R06-POINTER",
+                    "value": 0.22,
+                    "angle": 1.7238244499148536,
+                    "rotation": [
+                      0,
+                      0,
+                      0.7590887837799661,
+                      0.6509871107321955
+                    ]
+                  },
+                  {
+                    "id": "GJ_GAUGE_2__R06-POINTER",
+                    "value": 0.72,
+                    "angle": -0.4449719176172894,
+                    "rotation": [
+                      0,
+                      0,
+                      -0.22065498711432122,
+                      0.9753519245183139
+                    ]
+                  }
+                ],
+                "drops": 0,
+                "dropPositions": [],
+                "routes": [
+                  {
+                    "id": "hydraulic",
+                    "color": "#1E88E5"
+                  }
+                ],
+                "tourSteps": 6,
+                "duration": 73
+              },
+              "t": {
+                "active": true,
+                "step": 5,
+                "playing": false,
+                "time": 61,
+                "simTime": 8,
+                "simPlaying": false,
+                "started": true,
+                "cut": {
+                  "enabled": false,
+                  "axis": "z",
+                  "side": -1,
+                  "percent": 50,
+                  "scope": "machine",
+                  "mode": "housing"
+                },
+                "fault": null,
+                "renderer": "WebGL",
+                "position": [
+                  -0.4027422262331776,
+                  1.1041068208850382,
+                  0.6086815731104733
+                ],
+                "target": [
+                  0.08999999961815774,
+                  0.6100000143051147,
+                  0
+                ],
+                "fov": 36,
+                "ids": 168,
+                "activeRoutes": 1,
+                "palette": [
+                  {
+                    "id": "hydraulic",
+                    "medium": "pumped_water",
+                    "color": "#1E88E5"
+                  }
+                ]
+              },
+              "annotation": {
+                "enabled": true,
+                "visible": true,
+                "placement": {
+                  "step": "system-05",
+                  "kind": "node",
+                  "id": "GJ_CASING_01",
+                  "copy": "Volute mengubah sebagian energi aliran menjadi tekanan.",
+                  "anchor": [
+                    194.99999999999991,
+                    290.5
+                  ],
+                  "leaderStart": [
+                    184.15805357218656,
+                    84.99583361826372
+                  ],
+                  "leaderLength": 205.78996623401233,
+                  "rect": [
+                    8,
+                    8,
+                    176,
+                    74
+                  ],
+                  "stage": [
+                    390,
+                    581
+                  ]
+                },
+                "leader": true
+              },
+              "covers": [
+                {
+                  "id": "GJ_CASING_01",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_COVER_02",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_CASE_FEET",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_CASE_FEET",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_CASE_FEET",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_HOUSING_07",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_HOUSING_07",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_GUARD",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_GUARD",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_MOTOR",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_MOTOR",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_MOTOR__R05-FRAME",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_MOTOR__R05-FINS",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_TERMINAL__R05-LID",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_TERMINAL__R05-BOX",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_FAN_COWL",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_FAN_COWL",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_GAUGE_1__R06-CASE",
+                  "opacity": 0.4345
+                },
+                {
+                  "id": "GJ_GAUGE_2__R06-CASE",
+                  "opacity": 0.4345
+                }
+              ]
+            }
+          }
+        ],
+        "after": {
+          "renderer": "WebGL",
+          "started": false,
+          "playing": false,
+          "time": 0,
+          "xray": false,
+          "opacity": 0,
+          "coverOpacity": 1,
+          "cut": false,
+          "assembly": null,
+          "gauges": [
+            {
+              "id": "GJ_GAUGE_1__R06-POINTER",
+              "value": 0,
+              "angle": 1.5579483578053124,
+              "rotation": [
+                0,
+                0,
+                0.7025497791890608,
+                0.7116346027009942
+              ]
+            },
+            {
+              "id": "GJ_GAUGE_2__R06-POINTER",
+              "value": 0,
+              "angle": 2.947948148259687,
+              "rotation": [
+                0,
+                0,
+                0.9953163863071159,
+                0.09667104607142744
+              ]
+            }
+          ],
+          "drops": 0,
+          "dropPositions": [],
+          "routes": [],
+          "tourSteps": 6,
+          "duration": 73
+        }
+      }
+    },
+    {
+      "run": "shared-xray-retest-shinko-gj-sim",
+      "id": "runtime-errors",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "errors": []
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "run": "shared-xray-retest-shinko-gj-sim",
+      "name": "internal",
+      "file": "shared-xray-retest-shinko-gj-sim-internal.png"
+    },
+    {
+      "run": "shared-xray-retest-shinko-gj-sim",
+      "name": "exit",
+      "file": "shared-xray-retest-shinko-gj-sim-exit.png"
+    }
+  ],
+  "runs": [
+    {
+      "run": "shared-xray-retest-shinko-gj-sim",
+      "viewport": [
+        390,
+        844
+      ],
+      "errors": []
+    }
+  ]
+}

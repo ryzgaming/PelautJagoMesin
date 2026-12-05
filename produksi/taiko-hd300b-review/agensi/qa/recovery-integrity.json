@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "scope": "Numerical source recovery and ObjectLoader reimport; no visual/OEM review",
+  "source": {
+    "sourceRepository": "ryzgaming/PelautJagoMesin",
+    "commit": "9c760f8138bbafb530322453d7b6818c62370272",
+    "path": "taiko-hd300b.html",
+    "sha256": "8d3022a45ed5a03676ab674bf9d81883f25ef6783716400371a10321fd91c0a8",
+    "modelScriptSha256": "4692f8d8b0ece4ace0e7f3c57c41c2e054a85d1988ee29396ade6c8ce9d8c6db",
+    "geometryHelpersSha256": "4ceac345d0c221c77c5a8ba45fa00f2ce56b5b92bf005ad8ab0d08dc533d1491",
+    "threeSha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
+    "threeRevision": "128",
+    "unit": "historical-display-coordinates; engineering scale UNVERIFIED",
+    "applicability": "HD-300B as identified by the historical source. Exact installed unit UNKNOWN.",
+    "limits": [
+      "Geometry is the recovered educational model, not a new dimensional audit.",
+      "Historical catalogue materials, quantities and references remain source-reported until independently checked."
+    ]
+  },
+  "counts": {
+    "assemblies": 17,
+    "meshes": 248,
+    "triangles": 36820,
+    "vertices": 38967
+  },
+  "checks": {
+    "sourcePinned": "PASS",
+    "originalHelpersExecuted": "PASS",
+    "geometryReimport": "PASS",
+    "installedTransforms": "PASS",
+    "textureSerialization": "N/A",
+    "visual": "UNVERIFIED",
+    "oem": "UNVERIFIED",
+    "motion": "UNVERIFIED",
+    "flows": "UNVERIFIED",
+    "mobile": "UNVERIFIED",
+    "integration": "UNVERIFIED"
+  },
+  "textureChecks": [],
+  "transformMaxAbsError": 8.881784197001251e-16,
+  "transformCriterion": "64 × Float64 epsilon × max(1,abs(source matrix entries)); numerical roundoff only",
+  "snapshotSha256": "b30d75f5fbaf13f6094c62f69c96539959777d0d8392a92c1fccecf87c48b087",
+  "scene": {
+    "sha256": "89795fc6391f188a87cf7513e1565f0542d85fd2530dae4a8281d840dd2c36fe",
+    "bytes": 10999752,
+    "gzipSha256": "89e79419d0411d8311d20f0d420b99f17876c913b52e393199ae5b947f0ad148",
+    "gzipBytes": 653507
+  }
+}

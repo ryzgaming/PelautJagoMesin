@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "modelId": "cooler_heater_plate",
+  "revision": "plate-flow-r01-20261204",
+  "scope": "source SDF route samples and data references only",
+  "result": "PASS",
+  "overall_review_status": "UNVERIFIED",
+  "method": {
+    "spacing_m": 0.001,
+    "radial_samples_per_ring": 16,
+    "radii": "center, visual_radius/2, visual_radius + audit margin",
+    "audit_margin_m": 0.0008,
+    "acceptance": "positive signed distance from every source solid at sampled points",
+    "tolerance_basis": "numerical source clearance only; no OEM tolerance or continuous swept proof"
+  },
+  "sources_sha256": {
+    "produksi/cooler-heater-plate-r01/agensi/produksi/tempa/cooler_heater_plate.py": "d218c49e40515824f95b77b3b87dd3038429098fcba101f78c87236ddec004a7",
+    "produksi/cooler-heater-plate-r01/agensi/produksi/tempa/cooler_heater_plate.js": "bd584ed116d0e00f84fb053227c7fe4e3fe2b437a4b700bc75d877eab705f82c",
+    "produksi/cooler-heater-plate-r01/model/assets/design.json": "56b029cdcc9fe640e96a5da19080f5ebe347a1bdf66b54b400810c49ca0cf4fa",
+    "produksi/cooler-heater-plate-r01/model/assets/routes.json": "d440a659b44288802d5cfdd680b5013a9d724aa5b2bcc2b4d2ab5a5deae846cd",
+    "produksi/cooler-heater-plate-r01/model/assets/flow-scope.json": "1323da7d48bc54c111c49643d09d9044f98764ee9ed0b6c5301dd1c0c4b117dd",
+    "produksi/cooler-heater-plate-r01/model/assets/tour.json": "2431fb8ec8d2bbda82a26616f16f20c337c1f07c739f8b3bab789036e663e6b6",
+    "produksi/cooler-heater-plate-r01/agensi/qa/check_plate_flow.py": "58f97186229cf55b53c40c90f5294978c9e9d5a1c5de14aa50b0547f43f571b4",
+    ".agents/skills/tempa/scripts/sdf.py": "36c8d8cd35419b5e1bf41f38222820394d5a8d10e7bfaf356199a1cd8a6a5dc8"
+  },
+  "routes": {
+    "a_demo": {
+      "sample_count": 41646,
+      "centerline_samples": 1262,
+      "route_length_m": 1.241284984,
+      "span_count": 9,
+      "min_sampled_source_solid_m": 0.0015,
+      "nearest_parts": {
+        "gasket_01": 0.0015000000000000013,
+        "plate_02": 0.0018999999999999941,
+        "plate_01": 0.0019000000000000045,
+        "gasket_end_front": 0.0020000000000000018
+      },
+      "selected_channel": "channel_01",
+      "sample_status": "PASS"
+    },
+    "b_demo": {
+      "sample_count": 42966,
+      "centerline_samples": 1302,
+      "route_length_m": 1.277284984,
+      "span_count": 13,
+      "min_sampled_source_solid_m": 0.0015,
+      "nearest_parts": {
+        "gasket_01": 0.0014999999999999979,
+        "gasket_02": 0.0015000000000000048,
+        "plate_03": 0.0018999999999999941,
+        "plate_02": 0.0019000000000000045
+      },
+      "selected_channel": "channel_02",
+      "sample_status": "PASS"
+    }
+  },
+  "negative_controls": [
+    {
+      "link": "a_demo",
+      "control": "point moved into adjacent solid plate",
+      "source_sdf_m": -0.0025,
+      "rejected": true
+    },
+    {
+      "link": "b_demo",
+      "control": "point moved into adjacent solid plate",
+      "source_sdf_m": -0.0025,
+      "rejected": true
+    }
+  ],
+  "tour_steps_checked": 9,
+  "limitations": [
+    "Discrete samples are not a proof of the complete continuous volume.",
+    "Checks use the analytic source, not simplified baked full/lite triangles.",
+    "No CFD, heat balance, watertightness, pressure rating or OEM validation.",
+    "Browser animation, independent visual QA and physical-phone performance are separate."
+  ]
+}

@@ -1,5 +1,30 @@
 # Riwayat OrangMesin Engine Studio
 
+## 1.1.6
+
+- MAN R03 edukasi sebagai pilihan review admin yang terpisah. R02 dan katalog tetap.
+
+## 1.1.5 — 4 Desember 2026
+
+- Memperketat klasifikasi QA kamera tur Tempa: kandidat dengan label yang diprediksi menimpa proyeksi target tidak lagi mendapat `candidate-clear`, melainkan `needs-visual-review`. Anchor/leader tetap berasal dari komponen atau rute asli; sudut kamera, geometri, mekanisme dan aliran tidak diubah. Toleransi `1e-6` hanya menghindari derau numerik pada perhitungan luas overlap.
+- Bukti GitHub Actions #224: 21 frame tur Shell & Tube (7 langkah × desktop/HP portrait/HP landscape) diperiksa. Tiga overlap prediksi masih terbuka: `hx-lo-in` desktop 0,02508, `hx-seal` portrait 0,06550, `hx-baffle` landscape 0,00548. Ini fraksi area kartu terhadap proyeksi target, bukan persentase bagian mesin tertutup secara piksel. Tambah regresi dengan mesh nyata yang menjaga anchor dan mewajibkan status review.
+- Status seluruh mesin, validasi OEM, HP fisik dan QA independen tetap `UNVERIFIED`; commit rilis bukan kelulusan visual atau izin merge/publikasi. CI untuk commit ini perlu diverifikasi terpisah.
+
+## 1.1.4 — 4 Desember 2026
+
+- Patch kamera inspeksi lokal MAN: preferensi sudut tidak lagi memaksa caption menutupi target jika kandidat tanpa overlap prediksi mempertahankan anchor, konteks, dan rute. Viewer mengukur tinggi kartu aktual sebelum perencanaan, hanya untuk recipe yang memilih arah tervalidasi.
+- Dua tes regresi baru menjaga pemilihan kamera aman dan ukuran kartu 88px. Run CI #222 pada commit `384e9b9` mencatat 272 unit test PASS; tujuh tes Engine Studio berhenti pada drift lock yang terdeteksi sebagaimana dirancang. Validator tidak diubah.
+- Manifest 1.1.4 dan lock baru disusun dari byte source terbaru serta dicatat rantai release 1.1.3. Belum ada render ulang MAN, QA visual independen, tes HP fisik, validasi OEM, perubahan GLB/motion/flow, merge atau persetujuan katalog.
+
+## 1.1.3 — 4 Desember 2026
+
+- Menambahkan kandidat geometri DESMI, Taiko, purifier berlabel Mitsubishi, CAT dan JWP melalui satu adapter Object3D di viewer Alur kanonis. Model, inventaris dan gerak terikat checksum; geometri tidak dimasukkan ke bundle publik.
+- Memisahkan penyimpanan kandidat privat dari tabel produk: izin admin diperiksa pada endpoint dan RPC. Tidak menambah produk, mengubah harga, akses pembeli atau persetujuan pemilik.
+- Mengadopsi sumber Kamar Mesin PR #76 dengan provenance. Mode native berjalan di iframe yang sama, sebelum renderer mesin individual dibuat; satu renderer aktif. Data dan status representatif tetap terlihat.
+- Memperbaiki aliran saat tur jeda, penunjuk permukaan gasket Plate, X-ray tur R12 dari posisi nol, semua media Yanmar R07 pada satu Start, serta kontrol air/label/landscape HATLAPA. Yanmar R06 acuan tidak berubah.
+- Memperjelas tiga kamera tur MAN dengan data recipe; 43 dari 45 blob termasuk seluruh geometri, gerak dan aliran identik. Kedua blob baru disimpan privat, versi lama tetap dalam riwayat.
+- Merekam resource lock setelah rekonsiliasi dengan baseline 1.1.2 `82281e1e`. QA berlaku per snapshot dan cakupan; preview lokal, akses pemilik di situs, pemeriksaan OEM dan persetujuan tayang dipisahkan dalam laporan review.
+
 ## 1.1.2 — 3 Desember 2026
 
 - Mempertahankan kamera yang disimpan ketika keluar tur MAN meskipun perubahan footer memicu ResizeObserver berulang; resize/orientasi viewport nyata tetap menyesuaikan framing.

@@ -1,0 +1,813 @@
+<!doctype html><html lang=id><meta charset=utf-8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>HiMSEN 6H21/32 · R01</title>
+<style>___STUDIOCSS___</style><style>
+*{box-sizing:border-box} body{margin:0;background:#10181b;color:#e5f2ef;font:14px system-ui;min-height:100dvh;display:grid;grid-template-rows:auto 1fr auto} header,footer{padding:12px 16px} h1{margin:0;font-size:clamp(20px,5vw,30px)} small{color:#a1c6c0} #actions[hidden]{display:none} #view{min-height:260px;height:54dvh;position:relative} canvas{display:block;width:100%;height:100%;touch-action:none} #actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap} button,select{background:#1d3736;color:#e5f2ef;border:1px solid #42736e;border-radius:7px;padding:8px;min-height:42px} #seek{width:min(100%,300px);min-height:40px} #state{position:absolute;left:10px;bottom:3px;color:#bae6e0;background:#10181b;padding:6px;border-radius:6px;pointer-events:none} a{color:#86d9cb} #part{min-height:20px} #lesson{max-width:520px;margin:8px 0;padding:7px 10px;background:#1d3736;border-radius:7px}
+#cooling{padding:8px 10px;background:#173333;border-radius:7px;margin:8px 0;max-width:530px}
+#cooling p{margin:4px 0;font-size:13px}
+#cooling .oil{color:#f4d852}
+#cooling .ht{color:#ffa873} #cooling .lt{color:#8cddff} #cooling .intake{color:#62e7f4} #cooling .exhaust{color:#ff668d}
+#cooling .arrow{display:inline-block;margin:0 .2em}
+#lesson p{margin:3px 0 6px} #lesson button{min-height:36px}
+___HIMSENCSS___
+</style>
+<div id="simroot" class="studio">
+<header class="topbar studio-brand"><div class="brand"><small>ORANG MESIN · STUDIO GELAP</small><h1>Hyundai HiMSEN 6H21/32</h1><small>R01 privat · kesesuaian unit belum terverifikasi</small></div><button id="studioBack" hidden>Kembali ke Alur</button></header>
+<div class="center"><main id="stage"><div id=view><canvas aria-label="Model 3D HiMSEN"></canvas><p id=state role=status>Menyiapkan model…</p><p id=part hidden aria-live="polite"></p></div></main></div>
+<aside id="shop" hidden aria-labelledby="studioHeading"><div class="studio-panel-head"><strong id="studioHeading">Sistem</strong><button id="studioClose" aria-label="Tutup panel">Tutup</button></div><div id="pbody">
+<div id="studioOverview" hidden><p id="studioOverviewInfo">Gunakan penggeser untuk melihat bagian yang terpisah.</p><button id="studioOpenCut" hidden>Lihat potongan dan urai</button><button id="studioDetail">Detail komponen luar</button><button id="studioFit">Bingkai ulang</button></div>
+<div id="studioOps" hidden><div id=actions><button id=play disabled>Start</button><button id=stop disabled>Stop</button><label>Silinder <select id=focus disabled><option value="">Semua</option></select></label><input id=seek type=range min=0 max=720 value=0 aria-label="Sudut poros ilustratif" disabled><output id=angle>0°</output></div>
+<button id=startupButton disabled>Peragaan start</button><p hidden id=startupStatus aria-live=polite></p>
+<div id=lesson hidden aria-label="Panduan tur">
+<strong id=lessonTitle aria-live=polite></strong><p id=lessonText></p>
+<button id=prev>Sebelumnya</button> <button id=next>Berikutnya</button> <button id=tourPause>Jeda tur</button> <button id=tourClose>Tutup tur</button>
+</div><button id=tour disabled>Tur animasi</button></div>
+<div id="studioSystem" hidden>
+<p id="studioSystemInfo" hidden>Aliran ditampilkan pada model potongan edukasi.</p>
+<button id=coolingToggle aria-controls=cooling aria-pressed=false disabled>Jalur aliran</button>
+<button id=serviceToggle aria-controls=serviceHelp aria-pressed=false hidden>Sorot charge-air cooler</button>
+<button id=gaugeView aria-controls=instrumentHelp aria-pressed=false hidden>Panel tekanan</button>
+<button id=starterView aria-controls=instrumentHelp aria-pressed=false hidden>Kotak start</button>
+<p id=instrumentHelp hidden><small>Perangkat ditampilkan sebagai ilustrasi. Jarum, tombol, dan kabel bukan panduan pengoperasian.</small></p>
+<p id=serviceHelp hidden><small>Potongan tampilan: Cover digeser dan penghalang disembunyikan agar mist catcher dan seal terlihat. Bukan urutan bongkar nyata.</small></p>
+<button id=fuelToggle aria-controls=fuelHelp aria-pressed=false hidden disabled>Sorot bahan bakar</button>
+<p id=fuelHelp hidden><small>Skema G50000: jalur suplai → pompa per silinder → blok tekanan tinggi → injektor. Ketuk Start untuk melihat urutan pembakaran, bukan waktu injeksi asli. Drain dan filter opsional tidak ditampilkan.</small></p>
+<button id=ltInspect aria-pressed=false disabled>Sorot LT</button>
+<button id=pumpToggle aria-controls=pumpControls aria-pressed=false hidden>Potongan pompa HT</button>
+<div id=pumpControls hidden>
+<p><small>Pompa HT menurut G70000/A71000. Air dan oli dipisahkan dua seal. Lubang pendeteksi kebocoran normalnya kering. Ini bukan pipa LT atau ukuran asli.</small></p>
+<button id=pumpPause>Jeda pompa</button>
+<label>Ilustrasi <select id=pumpLeak aria-label="Ilustrasi kebocoran pompa"><option value=normal>Normal · kering</option><option value=water>Rembes air</option><option value=oil>Rembes oli</option></select></label>
+</div>
+<button id=ltDemo hidden aria-pressed=false>Peragaan sirkuit LT</button>
+<p id=ltDemoHelp hidden><small>Contoh pelatihan, bukan susunan unit asli. Garis putus-putus menghubungkan inlet → CAC → LOC → outlet → sirkuit luar sebagai contoh, bukan rute pipa yang sudah dikonfirmasi.</small></p>
+<div id=cooling hidden data-run=false>
+<strong>Jalur media · potongan edukasi, bukan ukuran pabrik</strong><p class=ht>HT: Pompa <span class=arrow>→</span> Water jacket <span class=arrow>→</span> Kepala silinder <span class=arrow>→</span> Pengatur suhu / sirkuit luar</p>
+<p class=lt>LT: Pasokan dari sirkuit kapal. Jejak biru menunjukkan inlet/outlet dan sisi air masing-masing cooler.</p>
+<p class=intake>Udara: Filter → kompresor → charge-air cooler → katup masuk</p>
+<p class=exhaust>Gas buang: Katup buang → kolektor → turbin → outlet</p>
+<p class=oil>Oli: Sump → pompa → cooler/bypass → thermostat → filter aktif → blok dan turbo → sump.</p>
+<button id=oilFilter aria-label="Filter oli A aktif, ketuk untuk mengganti">Filter oli: A</button>
+<small>Skema oli mengikuti G60000; tidak menunjukkan tekanan, debit, atau posisi sebenarnya. HT mengikuti rongga draf enam silinder; penghubung ke jalur utama masih perkiraan. Susunan antar-cooler LT belum terverifikasi, jadi jejaknya tidak disambungkan. Gerak katup bersifat ilustratif.</small></div>
+</div><small><a href="https://www.hyundai-engine.com/en/products/detail/42">Acuan Hyundai</a> · Gerak diperlambat; bentuk internal dan fase masih ilustratif. Bukan panduan perawatan.</small></div></aside>
+<footer class="studio-footer">
+<div id="studioSpread" class="studio-spread" hidden><label for="spread">Jarak urai</label><output id="studioDistance" for="spread">50%</output><input type="range" id="spread" min="0" max="100" value="50" aria-label="Jarak urai"><small>Terpasang</small><small>Terurai penuh</small></div>
+<nav class="studio-dock" aria-label="Mode dan tampilan mesin">
+<button class="btn cb" id="studioExplore" aria-expanded="false" aria-controls="shop">Eksplor keseluruhan</button>
+<button class="btn cb" id="studioSystems" aria-expanded="false" aria-controls="shop">Sistem</button>
+<button class="btn cb" id="studioOperate" aria-expanded="false" aria-controls="shop">Pengoperasian</button>
+<button class="btn cb" id="bXray" aria-pressed="false" aria-label="X-ray, potongan model">X-ray</button>
+</nav></footer>
+<div hidden><button id="explode" aria-pressed="false" disabled>Bongkar rakit</button><span id="spreadLabel" hidden></span></div>
+</div>
+<script id="studioConfig" type="application/json">___STUDIOCONFIG___</script>
+<script>___THREE___</script><script>___ORBIT___</script><script>___GLTF___</script><script>___EXPLODED___</script>
+<script>___FUELFLOW___</script><script>___FUELSTUDY___</script><script>___PUMPSTUDY___</script>
+<script id=asset type=application/octet-stream>___GLB___</script>
+<script>
+(async()=>{
+ const $=id=>document.getElementById(id), play=$('play'),stop=$('stop'),focus=$('focus'),seek=$('seek'),angle=$('angle'),part=$('part'),status=$('state'),explode=$('explode'),spread=$('spread'),spreadLabel=$('spreadLabel'), tourButton=$('tour'), lesson=$('lesson'), tourPause=$('tourPause'), cooling=$('cooling'),coolingToggle=$('coolingToggle'),ltInspectButton=$('ltInspect'),ltDemoButton=$('ltDemo'),oilButton=$('oilFilter'),startupButton=$('startupButton'),startupStatus=$('startupStatus');
+ function showCooling(on){cooling.hidden=!on;coolingToggle.setAttribute('aria-pressed',String(on));inval();}
+ const steps=[
+  {title:'Head dan katup',text:'Kepala silinder menutup ruang bakar. Katup masuk membawa udara, lalu katup buang melepas gas pembakaran.',id:'C03-head-section',spread:63,y:1.72,d:1.70,ms:8500},
+  {title:'Liner dan piston',text:'Liner memandu piston. Cincin piston membantu menahan gas agar tidak lolos di antara piston dan liner.',id:'C03-cylinder-liner',spread:55,y:1.03,d:1.74,ms:8500},
+  {title:'Connecting rod dan poros engkol',text:'Connecting rod menghubungkan piston ke crank pin. Gerak naik-turun piston berubah jadi putaran poros.',id:'C03-connecting-rod',spread:0,y:.60,d:1.96,ms:8500},
+  {title:'Lihat keenam silinder bergerak',text:'Perhatikan piston yang naik saat piston lain turun. Ini gerak edukasi yang diperlambat, bukan rpm atau fase OEM.',id:null,spread:0,y:.76,d:0,ms:10000,animate:true},
+ ];
+
+ try {
+ const T=THREE,c=document.querySelector('canvas'),parent=$('view');
+ const renderer=new T.WebGLRenderer({canvas:c,antialias:!matchMedia('(pointer:coarse)').matches,powerPreference:'default'});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,matchMedia('(pointer:coarse)').matches?1:1.65));
+ renderer.outputEncoding=T.sRGBEncoding;
+ const scene=new T.Scene(); scene.background=new T.Color(0x202529);
+ const camera=new T.PerspectiveCamera(36,1,.01,30), controls=new T.OrbitControls(camera,c);
+ controls.enableDamping=false;
+ scene.add(new T.HemisphereLight(0xd0f4ff,0x728087,1.28));
+ const key=new T.DirectionalLight(0xffefdb,1.55);key.position.set(2,4,3);scene.add(key);
+ const src=Uint8Array.from(atob($('asset').textContent.trim()),b=>b.charCodeAt(0));$('asset').remove();
+ const {scene:model,animations}=await new Promise((ok,no)=>new T.GLTFLoader().parse(src.buffer,'',ok,no));
+ scene.add(model);
+ const fuelButton=$('fuelToggle');
+ let fuelStudy=null,fuelInspect=false;
+ const clip=animations[0], hasMotion=Boolean(animations.length===1&&clip.duration);
+ const bounds=new T.Box3().setFromObject(model), extCenter=bounds.getCenter(new T.Vector3());
+ const mixer=hasMotion?new T.AnimationMixer(model):null, action=mixer?.clipAction(clip);
+ if(action){action.setLoop(T.LoopOnce,1);action.clampWhenFinished=true;action.play();}
+ if(!hasMotion){$('actions').hidden=true;tourButton.hidden=true;coolingToggle.hidden=true;ltInspectButton.hidden=true;startupButton.hidden=true;}
+
+ let tour=null,hasSpread=false,t=0,modelSeconds=0,playing=false,started=false,req=0,last=null,draws=0,exploded=false,ltInspect=false;
+ // Translated C3 voids and the A78000 teaching rail adapters belong to this exact GLB.
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const ht=new T.Group(), htRoutes=[];
+ ht.name='HT study galleries';ht.visible=false;scene.add(ht);
+ function addHTPath(points,station=0){
+  const metric=[0],line=[];
+  for(let i=1;i<points.length;i++){
+   const p=points[i-1],q=points[i];
+   const dx=q[0]-p[0],dy=q[1]-p[1],dz=q[2]-p[2],len=Math.hypot(dx,dy,dz);
+   if(!(len>.000001))throw Error('Sambungan HT memuat titik rangkap');
+   metric.push(metric.at(-1)+len);line.push(...p,...q);
+   if(i===2||i===points.length-2||station&&i%42===0){
+    const a=p.map((v,k)=>v+.72*(q[k]-v)),b=[a[0]-dx*.027/len,a[1]-dy*.027/len,a[2]-dz*.027/len];
+    const d=Math.hypot(dx,dy),u=d?-.011*dy/d:.011,v=d?.011*dx/d:0;
+    line.push(b[0]+u,b[1]+v,b[2],...a,b[0]-u,b[1]-v,b[2],...a);
+   }
+  }
+  htRoutes.push({points,metric,line,station,total:metric.at(-1)});
+ }
+ if(hasMotion){
+  const cfg=model.userData.htCircuitV1;
+  if(!cfg||cfg.local.length<150)throw Error('Data lintasan HT tidak cocok dengan model');
+  const feed=[],ret=[];
+  for(let i=1;i<=6;i++){
+   const x=model.getObjectByName('C0'+i+'-piston').position.x;
+   const local=cfg.local.map(p=>[x+p[0],cfg.baseY+p[1],p[2]]);
+   const ax=x+cfg.adapterX,p0=local[0],p1=local.at(-1);
+   const inlet=[ax,cfg.feedY,cfg.railZ],outlet=[ax,cfg.returnY,cfg.railZ];
+   feed.push(inlet);ret.push(outlet);
+   addHTPath([inlet,[ax,cfg.feedY,p0[2]],...local,[ax,p1[1],p1[2]],[ax,cfg.returnY,p1[2]],outlet],i);
+  }
+  addHTPath([[feed[0][0]-.40,cfg.feedY,cfg.railZ],...feed]);
+  addHTPath([...ret].reverse().concat([[ret[0][0]-.40,cfg.returnY,cfg.railZ]]));
+ }
+ const lineGeo=new T.BufferGeometry(),dotGeo=new T.BufferGeometry();
+ const linePos=new Float32Array(htRoutes.reduce((n,r)=>n+r.line.length,0)),dotPos=new Float32Array(htRoutes.length*3);
+ lineGeo.setAttribute('position',new T.BufferAttribute(linePos,3).setUsage(T.DynamicDrawUsage));
+ dotGeo.setAttribute('position',new T.BufferAttribute(dotPos,3).setUsage(T.DynamicDrawUsage));
+ const line=new T.LineSegments(lineGeo,new T.LineBasicMaterial({color:0xff9870,depthTest:false,transparent:true,opacity:.85}));
+ const dots=new T.Points(dotGeo,new T.PointsMaterial({color:0xffd5a6,depthTest:false,size:.05,sizeAttenuation:true}));
+ line.frustumCulled=dots.frustumCulled=false;line.renderOrder=8;dots.renderOrder=9;ht.add(line,dots);
+ let flowPhase=0,flowSegments=0,flowBranches=0,htTime=null,htStation=null,visibleHT=[];
+ function syncHT(){
+  flowPhase=(modelSeconds*.84)%1;
+  ht.visible=hasMotion&&!cooling.hidden&&!exploded&&!ltInspect&&!fuelInspect&&!startTransient();
+  if(!ht.visible){flowSegments=flowBranches=0;htTime=htStation=null;return;}
+  const selected=Number(focus.value);
+  if(htStation!==selected){
+   visibleHT=htRoutes.filter(r=>!selected||r.station===selected);
+   let verts=0;
+   for(const r of visibleHT){linePos.set(r.line,verts);verts+=r.line.length;}
+   flowSegments=visibleHT.reduce((n,r)=>n+r.points.length-1,0);
+   flowBranches=visibleHT.filter(r=>r.station>0).length;
+   lineGeo.setDrawRange(0,verts/3);lineGeo.attributes.position.needsUpdate=true;
+   dotGeo.setDrawRange(0,reduced?0:visibleHT.length);
+   htTime=null;htStation=selected;
+  }
+  if(reduced||htTime===modelSeconds)return;
+  htTime=modelSeconds;
+  for(let i=0;i<visibleHT.length;i++){
+   const r=visibleHT[i],distance=((flowPhase+.11*r.station)%1)*r.total;
+   let lo=1,hi=r.metric.length-1;
+   while(lo<hi){const k=(lo+hi)>>1;if(r.metric[k]>=distance)hi=k;else lo=k+1;}
+   const f=(distance-r.metric[lo-1])/(r.metric[lo]-r.metric[lo-1]),a=r.points[lo-1],b=r.points[lo];
+   for(let k=0;k<3;k++)dotPos[3*i+k]=a[k]+f*(b[k]-a[k]);
+  }
+  dotGeo.attributes.position.needsUpdate=true;
+ }
+ // G80000 Rev 1A functional trace, not port sizes or routing. Separate compressor and turbine.
+ const breathing=new T.Group(); breathing.visible=false; scene.add(breathing);
+ const gas=[], valveSeats=new Map();
+ function gasRoute(points,type,station=0){
+  for(let i=1;i<points.length;i++)gas.push({a:points[i-1],b:points[i],type,station});
+ }
+ if(hasMotion){
+  const xs=Array.from({length:6},(_,i)=>model.getObjectByName('C0'+(i+1)+'-piston').position.x);
+  const [x0]=xs, compressor=[x0-.37,1.95,-.18], turbine=[x0-.37,2.035,.22];
+  const cool=[x0-.29,1.53,-.34], ia=xs.map(x=>[x,1.60,-.35]), ex=xs.map(x=>[x,1.95,.31]);
+  gasRoute([[x0-.60,1.95,-.18],compressor,cool,...ia],'intake');
+  gasRoute([...ex].reverse().concat([turbine,[x0-.37,2.23,.22]]),'exhaust');
+  xs.forEach((x,i)=>{
+   const station=i+1;
+   for(const type of ['intake','exhaust']){
+    const stem=model.getObjectByName('C0'+station+'-valve-'+type+'-A');
+    if(!stem)continue;
+    valveSeats.set(type+station,{stem,closed:stem.position.y});
+    const chamber=[x,1.649,.045];
+    gasRoute(type==='intake'?[ia[i],[x,1.69,-.16],chamber]:[chamber,[x,1.75,.18],ex[i]],type,station);
+   }
+  });
+ }
+ const gasLine=new T.BufferGeometry(),gasDots=new T.BufferGeometry();
+ const lp=new Float32Array(gas.length*18),lc=new Float32Array(lp.length);
+ const mp=new Float32Array(gas.length*3),mc=new Float32Array(mp.length);
+ const colors={intake:new T.Color(0x62e7f4),exhaust:new T.Color(0xff668d)};
+ for(const [geom,p,col] of [[gasLine,lp,lc],[gasDots,mp,mc]]){
+  geom.setAttribute('position',new T.BufferAttribute(p,3).setUsage(T.DynamicDrawUsage));
+  geom.setAttribute('color',new T.BufferAttribute(col,3).setUsage(T.DynamicDrawUsage));
+ }
+ const gasStroke=new T.LineSegments(gasLine,new T.LineBasicMaterial({vertexColors:true,depthTest:false,transparent:true,opacity:.82}));
+ const gasPulse=new T.Points(gasDots,new T.PointsMaterial({vertexColors:true,depthTest:false,size:.05}));
+ gasStroke.frustumCulled=gasPulse.frustumCulled=false;gasStroke.renderOrder=6;gasPulse.renderOrder=7;breathing.add(gasStroke,gasPulse);
+ let breathingSegments=0,gasMarkers=0,intakeMarkers=0,exhaustMarkers=0,gasTime=null,gasStation=null,gasStarted=null;
+ function syncGas(){
+  breathing.visible=hasMotion&&!cooling.hidden&&!exploded&&!ltInspect&&!fuelInspect&&!startTransient();
+  if(!breathing.visible){breathingSegments=gasMarkers=intakeMarkers=exhaustMarkers=0;gasTime=null;return;}
+  const selected=Number(focus.value);
+  if(gasTime===modelSeconds&&gasStation===selected&&gasStarted===started)return;
+  gasTime=modelSeconds;gasStation=selected;gasStarted=started;
+  breathingSegments=gasMarkers=intakeMarkers=exhaustMarkers=0;
+  for(const q of gas){
+   if(selected&&q.station!==selected)continue;
+   const dx=q.b[0]-q.a[0],dy=q.b[1]-q.a[1],dz=q.b[2]-q.a[2];
+   const norm=Math.hypot(dx,dy,dz),flat=Math.hypot(dx,dz);
+   const f=.64,x=q.a[0]+dx*f,y=q.a[1]+dy*f,z=q.a[2]+dz*f;
+   const k=breathingSegments++*18,back=.037/norm, wx=flat?dz*.018/flat:.018,wz=flat?dx*.018/flat:0;
+   lp.set(q.a,k);lp.set(q.b,k+3);
+   lp.set([x-dx*back-wx,y-dy*back,z-dz*back+wz,x,y,z],k+6);
+   lp.set([x-dx*back+wx,y-dy*back,z-dz*back-wz,x,y,z],k+12);
+   const c=colors[q.type], valve=valveSeats.get(q.type+q.station);
+   const opened=!valve||valve.closed-valve.stem.position.y>.0006;
+   const lum=opened?1:.27;
+   for(let i=0;i<6;i++)lc.set([c.r*lum,c.g*lum,c.b*lum],k+3*i);
+   if(reduced||!started||!opened)continue;
+   if(q.type==='intake')intakeMarkers++;else exhaustMarkers++;
+   const t=(flowPhase+(q.station*.11+k*.009))%1,i=gasMarkers++*3;
+   mp.set([q.a[0]+dx*t,q.a[1]+dy*t,q.a[2]+dz*t],i);mc.set([c.r,c.g,c.b],i);
+  }
+  gasLine.setDrawRange(0,breathingSegments*6);gasDots.setDrawRange(0,gasMarkers);
+  for(const geom of [gasLine,gasDots])for(const b of Object.values(geom.attributes))b.needsUpdate=true;
+ }
+ // G70000: show each known LT boundary/component without inventing inter-cooler routing.
+ const lt=new T.Group(),ltRoutes=[];scene.add(lt);
+ if(hasMotion){
+  const cfg=model.userData.ltCircuitV1;
+  if(!cfg||cfg.routes.length!==4||!cfg.configuration)throw Error('Data konfigurasi LT tidak cocok dengan model');
+  for(const r of cfg.routes){
+   const distances=[0],vertices=[];
+   for(let i=1;i<r.points.length;i++){
+    const a=r.points[i-1],b=r.points[i],dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2],len=Math.hypot(dx,dy,dz);
+    if(!len)throw Error('Lintasan LT memuat titik rangkap');
+    distances.push(distances.at(-1)+len);vertices.push(...a,...b);
+    if(i===1){
+     const x=a[0]+dx*.69,y=a[1]+dy*.69,z=a[2]+dz*.69,l=.022/len;
+     vertices.push(x-dx*l,y+.013,z-dz*l,x,y,z,x-dx*l,y-.013,z-dz*l,x,y,z);
+    }
+   }
+   ltRoutes.push({...r,distances,vertices,total:distances.at(-1)});
+  }
+ }
+ const ltGeo=new T.BufferGeometry(),ltPoints=new T.BufferGeometry(),ltPos=new Float32Array(ltRoutes.length*3);
+ ltGeo.setAttribute('position',new T.BufferAttribute(new Float32Array(ltRoutes.flatMap(r=>r.vertices)),3));
+ ltPoints.setAttribute('position',new T.BufferAttribute(ltPos,3).setUsage(T.DynamicDrawUsage));
+ const ltLines=new T.LineSegments(ltGeo,new T.LineBasicMaterial({color:0x489cff,depthTest:false,transparent:true,opacity:.92}));
+ const ltMarkers=new T.Points(ltPoints,new T.PointsMaterial({color:0xb2d7ff,size:.05,depthTest:false}));
+ ltLines.frustumCulled=ltMarkers.frustumCulled=false;ltLines.renderOrder=10;ltMarkers.renderOrder=11;lt.add(ltLines,ltMarkers);
+ let ltTime=null;
+ function syncLT(){
+  lt.visible=hasMotion&&!cooling.hidden&&!exploded&&!fuelInspect&&Number(focus.value)===0&&!startTransient();
+  ltMarkers.visible=!reduced;
+  if(!lt.visible||reduced||ltTime===modelSeconds)return;
+  ltTime=modelSeconds;
+  for(let i=0;i<ltRoutes.length;i++){
+   const r=ltRoutes[i],progress=((modelSeconds*.75+i*.19)%1)*r.total;
+   const k=r.distances.findIndex((d,j)=>j>0&&d>=progress),a=r.points[k-1],b=r.points[k];
+   const f=(progress-r.distances[k-1])/(r.distances[k]-r.distances[k-1]);
+   for(let l=0;l<3;l++)ltPos[i*3+l]=a[l]+f*(b[l]-a[l]);
+  }
+  ltPoints.attributes.position.needsUpdate=true;
+ }
+ // Optional teaching loop. Dashed bridge geometry is conceptual, not a proposed installation.
+ const ltDemoLayer=new T.Group();ltDemoLayer.visible=false;scene.add(ltDemoLayer);
+ const conceptual=[],demoPath=[],demoDistances=[0];
+ if(hasMotion){
+  const from=new Map(ltRoutes.map(r=>[r.id,r.points]));
+  const ordered=['feed-block-inlet','CAC-water-demo','LOC-water-demo','feed-block-outlet'].map(k=>from.get(k));
+  const via=[
+   [[.454,1.07,.563],[.06,1.30,.47],[.08,1.52,-.10]],
+   [[.79,1.42,-.525],[.80,1.00,-.525],[.68,.66,.515]],
+   [[.537,.728,.20],[.538,.99,.27]],
+   [[-.005,1.012,.285],[-.090,.923,.54],[-.032,.85,.285]],
+  ];
+  for(let i=0;i<4;i++){
+   const a=ordered[i],b=ordered[(i+1)%4], bridge=[a.at(-1),...via[i],b[0]];
+   if(!i)demoPath.push(a[0]);
+   demoPath.push(...a.slice(1),...bridge.slice(1));
+   for(let k=1;k<bridge.length;k++){
+    const p=new T.Vector3(...bridge[k-1]),q=new T.Vector3(...bridge[k]);
+    const n=Math.max(1,Math.ceil(p.distanceTo(q)/.055));
+    for(let j=0;j<n;j++)conceptual.push(...p.clone().lerp(q,j/n).toArray(),...p.clone().lerp(q,(j+.53)/n).toArray());
+   }
+  }
+  for(let k=1;k<demoPath.length;k++){
+   const q=new T.Vector3(...demoPath[k]),p=new T.Vector3(...demoPath[k-1]),length=q.distanceTo(p);
+   if(!length)throw Error('Simpul ganda peragaan LT');
+   demoDistances.push(demoDistances.at(-1)+length);
+  }
+ }
+ const ltDemoGeo=new T.BufferGeometry();ltDemoGeo.setAttribute('position',new T.Float32BufferAttribute(conceptual,3));
+ const ltDemoLines=new T.LineSegments(ltDemoGeo,new T.LineBasicMaterial({color:0x99aabd,transparent:true,opacity:.72,depthTest:false}));
+ const demoDotGeo=new T.BufferGeometry(),demoDotPos=new Float32Array(3);
+ demoDotGeo.setAttribute('position',new T.BufferAttribute(demoDotPos,3).setUsage(T.DynamicDrawUsage));
+ const demoDot=new T.Points(demoDotGeo,new T.PointsMaterial({color:0xdeefff,depthTest:false,size:.072}));
+ ltDemoLines.renderOrder=12;demoDot.renderOrder=13;demoDot.frustumCulled=false;
+ ltDemoLayer.add(ltDemoLines,demoDot);
+ let ltDemo=false,ltDemoTime=null;
+ function syncLTDemo(){
+  ltDemoLayer.visible=ltDemo&&ltInspect&&lt.visible;demoDot.visible=!reduced;
+  if(!ltDemoLayer.visible)return;
+  ltMarkers.visible=false;
+  if(reduced||ltDemoTime===modelSeconds)return;
+  ltDemoTime=modelSeconds;
+  const distance=(modelSeconds*.36%1)*demoDistances.at(-1),k=demoDistances.findIndex((d,i)=>i>0&&d>=distance);
+  const a=demoPath[k-1],b=demoPath[k],f=(distance-demoDistances[k-1])/(demoDistances[k]-demoDistances[k-1]);
+  for(let l=0;l<3;l++)demoDotPos[l]=a[l]+f*(b[l]-a[l]);
+  demoDotGeo.attributes.position.needsUpdate=true;
+ }
+ function setLTDemo(on){
+  ltDemo=on;
+  ltDemoButton.setAttribute('aria-pressed',String(on));
+  $('ltDemoHelp').hidden=!on;inval();
+ }
+ // G60000 normal-running teaching trace. Branches are functional, coordinates are schematic.
+ const oilLayer=new T.Group();oilLayer.visible=false;scene.add(oilLayer);
+ const oilRoutes=[];
+ function oilPath(id,points){
+  const pos=[],arc=[0];
+  for(let i=1;i<points.length;i++){
+   const a=points[i-1],b=points[i],x=b[0]-a[0],y=b[1]-a[1],z=b[2]-a[2],n=Math.hypot(x,y,z);
+   pos.push(...a,...b);arc.push(arc.at(-1)+n);
+   if(i===1){
+    const c=[a[0]+x*.64,a[1]+y*.64,a[2]+z*.64],k=.025/n,dx=Math.hypot(x,y);
+    const w=dx?-.011*y/dx:.012,v=dx?.011*x/dx:0;
+    pos.push(c[0]-k*x+w,c[1]-k*y+v,c[2]-k*z,...c,c[0]-k*x-w,c[1]-k*y-v,c[2]-k*z,...c);
+   }
+  }
+  oilRoutes.push({id,points,pos,arc,total:arc.at(-1)});
+ }
+ if(hasMotion){
+  const sump=[1.62,.465,.332],pump=[.475,.545,.318],cooler=[.478,.674,.396],mix=[.480,.838,.309],
+   a=[.585,.948,.267], b=[.67,.949,.212], gallery=[.801,.765,.195],rear=[3.216,.765,.195],turbo=[.63,2.051,.081];
+  oilPath('sump-to-pump',[sump,[.78,.487,.33],pump]);
+  oilPath('cooler-branch',[pump,[.465,.615,.445],cooler,mix]);
+  oilPath('bypass-branch',[pump,[.328,.713,.269],mix]);
+  oilPath('filter-a',[mix,a,gallery]);oilPath('filter-b',[mix,b,gallery]);
+  oilPath('block',[gallery,rear,[3.216,.546,.245],[2.60,.482,.285],sump]);
+  oilPath('turbo',[gallery,[.663,1.17,.258],[.60,1.66,.172],turbo]);
+  oilPath('turbo-return',[turbo,[.825,1.56,.072],[.844,.59,.223],sump]);
+ }
+ const oilGeo=new T.BufferGeometry(),oilPoints=new T.BufferGeometry();
+ const oLines=new Float32Array(oilRoutes.reduce((n,r)=>n+r.pos.length,0)),oMarkers=new Float32Array(oilRoutes.length*3);
+ oilGeo.setAttribute('position',new T.BufferAttribute(oLines,3).setUsage(T.DynamicDrawUsage));
+ oilPoints.setAttribute('position',new T.BufferAttribute(oMarkers,3).setUsage(T.DynamicDrawUsage));
+ const oilLine=new T.LineSegments(oilGeo,new T.LineBasicMaterial({color:0xf4d852,transparent:true,opacity:.75,depthTest:false}));
+ const oilDots=new T.Points(oilPoints,new T.PointsMaterial({color:0xfff09a,size:.044,depthTest:false}));
+ oilLine.frustumCulled=oilDots.frustumCulled=false;oilLine.renderOrder=12;oilDots.renderOrder=13;oilLayer.add(oilLine,oilDots);
+ let displayedOil=[],oilPhase=null,oilAppliedFilter=null,oilFilter='a';
+ function setOilFilter(f){
+  oilFilter=f;
+  const text=f==='a'?'A':'B';
+  oilButton.textContent='Filter oli: '+text;
+  oilButton.setAttribute('aria-label','Filter oli '+text+' aktif, ketuk untuk mengganti');
+  inval();
+ }
+ function setFuel(on){
+  if(on&&!fuelStudy){
+   fuelStudy=HimsenFuelStudy.create(T,OrangMesinFlow,model,matchMedia('(pointer:coarse)').matches);
+   scene.add(fuelStudy.group);
+  }
+  fuelInspect=on;
+  fuelButton.setAttribute('aria-pressed',String(on));
+  $('fuelHelp').hidden=!on;
+  update();inval();
+ }
+ function syncFuel(){
+  fuelStudy?.sync(fuelInspect&&!exploded&&!ltInspect,Number(focus.value)||0,
+   modelSeconds,t/clip.duration*720,started&&!startTransient()&&modelSeconds>0,reduced);
+ }
+ function syncOil(){
+  oilLayer.visible=hasMotion&&!cooling.hidden&&!exploded&&!ltInspect&&!fuelInspect&&Number(focus.value)===0&&!startTransient();
+  if(!oilLayer.visible)return;
+  if(oilAppliedFilter!==oilFilter){
+   displayedOil=oilRoutes.filter(r=>!r.id.startsWith('filter-')||r.id==='filter-'+oilFilter);
+   let q=0;
+   for(const r of displayedOil){oLines.set(r.pos,q);q+=r.pos.length;}
+   oilGeo.setDrawRange(0,q/3);oilGeo.attributes.position.needsUpdate=true;
+   oilPoints.setDrawRange(0,reduced?0:displayedOil.length);
+   oilPhase=null;oilAppliedFilter=oilFilter;
+  }
+  if(reduced||oilPhase===modelSeconds)return;
+  oilPhase=modelSeconds;
+  for(let i=0;i<displayedOil.length;i++){
+   const r=displayedOil[i],d=((modelSeconds*.49+.137*i)%1)*r.total;
+   const k=r.arc.findIndex((v,k)=>k>0&&v>=d),f=(d-r.arc[k-1])/(r.arc[k]-r.arc[k-1]),a=r.points[k-1],b=r.points[k];
+   for(let j=0;j<3;j++)oMarkers[i*3+j]=a[j]+f*(b[j]-a[j]);
+  }
+  oilPoints.attributes.position.needsUpdate=true;
+ }
+ // Instructional sequence for the selected air-motor configuration. These demo seconds
+ // are not control settings, permitted start conditions, or a field operating procedure.
+ const START_PRIME=1.4,START_RUN=2.55;
+ let startupStage='idle',startupSeconds=0,startupDrawTime=null;
+ const startupLayer=new T.Group();startupLayer.visible=false;scene.add(startupLayer);
+ const prePath=[[1.59,.47,.34],[.87,.50,.41],[.52,.58,.38],[.67,.78,.30],[1.12,.78,.20],[2.03,.79,.2],[2.65,.79,.2]];
+ const starterPath=[[3.83,1.13,.60],[3.66,1.06,.58],[3.46,1.03,.61],[3.46,.969,.39],[3.54,.88,.37]];
+ const sg=new T.BufferGeometry(),sp=new T.BufferGeometry(),sv=new Float32Array(3*2*(prePath.length+starterPath.length)),mv=new Float32Array(3);
+ sg.setAttribute('position',new T.BufferAttribute(sv,3).setUsage(T.DynamicDrawUsage));
+ sp.setAttribute('position',new T.BufferAttribute(mv,3).setUsage(T.DynamicDrawUsage));
+ const sl=new T.LineSegments(sg,new T.LineBasicMaterial({color:0xf3d859,depthTest:false,transparent:true,opacity:.90}));
+ const sd=new T.Points(sp,new T.PointsMaterial({color:0xfff3b4,depthTest:false,size:.065}));
+ sl.frustumCulled=sd.frustumCulled=false;sl.renderOrder=15;sd.renderOrder=16;startupLayer.add(sl,sd);
+ function startTransient(){return startupStage==='prelube'||startupStage==='cranking';}
+ function setStartup(st){
+  if(startupStage===st)return;
+  startupStage=st;startupDrawTime=null;
+  const lbl={idle:'',prelube:'Pra-lumasi · poros belum bergerak',cranking:'Motor starter udara memutar poros',running:'Mesin bergerak · udara start sudah terputus'};
+  startupStatus.textContent=lbl[st];startupStatus.hidden=st==='idle';update();
+ }
+ function clearStartup(){startupSeconds=0;setStartup('idle');}
+ function motionForStartup(dt){
+  if(!startTransient())return dt;
+  const p=startupSeconds,q=p+dt;startupSeconds=q;
+  const spin=Math.max(0,Math.min(q,START_RUN)-Math.max(p,START_PRIME))*.51;
+  const full=Math.max(0,q-Math.max(p,START_RUN));
+  if(q>=START_RUN)setStartup('running');else if(q>=START_PRIME)setStartup('cranking');
+  return spin+full;
+ }
+ function syncStartup(){
+  startupLayer.visible=hasMotion&&startTransient()&&!exploded&&!ltInspect&&!cooling.hidden;
+  if(!startupLayer.visible||startupDrawTime===startupSeconds)return;
+  startupDrawTime=startupSeconds;
+  const oil=startupStage==='prelube',path=oil?prePath:starterPath;
+  let k=0;const lens=[0];
+  for(let i=1;i<path.length;i++){
+   sv.set(path[i-1],k);sv.set(path[i],k+3);k+=6;
+   lens.push(lens.at(-1)+Math.hypot(...path[i].map((v,h)=>v-path[i-1][h])));
+  }
+  sl.material.color.setHex(oil?0xf3d859:0xb179ff);sd.material.color.setHex(oil?0xfff3b4:0xe5cdff);
+  sg.setDrawRange(0,k/3);sg.attributes.position.needsUpdate=true;sd.visible=!reduced;
+  const d=(startupSeconds*.8%1)*lens.at(-1),i=lens.findIndex((v,i)=>i>0&&v>=d),p=path[i-1],q=path[i],a=(d-lens[i-1])/(lens[i]-lens[i-1]);
+  for(let h=0;h<3;h++)mv[h]=p[h]+a*(q[h]-p[h]);
+  sp.attributes.position.needsUpdate=true;
+ }
+ const pos=new T.Vector2(),rc=new T.Raycaster();
+ const parts=[], motionBatches=[], bakedNames=new Set();
+ model.traverse(o=>{if(!o.isMesh)return;if(o.userData.himsenMotionBatch){motionBatches.push(o);for(const n of o.userData.batchMembers)bakedNames.add(n);}else parts.push(o);});
+ const serviceButton=$('serviceToggle'),serviceHelp=$('serviceHelp');
+ const coverParts=parts.filter(o=>/^A84000-(?:120-|122-|191-|cover-)/.test(o.name));
+ const coverPos=coverParts.map(o=>o.position.clone());
+ const serviceOccluders=parts.filter(o=>o.name==='front-service-web'||o.name==='upper-cylinder-deck');
+ const gaugeButton=$('gaugeView'),starterButton=$('starterView'),instrumentHelp=$('instrumentHelp');
+ const gaugeNodes=parts.filter(o=>/^A45100-20[3-8]-gauge-/.test(o.name));
+ let serviceView=null,instrumentView=null;
+ function clearInstruments(){
+  if(!instrumentView)return;
+  camera.position.copy(instrumentView.camera);controls.target.copy(instrumentView.target);
+  instrumentView=null;gaugeButton.setAttribute('aria-pressed','false');starterButton.setAttribute('aria-pressed','false');
+  instrumentHelp.hidden=true;status.textContent='Eksterior · seret untuk memutar';controls.update();inval();
+ }
+ function openInstruments(which){
+  if(gaugeButton.hidden)return;
+  if(instrumentView?.which===which){clearInstruments();return;}
+  if(serviceView)serviceButton.click();
+  clearInstruments();
+  instrumentView={which,camera:camera.position.clone(),target:controls.target.clone()};
+  if(which==='gauge'){
+   controls.target.set(.55,1.225,.64);camera.position.set(.337,1.503,1.77);
+   status.textContent='Panel tekanan · ilustrasi';
+  }else{
+   controls.target.set(3.36,1.60,.64);camera.position.set(3.06,1.87,1.94);
+   status.textContent='Kotak start · ilustrasi';
+  }
+  gaugeButton.setAttribute('aria-pressed',String(which==='gauge'));
+  starterButton.setAttribute('aria-pressed',String(which==='starter'));
+  instrumentHelp.hidden=false;controls.update();inval();
+ }
+ gaugeButton.hidden=starterButton.hidden=hasMotion||gaugeNodes.length!==6;
+ gaugeButton.onclick=()=>openInstruments('gauge');
+ starterButton.onclick=()=>openInstruments('starter');
+ serviceButton.hidden=hasMotion||coverParts.length===0;
+ serviceButton.onclick=()=>{
+  if(serviceButton.hidden)return;
+  clearInstruments();
+  if(serviceView){
+   coverParts.forEach((o,i)=>o.position.copy(coverPos[i]));
+   serviceOccluders.forEach((o,i)=>{o.visible=serviceView.visibility[i];});
+   camera.position.copy(serviceView.camera);controls.target.copy(serviceView.target);
+   serviceView=null;status.textContent='Eksterior · seret untuk memutar';
+  }else{
+   serviceView={camera:camera.position.clone(),target:controls.target.clone(),visibility:serviceOccluders.map(o=>o.visible)};
+   serviceOccluders.forEach(o=>{o.visible=false;});
+   coverParts.forEach((o,i)=>o.position.copy(coverPos[i]).add(new T.Vector3(-.40,.055,.24)));
+   controls.target.set(.34,1.64,.12);camera.position.set(.08,1.93,2.37);
+   status.textContent='Charge-air cooler · ilustrasi';
+  }
+  serviceButton.setAttribute('aria-pressed',String(!!serviceView));
+  serviceHelp.hidden=!serviceView;controls.update();inval();
+ };
+ const motionTrim=parts.filter(o=>/(?:rod-cap-stud-|piston-pin-retainer-)/.test(o.name));
+ const bakedNodes=[...bakedNames].map(n=>model.getObjectByName(n)).filter(o=>o&&!o.name.startsWith("LT-"));
+ const ltDetailNodes=parts.filter(o=>o.name.startsWith("LT-"));
+ let bankBatched=false;
+ let pickedId=null;
+ function syncMotionBatches(){
+  const focused=Number(focus.value)||0;
+  // Static first-class details already exist in material batches with matching geometry.
+  // Keep those batches for full-bank orbit, including when stopped or paused.
+  bankBatched=hasMotion&&!focused&&!exploded&&!ltInspect;
+  for(const b of motionBatches)b.visible=bankBatched;
+  for(const o of bakedNodes)o.visible=!ltInspect&&!bankBatched&&(!focused||o.name.startsWith('C0'+focused+'-'));
+  // Keep moving retainers/studs in the paused view for detailed inspection.
+  for(const o of motionTrim)o.visible=!ltInspect&&!(bankBatched&&playing)&&(!focused||o.name.startsWith('C0'+focused+'-'));
+  for(const o of ltDetailNodes)o.visible=!focused&&(exploded||ltInspect);
+ }
+ const spreadParts=parts.filter(o=>!/^C0[1-6]-(?:piston-skirt|piston-ring-|piston-pin-retainer-|rod-)/.test(o.name)).map(o=>({o,axis:new T.Vector3(...HimsenExploded.offset(o.name,o.position)),previous:new T.Vector3(),current:new T.Vector3()})).filter(e=>e.axis.lengthSq()>0);
+ const coverNames={310:'Tutup crankcase',320:'Tutup crankcase untuk relief',340:'Tutup ruang camshaft',360:'Katup relief crankcase',392:'Baut katup relief crankcase'};
+ function describePart(id){
+  const pp=/^A71000-(201|202|203|204|205|209|210|214|215)-/.exec(id);
+  if(pp)return ({201:'Rumah pompa',202:'Tutup inlet',203:'Poros pompa',204:'Roda gigi penggerak',205:'Impeller',209:'Bearing luar',210:'Bearing sisi impeller',214:'Mechanical seal sisi air',215:'Oil seal sisi oli'}[pp[1]])+' · A71000/'+pp[1];
+  if(id==='A71000-check-hole')return 'Lubang pendeteksi kebocoran · normalnya kering';
+  if(id.startsWith('A71000-impeller-'))return 'Impeller · A71000/205';
+  const gauge=/^A45100-(20[3-8])-gauge-(PI-.+)$/.exec(id);
+  if(gauge)return 'Pressure gauge '+gauge[2].replace('61-62','61/62')+' · A45100/'+gauge[1];
+  const dial=/^A45100-dial-(?:retainer|face|markers|pointer|pivot)-(20[3-8])$/.exec(id);
+  if(dial){const n=gaugeNodes.find(o=>o.name.startsWith('A45100-'+dial[1]+'-gauge-'));if(n)return describePart(n.name);}
+  if(id.startsWith('A45100-210-'))return 'Needle valve · A45100/210 (ilustrasi)';
+  if(id.startsWith('A45100-211-'))return 'Katup tiga arah · A45100/211 (ilustrasi)';
+  if(/^A45100-21[23]-/.test(id))return 'Selang panel tekanan (jalur ilustratif)';
+  if(id==='G45000-emergency-mushroom')return 'Tombol emergency stop · G45000 (nonaktif)';
+  if(id.startsWith('G45000-rpm-window-'))return 'Jendela pembacaan rpm · G45000 (ilustrasi)';
+  if(id.startsWith('G45000-control-'))return 'Tombol '+id.slice('G45000-control-'.length).replaceAll('-',' ')+' · G45000 (nonaktif)';
+  const mountNames={'A84000-120-removable-cover':'Cover charge-air cooler · A84000/120',
+   'A84000-122-cover-gasket':'Gasket cover · A84000/122','A84000-110-mist-catcher':'Water mist catcher · A84000/110',
+   'A84000-G80000-mist-drain-witness':'Drain kondensat (jalur ilustratif)','A83000-110-gas-outlet-support':'Dudukan outlet gas buang · A83000/110',
+   'A83000-121-turbo-saddle':'Dudukan turbocharger · A83000/121','A83000-131-diffuser':'Diffuser turbocharger · A83000/131'};
+  if(mountNames[id])return mountNames[id];
+  const code=/^A19300-(cam|exhaust)-(310|320|340|360|392)-/.exec(id);
+  if(code)return coverNames[code[2]]+' ('+(code[1]==='cam'?'sisi camshaft':'sisi buang')+')';
+  return names[id]||id.replaceAll('-',' ');
+ }
+ const names={'FO-A51000-pump':'Fuel injection pump · A51000 (estimasi)','FO-pump-seat':'Dudukan pompa injeksi (estimasi)','FO-pump-delivery-holder':'Delivery holder pompa (estimasi)','FO-connection-block':'Connection block bahan bakar (estimasi)','FO-A52300-high-pressure-block':'High-pressure block · A52300 (estimasi)','FO-injector-connection':'Sambungan injektor (estimasi)','FO-A52300-105-injection-pipe':'Pipa injeksi · A52300/105 (estimasi)',piston:'Piston','connecting-rod':'Connecting rod','crank-pin':'Crank pin','crank-web':'Crank web','liner-210-mm':'Liner Ø210 mm','head-section':'Cylinder head (potongan)','rocker-cover':'Rocker cover','wrist-pin':'Piston pin','HT-transfer-sleeve':'Penghubung pendingin (estimasi)','HT-check-hole-dry':'Lubang pendeteksi kebocoran · tidak mengalir saat normal'};
+ for(let i=1;i<=6;i++){const opt=document.createElement('option');opt.value=String(i);opt.textContent='C'+i;focus.append(opt);}
+ function inval(){if(!req)req=requestAnimationFrame(frame);}
+ function pose(time){
+  if(!hasMotion)return;
+  const k=exploded?HimsenExploded.amount(Number(spread.value)/100):0;
+  // Ease back only offsets already placed; the mixer keeps ownership of animated transforms.
+  if(k||exploded||hasSpread){
+   for(const e of spreadParts)e.o.position.sub(e.previous);
+  }
+  action.enabled=true;action.paused=false;mixer.setTime(time);
+  if(k||exploded||hasSpread){
+   for(const e of spreadParts){e.current.copy(e.axis).multiplyScalar(k);e.o.position.add(e.current);e.previous.copy(e.current);}
+  }
+  hasSpread=Boolean(k);
+ }
+ const pumpToggle=$('pumpToggle'),pumpPause=$('pumpPause'),pumpLeak=$('pumpLeak');
+ const pumpBlock=$('pumpControls');
+ let pumpStudy=null,pumpMode=null,pumpTime=0,pumpMoving=false;
+ function stopPump(){
+  if(!pumpMode)return;
+  const saved=pumpMode;pumpMode=null;pumpStudy.group.visible=false;model.visible=true;
+  saved.visibility.forEach(([element,value])=>element.hidden=value);
+  pumpToggle.setAttribute('aria-pressed','false');pumpBlock.hidden=true;
+  camera.position.copy(saved.camera);controls.target.copy(saved.target);controls.update();
+  setPlaying(saved.playing);part.textContent='Ketuk komponen untuk melihat identitas model.';
+ }
+ function openPump(){
+  if(!hasMotion)return;
+  if(pumpMode){stopPump();return;}
+  if(tour)stopTour();
+  if(startTransient())return;
+  const elements=[$('actions'),tourButton,coolingToggle,fuelButton,ltInspectButton,ltDemoButton,$('ltDemoHelp'),startupButton,startupStatus,cooling,$('fuelHelp')];
+  pumpMode={camera:camera.position.clone(),target:controls.target.clone(),playing,
+   visibility:elements.map(elem=>[elem,elem.hidden])};
+  setPlaying(false);
+  if(!pumpStudy){pumpStudy=HimsenPumpStudy.create(T,OrangMesinFlow,matchMedia('(pointer:coarse)').matches);scene.add(pumpStudy.group);}
+  model.visible=false;pumpStudy.group.visible=true;elements.forEach(e=>{e.hidden=true;});
+  pumpToggle.setAttribute('aria-pressed','true');pumpBlock.hidden=false;
+  pumpTime=0;pumpMoving=!reduced;pumpPause.textContent=pumpMoving?'Jeda pompa':'Putar pompa';pumpLeak.value='normal';last=null;
+  controls.target.set(-.03,.025,0);camera.position.set(.32,.57,camera.aspect<1?2.36:1.9);controls.update();
+  status.textContent='Pompa HT · potongan ilustratif';
+  part.textContent='Ketuk impeller, seal, bearing, atau lubang pemeriksaan.';
+  inval();
+ }
+ pumpToggle.hidden=!hasMotion;pumpToggle.onclick=openPump;
+ pumpPause.onclick=()=>{pumpMoving=!pumpMoving;last=null;pumpPause.textContent=pumpMoving?'Jeda pompa':'Putar pompa';inval();};
+ pumpLeak.onchange=inval;
+ function frame(now){
+  req=0;
+  // Motion, overlays, and the lesson consume the same visible-frame interval.
+  // The visibility/pause handlers reset the clock; foreground stalls do not erase elapsed time.
+  const elapsedMs=last===null?0:Math.max(0,now-last);
+  last=now;
+  if(pumpMode){
+   if(pumpMoving)pumpTime+=elapsedMs/1000;
+   pumpStudy.update(pumpTime,pumpLeak.value,reduced);
+   for(const layer of [ht,breathing,lt,ltDemoLayer,oilLayer,startupLayer])layer.visible=false;
+   if(fuelStudy)fuelStudy.group.visible=false;
+   renderer.render(scene,camera);draws++;
+   if(pumpMoving)inval();
+   return;
+  }
+  if(playing){
+   modelSeconds+=motionForStartup(elapsedMs/1000);t=modelSeconds%clip.duration;
+   pose(t);const deg=Math.min(719,Math.round(t/clip.duration*720));seek.value=deg;angle.textContent=deg+'°';
+  }
+  syncHT();syncGas();syncLT();syncLTDemo();syncOil();syncStartup();syncFuel();
+  renderer.render(scene,camera);draws++;
+  advanceTour(elapsedMs);
+  if(playing||(tour&&!tour.paused))inval();
+ }
+ function layout(){const {width,height}=parent.getBoundingClientRect(); if(!width||!height)return;renderer.setSize(width,height,false);camera.aspect=width/height;camera.updateProjectionMatrix();inval();}
+ function align(){const n=Number(focus.value)||0;for(const p of parts){const match=/^C0([1-6])-/.exec(p.name);p.visible=ltInspect?p.name.startsWith('LT-'):!n||Number(match?.[1])===n;}
+ const x=n?model.getObjectByName('C0'+n+'-piston').position.x:(hasMotion?2.101:extCenter.x);
+ controls.target.set(x,hasMotion?(exploded?1.49:1.19):extCenter.y,0);
+ ltDemoButton.hidden=!ltInspect;if(!ltInspect&&ltDemo)setLTDemo(false);
+ if(ltInspect){controls.target.set(.44,1.12,exploded?.12:0);camera.position.set(exploded?-2.08:-1.62,exploded?2.24:1.98,exploded?1.76:1.50);}
+ else if(n)camera.position.set(x+.30,exploded?2.17:1.69,exploded?3.35:2.33);else if(hasMotion)camera.position.set(x+1.65,exploded?2.78:2.25,camera.aspect<1?(exploded?7.55:6.75):(exploded?5.62:4.72));else{
+  const radius=bounds.getBoundingSphere(new T.Sphere()).radius;
+  const vertical=camera.fov*Math.PI/360;
+  const half=Math.min(vertical,Math.atan(Math.tan(vertical)*camera.aspect));
+  const reach=radius/Math.sin(half)*1.02;
+  controls.target.copy(extCenter);
+  camera.position.copy(extCenter).addScaledVector(new T.Vector3(-.43,.33,.84).normalize(),reach);
+  camera.far=Math.max(30,reach+radius*2);camera.updateProjectionMatrix();
+ }
+ controls.update();syncMotionBatches();inval();}
+ function update(){play.textContent=playing?'Jeda':started?'Lanjut':'Start';status.textContent=fuelInspect?'Bahan bakar · jalur skematis':exploded?'Urai ilustratif · bukan urutan servis':playing?'Bergerak · ilustratif':hasMotion?'Potongan · putar dengan seret':'Eksterior · seret untuk memutar';}
+ function setPlaying(on){playing=on;last=null;syncMotionBatches();cooling.dataset.run=String(on);update();inval();}
+ function setExploded(on){if(on){clearStartup();setFuel(false);}exploded=on;if(on)showCooling(false);else if(ltInspect)showCooling(true);explode.setAttribute('aria-pressed',String(on));spreadLabel.hidden=!on;setPlaying(false);pose(t);align();}
+ function moveLesson(index){
+  if(!tour)return;
+  const step=steps[index];tour.index=index;tour.ms=0;tour.motionFrames=0;tour.complete=false;
+  $('lessonTitle').textContent=(index+1)+' / '+steps.length+' · '+step.title;
+  $('lessonText').textContent=step.text;$('prev').disabled=index===0;$('next').disabled=index===steps.length-1;
+  const oldCam=camera.position.clone(),oldTarget=controls.target.clone();
+  focus.value=step.id?'3':'';spread.value=step.spread||65;
+  setExploded(Boolean(step.spread));align();
+  const x=step.id?model.getObjectByName(step.id).position.x:0;
+  const endTarget=controls.target.clone(),endCam=camera.position.clone();
+  if(step.id){endTarget.set(x,step.y+.42,0);endCam.set(x+.18,step.y+.69,step.d);}
+  tour.cam={from:oldCam,to:endCam,fromTarget:oldTarget,toTarget:endTarget};
+  camera.position.copy(oldCam);controls.target.copy(oldTarget);controls.update();
+  if(tour.paused){camera.position.copy(endCam);controls.target.copy(endTarget);controls.update();}
+  if(step.animate){
+   modelSeconds=t=0;started=true;pose(0);showCooling(true);
+   seek.value=0;angle.textContent='0°';
+   if(!tour.paused)setPlaying(true);
+  }
+  inval();
+ }
+ function advanceTour(elapsedMs){
+  if(!tour||tour.paused)return;
+  const step=steps[tour.index];
+  tour.ms+=elapsedMs;
+  if(step.animate&&elapsedMs>0)tour.motionFrames++;
+  // Do not auto-complete a cycle on just one or two presented animation updates.
+  const minTime=step.animate?Math.max(step.ms,clip.duration*1000):step.ms;
+  if(tour.ms>=minTime&&(!step.animate||tour.motionFrames>=12)){
+   if(tour.index<steps.length-1){moveLesson(tour.index+1);return;}
+   tour.complete=true;setTourPause(true);return;
+  }
+  const c=tour.cam;
+  if(!c.finished){
+   const n=Math.min(1,tour.ms/650),smooth=n*n*(3-2*n);
+   camera.position.lerpVectors(c.from,c.to,smooth);controls.target.lerpVectors(c.fromTarget,c.toTarget,smooth);controls.update();c.finished=n===1;
+  }
+ }
+ function setTourPause(p){
+  if(!tour||tour.paused===p)return;
+  tour.paused=p;
+  if(!p&&tour.complete)moveLesson(tour.index);
+  tourPause.textContent=p?'Lanjut tur':'Jeda tur';
+  setPlaying(!p&&Boolean(steps[tour.index].animate));inval();
+ }
+ function stopTour(){
+  if(!tour)return;
+  const saved=tour.saved;tour=null;lesson.hidden=true;tourButton.hidden=false;
+  focus.value=saved.focus;spread.value=saved.spread;t=saved.t;modelSeconds=saved.modelSeconds;seek.value=Math.round(t/clip.duration*720);angle.textContent=seek.value+'°';started=saved.started;
+  setExploded(saved.exploded);showCooling(saved.cooling);camera.position.copy(saved.cam);controls.target.copy(saved.target);controls.update();
+  setPlaying(saved.playing);inval();
+ }
+ tourButton.onclick=()=>{
+  clearStartup();setFuel(false);
+  if(ltInspect){ltInspect=false;ltInspectButton.setAttribute('aria-pressed','false');align();}
+  tour={index:0,paused:false,ms:0,motionFrames:0,complete:false,saved:{cam:camera.position.clone(),target:controls.target.clone(),focus:focus.value,spread:spread.value,t,modelSeconds,playing,exploded,started,cooling:!cooling.hidden}};
+  lesson.hidden=false;tourButton.hidden=true;tourPause.textContent='Jeda tur';moveLesson(0);
+ };
+ $('prev').onclick=()=>{if(tour&&tour.index>0)moveLesson(tour.index-1);};
+ $('next').onclick=()=>{if(tour&&tour.index<steps.length-1)moveLesson(tour.index+1);};
+ tourPause.onclick=()=>{if(tour)setTourPause(!tour.paused);};
+ $('tourClose').onclick=stopTour;
+ explode.onclick=()=>{stopTour();setExploded(!exploded);};
+ spread.oninput=()=>{const n=spread.value;if(tour)stopTour();spread.value=n;if(!exploded)setExploded(true);pose(t);inval();};
+ play.onclick=()=>{stopTour();if(exploded)setExploded(false);started=true;if(!playing)showCooling(true);setPlaying(!playing)};
+ stop.onclick=()=>{stopTour();clearStartup();started=false;setPlaying(false);showCooling(false);modelSeconds=t=0;seek.value=0;angle.textContent='0°';pose(0);inval();};
+ seek.oninput=()=>{const d=Number(seek.value);if(tour)stopTour();clearStartup();if(playing)setPlaying(false);seek.value=d;modelSeconds=t=Math.min(d/720*clip.duration,clip.duration-.00001);pose(t);angle.textContent=d+'°';inval();};
+ focus.onchange=()=>{const n=focus.value;if(tour)stopTour();focus.value=n;ltInspect=false;ltInspectButton.setAttribute('aria-pressed','false');align();pickedId=null;part.hidden=true;};
+ let pointer=null;
+ const pointers=new Set(),tapSlop=7;
+ function clearPointer(e){
+  pointers.delete(e.pointerId);
+  if(pointer?.id===e.pointerId)pointer=null;
+ }
+ c.onpointerdown=e=>{
+  if(e.button!==0)return;
+  pointers.add(e.pointerId);
+  pointer=pointers.size===1?{id:e.pointerId,x:e.clientX,y:e.clientY,moved:false}:null;
+ };
+ function trackPointer(e){
+  if(pointer?.id===e.pointerId&&Math.hypot(e.clientX-pointer.x,e.clientY-pointer.y)>tapSlop)pointer.moved=true;
+ }
+ c.onpointermove=trackPointer;
+ c.onpointercancel=clearPointer;
+ c.addEventListener('lostpointercapture',clearPointer);
+ c.onpointerup=e=>{
+  trackPointer(e);
+  const tap=pointer?.id===e.pointerId&&!pointer.moved&&pointers.size===1;
+  clearPointer(e);
+  if(!tap)return;
+  const b=c.getBoundingClientRect();if(!b.width||!b.height)return;
+  pos.set((e.clientX-b.x)/b.width*2-1,1-(e.clientY-b.y)/b.height*2);
+  // Raycast the original per-part geometry (not the anonymous draw batches).
+  // These meshes share the batch's assembled transforms and remain available when hidden.
+  scene.updateMatrixWorld(true);camera.updateMatrixWorld(true);
+  rc.setFromCamera(pos,camera);
+  const detail=pumpMode?pumpStudy.parts:parts.filter(p=>p.visible);
+  if(!pumpMode&&fuelStudy)detail.push(...fuelStudy.meshes());
+  if(!pumpMode&&bankBatched)detail.push(...bakedNodes);
+  const item=rc.intersectObjects(detail,false)[0];
+  if(item){const id=item.object.name,n=id.match(/^(C0[1-6])-(.*)/);pickedId=id;part.textContent=n?n[1]+' · '+describePart(n[2]):describePart(id);part.hidden=false;}else{pickedId=null;part.hidden=true;}
+ };
+ new ResizeObserver(layout).observe(parent); controls.addEventListener('change',inval);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){if(pumpMode){pumpMoving=false;last=null;pumpPause.textContent='Putar pompa';}else if(tour)setTourPause(true);else if(playing)setPlaying(false);}});
+ if(hasMotion)fuelButton.hidden=false;
+ if(hasMotion)for(const e of [play,stop,focus,seek,explode,tourButton,coolingToggle,ltInspectButton,startupButton,fuelButton])e.disabled=false;
+ coolingToggle.onclick=()=>{if(fuelInspect){setFuel(false);showCooling(true);}else showCooling(cooling.hidden);};
+ fuelButton.onclick=()=>{
+  if(startTransient())return;
+  if(tour)stopTour();
+  const on=!fuelInspect;
+  if(on){if(exploded)setExploded(false);if(ltInspect){ltInspect=false;ltInspectButton.setAttribute('aria-pressed','false');align();}}
+  setFuel(on);
+ };
+ startupButton.onclick=()=>{
+  if(tour)stopTour();
+  if(ltInspect){ltInspect=false;ltInspectButton.setAttribute('aria-pressed','false');}
+  setFuel(false);clearStartup();started=true;modelSeconds=t=0;focus.value='';setExploded(false);seek.value=0;angle.textContent='0°';
+  setStartup('prelube');showCooling(true);setPlaying(true);
+ };
+
+ oilButton.onclick=()=>setOilFilter(oilFilter==='a'?'b':'a');
+ ltDemoButton.onclick=()=>{if(ltInspect){showCooling(true);setLTDemo(!ltDemo);}};
+ ltInspectButton.onclick=()=>{
+  if(tour)stopTour();
+  const on=!ltInspect;if(on){clearStartup();setFuel(false);}
+  if(on){if(exploded)setExploded(false);focus.value='';showCooling(true);setPlaying(false);}
+  ltInspect=on;ltInspectButton.setAttribute('aria-pressed',String(on));if(!on&&exploded)setExploded(false);else align();
+ };
+
+ const configText=$('studioConfig').textContent;
+ const config=configText.startsWith('{')?JSON.parse(configText):{};
+ const framed=window.parent!==window, installed=Boolean(config.asset);
+ const activeAsset=config.asset||(hasMotion?'internal':'detail'), shop=$('shop'), spreadUI=$('studioSpread');
+ const nav=[['overview',$('studioExplore'),$('studioOverview'),'Eksplor keseluruhan'],
+   ['system',$('studioSystems'),$('studioSystem'),'Sistem'],['operation',$('studioOperate'),$('studioOps'),'Pengoperasian']];
+ const d=$('bXray');d.setAttribute('aria-pressed',String(hasMotion));
+ let panelMode='';
+ function panel(mode){
+  panelMode=mode;
+  $('simroot').classList.toggle('studio-overview',mode==='overview');
+  shop.hidden=!mode;
+  for(const [key,button,section,title] of nav){
+   const on=key===mode;
+   button.setAttribute('aria-expanded',String(on));section.hidden=!on;
+   if(on)$('studioHeading').textContent=title;
+  }
+  spreadUI.hidden=mode!=='overview'||!hasMotion;
+ }
+ function message(data){if(framed&&installed)window.parent.postMessage(data,'*');}
+ function request(asset,section=''){message({type:'orangmesin:himsen-view',asset,section});}
+ $('studioBack').hidden=!framed||!installed;
+ $('studioBack').onclick=()=>message({type:'orangmesin:close-review'});
+ $('studioClose').onclick=()=>{const prior=nav.find(([key])=>key===panelMode);panel('');prior?.[1].focus();};
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!shop.hidden){e.stopPropagation();$('studioClose').click();}});
+ $('studioFit').onclick=align;
+ $('studioOpenCut').hidden=!framed||!installed||hasMotion;
+ $('studioOpenCut').onclick=()=>request('internal','overview');
+ $('studioDetail').hidden=!framed||!installed;
+ $('studioDetail').textContent=activeAsset==='detail'?'Tampilan ringan':'Detail komponen luar';
+ $('studioDetail').onclick=()=>request(activeAsset==='detail'?'lite':'detail','overview');
+ $('studioOverviewInfo').textContent=hasMotion?'Atur jarak urai untuk melihat susunan enam silinder.':'Model terpasang. Buka X-ray untuk melihat potongan enam silinder.';
+ $('studioSystemInfo').hidden=hasMotion;
+ d.disabled=!framed||!installed;
+ d.onclick=()=>request(hasMotion?'lite':'internal',hasMotion&&panelMode!=='overview'?'':panelMode);
+ spread.addEventListener('input',()=>{$('studioDistance').textContent=spread.value+'%';});
+ for(const [mode,button] of nav)button.onclick=()=>{
+  if(mode===panelMode){panel('');return;}
+  if(mode!=='overview'&&!hasMotion&&framed&&installed){request('internal',mode);return;}
+  if(mode==='overview'){
+   if(tour)stopTour();
+   focus.value='';ltInspect=false;ltInspectButton.setAttribute('aria-pressed','false');
+   part.hidden=true;pickedId=null;
+   if(hasMotion&&!exploded)setExploded(true);else align();
+  }
+  if(mode!=='overview'&&exploded)setExploded(false);
+  if(mode==='system'&&hasMotion)showCooling(true);
+  panel(mode);
+ };
+ pose(0);syncMotionBatches();layout();align();update();
+ if(config.section&&nav.some(([mode])=>mode===config.section))nav.find(([mode])=>mode===config.section)[1].click();
+ window.himsenProbe=()=>({draws,pumpOpen:!!pumpMode,pump:pumpMode?pumpStudy.report():null,instrumentView:instrumentView?.which??null,gauges:gaugeNodes.length,gaugeNdc:instrumentView?.which==='gauge'?gaugeNodes.map(o=>o.getWorldPosition(new T.Vector3()).project(camera).toArray()):[],serviceOpen:!!serviceView,serviceMask:serviceOccluders.filter(o=>!o.visible).length,serviceMoved:coverParts.filter((o,i)=>o.position.distanceToSquared(coverPos[i])>1e-9).length,fuelInspect,fuel:fuelStudy?.report()??null,pickedId,bankBatched,playing,exploded,tour:tour?.index??null,spread:exploded?Number(spread.value):0,angle:Number(seek.value),parts:parts.filter(p=>p.visible).length,triangles:renderer.info.render.triangles,calls:renderer.info.render.calls,motionBatches:motionBatches.filter(b=>b.visible).length,camera:camera.position.toArray(),clip:clip?.name||null,flowSegments,flowBranches,flowPhase,htUploads:dotGeo.attributes.position.version,gasUploads:gasDots.attributes.position.version,breathingSegments,gasMarkers,intakeMarkers,exhaustMarkers,ltTraces:lt.visible?ltRoutes.length:0,ltUploads:ltPoints.attributes.position.version,ltInspect,startupStage,startupSeconds,startupVisible:startupLayer.visible,oilTraces:oilLayer.visible?displayedOil.length:0,oilActiveFilter:oilFilter,oilUploads:oilPoints.attributes.position.version,ltDemoLinks:ltDemoLayer.visible?4:0,ltDemoClosed:demoPath.length>0&&demoPath[0].every((v,i)=>v===demoPath.at(-1)[i]),ltDemoUploads:demoDotGeo.attributes.position.version,ltWitness:model.getObjectByName('LT-LOC-plate-05')?.position.toArray()??null,ltSpreadCount:spreadParts.filter(e=>e.o.name.startsWith('LT-')&&e.current.lengthSq()>1e-9).length,ltDetailParts:parts.filter(p=>p.visible&&p.name.startsWith("LT-")).length,modelSeconds,clipDuration:clip?.duration??0,tourElapsedMs:tour?.ms??0,tourMotionFrames:tour?.motionFrames??0,pixelRatio:renderer.getPixelRatio()});
+ } catch(e){status.textContent='Model 3D gagal dibuka: '+e.message;}
+})();
+</script></html>

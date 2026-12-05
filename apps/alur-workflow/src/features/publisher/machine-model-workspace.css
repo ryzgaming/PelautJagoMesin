@@ -128,3 +128,16 @@
   overflow: hidden;
   clip-path: inset(50%);
 }
+.publisher-studio .himsen-studio-preview.is-expanded {
+  inset: 0;
+  border: 0;
+  border-radius: 0;
+  height: 100dvh;
+}
+.publisher-studio .himsen-studio-preview > div[hidden] {display:none}
+.publisher-studio .himsen-studio-preview > .himsen-workspace-notice {
+  position:absolute;top:64px;left:50%;transform:translateX(-50%);
+  z-index:1;width:max-content;max-width:calc(100% - 24px);background:#20262a;
+  color:#edf4f3;border:1px solid #4de1c7;border-radius:10px;padding:8px 12px;
+  margin:0;font-size:13px;
+}

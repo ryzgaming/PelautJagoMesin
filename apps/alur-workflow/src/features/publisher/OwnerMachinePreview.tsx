@@ -1,3 +1,4 @@
+import type {HimsenAsset,HimsenSection} from "./review-runtime/himsen";
 import {isPreservedDraftProduct} from './review-runtime/preserved-payload';
 import { useEffect, useRef, useState } from "react";
 import { Box, Maximize2, Minimize2, Play, RefreshCw } from "lucide-react";
@@ -35,6 +36,8 @@ export default function OwnerMachinePreview({
     [expanded, setExpanded] = useState(false),
     [nativeFullscreen, setNativeFullscreen] = useState(false);
   const [variant,setVariant]=useState<"tempa"|"simulation">("tempa");
+  const himsenStudio=productId==="himsen-6h21-32-r01-review";
+  const himsenAsset=useRef<HimsenAsset>("lite");
   const frame = useRef<HTMLIFrameElement>(null),
     container = useRef<HTMLDivElement>(null),
     controller = useRef<AbortController | null>(null),
@@ -53,6 +56,13 @@ export default function OwnerMachinePreview({
       const data = event.data;
       if(event.source===frame.current?.contentWindow&&event.origin==="null"&&data?.type==="orangmesin:close-review") {
         closePreview(); return;
+      }
+      if(himsenStudio&&event.source===frame.current?.contentWindow&&event.origin==="null"&&data?.type==="orangmesin:himsen-view") {
+        const asset=data.asset, section=data.section;
+        if((asset==="lite"||asset==="detail"||asset==="internal")&&asset!==himsenAsset.current&&
+           (section===""||section==="overview"||section==="system"||section==="operation"))
+          void open(asset,section,true);
+        return;
       }
       if (
         event.source !== frame.current?.contentWindow ||
@@ -79,7 +89,7 @@ export default function OwnerMachinePreview({
     };
     window.addEventListener("message", message);
     return () => window.removeEventListener("message", message);
-  }, [onTemplateChange]);
+  }, [onTemplateChange,himsenStudio]);
   useEffect(() => {
     const changed = () =>
       setNativeFullscreen(document.fullscreenElement === container.current);
@@ -93,14 +103,30 @@ export default function OwnerMachinePreview({
       window.removeEventListener("keydown", key);
     };
   }, []);
-  async function open() {
+  async function open(asset:HimsenAsset="lite",section:HimsenSection="",keepCurrent=false) {
     controller.current?.abort();
     const current = new AbortController();
     controller.current = current;
     setLoading(true);
     setError("");
-    setHtml("");
+    if(!keepCurrent)setHtml("");
     try {
+      if(himsenStudio){
+        const {loadHimsenR01}=await import("./review-runtime/himsen");
+        const prepared=await loadHimsenR01(alurBase,current.signal,asset,section);
+        if(!current.signal.aborted){
+          himsenAsset.current=asset;
+          setHtml(prepared);
+          if(!keepCurrent)setExpanded(true);
+        }
+        return;
+      }
+      if(productId==='himsen-6h21-32-review'){
+        const {loadHimsenReview}=await import("./review-runtime/himsen");
+        const prepared=await loadHimsenReview(alurBase,current.signal);
+        if(!current.signal.aborted)setHtml(prepared);
+        return;
+      }
       if(isReviewProduct(productId)||isTempaDraftProduct(productId)||isPreservedDraftProduct(productId)) {
         const {loadReview}=await import("./review-runtime/load");
         const prepared=await loadReview(alurBase,productId,current.signal,productId==='shinko-gj-sim'?variant:'simulation');
@@ -174,6 +200,7 @@ export default function OwnerMachinePreview({
   function closePreview(){
     controller.current?.abort();
     if(document.fullscreenElement===container.current)void document.exitFullscreen?.().catch(()=>{});
+    himsenAsset.current="lite";
     setExpanded(false);setNativeFullscreen(false);setHtml("");setLoading(false);setError("");
   }
   async function fullscreen() {
@@ -198,11 +225,11 @@ export default function OwnerMachinePreview({
       ref={container}
       className={
         "artifact-viewer owner-machine-preview" +
-        (expanded ? " is-expanded" : "")
+        (expanded ? " is-expanded" : "") + (himsenStudio ? " himsen-studio-preview" : "")
       }
     >
-      <div>
-        <strong>{title} · {productId==="shinko-gj-sim"&&variant==="tempa"?"Draf model Tempa":isPreservedDraftProduct(productId) ? "Kandidat MAN R02 · review privat" : isTempaDraftProduct(productId) ? "Draf Tempa R01 · geometri" : isReviewProduct(productId) ? "R12 review privat" : "workspace aktif"}</strong>
+      <div hidden={himsenStudio&&Boolean(html)&&expanded}>
+        <strong>{title} · {productId==="shinko-gj-sim"&&variant==="tempa"?"Draf model Tempa":isPreservedDraftProduct(productId) ? "Kandidat MAN R02 · review privat" : isTempaDraftProduct(productId) ? "Draf Tempa R01 · geometri" : isReviewProduct(productId) ? "R12 review privat" : productId==="himsen-6h21-32-review" ? "R00 · review privat" : productId==="himsen-6h21-32-r01-review" ? "R01 · studi privat" : "workspace aktif"}</strong>
         {productId==="shinko-gj-sim"&&<select aria-label="Model Shinko" value={variant} onChange={e=>{closePreview();setVariant(e.target.value==="simulation"?"simulation":"tempa");}}><option value="tempa">Model Tempa (draf)</option><option value="simulation">Simulasi lama (R12)</option></select>}
         {html && (
           <button
@@ -223,6 +250,8 @@ export default function OwnerMachinePreview({
         )}
         {html && <button onClick={closePreview}>Tutup preview</button>}
       </div>
+      {himsenStudio&&html&&loading&&<p className="himsen-workspace-notice" role="status">Memuat tampilan 3D…</p>}
+      {himsenStudio&&html&&error&&<div className="himsen-workspace-notice" role="alert">{error} <button onClick={()=>setError("")}>Tutup pesan</button></div>}
       {html ? (
         <iframe
           ref={frame}
@@ -253,7 +282,7 @@ export default function OwnerMachinePreview({
           )}
           <button onClick={() => void open()} disabled={loading}>
             {error ? <RefreshCw size={17} /> : <Play size={17} />}{" "}
-            {loading ? "Memuat…" : error ? "Coba lagi" : "Muat preview"}
+            {loading ? "Memuat…" : error ? "Coba lagi" : himsenStudio ? "Buka workspace 3D" : "Muat preview"}
           </button>
         </div>
       )}

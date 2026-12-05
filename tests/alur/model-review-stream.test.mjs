@@ -3,10 +3,11 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {transformSync} from 'esbuild';
 const code=transformSync(fs.readFileSync('apps/alur-workflow/functions/api/model-review.ts','utf8'),{loader:'ts',format:'cjs'}).code;
+const himsenR01=JSON.parse(fs.readFileSync('produksi/himsen-6h21-32-r01/model/review-manifest.json','utf8'));
 function handler(status=200,upstreamStatus=200){
  const requests=[];let touched=0;const mod={exports:{}};
  const data='{"data":"fixture","gzipSha256":"fixture"}';
- new Function('module','exports','require','fetch',code)(mod,mod.exports,name=>name.endsWith('session')?{adminStatus:async()=>status,cookie:()=> 'fixture-token',errorText:()=> 'Denied'}:{url:'https://db.invalid',apiKey:'fixture-key'},async (url,opts)=>{
+ new Function('module','exports','require','fetch',code)(mod,mod.exports,name=>name.endsWith('review-manifest.json')?himsenR01:name.endsWith('session')?{adminStatus:async()=>status,cookie:()=> 'fixture-token',errorText:()=> 'Denied'}:{url:'https://db.invalid',apiKey:'fixture-key'},async (url,opts)=>{
   requests.push({url,opts});const response=new Response(data,{status:upstreamStatus,headers:{'Content-Type':'application/json'}});
   for(const method of ['text','json','arrayBuffer','blob','formData'])response[method]=()=>{touched++;throw Error('Edge must not consume the upstream body')};
   return response;
@@ -25,6 +26,26 @@ test('MAN candidate blobs remain admin-only, content-addressed and streamed unch
   const invalid=handler();assert.equal((await call(invalid,'man-l2330h',rev)).status,404);assert.equal(invalid.requests.length,0);
  }
  const other=handler();assert.equal((await call(other,'tanabe-h74',revision)).status,404);assert.equal(other.requests.length,0);
+});
+test('all three HiMSEN R01 workspace views remain restricted to exact owner hashes',async()=>{
+ for(const asset of Object.values(himsenR01.assets)){
+  const revision='blob-'+asset.sha256;
+  for(const status of [401,403,503]){
+   const denied=handler(status);
+   assert.equal((await call(denied,himsenR01.id,revision)).status,status);
+   assert.equal(denied.requests.length,0);
+  }
+  const owner=handler();
+  const response=await call(owner,himsenR01.id,revision);
+  assert.equal(response.status,200);
+  assert.equal(response.headers.get('cache-control'),'private, no-store');
+  assert.equal(await response.text(),owner.data);
+  assert.equal(owner.touched(),0);
+  assert.deepEqual(JSON.parse(owner.requests[0].opts.body),{p_model:himsenR01.id,p_hash:asset.sha256});
+ }
+ const unsupported=handler();
+ assert.equal((await call(unsupported,himsenR01.id,'blob-'+'0'.repeat(64))).status,404);
+ assert.equal(unsupported.requests.length,0);
 });
 test('canonical shell has no private model data and no stacked revisions',()=>{const root='apps/alur-workflow/src/features/publisher/review-runtime/';const shell=fs.readFileSync(root+'viewer.html','utf8'),tours=JSON.parse(fs.readFileSync(root+'tours.json','utf8'));assert(shell.length<250000);assert(!shell.includes('"glb":"'));assert(!shell.includes('"catalog":{"parts"'));assert.equal((shell.match(/@@OM_PAYLOAD@@/g)||[]).length,1);assert.deepEqual(Object.values(tours).map(t=>t.steps.length).sort((a,b)=>a-b),[6,9,9]);const edge=fs.readFileSync('apps/alur-workflow/functions/api/model-review.ts','utf8');assert(!/buildR\d+Review|\.json\(\)|\.text\(\)|DecompressionStream|atob\(/.test(edge));});
 

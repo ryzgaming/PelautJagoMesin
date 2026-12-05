@@ -48,6 +48,8 @@ jobs:
         run: |
           python3 -m unittest discover -s agensi/engine-studio/tests
           python3 -m unittest discover -s produksi/man-l2330h-r02/agensi/qa -p 'test_*.py'
+      - name: HiMSEN reference comparison contract (no private model)
+        run: python3 -m unittest discover -s produksi/himsen-6h21-32-r00/agensi/qa/auto -p 'test_*.py'
       - name: Build verification
         run: npm run build
       - name: Install viewer smoke browser

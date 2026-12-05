@@ -201,11 +201,18 @@ function preserveNodeIds(gltf) {
 }
 
 
+// Source animation on a non-rendered clone sharing geometry; one clock only.
+function createEmbeddedMotion(T,loaded,entries){
+ const rigs=loaded.map(g=>{const mixer=new T.AnimationMixer(g.clone),clip=g.clip;const action=mixer.clipAction(clip);action.setLoop(T.LoopRepeat,Infinity).play();const tracks=new Set(clip.tracks.map(t=>T.PropertyBinding.parseTrackName(t.name).nodeName));const pairs=entries.flatMap(e=>{const source=g.objects.get(e.obj);return source?[{e,source}]:[];});let count=0;for(const {source} of pairs){for(let p=source;p;p=p.parent){if(tracks.has(p.name)||tracks.has(p.uuid)){count++;break;}}}return {mixer,clip,pairs,clone:g.clone,count};});
+ return {count:rigs.reduce((n,r)=>n+r.count,0),apply(degree){const phase=((degree%720)+720)%720;for(const r of rigs){r.mixer.setTime(phase/720*r.clip.duration);r.clone.updateMatrixWorld(true);for(const {e,source} of r.pairs)e.poseWorld.copy(source.matrixWorld);}},dispose(){for(const r of rigs){r.mixer.stopAllAction();r.mixer.uncacheRoot(r.clone);}}};
+}
 async function createSession({T,stage,sim,scene,renderer,canvas,camera,controls,payload,onChange=()=>{},onSelect=()=>{}}) {
   const manifest=payload.manifest, data=payload.files[manifest.inventory];
   if(!data?.nodes)throw Error('Inventaris model tidak tersedia.');
   const read=async path=>{const v=payload.files[path];if(!v)throw Error('Data model tidak tersedia: '+path);return v;};
-  const state={mode:'',selected:null,isolated:null,spread:0,overviewSpread:.5,xray:false,flow:true,loaded:false};
+  const layerViews=manifest.layerViews,embedded=[];
+  if(layerViews&&(!Array.isArray(layerViews.values)||!layerViews.values.includes(layerViews.initial)||layerViews.values.length!==2))throw Error('Lapisan model tidak valid.');
+  const state={mode:'',selected:null,isolated:null,spread:0,overviewSpread:.5,xray:false,flow:true,loaded:false,...(layerViews?{layer:layerViews.initial}:{})};
   const root=new T.Group();scene.add(root);
   controls.enableDamping=true;controls.dampingFactor=.12;
   const loader = new T.GLTFLoader(), entries = [], entryById = /* @__PURE__ */ new Map(), hier = new Map((data.hierarchy?.parts || []).map((p) => [(p.source_node || p.id).replace(/^SM_/, ""), p])), groupMeta = new Map((data.hierarchy?.groups || []).map((g) => [g.id, g]));
@@ -230,7 +237,10 @@ async function createSession({T,stage,sim,scene,renderer,canvas,camera,controls,
     try { const raw=payload.files[asset.url];if(typeof raw!=='string')throw Error('GLB tidak tersedia');const bytes=Uint8Array.from(atob(raw),c=>c.charCodeAt(0));gltf=await new Promise((ok,no)=>loader.parse(bytes.buffer,'',ok,no)); }
     catch(error) { const status=error?.target?.status; throw new Error(`Aset ${asset.url} gagal dimuat${status ? ` (HTTP ${status})` : ""}. Periksa koneksi dan kelengkapan paket.`, {cause:error}); }
     preserveNodeIds(gltf);
-    gltf.scene.traverse(o=>{o.userData.sourceAsset=asset.url.includes("/patches/")?asset.url.split("/")[1]:asset.url.startsWith("patches/")?asset.url.split("/")[1]:"baseline";});root.add(gltf.scene);
+    if(layerViews&&!layerViews.values.includes(asset.layer))throw Error('Identitas lapisan GLB tidak valid.');
+    gltf.scene.traverse(o=>{o.userData.sourceAsset=asset.url.includes("/patches/")?asset.url.split("/")[1]:asset.url.startsWith("patches/")?asset.url.split("/")[1]:"baseline";if(layerViews)o.userData.omLayer=asset.layer;});
+    if(asset.embeddedClip){if(gltf.animations.length!==1||!(gltf.animations[0].duration>0))throw Error('Klip gerak sumber tidak tersedia.');const clone=gltf.scene.clone(true),originals=[],copies=[];gltf.scene.traverse(o=>originals.push(o));clone.traverse(o=>copies.push(o));if(originals.length!==copies.length)throw Error('Hierarchy klip tidak cocok.');embedded.push({clone,clip:gltf.animations[0],objects:new Map(originals.map((o,i)=>[o,copies[i]]))});}
+    root.add(gltf.scene);
   }
   root.updateMatrixWorld(true);
   const objects = [];
@@ -245,8 +255,10 @@ async function createSession({T,stage,sim,scene,renderer,canvas,camera,controls,
     if (!n) continue;
     const meta = hier.get(id.replace(/^SM_/, "")) || n;
     const entry = { id, group: n.group || n.assembly || meta.parent, component: n.component || id, name: n.name || data.names[n.component] || meta.name || id, status: n.status || meta.status || "ILLUSTRATIVE", source_refs: n.source_refs || meta.source_refs || [], meta, motion_source: n.motion_source, obj: o, bindWorld: o.matrixWorld.clone(), poseWorld: o.matrixWorld.clone(), shell: n.shell ?? ["frame", "head", "liner", "alt"].includes(n.group), meshes: [] };
+    if(layerViews)entry.layer=o.userData.omLayer;
     o.traverse((m) => {
       if (!m.isMesh) return;
+      if(layerViews){for(let p=m;p&&p!==o;p=p.parent){const key=p.userData.instance_id||p.name;if(nodes.has(key)&&key!==id)return;}}
       m.material = m.material.clone();
       if (manifest.materialOverrides?.[m.material.name]) {
         const color = manifest.materialOverrides[m.material.name];
@@ -263,7 +275,8 @@ async function createSession({T,stage,sim,scene,renderer,canvas,camera,controls,
   const missing = [...nodes.keys()].filter((id) => !replaced.has(id) && !entryById.has(id));
   if (missing.length) throw Error("Node model tidak ditemukan: " + missing.join(", "));
   root.updateMatrixWorld(true);
-  const audio = window.OrangMesinAudio?.create(), operation = createOperation(), motion = manifest.motion ? createMotion(T, await read(manifest.motion), entries) : null;
+  if(embedded.length&&manifest.motion)throw Error('Pilih satu sumber gerak.');
+  const audio = manifest.educationalSystems?null:window.OrangMesinAudio?.create(), operation = createOperation(), motion = embedded.length?createEmbeddedMotion(T,embedded,entries):manifest.motion ? createMotion(T, await read(manifest.motion), entries) : null;
   const channels = manifest.motionChannels ? createChannels(T, await read(manifest.motionChannels), entries) : null;
   const invParent = new T.Matrix4(), world = new T.Matrix4(), shift = new T.Vector3();
   let disposed = false, last = performance.now(), flow = null, fire = null, flowScope = null, flowRoutes = null, flowStarted = false;
@@ -287,7 +300,7 @@ async function createSession({T,stage,sim,scene,renderer,canvas,camera,controls,
     motion?.apply(operation.state.crank);
     channels?.apply();
     for (const e of entries) {
-      const active = !state.isolated || isInAssembly(e, state.isolated);
+      const active = (!layerViews||e.layer===state.layer)&&(!state.isolated || isInAssembly(e, state.isolated));
       e.obj.visible = active;
       let v = [0, 0, 0];
       if (state.spread) {
@@ -377,6 +390,7 @@ async function createSession({T,stage,sim,scene,renderer,canvas,camera,controls,
     }
   });
   function select(id) {
+    if(layerViews&&entryById.has(id)&&entryById.get(id).layer!==state.layer)setLayer(entryById.get(id).layer);
     state.selected = id;
     apply();
     onChange(snapshot());
@@ -411,7 +425,8 @@ async function createSession({T,stage,sim,scene,renderer,canvas,camera,controls,
   frame();
   state.loaded = true;
 
-  const api = { manifest, data, tick, flow, fire,
+  function setLayer(layer){if(!layerViews||!layerViews.values.includes(layer))return false;if(state.layer!==layer){state.layer=layer;state.xray=layer===layerViews.initial?0:100;state.isolated=null;state.selected=null;state.spread=0;apply();frame();onChange(snapshot());}return true;}
+  const api = { manifest, data, tick, flow, fire, setLayer,
     save:()=>({state:{...state},operation:{...operation.state},channels:channels?.save(),flow:flow?.saveClock(),flowStarted}),
     restore(saved){Object.assign(state,saved.state);Object.assign(operation.state,saved.operation);if(saved.channels)channels.restore(saved.channels);if(saved.flow)flow.restoreClock(saved.flow);flowStarted=saved.flowStarted;apply();last=performance.now();},
     poseTour(phase,crank,paused,deferApply=false,engagement=1){if(operation.state.paused!==paused)last=performance.now();Object.assign(operation.state,{phase,paused,crank,rpm:phase==='running'?750:phase==='cranking'?140:0,engagement:phase==='engaging'?Math.max(0,Math.min(1,engagement)):phase==='cranking'?1:0,starter:phase==='cranking'});channels?.tick(0,{...operation.state,paused:false});if(paused)flow?.pause();else if(flowStarted)flow?.resume();if(!deferApply){apply();fire?.setCrank(crank,0);}},
@@ -424,6 +439,7 @@ async function createSession({T,stage,sim,scene,renderer,canvas,camera,controls,
     apply();
     fire?.setCrank(degree, 0);
   }, isInAssembly, inventory: () => entries.map((e) => ({ id: e.id, group: e.group, component: e.component, name: e.name, status: e.status, source_refs: e.source_refs })), setXray(on) {
+    if(layerViews){setLayer(Number(on)>0?layerViews.values.find(x=>x!==layerViews.initial):layerViews.initial);return;}
     state.xray = typeof on === "number" ? Math.max(0,Math.min(100,on)) : on ? 100 : 0;
     apply();
     onChange(snapshot());
@@ -457,6 +473,7 @@ async function createSession({T,stage,sim,scene,renderer,canvas,camera,controls,
     state.selected = null;
     state.spread = 0;
     state.mode = "";
+    if(layerViews){state.layer=layerViews.initial;state.xray=0;}
     for (const e of entries) e.poseWorld.copy(e.bindWorld);
     apply();
     frame();
@@ -494,6 +511,7 @@ async function createSession({T,stage,sim,scene,renderer,canvas,camera,controls,
     disposed = true;
     ro.disconnect();
     audio?.dispose();
+    motion?.dispose?.();
     flow?.dispose();
     fire?.dispose();
   } };

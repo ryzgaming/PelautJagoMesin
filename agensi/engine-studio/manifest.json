@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "orangmesin-engine-studio",
   "name": "OrangMesin Engine Studio",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "purpose": "Wrapper rilis dan perintah untuk pusat keahlian kanonis agensi/KEAHLIAN.md dan agensi/registri.json; bukan registri agen kedua.",
   "resourceBase": "repository-root",
   "lockFile": "resources.lock.json",
@@ -221,11 +221,11 @@
     "legacyMigrationRequiresActualQa": true
   },
   "releaseProvenance": {
-    "previousVersion": "1.1.1",
-    "previousReleaseCommit": "29518d7e27c3c15dde02b19f94b9d22ad84f7a04",
+    "previousVersion": "1.1.2",
+    "previousReleaseCommit": "82281e1e85718c4f8d0d6f8c5731dfce9936b367",
     "policyBaseCommit": "8b782d823e584bdc9cfdd5e90e8f73b4767e04fe",
-    "migration": "Rilis 1.1.2 menambahkan guard pemulihan kamera serta adapter material/stage MAN pada runtime kanonis di atas rilis produksi 1.1.1. Kandidat geometri MAN memiliki provenance dan QA tersendiri; tidak mengubah katalog atau order lama.",
-    "integrationBaseCommit": "29518d7e27c3c15dde02b19f94b9d22ad84f7a04"
+    "migration": "Rilis 1.1.3 mengunci dua perubahan audit Shinko dari PR #80 (kandidat sambungan volute–nozzle dan checker build) di atas rilis 1.1.2. Tidak mengubah model MAN/Yanmar, runtime, katalog, akses atau order lama; status geometri dan QA kandidat tetap terpisah.",
+    "integrationBaseCommit": "82281e1e85718c4f8d0d6f8c5731dfce9936b367"
   },
   "releaseHistory": [
     {

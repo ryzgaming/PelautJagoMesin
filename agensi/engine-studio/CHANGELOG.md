@@ -1,5 +1,11 @@
 # Riwayat OrangMesin Engine Studio
 
+## 1.1.3 — 3 Desember 2026
+
+- Rekonsiliasi audit Shinko PR #80 di atas rilis produksi 1.1.2 `82281e1e`: dua berkas toolkit berubah, sehingga tes integritas pada run 47132772567 menolak lock lama.
+- Tinjau diff kedua berkas, perbarui versi/provenance dan fingerprint hanya berkas yang berubah. Pertahankan 185 path dan seluruh grup resource; validator dan tes tidak diubah. Fingerprint baseline dan kandidat dihitung dari sumber UTF-8 GitHub terkunci. Verifikasi checkout lengkap dan tes Studio tetap wajib di CI.
+- Audit hanya kandidat geometri estimasi; belum bukti mesh, hardware, OEM atau QA independen. Animasi belum aktif. Tidak mengubah model MAN/Yanmar, akses, katalog, order lama atau runtime.
+
 ## 1.1.2 — 3 Desember 2026
 
 - Mempertahankan kamera yang disimpan ketika keluar tur MAN meskipun perubahan footer memicu ResizeObserver berulang; resize/orientasi viewport nyata tetap menyesuaikan framing.

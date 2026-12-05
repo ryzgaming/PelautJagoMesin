@@ -115,3 +115,8 @@ for name, link in routes.items():
     report[name] = {"samples":len(p), "min_sampled_solid_distance_m":round(float(np.min(solid)),6),
                     "max_sampled_cavity_sdf_m":round(float(np.max(cavity)),6)}
 print("SHINKO_PIPE_ROUTE_SDF_SAMPLES " + json.dumps(report,sort_keys=True))
+
+# Offline candidate regression. Do not activate this route in the viewer: the
+# baked mesh and procedural hardware/rotor connection still need actual QA.
+from audit_shinko_nozzle_joint import audit_bridge
+print("SHINKO_VOLUTE_BRIDGE_CANDIDATE " + json.dumps(audit_bridge(), sort_keys=True))

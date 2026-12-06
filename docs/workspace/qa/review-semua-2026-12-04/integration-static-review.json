@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-04",
+  "method": "Read-only bounded static review by Penjaga Konteks OrangMesin; no role impersonation or live login",
+  "checks": [
+    {
+      "id": "private-access-chain",
+      "status": "PASS",
+      "scope": "Static current code only",
+      "evidence": "Global path alias rejection; /alur middleware requires adminStatus for assets and API; model-review GET checks allowlist+blob SHA format then adminStatus and guarded RPC; private no-store headers. No token logged or embedded in payload."
+    },
+    {
+      "id": "room-route-id-consistency",
+      "status": "PASS",
+      "scope": "Static string/manifest mapping",
+      "evidence": "UI draft kamar-mesin-r01 -> isRoomDraftProduct -> metadata /alur/drafts/kamar-mesin-review/manifest.json -> API product kamar-mesin-review -> draft allowlist -> alur_read_draft_review p_model; upload-manifest id matches."
+    },
+    {
+      "id": "one-active-renderer",
+      "status": "PASS",
+      "scope": "Static control-flow",
+      "evidence": "viewer boot checks __omRoomScene and returns before new WebGLRenderer. Native dunia creates one renderer. Object adapter receives existing renderer and returns before legacy boot; no new renderer in object-scene."
+    },
+    {
+      "id": "payload-authenticity-and-bounds",
+      "status": "PASS",
+      "scope": "Static transport validation",
+      "evidence": "Room manifest enforces identity, dependency order, hashes and byte caps; gzip/raw hash checked before JSON parse; script/data/UI checksums validated. Object manifest refs fixed, raw/gzip limits and both hashes, renderer hashes, inner identity checked."
+    },
+    {
+      "id": "private-source-build-path",
+      "status": "PASS",
+      "scope": "Current source and metadata; not final bundle execution",
+      "evidence": "load imports generic room bridge only; native scripts/data arrive from private API. assemble escapes payload < as JSON and OwnerMachinePreview uses sandbox allow-scripts without same-origin. build-room-review requires output outside repo. build-room-metadata copies validated metadata, no raw room JSON or native source fields in current manifest. No room.json/scene.json payload found under current dist."
+    }
+  ],
+  "blocking_findings": [],
+  "source_sha256": {
+    "apps/alur-workflow/src/features/publisher/review-runtime/room-payload.ts": "16fdb2d8247c0d8cf9ec8128ab64e14c35ffa34c74994400ae05e5329bcaeb27",
+    "apps/alur-workflow/src/features/publisher/review-runtime/room-scene.js": "da61328531d2ec7b758db5cc06746e8cbdddf52ae3fcc1c21b06adda1fa28b0a",
+    "apps/alur-workflow/src/features/publisher/review-runtime/object-payload.ts": "e2bc863a51850ebc671dd959116c5f7da6d9b28a397b44bc2bc329535a33db13",
+    "apps/alur-workflow/src/features/publisher/review-runtime/object-scene.js": "fef847a2857e700154999c67846e5eb14c8070754b0234acec1fd3e6824ac073",
+    "apps/alur-workflow/src/features/publisher/review-runtime/load.ts": "34f5675536c088e713ab62d7ccd62b9823878a8c84b0ae723100b8f757ea28d3",
+    "apps/alur-workflow/src/features/publisher/review-runtime/assemble.ts": "719580befd5329a7ee4b8edcc6969e09c7d421c494edb8c4ec84dd828850ce13",
+    "apps/alur-workflow/src/features/publisher/review-runtime/viewer.html": "c1a45882fed112db90e4d6640a1f3b2d2c782c90bac4570365224f60fe64aecf",
+    "apps/alur-workflow/src/features/publisher/OwnerMachinePreview.tsx": "57a92075a8dd250080380193342099d2d54d24184e082272bcc0448194c8b082",
+    "apps/alur-workflow/functions/api/model-review.ts": "ef73d278a340a474e066d678184a3fbc68ab7dc08d00ab1e467e9825b91d1f4c",
+    "apps/alur-workflow/functions/api/session.ts": "c0e50708e4c4264855da8b577fffbe0bca4521d2b19f093778f26d24f0e6dcc3",
+    "functions/alur/_middleware.ts": "093c162027eafb313139e620204f475906d11c8ffdd213f401a71fe92633262e",
+    "functions/_middleware.ts": "d1973b53c061e4ec199c6c708bf789b506873962911ea32b7b472dd0a8ea1ecf",
+    "scripts/build-room-metadata.mjs": "5910dde49cbeac12bde9bfedf326c4002262882b7661d9850fc8902562f5ac95",
+    "scripts/build-room-review.mjs": "77cbba1ab41fbea97ef89de4a8d2e648d5034cd73960a0ec871a7953ed3a2bb2",
+    "scripts/build-object-review.mjs": "b7d4384bf6148b1136df3a44ee45882c8185086b787d0f96eaa294e811547c9a",
+    "scripts/build-alur.mjs": "a52d86573a0b700202e07eced04170a48b7311477d309b17737af43490f79026",
+    "produksi/kamar-mesin-r01/runtime/review-manifest.json": "a3060da057c587b789d47c278415d0f7ae6db123098abeb70241b14d2cb5a622",
+    "produksi/man-l2330h-r02/model/review-manifest.json": "0e256ca806ef1789b96fe7af27f4096fc08512dfcf303ae0a2ca0a419e373f9e"
+  },
+  "room_payload_sha256": "6975b423ab1c0318dbfc41959b68e8211b6238ebbac727b655505e886f7d7297",
+  "observed_build_state": {
+    "room_metadata_present": false,
+    "man_dist_tour_sha256": "5afc8a430ba6f56884458e407d270befb6d899961759b1ffb4552b7a7dc763de",
+    "man_current_tour_sha256": "c353f7f53cdf4da89c193ae1204f235bdfe56756a865ecb05ea7465efc497efc",
+    "note": "Generated dist was observed during ongoing integration; final build/deployment is the root task, not certified by static review."
+  },
+  "limitations": [
+    "No authenticated owner browser was used by this reviewer.",
+    "Static control-flow cannot replace actual canonical bridge, network authorization or final deployment tests.",
+    "Findings apply to these source hashes only."
+  ]
+}

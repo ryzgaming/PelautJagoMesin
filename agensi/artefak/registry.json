@@ -39,10 +39,11 @@
         {
           "id": "r07-tempa-candidate",
           "label": "R07 · kandidat realisme Tempa",
-          "commit": "3715ad9136051156f2ad756b067b29cc8d4c9a52",
+          "commit": "workspace",
           "package": "produksi/yanmar-6aym-wet-r07",
           "parentVersion": "r06-review-5d9576f",
-          "summary": "Permukaan Tempa (AO dunia, kotoran, variasi cat, pantulan kamar mesin) pada GLB R06; geometri, node, ID 1.184 komponen dan material asli identik. QA independen UNVERIFIED; belum untuk katalog."
+          "summary": "Kandidat R07 pada revisi deployment ini: geometri R06 tetap, label revisi dan visibilitas semua media aktif diperbaiki. Pilihan media hanya menekankan tampilan. QA terikat cakupan; persetujuan katalog belum diberikan.",
+          "baselineCommit": "3715ad9136051156f2ad756b067b29cc8d4c9a52"
         }
       ]
     },
@@ -56,7 +57,7 @@
       "qa": "UNVERIFIED",
       "notes": [
         "Impor source Site v5 afd950e00b0cb16c1e802148e02860bb53372bf6;24 rakitan dapat dipilih,67 subbagian bernama,464 mesh pada runtime.",
-        "Geometri numerik dan fungsi diuji terhadap sumber; visual browser dan HP fisik belum diverifikasi.",
+        "Uji runtime desktop dan viewport HP dilakukan pada kandidat saat ini; lihat bukti QA. Perangkat HP fisik dan akurasi OEM belum diverifikasi.",
         "Model prosedural; tidak ada GLB atau master Blender yang diklaim tersedia.",
         "Belum disetujui masuk katalog."
       ],
@@ -66,6 +67,13 @@
           "label": "R01 · impor Site v5",
           "commit": "1db1e00ac913c46174f7112b867d07b8444ee984",
           "summary": "Viewer asli diimpor dengan pemisahan data/model, runtime dan UI. Geometri serta perhitungan gerak sumber dipertahankan."
+        },
+        {
+          "id": "r01-review-workspace",
+          "label": "R01 · kandidat review terkini",
+          "commit": "workspace",
+          "parentVersion": "r01-sites-v5-workspace",
+          "summary": "Geometri sumber tetap. Visibilitas pendingin pada Start, label pin dan layar awal HP landscape diperbaiki."
         }
       ]
     },
@@ -79,12 +87,12 @@
       "origin": "tempa-new-source",
       "qa": "UNVERIFIED",
       "notes": [
-        "Sumber geometri dan detail JS tersedia; bake, preview Alur dan QA independen belum tersedia.",
+        "Paket bake full/lite dan preview melalui runtime bersama tersedia pada kandidat ini. Dua channel ilustratif dengan tur, urai, potongan dan X-ray; pemeriksaan permukaan dan lintasan masih memiliki temuan terbuka.",
         "Tidak ada identitas OEM, rating, atau part number yang diklaim.",
         "Belum masuk katalog; tidak mengubah hak akses."
       ],
       "versions": [],
-      "sourceCommit": "9eaef211a8a0fb9fd793bbf1afa8b853a5786ef7"
+      "sourceFromBuild": true
     },
     {
       "id": "cooler-heater-shell-tube-r01",
@@ -96,8 +104,8 @@
       "origin": "tempa-new-source",
       "qa": "UNVERIFIED",
       "notes": [
-        "Draf preview rakitan, urai, potongan dan X-ray menggunakan paket bake full/lite pada runtime bersama; integrasi menunggu CI dan pengujian pemilik.",
-        "Aliran dua media, tur, kelengkapan joint, identitas OEM dan QA independen belum terverifikasi.",
+        "Draf preview rakitan, urai, potongan, X-ray, dua aliran ilustratif dan tur memakai runtime bersama; kualitas OEM dan hasil perangkat fisik belum terverifikasi.",
+        "Aliran adalah lintasan representatif LO/FW, bukan CFD atau kapasitas termal. Kelengkapan joint dan identitas OEM belum terverifikasi.",
         "Tidak masuk katalog; tidak mengubah hak akses."
       ],
       "versions": [],
@@ -116,6 +124,103 @@
         "Kandidat menggunakan baseline historis dan patch berbukti; ketelitian OEM menyeluruh serta nomor seri belum terverifikasi.",
         "Geometri privat dideduplikasi berdasarkan SHA; sumber generator dan metadata berada di GitHub.",
         "Belum disetujui menggantikan model katalog."
+      ],
+      "versions": [],
+      "sourceFromBuild": true
+    },
+    {
+      "id": "desmi-nslh-review",
+      "name": "DESMI NSLH",
+      "description": "Pemulihan geometri sumber lama NSLH Ø215/265 combination 02; unit terpasang belum diketahui.",
+      "package": "produksi/desmi-nslh-review",
+      "status": "incomplete",
+      "origin": "recovered-source-geometry",
+      "qa": "UNVERIFIED",
+      "notes": [
+        "Geometri asli dipulihkan tanpa remesh; hash, inventaris dan gerak sumber direkam. Jumlah node bukan jumlah BOM OEM.",
+        "Preview privat memakai renderer bersama; hasil audit dan batas sumber tersedia di folder agensi.",
+        "Keputusan pemilik PENDING; belum terdaftar sebagai produk atau diterbitkan ke katalog."
+      ],
+      "versions": [],
+      "sourceFromBuild": true
+    },
+    {
+      "id": "taiko-hd300b-review",
+      "name": "Taiko HD300B",
+      "description": "Pemulihan geometri sumber lama; variasi, dimensi dan BOM belum diverifikasi terhadap unit pemilik.",
+      "package": "produksi/taiko-hd300b-review",
+      "status": "incomplete",
+      "origin": "recovered-source-geometry",
+      "qa": "UNVERIFIED",
+      "notes": [
+        "Geometri asli dipulihkan tanpa remesh; hash, inventaris dan gerak sumber direkam. Jumlah node bukan jumlah BOM OEM.",
+        "Preview privat memakai renderer bersama; hasil audit dan batas sumber tersedia di folder agensi.",
+        "Keputusan pemilik PENDING; belum terdaftar sebagai produk atau diterbitkan ke katalog."
+      ],
+      "versions": [],
+      "sourceFromBuild": true
+    },
+    {
+      "id": "mitsubishi-sjh-review",
+      "name": "Purifier ilustratif · sumber Mitsubishi SJ-H",
+      "description": "Sumber lama menyatakan purifier self-cleaning umum, bukan gambar spesifik SJ-H. Identitas ini tetap terlihat pada kandidat.",
+      "package": "produksi/mitsubishi-sjh-review",
+      "status": "incomplete",
+      "origin": "recovered-source-geometry",
+      "qa": "UNVERIFIED",
+      "notes": [
+        "Geometri asli dipulihkan tanpa remesh; hash, inventaris dan gerak sumber direkam. Jumlah node bukan jumlah BOM OEM.",
+        "Preview privat memakai renderer bersama; hasil audit dan batas sumber tersedia di folder agensi.",
+        "Keputusan pemilik PENDING; belum terdaftar sebagai produk atau diterbitkan ke katalog."
+      ],
+      "versions": [],
+      "sourceFromBuild": true
+    },
+    {
+      "id": "cat-3512c-review",
+      "name": "CAT 3512C HD marine",
+      "description": "Kandidat toolkit diregenerasi dari sumber Blender: 143 mesh eksterior dan 457 internal. Identitas serial/configuration belum diketahui.",
+      "package": "produksi/cat-3512c-review",
+      "status": "incomplete",
+      "origin": "toolkit-regeneration",
+      "qa": "UNVERIFIED",
+      "notes": [
+        "600 node mesh dalam 25 rakitan; jumlah mesh bukan jumlah komponen BOM OEM.",
+        "Kandidat inspeksi geometri. Kinematika lengkap belum terikat ke viewer; Start belum tersedia.",
+        "QA historis 87 mesh tidak berlaku pada 143 eksterior saat ini. Persetujuan pemilik PENDING dan belum masuk katalog."
+      ],
+      "versions": [],
+      "sourceFromBuild": true
+    },
+    {
+      "id": "jwp-26-c80-review",
+      "name": "Alfa Laval JWP-26-C80",
+      "description": "Kandidat struktur berbasis manual dan dimensional drawing OEM. Applicability unit pemilik belum dikonfirmasi.",
+      "package": "produksi/jwp-26-c80-review",
+      "status": "incomplete",
+      "origin": "oem-source-structural-candidate",
+      "qa": "UNVERIFIED",
+      "notes": [
+        "130 node mesh dalam 10 rakitan; 33 dari 51 posisi parts list direpresentasikan. Ini bukan kelengkapan BOM atau jumlah unit pelat OEM.",
+        "Kandidat statis untuk meninjau bentuk dan susunan. Dua plate pack berupa envelope ilustratif; gerak dan aliran belum tersedia.",
+        "Kesesuaian serial/configuration, profil cover, fastener dan detail internal masih perlu review. Belum diterbitkan ke katalog."
+      ],
+      "versions": [],
+      "sourceFromBuild": true
+    },
+    {
+      "id": "kamar-mesin-r01",
+      "name": "Kamar Mesin · integrasi R01",
+      "description": "Kandidat tata letak representatif, sistem perpipaan, tur dan pertukaran slot melalui mode native di viewer Alur bersama.",
+      "package": "produksi/kamar-mesin-r01",
+      "status": "incomplete",
+      "origin": "adopted-pr76-native-room",
+      "qa": "UNVERIFIED",
+      "notes": [
+        "Source PR76 aa8f3d8e8b45b52d17e084ab3313093fb3c7c3cd dipertahankan dan diperbaiki dengan provenance; PR tidak digabung otomatis.",
+        "49 rute standar lolos router yang mempertahankan arah normal port. Varian Yanmar memiliki empat pipa putus karena port tidak tersedia.",
+        "Tata letak, DN dan model perwakilan bersifat ESTIMATED; zona FWG tidak ada dalam snapshot sumber. Belum menggambarkan instalasi kapal tertentu.",
+        "Preview privat memakai satu renderer native di iframe Alur; keputusan pemilik PENDING dan belum diterbitkan."
       ],
       "versions": [],
       "sourceFromBuild": true

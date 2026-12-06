@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "scope": "Numerical source recovery and ObjectLoader reimport; no visual/OEM review",
+  "source": {
+    "sourceRepository": "ryzgaming/PelautJagoMesin",
+    "commit": "9c760f8138bbafb530322453d7b6818c62370272",
+    "path": "mitsubishi-sjh.html",
+    "sha256": "58daea718f5ebef4b921b9c27932969a33eafa53abd9576777efbeaef2356718",
+    "modelScriptSha256": "62dde4ec32dbdea1f62782889e61af75adffbec3dc1ad6316fe4d7d55c3217eb",
+    "geometryHelpersSha256": "70598c3dc24d9269b72e995d2cac80ee7e30fe59fca058fbb310710187cde8b2",
+    "threeSha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
+    "threeRevision": "128",
+    "unit": "historical-display-coordinates; engineering scale UNVERIFIED",
+    "applicability": "Generic self-cleaning disc-stack purifier illustration associated with SJ-H learning notes; geometry is not documented as an SJ-H unit.",
+    "limits": [
+      "The historical source explicitly says this is not an SJ-H dimensional drawing.",
+      "M1–M62 are model positions, not OEM part numbers.",
+      "Geometry, quantities, material and motion are illustrative or UNKNOWN; no OEM completeness claim."
+    ]
+  },
+  "counts": {
+    "assemblies": 13,
+    "meshes": 204,
+    "triangles": 34728,
+    "vertices": 41217
+  },
+  "checks": {
+    "sourcePinned": "PASS",
+    "originalHelpersExecuted": "PASS",
+    "geometryReimport": "PASS",
+    "installedTransforms": "PASS",
+    "textureSerialization": "N/A",
+    "visual": "UNVERIFIED",
+    "oem": "UNVERIFIED",
+    "motion": "UNVERIFIED",
+    "flows": "UNVERIFIED",
+    "mobile": "UNVERIFIED",
+    "integration": "UNVERIFIED"
+  },
+  "textureChecks": [],
+  "transformMaxAbsError": 8.881784197001251e-16,
+  "transformCriterion": "64 × Float64 epsilon × max(1,abs(source matrix entries)); numerical roundoff only",
+  "snapshotSha256": "a4a2accd19c835df37a741e5d2e0b3e978e7f6493ceb0c339e107e95f413b94b",
+  "scene": {
+    "sha256": "53b08be711b5072b477cfa6aedb6cbc61045163fec4393e18d0db44dec8e5f39",
+    "bytes": 10879363,
+    "gzipSha256": "7b935178e980cfe3855cf540e57200b6054f399a7ba6f79edbf844ce4b8e396c",
+    "gzipBytes": 541150
+  }
+}

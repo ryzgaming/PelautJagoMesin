@@ -1,0 +1,186 @@
+{
+  "schema": 1,
+  "scope": "Actual shared renderer: 3/4 internal Xray/cut and selected piston/crank; no OEM or complete interaction verdict",
+  "revision": "toolkit-6728153b76d3-a9b74c90a609",
+  "sceneSha256": "a9b74c90a609b480292790e2072eee7e7078bac0ca3ccff191bdb29acc32da11",
+  "runtimeHashes": {
+    "viewer": "b9c0e8bf501c68473ab51916321baeb8b4afde48d471cb8f097888d196e681e7",
+    "adapter": "fe0c14f5e9e6525edaa1c4d31b4810a7a679c6eb2227b454212ebdf9e18d9988"
+  },
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "method": "Playwright Chromium native WebGL via SwiftShader; actual shared controls and source geometry. No render or DOM substitutions.",
+  "checks": [
+    {
+      "name": "cut-housing-only",
+      "status": "PASS",
+      "expected": 143,
+      "state": {
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "constant": 0,
+        "kind": "housing",
+        "scope": "machine",
+        "clippedMeshes": 143
+      }
+    },
+    {
+      "name": "cut-all-meshes",
+      "status": "PASS",
+      "state": {
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "constant": 0,
+        "kind": "all",
+        "scope": "machine",
+        "clippedMeshes": 600
+      }
+    },
+    {
+      "name": "cut-reverse",
+      "status": "PASS",
+      "before": {
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "constant": 0,
+        "kind": "all",
+        "scope": "machine",
+        "clippedMeshes": 600
+      },
+      "after": {
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "constant": 0,
+        "kind": "all",
+        "scope": "machine",
+        "clippedMeshes": 600
+      }
+    },
+    {
+      "name": "cut-hide-control",
+      "status": "PASS"
+    },
+    {
+      "name": "cut-off",
+      "status": "PASS"
+    },
+    {
+      "name": "cut-selected-assembly",
+      "status": "PASS",
+      "expected": 60,
+      "state": {
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "constant": 0.016324833035469055,
+        "kind": "all",
+        "scope": "part",
+        "clippedMeshes": 60
+      }
+    },
+    {
+      "name": "capture-completed",
+      "status": "FAIL",
+      "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#reset')\u001b[22m\n\u001b[2m    - locator resolved to <button id=\"reset\">Kembali ke awal</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    54 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at /workspace/scratch/669dced9c34b/orangmesin/produksi/cat-3512c-review/agensi/qa/capture_internal.mjs:58:70"
+    }
+  ],
+  "images": [
+    {
+      "file": "internal-xray-3quarter.png",
+      "sha256": "1d94ae03e5aa916714d4c0a984abb2a081c769c55c4e9cb2d6f4197f10f2e3f9",
+      "state": {
+        "id": "cat-3512c-review",
+        "revision": "toolkit-6728153b76d3-a9b74c90a609",
+        "meshes": 600,
+        "parts": 600,
+        "groups": 25,
+        "mode": "rakitan",
+        "xray": 85,
+        "cut": false,
+        "cutPlane": {
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "constant": 0,
+          "kind": "housing",
+          "scope": "machine",
+          "clippedMeshes": 0
+        },
+        "isolated": false,
+        "selected": null,
+        "running": false,
+        "paused": false,
+        "elapsed": 0,
+        "rotations": [],
+        "framing": {
+          "maxX": 0.3041674243990493,
+          "maxY": 0.8256848804121636,
+          "allInFrame": true
+        },
+        "triangles": 386740,
+        "drawCalls": 2618,
+        "reviewStatus": "UNVERIFIED"
+      }
+    },
+    {
+      "file": "internal-cut-xray-3quarter.png",
+      "sha256": "dca207a026b715f9300ebd47f0707c4834b033acd3a871462ceae158a9ba23ef",
+      "state": {
+        "id": "cat-3512c-review",
+        "revision": "toolkit-6728153b76d3-a9b74c90a609",
+        "meshes": 600,
+        "parts": 600,
+        "groups": 25,
+        "mode": "rakitan",
+        "xray": 85,
+        "cut": true,
+        "cutPlane": {
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "constant": 0,
+          "kind": "housing",
+          "scope": "machine",
+          "clippedMeshes": 143
+        },
+        "isolated": false,
+        "selected": null,
+        "running": false,
+        "paused": false,
+        "elapsed": 0,
+        "rotations": [],
+        "framing": {
+          "maxX": 0.3041674243990493,
+          "maxY": 0.8256848804121636,
+          "allInFrame": true
+        },
+        "triangles": 386740,
+        "drawCalls": 2618,
+        "reviewStatus": "UNVERIFIED"
+      }
+    }
+  ],
+  "errors": [],
+  "diagnosticContext": "First focused run: scoped cut tests passed, then harness attempted global Reset hidden in the operation pane. This does not establish a geometry fault.",
+  "diagnosticImageRetention": "Earlier diagnostic screenshot filenames were reused by retest. Original state/error observations and recorded hashes are preserved; those paths are not evidence of the earlier pixels. Future harness captures include the report revision in each filename."
+}

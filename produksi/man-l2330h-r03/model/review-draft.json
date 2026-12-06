@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "man-l2330h-r03",
+  "parentRevision": "man-l2330h-r02",
+  "revision": "R03_SOURCE_CANDIDATE",
+  "status": "IN_PROGRESS",
+  "qa": "UNVERIFIED",
+  "modelPayload": null,
+  "catalogApproval": null,
+  "changeScope": {
+    "system": "cylinder liner upper seal",
+    "instances": 6,
+    "sourceGitBlob": "f64b89aaebb2b5a8c0b0376ba25ffb5271ab8500",
+    "verifiedBy": "analytical radial-profile preflight only",
+    "untouched": [
+      "lower liner seals",
+      "225mm nominal liner bore",
+      "cylinder positions",
+      "pistons",
+      "motion",
+      "flow",
+      "viewer"
+    ]
+  },
+  "outstanding": [
+    "build signed private GLB",
+    "verify seal/jacket radial fit on true mesh",
+    "six-angle render and collision QA independent",
+    "owner review"
+  ]
+}

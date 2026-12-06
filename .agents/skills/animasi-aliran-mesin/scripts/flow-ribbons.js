@@ -311,7 +311,12 @@
       },
       setRpm(value, rated) { rpm = Math.max(0, value); if (rated) opt.ratedRpm = rated; },
       /** X-ray: lintasan tersembunyi (di dalam coran/housing) memudar masuk; tidak tertutup benda padat. */
-      setXray(on) { xray = !!on; },
+      setXray(on, options) {
+        xray = !!on;
+        // Absolute tour seeks may be paused and must not advance the flow
+        // clock merely to reveal an internal route. Ordinary playback fades.
+        if (options && options.immediate === true) hiddenFade.value = xray ? 1 : 0;
+      },
       showMedia(keys) { const set = keys ? new Set(keys.map(mediumKey)) : null; for (const l of links.values()) for (const m of l.meshes) m.visible = !set || set.has(l.key); },
       update(dt) {
         dt = Math.min(Math.max(dt || 0, 0), 0.1);

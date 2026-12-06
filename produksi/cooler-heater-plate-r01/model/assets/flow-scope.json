@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "revision": "plate-flow-r01-20261204",
+  "modelId": "cooler_heater_plate",
+  "applicability": "Generic gasketed plate-and-frame; single-pass teaching arrangement; exact OEM UNKNOWN",
+  "reason": "Two explicitly illustrative streams in the unchanged source plate geometry.",
+  "specialist_agent_id": "/root/audit_status_repo",
+  "review_status": "UNVERIFIED",
+  "owner_approval": "PENDING",
+  "publication": "PENDING",
+  "source_refs": [
+    {
+      "path": "produksi/cooler-heater-plate-r01/agensi/produksi/tempa/cooler_heater_plate.py",
+      "locator": "FRONT, PORTS, plate_at, gasket_at, end_seal_at"
+    },
+    {
+      "path": "produksi/cooler-heater-plate-r01/model/assets/design.json",
+      "locator": "dimensions, ports, sealLayout"
+    },
+    {
+      "url": "https://www.alfalaval.com/microsites/gasketed-plate-heat-exchangers/tools/how-gphes-work/",
+      "locator": "How gasketed plate heat exchangers work; Liquid/Liquid GPHE",
+      "checked_date": "2026-12-04",
+      "applicability": "GENERIC_ONLY",
+      "scope": "General alternating channel/counter-current principle; not dimensions or OEM identity."
+    }
+  ],
+  "ports": {
+    "A_IN": {
+      "anchor": [
+        -0.202,
+        0.92,
+        -0.17
+      ],
+      "normal": [
+        -1,
+        0,
+        0
+      ],
+      "owner": "ports",
+      "basis": "ESTIMATED_SOURCE_GEOMETRY",
+      "medium": "fresh_water",
+      "source_refs": [
+        {
+          "path": "produksi/cooler-heater-plate-r01/agensi/produksi/tempa/cooler_heater_plate.py",
+          "locator": "FRONT, PORTS, plate_at, gasket_at, end_seal_at"
+        },
+        {
+          "path": "produksi/cooler-heater-plate-r01/model/assets/design.json",
+          "locator": "dimensions, ports, sealLayout"
+        }
+      ]
+    },
+    "A_OUT": {
+      "anchor": [
+        -0.202,
+        0.3,
+        -0.17
+      ],
+      "normal": [
+        -1,
+        0,
+        0
+      ],
+      "owner": "ports",
+      "basis": "ESTIMATED_SOURCE_GEOMETRY",
+      "medium": "fresh_water",
+      "source_refs": [
+        {
+          "path": "produksi/cooler-heater-plate-r01/agensi/produksi/tempa/cooler_heater_plate.py",
+          "locator": "FRONT, PORTS, plate_at, gasket_at, end_seal_at"
+        },
+        {
+          "path": "produksi/cooler-heater-plate-r01/model/assets/design.json",
+          "locator": "dimensions, ports, sealLayout"
+        }
+      ]
+    },
+    "B_IN": {
+      "anchor": [
+        -0.202,
+        0.3,
+        0.17
+      ],
+      "normal": [
+        -1,
+        0,
+        0
+      ],
+      "owner": "ports",
+      "basis": "ESTIMATED_SOURCE_GEOMETRY",
+      "medium": "sea_water",
+      "source_refs": [
+        {
+          "path": "produksi/cooler-heater-plate-r01/agensi/produksi/tempa/cooler_heater_plate.py",
+          "locator": "FRONT, PORTS, plate_at, gasket_at, end_seal_at"
+        },
+        {
+          "path": "produksi/cooler-heater-plate-r01/model/assets/design.json",
+          "locator": "dimensions, ports, sealLayout"
+        }
+      ]
+    },
+    "B_OUT": {
+      "anchor": [
+        -0.202,
+        0.92,
+        0.17
+      ],
+      "normal": [
+        -1,
+        0,
+        0
+      ],
+      "owner": "ports",
+      "basis": "ESTIMATED_SOURCE_GEOMETRY",
+      "medium": "sea_water",
+      "source_refs": [
+        {
+          "path": "produksi/cooler-heater-plate-r01/agensi/produksi/tempa/cooler_heater_plate.py",
+          "locator": "FRONT, PORTS, plate_at, gasket_at, end_seal_at"
+        },
+        {
+          "path": "produksi/cooler-heater-plate-r01/model/assets/design.json",
+          "locator": "dimensions, ports, sealLayout"
+        }
+      ]
+    }
+  },
+  "circuits": {
+    "a_illustrative": {
+      "mode": "illustrative-running",
+      "medium": "fresh_water",
+      "topology": "open",
+      "inlets": [
+        "A_IN"
+      ],
+      "outlets": [
+        "A_OUT"
+      ],
+      "source_refs": [
+        {
+          "path": "produksi/cooler-heater-plate-r01/agensi/produksi/tempa/cooler_heater_plate.py",
+          "locator": "FRONT, PORTS, plate_at, gasket_at, end_seal_at"
+        },
+        {
+          "path": "produksi/cooler-heater-plate-r01/model/assets/design.json",
+          "locator": "dimensions, ports, sealLayout"
+        }
+      ]
+    },
+    "b_illustrative": {
+      "mode": "illustrative-running",
+      "medium": "sea_water",
+      "topology": "open",
+      "inlets": [
+        "B_IN"
+      ],
+      "outlets": [
+        "B_OUT"
+      ],
+      "source_refs": [
+        {
+          "path": "produksi/cooler-heater-plate-r01/agensi/produksi/tempa/cooler_heater_plate.py",
+          "locator": "FRONT, PORTS, plate_at, gasket_at, end_seal_at"
+        },
+        {
+          "path": "produksi/cooler-heater-plate-r01/model/assets/design.json",
+          "locator": "dimensions, ports, sealLayout"
+        }
+      ]
+    }
+  },
+  "links": {
+    "a_demo": {
+      "circuit": "a_illustrative",
+      "from": "A_IN",
+      "to": "A_OUT",
+      "direction_basis": "ILLUSTRATIVE",
+      "source_refs": [
+        {
+          "path": "produksi/cooler-heater-plate-r01/agensi/produksi/tempa/cooler_heater_plate.py",
+          "locator": "FRONT, PORTS, plate_at, gasket_at, end_seal_at"
+        },
+        {
+          "path": "produksi/cooler-heater-plate-r01/model/assets/design.json",
+          "locator": "dimensions, ports, sealLayout"
+        }
+      ]
+    },
+    "b_demo": {
+      "circuit": "b_illustrative",
+      "from": "B_IN",
+      "to": "B_OUT",
+      "direction_basis": "ILLUSTRATIVE",
+      "source_refs": [
+        {
+          "path": "produksi/cooler-heater-plate-r01/agensi/produksi/tempa/cooler_heater_plate.py",
+          "locator": "FRONT, PORTS, plate_at, gasket_at, end_seal_at"
+        },
+        {
+          "path": "produksi/cooler-heater-plate-r01/model/assets/design.json",
+          "locator": "dimensions, ports, sealLayout"
+        }
+      ]
+    }
+  },
+  "carrier_ids": [
+    "frame",
+    "gasket_01",
+    "gasket_02",
+    "gasket_end_front",
+    "plate_01",
+    "plate_02",
+    "ports"
+  ],
+  "exchangers": {
+    "plate_02": {
+      "streams": [
+        {
+          "mode": "illustrative-running",
+          "inlet": "A_IN",
+          "outlet": "A_OUT",
+          "passage": "channel_01"
+        },
+        {
+          "mode": "illustrative-running",
+          "inlet": "B_IN",
+          "outlet": "B_OUT",
+          "passage": "channel_02"
+        }
+      ]
+    }
+  },
+  "limits": [
+    "Dua lintasan representatif pada channel 01 dan 02; distribusi pada seluruh 11 channel tidak dihitung.",
+    "Plate, gasket, manifold dan seluruh dimensinya tetap estimasi model; rute bukan bukti OEM.",
+    "Gradasi hanya menunjukkan arah perpindahan panas kualitatif; suhu, debit, tekanan dan kekedapan tidak dihitung.",
+    "Start menjalankan kedua aliran ilustratif bersama. Bukan prosedur pengoperasian kapal atau urutan valve.",
+    "Rute terikat pose terpasang; sembunyikan aliran ketika model diurai atau target diisolasi."
+  ]
+}

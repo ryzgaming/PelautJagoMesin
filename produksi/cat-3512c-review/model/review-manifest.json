@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "id": "cat-3512c-review",
+  "revision": "toolkit-6728153b76d3-a9b74c90a609",
+  "representation": "three-object-json",
+  "entry": "manifest.json",
+  "refs": {
+    "manifest.json": "33f0e135fa177fa13adcc4491f2eeec86efdd5675c0bc1b83d4d5004b996c4b5",
+    "scene.json": "a9b74c90a609b480292790e2072eee7e7078bac0ca3ccff191bdb29acc32da11",
+    "inventory.json": "fd23a45fe87e9468e5408a753515559bc992fb123a229ac4ecdd57de7af8ca21",
+    "motion.json": "6d1752c393081801de2de5426ad9c103a494dcf1fde6ba89cec4e952c6483df1"
+  },
+  "blobs": {
+    "33f0e135fa177fa13adcc4491f2eeec86efdd5675c0bc1b83d4d5004b996c4b5": {
+      "bytes": 2194,
+      "gzipBytes": 1307,
+      "gzipSha256": "4907dcfab55dc45ec5e84fdddf808d6dee47092ae8d942bce5c513da2da1ab7c",
+      "type": "json"
+    },
+    "a9b74c90a609b480292790e2072eee7e7078bac0ca3ccff191bdb29acc32da11": {
+      "bytes": 30675063,
+      "gzipBytes": 4263305,
+      "gzipSha256": "02503c9855c83abc38cb128983cba547959bc0de3e3d433de4cfc2f8260f35ae",
+      "type": "json"
+    },
+    "fd23a45fe87e9468e5408a753515559bc992fb123a229ac4ecdd57de7af8ca21": {
+      "bytes": 541525,
+      "gzipBytes": 41368,
+      "gzipSha256": "eb0b7e8798ebaa9681439270da89570e20e085cb3cdf7cf8d1a57eddec89e5d9",
+      "type": "json"
+    },
+    "6d1752c393081801de2de5426ad9c103a494dcf1fde6ba89cec4e952c6483df1": {
+      "bytes": 14254,
+      "gzipBytes": 3456,
+      "gzipSha256": "91dc99028cc8d54927e084437aa051318feed79bd4261089742ff3a2dc18dcbf",
+      "type": "json"
+    }
+  },
+  "renderer": {
+    "three.min.js": {
+      "bytes": 603445,
+      "sha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2"
+    },
+    "OrbitControls.js": {
+      "bytes": 26504,
+      "sha256": "996731f581cb499aca3518a700b70cd1dec7946f0c291b2cba939b6e47cad128"
+    }
+  },
+  "counts": {
+    "assemblies": 25,
+    "selectableNodes": 600
+  },
+  "totals": {
+    "rawBytes": 31233036,
+    "gzipBytes": 4309436
+  },
+  "catalogApproval": null
+}

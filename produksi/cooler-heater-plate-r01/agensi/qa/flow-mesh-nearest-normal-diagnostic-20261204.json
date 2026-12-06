@@ -1,0 +1,359 @@
+{
+  "schemaVersion": 1,
+  "modelId": "cooler_heater_plate",
+  "revision": "plate-flow-r01-20261204",
+  "scope": "sampled visual-radius route surfaces against assembled SDF baked pack triangles",
+  "result": "FAIL",
+  "overall_review_status": "UNVERIFIED",
+  "routes_sha256": "d440a659b44288802d5cfdd680b5013a9d724aa5b2bcc2b4d2ab5a5deae846cd",
+  "checker_sha256": "28ca00aee8382589dc618974489033512cab97d89bd774f337aec4a9425743c4",
+  "method": {
+    "station_spacing_m": 0.002,
+    "radial_samples": 16,
+    "radii": "center and actual visual radius; no additional mesh margin",
+    "sign": "nearest triangle normal, assumed outward from canonical bake",
+    "pose": "assembled"
+  },
+  "packs": {
+    "full": {
+      "sha256": "cca7c197a49ec3e738b2c7c2380a7fd2a699c70d8a47f5aee106e1bd32762db6",
+      "triangles": 332380,
+      "route_samples": {
+        "a_demo": {
+          "sample_count": 10948,
+          "min_sampled_signed_distance_m": -0.04032109375111759,
+          "nearest_part": "gasket_02",
+          "sample_status": "FAIL",
+          "first_failures": [
+            {
+              "point": [
+                -0.035833333333333335,
+                0.92,
+                -0.17
+              ],
+              "part": "gasket_02",
+              "signed_distance_m": -0.04032109375111759
+            },
+            {
+              "point": [
+                -0.034166666666666665,
+                0.92,
+                -0.17
+              ],
+              "part": "gasket_02",
+              "signed_distance_m": -0.03870091657881858
+            },
+            {
+              "point": [
+                -0.0325,
+                0.92,
+                -0.17
+              ],
+              "part": "gasket_02",
+              "signed_distance_m": -0.0370807235740358
+            },
+            {
+              "point": [
+                -0.0325,
+                0.9192346331352699,
+                -0.1718477590650226
+              ],
+              "part": "gasket_02",
+              "signed_distance_m": -0.03730559298855951
+            },
+            {
+              "point": [
+                -0.034166666666666665,
+                0.92,
+                -0.17200000000000001
+              ],
+              "part": "gasket_02",
+              "signed_distance_m": -0.03875114137190394
+            },
+            {
+              "point": [
+                -0.0325,
+                0.92,
+                -0.17200000000000001
+              ],
+              "part": "gasket_02",
+              "signed_distance_m": -0.037130946504476015
+            },
+            {
+              "point": [
+                -0.034166666666666665,
+                0.9207653668647302,
+                -0.1718477590650226
+              ],
+              "part": "gasket_02",
+              "signed_distance_m": -0.038568870673771016
+            },
+            {
+              "point": [
+                -0.0325,
+                0.9207653668647302,
+                -0.1718477590650226
+              ],
+              "part": "gasket_02",
+              "signed_distance_m": -0.03694867766898824
+            }
+          ]
+        },
+        "b_demo": {
+          "sample_count": 11356,
+          "min_sampled_signed_distance_m": -0.03779914593178546,
+          "nearest_part": "gasket_01",
+          "sample_status": "FAIL",
+          "first_failures": [
+            {
+              "point": [
+                -0.048,
+                0.2985857864376269,
+                0.16858578643762692
+              ],
+              "part": "gasket_01",
+              "signed_distance_m": -0.005603706638794392
+            },
+            {
+              "point": [
+                -0.04996428571428571,
+                0.3,
+                0.168
+              ],
+              "part": "gasket_01",
+              "signed_distance_m": -0.003623126118327491
+            },
+            {
+              "point": [
+                -0.10103571428571428,
+                0.30076536686473015,
+                0.16815224093497744
+              ],
+              "part": "frame",
+              "signed_distance_m": -0.001077655324479565
+            },
+            {
+              "point": [
+                -0.04625,
+                0.29815224093497744,
+                0.16923463313526985
+              ],
+              "part": "gasket_01",
+              "signed_distance_m": -0.007449759767041542
+            },
+            {
+              "point": [
+                -0.041,
+                0.29815224093497744,
+                0.16923463313526985
+              ],
+              "part": "gasket_01",
+              "signed_distance_m": -0.012261889074579813
+            },
+            {
+              "point": [
+                -0.048,
+                0.2985857864376269,
+                0.16858578643762692
+              ],
+              "part": "gasket_01",
+              "signed_distance_m": -0.005603706638794392
+            },
+            {
+              "point": [
+                -0.041,
+                0.30076536686473015,
+                0.16815224093497744
+              ],
+              "part": "gasket_01",
+              "signed_distance_m": -0.011929062966373749
+            },
+            {
+              "point": [
+                -0.042749999999999996,
+                0.30184775906502254,
+                0.16923463313526982
+              ],
+              "part": "gasket_01",
+              "signed_distance_m": -0.010796467919135466
+            }
+          ]
+        }
+      }
+    },
+    "lite": {
+      "sha256": "0acc09c496154d87c898125b3b77fdddc6cf48e11b7d2af11a2d7926d394a7ac",
+      "triangles": 247326,
+      "route_samples": {
+        "a_demo": {
+          "sample_count": 10948,
+          "min_sampled_signed_distance_m": -0.04032109375111759,
+          "nearest_part": "gasket_02",
+          "sample_status": "FAIL",
+          "first_failures": [
+            {
+              "point": [
+                -0.20002,
+                0.9192346331352699,
+                -0.16815224093497744
+              ],
+              "part": "ports",
+              "signed_distance_m": -0.0018116234641638584
+            },
+            {
+              "point": [
+                -0.20002,
+                0.9185857864376269,
+                -0.16858578643762692
+              ],
+              "part": "ports",
+              "signed_distance_m": -0.001811437054129783
+            },
+            {
+              "point": [
+                -0.10103571428571428,
+                0.9207653668647302,
+                -0.1718477590650226
+              ],
+              "part": "frame",
+              "signed_distance_m": -0.000992948393104598
+            },
+            {
+              "point": [
+                -0.09907142857142856,
+                0.9207653668647302,
+                -0.1718477590650226
+              ],
+              "part": "frame",
+              "signed_distance_m": -0.0029569802281912416
+            },
+            {
+              "point": [
+                -0.10103571428571428,
+                0.9214142135623732,
+                -0.1714142135623731
+              ],
+              "part": "frame",
+              "signed_distance_m": -0.0009943237528204918
+            },
+            {
+              "point": [
+                -0.09907142857142856,
+                0.9214142135623732,
+                -0.1714142135623731
+              ],
+              "part": "frame",
+              "signed_distance_m": -0.002958362689241767
+            },
+            {
+              "point": [
+                -0.10103571428571428,
+                0.9218477590650226,
+                -0.1707653668647302
+              ],
+              "part": "frame",
+              "signed_distance_m": -0.0009908715728670359
+            },
+            {
+              "point": [
+                -0.09907142857142856,
+                0.9218477590650226,
+                -0.1707653668647302
+              ],
+              "part": "frame",
+              "signed_distance_m": -0.002954903000500053
+            }
+          ]
+        },
+        "b_demo": {
+          "sample_count": 11356,
+          "min_sampled_signed_distance_m": -0.03921122783503961,
+          "nearest_part": "gasket_01",
+          "sample_status": "FAIL",
+          "first_failures": [
+            {
+              "point": [
+                -0.048,
+                0.3,
+                0.17
+              ],
+              "part": "gasket_01",
+              "signed_distance_m": -0.006219685907126404
+            },
+            {
+              "point": [
+                -0.048,
+                0.2985857864376269,
+                0.16858578643762692
+              ],
+              "part": "gasket_01",
+              "signed_distance_m": -0.005603706638794392
+            },
+            {
+              "point": [
+                -0.04996428571428571,
+                0.2992346331352698,
+                0.16815224093497744
+              ],
+              "part": "gasket_01",
+              "signed_distance_m": -0.0036550136719597504
+            },
+            {
+              "point": [
+                -0.048,
+                0.2992346331352698,
+                0.16815224093497744
+              ],
+              "part": "gasket_01",
+              "signed_distance_m": -0.005455470251035877
+            },
+            {
+              "point": [
+                -0.04996428571428571,
+                0.3,
+                0.168
+              ],
+              "part": "gasket_01",
+              "signed_distance_m": -0.003623126118327491
+            },
+            {
+              "point": [
+                -0.048,
+                0.3,
+                0.168
+              ],
+              "part": "gasket_01",
+              "signed_distance_m": -0.005423578972113319
+            },
+            {
+              "point": [
+                -0.04996428571428571,
+                0.30076536686473015,
+                0.16815224093497744
+              ],
+              "part": "gasket_01",
+              "signed_distance_m": -0.0037124332156963646
+            },
+            {
+              "point": [
+                -0.048,
+                0.30076536686473015,
+                0.16815224093497744
+              ],
+              "part": "gasket_01",
+              "signed_distance_m": -0.005512889794772491
+            }
+          ]
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Not a continuous swept-volume, mesh watertightness or fluid/thermal solver proof.",
+    "Procedural tie bolt hardware is not in the SDF pack and is outside this checker.",
+    "Runtime flow TubeGeometry, transform/lifecycle and visual readability require separate checks.",
+    "This check is performed by the route-data author, not independent QA."
+  ],
+  "method_status": "INVALID_SIGN_CLASSIFICATION",
+  "superseded_reason": "A nearest triangle plane sign does not classify membership in the union of disjoint concave solids; negative signs appeared for points outside the named part bounding box. Preserve the raw diagnostic and rerun per-solid ray parity before judging geometry."
+}

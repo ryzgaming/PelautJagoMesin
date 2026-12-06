@@ -1,10 +1,16 @@
 import preservedMaterials from './preserved-materials.js?raw';
 import preservedStage from './preserved-stage.js?raw';
-import {isPreservedDraftProduct,loadPreservedPayload} from './preserved-payload';
+import {preservedDraftManifest,isPreservedDraftProduct,loadPreservedPayload} from './preserved-payload';
 import {assemblePreservedDraft} from './assemble';
 import preservedCore from './preserved-scene-core.js?raw';
 import preservedUI from './preserved-scene.js?raw';
 import preservedAudio from './preserved-audio.js?raw';
+import objectScene from './object-scene.js?raw';
+import {isObjectDraftProduct,objectDraftManifest,loadObjectPayload} from './object-payload';
+import {assembleObjectDraft} from './assemble';
+import {isRoomDraftProduct,loadRoomPayload} from './room-payload';
+import {assembleRoomDraft} from './assemble';
+import roomScene from './room-scene.js?raw';
 import fireSource from '../../../../../../.agents/skills/animasi-aliran-mesin/scripts/combustion-glow.js?raw';
 import template from './viewer.html?raw';
 import tours from './tours.json';
@@ -18,6 +24,9 @@ import shinkoDefinition from '../../../../../../.agents/skills/tempa/scripts/mes
 import shellTubeTour from '../../../../../../produksi/cooler-heater-shell-tube-r01/model/assets/tour.json';
 import shellTubeRoutes from '../../../../../../produksi/cooler-heater-shell-tube-r01/model/assets/routes.json';
 import shellTubeDefinition from '../../../../../../produksi/cooler-heater-shell-tube-r01/agensi/produksi/tempa/cooler_heater_shell_tube.js?raw';
+import plateTour from '../../../../../../produksi/cooler-heater-plate-r01/model/assets/tour.json';
+import plateRoutes from '../../../../../../produksi/cooler-heater-plate-r01/model/assets/routes.json';
+import plateDefinition from '../../../../../../produksi/cooler-heater-plate-r01/agensi/produksi/tempa/cooler_heater_plate.js?raw';
 import reconstructionSource from './tempa-reconstruction.js?raw';
 import reconstructionBindings from './tempa-review-bindings.js?raw';
 import flowSource from '../../../../../../.agents/skills/animasi-aliran-mesin/scripts/flow-ribbons.js?raw';
@@ -44,13 +53,24 @@ async function loadTempaPack(base:string,signal:AbortSignal,folder='shinko',id='
  return {pack,manifest};
 }
 export async function loadReview(base:string,product:string,signal:AbortSignal,variant:ReviewVariant='simulation'){
+ if(isRoomDraftProduct(product)){
+   const {payload,title}=await loadRoomPayload(base,signal);signal.throwIfAborted();
+   return assembleRoomDraft(title,template,payload,roomScene);
+ }
+ if(isObjectDraftProduct(product)){
+   const {payload,libs}=await loadObjectPayload(base,product,signal);signal.throwIfAborted();
+   return assembleObjectDraft(product,objectDraftManifest[product].title,template,payload,libs,reconstructionBindings+'\n'+objectScene);
+ }
  if(isPreservedDraftProduct(product)){
    const {payload,libs}=await loadPreservedPayload(base,product,signal);signal.throwIfAborted();
    const source=[tempaSource,tempaStageSource,preservedStage,preservedMaterials,preservedCore,preservedUI,preservedAudio,reconstructionBindings,flowSource,fireSource,'window.__omPreservedStyle='+JSON.stringify(flowStyle).replace(/</g,'\\u003c')+';'].join('\n');
-   return assemblePreservedDraft('MAN L23/30H Mk3 · kandidat R02',template,payload,libs,source);
+   return assemblePreservedDraft(preservedDraftManifest[product].title,template,payload,libs,source,product);
  }
  if(isTempaDraftProduct(product)){
-   const {pack,manifest}=await loadTempaPack(base,signal,product,tempaDraftManifest[product].modelId,shellTubeDefinition);
+   const plate=product==='cooler-heater-plate-r01';
+   const definition=plate?plateDefinition:shellTubeDefinition;
+   const routes=plate?plateRoutes:shellTubeRoutes,tour=plate?plateTour:shellTubeTour;
+   const {pack,manifest}=await loadTempaPack(base,signal,product,tempaDraftManifest[product].modelId,definition);
    async function library(name:'three.min.js'|'OrbitControls.js'){
      const spec=manifest.renderer?.[name];
      if(typeof spec?.bytes!=='number'||!Number.isSafeInteger(spec.bytes)||spec.bytes<=0||spec.bytes>2*1024*1024||typeof spec.sha256!=='string'||!(/^[a-f0-9]{64}$/).test(spec.sha256))throw Error('Manifest renderer tidak valid.');
@@ -62,7 +82,7 @@ export async function loadReview(base:string,product:string,signal:AbortSignal,v
    }
    const [three,orbit]=await Promise.all([library('three.min.js'),library('OrbitControls.js')]);
    signal.throwIfAborted();
-   const source=[tempaSource,tempaStageSource,tempaModelSource,shellTubeDefinition,flowSource,'window.__omTempaFlowStyle='+JSON.stringify(flowStyle).replace(/</g,'\\u003c')+';','window.__omShellTubeRoutes='+JSON.stringify(shellTubeRoutes).replace(/</g,'\\u003c')+';','window.__omShellTubeTour='+JSON.stringify(shellTubeTour).replace(/</g,'\\u003c')+';',reconstructionBindings,reconstructionSource].join('\n');
+   const source=[tempaSource,tempaStageSource,tempaModelSource,definition,flowSource,'window.__omTempaFlowStyle='+JSON.stringify(flowStyle).replace(/</g,'\\u003c')+';','window.__omExchangerRoutes='+JSON.stringify(routes).replace(/</g,'\\u003c')+';','window.__omExchangerTour='+JSON.stringify(tour).replace(/</g,'\\u003c')+';',reconstructionBindings,reconstructionSource].join('\n');
    return assembleTempaDraft(product,template,{source,presets:tempaPresets.preset,environment:tempaPresets.lingkungan,reconstruction:pack},{three,orbit});
  }
  if(!isReviewProduct(product))throw Error('Model tidak terdaftar.');

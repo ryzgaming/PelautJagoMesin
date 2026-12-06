@@ -1,0 +1,547 @@
+{
+  "schema": 1,
+  "repository": "ryzgaming/PelautJagoMesin",
+  "pr": 76,
+  "commit": "aa8f3d8e8b45b52d17e084ab3313093fb3c7c3cd",
+  "mode": "selective path import; PR not merged",
+  "sourceFiles": [
+    {
+      "path": ".agents/skills/kamar-mesin/SKILL.md",
+      "sha256": "c1b70fdf348b85d63b1b5e73620cd103d8b8c9ae6f5fc215216417a59923e5da",
+      "bytes": 6133
+    },
+    {
+      "path": ".agents/skills/kamar-mesin/references/format-data.md",
+      "sha256": "be24de9e174a2dd2ba99677dc492df189516fc6788b6aea0c3b5f9a7046e1622",
+      "bytes": 3001
+    },
+    {
+      "path": ".agents/skills/kamar-mesin/references/format-zona.md",
+      "sha256": "95bf6e4e1e4b60aa2b8e5ddf60d183cd4bd0a45fa96e234a6b284598b69196f6",
+      "bytes": 6652
+    },
+    {
+      "path": ".agents/skills/kamar-mesin/scripts/bangun.mjs",
+      "sha256": "a2c298ef58dace79b2ba6802ac1dd85afbf06019a483b4c08f3a02eb48c51faf",
+      "bytes": 6531
+    },
+    {
+      "path": ".agents/skills/kamar-mesin/scripts/bundel.mjs",
+      "sha256": "22d8f13b272f2ab22128da963fed6d05e7e55ce82585ba01d770c2f11a82d205",
+      "bytes": 2144
+    },
+    {
+      "path": ".agents/skills/kamar-mesin/scripts/cek-zona.mjs",
+      "sha256": "529b687e83881371b574a01d736b219cecd68bffef72512309fd8a6aa5a65a0c",
+      "bytes": 2975
+    },
+    {
+      "path": ".agents/skills/kamar-mesin/scripts/dunia.js",
+      "sha256": "bab1fc7ebc5b7bf48543a8cb29f2713fe3da5f3929f75164addf62b5561989ea",
+      "bytes": 117122
+    },
+    {
+      "path": ".agents/skills/kamar-mesin/scripts/lihat-zona.py",
+      "sha256": "3723af1d1b59f249f80629dfc42627e6d31b16584318eb501097cf3f29d869ac",
+      "bytes": 4156
+    },
+    {
+      "path": ".agents/skills/kamar-mesin/scripts/lod_dunia.py",
+      "sha256": "d121fba229785c6f824b02a50082f35e3bb0a011fce058f6c20acbfda7f8e571",
+      "bytes": 3435
+    },
+    {
+      "path": ".agents/skills/kamar-mesin/scripts/rekam.py",
+      "sha256": "1039e5c10991d2197fcc41a16d0b5c1f802da18bcaf81624916195488690b30e",
+      "bytes": 7325
+    },
+    {
+      "path": ".agents/skills/kamar-mesin/scripts/rute.js",
+      "sha256": "bf76d232d37e5a2076b00def9d7c2feccd2d0f854d7f2b317f4a5de55eaeeb0d",
+      "bytes": 22487
+    },
+    {
+      "path": ".agents/skills/kamar-mesin/scripts/zona.js",
+      "sha256": "ee86966ea7810adc0b912856cdf45441ef57dfcbda65db64cd97f1136453b169",
+      "bytes": 11701
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/README.md",
+      "sha256": "c8500af012251828e6aaad27ea50f4d7cfb766d0e666ca0e2967450a32627f32",
+      "bytes": 939
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/produksi/BRIEF-R02.md",
+      "sha256": "75cc2622061e874e39ec0f4ca63f88176495da2d1bac60b50865bda0b02114a0",
+      "bytes": 4360
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/produksi/INSTRUKSI-BANGUN-ZONA.md",
+      "sha256": "9b639750a62d86b488f74bc5858e392b322ae69fb4d5d6e9facc44c6e410166a",
+      "bytes": 2886
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/produksi/README.md",
+      "sha256": "ae2e420b59936c4562d14904ef7b5d7e6b1e1b8be106ec31427215bbe53130e7",
+      "bytes": 993
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/qa/r01/render/desktop-pov-awal.webp",
+      "sha256": "b5bc8ec0feea75224567e96e898eb97897b611012f16f61928c2bdd0dcf76619",
+      "bytes": 126778
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/qa/r01/render/desktop-pov-flat.webp",
+      "sha256": "60c4510e47e7b7c50f2447a26b7f06c5ec757c78879f3d59dc37fe98c2468a18",
+      "bytes": 126482
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/qa/r01/render/desktop-pov-jalan.webp",
+      "sha256": "da831d23db598e71601ac44d52a87f6bdbe995902431c3d21411a29a76a09815",
+      "bytes": 72010
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/qa/r01/render/desktop-pov-tangga.webp",
+      "sha256": "85966444f0665bfe9d060bab92352bbc016ea47b32d3f52cec595a91d6d0018b",
+      "bytes": 97634
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/qa/r01/render/desktop-pov-tur-air-laut-4.webp",
+      "sha256": "72b46ece930c5e667e4fe1290d001947ee7a45c240dd8c3aed202ad0bde95608",
+      "bytes": 92132
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/qa/r01/render/desktop-pov-tur-air-tawar-2.webp",
+      "sha256": "bc1d8c81aff2e7d1580b84d713ae4ac2ff5d19e16ef9fd32900acacb31059161",
+      "bytes": 81482
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/qa/r01/render/desktop-sistem-air-laut.webp",
+      "sha256": "1d4578c6eac2671a26719f42053298afa6d0c81b9777a44b38abc297add942c8",
+      "bytes": 70192
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/qa/r01/render/desktop-sudut-3-4.webp",
+      "sha256": "70f2809795b08458355fe7e1542e8735b05c013427b3a9adf5878283a4cb8985",
+      "bytes": 76922
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/qa/r01/render/desktop-sudut-atas.webp",
+      "sha256": "8ba13426ec2a46d8b45bc7be2916c731c4052bbee8e5fe974aec008f45c912e8",
+      "bytes": 50934
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/qa/r01/render/desktop-sudut-belakang.webp",
+      "sha256": "1dd82a44028cca513bc851c3c37e0784bfc436b28251ca96303302039449518f",
+      "bytes": 47890
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/qa/r01/render/desktop-sudut-depan.webp",
+      "sha256": "86b79aa74817df0c95c77681715c5b7d1b6be8162de5863ab422bf7e87006000",
+      "bytes": 43986
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/qa/r01/render/desktop-sudut-kanan.webp",
+      "sha256": "36d320498e2fdd16cb94f84272f15096f9410f6d12479514d9eb69a0cc92dbdb",
+      "bytes": 51520
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/qa/r01/render/desktop-sudut-kiri.webp",
+      "sha256": "0fa769af8804863d8b5093df57dffe1d5becf220d27e17325b1900e1a18afca4",
+      "bytes": 52292
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/qa/r01/render/desktop-tukar-pompa-generik.webp",
+      "sha256": "0cfa27ce2216fdad921495e7d9c7ddfb92ddd46d76fd844641d2f76469fa6774",
+      "bytes": 90084
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/qa/r01/render/desktop-tukar-yanmar.webp",
+      "sha256": "935d0b87bb156c2975a95b50b65412b3b60500573e1f72a92d37618ed74dde8c",
+      "bytes": 93812
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/qa/r01/render/desktop-tur-air-laut-4.webp",
+      "sha256": "318d45834cb24e281c953ebc7f011c44e7f41d8d4436932ec577295c709cc72e",
+      "bytes": 114424
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/qa/r01/render/desktop-tur-air-tawar-2.webp",
+      "sha256": "fdd2fb10234678ffd4dde9675613e4c76c957599b4682504c44f13362af6d370",
+      "bytes": 86408
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/qa/r01/render/desktop-xray-semua.webp",
+      "sha256": "7f6973bc4f4a456aaf026721d927e9296ac0d671b070f1c91de3e290a5b45a65",
+      "bytes": 59948
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/qa/r01/render/hp-pov-awal.webp",
+      "sha256": "7f82157a86b899fc75c8e4fc7a1a4cd95678c6819e4862243f84856420beed26",
+      "bytes": 43904
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/qa/r01/render/hp-pov-flat.webp",
+      "sha256": "51799f86d4dd3e765b293055ffd20ca1bc61335b593eec95f8c0649510f710f5",
+      "bytes": 43258
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/qa/r01/render/hp-pov-jalan.webp",
+      "sha256": "5ede593172c579a387904302f909b3221a3877130ff1c8fcd10ad4eea6bc0997",
+      "bytes": 22418
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/qa/r01/render/hp-pov-tangga.webp",
+      "sha256": "225f6079c5df90093a44621c786358e148c51c7d3f6805e2dea5b9202f11dbd8",
+      "bytes": 27904
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/qa/r01/render/hp-pov-tur-air-laut-4.webp",
+      "sha256": "e654fc4e7fc4bf09fba8b473fc0d47c23c7d73eda3d3fcc03c707199bf5716dc",
+      "bytes": 34812
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/qa/r01/render/hp-pov-tur-air-tawar-2.webp",
+      "sha256": "2d88266240dee9cf925b505bc44acf174ac9dfe6414f03d0b7bc3fe2bb147e13",
+      "bytes": 30378
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/qa/r01/render/hp-sistem-air-laut.webp",
+      "sha256": "491f4e52d2abb1230e171aa5f4bf59bfc15d3e982b30d3d628a386e05b38ac3b",
+      "bytes": 20240
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/qa/r01/render/hp-sudut-3-4.webp",
+      "sha256": "336aebd1d143f8f131d6f6937853bba21a30fab593aade1f986bad40199d2dcc",
+      "bytes": 22652
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/qa/r01/render/hp-sudut-atas.webp",
+      "sha256": "2dfbb03641ceace50cbf6005f52f16af824033508911b0809be8f21d8f105166",
+      "bytes": 13406
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/qa/r01/render/hp-sudut-belakang.webp",
+      "sha256": "40f815dc101b9ebc83abf250c121ad10f988542cd9188a5f409021d97bb2b9b6",
+      "bytes": 16076
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/qa/r01/render/hp-sudut-depan.webp",
+      "sha256": "4a900a9a098b36010b5afeda438e24a83d3b2a5e3998cdf41218214f554a6928",
+      "bytes": 14452
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/qa/r01/render/hp-sudut-kanan.webp",
+      "sha256": "8aa3b2ac9aced7aa25476b47fc32a32a56ff2fbda5f458ba9b321bb1b4dd9098",
+      "bytes": 16622
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/qa/r01/render/hp-sudut-kiri.webp",
+      "sha256": "1499ed30e8c421696108613fc0323139da105867fe064d0e839ae0f33f9116f0",
+      "bytes": 17520
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/qa/r01/render/hp-tukar-pompa-generik.webp",
+      "sha256": "1842bddbefb9c6b42648f3d04f2d706768e154f122b247b11df27d73cbc6cf26",
+      "bytes": 30242
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/qa/r01/render/hp-tukar-yanmar.webp",
+      "sha256": "cb73e7b181f80aec09483e32b609a13d9b34adff40a326a494b3fe3c095638f6",
+      "bytes": 24946
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/qa/r01/render/hp-tur-air-laut-4.webp",
+      "sha256": "1ecbb01f418969b6f1657f718fea40198c9eead8730be4d7fedee0f0f85e6d08",
+      "bytes": 31076
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/qa/r01/render/hp-tur-air-tawar-2.webp",
+      "sha256": "d1a47f2d50c65b9eb7028b57d8865e9fe80813ed9065c26a866ee94bb6c58e44",
+      "bytes": 35238
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/qa/r01/render/hp-xray-semua.webp",
+      "sha256": "c8d0297c0bcf12ab3cf2f178f237b2923043e2410eb2d44fa7a29fe9da1e4efa",
+      "bytes": 19114
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/qa/r01/render/laporan.json",
+      "sha256": "393d7fe3b0c3137b486dbd35479e14d6da9dee765ff5df6d5fac880e93479704",
+      "bytes": 77021
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/qa/r01/render/lembar-desktop.webp",
+      "sha256": "a9cbd368bba7c9dd9352676f9e72fce3f8a0d1b5a29a7730bb5c64bd02d6fb4e",
+      "bytes": 222684
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/qa/r01/render/lembar-hp.webp",
+      "sha256": "165fd80d6c385dca9d7efbf9c92c39ce91d720e61f58ad4996d2451b6949515e",
+      "bytes": 457964
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/qa/r01/rute-laporan.json",
+      "sha256": "8af3782cbd74581d47ebf6301e82b6b79188d1f0bcc3e7990959097e4d2785e4",
+      "bytes": 9792
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/referensi/SUMBER.md",
+      "sha256": "ef16dd4ab62886a03682a0cc4f23f9aa002729a2a0551583eba238aee0d6f9bf",
+      "bytes": 1683
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/referensi/zona/arsitek.md",
+      "sha256": "ca07cd0143805dbbe491878f6e485c58d39df7c2d63fc8d9353fa6122bfac2d2",
+      "bytes": 18325
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/referensi/zona/boiler.md",
+      "sha256": "a610a372d74af5b70c37cad7303e664acaa0e888912879991fb84ce4f3c67fc0",
+      "bytes": 20443
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/referensi/zona/ecr.md",
+      "sha256": "0a165278977ea6d463c2d781b739269356a8111c4904f090be3bf52ed1d53d79",
+      "bytes": 22541
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/referensi/zona/fwg.md",
+      "sha256": "76e1810bfdafad59056e1b8a539272895613fcd8592e6a7c4e07baaa6b16d13a",
+      "bytes": 22590
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/referensi/zona/genset.md",
+      "sha256": "d6c2be8ea6d7106e6d25c3a7e8f50948fa55f218bf3bc51b5e668325e3ea32a9",
+      "bytes": 19778
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/referensi/zona/me-lantai.md",
+      "sha256": "6c852323995cfa56996116491d3c28b006566cf56f5959306ab6eb0555dab38f",
+      "bytes": 24940
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/referensi/zona/ows.md",
+      "sha256": "31a675db7f6491635d00145030e7481afbf18471a94d80caa3c1a6b953c0a4fe",
+      "bytes": 22545
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/referensi/zona/pompa.md",
+      "sha256": "c45db99ab1339c7f7ce56e6ccf6dd3806b904a164b7e8293745b970b3dd0d29d",
+      "bytes": 20530
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/referensi/zona/purifier.md",
+      "sha256": "21b6f0ff9050218c69a66cbc8ee91cf0e70d256c02233a3f320909e83da13ec1",
+      "bytes": 18511
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/agensi/referensi/zona/udara-tekan.md",
+      "sha256": "2f85f267c5e0edac24ca2af5409573220dd8bfd5999f7e0c83c347ba5689d274",
+      "bytes": 21008
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/model/aset/shinko_gj_80_25-dunia.json",
+      "sha256": "ac073d2b1a770192bb86542e770fcf05daefb77367c1a2abea83cf79e81e2545",
+      "bytes": 670833
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/model/aset/shinko_gj_80_25-lite.json",
+      "sha256": "3220cf0f47cef4c7307b3f6549dfa449b14d23958ef841caa60677ed77053642",
+      "bytes": 2462375
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/model/ga.json",
+      "sha256": "421fa6afe3d6fe4de44e737cee2a323f7a159f0cc36f5d42f41209769af125cd",
+      "bytes": 35964
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/model/kartu/alfa-laval-mab-206s-24.json",
+      "sha256": "17b4093d4e7113fe7e8a076708d71cbfaefe4b1117d8cd9531c2aed8a03348e2",
+      "bytes": 17370
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/model/kartu/botol-angin.json",
+      "sha256": "6d67a23ca30127aca55e62472be77d6bd0c585aa03a14e8a852656a926e0a590",
+      "bytes": 14554
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/model/kartu/cooler-shell-tube.json",
+      "sha256": "d9e363422fa3d9585531266a502889c761530c795ae95100119caf69a1386e20",
+      "bytes": 1467
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/model/kartu/filter-oli-duplex.json",
+      "sha256": "45bd3ba2b093193f907587053f807044dbaaf704f02227c29aa6b6976150db9b",
+      "bytes": 870
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/model/kartu/katup-termostatik-3-arah.json",
+      "sha256": "1bcf4fe10a49c26a38bb44b351e83ba64412209d4f195093ee681504355a8ef4",
+      "bytes": 1129
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/model/kartu/man-l23-30h.json",
+      "sha256": "1d39ede8297a4d741d7d8269a74b51c3db553206cbf53a0e6e0bf71ca56b85db",
+      "bytes": 40792
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/model/kartu/mesin-induk-2tak-estimasi.json",
+      "sha256": "44382b72c907b59ed2a35ac02fa7e46dcdcfb0a03d1744d1eeeef5bdb62d3595",
+      "bytes": 146500
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/model/kartu/mesin-induk-4tak-estimasi.json",
+      "sha256": "764a25498586ff96ddaac8c8e6eac533aea74ce8aeaa41720aca5b69f94ca06f",
+      "bytes": 2294
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/model/kartu/pompa-sentrifugal-generik.json",
+      "sha256": "b151ab7d98c2e8a959e7da7d28fde43bb732cbe8f8b469a9c28a01dce41255db",
+      "bytes": 12340
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/model/kartu/pompa-ulir-generik.json",
+      "sha256": "2e7194be4f69771c93d1e4ca6fb92a7afbd03ab917c7328fd65b2c6b77310c30",
+      "bytes": 11992
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/model/kartu/saringan-air-laut.json",
+      "sha256": "2e3b4e072e8ab9bdd01b0a05ae28012346134fdad31a98bbecbd591c24acb43a",
+      "bytes": 880
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/model/kartu/shinko-gj-80-25.json",
+      "sha256": "d290dfd00db280dc3d794a80ca78a0ab611fc2a0a865fee810681a1d24475ff4",
+      "bytes": 1177
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/model/kartu/tanabe-h-74.json",
+      "sha256": "7088a3c8e94a50a0f951719dd4f0577d7b9846b99baea1011aa967f43e77c119",
+      "bytes": 28501
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/model/kartu/tangki-ekspansi.json",
+      "sha256": "225aedbd976d5f8e3b013974b809e28a0048d3d89c92fc22f496db05f9593381",
+      "bytes": 703
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/model/kartu/yanmar-6aym-wet.json",
+      "sha256": "7efca10492506bcf2e1f86bd03621f5862c1e63bdfebab5b764220ca99a2228e",
+      "bytes": 889
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/model/konfigurasi/standar.json",
+      "sha256": "a31a11f0f18bc55c9c2deba796ec15919512dc702c710ca609a8676e351b7225",
+      "bytes": 1262
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/model/rute.json",
+      "sha256": "b2e13eec789f1afa68df0c4e4de8b3f5f8a2385b68962e43f7fc30ccc96f20a4",
+      "bytes": 41737
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/model/sistem/air-laut.json",
+      "sha256": "66043769903ddcfff4e798ec144ddf48ef4c11251720f43cad8d9528efa42963",
+      "bytes": 6557
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/model/sistem/air-tawar-jacket.json",
+      "sha256": "8f24af2ca2dbf08d10fe9536557cdcb1173cb63355c68ec39cbdf5bfde570c8f",
+      "bytes": 3684
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/model/sistem/minyak-lumas.json",
+      "sha256": "52c82fe6b7fb8989cd897f2bb0e02d4545bc034478deefe50407346d0843bd23",
+      "bytes": 3592
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/model/sistem/udara-start.json",
+      "sha256": "d7c6a74512be5858c7f5fbd4af4977456f664f9354db48e529d32346b4a8eca8",
+      "bytes": 3111
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/model/zona/boiler.json",
+      "sha256": "9ce23981d8128ecd8cc0b73e6f9807d27f9b7c6e0e18abc80e094f887f52b077",
+      "bytes": 137809
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/model/zona/ecr.json",
+      "sha256": "47e5f4d44fc3919fc05a82be2a31c7f0e28775d4a2c40f1f1ae1ca27d266f358",
+      "bytes": 202018
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/model/zona/genset.json",
+      "sha256": "70e5fb2a22f0195e23af2b04a4e55ef7684243b8d31eab5e35cd12e1a6eca948",
+      "bytes": 69628
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/model/zona/me-lantai.json",
+      "sha256": "c2b69ed22109d263d3083d00cd40521810499548bb89cc43f73912d11ca8e2b1",
+      "bytes": 33782
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/model/zona/ows.json",
+      "sha256": "01e8b2ac7df581e2676b860816fa0d61a8cfe30e341365d9f49f8f4589895b2b",
+      "bytes": 131871
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/model/zona/pompa-kanan.json",
+      "sha256": "e39ee3416b0020344b09e10312c3ad11373f0dd3bfdc11a0fc85094c1a65f00a",
+      "bytes": 48419
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/model/zona/pompa-kiri.json",
+      "sha256": "4dee95bd5829f1a70024a4cd0d9350ab92f077e74ac747566ab1885020093ade",
+      "bytes": 63658
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/model/zona/purifier.json",
+      "sha256": "70649aba41e09cd80e9ee288fc3c62aed4fb134c6eebea8b6afda746e3b1df5f",
+      "bytes": 88513
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/model/zona/udara-tekan.json",
+      "sha256": "2a6863825316a274ebe8c21d098ff1634ca49b580c54317ac4e65e44e5719d35",
+      "bytes": 47932
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/runtime/manifest.json",
+      "sha256": "593a1d291f254a60a0cb019a40152feb79ff3ef80b32e8907927c9ed6334d211",
+      "bytes": 2078
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/ui-workspace/index.html",
+      "sha256": "66d34606e3602d5b949f7a7bb3469c1ae842a84ba122b73d7ecf8ba2f10dba70",
+      "bytes": 3809
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/ui-workspace/kamar-mesin-ui.js",
+      "sha256": "c2488e4e8c3fbcfc06193af91c53773931ac9e48a8b63b1050a2e6d4c50caf10",
+      "bytes": 15731
+    },
+    {
+      "path": "produksi/kamar-mesin-r01/ui-workspace/kamar-mesin.css",
+      "sha256": "889036a861d057a35abd8c88b7456984d50e061da7dd5b893c72bd64dace547f",
+      "bytes": 5963
+    },
+    {
+      "path": "docs/kamar-mesin/README.md",
+      "sha256": "a8caa64641164a5c9069b22f8b65c17e2b70dc5749ce74f998247702d2126916",
+      "bytes": 2343
+    },
+    {
+      "path": "docs/kamar-mesin/DAFTAR-MESIN.md",
+      "sha256": "3723e62b001f26a74e6ef986f8992a6af8f831d1f1358472b775fd88fac73b24",
+      "bytes": 3918
+    }
+  ],
+  "originalQaIsHistorical": true,
+  "status": "UNVERIFIED",
+  "historicalRenderHandling": {
+    "policy": "Historical render images remain recoverable from the recorded source commit and are not copied into this review commit. Source hashes below describe the imported snapshot before this packaging decision.",
+    "repository": "ryzgaming/PelautJagoMesin",
+    "commit": "aa8f3d8e8b45b52d17e084ab3313093fb3c7c3cd",
+    "path": "produksi/kamar-mesin-r01/agensi/qa/r01/render"
+  }
+}

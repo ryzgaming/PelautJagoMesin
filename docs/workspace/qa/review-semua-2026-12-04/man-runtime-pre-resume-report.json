@@ -1,0 +1,252 @@
+{
+  "started": "2026-12-03T18:48:36.521Z",
+  "method": "Actual MAN R02 preserved GLB package, verified raw file bytes, current canonical assembler/adapters in sandbox iframe; native WebGL SwiftShader, no live Alur or physical phone. QA handle exposes native camera, roots and clock only.",
+  "hashes": {
+    "apps/alur-workflow/src/features/publisher/review-runtime/assemble.ts": "5272fdb3f3e8217527308169f959e7795be851c846d60af4c02a064d862ba4d9",
+    "privateManifest": "977d68723cb41959c2483ec69d30d914c1a426ef5b8a92623a4bcf704d08556a",
+    ".agents/skills/tempa/scripts/tempa-material.js": "2f3ed9c588efee9da206c2caed226045d011127cb7aa76b48d286f972d3dbb8e",
+    ".agents/skills/tempa/scripts/tempa-stage.js": "bca4d010a8eb0648e2e3826b732556fef7c3fd916b91a508d4337bba86505acb",
+    "apps/alur-workflow/src/features/publisher/review-runtime/preserved-materials.js": "9804b1d5fd8e4376238cf009586c1ce22619dc26534e02e9ff603920f5b1dc28",
+    "apps/alur-workflow/src/features/publisher/review-runtime/preserved-stage.js": "876a4d0b2a0046d01590dfd8b1e486068a74ef1dd9d426feba54c08da4fb447c",
+    "apps/alur-workflow/src/features/publisher/review-runtime/preserved-scene-core.js": "0d7ccb904c3a42b6d6604e35893b58044bb070a8ada1012028ff42c6c7d56fd0",
+    ".agents/skills/animasi-aliran-mesin/scripts/flow-ribbons.js": "f712747b23c4f373fab3d38b7b49ede1ae7d38ec928578522a5b961e46e1a060",
+    "apps/alur-workflow/src/features/publisher/review-runtime/tempa-review-bindings.js": "b7f4ce4c600b8aa63799dfe9c3620b9afd71d85ae9c5e1e489fc703f4d970662",
+    "apps/alur-workflow/src/features/publisher/review-runtime/preserved-scene.js": "656eebff9fe4f516b3aeea56deaba22dd84098614075c8cb02c2df326493aac2",
+    ".agents/skills/animasi-aliran-mesin/scripts/combustion-glow.js": "46df6bfb3200b34d411d825c069f904c37375d6106c53c8ed464b575747fc7fb",
+    "apps/alur-workflow/src/features/publisher/review-runtime/preserved-audio.js": "de0f7d62b1fc7c41bf2766a84c26dff2d8ab169e2821cf711263834b731485ed",
+    ".agents/skills/animasi-aliran-mesin/references/gaya-efek.json": "fd652cf84eab52ee8df1b33938e5c0d4754157ffe726ce1fd825b156269c0a87",
+    "apps/alur-workflow/src/features/publisher/review-runtime/viewer.html": "b9c0e8bf501c68473ab51916321baeb8b4afde48d471cb8f097888d196e681e7"
+  },
+  "checks": [
+    {
+      "run": "man-current-desktop",
+      "id": "native-load",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "probe": {
+          "snapshot": {
+            "mode": "",
+            "selected": null,
+            "isolated": null,
+            "spread": 0,
+            "overviewSpread": 0.5,
+            "xray": false,
+            "flow": true,
+            "loaded": true,
+            "operation": {
+              "phase": "stopped",
+              "paused": false,
+              "turningGear": false,
+              "elapsed": 0,
+              "crank": 0,
+              "rpm": 0,
+              "displayRpm": 12,
+              "engagement": 0,
+              "starter": false
+            },
+            "revision": "R02 kandidat",
+            "components": 914,
+            "moving": 299
+          },
+          "assembly": null,
+          "assemblyParts": [],
+          "renderer": "WebGL",
+          "presentation": {
+            "active": true,
+            "look": "tempa-engine-room",
+            "floorVisible": true,
+            "realShadows": true,
+            "shadowMap": 2048,
+            "physicalLights": true,
+            "exposure": 0.9,
+            "ambient": {
+              "sky": "#e5eceb",
+              "ground": "#a5aaa8",
+              "intensity": 0.5
+            },
+            "floor": {
+              "color": "#454c4e",
+              "metalness": 0.25,
+              "roughness": 0.8,
+              "normalScale": 0.18,
+              "envMapIntensity": 0.4
+            },
+            "scope": "MAN presentation only; geometry unchanged"
+          },
+          "material": {
+            "meshes": 914,
+            "materials": 914,
+            "auxVertices": 413513,
+            "auxBytes": 1654052,
+            "unmapped": 0,
+            "nodeMapped": 60,
+            "bakedAO": false,
+            "contactAO": false,
+            "geometryPositionIndexNormalChanged": false
+          },
+          "camera": {
+            "position": [
+              -4.248403136841031,
+              3.480748390868934,
+              5.395480631956585
+            ],
+            "target": [
+              -0.009499946234275969,
+              1.22000002254533,
+              0.16750003020825222
+            ],
+            "fov": 36,
+            "aspect": 1.921921921921922,
+            "stage": [
+              1280,
+              666
+            ]
+          },
+          "tour": null,
+          "qa": "UNVERIFIED"
+        },
+        "viewport": [
+          1280,
+          800
+        ]
+      }
+    },
+    {
+      "run": "man-current-desktop",
+      "id": "six-viewpoints",
+      "status": "PASS",
+      "detail": {
+        "views": [
+          {
+            "key": "front",
+            "position": [
+              -0.009499946234275969,
+              1.2200000225453307,
+              11.81210961267914
+            ],
+            "target": [
+              -0.009499946234275969,
+              1.22000002254533,
+              0.16750003020825222
+            ]
+          },
+          {
+            "key": "back",
+            "position": [
+              -0.009499946234274543,
+              1.2200000225453307,
+              -11.477109552262636
+            ],
+            "target": [
+              -0.009499946234275969,
+              1.22000002254533,
+              0.16750003020825222
+            ]
+          },
+          {
+            "key": "left",
+            "position": [
+              -11.654109528705165,
+              1.2200000225453307,
+              0.16750003020825294
+            ],
+            "target": [
+              -0.009499946234275969,
+              1.22000002254533,
+              0.16750003020825222
+            ]
+          },
+          {
+            "key": "right",
+            "position": [
+              11.635109636236612,
+              1.2200000225453307,
+              0.16750003020825294
+            ],
+            "target": [
+              -0.009499946234275969,
+              1.22000002254533,
+              0.16750003020825222
+            ]
+          },
+          {
+            "key": "top",
+            "position": [
+              -0.009499946234275969,
+              12.864603782715793,
+              0.17914463396755184
+            ],
+            "target": [
+              -0.009499946234275969,
+              1.22000002254533,
+              0.16750003020825222
+            ]
+          },
+          {
+            "key": "three-quarter",
+            "position": [
+              7.570495255459478,
+              5.7679971435615816,
+              7.747495231902007
+            ],
+            "target": [
+              -0.009499946234275969,
+              1.22000002254533,
+              0.16750003020825222
+            ]
+          }
+        ],
+        "scope": "Render framing only, no OEM comparison"
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "run": "man-current-desktop",
+      "key": "initial",
+      "file": "man-current-desktop-initial.png"
+    },
+    {
+      "run": "man-current-desktop",
+      "key": "front",
+      "file": "man-current-desktop-front.png"
+    },
+    {
+      "run": "man-current-desktop",
+      "key": "back",
+      "file": "man-current-desktop-back.png"
+    },
+    {
+      "run": "man-current-desktop",
+      "key": "left",
+      "file": "man-current-desktop-left.png"
+    },
+    {
+      "run": "man-current-desktop",
+      "key": "right",
+      "file": "man-current-desktop-right.png"
+    },
+    {
+      "run": "man-current-desktop",
+      "key": "top",
+      "file": "man-current-desktop-top.png"
+    },
+    {
+      "run": "man-current-desktop",
+      "key": "three-quarter",
+      "file": "man-current-desktop-three-quarter.png"
+    }
+  ],
+  "runs": [
+    {
+      "run": "man-current-desktop",
+      "viewport": {
+        "id": "desktop",
+        "w": 1280,
+        "h": 800
+      },
+      "errors": []
+    }
+  ]
+}

@@ -68,5 +68,137 @@
     "ringInnerRadius": 0.191,
     "ringOuterRadius": 0.212,
     "connection": "fixed tube sheet; two head-side annular seals; shell-sheet joint not claimed weld-qualified"
+  },
+  "hardwareLayout": {
+    "status": "ILLUSTRATIVE_UNVERIFIED",
+    "description": "Two twelve-station through-bolt joints: independent bolt/head washer/nut washer/bored hex nut; no threads",
+    "sourceBasis": "Existing fixed tubesheet SDF with 12 bolt bores per flange face; not a unit-specific OEM parts catalog",
+    "sides": 2,
+    "stationsPerSide": 12,
+    "counts": {
+      "bolts": 24,
+      "headWashers": 24,
+      "nutWashers": 24,
+      "nuts": 24
+    },
+    "axis": "X",
+    "boltCircleRadius_m": 0.226,
+    "boltShankRadius_m": 0.007,
+    "washerBoreRadius_m": 0.0073,
+    "washerOuterRadius_m": 0.0135,
+    "headWasherThickness_m": 0.0025,
+    "nutWasherThickness_m": 0.003,
+    "nutAcrossFlats_m": 0.022,
+    "nutThickness_m": 0.012,
+    "boltShankLength_m": 0.11,
+    "headOuterSeatAbsX_m": 0.975,
+    "shellInnerSeatAbsX_m": 0.884,
+    "nutInnerStartAbsX_m": 0.869,
+    "limitations": [
+      "All dimensions/counts are educational estimated model values, not OEM",
+      "No thread pitch, material certificate, torque, allowable stress or leak-tightness certification",
+      "Cut/exploded preview and mesh interference need independent visual QA"
+    ],
+    "explodedView": {
+      "status": "ILLUSTRATIVE_UNVERIFIED",
+      "axis": "X",
+      "rule": "For illustrative fixed-core service, remove heads/head-side washers/bolts outward; remove inner nuts/nut washers toward shell center. Tube bundle, tubesheets, baffles, shell and supports remain installed.",
+      "sides": {
+        "inlet": {
+          "groups": [
+            "fasteners",
+            "head_washers",
+            "nut_washers",
+            "nuts"
+          ],
+          "offsets_m": [
+            [
+              -0.8,
+              0,
+              0
+            ],
+            [
+              -0.65,
+              0,
+              0
+            ],
+            [
+              0.09,
+              0,
+              0
+            ],
+            [
+              0.16,
+              0,
+              0
+            ]
+          ]
+        },
+        "outlet": {
+          "groups": [
+            "rear_fasteners",
+            "rear_head_washers",
+            "rear_nut_washers",
+            "rear_nuts"
+          ],
+          "offsets_m": [
+            [
+              0.8,
+              0,
+              0
+            ],
+            [
+              0.65,
+              0,
+              0
+            ],
+            [
+              -0.09,
+              0,
+              0
+            ],
+            [
+              -0.16,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "limits": "Disassembly spacing is a visual teaching aid, not a verified safe overhaul procedure.",
+      "fixedCoreGroupIds": [
+        "shell",
+        "saddles",
+        "sheet_front",
+        "sheet_rear",
+        "baffle_01",
+        "baffle_02",
+        "baffle_03",
+        "tube_bundle"
+      ],
+      "removableGroups": [
+        "head_front",
+        "head_rear",
+        "seal_front",
+        "seal_rear",
+        "fasteners",
+        "head_washers",
+        "nut_washers",
+        "nuts",
+        "rear_fasteners",
+        "rear_head_washers",
+        "rear_nut_washers",
+        "rear_nuts"
+      ],
+      "explodedScope": "Bonnet/head removal from a fixed-tubesheet educational configuration. Construction section (cut/X-ray) provides interior inspection; do not show a removable complete tube bundle.",
+      "engineeringReference": {
+        "status": "GENERAL_PRINCIPLE_NOT_OEM",
+        "sources": [
+          "https://handbook.ashrae.org/handbooks/S20/IP/s20_ch47/s20_ch47_ip.aspx",
+          "https://www.sciencedirect.com/topics/engineering/fixed-tube-sheet"
+        ],
+        "note": "Fixed-tubesheet exchangers generally have non-removable bundles. The exact joint/weld construction on the pictured owner's unit is unknown."
+      }
+    }
   }
 }

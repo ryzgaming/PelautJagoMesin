@@ -8,7 +8,7 @@ const $ = id => document.getElementById(aliases[id]||id);
 window.$=id=>document.getElementById(id);
 buildDom({unitName:'Kompresor',aircomp:true,title:'HATLAPA V150',eyebrow:'Simulator permesinan kapal · water-cooled V-line',variants:[{id:'standard',label:'V150'}],variantLabel:'Model',hint:'Seret untuk memutar · Cubit / scroll untuk zoom · Ketuk komponen untuk detail',cards:[]});
 $('detail').innerHTML='<div class="num" id="detail-number" hidden></div><h2 id="detail-title" hidden></h2><p class="empty" id="detail-body">Klik bagian pada model atau pilih dari daftar. Nomor menunjukkan posisi model; identitas suku cadang dan dimensi detail belum terverifikasi.</p><div id="subparts"></div>';
-$('shopBody').innerHTML=`<div id="mode-content"></div><div class="card" id="flow-card"><h3>Aliran & panas</h3><div class="flow-buttons"><button class="btn" data-layer="air" aria-pressed="true">Udara</button><button class="btn" data-layer="oil" aria-pressed="true">Oli percik</button><button class="btn" data-layer="water" aria-pressed="false">Air pendingin</button><button class="btn" data-layer="heat" aria-pressed="false">Panas</button></div><div class="reading"><span>LP</span><strong id="phase-lp">Berhenti</strong></div><div class="reading"><span>HP</span><strong id="phase-hp">Berhenti</strong></div><div class="reading"><span>Panas relatif</span><strong id="heat-value">0%</strong></div><div class="meter"><div id="heat-meter"></div></div><p class="note">Warna dan partikel menunjukkan proses secara kualitatif.</p><label class="control-label">Kecepatan animasi <input id="speed" type="range" min="0.25" max="1.5" step="0.25" value="0.5"><output id="speed-value">0,5×</output></label><div class="row"><button class="btn" id="home">Perspektif</button><button class="btn" id="front">Depan</button><button class="btn" id="side">Samping</button></div></div>`;
+$('shopBody').innerHTML=`<div id="mode-content"></div><div class="card" id="flow-card"><h3>Aliran & panas</h3><div class="flow-buttons"><button class="btn" data-layer="air" aria-pressed="true">Udara</button><button class="btn" data-layer="oil" aria-pressed="true">Oli percik</button><button class="btn" data-layer="water" aria-pressed="true">Air pendingin</button><button class="btn" data-layer="heat" aria-pressed="false">Panas</button></div><div class="reading"><span>LP</span><strong id="phase-lp">Berhenti</strong></div><div class="reading"><span>HP</span><strong id="phase-hp">Berhenti</strong></div><div class="reading"><span>Panas relatif</span><strong id="heat-value">0%</strong></div><div class="meter"><div id="heat-meter"></div></div><p class="note">Warna dan partikel menunjukkan proses secara kualitatif.</p><label class="control-label">Kecepatan animasi <input id="speed" type="range" min="0.25" max="1.5" step="0.25" value="0.5"><output id="speed-value">0,5×</output></label><div class="row"><button class="btn" id="home">Perspektif</button><button class="btn" id="front">Depan</button><button class="btn" id="side">Samping</button></div></div>`;
 $('stage').insertAdjacentHTML('beforeend','<div id="error" class="nogl" hidden role="alert"><p id="error-text"></p></div>');
 $('ex').insertAdjacentHTML('afterend','<output id="explode-value">0%</output>');
 $('selchip').hidden=true;
@@ -24,7 +24,7 @@ function fail(message) {
 if (!window.THREE || !THREE.OrbitControls) { fail('Pustaka 3D gagal dimuat. Buka berkas lengkap simulator lalu coba lagi.'); return; }
 if(!casting){fail('Geometri rumah engkol gagal dimuat. Muat ulang halaman untuk mencoba lagi.');return;}
 const T = THREE;
-const state = {mode:'learn',isolate:false,material:false,pins:true,pressure:0,removed:new Set(),running:false,angle:0,speed:0.5,explode:0,cut:false,xray:false,air:true,oil:true,water:false,heat:false,temperature:0};
+const state = {mode:'learn',isolate:false,material:false,pins:true,pressure:0,removed:new Set(),running:false,angle:0,speed:0.5,explode:0,cut:false,xray:false,air:true,oil:true,water:true,heat:false,temperature:0};
 const stage = $('stage');
 let renderer;
 try { renderer = new T.WebGLRenderer({antialias:true,alpha:true}); }
@@ -59,7 +59,7 @@ floor.rotation.x = -Math.PI/2; floor.receiveShadow = true; scene.add(floor);
 function onComponent(part,index){
   const button = document.createElement('button'); button.textContent=name; button.setAttribute('aria-pressed','false');
   button.addEventListener('click',() => select(part)); const item=document.createElement('li');item.append(button);$('components').append(item); part.button=button;
-  const pin=document.createElement('button');pin.className='pin';pin.textContent=index;pin.setAttribute('aria-label',name);pin.addEventListener('click',()=>select(part));$('pins').append(pin);part.pin=pin;
+  const pin=document.createElement('button');pin.className='pin';pin.textContent=index;pin.setAttribute('aria-label',part.name);pin.addEventListener('click',()=>select(part));$('pins').append(pin);part.pin=pin;
 }
 const geometry=createHatlapaGeometry(T,scene,casting,onComponent);
 const {model,pickable,components,shellMaterials,thermalMaterials,colors,material,paint,dark,steel,black,brass,rubber,geometryCache,cachedGeometry,component,mesh,label,box,cylinder,ring,tube,boltCircle,shell,axisGroup,base,housing,caseShell,castingGeometry,frontCasting,lidMat,inspection,lidRing,lidBolts,oilGlass,drain,crank,rotor,crankRadius,rodLength,crankpin,banks,motor,motorShell,motorBody,motorRotor,motorShaft,fanCover,gland,couplingPart,guard,flywheel,hub,flexible,cooler,coolerMat,tubenest,tubeLocations,plateShape,coolerCover,panelShape,gaugePanel,separator,intake,pipework,valvePort,airRoutes,airPipeMaterial,waterPipeMaterial,waterRoutes,waterPump,pumpBody,pumpMotor,nonreturn,nrv,poppet,nrvPoints,gauges,needles,safety,oilSystem,oilMat,oilSection,oilRadius,oilVerticalRadius,oilAngle,sump,dipper,effects,flows,flowDotGeometry,flow,oilParticles,splashGroup,splashMaterial,splashGeometry}=geometry;
@@ -391,6 +391,11 @@ addEventListener('message',event=>{
   parent.postMessage({type:'om-model-status',ready:true},location.origin);
 });
 setMode('learn');
+// The landscape drawer overlays the controls on short screens. Start with the
+// model unobstructed; the existing Panel button still opens the component list.
+if(matchMedia('(max-height: 520px) and (orientation: landscape)').matches){
+  $('simroot').classList.add('nopanel');$('bPanel').setAttribute('aria-pressed','false');
+}
 if(parent!==window)parent.postMessage({type:'om-model-status',ready:true},location.origin);
 
 updateMechanism();requestAnimationFrame(tick);

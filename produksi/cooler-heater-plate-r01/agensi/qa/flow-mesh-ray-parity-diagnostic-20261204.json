@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "modelId": "cooler_heater_plate",
+  "revision": "plate-flow-r01-20261204",
+  "scope": "sampled visual-radius route surfaces against assembled SDF baked pack triangles",
+  "result": "FAIL",
+  "overall_review_status": "UNVERIFIED",
+  "routes_sha256": "d440a659b44288802d5cfdd680b5013a9d724aa5b2bcc2b4d2ab5a5deae846cd",
+  "checker_sha256": "b9da66efdd94d1bac94ddf0128862ea190de0cafad41ba84af6fcdb05d69bd13",
+  "method": {
+    "station_spacing_m": 0.002,
+    "radial_samples": 16,
+    "radii": "center and actual visual radius; no additional mesh margin",
+    "membership": "three fixed non-axis ray parity votes per solid; disagreement fails closed",
+    "distance": "unsigned nearest triangle distance, not used as an inside/outside classifier",
+    "pose": "assembled"
+  },
+  "packs": {
+    "full": {
+      "sha256": "ca48c082839e60b6ae4b8b2fa84e404c274f43a37c0536e09101e735747a7e71",
+      "triangles": 332380,
+      "route_samples": {
+        "a_demo": {
+          "sample_count": 10948,
+          "min_sampled_surface_distance_m": 0.002700732322409749,
+          "nearest_part": "plate_02",
+          "sample_status": "FAIL",
+          "inside_count": 0,
+          "ambiguous_count": 1,
+          "first_failures": [
+            {
+              "point": [
+                -0.19408,
+                0.92,
+                -0.168
+              ],
+              "part": "ports",
+              "inside": null
+            }
+          ]
+        },
+        "b_demo": {
+          "sample_count": 11356,
+          "min_sampled_surface_distance_m": 0.0027087489143013954,
+          "nearest_part": "plate_03",
+          "sample_status": "FAIL",
+          "inside_count": 0,
+          "ambiguous_count": 2,
+          "first_failures": [
+            {
+              "point": [
+                -0.202,
+                0.918,
+                0.17
+              ],
+              "part": "ports",
+              "inside": null
+            },
+            {
+              "point": [
+                -0.20002000000000003,
+                0.9214142135623732,
+                0.1714142135623731
+              ],
+              "part": "ports",
+              "inside": null
+            }
+          ]
+        }
+      },
+      "negative_control_inside_plate": true
+    },
+    "lite": {
+      "sha256": "6cf7544294df81c89c96e9c6ecda74cad01888028a4065155ce680d8b11d2e9b",
+      "triangles": 247326,
+      "route_samples": {
+        "a_demo": {
+          "sample_count": 10948,
+          "min_sampled_surface_distance_m": 0.002705654129385948,
+          "nearest_part": "plate_02",
+          "sample_status": "FAIL",
+          "inside_count": 0,
+          "ambiguous_count": 5,
+          "first_failures": [
+            {
+              "point": [
+                -0.202,
+                0.918,
+                -0.17
+              ],
+              "part": "ports",
+              "inside": null
+            },
+            {
+              "point": [
+                -0.19408,
+                0.92,
+                -0.168
+              ],
+              "part": "ports",
+              "inside": null
+            },
+            {
+              "point": [
+                -0.09317857142857142,
+                0.9181522409349775,
+                -0.17076536686473018
+              ],
+              "part": "frame",
+              "inside": null
+            },
+            {
+              "point": [
+                -0.0912142857142857,
+                0.9214142135623732,
+                -0.1714142135623731
+              ],
+              "part": "frame",
+              "inside": null
+            },
+            {
+              "point": [
+                -0.0912142857142857,
+                0.922,
+                -0.17
+              ],
+              "part": "frame",
+              "inside": null
+            }
+          ]
+        },
+        "b_demo": {
+          "sample_count": 11356,
+          "min_sampled_surface_distance_m": 0.002718171803280711,
+          "nearest_part": "plate_03",
+          "sample_status": "FAIL",
+          "inside_count": 0,
+          "ambiguous_count": 5,
+          "first_failures": [
+            {
+              "point": [
+                -0.19804,
+                0.918,
+                0.17
+              ],
+              "part": "ports",
+              "inside": null
+            },
+            {
+              "point": [
+                -0.20002000000000003,
+                0.918,
+                0.17
+              ],
+              "part": "ports",
+              "inside": null
+            },
+            {
+              "point": [
+                -0.19606,
+                0.9181522409349775,
+                0.17076536686473018
+              ],
+              "part": "ports",
+              "inside": null
+            },
+            {
+              "point": [
+                -0.19804,
+                0.9214142135623732,
+                0.1714142135623731
+              ],
+              "part": "ports",
+              "inside": null
+            },
+            {
+              "point": [
+                -0.202,
+                0.9214142135623732,
+                0.1714142135623731
+              ],
+              "part": "ports",
+              "inside": null
+            }
+          ]
+        }
+      },
+      "negative_control_inside_plate": true
+    }
+  },
+  "limitations": [
+    "Not a continuous swept-volume, mesh watertightness or fluid/thermal solver proof.",
+    "Procedural tie bolt hardware is not in the SDF pack and is outside this checker.",
+    "Ray parity requires closed geometry; this checker does not prove all mesh topology is watertight.",
+    "Runtime flow TubeGeometry, transform/lifecycle and visual readability require separate checks.",
+    "This check is performed by the route-data author, not independent QA."
+  ]
+}

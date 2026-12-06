@@ -41,3 +41,50 @@ test('nonfinite crank never opens a cylinder gate or pretends the angle is zero'
   assert.equal(schematicFrame({phase:'running',crank}).degree,null);
  }
 });
+
+test('model indicator budget skips absent, wrong-layer and hidden references before counting',()=>{
+ const {activeModelAnchors}=globalThis.OrangMesinEducationalSystems;
+ const a={...r,systems:{LO:{medium:'LO'}},nodes:{
+   a:{anchors:[{asset:'internal',node_id:'stale'},{asset:'internal',node_id:'pump'}],label:'Pump'},
+   b:{anchors:[{asset:'internal',node_id:'hidden'},{asset:'internal',node_id:'wrong-layer'}],label:'Hidden'},
+   c:{anchors:[{asset:'internal',node_id:'bearing'}],label:'Bearing'}
+ },fluid_edges:[{...edge,id:'ab',from:'a',to:'b',medium:'LO',activity:'oil_circuit'},{...edge,id:'bc',from:'b',to:'c',medium:'LO',activity:'oil_circuit'}]};
+ const accepted=new Set(['pump','bearing']);
+ assert.deepEqual(activeModelAnchors(a,{phase:'running',crank:0},'internal','A',2,v=>accepted.has(v.node_id)).map(v=>v.nodeId),['pump','bearing']);
+ assert.deepEqual(activeModelAnchors(a,{phase:'running',crank:0},'internal','A',1,v=>accepted.has(v.node_id)).map(v=>v.nodeId),['pump']);
+ assert.deepEqual(activeModelAnchors(a,{phase:'stopped',crank:0},'internal','A',2,v=>accepted.has(v.node_id)),[]);
+});
+test('reference selection prefers the current layer and avoids resetting an assembly unnecessarily',()=>{
+ const {selectModelReference}=globalThis.OrangMesinEducationalSystems;
+ const anchors=[{asset:'exterior',node_id:'outer'},{asset:'internal',node_id:'stale'},{asset:'internal',node_id:'inner'}];
+ const entries=new Map([['outer',{layer:'exterior',obj:{visible:false}}],['inner',{layer:'internal',obj:{visible:true}}]]);
+ const calls=[];const result=selectModelReference({anchors},'internal',entries,(id,asset)=>{calls.push([id,asset]);return true;});
+ assert.deepEqual(calls,[['inner','internal']]);
+ assert.deepEqual(result,{status:'selected',anchor:anchors[2]});
+});
+test('reference selection checks actual identity and layer, permits deliberate layer fallback and does not report hidden parts as visible',()=>{
+ const {selectModelReference}=globalThis.OrangMesinEducationalSystems;
+ const outer={asset:'exterior',node_id:'outer'},inner={asset:'internal',node_id:'inner'},wrong={asset:'internal',node_id:'outer'};
+ const entries=new Map([['outer',{layer:'exterior',obj:{visible:false}}],['inner',{layer:'internal',obj:{visible:true,parent:{visible:false}}}]]);
+ const calls=[];const select=(id,asset)=>{calls.push([id,asset]);return true;};
+ assert.deepEqual(selectModelReference({anchors:[inner,wrong,outer]},'internal',entries,select),{status:'selected',anchor:outer});
+ assert.deepEqual(calls,[['outer','exterior']]);
+ assert.deepEqual(selectModelReference({anchors:[inner]},'internal',entries,select),{status:'hidden'});
+ assert.deepEqual(selectModelReference({anchors:[wrong]},'internal',entries,select),{status:'missing'});
+ assert.deepEqual(selectModelReference({anchors:[outer,outer]},'internal',entries,()=>false),{status:'missing'});
+ assert.deepEqual(selectModelReference({anchors:[]},'internal',entries,select),{status:'missing'});
+});
+test('mount selects a usable current-layer reference, then reports missing and hidden honestly',()=>{
+ const {mount}=globalThis.OrangMesinEducationalSystems;
+ class El{constructor(tag,doc){this.tag=tag;this.ownerDocument=doc;this.children=[];this.style={setProperty(){}};this.dataset={};this.textContent='';}
+  append(...nodes){this.children.push(...nodes);}replaceChildren(){this.children=[];}setAttribute(){}remove(){}}
+ const doc={createElement(tag){return new El(tag,doc);}},container=doc.createElement('div');
+ const fixture={...r,systems:{LO:{label:'LO',medium:'LO',description:'Fixture'}},nodes:{a:{label:'Pump',anchors:[{asset:'exterior',node_id:'outer'},{asset:'internal',node_id:'stale'},{asset:'internal',node_id:'inner'}]},b:{label:'Bearing',anchors:[{asset:'internal',node_id:'hidden'}]},c:{label:'Unknown',anchors:[{asset:'internal',node_id:'missing'}]}},fluid_edges:[{...edge,id:'ab',from:'a',to:'b',activity:'oil_circuit',medium:'LO'},{...edge,id:'bc',from:'b',to:'c',activity:'oil_circuit',medium:'LO'}]};
+ const session={state:{layer:'internal'},operation:{state:{phase:'running',crank:0}},entries:[{id:'outer',layer:'exterior',obj:{visible:false}},{id:'inner',layer:'internal',obj:{visible:true}},{id:'hidden',layer:'internal',obj:{visible:false}}]};
+ const calls=[];mount({register:fixture,session,container,onAnchor(id,asset){calls.push([id,asset]);return true;}});
+ const descendants=(e)=>[e,...e.children.flatMap(descendants)];
+ const click=label=>descendants(container).find(e=>e.tag==='button'&&e.textContent===label).onclick();
+ click('Pump');assert.deepEqual(calls,[['inner','internal']]);assert.equal(descendants(container).some(e=>e.textContent==='Referensi model: Pump · Dalam'),true);
+ click('Bearing');assert.equal(calls.length,1);assert.equal(descendants(container).some(e=>String(e.textContent||'').includes('tersembunyi; keluar')),true);
+ click('Unknown');assert.equal(calls.length,1);assert.equal(descendants(container).some(e=>String(e.textContent||'').includes('belum tersedia pada kandidat ini')),true);
+});

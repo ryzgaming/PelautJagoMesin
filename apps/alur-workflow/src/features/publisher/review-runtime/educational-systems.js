@@ -30,8 +30,23 @@ function edgeState(register,e,op,options={filter:'A',prelubeStopped:false}){
 }
 
 const systemColors={LO:'#f5b66b',HT:'#ff8b83',LT:'#53c9fd',FO:'#e9ce68',AIR:'#86e4ed',EXH:'#b9b0a7',START:'#d3b0ff',MECH:'#8ee7aa'};
+// Stable model references are only usable when the candidate actually exposes the ID on the declared layer.
+function validAnchor(a){return !!a&&typeof a.node_id==='string'&&!!a.node_id&&['exterior','internal'].includes(a.asset);}
+function entryVisible(entry){if(!entry?.obj)return false;for(let o=entry.obj;o;o=o.parent)if(!o.visible)return false;return true;}
+function selectModelReference(node,layer,entries,onAnchor){
+ const anchors=node?.anchors||[],seen=new Set();let hidden=false;
+ // Prefer the active layer to avoid unnecessary setLayer(), which resets isolate/spread/selection.
+ for(const sameLayer of [true,false])for(const a of anchors){
+  if(!validAnchor(a)||(a.asset===layer)!==sameLayer)continue;
+  const key=a.asset+':'+a.node_id;if(seen.has(key))continue;seen.add(key);
+  const entry=entries.get(a.node_id);if(!entry||entry.layer!==a.asset)continue;
+  if(sameLayer&&!entryVisible(entry)){hidden=true;continue;}
+  if(onAnchor(a.node_id,a.asset)!==false)return {status:'selected',anchor:a};
+ }
+ return {status:hidden?'hidden':'missing'};
+}
 // Component reference indicators, NOT spatial fluid routing. Same operation state as the system panel.
-function activeModelAnchors(register,op,layer,filter='A',maxPerSystem=3){
+function activeModelAnchors(register,op,layer,filter='A',maxPerSystem=3,isEligible=()=>true){
  const result=[],seen=new Set(),counts=new Map(),systemsByMedium=new Map(Object.entries(register.systems).map(([id,s])=>[s.medium,id]));
  for(const edge of register.fluid_edges){
   if(!edgeState(register,edge,op,{filter}))continue;
@@ -39,7 +54,7 @@ function activeModelAnchors(register,op,layer,filter='A',maxPerSystem=3){
   if(!system||!Object.hasOwn(systemColors,system))continue;
   for(const id of [edge.from,edge.to]){
    if((counts.get(system)||0)>=maxPerSystem)break;
-   const node=register.nodes[id],a=node?.anchors?.find(v=>v.asset===layer&&typeof v.node_id==='string'&&v.node_id);
+   const node=register.nodes[id],a=node?.anchors?.find(v=>validAnchor(v)&&v.asset===layer&&isEligible(v));
    if(!a)continue;
    const key=system+':'+a.node_id;
    if(seen.has(key))continue;
@@ -58,7 +73,6 @@ function mountIndicators({register,session,modelView}){
  overlay.append(legend);stage.append(overlay);
  const entries=new Map(session.entries.map(e=>[e.id,e])),localCenters=new Map(),labels=new Map();
  let displayed=[];
- const visible=e=>{for(let o=e.obj;o;o=o.parent)if(!o.visible)return false;return true;};
  function localCenter(e){
   if(localCenters.has(e.id))return localCenters.get(e.id);
   const box=new T.Box3().setFromObject(e.obj);if(box.isEmpty())return null;
@@ -71,8 +85,8 @@ function mountIndicators({register,session,modelView}){
   for(const el of labels.values())el.hidden=true;
   if(rect.width<1||rect.height<1)return;
   const occupied=[];camera.updateMatrixWorld();
-  for(const a of activeModelAnchors(register,op,state.layer,filter)){
-   const e=entries.get(a.nodeId);if(!e||e.layer!==a.asset||!visible(e))continue;
+  for(const a of activeModelAnchors(register,op,state.layer,filter,3,v=>{const e=entries.get(v.node_id);return e?.layer===v.asset&&entryVisible(e);})){
+   const e=entries.get(a.nodeId);
    const center=localCenter(e);if(!center)continue;
    const p=e.obj.localToWorld(center.clone()).project(camera);
    if(![p.x,p.y,p.z].every(Number.isFinite)||Math.abs(p.x)>1||Math.abs(p.y)>1||p.z< -1||p.z>1)continue;
@@ -93,6 +107,7 @@ function mountIndicators({register,session,modelView}){
 function mount({register,session,container,onAnchor,modelView}){
  validate(register);const doc=container.ownerDocument;let chosen='LO',filter='A',lastKey='',lastOp={phase:'stopped',crank:0,paused:false};
  const colors=systemColors,indicators=modelView?mountIndicators({register,session,modelView}):null;
+ const entries=new Map(session.entries.map(e=>[e.id,e]));
  function el(tag,text,parent){const n=doc.createElement(tag);if(text)n.textContent=text;if(parent)parent.append(n);return n;}
  const panel=el('div','',container);panel.className='om-education-systems';
  const style=el('style','',panel);style.textContent='.om-education-systems{font-size:12px;min-width:0}.om-edu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.om-edu-grid button{min-height:44px;text-align:left;white-space:normal;overflow-wrap:anywhere;border-left:3px solid var(--edu-color)}.om-edu-grid button[data-active="1"]{box-shadow:inset 0 0 0 1px var(--edu-color)}.om-edu-edges{display:grid;gap:4px;max-height:245px;overflow:auto}.om-edu-edge{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);align-items:center;gap:3px;opacity:.55}.om-edu-edge[data-active="1"]{opacity:1}.om-edu-edge button{min-height:42px;white-space:normal;overflow-wrap:anywhere;font-size:11px;text-align:left}.om-edu-arrow{text-align:center;font-weight:bold;color:var(--edu-color)}.om-edu-edge[data-active="1"] .om-edu-arrow{opacity:var(--edu-arrow-opacity,1);transform:translateX(var(--edu-arrow-offset,0px))}@media(prefers-reduced-motion:reduce){.om-edu-arrow{transform:none!important;opacity:1!important}}';
@@ -101,7 +116,9 @@ function mount({register,session,container,onAnchor,modelView}){
  for(const [id,s] of Object.entries(register.systems)){const b=el('button',s.label,grid);b.type='button';b.style.setProperty('--edu-color',colors[id]||'#ddd');b.setAttribute('aria-pressed','false');b.onclick=()=>{chosen=id;render();update(lastOp,true);};cards.set(id,b);}
  const head=el('h3','',panel),desc=el('p','',panel),stateLabel=el('p','',panel);const selector=el('button','Filter LO: A',panel);selector.type='button';selector.onclick=()=>{filter=filter==='A'?'B':'A';selector.textContent='Filter LO: '+filter;update(lastOp,true);};
  const edges=el('div','',panel);edges.className='om-edu-edges';const notice=el('p','',panel);let rows=[];
- function anchor(id){const a=register.nodes[id]?.anchors?.[0];if(a&&onAnchor(a.node_id,a.asset)!==false)notice.textContent='Referensi model: '+register.nodes[id].label;else notice.textContent='Komponen skematik; posisi 3D belum tersedia.';}
+ function anchor(id){const result=selectModelReference(register.nodes[id],session.state.layer,entries,onAnchor);
+  if(result.status==='selected')notice.textContent='Referensi model: '+register.nodes[id].label+' · '+(result.anchor.asset==='internal'?'Dalam':'Luar');
+  else notice.textContent=result.status==='hidden'?'Referensi model tersembunyi; keluar dari isolasi untuk melihatnya.':'Komponen skematik; posisi 3D belum tersedia pada kandidat ini.';}
  function btn(id,parent){const b=el('button',register.nodes[id].label,parent);b.type='button';b.onclick=()=>anchor(id);return b;}
  function sys(e){return Object.keys(register.systems).find(k=>register.systems[k].medium===e.medium);}
  function render(){head.textContent=register.systems[chosen].label;desc.textContent=register.systems[chosen].description;selector.hidden=chosen!=='LO';notice.textContent='';edges.replaceChildren();rows=[];
@@ -114,5 +131,5 @@ function mount({register,session,container,onAnchor,modelView}){
   for(const [e,row] of rows){row.dataset.active=ids.has(e.id)?'1':'0';row.dataset.playing=op.paused?'0':'1';}stateLabel.textContent=(phaseKey[op.phase]||'STOPPED')+(op.paused?' · JEDA':'')+' · '+(frame.degree===null?'fase tidak tersedia':frame.degree+'° model');}
  render();update(session.operation.state,true);return {update,drawIndicators:()=>indicators?.draw(lastOp,filter),dispose:()=>{indicators?.dispose();panel.remove();},probe:()=>({system:chosen,filter,active:register.fluid_edges.filter(e=>edgeState(register,e,lastOp,{filter})).map(e=>e.id),modelIndicators:indicators?.probe()||[],phase:lastOp.phase,paused:!!lastOp.paused})};
 }
-root.OrangMesinEducationalSystems={validate,edgeState,activeModelAnchors,schematicFrame,mount};
+root.OrangMesinEducationalSystems={validate,edgeState,activeModelAnchors,schematicFrame,selectModelReference,mount};
 })(globalThis);

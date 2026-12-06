@@ -1,6 +1,6 @@
 /** Private, content-addressed original geometry. Browser verifies and inflates each asset once. */
 import {sha256} from './assemble';
-export const preservedDraftManifest={'man-l2330h-r02':{title:'MAN L23/30H Mk3 · kandidat R02',sourceProduct:'man-l2330h'}} as const;
+export const preservedDraftManifest={'man-l2330h-r02':{title:'MAN L23/30H Mk3 · kandidat R02',reviewLabel:'Kandidat MAN R02 · review privat',sourceProduct:'man-l2330h'},'himsen-6h21-32-r21':{title:'HiMSEN 6H21/32',reviewLabel:'Model R21 · tampilan R22 · review privat',sourceProduct:'himsen-6h21-32'}} as const;
 export type PreservedDraftProduct=keyof typeof preservedDraftManifest;
 export function isPreservedDraftProduct(id:string):id is PreservedDraftProduct{return Object.hasOwn(preservedDraftManifest,id)}
 const MB=1024*1024,HASH=/^[a-f0-9]{64}$/;
@@ -17,7 +17,33 @@ export function validatePreservedManifest(value:unknown,id:string):PreservedMani
  for(const [path,hash] of Object.entries(m.refs))if(!safePath(path)||!HASH.test(hash)||!Object.hasOwn(m.blobs,hash))throw Error('Referensi aset model tidak valid.');
  for(const key of ['three','orbit','gltf'] as const)if(!HASH.test(m.renderer[key])||m.blobs[m.renderer[key]]?.type!=='javascript')throw Error('Pustaka renderer tidak valid.');
  if(m.blobs[m.refs[m.entry]].type!=='json')throw Error('Entry model harus JSON.');
+ // Match the HiMSEN build-time draft contract before any private blob request.
+ // Keep the older MAN contract unchanged.
+ if(id==='himsen-6h21-32-r21'){
+  const draft=value as {productId?:unknown,status?:unknown,qa?:unknown,catalogApproval?:unknown,totals?:{rawBytes?:unknown,gzipBytes?:unknown}};
+  if(draft.productId!=='himsen-6h21-32'||m.entry!=='manifest.json'||draft.status!=='review-not-catalog'||draft.catalogApproval!==null||(draft.qa!=='UNVERIFIED'&&draft.qa!=='FAIL'&&draft.qa!=='PASS')||!m.revision.trim())throw Error('Identitas atau status draf HiMSEN tidak valid.');
+  if(draft.totals?.rawBytes!==raw||draft.totals?.gzipBytes!==packed)throw Error('Anggaran aset HiMSEN tidak cocok.');
+  const required={'assets/exterior.glb':'glb','assets/internal.glb':'glb','inventory.json':'json','system-register.json':'json','manifest.json':'json'};
+  for(const [key,type] of Object.entries(required))if(!Object.hasOwn(m.refs,key)||m.blobs[m.refs[key]]?.type!==type)throw Error('Aset wajib HiMSEN tidak cocok: '+key);
+  if(m.refs['assets/exterior.glb']===m.refs['assets/internal.glb'])throw Error('Aset luar dan dalam HiMSEN harus berbeda.');
+  for(const hash of Object.values(m.refs))if(typeof hash!=='string'||!['json','glb'].includes(m.blobs[hash]?.type))throw Error('Tipe referensi HiMSEN tidak valid.');
+  const renderer=[m.renderer.three,m.renderer.orbit,m.renderer.gltf];
+  if(new Set(renderer).size!==3||renderer.some(hash=>typeof hash!=='string'))throw Error('Pustaka HiMSEN harus berbeda.');
+  const used=new Set([...Object.values(m.refs),...renderer]);
+  for(const [hash,spec] of values)if(!used.has(hash)||spec.gzipBytes<16||Object.keys(spec).some(key=>!['gzipSha256','bytes','gzipBytes','type'].includes(key)))throw Error('Descriptor privat HiMSEN tidak valid.');
+ }
  return m;
+}
+// Verify the inner, content-addressed entry before downloading the heavy GLBs.
+// A correct hash proves bytes, not that those bytes describe this review snapshot.
+export function validateHiMSENSceneEntry(value:unknown,revision:string){
+ const m=value as {id?:unknown,revision?:unknown,inventory?:unknown,educationalSystems?:unknown,sceneAssets?:unknown,layerViews?:{initial?:unknown,values?:unknown}};
+ if(!m||m.id!=='himsen-6h21-32'||m.revision!==revision||m.inventory!=='inventory.json'||m.educationalSystems!=='system-register.json')throw Error('Identitas, revisi atau data pembelajaran HiMSEN tidak cocok.');
+ if(!Array.isArray(m.sceneAssets)||m.sceneAssets.length!==2)throw Error('Dua lapisan GLB HiMSEN wajib tersedia.');
+ const outer=m.sceneAssets.find(a=>a?.layer==='exterior'),inner=m.sceneAssets.find(a=>a?.layer==='internal');
+ if(!outer||outer.url!=='assets/exterior.glb'||(outer.embeddedClip!==undefined&&outer.embeddedClip!==false)||!inner||inner.url!=='assets/internal.glb'||inner.embeddedClip!==true)throw Error('Pemetaan lapisan atau klip HiMSEN tidak cocok.');
+ const views=m.layerViews,values=views?.values;
+ if(!Array.isArray(values)||values.length!==2||!values.includes('exterior')||!values.includes('internal')||!values.includes(views?.initial))throw Error('Pilihan lapisan HiMSEN tidak valid.');
 }
 export async function limitedBytes(response:Response,limit:number,signal?:AbortSignal){
  const declared=Number(response.headers.get('content-length')||0);if(declared>limit)throw Error('Respons aset melampaui batas.');
@@ -44,12 +70,17 @@ export async function loadPreservedPayload(base:string,id:PreservedDraftProduct,
  const m=validatePreservedManifest(JSON.parse(utf8(await limitedBytes(response,256*1024,signal))),id);
  const decoded=new Map<string,unknown>();
  // Sequential requests bound transient inflate and JSON memory. Each unique SHA fetched once.
- for(const [hash,spec] of Object.entries(m.blobs)){
-  const url=base+'api/model-review?'+new URLSearchParams({product:preservedDraftManifest[id].sourceProduct,revision:'blob-'+hash});
+ const entries=Object.entries(m.blobs),entryHash=m.refs[m.entry];
+ const ordered=id==='himsen-6h21-32-r21'?[[entryHash,m.blobs[entryHash]] as [string,BlobSpec],...entries.filter(([hash])=>hash!==entryHash)]:entries;
+ for(const [hash,spec] of ordered){
+  if(id==='himsen-6h21-32-r21')signal.throwIfAborted();
+  const url=base+'api/model-review?'+new URLSearchParams({product:id==='himsen-6h21-32-r21'&&spec.type==='javascript'?'man-l2330h':preservedDraftManifest[id].sourceProduct,revision:'blob-'+hash});
   const r=await fetch(url,options);if(!r.ok)throw Error('Aset privat gagal dimuat (HTTP '+r.status+').');
   const envelope=JSON.parse(utf8(await limitedBytes(r,Math.ceil(spec.gzipBytes/3)*4+4096,signal)));
   const raw=await unpackPreservedBlob(spec,hash,envelope,signal);
-  decoded.set(hash,spec.type==='glb'?base64(raw):spec.type==='json'?JSON.parse(utf8(raw)):utf8(raw));
+  const value=spec.type==='glb'?base64(raw):spec.type==='json'?JSON.parse(utf8(raw)):utf8(raw);
+  if(id==='himsen-6h21-32-r21'&&hash===entryHash)validateHiMSENSceneEntry(value,m.revision);
+  if(id==='himsen-6h21-32-r21')signal.throwIfAborted();decoded.set(hash,value);
  }
  const files:Record<string,unknown>=Object.create(null);for(const [path,hash] of Object.entries(m.refs))files[path]=decoded.get(hash);
  const manifest=files[m.entry] as {id?:unknown,sceneAssets?:unknown,inventory?:unknown};

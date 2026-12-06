@@ -126,7 +126,7 @@ function activeModelAnchors(register,op,layer,filter='A',maxPerSystem=3,isEligib
   if(!system||!Object.hasOwn(systemColors,system))continue;
   for(const id of [edge.from,edge.to]){
    if((counts.get(system)||0)>=maxPerSystem)break;
-   const node=register.nodes[id],a=node?.anchors?.find(v=>validAnchor(v)&&v.asset===layer&&isEligible(v));
+   const node=register.nodes[id],a=node?.anchors?.find(v=>validAnchor(v)&&v.asset===layer&&!seen.has(system+':'+v.node_id)&&isEligible(v,system));
    if(!a)continue;
    const key=system+':'+a.node_id;
    if(seen.has(key))continue;
@@ -156,18 +156,26 @@ function mountIndicators({register,session,modelView}){
   const rect=canvas.getBoundingClientRect(),bounds=stage.getBoundingClientRect();
   for(const el of labels.values())el.hidden=true;
   if(rect.width<1||rect.height<1)return;
-  const occupied=[];camera.updateMatrixWorld();
-  for(const a of activeModelAnchors(register,op,state.layer,options,3,v=>{const e=entries.get(v.node_id);return e?.layer===v.asset&&entryVisible(e);})){
-   const e=entries.get(a.nodeId);
-   const center=localCenter(e);if(!center)continue;
-   const p=e.obj.localToWorld(center.clone()).project(camera);
-   if(![p.x,p.y,p.z].every(Number.isFinite)||Math.abs(p.x)>1||Math.abs(p.y)>1||p.z< -1||p.z>1)continue;
-   const x=rect.left-bounds.left+(p.x+1)*rect.width/2,y=rect.top-bounds.top+(1-p.y)*rect.height/2;
-   // Reference tags at mesh centers. Hide collisions instead of inventing pipe routes.
-   const w=a.system==='START'?49:34,h=20;
-   if(x<w/2||x>stage.clientWidth-w/2||y<34||y>stage.clientHeight-h/2||occupied.some(b=>Math.abs(x-b.x)<(w+b.w)/2+3&&Math.abs(y-b.y)<h+3))continue;
-   occupied.push({x,y,w});
-   const key=a.system+':'+a.nodeId;let el=labels.get(key);
+  const occupied=[],placements=new Map(),rejected=new Set();camera.updateMatrixWorld();
+  // Count only references that can actually be displayed; never spend a slot on an off-screen or overlapping tag.
+  const anchors=activeModelAnchors(register,op,state.layer,options,3,(v,system)=>{
+   const key=system+':'+v.node_id;if(rejected.has(key))return false;
+   const place=()=>{
+    const e=entries.get(v.node_id);if(e?.layer!==v.asset||!entryVisible(e))return null;
+    const center=localCenter(e);if(!center)return null;
+    const p=e.obj.localToWorld(center.clone()).project(camera);
+    if(![p.x,p.y,p.z].every(Number.isFinite)||Math.abs(p.x)>1||Math.abs(p.y)>1||p.z< -1||p.z>1)return null;
+    const x=rect.left-bounds.left+(p.x+1)*rect.width/2,y=rect.top-bounds.top+(1-p.y)*rect.height/2;
+    // Reference tags at mesh centers, not a fluid route or an occlusion-tested surface anchor.
+    const w=system==='START'?49:34,h=20;
+    if(x<w/2||x>stage.clientWidth-w/2||y<34||y>stage.clientHeight-h/2||occupied.some(b=>Math.abs(x-b.x)<(w+b.w)/2+3&&Math.abs(y-b.y)<h+3))return null;
+    return {x,y,w};
+   };
+   const pos=place();if(!pos){rejected.add(key);return false;}
+   occupied.push(pos);placements.set(key,pos);return true;
+  });
+  for(const a of anchors){
+   const key=a.system+':'+a.nodeId,{x,y}=placements.get(key);let el=labels.get(key);
    if(!el){el=doc.createElement('span');el.textContent=a.system;el.style.cssText='position:absolute;transform:translate(-50%,-50%);padding:2px 5px;border:1px solid currentColor;background:#101820e8;border-radius:8px;font:700 10px system-ui;white-space:nowrap;';el.style.color=systemColors[a.system];el.title=a.label+' — referensi skematik';overlay.append(el);labels.set(key,el);}
    el.hidden=false;el.style.left=x+'px';el.style.top=y+'px';displayed.push(key);
   }

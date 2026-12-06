@@ -208,3 +208,28 @@ test('starter-only activity cannot remain active after cranking, and conflicting
  for(const [from,to] of [['cyl.C01','cyl.C02'],['a','cyl.C010'],['a','unknown']])assert.equal(edgeState(f,{...edge,from,to},{phase:'running',crank:0}),false);
  assert.equal(edgeState(f,{...edge,from:'fo.C01',to:'cyl.C01'},{phase:'running',crank:0}),true);
 });
+
+test('duplicate stable reference does not starve a distinct eligible anchor for the same system',()=>{
+ const {activeModelAnchors}=globalThis.OrangMesinEducationalSystems;
+ const anchor=node_id=>({asset:'internal',node_id});
+ const f={...r,systems:{LO:{medium:'LO'}},nodes:{a:{anchors:[anchor('shared')]},b:{anchors:[anchor('shared'),anchor('second')]}},fluid_edges:[{...edge,from:'a',to:'b',activity:'oil_circuit',medium:'LO'}]};
+ assert.deepEqual(activeModelAnchors(f,{phase:'running',crank:0},'internal','A',2).map(a=>a.nodeId),['shared','second']);
+});
+test('mounted indicators refill display slots after off-screen, clipped and colliding anchors; pause and layer controls retain truth',()=>{
+ const {mount}=globalThis.OrangMesinEducationalSystems;
+ class El{constructor(tag,doc){this.tag=tag;this.ownerDocument=doc;this.children=[];this.style={setProperty(){}};this.dataset={};this.textContent='';this.clientWidth=390;this.clientHeight=600;}append(...nodes){this.children.push(...nodes);}replaceChildren(){this.children=[];}setAttribute(){}remove(){}getBoundingClientRect(){return {left:0,top:0,width:this.clientWidth,height:this.clientHeight};}}
+ class V{constructor(x=0,y=0,z=0){Object.assign(this,{x,y,z});}clone(){return new V(this.x,this.y,this.z);}project(){return this;}}
+ class B{setFromObject(o){this.o=o;return this;}isEmpty(){return false;}getCenter(){return this.o.p.clone();}}
+ const doc={createElement(tag){return new El(tag,doc);}},container=doc.createElement('div'),stage=doc.createElement('div'),canvas=doc.createElement('canvas');
+ const coords={off:[2,0,0],clip:[0,.99,0],first:[-.5,0,0],overlap:[-.5,0,0],second:[0,0,0],third:[.5,0,0],extra:[0,-.5,0]};
+ const anchor=node_id=>({asset:'internal',node_id}),node=ids=>({label:ids[0],anchors:ids.map(anchor)});
+ const f={...r,systems:{LO:{medium:'LO',label:'LO',description:'Fixture'}},nodes:{a:node(['off','clip','first']),b:node(['overlap','second']),c:node(['first','third']),d:node(['extra'])},fluid_edges:[['a','b'],['b','c'],['c','d']].map(([from,to],i)=>({...edge,id:'oil'+i,from,to,activity:'oil_circuit',medium:'LO'}))};
+ const op={phase:'running',crank:17,paused:false},session={state:{layer:'internal',mode:'system',flow:true,spread:0},operation:{state:op},entries:Object.entries(coords).map(([id,v])=>({id,layer:'internal',obj:{visible:true,p:new V(...v),worldToLocal:p=>p,localToWorld:p=>p}}))};
+ const api=mount({register:f,session,container,onAnchor:()=>false,modelView:{T:{Box3:B,Vector3:V},stage,canvas,camera:{updateMatrixWorld(){}}}});
+ api.drawIndicators();assert.deepEqual(api.probe().modelIndicators,['LO:first','LO:second','LO:third']);
+ api.update({...op,paused:true});api.drawIndicators();assert.deepEqual(api.probe().modelIndicators,['LO:first','LO:second','LO:third']);
+ session.state.spread=.5;api.drawIndicators();assert.deepEqual(api.probe().modelIndicators,[]);
+ session.state.spread=0;session.state.layer='exterior';api.drawIndicators();assert.deepEqual(api.probe().modelIndicators,[]);
+ session.state.layer='internal';api.update({...op,phase:'stopped'});api.drawIndicators();assert.deepEqual(api.probe().modelIndicators,[]);
+ api.dispose();
+});

@@ -136,3 +136,50 @@ test('mounted service controls, card counts, edge rows, probe and model-anchor p
  api.update({...op,phase:'running'});assert.equal(api.probe().active.includes('inject'),true);
  api.update(op);click('Servis saat diam:');assert.deepEqual(api.probe().active,[]);
 });
+
+const coolingHT=['ht.boundary--ht.pump','ht.pump--ht.supply','ht.return--ht.thermo','ht.thermo--ht.boundary',...Array.from({length:6},(_,i)=>{const c='ht.C0'+(i+1);return ['ht.supply--'+c+'.jacket',c+'.jacket--'+c+'.head',c+'.head--ht.return'];}).flat()];
+const coolingLT=['lt.boundary--lt.inlet','lt.inlet--lt.cac','lt.cac--lt.outlet','lt.outlet--lt.boundary','lt.inlet--lt.loc','lt.loc--lt.outlet'];
+const coolingAdd=['ht.thermo--ht.pump','lt.boundary--lt.pump','lt.pump--lt.inlet','lt.outlet--lt.thermo','lt.thermo--lt.boundary','lt.thermo--lt.pump'];
+const coolingFixture=(()=>{
+ const es=[...coolingHT,...coolingLT,...coolingAdd].map(id=>{const [from,to]=id.split('--');return {id,from,to,medium:id.startsWith('ht.')?'HT_FW':'LT_FW',activity:'cooling_circuit',representation:'SCHEMATIC_ONLY',world_path:null};});
+ const nodes={...serviceFixture.nodes,...Object.fromEntries(es.flatMap(e=>[e.from,e.to]).map(id=>[id,{label:id,anchors:[]}]))};
+ const display_scenarios=Object.fromEntries(['STOPPED','PRELUBE','CRANKING','RUNNING','COOLDOWN'].map(p=>[p,{active:[...(serviceFixture.display_scenarios[p]?.active||[]),...(p==='STOPPED'?[]:['cooling_circuit'])]}]));
+ return {...serviceFixture,nodes,display_scenarios,systems:{...serviceFixture.systems,HT:{medium:'HT_FW',label:'HT',description:'HT'},LT:{medium:'LT_FW',label:'LT',description:'LT'}},fluid_edges:[...serviceFixture.fluid_edges,...es]};
+})();
+test('S5-D02 exact cooling graph enables options, incomplete/conflicting graph does not',()=>{
+ const {supportsCoolingOptions}=globalThis.OrangMesinEducationalSystems;
+ assert.equal(supportsCoolingOptions(coolingFixture),true);
+ const f=coolingFixture,es=f.fluid_edges;
+ for(const bad of [es.slice(0,-1),[...es,es.at(-1)],[...es.slice(0,-1),{...es.at(-1),medium:'HT_FW'}],[...es.slice(0,-1),{...es.at(-1),to:'lt.outlet'}],[...es.slice(0,-1),{...es.at(-1),world_path:[[0,0,0]]}]]){
+  const g={...f,fluid_edges:bad};assert.equal(supportsCoolingOptions(g),false);
+  assert.equal(edgeState(g,bad.find(e=>e.id===coolingAdd[0]),{phase:'running',crank:0},{ht:'MIXED'}),false);
+ }
+});
+test('S5-D02 cooling scenarios preserve reference defaults, separate HT/LT and retain both heat consumers',()=>{
+ const f=coolingFixture;
+ for(const phase of ['stopped','prelube','engaging','cranking','running','cooldown'])for(const filter of ['A','B'])for(const ht of ['EXCHANGE_REFERENCE','RECIRCULATION','MIXED'])for(const lt of ['EXTERNAL_REFERENCE','INTERNAL_EXCHANGE','INTERNAL_RECIRCULATION','INTERNAL_MIXED']){
+  const moving=['cranking','running'].includes(phase),op={phase,crank:0},options={filter,ht,lt},ids=f.fluid_edges.filter(e=>edgeState(f,e,op,options)).map(e=>e.id);
+  const h=ids.filter(id=>id.startsWith('ht.')),l=ids.filter(id=>id.startsWith('lt.'));
+  const expectedH=phase==='stopped'?0:!moving?22:ht==='EXCHANGE_REFERENCE'?22:ht==='RECIRCULATION'?21:23;
+  const expectedL=phase==='stopped'?0:lt==='EXTERNAL_REFERENCE'?6:!moving?0:lt==='INTERNAL_EXCHANGE'?8:lt==='INTERNAL_RECIRCULATION'?7:9;
+  assert.equal(h.length,expectedH);assert.equal(l.length,expectedL);
+  if(expectedL)for(const id of ['lt.inlet--lt.cac','lt.cac--lt.outlet','lt.inlet--lt.loc','lt.loc--lt.outlet'])assert.equal(l.includes(id),true);
+  if(expectedH)for(let i=1;i<=6;i++)assert.equal(h.includes('ht.C0'+i+'.jacket--ht.C0'+i+'.head'),true);
+  assert.deepEqual(f.fluid_edges.filter(e=>edgeState(f,e,{...op,paused:true},options)).map(e=>e.id),ids);
+  const baseline=f.fluid_edges.filter(e=>edgeState(f,e,op,{filter})).map(e=>e.id);
+  assert.deepEqual(ids.filter(id=>!id.startsWith('ht.')&&!id.startsWith('lt.')),baseline.filter(id=>!id.startsWith('ht.')&&!id.startsWith('lt.')));
+ }
+ for(const opt of [{ht:'BAD'},{lt:'BAD'}])assert.throws(()=>edgeState(f,f.fluid_edges[0],{phase:'running',crank:0},opt));
+});
+test('S5-D02 mounted controls use same options in rows, cards and probe, without adding model anchors',()=>{
+ const {mount,activeModelAnchors}=globalThis.OrangMesinEducationalSystems;
+ class El{constructor(tag,doc){this.tag=tag;this.ownerDocument=doc;this.children=[];this.style={setProperty(){}};this.dataset={};this.textContent='';}append(...nodes){this.children.push(...nodes);}replaceChildren(){this.children=[];}setAttribute(){}remove(){}}
+ const doc={createElement(tag){return new El(tag,doc);}},container=doc.createElement('div'),op={phase:'running',crank:0,paused:false},session={state:{layer:'internal'},operation:{state:op},entries:[]};
+ const api=mount({register:coolingFixture,session,container,onAnchor:()=>false});
+ const all=()=>{const walk=e=>[e,...e.children.flatMap(walk)];return walk(container);};
+ const click=prefix=>{const b=all().find(e=>e.tag==='button'&&String(e.textContent).startsWith(prefix)&&!e.hidden);assert.ok(b);b.onclick();};
+ click('HT ·');click('Skema HT:');assert.equal(api.probe().ht,'RECIRCULATION');assert.equal(all().filter(e=>e.className==='om-edu-edge'&&e.dataset.active==='1').length,21);
+ click('LT ·');click('Skema LT:');assert.equal(api.probe().lt,'INTERNAL_EXCHANGE');assert.equal(all().filter(e=>e.className==='om-edu-edge'&&e.dataset.active==='1').length,8);
+ api.update({...op,phase:'stopped'});assert.equal(api.probe().active.some(id=>id.startsWith('lt.')),false);
+ assert.equal(activeModelAnchors(coolingFixture,op,'internal',api.probe()).some(a=>a.system==='LT'||a.system==='HT'),false);
+});

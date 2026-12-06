@@ -38,9 +38,50 @@ function supportsServiceOptions(register){
  && (register.display_scenarios.PRELUBE?.active||[]).includes('fuel_circulation')
  && register.fluid_edges.some(e=>e.medium==='FO'&&e.activity==='fuel_circulation'&&e.representation==='SCHEMATIC_ONLY'&&e.world_path===null);
 }
+// S5-D02: enable optional cooling variants only after exact schematic graph reconciliation.
+// No new nodes, anchors, paths, timer or clock are created here.
+const htModes=['EXCHANGE_REFERENCE','RECIRCULATION','MIXED'];
+const ltModes=['EXTERNAL_REFERENCE','INTERNAL_EXCHANGE','INTERNAL_RECIRCULATION','INTERNAL_MIXED'];
+const htBoundary=['ht.boundary--ht.pump','ht.thermo--ht.boundary'];
+const ltBoundary=['lt.boundary--lt.inlet','lt.outlet--lt.boundary'];
+const htRecirc='ht.thermo--ht.pump',ltRecirc='lt.thermo--lt.pump';
+const ltExchange=['lt.boundary--lt.pump','lt.thermo--lt.boundary'];
+const newCoolingIds=[htRecirc,ltRecirc,...ltExchange,'lt.pump--lt.inlet','lt.outlet--lt.thermo'];
+const htReference=[...htBoundary,'ht.pump--ht.supply','ht.return--ht.thermo'];
+for(let i=1;i<=6;i++){const c='ht.C0'+i;htReference.push('ht.supply--'+c+'.jacket',c+'.jacket--'+c+'.head',c+'.head--ht.return');}
+const ltReference=[...ltBoundary,'lt.inlet--lt.cac','lt.cac--lt.outlet','lt.inlet--lt.loc','lt.loc--lt.outlet'];
+// Session register is a loaded snapshot. A replacement register is checked anew.
+const coolingCompatibility=new WeakMap();
+function supportsCoolingOptions(register){
+ if(coolingCompatibility.has(register))return coolingCompatibility.get(register);
+ const expected=[...htReference,...ltReference,...newCoolingIds];
+ const actual=register.fluid_edges.filter(e=>['HT_FW','LT_FW'].includes(e.medium));
+ const good=actual.length===expected.length&&expected.every(id=>{
+  const matches=register.fluid_edges.filter(e=>e.id===id),e=matches[0],[from,to]=id.split('--');
+  return matches.length===1&&e.from===from&&e.to===to&&e.medium===(id.startsWith('ht.')?'HT_FW':'LT_FW')&&e.activity==='cooling_circuit'&&e.representation==='SCHEMATIC_ONLY'&&e.world_path===null&&!!register.nodes[from]&&!!register.nodes[to];
+ })&&register.systems.HT?.medium==='HT_FW'&&register.systems.LT?.medium==='LT_FW'
+ &&['CRANKING','RUNNING'].every(p=>(register.display_scenarios[p]?.active||[]).includes('cooling_circuit'));
+ coolingCompatibility.set(register,good);return good;
+}
 function edgeState(register,e,op,options={filter:'A'}){
- const {filter='A',thermal='MIXED',stoppedServices='OFF',prelubeStopped=false}=options;
- if(!['A','B'].includes(filter)||!Object.hasOwn(thermalBranches,thermal)||!serviceModes.includes(stoppedServices))throw Error('Opsi skema edukatif tidak valid.');
+ const {filter='A',thermal='MIXED',stoppedServices='OFF',prelubeStopped=false,ht='EXCHANGE_REFERENCE',lt='EXTERNAL_REFERENCE'}=options;
+ if(!['A','B'].includes(filter)||!Object.hasOwn(thermalBranches,thermal)||!serviceModes.includes(stoppedServices)||!htModes.includes(ht)||!ltModes.includes(lt))throw Error('Opsi skema edukatif tidak valid.');
+ if(['HT_FW','LT_FW'].includes(e.medium)){
+  const added=newCoolingIds.includes(e.id),supported=supportsCoolingOptions(register),moving=['running','cranking'].includes(op.phase);
+  if(added&&!supported)return false;
+  if(supported){
+   if(added){
+    if(!moving||!baseEdgeState(register,e,op,{filter}))return false;
+    if(e.medium==='HT_FW')return ht!=='EXCHANGE_REFERENCE';
+    if(lt==='EXTERNAL_REFERENCE')return false;
+    if(ltExchange.includes(e.id))return lt!=='INTERNAL_RECIRCULATION';
+    if(e.id===ltRecirc)return lt!=='INTERNAL_EXCHANGE';
+    return true;
+   }
+   if(e.medium==='HT_FW'&&moving&&ht==='RECIRCULATION'&&htBoundary.includes(e.id))return false;
+   if(e.medium==='LT_FW'&&lt!=='EXTERNAL_REFERENCE'&&(!moving||ltBoundary.includes(e.id)))return false;
+  }
+ }
  if(e.medium==='LO'&&thermalBranches[thermal].includes(e.id))return false;
  if(op.phase==='stopped'&&stoppedServices!=='OFF'){
   // Stationary educational auxiliaries only. In particular, never activate cylinder injection.
@@ -127,8 +168,8 @@ function mountIndicators({register,session,modelView}){
 }
 
 function mount({register,session,container,onAnchor,modelView}){
- validate(register);const doc=container.ownerDocument;let chosen='LO',filter='A',thermal='MIXED',stoppedServices='OFF',lastKey='',lastOp={phase:'stopped',crank:0,paused:false};
- const servicesSupported=supportsServiceOptions(register), options=()=>({filter,thermal,stoppedServices});
+ validate(register);const doc=container.ownerDocument;let chosen='LO',filter='A',thermal='MIXED',stoppedServices='OFF',ht='EXCHANGE_REFERENCE',lt='EXTERNAL_REFERENCE',lastKey='',lastOp={phase:'stopped',crank:0,paused:false};
+ const servicesSupported=supportsServiceOptions(register),coolingSupported=supportsCoolingOptions(register),options=()=>({filter,thermal,stoppedServices,ht,lt});
  const colors=systemColors,indicators=modelView?mountIndicators({register,session,modelView}):null;
  const entries=new Map(session.entries.map(e=>[e.id,e]));
  function el(tag,text,parent){const n=doc.createElement(tag);if(text)n.textContent=text;if(parent)parent.append(n);return n;}
@@ -146,21 +187,30 @@ function mount({register,session,container,onAnchor,modelView}){
  serviceButton.onclick=()=>{if(!servicesSupported)return;stoppedServices=serviceModes[(serviceModes.indexOf(stoppedServices)+1)%serviceModes.length];serviceLabelsUpdate();update(lastOp,true);};
  serviceLabelsUpdate();
  const serviceNote=el('p','Pilihan skematik edukatif; bukan perintah operasi, suhu atau posisi katup aktual. Servis diam tidak menyalakan injeksi atau menggerakkan mesin.',panel);
+ const htButton=el('button','',panel),ltButton=el('button','',panel);
+ htButton.type=ltButton.type='button';
+ const htLabels={EXCHANGE_REFERENCE:'Pertukaran panas (referensi)',RECIRCULATION:'Resirkulasi',MIXED:'Campuran'};
+ const ltLabels={EXTERNAL_REFERENCE:'Pasokan eksternal (referensi)',INTERNAL_EXCHANGE:'Pompa internal + pertukaran',INTERNAL_RECIRCULATION:'Pompa internal + resirkulasi',INTERNAL_MIXED:'Pompa internal + campuran'};
+ function coolingLabels(){htButton.textContent='Skema HT: '+htLabels[ht];ltButton.textContent='Skema LT: '+ltLabels[lt];}
+ htButton.onclick=()=>{if(!coolingSupported)return;ht=htModes[(htModes.indexOf(ht)+1)%htModes.length];coolingLabels();update(lastOp,true);};
+ ltButton.onclick=()=>{if(!coolingSupported)return;lt=ltModes[(ltModes.indexOf(lt)+1)%ltModes.length];coolingLabels();update(lastOp,true);};
+ coolingLabels();
+ const coolingNote=el('p','Varian edukatif, bukan setelan thermostat atau suhu aktual. Pompa LT internal opsional hanya saat poros bergerak; susunan CAC/LOC aktual belum diketahui.',panel);
  const edges=el('div','',panel);edges.className='om-edu-edges';const notice=el('p','',panel);let rows=[];
  function anchor(id){const result=selectModelReference(register.nodes[id],session.state.layer,entries,onAnchor);
   if(result.status==='selected')notice.textContent='Referensi model: '+register.nodes[id].label+' · '+(result.anchor.asset==='internal'?'Dalam':'Luar');
   else notice.textContent=result.status==='hidden'?'Referensi model tersembunyi; keluar dari isolasi untuk melihatnya.':'Komponen skematik; posisi 3D belum tersedia pada kandidat ini.';}
  function btn(id,parent){const b=el('button',register.nodes[id].label,parent);b.type='button';b.onclick=()=>anchor(id);return b;}
  function sys(e){return Object.keys(register.systems).find(k=>register.systems[k].medium===e.medium);}
- function render(){head.textContent=register.systems[chosen].label;desc.textContent=register.systems[chosen].description;selector.hidden=chosen!=='LO';thermalButton.hidden=!servicesSupported||chosen!=='LO';serviceButton.hidden=serviceNote.hidden=!servicesSupported||!['LO','FO'].includes(chosen);notice.textContent='';edges.replaceChildren();rows=[];
+ function render(){head.textContent=register.systems[chosen].label;desc.textContent=register.systems[chosen].description;selector.hidden=chosen!=='LO';thermalButton.hidden=!servicesSupported||chosen!=='LO';serviceButton.hidden=serviceNote.hidden=!servicesSupported||!['LO','FO'].includes(chosen);htButton.hidden=!coolingSupported||chosen!=='HT';ltButton.hidden=!coolingSupported||chosen!=='LT';coolingNote.hidden=!coolingSupported||!['HT','LT'].includes(chosen);notice.textContent='';edges.replaceChildren();rows=[];
   for(const [id,b] of cards)b.setAttribute('aria-pressed',String(id===chosen));
   if(chosen==='MECH'){el('p','Hubungan mekanis tetap (bukan indikasi bahwa setiap bagian bergerak). Status aktual demo ditampilkan pada kartu MECH.',edges);for(const d of register.dependencies.filter(d=>register.nodes[d.from]?.system==='MECH'||register.nodes[d.to]?.system==='MECH')){const row=el('div','',edges);row.className='om-edu-edge';row.style.setProperty('--edu-color',colors.MECH);row.style.opacity='1';row.dataset.active='0';row.dataset.playing='0';btn(d.from,row);const a=el('span','→',row);a.className='om-edu-arrow';btn(d.to,row);row.title=d.note||d.kind;}return;}
-  for(const e of register.fluid_edges.filter(e=>sys(e)===chosen)){const row=el('div','',edges);row.className='om-edu-edge';row.style.setProperty('--edu-color',colors[chosen]);btn(e.from,row);const arrow=el('span','→',row);arrow.className='om-edu-arrow';btn(e.to,row);row.title=e.condition||'Arah logis';rows.push([e,row]);}}
- function update(op,force=false){lastOp={...op};const frame=schematicFrame(op),key=op.phase+':'+frame.degree+':'+frame.pulseStep+':'+!!op.paused+':'+chosen+':'+filter+':'+thermal+':'+stoppedServices;if(key===lastKey&&!force)return;lastKey=key;
+  for(const e of register.fluid_edges.filter(e=>sys(e)===chosen&&(coolingSupported||!newCoolingIds.includes(e.id)))){const row=el('div','',edges);row.className='om-edu-edge';row.style.setProperty('--edu-color',colors[chosen]);btn(e.from,row);const arrow=el('span','→',row);arrow.className='om-edu-arrow';btn(e.to,row);row.title=e.condition||'Arah logis';rows.push([e,row]);}}
+ function update(op,force=false){lastOp={...op};const frame=schematicFrame(op),key=op.phase+':'+frame.degree+':'+frame.pulseStep+':'+!!op.paused+':'+chosen+':'+filter+':'+thermal+':'+stoppedServices+':'+ht+':'+lt;if(key===lastKey&&!force)return;lastKey=key;
   const progress=frame.pulseStep/19;panel.style.setProperty('--edu-arrow-offset',(-3+6*progress).toFixed(3)+'px');panel.style.setProperty('--edu-arrow-opacity',(.45+.55*progress).toFixed(3));
   const active=register.fluid_edges.filter(e=>edgeState(register,e,op,options()));const ids=new Set(active.map(e=>e.id));for(const [id,b] of cards){const n=active.filter(e=>sys(e)===id).length;const moving=id==='MECH'&&['cranking','running'].includes(op.phase);b.dataset.active=n||moving?'1':'0';const label=register.systems[id].label+' · '+(id==='MECH'?frame.mechanicalStatus:(n?n+' jalur aktif':'tidak aktif'));if(b.textContent!==label)b.textContent=label;}
   for(const [e,row] of rows){row.dataset.active=ids.has(e.id)?'1':'0';row.dataset.playing=op.paused?'0':'1';}stateLabel.textContent=(phaseKey[op.phase]||'STOPPED')+(op.paused?' · JEDA':'')+' · '+(frame.degree===null?'fase tidak tersedia':frame.degree+'° model');}
- render();update(session.operation.state,true);return {update,drawIndicators:()=>indicators?.draw(lastOp,options()),dispose:()=>{indicators?.dispose();panel.remove();},probe:()=>({system:chosen,filter,thermal,stoppedServices,active:register.fluid_edges.filter(e=>edgeState(register,e,lastOp,options())).map(e=>e.id),modelIndicators:indicators?.probe()||[],phase:lastOp.phase,paused:!!lastOp.paused})};
+ render();update(session.operation.state,true);return {update,drawIndicators:()=>indicators?.draw(lastOp,options()),dispose:()=>{indicators?.dispose();panel.remove();},probe:()=>({system:chosen,filter,thermal,stoppedServices,ht,lt,coolingSupported,active:register.fluid_edges.filter(e=>edgeState(register,e,lastOp,options())).map(e=>e.id),modelIndicators:indicators?.probe()||[],phase:lastOp.phase,paused:!!lastOp.paused})};
 }
-root.OrangMesinEducationalSystems={validate,edgeState,activeModelAnchors,schematicFrame,selectModelReference,supportsServiceOptions,mount};
+root.OrangMesinEducationalSystems={validate,edgeState,activeModelAnchors,schematicFrame,selectModelReference,supportsServiceOptions,supportsCoolingOptions,mount};
 })(globalThis);

@@ -20,6 +20,19 @@ export function validateManifest(m,expected={id:'man-l2330h-r02',productId:'man-
  }
  if(m.blobs[m.refs[m.entry]]?.type!=='json')throw Error('Missing model manifest');
  for(const key of ['three','orbit','gltf'])if(m.blobs[m.renderer[key]]?.type!=='javascript')throw Error('Missing pinned renderer');
+ // HiMSEN draft integration contract: fail closed before emitting metadata.
+ // Keep MAN's existing contract unchanged. The model and renderer bytes stay private.
+ if(expected.id==='himsen-6h21-32-r21'){
+  if(m.status!=='review-not-catalog'||!['UNVERIFIED','FAIL','PASS'].includes(m.qa)||typeof m.revision!=='string'||!m.revision.trim())throw Error('Invalid HiMSEN draft review metadata');
+  if(Object.keys(m.refs).length>128||Object.keys(m.blobs).length>128)throw Error('HiMSEN asset count exceeds browser limit');
+  const required={'assets/exterior.glb':'glb','assets/internal.glb':'glb','inventory.json':'json','system-register.json':'json','manifest.json':'json'};
+  for(const [key,type] of Object.entries(required))if(!Object.hasOwn(m.refs,key)||m.blobs[m.refs[key]]?.type!==type)throw Error('Missing or mismatched HiMSEN review asset: '+key);
+  if(m.refs['assets/exterior.glb']===m.refs['assets/internal.glb'])throw Error('HiMSEN exterior/internal must be distinct');
+  for(const key of Object.keys(m.refs))if(key.length>=240||/[?#\u0000-\u001f]/.test(key))throw Error('Invalid HiMSEN model reference path');
+  const used=new Set([...Object.values(m.refs),m.renderer.three,m.renderer.orbit,m.renderer.gltf]);
+  if(Object.keys(m.blobs).some(hash=>!used.has(hash)))throw Error('Unreferenced HiMSEN private asset');
+  if(new Set([m.renderer.three,m.renderer.orbit,m.renderer.gltf]).size!==3)throw Error('HiMSEN renderer assets must be distinct');
+ }
  return m;
 }
 

@@ -1,6 +1,6 @@
 /** Private, content-addressed original geometry. Browser verifies and inflates each asset once. */
 import {sha256} from './assemble';
-export const preservedDraftManifest={'man-l2330h-r02':{title:'MAN L23/30H Mk3 · kandidat R02',sourceProduct:'man-l2330h'}} as const;
+export const preservedDraftManifest={'man-l2330h-r02':{title:'MAN L23/30H Mk3 · kandidat R02',reviewLabel:'Kandidat MAN R02 · review privat',sourceProduct:'man-l2330h'},'himsen-6h21-32-r21':{title:'HiMSEN 6H21/32',reviewLabel:'Model R21 · tampilan R22 · review privat',sourceProduct:'himsen-6h21-32'}} as const;
 export type PreservedDraftProduct=keyof typeof preservedDraftManifest;
 export function isPreservedDraftProduct(id:string):id is PreservedDraftProduct{return Object.hasOwn(preservedDraftManifest,id)}
 const MB=1024*1024,HASH=/^[a-f0-9]{64}$/;
@@ -45,7 +45,7 @@ export async function loadPreservedPayload(base:string,id:PreservedDraftProduct,
  const decoded=new Map<string,unknown>();
  // Sequential requests bound transient inflate and JSON memory. Each unique SHA fetched once.
  for(const [hash,spec] of Object.entries(m.blobs)){
-  const url=base+'api/model-review?'+new URLSearchParams({product:preservedDraftManifest[id].sourceProduct,revision:'blob-'+hash});
+  const url=base+'api/model-review?'+new URLSearchParams({product:id==='himsen-6h21-32-r21'&&spec.type==='javascript'?'man-l2330h':preservedDraftManifest[id].sourceProduct,revision:'blob-'+hash});
   const r=await fetch(url,options);if(!r.ok)throw Error('Aset privat gagal dimuat (HTTP '+r.status+').');
   const envelope=JSON.parse(utf8(await limitedBytes(r,Math.ceil(spec.gzipBytes/3)*4+4096,signal)));
   const raw=await unpackPreservedBlob(spec,hash,envelope,signal);

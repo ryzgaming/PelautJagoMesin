@@ -32,6 +32,7 @@ import "../artifacts/artifacts.css";
 import "./machine-model-workspace.css";
 import OwnerMachinePreview from "./OwnerMachinePreview";
 import {isReviewProduct,isTempaDraftProduct} from "./review-runtime/assemble";
+import {isPreservedDraftProduct} from "./review-runtime/preserved-payload";
 import manReview from "../../../../../produksi/man-l2330h-r02/model/review-manifest.json";
 
 type Props = {
@@ -95,6 +96,7 @@ export default function MachineModelWorkspace(props: Props) {
   const manCandidateView=manDraft&&manPreview==="candidate";
   const manModelHash=(manReview.refs as Record<string,string>)[manReview.entry];
   const tempaDraft=!!artifact&&artifact.id===id&&isTempaDraftProduct(id);
+  const preservedDraft=!!artifact&&artifact.id===id&&isPreservedDraftProduct(id);
   const [tab, setTab] = useState<"preview" | "source" | "handoff">("preview"),
     [catalog, setCatalog] = useState<CatalogSources | null>(null),
     [sourceError, setSourceError] = useState(""),
@@ -323,7 +325,7 @@ export default function MachineModelWorkspace(props: Props) {
           )}
         </div>}
         <p id={"compare-note-" + id} className="artifact-inline-note">
-          {manCandidateView ? "Kandidat R02 memakai runtime bersama dan aset privat terikat checksum. Model katalog aktif tersedia sebagai pilihan terpisah." : tempaDraft ? "Preview draf melalui runtime bersama; checksum paket diperiksa saat dimuat." : isReviewProduct(product?.id || "") ? "Satu preview privat R12 melalui runtime bersama. Revisi lama tidak dijalankan." : "Perbandingan memerlukan dua versi model dengan preview yang terikat ke sumbernya. Snapshot repositori saja belum menjadi dua versi model."}
+          {manCandidateView ? "Kandidat R02 memakai runtime bersama dan aset privat terikat checksum. Model katalog aktif tersedia sebagai pilihan terpisah." : preservedDraft ? "Kandidat simulator edukatif. Model luar dan dalam terpisah, alur skematik mengikuti satu clock. QA belum final." : tempaDraft ? "Preview draf melalui runtime bersama; checksum paket diperiksa saat dimuat." : isReviewProduct(product?.id || "") ? "Satu preview privat R12 melalui runtime bersama. Revisi lama tidak dijalankan." : "Perbandingan memerlukan dua versi model dengan preview yang terikat ke sumbernya. Snapshot repositori saja belum menjadi dua versi model."}
         </p>
         {manDraft && <label className="artifact-inline-note">Model yang ditinjau
           <select aria-label="Versi preview MAN" value={manPreview} onChange={e=>setManPreview(e.target.value as "candidate"|"active")}>
@@ -332,7 +334,7 @@ export default function MachineModelWorkspace(props: Props) {
           </select>
           <span>Kandidat belum menggantikan model katalog. Hash sumber diperiksa saat preview dibuka.</span>
         </label>}
-        {product?.sourceReady || tempaDraft || manDraft ? (
+        {product?.sourceReady || tempaDraft || manDraft || preservedDraft ? (
           <OwnerMachinePreview
             key={manDraft ? manPreview : product?.id || id}
             productId={manDraft && manPreview==="candidate" ? "man-l2330h-r02" : product?.id || id}

@@ -17,6 +17,21 @@ export function validatePreservedManifest(value:unknown,id:string):PreservedMani
  for(const [path,hash] of Object.entries(m.refs))if(!safePath(path)||!HASH.test(hash)||!Object.hasOwn(m.blobs,hash))throw Error('Referensi aset model tidak valid.');
  for(const key of ['three','orbit','gltf'] as const)if(!HASH.test(m.renderer[key])||m.blobs[m.renderer[key]]?.type!=='javascript')throw Error('Pustaka renderer tidak valid.');
  if(m.blobs[m.refs[m.entry]].type!=='json')throw Error('Entry model harus JSON.');
+ // Match the HiMSEN build-time draft contract before any private blob request.
+ // Keep the older MAN contract unchanged.
+ if(id==='himsen-6h21-32-r21'){
+  const draft=value as {productId?:unknown,status?:unknown,qa?:unknown,catalogApproval?:unknown,totals?:{rawBytes?:unknown,gzipBytes?:unknown}};
+  if(draft.productId!=='himsen-6h21-32'||m.entry!=='manifest.json'||draft.status!=='review-not-catalog'||draft.catalogApproval!==null||(draft.qa!=='UNVERIFIED'&&draft.qa!=='FAIL'&&draft.qa!=='PASS')||!m.revision.trim())throw Error('Identitas atau status draf HiMSEN tidak valid.');
+  if(draft.totals?.rawBytes!==raw||draft.totals?.gzipBytes!==packed)throw Error('Anggaran aset HiMSEN tidak cocok.');
+  const required={'assets/exterior.glb':'glb','assets/internal.glb':'glb','inventory.json':'json','system-register.json':'json','manifest.json':'json'};
+  for(const [key,type] of Object.entries(required))if(!Object.hasOwn(m.refs,key)||m.blobs[m.refs[key]]?.type!==type)throw Error('Aset wajib HiMSEN tidak cocok: '+key);
+  if(m.refs['assets/exterior.glb']===m.refs['assets/internal.glb'])throw Error('Aset luar dan dalam HiMSEN harus berbeda.');
+  for(const hash of Object.values(m.refs))if(typeof hash!=='string'||!['json','glb'].includes(m.blobs[hash]?.type))throw Error('Tipe referensi HiMSEN tidak valid.');
+  const renderer=[m.renderer.three,m.renderer.orbit,m.renderer.gltf];
+  if(new Set(renderer).size!==3||renderer.some(hash=>typeof hash!=='string'))throw Error('Pustaka HiMSEN harus berbeda.');
+  const used=new Set([...Object.values(m.refs),...renderer]);
+  for(const [hash,spec] of values)if(!used.has(hash)||spec.gzipBytes<16||Object.keys(spec).some(key=>!['gzipSha256','bytes','gzipBytes','type'].includes(key)))throw Error('Descriptor privat HiMSEN tidak valid.');
+ }
  return m;
 }
 export async function limitedBytes(response:Response,limit:number,signal?:AbortSignal){

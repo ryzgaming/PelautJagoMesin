@@ -25,7 +25,16 @@ function baseEdgeState(register,e,op,options={filter:'A',prelubeStopped:false}){
  if(!(register.display_scenarios[phase]?.active||[]).includes(e.activity))return false;
  if(e.activity==='conditional_leak')return false;
  if(e.condition==='selected_filter_A'&&options.filter!=='A'||e.condition==='selected_filter_B'&&options.filter!=='B')return false;
- const kind=cycleTypes[e.activity];if(kind){const cyl=(e.from+' '+e.to).match(/C0[1-6]/)?.[0];const angle=cycleAngle(op.crank);return !!cyl&&angle!==null&&register.phaseBinding.gates[cyl][kind][Math.floor(angle)]==='1';}
+ // CP21 operating-phase invariants are independent of the data scenario allow-list.
+ // Starter motor/freewheel is cranking-only; injection is running-only in this educational demo.
+ if(e.activity==='cranking_only'&&op.phase!=='cranking')return false;
+ const kind=cycleTypes[e.activity];if(kind){
+  if(kind==='injection'?op.phase!=='running':!['cranking','running'].includes(op.phase))return false;
+  const cylinders=new Set((e.from+' '+e.to).match(/C0[1-6](?![0-9])/g)||[]);
+  if(cylinders.size!==1)return false; // ambiguous or missing cylinder reference
+  const cyl=[...cylinders][0],angle=cycleAngle(op.crank);
+  return angle!==null&&register.phaseBinding?.gates?.[cyl]?.[kind]?.[Math.floor(angle)]==='1';
+ }
  return true;
 }
 

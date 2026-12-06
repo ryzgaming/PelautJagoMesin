@@ -183,3 +183,28 @@ test('S5-D02 mounted controls use same options in rows, cards and probe, without
  api.update({...op,phase:'stopped'});assert.equal(api.probe().active.some(id=>id.startsWith('lt.')),false);
  assert.equal(activeModelAnchors(coolingFixture,op,'internal',api.probe()).some(a=>a.system==='LT'||a.system==='HT'),false);
 });
+
+test('six cylinder gates follow the single 720-degree clock, even if scenario metadata is overpermissive',()=>{
+ const phases=['stopped','prelube','engaging','cranking','running','cooldown'];
+ const kinds=['intake','exhaust','injection'];
+ const offsets=[0,240,480,120,600,360]; // CP21 educational compression-TDC reference, NOT OEM timing
+ const g=Object.fromEntries(offsets.map((offset,i)=>['C0'+(i+1),Object.fromEntries(kinds.map((kind,k)=>[kind,Array.from({length:720},(_,a)=>{const p=(a-offset+720)%720;return (k===0?p>=360&&p<540:k===1?p>=180&&p<360:p<=8||p>=712)?'1':'0';}).join('')]))]));
+ const f={...r,phaseBinding:{gates:g},display_scenarios:Object.fromEntries(['STOPPED','PRELUBE','CRANKING','RUNNING','COOLDOWN'].map(p=>[p,{active:['cylinder_intake','cylinder_exhaust','cylinder_injection','cranking_only']}]))};
+ let mismatches=0;
+ for(const phase of phases)for(let crank=0;crank<720;crank++)for(let i=1;i<=6;i++)for(const kind of kinds){
+  const cyl='C0'+i,e={...edge,from:'a',to:'cyl.'+cyl,activity:'cylinder_'+kind};
+  const allowed=kind==='injection'?phase==='running':['cranking','running'].includes(phase);
+  const expected=allowed&&g[cyl][kind][crank]==='1';
+  for(const paused of [false,true])for(const offset of [0,720,-720]){
+   if(edgeState(f,e,{phase,crank:crank+offset,paused},{prelubeStopped:true})!==expected)mismatches++;
+  }
+ }
+ assert.equal(mismatches,0);
+});
+test('starter-only activity cannot remain active after cranking, and conflicting cylinder IDs fail closed',()=>{
+ const f={...r,display_scenarios:Object.fromEntries(['STOPPED','PRELUBE','CRANKING','RUNNING','COOLDOWN'].map(p=>[p,{active:['cranking_only','cylinder_injection']}]))};
+ const starter={...edge,activity:'cranking_only',medium:'START',from:'air',to:'starter'};
+ for(const phase of ['stopped','prelube','engaging','cranking','running','cooldown'])assert.equal(edgeState(f,starter,{phase,crank:0},{prelubeStopped:true}),phase==='cranking');
+ for(const [from,to] of [['cyl.C01','cyl.C02'],['a','cyl.C010'],['a','unknown']])assert.equal(edgeState(f,{...edge,from,to},{phase:'running',crank:0}),false);
+ assert.equal(edgeState(f,{...edge,from:'fo.C01',to:'cyl.C01'},{phase:'running',crank:0}),true);
+});

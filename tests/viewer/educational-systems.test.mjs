@@ -88,3 +88,51 @@ test('mount selects a usable current-layer reference, then reports missing and h
  click('Bearing');assert.equal(calls.length,1);assert.equal(descendants(container).some(e=>String(e.textContent||'').includes('tersembunyi; keluar')),true);
  click('Unknown');assert.equal(calls.length,1);assert.equal(descendants(container).some(e=>String(e.textContent||'').includes('belum tersedia pada kandidat ini')),true);
 });
+
+const thermalIds=['lo.pump--lo.loc','lo.prelube--lo.loc','lo.loc--lo.mix','lo.pump--lo.mix','lo.prelube--lo.mix'];
+const serviceFixture=(()=>{
+ const es=thermalIds.map(id=>{const [from,to]=id.split('--');return {...edge,id,from,to,medium:'LO',activity:'prelube'};});
+ es.push({...edge,id:'fo-circ',from:'fo.pump',to:'fo.return',medium:'FO',activity:'fuel_circulation'}, {...edge,id:'inject',medium:'FO'}, {...edge,id:'start',from:'air',to:'starter',medium:'START',activity:'cranking_only'});
+ const ns=Object.fromEntries(es.flatMap(e=>[e.from,e.to]).map(id=>[id,{label:id,anchors:[{asset:'internal',node_id:id}]}]));
+ return {...r,nodes:ns,systems:{LO:{medium:'LO',label:'LO',description:'LO'},FO:{medium:'FO',label:'FO',description:'FO'},START:{medium:'START',label:'START',description:'START'}},fluid_edges:es,display_scenarios:{RUNNING:{active:['prelube','fuel_circulation','cylinder_injection']},PRELUBE:{active:['prelube','fuel_circulation']},STOPPED:{active:['prelube','cylinder_injection','cranking_only']},CRANKING:{active:['cranking_only']}}};
+})();
+test('CP74 thermal branches and stationary services share one phase and never activate injection or starter at rest',()=>{
+ const f=serviceFixture,run={phase:'running',crank:0},stop={phase:'stopped',crank:0},ids=(op,opt)=>f.fluid_edges.filter(e=>edgeState(f,e,op,opt)).map(e=>e.id);
+ assert.deepEqual(ids(run,{filter:'A',thermal:'BYPASS_ONLY'}),[...thermalIds.slice(3),'fo-circ','inject']);
+ assert.deepEqual(ids(run,{filter:'A',thermal:'COOLER_ONLY'}),[...thermalIds.slice(0,3),'fo-circ','inject']);
+ assert.deepEqual(ids(stop,{filter:'A',stoppedServices:'OFF'}),[]);
+ assert.deepEqual(ids(stop,{filter:'A',stoppedServices:'PRELUBE',thermal:'BYPASS_ONLY'}),thermalIds.slice(3));
+ assert.deepEqual(ids(stop,{filter:'A',stoppedServices:'FUEL_AND_PRELUBE',thermal:'COOLER_ONLY'}),[...thermalIds.slice(0,3),'fo-circ']);
+ assert.deepEqual(ids({...stop,paused:true},{filter:'A',stoppedServices:'FUEL_AND_PRELUBE',thermal:'COOLER_ONLY'}),[...thermalIds.slice(0,3),'fo-circ']);
+ assert.deepEqual(ids(run,{filter:'A',stoppedServices:'FUEL_AND_PRELUBE'}),ids(run,{filter:'A'}));
+ for(const opt of [{filter:'X'},{thermal:'X'},{stoppedServices:'X'}])assert.throws(()=>ids(run,opt));
+});
+test('service options are exposed only on compatible logical branch signatures, not by ID alone',()=>{
+ const {supportsServiceOptions}=globalThis.OrangMesinEducationalSystems;
+ assert.equal(supportsServiceOptions(serviceFixture),true);
+ for(const e of [{...serviceFixture.fluid_edges[0],medium:'HT_FW'},{...serviceFixture.fluid_edges[0],to:'lo.mix'},{...serviceFixture.fluid_edges[0],world_path:[[0,0,0]]}])
+  assert.equal(supportsServiceOptions({...serviceFixture,fluid_edges:[e,...serviceFixture.fluid_edges.slice(1)]}),false);
+ assert.equal(supportsServiceOptions({...serviceFixture,fluid_edges:serviceFixture.fluid_edges.slice(1)}),false);
+ assert.equal(supportsServiceOptions({...serviceFixture,fluid_edges:[...serviceFixture.fluid_edges,serviceFixture.fluid_edges[0]]}),false);
+});
+test('mounted service controls, card counts, edge rows, probe and model-anchor predicate agree',()=>{
+ const {mount,activeModelAnchors}=globalThis.OrangMesinEducationalSystems;
+ class El{constructor(tag,doc){this.tag=tag;this.ownerDocument=doc;this.children=[];this.style={setProperty(){}};this.dataset={};this.textContent='';}append(...nodes){this.children.push(...nodes);}replaceChildren(){this.children=[];}setAttribute(){}remove(){}}
+ const doc={createElement(tag){return new El(tag,doc);}},container=doc.createElement('div'),op={phase:'stopped',crank:0,paused:false};
+ const session={state:{layer:'internal'},operation:{state:op},entries:[]};
+ const api=mount({register:serviceFixture,session,container,onAnchor:()=>false});
+ const all=()=>{const walk=e=>[e,...e.children.flatMap(walk)];return walk(container);};
+ const click=prefix=>all().find(e=>e.tag==='button'&&String(e.textContent).startsWith(prefix)).onclick();
+ assert.deepEqual(api.probe().active,[]);
+ click('Servis saat diam:');assert.deepEqual(api.probe().active,thermalIds);
+ click('Skema LO:');assert.deepEqual(api.probe().active,thermalIds.slice(0,3));
+ click('Servis saat diam:');const probe=api.probe();assert.equal(probe.stoppedServices,'FUEL_AND_PRELUBE');
+ assert.deepEqual(probe.active,[...thermalIds.slice(0,3),'fo-circ']);
+ assert.equal(all().some(e=>e.textContent==='LO · 3 jalur aktif'),true);
+ assert.equal(all().some(e=>e.textContent==='FO · 1 jalur aktif'),true);
+ assert.equal(all().filter(e=>e.className==='om-edu-edge'&&e.dataset.active==='1').length,3);
+ assert.equal(activeModelAnchors(serviceFixture,op,'internal',probe).some(a=>a.system==='FO'),true);
+ assert.equal(activeModelAnchors(serviceFixture,op,'internal',probe).some(a=>a.system==='START'),false);
+ api.update({...op,phase:'running'});assert.equal(api.probe().active.includes('inject'),true);
+ api.update(op);click('Servis saat diam:');assert.deepEqual(api.probe().active,[]);
+});

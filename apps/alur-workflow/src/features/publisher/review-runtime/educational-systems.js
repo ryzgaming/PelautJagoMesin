@@ -19,7 +19,7 @@ function validate(register){
  for(let n=1;n<=6;n++)for(const k of Object.values(cycleTypes))if(!/^[01]{720}$/.test(register.phaseBinding?.gates?.['C0'+n]?.[k]||''))throw Error('Fase silinder tidak tersedia.');
  return register;
 }
-function edgeState(register,e,op,options={filter:'A',prelubeStopped:false}){
+function baseEdgeState(register,e,op,options={filter:'A',prelubeStopped:false}){
  const phase=phaseKey[op.phase];if(!phase)return false;
  if(phase==='STOPPED'&&!options.prelubeStopped)return false;
  if(!(register.display_scenarios[phase]?.active||[]).includes(e.activity))return false;
@@ -29,6 +29,27 @@ function edgeState(register,e,op,options={filter:'A',prelubeStopped:false}){
  return true;
 }
 
+ // CP74/S5-D01 logical teaching branches; never infer installed piping or actual valve settings.
+const thermalBranches={BYPASS_ONLY:['lo.pump--lo.loc','lo.prelube--lo.loc','lo.loc--lo.mix'],MIXED:[],COOLER_ONLY:['lo.pump--lo.mix','lo.prelube--lo.mix']};
+const serviceModes=['OFF','PRELUBE','FUEL_AND_PRELUBE'];
+function supportsServiceOptions(register){
+ const all=[...thermalBranches.BYPASS_ONLY,...thermalBranches.COOLER_ONLY];
+ return all.every(id=>{const matches=register.fluid_edges.filter(e=>e.id===id);const e=matches[0],parts=id.split('--');return matches.length===1&&e.medium==='LO'&&e.from===parts[0]&&e.to===parts[1]&&e.representation==='SCHEMATIC_ONLY'&&e.world_path===null;})
+ && (register.display_scenarios.PRELUBE?.active||[]).includes('fuel_circulation')
+ && register.fluid_edges.some(e=>e.medium==='FO'&&e.activity==='fuel_circulation'&&e.representation==='SCHEMATIC_ONLY'&&e.world_path===null);
+}
+function edgeState(register,e,op,options={filter:'A'}){
+ const {filter='A',thermal='MIXED',stoppedServices='OFF',prelubeStopped=false}=options;
+ if(!['A','B'].includes(filter)||!Object.hasOwn(thermalBranches,thermal)||!serviceModes.includes(stoppedServices))throw Error('Opsi skema edukatif tidak valid.');
+ if(e.medium==='LO'&&thermalBranches[thermal].includes(e.id))return false;
+ if(op.phase==='stopped'&&stoppedServices!=='OFF'){
+  // Stationary educational auxiliaries only. In particular, never activate cylinder injection.
+  if(e.medium==='LO'&&e.activity!=='cylinder_injection')return baseEdgeState(register,e,op,{filter,prelubeStopped:true});
+  if(stoppedServices==='FUEL_AND_PRELUBE'&&e.medium==='FO'&&e.activity==='fuel_circulation')return baseEdgeState(register,e,{...op,phase:'prelube'},{filter});
+  return false;
+ }
+ return baseEdgeState(register,e,op,{filter,prelubeStopped});
+}
 const systemColors={LO:'#f5b66b',HT:'#ff8b83',LT:'#53c9fd',FO:'#e9ce68',AIR:'#86e4ed',EXH:'#b9b0a7',START:'#d3b0ff',MECH:'#8ee7aa'};
 // Stable model references are only usable when the candidate actually exposes the ID on the declared layer.
 function validAnchor(a){return !!a&&typeof a.node_id==='string'&&!!a.node_id&&['exterior','internal'].includes(a.asset);}
@@ -47,9 +68,10 @@ function selectModelReference(node,layer,entries,onAnchor){
 }
 // Component reference indicators, NOT spatial fluid routing. Same operation state as the system panel.
 function activeModelAnchors(register,op,layer,filter='A',maxPerSystem=3,isEligible=()=>true){
+ const options=typeof filter==='string'?{filter}:filter;
  const result=[],seen=new Set(),counts=new Map(),systemsByMedium=new Map(Object.entries(register.systems).map(([id,s])=>[s.medium,id]));
  for(const edge of register.fluid_edges){
-  if(!edgeState(register,edge,op,{filter}))continue;
+  if(!edgeState(register,edge,op,options))continue;
   const system=systemsByMedium.get(edge.medium);
   if(!system||!Object.hasOwn(systemColors,system))continue;
   for(const id of [edge.from,edge.to]){
@@ -78,14 +100,14 @@ function mountIndicators({register,session,modelView}){
   const box=new T.Box3().setFromObject(e.obj);if(box.isEmpty())return null;
   const p=e.obj.worldToLocal(box.getCenter(new T.Vector3()));localCenters.set(e.id,p);return p;
  }
- function draw(op,filter){
-  const state=session.state,show=state.flow!==false&&!state.spread&&!state.isolated&&op.phase!=='stopped'&&['system','operation'].includes(state.mode);
+ function draw(op,options){
+  const state=session.state,show=state.flow!==false&&!state.spread&&!state.isolated&&(op.phase!=='stopped'||options.stoppedServices!=='OFF')&&['system','operation'].includes(state.mode);
   overlay.hidden=!show;displayed=[];if(!show)return;
   const rect=canvas.getBoundingClientRect(),bounds=stage.getBoundingClientRect();
   for(const el of labels.values())el.hidden=true;
   if(rect.width<1||rect.height<1)return;
   const occupied=[];camera.updateMatrixWorld();
-  for(const a of activeModelAnchors(register,op,state.layer,filter,3,v=>{const e=entries.get(v.node_id);return e?.layer===v.asset&&entryVisible(e);})){
+  for(const a of activeModelAnchors(register,op,state.layer,options,3,v=>{const e=entries.get(v.node_id);return e?.layer===v.asset&&entryVisible(e);})){
    const e=entries.get(a.nodeId);
    const center=localCenter(e);if(!center)continue;
    const p=e.obj.localToWorld(center.clone()).project(camera);
@@ -105,7 +127,8 @@ function mountIndicators({register,session,modelView}){
 }
 
 function mount({register,session,container,onAnchor,modelView}){
- validate(register);const doc=container.ownerDocument;let chosen='LO',filter='A',lastKey='',lastOp={phase:'stopped',crank:0,paused:false};
+ validate(register);const doc=container.ownerDocument;let chosen='LO',filter='A',thermal='MIXED',stoppedServices='OFF',lastKey='',lastOp={phase:'stopped',crank:0,paused:false};
+ const servicesSupported=supportsServiceOptions(register), options=()=>({filter,thermal,stoppedServices});
  const colors=systemColors,indicators=modelView?mountIndicators({register,session,modelView}):null;
  const entries=new Map(session.entries.map(e=>[e.id,e]));
  function el(tag,text,parent){const n=doc.createElement(tag);if(text)n.textContent=text;if(parent)parent.append(n);return n;}
@@ -115,21 +138,29 @@ function mount({register,session,container,onAnchor,modelView}){
  const grid=el('div','',panel);grid.className='om-edu-grid';const cards=new Map();
  for(const [id,s] of Object.entries(register.systems)){const b=el('button',s.label,grid);b.type='button';b.style.setProperty('--edu-color',colors[id]||'#ddd');b.setAttribute('aria-pressed','false');b.onclick=()=>{chosen=id;render();update(lastOp,true);};cards.set(id,b);}
  const head=el('h3','',panel),desc=el('p','',panel),stateLabel=el('p','',panel);const selector=el('button','Filter LO: A',panel);selector.type='button';selector.onclick=()=>{filter=filter==='A'?'B':'A';selector.textContent='Filter LO: '+filter;update(lastOp,true);};
+ const thermalButton=el('button','',panel),serviceButton=el('button','',panel);
+ thermalButton.type=serviceButton.type='button';
+ const thermalLabels={BYPASS_ONLY:'Bypass',MIXED:'Campuran',COOLER_ONLY:'Cooler'},serviceLabels={OFF:'Mati',PRELUBE:'Prelubrikasi',FUEL_AND_PRELUBE:'Sirkulasi FO + prelubrikasi'};
+ function serviceLabelsUpdate(){thermalButton.textContent='Skema LO: '+thermalLabels[thermal];serviceButton.textContent='Servis saat diam: '+serviceLabels[stoppedServices];}
+ thermalButton.onclick=()=>{if(!servicesSupported)return;const values=Object.keys(thermalBranches);thermal=values[(values.indexOf(thermal)+1)%values.length];serviceLabelsUpdate();update(lastOp,true);};
+ serviceButton.onclick=()=>{if(!servicesSupported)return;stoppedServices=serviceModes[(serviceModes.indexOf(stoppedServices)+1)%serviceModes.length];serviceLabelsUpdate();update(lastOp,true);};
+ serviceLabelsUpdate();
+ const serviceNote=el('p','Pilihan skematik edukatif; bukan perintah operasi, suhu atau posisi katup aktual. Servis diam tidak menyalakan injeksi atau menggerakkan mesin.',panel);
  const edges=el('div','',panel);edges.className='om-edu-edges';const notice=el('p','',panel);let rows=[];
  function anchor(id){const result=selectModelReference(register.nodes[id],session.state.layer,entries,onAnchor);
   if(result.status==='selected')notice.textContent='Referensi model: '+register.nodes[id].label+' · '+(result.anchor.asset==='internal'?'Dalam':'Luar');
   else notice.textContent=result.status==='hidden'?'Referensi model tersembunyi; keluar dari isolasi untuk melihatnya.':'Komponen skematik; posisi 3D belum tersedia pada kandidat ini.';}
  function btn(id,parent){const b=el('button',register.nodes[id].label,parent);b.type='button';b.onclick=()=>anchor(id);return b;}
  function sys(e){return Object.keys(register.systems).find(k=>register.systems[k].medium===e.medium);}
- function render(){head.textContent=register.systems[chosen].label;desc.textContent=register.systems[chosen].description;selector.hidden=chosen!=='LO';notice.textContent='';edges.replaceChildren();rows=[];
+ function render(){head.textContent=register.systems[chosen].label;desc.textContent=register.systems[chosen].description;selector.hidden=chosen!=='LO';thermalButton.hidden=!servicesSupported||chosen!=='LO';serviceButton.hidden=serviceNote.hidden=!servicesSupported||!['LO','FO'].includes(chosen);notice.textContent='';edges.replaceChildren();rows=[];
   for(const [id,b] of cards)b.setAttribute('aria-pressed',String(id===chosen));
   if(chosen==='MECH'){el('p','Hubungan mekanis tetap (bukan indikasi bahwa setiap bagian bergerak). Status aktual demo ditampilkan pada kartu MECH.',edges);for(const d of register.dependencies.filter(d=>register.nodes[d.from]?.system==='MECH'||register.nodes[d.to]?.system==='MECH')){const row=el('div','',edges);row.className='om-edu-edge';row.style.setProperty('--edu-color',colors.MECH);row.style.opacity='1';row.dataset.active='0';row.dataset.playing='0';btn(d.from,row);const a=el('span','→',row);a.className='om-edu-arrow';btn(d.to,row);row.title=d.note||d.kind;}return;}
   for(const e of register.fluid_edges.filter(e=>sys(e)===chosen)){const row=el('div','',edges);row.className='om-edu-edge';row.style.setProperty('--edu-color',colors[chosen]);btn(e.from,row);const arrow=el('span','→',row);arrow.className='om-edu-arrow';btn(e.to,row);row.title=e.condition||'Arah logis';rows.push([e,row]);}}
- function update(op,force=false){lastOp={...op};const frame=schematicFrame(op),key=op.phase+':'+frame.degree+':'+frame.pulseStep+':'+!!op.paused+':'+chosen+':'+filter;if(key===lastKey&&!force)return;lastKey=key;
+ function update(op,force=false){lastOp={...op};const frame=schematicFrame(op),key=op.phase+':'+frame.degree+':'+frame.pulseStep+':'+!!op.paused+':'+chosen+':'+filter+':'+thermal+':'+stoppedServices;if(key===lastKey&&!force)return;lastKey=key;
   const progress=frame.pulseStep/19;panel.style.setProperty('--edu-arrow-offset',(-3+6*progress).toFixed(3)+'px');panel.style.setProperty('--edu-arrow-opacity',(.45+.55*progress).toFixed(3));
-  const active=register.fluid_edges.filter(e=>edgeState(register,e,op,{filter}));const ids=new Set(active.map(e=>e.id));for(const [id,b] of cards){const n=active.filter(e=>sys(e)===id).length;const moving=id==='MECH'&&['cranking','running'].includes(op.phase);b.dataset.active=n||moving?'1':'0';const label=register.systems[id].label+' · '+(id==='MECH'?frame.mechanicalStatus:(n?n+' jalur aktif':'tidak aktif'));if(b.textContent!==label)b.textContent=label;}
+  const active=register.fluid_edges.filter(e=>edgeState(register,e,op,options()));const ids=new Set(active.map(e=>e.id));for(const [id,b] of cards){const n=active.filter(e=>sys(e)===id).length;const moving=id==='MECH'&&['cranking','running'].includes(op.phase);b.dataset.active=n||moving?'1':'0';const label=register.systems[id].label+' · '+(id==='MECH'?frame.mechanicalStatus:(n?n+' jalur aktif':'tidak aktif'));if(b.textContent!==label)b.textContent=label;}
   for(const [e,row] of rows){row.dataset.active=ids.has(e.id)?'1':'0';row.dataset.playing=op.paused?'0':'1';}stateLabel.textContent=(phaseKey[op.phase]||'STOPPED')+(op.paused?' · JEDA':'')+' · '+(frame.degree===null?'fase tidak tersedia':frame.degree+'° model');}
- render();update(session.operation.state,true);return {update,drawIndicators:()=>indicators?.draw(lastOp,filter),dispose:()=>{indicators?.dispose();panel.remove();},probe:()=>({system:chosen,filter,active:register.fluid_edges.filter(e=>edgeState(register,e,lastOp,{filter})).map(e=>e.id),modelIndicators:indicators?.probe()||[],phase:lastOp.phase,paused:!!lastOp.paused})};
+ render();update(session.operation.state,true);return {update,drawIndicators:()=>indicators?.draw(lastOp,options()),dispose:()=>{indicators?.dispose();panel.remove();},probe:()=>({system:chosen,filter,thermal,stoppedServices,active:register.fluid_edges.filter(e=>edgeState(register,e,lastOp,options())).map(e=>e.id),modelIndicators:indicators?.probe()||[],phase:lastOp.phase,paused:!!lastOp.paused})};
 }
-root.OrangMesinEducationalSystems={validate,edgeState,activeModelAnchors,schematicFrame,selectModelReference,mount};
+root.OrangMesinEducationalSystems={validate,edgeState,activeModelAnchors,schematicFrame,selectModelReference,supportsServiceOptions,mount};
 })(globalThis);

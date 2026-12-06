@@ -3,6 +3,16 @@
 'use strict';
 const phaseKey={stopped:'STOPPED',prelube:'PRELUBE',engaging:'PRELUBE',cranking:'CRANKING',running:'RUNNING',cooldown:'COOLDOWN'};
 const cycleTypes={cylinder_intake:'intake',cylinder_exhaust:'exhaust',cylinder_injection:'injection'};
+// Render-only progress derived from the existing operation state; no timer, animation clock or accumulated state.
+function cycleAngle(crank){return Number.isFinite(crank)?((crank%720)+720)%720:null;}
+function schematicFrame(op){
+ const angle=cycleAngle(op.crank),moving=['cranking','running'].includes(op.phase);
+ const elapsed=Number.isFinite(op.elapsed)?Math.max(0,op.elapsed):0;
+ // Twenty bounded visual steps; one pulse per 60 model degrees (720 closes exactly).
+ // Stationary preparation uses the operation phase's elapsed time, not wall time.
+ const progress=moving?(angle??0)/60:op.phase==='stopped'?0:elapsed*1.5;
+ return {degree:angle===null?null:Math.floor(angle),pulseStep:Math.min(19,Math.floor((progress%1)*20)),mechanicalStatus:moving?(op.paused?'JEDA':'BERGERAK'):'DIAM'};
+}
 function validate(register){
  if(register?.schema!=='om.educational-system-register.v1'||!register.nodes||!register.systems||!Array.isArray(register.fluid_edges)||!register.display_scenarios)throw Error('Register edukatif tidak valid.');
  for(const e of register.fluid_edges)if(!register.nodes[e.from]||!register.nodes[e.to]||e.representation!=='SCHEMATIC_ONLY'||e.world_path!==null)throw Error('Rute skematik tidak valid: '+e.id);
@@ -15,7 +25,7 @@ function edgeState(register,e,op,options={filter:'A',prelubeStopped:false}){
  if(!(register.display_scenarios[phase]?.active||[]).includes(e.activity))return false;
  if(e.activity==='conditional_leak')return false;
  if(e.condition==='selected_filter_A'&&options.filter!=='A'||e.condition==='selected_filter_B'&&options.filter!=='B')return false;
- const kind=cycleTypes[e.activity];if(kind){const cyl=(e.from+' '+e.to).match(/C0[1-6]/)?.[0];const angle=((Math.floor(Number(op.crank)||0)%720)+720)%720;return !!cyl&&register.phaseBinding.gates[cyl][kind][angle]==='1';}
+ const kind=cycleTypes[e.activity];if(kind){const cyl=(e.from+' '+e.to).match(/C0[1-6]/)?.[0];const angle=cycleAngle(op.crank);return !!cyl&&angle!==null&&register.phaseBinding.gates[cyl][kind][Math.floor(angle)]==='1';}
  return true;
 }
 
@@ -85,7 +95,7 @@ function mount({register,session,container,onAnchor,modelView}){
  const colors=systemColors,indicators=modelView?mountIndicators({register,session,modelView}):null;
  function el(tag,text,parent){const n=doc.createElement(tag);if(text)n.textContent=text;if(parent)parent.append(n);return n;}
  const panel=el('div','',container);panel.className='om-education-systems';
- const style=el('style','',panel);style.textContent='.om-education-systems{font-size:12px;min-width:0}.om-edu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.om-edu-grid button{min-height:44px;text-align:left;white-space:normal;overflow-wrap:anywhere;border-left:3px solid var(--edu-color)}.om-edu-grid button[data-active="1"]{box-shadow:inset 0 0 0 1px var(--edu-color)}.om-edu-edges{display:grid;gap:4px;max-height:245px;overflow:auto}.om-edu-edge{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);align-items:center;gap:3px;opacity:.55}.om-edu-edge[data-active="1"]{opacity:1}.om-edu-edge button{min-height:42px;white-space:normal;overflow-wrap:anywhere;font-size:11px;text-align:left}.om-edu-arrow{text-align:center;font-weight:bold;color:var(--edu-color)}.om-edu-edge[data-active="1"][data-playing="1"] .om-edu-arrow{animation:omEduPulse .65s linear infinite alternate}@keyframes omEduPulse{from{opacity:.45;transform:translateX(-3px)}to{opacity:1;transform:translateX(3px)}}@media(prefers-reduced-motion:reduce){.om-edu-arrow{animation:none!important}}';
+ const style=el('style','',panel);style.textContent='.om-education-systems{font-size:12px;min-width:0}.om-edu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.om-edu-grid button{min-height:44px;text-align:left;white-space:normal;overflow-wrap:anywhere;border-left:3px solid var(--edu-color)}.om-edu-grid button[data-active="1"]{box-shadow:inset 0 0 0 1px var(--edu-color)}.om-edu-edges{display:grid;gap:4px;max-height:245px;overflow:auto}.om-edu-edge{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);align-items:center;gap:3px;opacity:.55}.om-edu-edge[data-active="1"]{opacity:1}.om-edu-edge button{min-height:42px;white-space:normal;overflow-wrap:anywhere;font-size:11px;text-align:left}.om-edu-arrow{text-align:center;font-weight:bold;color:var(--edu-color)}.om-edu-edge[data-active="1"] .om-edu-arrow{opacity:var(--edu-arrow-opacity,1);transform:translateX(var(--edu-arrow-offset,0px))}@media(prefers-reduced-motion:reduce){.om-edu-arrow{transform:none!important;opacity:1!important}}';
  el('p','SKEMA EDUKATIF · bukan jalur pipa atau lumen OEM. Pilih komponen untuk melihat model.',panel);
  const grid=el('div','',panel);grid.className='om-edu-grid';const cards=new Map();
  for(const [id,s] of Object.entries(register.systems)){const b=el('button',s.label,grid);b.type='button';b.style.setProperty('--edu-color',colors[id]||'#ddd');b.setAttribute('aria-pressed','false');b.onclick=()=>{chosen=id;render();update(lastOp,true);};cards.set(id,b);}
@@ -98,10 +108,11 @@ function mount({register,session,container,onAnchor,modelView}){
   for(const [id,b] of cards)b.setAttribute('aria-pressed',String(id===chosen));
   if(chosen==='MECH'){el('p','Hubungan mekanis tetap (bukan indikasi bahwa setiap bagian bergerak). Status aktual demo ditampilkan pada kartu MECH.',edges);for(const d of register.dependencies.filter(d=>register.nodes[d.from]?.system==='MECH'||register.nodes[d.to]?.system==='MECH')){const row=el('div','',edges);row.className='om-edu-edge';row.style.setProperty('--edu-color',colors.MECH);row.style.opacity='1';row.dataset.active='0';row.dataset.playing='0';btn(d.from,row);const a=el('span','→',row);a.className='om-edu-arrow';btn(d.to,row);row.title=d.note||d.kind;}return;}
   for(const e of register.fluid_edges.filter(e=>sys(e)===chosen)){const row=el('div','',edges);row.className='om-edu-edge';row.style.setProperty('--edu-color',colors[chosen]);btn(e.from,row);const arrow=el('span','→',row);arrow.className='om-edu-arrow';btn(e.to,row);row.title=e.condition||'Arah logis';rows.push([e,row]);}}
- function update(op,force=false){lastOp={...op};const key=op.phase+':'+Math.floor(op.crank||0)+':'+!!op.paused+':'+chosen+':'+filter;if(key===lastKey&&!force)return;lastKey=key;
-  const active=register.fluid_edges.filter(e=>edgeState(register,e,op,{filter}));const ids=new Set(active.map(e=>e.id));for(const [id,b] of cards){const n=active.filter(e=>sys(e)===id).length;const moving=id==='MECH'&&['cranking','running'].includes(op.phase);b.dataset.active=n||moving?'1':'0';const label=register.systems[id].label+' · '+(id==='MECH'?(moving?'BERGERAK':'DIAM'):(n?n+' jalur aktif':'tidak aktif'));if(b.textContent!==label)b.textContent=label;}
-  for(const [e,row] of rows){row.dataset.active=ids.has(e.id)?'1':'0';row.dataset.playing=op.paused?'0':'1';}stateLabel.textContent=(phaseKey[op.phase]||'STOPPED')+(op.paused?' · JEDA':'')+' · '+(((Math.floor(op.crank||0)%720)+720)%720)+'° model';}
+ function update(op,force=false){lastOp={...op};const frame=schematicFrame(op),key=op.phase+':'+frame.degree+':'+frame.pulseStep+':'+!!op.paused+':'+chosen+':'+filter;if(key===lastKey&&!force)return;lastKey=key;
+  const progress=frame.pulseStep/19;panel.style.setProperty('--edu-arrow-offset',(-3+6*progress).toFixed(3)+'px');panel.style.setProperty('--edu-arrow-opacity',(.45+.55*progress).toFixed(3));
+  const active=register.fluid_edges.filter(e=>edgeState(register,e,op,{filter}));const ids=new Set(active.map(e=>e.id));for(const [id,b] of cards){const n=active.filter(e=>sys(e)===id).length;const moving=id==='MECH'&&['cranking','running'].includes(op.phase);b.dataset.active=n||moving?'1':'0';const label=register.systems[id].label+' · '+(id==='MECH'?frame.mechanicalStatus:(n?n+' jalur aktif':'tidak aktif'));if(b.textContent!==label)b.textContent=label;}
+  for(const [e,row] of rows){row.dataset.active=ids.has(e.id)?'1':'0';row.dataset.playing=op.paused?'0':'1';}stateLabel.textContent=(phaseKey[op.phase]||'STOPPED')+(op.paused?' · JEDA':'')+' · '+(frame.degree===null?'fase tidak tersedia':frame.degree+'° model');}
  render();update(session.operation.state,true);return {update,drawIndicators:()=>indicators?.draw(lastOp,filter),dispose:()=>{indicators?.dispose();panel.remove();},probe:()=>({system:chosen,filter,active:register.fluid_edges.filter(e=>edgeState(register,e,lastOp,{filter})).map(e=>e.id),modelIndicators:indicators?.probe()||[],phase:lastOp.phase,paused:!!lastOp.paused})};
 }
-root.OrangMesinEducationalSystems={validate,edgeState,activeModelAnchors,mount};
+root.OrangMesinEducationalSystems={validate,edgeState,activeModelAnchors,schematicFrame,mount};
 })(globalThis);

@@ -19,3 +19,25 @@ test('model indicators are concurrent, layer-bound, phase-gated and never invent
  assert.deepEqual(activeModelAnchors(a,{...run,crank:1},'exterior').map(v=>v.nodeId),['filter']);
  assert.deepEqual(activeModelAnchors(a,run,'internal','A',1).map(v=>v.system),['FO','LO']);
 });
+
+test('schematic progress is phase-bound, deterministic at pause/resume and closes at 720 degrees',()=>{
+ const {schematicFrame}=globalThis.OrangMesinEducationalSystems;
+ const run={phase:'running',crank:127,elapsed:3,paused:false};
+ const frame=schematicFrame(run);
+ assert.deepEqual(frame,{degree:127,pulseStep:2,mechanicalStatus:'BERGERAK'});
+ assert.deepEqual(schematicFrame({...run,paused:true}),{...frame,mechanicalStatus:'JEDA'});
+ assert.deepEqual(schematicFrame({...run,crank:847,elapsed:99}),frame);
+ assert.equal(schematicFrame({...run,crank:145}).pulseStep,8);
+ assert.deepEqual(schematicFrame({...run,crank:720}),schematicFrame({...run,crank:0}));
+ assert.deepEqual(schematicFrame({...run,crank:-1}),schematicFrame({...run,crank:719}));
+ assert.equal(schematicFrame({...run,phase:'stopped'}).pulseStep,0);
+ assert.equal(schematicFrame({...run,phase:'prelube',elapsed:0.2}).pulseStep,6);
+ assert.notEqual(schematicFrame({...run,phase:'prelube',elapsed:0.3}).pulseStep,6);
+});
+test('nonfinite crank never opens a cylinder gate or pretends the angle is zero',()=>{
+ const {schematicFrame}=globalThis.OrangMesinEducationalSystems;
+ for(const crank of [undefined,NaN,Infinity,-Infinity,'0',null]){
+  assert.equal(edgeState(r,edge,{phase:'running',crank}),false);
+  assert.equal(schematicFrame({phase:'running',crank}).degree,null);
+ }
+});

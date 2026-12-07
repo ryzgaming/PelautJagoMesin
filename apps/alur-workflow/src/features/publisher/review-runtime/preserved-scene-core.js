@@ -306,6 +306,29 @@ function hiMSENExplodeOffset(entry,isolated=false){
   return null;
 }
 
+// HiMSEN: keep logical selection separate from hierarchy carriers.
+function applyHiMSENVisibility(entries, state, isInAssembly) {
+  const carriers = new Set();
+  for (const e of entries) {
+    e.reviewActive = e.layer === state.layer && (!state.isolated || isInAssembly(e, state.isolated));
+    if (e.reviewActive) for (let o = e.obj; o && !carriers.has(o); o = o.parent) carriers.add(o);
+  }
+  for (const e of entries) {
+    e.obj.visible = carriers.has(e.obj);
+    for (const m of e.meshes) m.mesh.material.visible = e.reviewActive && m.visible !== false;
+  }
+}
+function reviewEntryVisible(e) { return e.reviewActive !== false && e.obj.visible; }
+function reviewMeshVisible(mesh) {
+  for (let o = mesh; o; o = o.parent) if (o.visible === false) return false;
+  return mesh.material.visible !== false && mesh.material.opacity !== 0;
+}
+function hiMSENPick(entries,state,isInAssembly,ray) {
+  const targets = entries.filter(v => v.layer === state.layer && reviewEntryVisible(v) && (!state.isolated || isInAssembly(v,state.isolated))).flatMap(v => v.meshes.filter(({mesh}) => reviewMeshVisible(mesh)).map(({mesh}) => mesh));
+  const hits = ray.intersectObjects(targets, false).filter(h => h.object.userData.entry);
+  return state.xray ? hits.find(h => !h.object.userData.entry.shell) || hits[0] : hits[0];
+}
+
 async function createSession({T,stage,sim,scene,renderer,canvas,camera,controls,payload,onChange=()=>{},onSelect=()=>{}}) {
   const manifest=payload.manifest, data=payload.files[manifest.inventory], hiMSEN=manifest.id==='himsen-6h21-32';
   if(!data?.nodes)throw Error('Inventaris model tidak tersedia.');
@@ -368,7 +391,7 @@ async function createSession({T,stage,sim,scene,renderer,canvas,camera,controls,
         m.material.metalness = 0.08;
         m.material.roughness = 0.32;
       }
-      entry.meshes.push({ mesh: m, opacity: m.material.opacity, transparent: m.material.transparent, color: m.material.color?.clone() });
+      entry.meshes.push({ mesh: m, opacity: m.material.opacity, transparent: m.material.transparent, visible: m.material.visible, color: m.material.color?.clone() });
       m.userData.entry = entry;
     });
     entries.push(entry);
@@ -401,9 +424,10 @@ async function createSession({T,stage,sim,scene,renderer,canvas,camera,controls,
   function apply() {
     motion?.apply(operation.state.crank);
     channels?.apply();
+    if (hiMSEN && layerViews) applyHiMSENVisibility(entries, state, isInAssembly);
     for (const e of entries) {
       const active = (!layerViews||e.layer===state.layer)&&(!state.isolated || isInAssembly(e, state.isolated));
-      e.obj.visible = active;
+      if (!(hiMSEN && layerViews)) e.obj.visible = active;
       let v = [0, 0, 0];
       if (state.spread) {
         const meta = state.isolated ? e.meta.explosion || e.meta : groupMeta.get(e.group);
@@ -442,11 +466,18 @@ async function createSession({T,stage,sim,scene,renderer,canvas,camera,controls,
   function frame() {
     root.updateMatrixWorld(true);
     const box = new T.Box3();
-    for (const e of entries) if (e.obj.visible) box.expandByObject(e.obj);
+    if (hiMSEN && layerViews) {
+      for (const e of entries) if (reviewEntryVisible(e)) for (const { mesh } of e.meshes) {
+        if (!reviewMeshVisible(mesh)) continue;
+        if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox();
+        box.union(mesh.geometry.boundingBox.clone().applyMatrix4(mesh.matrixWorld));
+      }
+    } else for (const e of entries) if (e.obj.visible) box.expandByObject(e.obj);
     if (box.isEmpty()) return;
     const center = box.getCenter(new T.Vector3()), direction = (camera.aspect < 1 ? new T.Vector3(-1, .45, .35) : new T.Vector3(-0.6, 0.32, 0.74)).normalize(), right = new T.Vector3(0, 1, 0).cross(direction).normalize(), up = direction.clone().cross(right).normalize(), tan = Math.tan(camera.fov * Math.PI / 360);
     let distance = 0;
-    for (const e of entries) if (e.obj.visible) for (const { mesh } of e.meshes) {
+    for (const e of entries) if (hiMSEN && layerViews ? reviewEntryVisible(e) : e.obj.visible) for (const { mesh } of e.meshes) {
+      if (hiMSEN && layerViews && !reviewMeshVisible(mesh)) continue;
       if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox();
       const bounds = mesh.geometry.boundingBox;
       for (const x of [bounds.min.x, bounds.max.x]) for (const y of [bounds.min.y, bounds.max.y]) for (const z of [bounds.min.z, bounds.max.z]) {
@@ -485,8 +516,9 @@ async function createSession({T,stage,sim,scene,renderer,canvas,camera,controls,
     if (!pointers.size) multiTouch = false;
     if (!pointer || blocked || Math.hypot(e.clientX - pointer.x, e.clientY - pointer.y) > 6) return;
     const r = canvas.getBoundingClientRect(), ray = new T.Raycaster();
+    if (hiMSEN && layerViews && (![r.width,r.height,r.left,r.top,e.clientX,e.clientY].every(Number.isFinite) || r.width < 1 || r.height < 1 || e.clientX < r.left || e.clientX >= r.right || e.clientY < r.top || e.clientY >= r.bottom)) return;
     ray.setFromCamera(new T.Vector2((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2), camera);
-    const hit = ray.intersectObjects(entries.filter((v) => v.obj.visible && !(state.xray && v.shell)).flatMap((v) => v.meshes.map((m) => m.mesh)), false)[0];
+    const hit = hiMSEN && layerViews ? hiMSENPick(entries,state,isInAssembly,ray) : ray.intersectObjects(entries.filter((v) => v.obj.visible && !(state.xray && v.shell)).flatMap((v) => v.meshes.map((m) => m.mesh)), false)[0];
     if (hit?.object.userData.entry) {
       select(hit.object.userData.entry.id);
       onSelect(hit.object.userData.entry);

@@ -103,7 +103,7 @@ function edgeState(register,e,op,options={filter:'A'}){
 const systemColors={LO:'#f5b66b',HT:'#ff8b83',LT:'#53c9fd',FO:'#e9ce68',AIR:'#86e4ed',EXH:'#b9b0a7',START:'#d3b0ff',MECH:'#8ee7aa'};
 // Stable model references are only usable when the candidate actually exposes the ID on the declared layer.
 function validAnchor(a){return !!a&&typeof a.node_id==='string'&&!!a.node_id&&['exterior','internal'].includes(a.asset);}
-function entryVisible(entry){if(!entry?.obj)return false;for(let o=entry.obj;o;o=o.parent)if(!o.visible)return false;return true;}
+function entryVisible(entry){if(!entry?.obj||entry.reviewActive===false)return false;for(let o=entry.obj;o;o=o.parent)if(!o.visible)return false;return true;}
 function selectModelReference(node,layer,entries,onAnchor){
  const anchors=node?.anchors||[],seen=new Set();let hidden=false;
  // Prefer the active layer to avoid unnecessary setLayer(), which resets isolate/spread/selection.

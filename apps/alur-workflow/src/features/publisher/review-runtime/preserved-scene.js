@@ -34,6 +34,21 @@ function placeDiagramMarkers(points,w,h){
  }
  return placed;
 }
+function hiMSENMarkerPoint(T,entry,layer){
+ if(!entry||entry.layer!==layer||entry.reviewActive===false)return null;
+ const box=new T.Box3();
+ for(const {mesh} of entry.meshes){
+  if(!mesh)continue;
+  let visible=true;for(let o=mesh;o;o=o.parent)if(o.visible===false){visible=false;break;}
+  const materials=Array.isArray(mesh.material)?mesh.material:[mesh.material];
+  if(!visible||!materials.some(m=>m&&m.visible!==false&&m.opacity!==0))continue;
+  if(!mesh.geometry.boundingBox)mesh.geometry.computeBoundingBox();
+  const local=mesh.geometry.boundingBox;if(!local||local.isEmpty())continue;
+  box.union(local.clone().applyMatrix4(mesh.matrixWorld));
+ }
+ if(box.isEmpty())return null;
+ const p=box.getCenter(new T.Vector3());return [p.x,p.y,p.z].every(Number.isFinite)?p:null;
+}
 async function mount(host){
  const {T,stage,sim,scene,renderer,canvas,camera,controls}=host,$=id=>document.getElementById(id),payload=root.__omPreservedScene;
  const educational=!!payload.manifest.educationalSystems;let educationPanel=null;
@@ -146,7 +161,9 @@ async function mount(host){
  controls.addEventListener('change',()=>{lastLabel=0;dirty=true;});for(const event of ['click','input','change'])document.addEventListener(event,()=>{dirty=true;},true);
  function drawMarkers(){
   if(!assembly)return;const w=stage.clientWidth,h=stage.clientHeight,buttons=[...$('callouts').querySelectorAll('button')],svg=$('callouts').querySelector('svg');
-  const points=buttons.map(b=>{const e=byId.get(b.dataset.part),point=new T.Box3().setFromObject(e.obj).getCenter(new T.Vector3()),q=binding.project(T,camera,point,w,h);return {id:b.dataset.part,...q,on:!!q?.on};});
+  const ownMarkers=educational&&payload.manifest.id==='himsen-6h21-32';
+  if(ownMarkers)session.root.updateMatrixWorld(true);
+  const points=buttons.map(b=>{const e=byId.get(b.dataset.part),point=ownMarkers?hiMSENMarkerPoint(T,e,session.state.layer):new T.Box3().setFromObject(e.obj).getCenter(new T.Vector3()),q=point&&binding.project(T,camera,point,w,h);return {id:b.dataset.part,...q,on:!!q?.on};});
   const placed=new Map(placeDiagramMarkers(points,w,h).map(p=>[p.id,p]));svg.setAttribute('viewBox','0 0 '+w+' '+h);
   for(let i=0;i<buttons.length;i++){const b=buttons[i],p=placed.get(b.dataset.part),line=svg.children[i];b.hidden=!p;line.style.display=p?'':'none';if(!p)continue;
    b.style.left=p.x+'px';b.style.top=p.y+'px';const dx=p.anchorX-p.x,dy=p.anchorY-p.y,d=Math.hypot(dx,dy);

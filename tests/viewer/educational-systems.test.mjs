@@ -233,3 +233,28 @@ test('mounted indicators refill display slots after off-screen, clipped and coll
  session.state.layer='internal';api.update({...op,phase:'stopped'});api.drawIndicators();assert.deepEqual(api.probe().modelIndicators,[]);
  api.dispose();
 });
+
+test('HiMSEN starter power follows the operation phase, distinct from fluid routes',()=>{
+ const {mount,mechanicalPowerActive}=globalThis.OrangMesinEducationalSystems;
+ class El{constructor(tag,doc){this.tag=tag;this.ownerDocument=doc;this.children=[];this.style={setProperty(){}};this.dataset={};this.textContent='';}append(...nodes){this.children.push(...nodes);}replaceChildren(){this.children=[];}setAttribute(){}remove(){}}
+ const doc={createElement(tag){return new El(tag,doc);}},container=doc.createElement('div');
+ const make=(from,to,source,active_scenarios)=>({from,to,source,active_scenarios,kind:'mechanical_power'});
+ const starter=[make('start.motor','mech.rim','START',['CRANKING']),make('mech.rim','mech.flywheel','START',['CRANKING']),make('mech.flywheel','mech.crank','START',['CRANKING'])];
+ const timing=make('mech.crank','mech.gear','MECH',['CRANKING','RUNNING']),generator=make('mech.crank','mech.flywheel','ENGINE',['RUNNING']);
+ const dependencies=[...starter,timing,generator,{from:'mech.crank',to:'mech.gear',kind:'mechanical_dependency'}];
+ const n=Object.fromEntries([...new Set(dependencies.flatMap(d=>[d.from,d.to]))].map(id=>[id,{label:id,system:id.startsWith('start.')?'START':'MECH',anchors:[]}]));
+ const fixture={...r,engine:'HiMSEN 6H21/32',nodes:n,systems:{LO:{label:'LO',medium:'LO'},START:{label:'START',medium:'START_AIR'},MECH:{label:'MECH',medium:'POWER'}},fluid_edges:[{...edge,id:'air',from:'start.motor',to:'mech.rim',medium:'START_AIR',activity:'cranking_only'}],dependencies};
+ const view=mount({register:fixture,session:{state:{layer:'internal'},operation:{state:{phase:'stopped',crank:0}},entries:[]},container,onAnchor:()=>false});
+ const all=e=>[e,...e.children.flatMap(all)],click=label=>all(container).find(e=>e.tag==='button'&&e.textContent.startsWith(label+' ·')).onclick();
+ const power=()=>all(container).filter(e=>e.children.some(c=>c.textContent==='⇢'));
+ const states=()=>power().map(e=>[e.dataset.active,e.dataset.playing]);
+ click('START');assert.equal(power().length,3);assert.deepEqual(states(),Array(3).fill(['0','0']));
+ view.update({phase:'cranking',crank:120});assert.deepEqual(states(),Array(3).fill(['1','1']));assert.deepEqual(view.probe().active,['air']);
+ view.update({phase:'cranking',crank:120,paused:true});assert.deepEqual(states(),Array(3).fill(['1','0']));
+ view.update({phase:'running',crank:240});assert.deepEqual(states(),Array(3).fill(['0','0']));assert.deepEqual(view.probe().active,[]);
+ click('MECH');assert.deepEqual(states(),[['0','0'],['0','0'],['0','0'],['1','1'],['1','1']]);
+ view.update({phase:'cranking',crank:0});assert.deepEqual(states(),[['1','1'],['1','1'],['1','1'],['1','1'],['0','0']]);
+ for(const phase of ['stopped','prelube','engaging','cooldown']){view.update({phase,crank:0});assert.deepEqual(states(),Array(5).fill(['0','0']));}
+ assert.equal(mechanicalPowerActive(fixture,{...starter[0],active_scenarios:['RUNNING']},{phase:'running'}),false);
+ assert.equal(mechanicalPowerActive({...fixture,engine:'Other'},starter[0],{phase:'cranking'}),false);
+});

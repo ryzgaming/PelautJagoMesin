@@ -19,6 +19,12 @@ function validate(register){
  for(let n=1;n<=6;n++)for(const k of Object.values(cycleTypes))if(!/^[01]{720}$/.test(register.phaseBinding?.gates?.['C0'+n]?.[k]||''))throw Error('Fase silinder tidak tersedia.');
  return register;
 }
+// Explicit HiMSEN mechanical-power edges are qualitative, not a driver or lumen.
+function mechanicalPowerActive(register,d,op){
+ if(register.engine!=='HiMSEN 6H21/32'||d.kind!=='mechanical_power'||!register.nodes[d.from]||!register.nodes[d.to]||!Array.isArray(d.active_scenarios))return false;
+ if(!['cranking','running'].includes(op.phase)||!d.active_scenarios.includes(phaseKey[op.phase]))return false;
+ return d.source!=='START'||op.phase==='cranking';
+}
 function baseEdgeState(register,e,op,options={filter:'A',prelubeStopped:false}){
  const phase=phaseKey[op.phase];if(!phase)return false;
  if(phase==='STOPPED'&&!options.prelubeStopped)return false;
@@ -213,21 +219,27 @@ function mount({register,session,container,onAnchor,modelView}){
  ltButton.onclick=()=>{if(!coolingSupported)return;lt=ltModes[(ltModes.indexOf(lt)+1)%ltModes.length];coolingLabels();update(lastOp,true);};
  coolingLabels();
  const coolingNote=el('p','Varian edukatif, bukan setelan thermostat atau suhu aktual. Pompa LT internal opsional hanya saat poros bergerak; susunan CAC/LOC aktual belum diketahui.',panel);
- const edges=el('div','',panel);edges.className='om-edu-edges';const notice=el('p','',panel);let rows=[];
+ const edges=el('div','',panel);edges.className='om-edu-edges';const notice=el('p','',panel);let rows=[],powerRows=[];
+ const himsenPower=register.engine==='HiMSEN 6H21/32';
+ function powerRow(d){const row=el('div','',edges);row.className='om-edu-edge';row.style.setProperty('--edu-color',colors.MECH);btn(d.from,row);const arrow=el('span','⇢',row);arrow.className='om-edu-arrow';btn(d.to,row);row.title=(d.note||d.kind)+' · transfer daya skematik, bukan jalur fluida';powerRows.push([d,row,arrow]);}
  function anchor(id){const result=selectModelReference(register.nodes[id],session.state.layer,entries,onAnchor);
   if(result.status==='selected')notice.textContent='Referensi model: '+register.nodes[id].label+' · '+(result.anchor.asset==='internal'?'Dalam':'Luar');
   else notice.textContent=result.status==='hidden'?'Referensi model tersembunyi; keluar dari isolasi untuk melihatnya.':'Komponen skematik; posisi 3D belum tersedia pada kandidat ini.';}
  function btn(id,parent){const b=el('button',register.nodes[id].label,parent);b.type='button';b.onclick=()=>anchor(id);return b;}
  function sys(e){return Object.keys(register.systems).find(k=>register.systems[k].medium===e.medium);}
- function render(){head.textContent=register.systems[chosen].label;desc.textContent=register.systems[chosen].description;selector.hidden=chosen!=='LO';thermalButton.hidden=!servicesSupported||chosen!=='LO';serviceButton.hidden=serviceNote.hidden=!servicesSupported||!['LO','FO'].includes(chosen);htButton.hidden=!coolingSupported||chosen!=='HT';ltButton.hidden=!coolingSupported||chosen!=='LT';coolingNote.hidden=!coolingSupported||!['HT','LT'].includes(chosen);notice.textContent='';edges.replaceChildren();rows=[];
+ function render(){head.textContent=register.systems[chosen].label;desc.textContent=register.systems[chosen].description;selector.hidden=chosen!=='LO';thermalButton.hidden=!servicesSupported||chosen!=='LO';serviceButton.hidden=serviceNote.hidden=!servicesSupported||!['LO','FO'].includes(chosen);htButton.hidden=!coolingSupported||chosen!=='HT';ltButton.hidden=!coolingSupported||chosen!=='LT';coolingNote.hidden=!coolingSupported||!['HT','LT'].includes(chosen);notice.textContent='';edges.replaceChildren();rows=[];powerRows=[];
   for(const [id,b] of cards)b.setAttribute('aria-pressed',String(id===chosen));
-  if(chosen==='MECH'){el('p','Hubungan mekanis tetap (bukan indikasi bahwa setiap bagian bergerak). Status aktual demo ditampilkan pada kartu MECH.',edges);for(const d of register.dependencies.filter(d=>register.nodes[d.from]?.system==='MECH'||register.nodes[d.to]?.system==='MECH')){const row=el('div','',edges);row.className='om-edu-edge';row.style.setProperty('--edu-color',colors.MECH);row.style.opacity='1';row.dataset.active='0';row.dataset.playing='0';btn(d.from,row);const a=el('span','→',row);a.className='om-edu-arrow';btn(d.to,row);row.title=d.note||d.kind;}return;}
-  for(const e of register.fluid_edges.filter(e=>sys(e)===chosen&&(coolingSupported||!newCoolingIds.includes(e.id)))){const row=el('div','',edges);row.className='om-edu-edge';row.style.setProperty('--edu-color',colors[chosen]);btn(e.from,row);const arrow=el('span','→',row);arrow.className='om-edu-arrow';btn(e.to,row);row.title=e.condition||'Arah logis';rows.push([e,row]);}}
+  if(chosen==='MECH'){el('p',himsenPower?'Transfer daya skematik mengikuti fase demo; hubungan tetap bukan bukti gerakan setiap bagian.':'Hubungan mekanis tetap (bukan indikasi bahwa setiap bagian bergerak). Status aktual demo ditampilkan pada kartu MECH.',edges);for(const d of register.dependencies.filter(d=>register.nodes[d.from]?.system==='MECH'||register.nodes[d.to]?.system==='MECH')){if(himsenPower&&d.kind==='mechanical_power'){powerRow(d);continue;}const row=el('div','',edges);row.className='om-edu-edge';row.style.setProperty('--edu-color',colors.MECH);row.style.opacity='1';row.dataset.active='0';row.dataset.playing='0';btn(d.from,row);const a=el('span','→',row);a.className='om-edu-arrow';btn(d.to,row);row.title=d.note||d.kind;}return;}
+  for(const e of register.fluid_edges.filter(e=>sys(e)===chosen&&(coolingSupported||!newCoolingIds.includes(e.id)))){const row=el('div','',edges);row.className='om-edu-edge';row.style.setProperty('--edu-color',colors[chosen]);btn(e.from,row);const arrow=el('span','→',row);arrow.className='om-edu-arrow';btn(e.to,row);row.title=e.condition||'Arah logis';rows.push([e,row]);}
+  if(himsenPower&&chosen==='START'){const starter=(register.dependencies||[]).filter(d=>d.kind==='mechanical_power'&&d.source==='START'&&register.nodes[d.from]&&register.nodes[d.to]);if(starter.length){el('p','⇢ Transfer daya skematik: starter ke poros engkol. Gear engagement belum terverifikasi.',edges);for(const d of starter)powerRow(d);}}
+ }
  function update(op,force=false){lastOp={...op};const frame=schematicFrame(op),key=op.phase+':'+frame.degree+':'+frame.pulseStep+':'+!!op.paused+':'+chosen+':'+filter+':'+thermal+':'+stoppedServices+':'+ht+':'+lt;if(key===lastKey&&!force)return;lastKey=key;
   const progress=frame.pulseStep/19;panel.style.setProperty('--edu-arrow-offset',(-3+6*progress).toFixed(3)+'px');panel.style.setProperty('--edu-arrow-opacity',(.45+.55*progress).toFixed(3));
   const active=register.fluid_edges.filter(e=>edgeState(register,e,op,options()));const ids=new Set(active.map(e=>e.id));for(const [id,b] of cards){const n=active.filter(e=>sys(e)===id).length;const moving=id==='MECH'&&['cranking','running'].includes(op.phase);b.dataset.active=n||moving?'1':'0';const label=register.systems[id].label+' · '+(id==='MECH'?frame.mechanicalStatus:(n?n+' jalur aktif':'tidak aktif'));if(b.textContent!==label)b.textContent=label;}
-  for(const [e,row] of rows){row.dataset.active=ids.has(e.id)?'1':'0';row.dataset.playing=op.paused?'0':'1';}stateLabel.textContent=(phaseKey[op.phase]||'STOPPED')+(op.paused?' · JEDA':'')+' · '+(frame.degree===null?'fase tidak tersedia':frame.degree+'° model');}
+  for(const [e,row] of rows){row.dataset.active=ids.has(e.id)?'1':'0';row.dataset.playing=op.paused?'0':'1';}
+  for(const [d,row,arrow] of powerRows){const on=mechanicalPowerActive(register,d,op);row.dataset.active=on?'1':'0';row.dataset.playing=on&&!op.paused?'1':'0';arrow.setAttribute('aria-label',on?(op.paused?'Transfer daya skematik dijeda':'Transfer daya skematik aktif'):'Transfer daya skematik tidak aktif');}
+  stateLabel.textContent=(phaseKey[op.phase]||'STOPPED')+(op.paused?' · JEDA':'')+' · '+(frame.degree===null?'fase tidak tersedia':frame.degree+'° model');}
  render();update(session.operation.state,true);return {update,drawIndicators:()=>indicators?.draw(lastOp,options()),dispose:()=>{indicators?.dispose();panel.remove();},probe:()=>({system:chosen,filter,thermal,stoppedServices,ht,lt,coolingSupported,active:register.fluid_edges.filter(e=>edgeState(register,e,lastOp,options())).map(e=>e.id),modelIndicators:indicators?.probe()||[],phase:lastOp.phase,paused:!!lastOp.paused})};
 }
-root.OrangMesinEducationalSystems={validate,edgeState,activeModelAnchors,schematicFrame,selectModelReference,supportsServiceOptions,supportsCoolingOptions,mount};
+root.OrangMesinEducationalSystems={validate,edgeState,mechanicalPowerActive,activeModelAnchors,schematicFrame,selectModelReference,supportsServiceOptions,supportsCoolingOptions,mount};
 })(globalThis);

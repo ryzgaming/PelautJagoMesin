@@ -202,10 +202,35 @@ function preserveNodeIds(gltf) {
 
 
 // Source animation on a non-rendered clone sharing geometry; one clock only.
-function createEmbeddedMotion(T,loaded,entries){
- const rigs=loaded.map(g=>{const mixer=new T.AnimationMixer(g.clone),clip=g.clip;const action=mixer.clipAction(clip);action.setLoop(T.LoopRepeat,Infinity).play();const tracks=new Set(clip.tracks.map(t=>T.PropertyBinding.parseTrackName(t.name).nodeName));const pairs=entries.flatMap(e=>{const source=g.objects.get(e.obj);return source?[{e,source}]:[];});let count=0;for(const {source} of pairs){for(let p=source;p;p=p.parent){if(tracks.has(p.name)||tracks.has(p.uuid)){count++;break;}}}return {mixer,clip,pairs,clone:g.clone,count};});
- return {count:rigs.reduce((n,r)=>n+r.count,0),apply(degree){const phase=((degree%720)+720)%720;for(const r of rigs){r.mixer.setTime(phase/720*r.clip.duration);r.clone.updateMatrixWorld(true);for(const {e,source} of r.pairs)e.poseWorld.copy(source.matrixWorld);}},dispose(){for(const r of rigs){r.mixer.stopAllAction();r.mixer.uncacheRoot(r.clone);}}};
+function createEmbeddedMotion(T,loaded,entries,syncMorphWeights=false){
+ const rigs=loaded.map(g=>{
+  const mixer=new T.AnimationMixer(g.clone),clip=g.clip;
+  const action=mixer.clipAction(clip);action.setLoop(T.LoopRepeat,Infinity).play();
+  const tracks=new Set(clip.tracks.map(t=>T.PropertyBinding.parseTrackName(t.name).nodeName));
+  const pairs=entries.flatMap(e=>{const source=g.objects.get(e.obj);return source?[{e,source}]:[];});
+  // The hidden source rig and displayed GLB share geometry, but each mesh has its own morph weights.
+  // Include primitive children even if they do not have a separate inventory entry.
+  const morphPairs=[];
+  if(syncMorphWeights)for(const [target,source] of g.objects){
+   const a=target.morphTargetInfluences,b=source.morphTargetInfluences;
+   if(a===undefined&&b===undefined)continue;
+   if(!Array.isArray(a)||!Array.isArray(b)||a===b||a.length!==b.length||!a.length||!a.every(Number.isFinite)||!b.every(Number.isFinite))throw Error('Hierarchy bobot morph HiMSEN tidak cocok.');
+   morphPairs.push({target:a,source:b});
+  }
+  let count=0;for(const {source} of pairs){for(let p=source;p;p=p.parent){if(tracks.has(p.name)||tracks.has(p.uuid)){count++;break;}}}
+  return {mixer,clip,pairs,morphPairs,clone:g.clone,count};
+ });
+ return {count:rigs.reduce((n,r)=>n+r.count,0),apply(degree){
+  const phase=((degree%720)+720)%720;
+  for(const r of rigs){
+   r.mixer.setTime(phase/720*r.clip.duration);
+   r.clone.updateMatrixWorld(true);
+   for(const {e,source} of r.pairs)e.poseWorld.copy(source.matrixWorld);
+   for(const {target,source} of r.morphPairs)for(let i=0;i<target.length;i++)target[i]=source[i];
+  }
+ },dispose(){for(const r of rigs){r.mixer.stopAllAction();r.mixer.uncacheRoot(r.clone);}}};
 }
+
 
 // HiMSEN R22 presentation profile, from the owner's existing R22 review candidate.
 // Only appearance and illustrative assembly separation; no geometry, OEM material or service claim.
@@ -401,7 +426,7 @@ async function createSession({T,stage,sim,scene,renderer,canvas,camera,controls,
   if (missing.length) throw Error("Node model tidak ditemukan: " + missing.join(", "));
   root.updateMatrixWorld(true);
   if(embedded.length&&manifest.motion)throw Error('Pilih satu sumber gerak.');
-  const audio = manifest.educationalSystems?null:window.OrangMesinAudio?.create(), operation = createOperation(), motion = embedded.length?createEmbeddedMotion(T,embedded,entries):manifest.motion ? createMotion(T, await read(manifest.motion), entries) : null;
+  const audio = manifest.educationalSystems?null:window.OrangMesinAudio?.create(), operation = createOperation(), motion = embedded.length?createEmbeddedMotion(T,embedded,entries,hiMSEN):manifest.motion ? createMotion(T, await read(manifest.motion), entries) : null;
   const channels = manifest.motionChannels ? createChannels(T, await read(manifest.motionChannels), entries) : null;
   const invParent = new T.Matrix4(), world = new T.Matrix4(), shift = new T.Vector3();
   let disposed = false, last = performance.now(), flow = null, fire = null, flowScope = null, flowRoutes = null, flowStarted = false;
@@ -654,5 +679,5 @@ async function createSession({T,stage,sim,scene,renderer,canvas,camera,controls,
 }
 
 
-window.OrangMesinPreservedCore={createSession,createMotion,cycleSample,createOperation,advanceTime,createChannels,pulseAmount,routeEnabled,preserveNodeIds,applyHiMSENLook,hiMSENExplodeOffset};
+window.OrangMesinPreservedCore={createSession,createMotion,cycleSample,createOperation,advanceTime,createChannels,pulseAmount,routeEnabled,preserveNodeIds,applyHiMSENLook,hiMSENExplodeOffset,createEmbeddedMotion};
 })(globalThis);

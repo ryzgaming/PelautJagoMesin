@@ -136,6 +136,8 @@
       "tools/gpt-production/docs/ROLE-PROMPTS.md",
       "tools/gpt-production/docs/SPECIALISTS.md",
       "tools/gpt-production/flow_scope.py",
+      "tools/gpt-production/himsen-lookdev-patch.mjs",
+      "tools/gpt-production/himsen-pushrod-closure.mjs",
       "tools/gpt-production/motion_scope.py",
       "tools/gpt-production/prepare_shinko_tempa.py",
       "tools/gpt-production/probe_flow.py",
@@ -953,6 +955,14 @@
     "tools/gpt-production/flow_scope.py": {
       "sha256": "9f56699b6c96c9bfea2de97dde2076231c889be5e79c31fddb99fd0a342c5f35",
       "size": 14427
+    },
+    "tools/gpt-production/himsen-lookdev-patch.mjs": {
+      "sha256": "a0fa6813f8759b9bd718322e1404a12dfc83f1db3437086cd7a130a627c318bf",
+      "size": 5574
+    },
+    "tools/gpt-production/himsen-pushrod-closure.mjs": {
+      "sha256": "a6b6b4ea4587008cc4ff5d93a6af0ff853b8f3be84618237368bf652bb32323d",
+      "size": 5744
     },
     "tools/gpt-production/motion_scope.py": {
       "sha256": "aa990d995559228b1c5d586f0dff4d685110f948ac798bfde26a7bbb77d35d45",

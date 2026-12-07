@@ -350,7 +350,7 @@ function reviewMeshVisible(mesh) {
 }
 function hiMSENPick(entries,state,isInAssembly,ray) {
   const targets = entries.filter(v => v.layer === state.layer && reviewEntryVisible(v) && (!state.isolated || isInAssembly(v,state.isolated))).flatMap(v => v.meshes.filter(({mesh}) => reviewMeshVisible(mesh)).map(({mesh}) => mesh));
-  const hits = ray.intersectObjects(targets, false).filter(h => h.object.userData.entry);
+  const hits = ray.intersectObjects(targets, false).filter(h => h.object.userData.entry && (!state.sectionActive || !(h.object.material.clippingPlanes||[]).some(p=>p.distanceToPoint(h.point)<0)));
   return state.xray ? hits.find(h => !h.object.userData.entry.shell) || hits[0] : hits[0];
 }
 

@@ -151,7 +151,7 @@ function mountIndicators({register,session,modelView}){
   const p=e.obj.worldToLocal(box.getCenter(new T.Vector3()));localCenters.set(e.id,p);return p;
  }
  function draw(op,options){
-  const state=session.state,show=state.flow!==false&&!state.spread&&!state.isolated&&(op.phase!=='stopped'||options.stoppedServices!=='OFF')&&['system','operation'].includes(state.mode);
+  const state=session.state,show=state.flow!==false&&!state.sectionActive&&!state.spread&&!state.isolated&&(op.phase!=='stopped'||options.stoppedServices!=='OFF')&&['system','operation'].includes(state.mode);
   overlay.hidden=!show;displayed=[];if(!show)return;
   const rect=canvas.getBoundingClientRect(),bounds=stage.getBoundingClientRect();
   for(const el of labels.values())el.hidden=true;

@@ -6,7 +6,7 @@ import vm from 'node:vm';
 
 const sandbox={window:{}};
 vm.runInNewContext(readFileSync(new URL('../../apps/alur-workflow/src/features/publisher/review-runtime/preserved-scene-core.js',import.meta.url),'utf8'),sandbox);
-const {createEmbeddedMotion}=sandbox.window.OrangMesinPreservedCore;
+const {createEmbeddedMotion}=sandbox.OrangMesinPreservedCore;
 
 function fixture(){
  const root=new T.Group(),owner=new T.Group(),geometry=new T.BoxGeometry();

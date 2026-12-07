@@ -45,6 +45,25 @@ export function validateHiMSENSceneEntry(value:unknown,revision:string){
  const views=m.layerViews,values=views?.values;
  if(!Array.isArray(values)||values.length!==2||!values.includes('exterior')||!values.includes('internal')||!values.includes(views?.initial))throw Error('Pilihan lapisan HiMSEN tidak valid.');
 }
+// Hashes authenticate bytes, not relationships between separately pinned assets.
+// Refuse ambiguous educational references before downloading either heavy GLB.
+export function validateHiMSENBindings(inventory:unknown,register:unknown){
+ const inv=inventory as {nodes?:unknown};
+ if(!Array.isArray(inv?.nodes)||!inv.nodes.length)throw Error('Inventaris HiMSEN tidak valid.');
+ const layers=new Map<string,string>();
+ for(const n of inv.nodes){
+  if(!n||typeof n.id!=='string'||!n.id.trim()||!['exterior','internal'].includes(n.layer)||layers.has(n.id))throw Error('Identitas atau lapisan komponen HiMSEN tidak unik.');
+  layers.set(n.id,n.layer);
+ }
+ const reg=register as {schema?:unknown,nodes?:Record<string,{anchors?:unknown}>};
+ if(reg?.schema!=='om.educational-system-register.v1'||!reg.nodes||typeof reg.nodes!=='object'||Array.isArray(reg.nodes)||!Object.keys(reg.nodes).length)throw Error('Register sistem HiMSEN tidak valid.');
+ for(const node of Object.values(reg.nodes)){
+  if(!node||!Array.isArray(node.anchors))throw Error('Referensi komponen HiMSEN tidak valid.');
+  for(const a of node.anchors){
+   if(!a||typeof a.node_id!=='string'||!['exterior','internal'].includes(a.asset)||layers.get(a.node_id)!==a.asset)throw Error('Referensi komponen HiMSEN tidak cocok dengan inventaris/lapisan.');
+  }
+ }
+}
 export async function limitedBytes(response:Response,limit:number,signal?:AbortSignal){
  const declared=Number(response.headers.get('content-length')||0);if(declared>limit)throw Error('Respons aset melampaui batas.');
  if(!response.body)throw Error('Respons aset kosong.');const reader=response.body.getReader(),chunks:Uint8Array[]=[];let total=0;
@@ -71,7 +90,8 @@ export async function loadPreservedPayload(base:string,id:PreservedDraftProduct,
  const decoded=new Map<string,unknown>();
  // Sequential requests bound transient inflate and JSON memory. Each unique SHA fetched once.
  const entries=Object.entries(m.blobs),entryHash=m.refs[m.entry];
- const ordered=id==='himsen-6h21-32-r21'?[[entryHash,m.blobs[entryHash]] as [string,BlobSpec],...entries.filter(([hash])=>hash!==entryHash)]:entries;
+ const preflight=new Set([entryHash,m.refs['inventory.json'],m.refs['system-register.json']]);
+ const ordered=id==='himsen-6h21-32-r21'?[...Array.from(preflight,hash=>[hash,m.blobs[hash]] as [string,BlobSpec]),...entries.filter(([hash])=>!preflight.has(hash))]:entries;
  for(const [hash,spec] of ordered){
   if(id==='himsen-6h21-32-r21')signal.throwIfAborted();
   const url=base+'api/model-review?'+new URLSearchParams({product:id==='himsen-6h21-32-r21'&&spec.type==='javascript'?'man-l2330h':preservedDraftManifest[id].sourceProduct,revision:'blob-'+hash});
@@ -81,6 +101,7 @@ export async function loadPreservedPayload(base:string,id:PreservedDraftProduct,
   const value=spec.type==='glb'?base64(raw):spec.type==='json'?JSON.parse(utf8(raw)):utf8(raw);
   if(id==='himsen-6h21-32-r21'&&hash===entryHash)validateHiMSENSceneEntry(value,m.revision);
   if(id==='himsen-6h21-32-r21')signal.throwIfAborted();decoded.set(hash,value);
+  if(id==='himsen-6h21-32-r21'&&hash===m.refs['system-register.json'])validateHiMSENBindings(decoded.get(m.refs['inventory.json']),value);
  }
  const files:Record<string,unknown>=Object.create(null);for(const [path,hash] of Object.entries(m.refs))files[path]=decoded.get(hash);
  const manifest=files[m.entry] as {id?:unknown,sceneAssets?:unknown,inventory?:unknown};

@@ -11,10 +11,13 @@ const encode=s=>encoder.encode(s),sha=async b=>Array.from(new Uint8Array(await c
 const base64=b=>btoa(String.fromCharCode(...b));
 const id='himsen-6h21-32-r21',revision='R21 · simulator edukatif';
 function entry(){return {id:'himsen-6h21-32',revision,sceneAssets:[{url:'assets/exterior.glb',layer:'exterior'},{url:'assets/internal.glb',layer:'internal',embeddedClip:true}],inventory:'inventory.json',educationalSystems:'system-register.json',layerViews:{initial:'exterior',values:['exterior','internal']}};}
-async function fixture(inner){
+async function fixture(inner,mutateBindings=()=>{}){
  const refs={},blobs={},renderer={},envelopes={};
  async function add(content,type){const bytes=encode(content),packed=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer()),hash=await sha(bytes),gzipSha256=await sha(packed);blobs[hash]={gzipSha256,bytes:bytes.length,gzipBytes:packed.length,type};envelopes[hash]={modelSha256:hash,gzipSha256,data:base64(packed)};return hash;}
- refs['assets/exterior.glb']=await add('synthetic exterior GLB bytes','glb');refs['assets/internal.glb']=await add('synthetic internal GLB bytes','glb');refs['inventory.json']=await add('{"parts":[]}','json');refs['system-register.json']=await add('{"systems":[]}','json');refs['manifest.json']=await add(JSON.stringify(inner),'json');
+ const inventory={nodes:[{id:'outer-part',layer:'exterior'},{id:'inner-part',layer:'internal'}]};
+ const register={schema:'om.educational-system-register.v1',nodes:{lo:{anchors:[{node_id:'outer-part',asset:'exterior'}]},mech:{anchors:[{node_id:'inner-part',asset:'internal'}]},unknown:{anchors:[]}}};
+ mutateBindings(inventory,register);
+ refs['assets/exterior.glb']=await add('synthetic exterior GLB bytes','glb');refs['assets/internal.glb']=await add('synthetic internal GLB bytes','glb');refs['inventory.json']=await add(JSON.stringify(inventory),'json');refs['system-register.json']=await add(JSON.stringify(register),'json');refs['manifest.json']=await add(JSON.stringify(inner),'json');
  for(const lib of ['three','orbit','gltf'])renderer[lib]=await add('/* fixture '+lib+' */','javascript');
  return {manifest:{schema:1,id,productId:'himsen-6h21-32',revision,entry:'manifest.json',status:'review-not-catalog',qa:'UNVERIFIED',catalogApproval:null,refs,blobs,renderer,totals:{rawBytes:Object.values(blobs).reduce((n,b)=>n+b.bytes,0),gzipBytes:Object.values(blobs).reduce((n,b)=>n+b.gzipBytes,0)}},envelopes};
 }
@@ -29,7 +32,31 @@ for(const [name,mutate,expected,mode] of variants)test('HiMSEN inner entry: '+na
   if(mode==='corrupt'&&hash===f.manifest.refs['manifest.json']){const e={...f.envelopes[hash]};e.data=(e.data[0]==='A'?'B':'A')+e.data.slice(1);return Response.json(e);}
   return Response.json(f.envelopes[hash]);
  });
- if(expected){const result=await loadPreservedPayload('/alur/',id,abort.signal);assert.equal(result.payload.manifest.id,'himsen-6h21-32');assert.equal(requests.length,8);assert.equal(new Set(requests).size,8);}
+ if(expected){const result=await loadPreservedPayload('/alur/',id,abort.signal);assert.equal(result.payload.manifest.id,'himsen-6h21-32');assert.equal(requests.length,8);assert.equal(new Set(requests).size,8);assert.deepEqual(requests.slice(0,3),['manifest.json','inventory.json','system-register.json'].map(p=>f.manifest.refs[p]));}
  else {await assert.rejects(loadPreservedPayload('/alur/',id,abort.signal));assert.equal(requests.length,1);}
  assert.equal(requests[0],f.manifest.refs['manifest.json']);
 });
+
+ // Valid hashes can still describe mutually inconsistent assets. Verify semantic
+ // rejection BEFORE requesting GLBs or renderer bytes; keep unknown anchors empty.
+ const bindingVariants=[
+ ['duplicate component ID',i=>i.nodes.push({...i.nodes[0]})],
+ ['wrong inventory layer',i=>i.nodes[0].layer='internal'],
+ ['wrong anchor layer',(i,r)=>r.nodes.lo.anchors[0].asset='internal'],
+ ['missing anchor target',(i,r)=>r.nodes.lo.anchors[0].node_id='not-in-inventory'],
+ ['empty inventory',i=>i.nodes=[]],
+ ['blank component ID',i=>i.nodes[0].id=' '],
+ ['wrong register schema',(i,r)=>r.schema='invalid'],
+ ['missing anchor array',(i,r)=>delete r.nodes.lo.anchors]
+ ];
+ for(const [name,mutate] of bindingVariants)test('HiMSEN preflight bindings: '+name,async t=>{
+  const f=await fixture(entry(),mutate),requests=[],abort=new AbortController();
+  t.mock.method(globalThis,'fetch',async(url,opts)=>{
+   assert.equal(opts.credentials,'same-origin');assert.equal(opts.cache,'no-store');assert.equal(opts.signal,abort.signal);
+   if(url.endsWith('/manifest.json'))return Response.json(f.manifest);
+   const hash=new URL(url,'https://fixture.invalid').searchParams.get('revision').slice(5);requests.push(hash);
+   return Response.json(f.envelopes[hash]);
+  });
+  await assert.rejects(loadPreservedPayload('/alur/',id,abort.signal),/HiMSEN/);
+  assert.deepEqual(requests,['manifest.json','inventory.json','system-register.json'].map(p=>f.manifest.refs[p]));
+ });

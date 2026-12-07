@@ -1,6 +1,6 @@
 /** Private, content-addressed original geometry. Browser verifies and inflates each asset once. */
 import {sha256} from './assemble';
-export const preservedDraftManifest={'man-l2330h-r02':{title:'MAN L23/30H Mk3 · kandidat R02',reviewLabel:'Kandidat MAN R02 · review privat',sourceProduct:'man-l2330h'},'himsen-6h21-32-r21':{title:'HiMSEN 6H21/32',reviewLabel:'Model R21 · tampilan R22 · review privat',sourceProduct:'himsen-6h21-32'}} as const;
+export const preservedDraftManifest={'man-l2330h-r02':{title:'MAN L23/30H Mk3 · kandidat R02',reviewLabel:'Kandidat MAN R02 · review privat',sourceProduct:'man-l2330h'},'himsen-6h21-32-r21':{title:'HiMSEN 6H21/32',reviewLabel:'Draf uji privat · revisi diverifikasi saat dimuat · bukan katalog',sourceProduct:'himsen-6h21-32'}} as const;
 export type PreservedDraftProduct=keyof typeof preservedDraftManifest;
 export function isPreservedDraftProduct(id:string):id is PreservedDraftProduct{return Object.hasOwn(preservedDraftManifest,id)}
 const MB=1024*1024,HASH=/^[a-f0-9]{64}$/;
@@ -85,5 +85,5 @@ export async function loadPreservedPayload(base:string,id:PreservedDraftProduct,
  const files:Record<string,unknown>=Object.create(null);for(const [path,hash] of Object.entries(m.refs))files[path]=decoded.get(hash);
  const manifest=files[m.entry] as {id?:unknown,sceneAssets?:unknown,inventory?:unknown};
  if(!manifest||manifest.id!==preservedDraftManifest[id].sourceProduct||!Array.isArray(manifest.sceneAssets)||typeof manifest.inventory!=='string'||!files[manifest.inventory])throw Error('Identitas atau inventaris model tidak cocok.');
- return {payload:{manifest,files,sourceHashes:m.refs,revision:m.revision},libs:{three:String(decoded.get(m.renderer.three)),orbit:String(decoded.get(m.renderer.orbit)),gltf:String(decoded.get(m.renderer.gltf))}};
+ return {payload:{manifest,files,sourceHashes:m.refs,revision:m.revision,...(id==='himsen-6h21-32-r21'?{qa:(m as PreservedManifest & {qa:'UNVERIFIED'|'FAIL'|'PASS'}).qa}:{})},libs:{three:String(decoded.get(m.renderer.three)),orbit:String(decoded.get(m.renderer.orbit)),gltf:String(decoded.get(m.renderer.gltf))}};
 }

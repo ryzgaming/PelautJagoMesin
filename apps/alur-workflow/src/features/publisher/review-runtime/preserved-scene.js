@@ -63,9 +63,18 @@ function createHiMSENSection(T,renderer,entries,bounds){
  return {set,clear,probe:()=>settings?{...settings,uncapped:true,layer:'internal'}:null};
 }
 
+function hiMSENReviewStatus(payload){
+ const revision=payload.manifest?.revision;
+ if(typeof revision!=='string'||!revision.trim()||revision!==payload.revision)throw Error('Identitas revisi HiMSEN tidak cocok.');
+ const qa=['FAIL','UNVERIFIED','PASS'].includes(payload.qa)?payload.qa:'UNVERIFIED';
+ const gaps=Array.isArray(payload.manifest.gaps)?payload.manifest.gaps.filter(x=>typeof x==='string'&&x.trim()):[];
+ return {brand:' / '+revision+' · QA '+qa,warning:'DRAF UJI PRIVAT · QA '+qa+' · bukan persetujuan katalog · lapisan terpisah · estimasi · aliran skematik',gaps:gaps.join('\n'),qa};
+}
+
 async function mount(host){
  const {T,stage,sim,scene,renderer,canvas,camera,controls}=host,$=id=>document.getElementById(id),payload=root.__omPreservedScene;
  const educational=!!payload.manifest.educationalSystems;let educationPanel=null;
+ const reviewStatus=payload.manifest.id==='himsen-6h21-32'?hiMSENReviewStatus(payload):null;
  if(renderer.isSoftware)throw Error('Kandidat model asli memerlukan WebGL. Coba perangkat yang mendukung WebGL.');
  sim.classList.add('preserved-scene');
  if(educational&&payload.manifest.id==='himsen-6h21-32')sim.classList.add('himsen-review');
@@ -132,8 +141,10 @@ async function mount(host){
  }
  $('r05-inspect-note').textContent='Bagian internal dan gerak tertentu masih ilustratif. Pilihan model bukan daftar suku cadang OEM lengkap.';
  $('detail-summary').textContent=entries.length+' bagian dapat dipilih · sumber dan ketidakpastian tercatat';for(const [path,sha] of Object.entries(payload.sourceHashes||{})){const li=element('li',path+' · SHA-256 '+sha);li.style.overflowWrap='anywhere';$('sources').append(li);}
- document.querySelector('.brand small span').textContent=educational?' / HiMSEN · R21 · TAMPILAN R22 · EDUKATIF':' / MAN R02 DRAF';
- $('r12-instrument-strip').querySelector('small').textContent=educational?'Gerak diperlambat · skema edukatif · bukan parameter operasi':'750 rpm nominal · gerak diperlambat · bukan simulasi tekanan';
+ const brand=document.querySelector('.brand small span');
+ brand.textContent=reviewStatus?reviewStatus.brand:educational?' / HiMSEN · EDUKATIF':' / MAN R02 DRAF';
+ if(reviewStatus){brand.title=reviewStatus.warning;const note=$('r05-inspect-note');note.textContent=reviewStatus.warning+'\n'+reviewStatus.gaps;note.style.whiteSpace='pre-line';}
+ $('r12-instrument-strip').querySelector('small').textContent=reviewStatus?reviewStatus.warning:educational?'Gerak diperlambat · skema edukatif · bukan parameter operasi':'750 rpm nominal · gerak diperlambat · bukan simulasi tekanan';
  if(educational){$('r12-xray-box').querySelector('label').textContent='Luar / Dalam';$('r12-xray').step='100';$('r12-xray').setAttribute('aria-label','Pilih model eksterior atau internal terpisah');}
  function setXray(value){const n=Math.max(0,Math.min(100,Number(value)));if(himsenSelection&&assembly&&((n>0)!==(session.state.layer==='internal')))assemblyClose();session.setXray(n);syncHiMSENSelection();$('r12-xray').value=String(educational?Number(session.state.xray):n);$('r12-xray-value').textContent=educational?(session.state.layer==='internal'?'Dalam':'Luar'):n+'%';lastLabel=0;}
  $('r12-xray').oninput=e=>setXray(e.target.value);$('r12-xray').onchange=()=>{if(tour)fitTour();};
@@ -183,7 +194,7 @@ async function mount(host){
   if(s.route&&!link){hideLabel();return;}const points=binding.routeSamplePoints(T,link),anchor=link?binding.routeAnchor(points,binding.visibleRoutePoints(T,points,meshEntries,camera,w,h)):binding.visibleSurface(T,targets,meshEntries,camera.position,box,true),q=anchor&&binding.project(T,camera,anchor.point,w,h);if(!q?.on){hideLabel();return;}
   const label=$('tour-live');label.hidden=false;const rect=binding.screenRect(T,camera,link?new T.Box3().setFromPoints(points):box,w,h),layout=tourLabelPlacement(w,h,label.offsetWidth,label.offsetHeight,q.x,q.y,rect);if(!layout){hideLabel();return;}label.style.transform='translate('+layout.x+'px,'+layout.y+'px)';label.dataset.positioned='true';const svg=$('tour-step-leader');svg.removeAttribute('hidden');svg.setAttribute('viewBox','0 0 '+w+' '+h);for(const l of svg.querySelectorAll('line'))for(const [k,v] of Object.entries({x1:layout.sx,y1:layout.sy,x2:q.x,y2:q.y}))l.setAttribute(k,v);for(const c of svg.querySelectorAll('circle')){c.setAttribute('cx',q.x);c.setAttribute('cy',q.y);}labelProbe={target:s.target,route:s.route||null,anchor:[q.x,q.y],rect:[layout.x,layout.y,label.offsetWidth,label.offsetHeight]};
  }
- root.__omPreservedProbe=()=>({snapshot:session.snapshot(),education:educationPanel?.probe()||null,assembly:assembly?.id||null,assemblyParts:assembly?.object_ids||[],section:section?.probe()||null,sourceHashes:payload.sourceHashes,renderer:'WebGL',presentation:presentationStage?.probe()||null,material:materialLook?.report||null,camera:{position:camera.position.toArray(),target:controls.target.toArray(),fov:camera.fov,aspect:camera.aspect,stage:[stage.clientWidth,stage.clientHeight]},tour:tour?{index:tour.stepIndex,playing:tour.playing,quality:tourPlan?.quality,candidates:tourPlan?.candidates,selected:tourPlan?.selected,evalDurationMs:tourPlan?.evalDurationMs,label:labelProbe}:null,qa:'UNVERIFIED'});
+ root.__omPreservedProbe=()=>({snapshot:session.snapshot(),education:educationPanel?.probe()||null,assembly:assembly?.id||null,assemblyParts:assembly?.object_ids||[],section:section?.probe()||null,sourceHashes:payload.sourceHashes,renderer:'WebGL',presentation:presentationStage?.probe()||null,material:materialLook?.report||null,camera:{position:camera.position.toArray(),target:controls.target.toArray(),fov:camera.fov,aspect:camera.aspect,stage:[stage.clientWidth,stage.clientHeight]},tour:tour?{index:tour.stepIndex,playing:tour.playing,quality:tourPlan?.quality,candidates:tourPlan?.candidates,selected:tourPlan?.selected,evalDurationMs:tourPlan?.evalDurationMs,label:labelProbe}:null,qa:reviewStatus?.qa||'UNVERIFIED'});
  const hidden=()=>{if(document.hidden){session.pause();tour?.pause();}};document.addEventListener('visibilitychange',hidden);
  root.addEventListener('pagehide',()=>{disposed=true;cancelAnimationFrame(raf);resizeTour.disconnect();clearSection();presentationStage?.dispose();materialLook?.dispose();educationPanel?.dispose();session.dispose();document.removeEventListener('visibilitychange',hidden);root.removeEventListener('message',templateMessage);},{once:true});
  // Footer/details layout changes after exit must not overwrite the saved orbit.

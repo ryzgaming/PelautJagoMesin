@@ -6,7 +6,7 @@ import {readFileSync} from 'node:fs';
 // Exercise actual production UI functions against deterministic session/DOM doubles.
 // This is not a WebGL/physical-phone test or proof of a particular GLB's assembly fit.
 const source=readFileSync(new URL('../../apps/alur-workflow/src/features/publisher/review-runtime/preserved-scene.js',import.meta.url),'utf8');
-const names=['selectionClose','select','list','assemblyClose','setXray','mode','sync','clearSelectionCaption','renderSelection','syncHiMSENSelection'];
+const names=['selectionClose','select','list','assemblyClose','setXray','mode','stop','sync','clearSelectionCaption','renderSelection','syncHiMSENSelection'];
 const fragments=source.split('\n').filter(line=>line.startsWith(' const himsenSelection=')||names.some(name=>line.startsWith(' function '+name+'(')));
 for(const name of names.slice(0,7))assert.equal(fragments.filter(line=>line.startsWith(' function '+name+'(')).length,1,name);
 class El{
@@ -23,9 +23,9 @@ const create=(educational=true,mid='himsen-6h21-32')=>{
  const byId=new Map(entries.map(e=>[e.id,e]));let selects=0;
  const state={selected:null,layer:'exterior',xray:0,isolated:null,spread:0,mode:''};
  const op={phase:'running',paused:false,crank:413};
- const session={state,operation:{state:op},setLayer(layer){if(layer!==state.layer)Object.assign(state,{layer,xray:layer==='internal'?100:0,isolated:null,selected:null,spread:0});},select(id){selects++;if(educational&&byId.has(id))this.setLayer(byId.get(id).layer);state.selected=id;},setXray(n){if(educational)this.setLayer(n>0?'internal':'exterior');else state.xray=n;},setMode(mode){Object.assign(state,{mode,isolated:null,selected:null,spread:0});},restore(saved){Object.assign(state,saved.state);Object.assign(op,saved.operation);}};
+ const session={state,operation:{state:op},setLayer(layer){if(layer!==state.layer)Object.assign(state,{layer,xray:layer==='internal'?100:0,isolated:null,selected:null,spread:0});},select(id){selects++;if(educational&&byId.has(id))this.setLayer(byId.get(id).layer);state.selected=id;},setXray(n){if(educational)this.setLayer(n>0?'internal':'exterior');else state.xray=n;},setMode(mode){Object.assign(state,{mode,isolated:null,selected:null,spread:0});},stop(){Object.assign(op,{phase:'stopped',paused:false});},restore(saved){Object.assign(state,saved.state);Object.assign(op,saved.operation);}};
  const env={$,entries,byId,session,educational,payload:{manifest:{id:mid}},sim:$('sim'),element:(tag,name)=>Object.assign(new El(tag),{textContent:name}),camera:{position:{copy(){}}},controls:{target:{copy(){}},update(){}},panel(){},check:{},educationPanel:{update(){}},document:{querySelectorAll:()=>[]}};
- const api=vm.runInNewContext(`let assembly=null,assemblySaved=null,tour=null,lastLabel=0;\n${fragments.join('\n')}\n({select,selectionClose,list,assemblyClose,setXray,mode,sync,begin(id){assemblySaved={session:{state:{...session.state},operation:{...session.operation.state}},camera:{},target:{}};assembly={id:'assembly',object_ids:['int-a','int-b']};session.state.isolated='assembly';session.state.spread=.45;session.operation.state.paused=true;$('r12-assembly-panel').hidden=false;select(id);},get assembly(){return assembly;}})`,env);
+ const api=vm.runInNewContext(`let assembly=null,assemblySaved=null,tour=null,lastLabel=0;\n${fragments.join('\n')}\n({select,selectionClose,list,assemblyClose,setXray,mode,stop,sync,begin(id){assemblySaved={session:{state:{...session.state},operation:{...session.operation.state}},camera:{},target:{}};assembly={id:'assembly',object_ids:['int-a','int-b']};session.state.isolated='assembly';session.state.spread=.45;session.operation.state.paused=true;$('r12-assembly-panel').hidden=false;select(id);},get assembly(){return assembly;}})`,env);
  api.list();api.sync();
  return {api,state,op,$,session,calls:()=>selects,shown:()=>!$('om-part-caption').hidden,caption:()=>$('om-label-name').textContent};
 };
@@ -46,4 +46,13 @@ test('HiMSEN assembly restores an explicitly empty saved selection',()=>{
 });
 test('legacy and other educational machine assembly/mode behavior is unchanged',()=>{
  for(const [edu,id] of [[false,'man-test'],[true,'other-test']]){const f=create(edu,id);f.api.select('int-a');f.api.begin('int-b');f.api.assemblyClose();assert.equal(f.state.selected,null);assert.equal(f.shown(),false);f.api.select('ext-a');f.api.mode('system');assert.equal(f.state.selected,null);assert.equal(f.shown(),true);}
+});
+
+test('HiMSEN Stop exits assembly before stopping and cannot restore running state later',()=>{
+ for(const paused of [false,true])for(const phase of ['running','cranking','prelube']){
+  const f=create();f.op.phase=phase;f.op.paused=paused;f.api.select('int-a');f.api.begin('int-b');
+  f.api.stop();assert.equal(f.api.assembly,null);assert.equal(f.op.phase,'stopped');assert.equal(f.op.paused,false);
+  assert.equal(f.state.spread,0);assert.equal(f.state.isolated,null);assert.equal(f.op.crank,413);
+  f.api.assemblyClose();assert.equal(f.op.phase,'stopped');assert.equal(f.op.paused,false);
+ }
 });

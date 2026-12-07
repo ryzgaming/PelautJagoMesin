@@ -258,3 +258,23 @@ test('HiMSEN starter power follows the operation phase, distinct from fluid rout
  assert.equal(mechanicalPowerActive(fixture,{...starter[0],active_scenarios:['RUNNING']},{phase:'running'}),false);
  assert.equal(mechanicalPowerActive({...fixture,engine:'Other'},starter[0],{phase:'cranking'}),false);
 });
+
+
+test('HiMSEN Reset clears stationary services and branch choices without changing the operation clock',()=>{
+ const {mount}=globalThis.OrangMesinEducationalSystems;
+ class El{constructor(tag,doc){this.tag=tag;this.ownerDocument=doc;this.children=[];this.style={setProperty(){}};this.dataset={};this.textContent='';}append(...nodes){this.children.push(...nodes);}replaceChildren(){this.children=[];}setAttribute(){}remove(){}}
+ const doc={createElement(tag){return new El(tag,doc);}},container=doc.createElement('div'),op={phase:'stopped',crank:0,paused:false},session={state:{layer:'internal'},operation:{state:op},entries:[]};
+ const view=mount({register:{...coolingFixture,engine:'HiMSEN 6H21/32'},session,container,onAnchor:()=>false});
+ const walk=e=>[e,...e.children.flatMap(walk)];
+ const click=prefix=>{const b=walk(container).find(e=>e.tag==='button'&&String(e.textContent).startsWith(prefix)&&!e.hidden);assert.ok(b);b.onclick();};
+ const defaults=view.probe();
+ for(let i=0;i<20;i++){
+  click('Filter LO:');click('Skema LO:');click('Servis saat diam:');click('Servis saat diam:');click('HT ·');click('Skema HT:');click('LT ·');click('Skema LT:');
+  assert.equal(view.probe().stoppedServices,'FUEL_AND_PRELUBE');assert.ok(view.probe().active.length>0);
+  view.update({...op,phase:'running',crank:359});view.update(op);
+  assert.equal(view.probe().stoppedServices,'FUEL_AND_PRELUBE'); // Stop retains explicit auxiliary selection.
+  view.reset?.(op);view.update(op,true);
+  assert.deepEqual(view.probe(),defaults);assert.deepEqual(op,{phase:'stopped',crank:0,paused:false});
+  assert.ok(walk(container).some(e=>e.textContent==='Filter LO: A'&&!e.hidden));
+ }
+});

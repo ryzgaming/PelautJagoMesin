@@ -71,8 +71,74 @@ function hiMSENReviewStatus(payload){
  return {brand:' / '+revision+' · QA '+qa,warning:'DRAF UJI PRIVAT · QA '+qa+' · bukan persetujuan katalog · lapisan terpisah · estimasi · aliran skematik',gaps:gaps.join('\n'),qa};
 }
 
+
+// Functional inspection groups derived from the exact loaded inventory.
+// A display group is not an OEM BOM or a service-removal instruction.
+function hiMSENBlockAssemblies(nodes){
+ if(!Array.isArray(nodes))return [];
+ const groups=new Map(),seen=new Set();
+ const outerNames={foundation:'Skid dan fondasi',sump:'Oil sump',casting:'Engine frame dan cast web',deck:'Upper cylinder deck',head:'Cylinder head casting',topcover:'Rocker cover, seal dan handle',camcover:'Cover crankcase / camshaft',exhaustcover:'Cover sisi exhaust',gearcase:'Gear-end housing',turbo:'Turbocharger',cooling:'Pendinginan dan perpipaan',lube:'Sistem minyak lumas',intake:'Udara masuk',exhaust:'Gas buang',alternator:'Alternator luar',coupling:'Coupling',controls:'Kontrol / starting',instrumentation:'Instrumen'};
+ const innerNames={bedplate:'Bedplate',rearcase:'Crankcase potongan belakang',reardeck:'Deck potongan belakang',webs:'Main-bearing web dan saddle',bearings:'Main bearing, cap dan thrust',crankshaft:'Crankshaft dan counterweight',timing:'Camshaft dan timing gear',alternator:'Rotor, stator dan exciter',drive:'Flywheel, coupling dan starter',ltsupply:'Feed block dan sirkulasi LT',cac:'Charge-air cooler (CAC)',loc:'Lube-oil cooler (LOC)'};
+ const outsideOffsets={foundation:[0,0,0],sump:[0,.28,0],casting:[0,.68,0],deck:[0,1.10,0],head:[0,1.50,0],topcover:[0,1.98,0],camcover:[0,.68,.90],exhaustcover:[0,.68,-.90],gearcase:[-.62,.68,0]};
+ const insideOffsets={bedplate:[0,-.12,0],rearcase:[0,.12,-.50],reardeck:[0,.38,-.35],webs:[0,.23,0],bearings:[0,-.22,.48]};
+ function role(n){
+  const k=n.id.toLowerCase(),g=String(n.group||''),c=k.match(/(?:^|-)c0([1-6])(?:-|$)/);
+  if(n.layer==='exterior'){
+   if(g==='exterior-skid'||/^(foot-|skid-|isolator-)/.test(k))return 'foundation';
+   if(k==='lubricating-oil-sump')return 'sump';
+   if(k==='upper-cylinder-deck')return 'deck';
+   if(g==='exterior-engine-frame'||k.includes('engine-frame-cast-web'))return 'casting';
+   if(/^c0[1-6]-head-casting$/.test(k))return 'head';
+   if(c&&/a21100|cover-raised-center|cover-center-boss/.test(k))return 'topcover';
+   if(k.includes('a19300-'))return k.includes('-cam-')?'camcover':'exhaustcover';
+   if(g==='exterior-gear-end')return 'gearcase';
+   const key=g.replace(/^exterior-/,'');
+   return Object.hasOwn(outerNames,key)?key:'other:'+ (key||'unknown');
+  }
+  if(k==='int-0000-bedplate')return 'bedplate';
+  if(k==='int-0001-rear-crankcase')return 'rearcase';
+  if(k==='int-0002-head-deck-rear')return 'reardeck';
+  if(/^int-000[4-9]-web-|^int-0010-web-|upper-saddle/.test(k))return 'webs';
+  if(/^a13000-|^a13250-|thrust/.test(k))return 'bearings';
+  if(/^a33100-|crankshaft|crankpin/.test(k))return 'crankshaft';
+  if(g==='internal-alternator'||/^s6-|^genset-|stator|exciter|rotor|alternator/.test(k))return 'alternator';
+  if(g==='internal-driveline'||/flywheel|coupling|drive-line|driveline|starter/.test(k))return 'drive';
+  if(g==='internal-camshaft'||g==='internal-timing'||/^a25000|^a25300|^a35000|^timing|^a33300|camshaft/.test(k))return 'timing';
+  if(g.startsWith('internal-06_LT')||k.includes('lt-feed-block'))return 'ltsupply';
+  if(g.startsWith('internal-07_LT')||k.includes('cac'))return 'cac';
+  if(g.startsWith('internal-08_LT')||k.includes('loc-'))return 'loc';
+  if(c){
+   const sub=/^a32000-|piston|connecting-rod|wrist-pin|rod-|big-end|small-end/.test(k)?'piston':/cylinder-liner|cooling-water-jacket|flame-ring|sealing-ring|-o-ring-192|-o-ring-193/.test(k)?'liner':/injector|atomizer|spindle/.test(k)?'injector':'headvalves';
+   return 'c0'+c[1]+':'+sub;
+  }
+  return 'other:'+(g.replace(/^internal-/,'')||'unknown');
+ }
+ const subNames={piston:'Piston, ring dan connecting rod',liner:'Cylinder liner dan water jacket',injector:'Injector dan bagian dalam',headvalves:'Cylinder head, valve gear dan linkage'};
+ for(const n of nodes){
+  if(typeof n?.id!=='string'||!n.id||!['exterior','internal'].includes(n.layer)||seen.has(n.id))throw Error('Inventaris blok HiMSEN tidak konsisten.');
+  seen.add(n.id);const r=role(n),key=n.layer+':'+r,match=r.match(/^(c0[1-6]):(.*)$/),names=n.layer==='exterior'?outerNames:innerNames;
+  const name=match?match[1].toUpperCase()+' · '+subNames[match[2]]:Object.hasOwn(names,r)?names[r]:'Bagian lain · '+r.replace(/^other:/,'');
+  if(!groups.has(key))groups.set(key,{id:'block-inspect:'+key,name:(n.layer==='exterior'?'Luar · ':'Dalam · ')+name,layer:n.layer,role:r,object_ids:[],inspection:true,kind:'primary'});
+  groups.get(key).object_ids.push(n.id);
+ }
+ function overview(id,name,layer,offsets){
+  const selected=[...groups.values()].filter(g=>g.layer===layer&&Object.hasOwn(offsets,g.role));
+  const object_ids=selected.flatMap(g=>g.object_ids);if(!object_ids.length)return null;
+  const layout=Object.fromEntries(selected.flatMap(g=>g.object_ids.map(id=>[id,offsets[g.role]])));
+  return {id:'block-inspect:'+id,name,layer,object_ids,layout,inspection:true,kind:'overview',marker_ids:selected.map(g=>g.object_ids[0])};
+ }
+ const outer=overview('outer-structure','Luar · Seluruh struktur blok terurai','exterior',outsideOffsets);
+ const inner=overview('inner-structure','Dalam · Bedplate, crankcase dan main bearing','internal',insideOffsets);
+ const mechanical=[...groups.values()].filter(g=>g.layer==='internal'&&(Object.hasOwn(insideOffsets,g.role)||['crankshaft','timing'].includes(g.role)||/^c0[1-6]:/.test(g.role)));
+ const mech=mechanical.length?{id:'block-inspect:inner-mechanism',name:'Dalam · Seluruh mekanisme enam silinder',layer:'internal',object_ids:mechanical.flatMap(g=>g.object_ids),inspection:true,kind:'overview',initialSpread:0,marker_ids:mechanical.slice(0,20).map(g=>g.object_ids[0])}:null;
+ return [outer,inner,mech,...groups.values()].filter(Boolean);
+}
+
 async function mount(host){
- const {T,stage,sim,scene,renderer,canvas,camera,controls}=host,$=id=>document.getElementById(id),payload=root.__omPreservedScene;
+ const {T,stage,sim,scene,renderer,canvas,camera,controls}=host,$=id=>document.getElementById(id),sourcePayload=root.__omPreservedScene;
+ const invPath=sourcePayload.manifest.inventory,sourceInventory=sourcePayload.files[invPath];
+ const blockGroups=sourcePayload.manifest.id==='himsen-6h21-32'?hiMSENBlockAssemblies(sourceInventory?.nodes):[];
+ const payload=blockGroups.length?{...sourcePayload,files:{...sourcePayload.files,[invPath]:{...sourceInventory,subassemblies:[...(sourceInventory.subassemblies||[]),...blockGroups]}}}:sourcePayload;
  const educational=!!payload.manifest.educationalSystems;let educationPanel=null;
  const reviewStatus=payload.manifest.id==='himsen-6h21-32'?hiMSENReviewStatus(payload):null;
  if(renderer.isSoftware)throw Error('Kandidat model asli memerlukan WebGL. Coba perangkat yang mendukung WebGL.');
@@ -113,17 +179,22 @@ async function mount(host){
  list();$('search').oninput=list;$('part').onchange=()=>select($('part').value);
  $('parts').onclick=()=>panel($('shop').hidden?'parts':'');$('close').onclick=()=>panel('');$('om-label-close').onclick=selectionClose;
  function fitSelected(){const e=byId.get(session.state.selected);if(!e)return;const box=new T.Box3().setFromObject(e.obj),fit=binding.fitView(T,box,{p:[-.6,.32,.74],t:[0,0,0]},camera.aspect,camera.fov);camera.position.copy(fit.position);controls.target.copy(fit.target);controls.update();}
- function findAssembly(id){return [...assemblyMap.values()].filter(a=>a.object_ids.includes(id)).sort((a,b)=>a.object_ids.length-b.object_ids.length)[0];}
- function assemblyOpen(id){const e=byId.get(id);if(!e||tour)return;clearSection();const a=findAssembly(id)||{id:e.group,name:groups.find(g=>g.id===e.group)?.name||e.group,object_ids:entries.filter(v=>v.group===e.group).map(v=>v.id)};
-  if(!assemblySaved)assemblySaved={session:session.save(),camera:camera.position.clone(),target:controls.target.clone()};session.pause();assembly=a;session.explore(a.id);session.setSpread(.45);session.frame();panel('');select(id);
-  sim.classList.add('r12-assembly-open');$('r12-assembly-panel').hidden=false;$('r12-assembly-title').textContent=(a.name||a.id)+' · '+a.object_ids.length+' bagian model';$('r12-assembly-spread').value='45';$('r12-assembly-up').hidden=true;$('r12-assembly-deeper').hidden=true;
-  $('callouts').replaceChildren(...a.object_ids.map((key,i)=>{const b=element('button',String(i+1));b.className='preserved-marker';b.dataset.part=key;b.title=byId.get(key)?.name||key;b.onclick=()=>select(key);return b;}));$('callouts').removeAttribute('aria-hidden');
+ function findAssembly(id){return [...assemblyMap.values()].filter(a=>!a.inspection&&a.object_ids.includes(id)).sort((a,b)=>a.object_ids.length-b.object_ids.length)[0];}
+ function assemblyOpen(id,requested){const e=byId.get(id);if(!e||tour)return;if(requested&&assembly)assemblyClose();clearSection();const a=(requested?assemblyMap.get(requested):findAssembly(id))||{id:e.group,name:groups.find(g=>g.id===e.group)?.name||e.group,object_ids:entries.filter(v=>v.group===e.group).map(v=>v.id)};
+  if(!a.object_ids.includes(id))return;
+  if(!assemblySaved)assemblySaved={session:session.save(),camera:camera.position.clone(),target:controls.target.clone()};session.pause();
+  if(a.inspection)session.setLayer(a.layer);
+  const initial=a.inspection?(a.initialSpread??(a.layout?1:.7)):.45;
+  assembly=a;session.explore(a.id);session.setSpread(initial);session.frame();panel('');select(id);
+  sim.classList.add('r12-assembly-open');$('r12-assembly-panel').hidden=false;$('r12-assembly-title').textContent=(a.name||a.id)+' · '+a.object_ids.length+' bagian model';$('r12-assembly-spread').value=String(Math.round(initial*100));$('r12-assembly-up').hidden=true;$('r12-assembly-deeper').hidden=true;
+  const markerKeys=a.inspection?(a.marker_ids||a.object_ids).slice(0,24):a.object_ids;
+  $('callouts').replaceChildren(...markerKeys.map((key,i)=>{const b=element('button',String(a.object_ids.indexOf(key)+1));b.className='preserved-marker';b.dataset.part=key;b.title=byId.get(key)?.name||key;b.onclick=()=>select(key);return b;}));$('callouts').removeAttribute('aria-hidden');
   const leaders=document.createElementNS('http://www.w3.org/2000/svg','svg');leaders.classList.add('preserved-marker-leaders');leaders.setAttribute('aria-hidden','true');
-  for(const key of a.object_ids){const line=document.createElementNS(leaders.namespaceURI,'line');line.dataset.part=key;leaders.append(line);}$('callouts').prepend(leaders);
+  for(const key of markerKeys){const line=document.createElementNS(leaders.namespaceURI,'line');line.dataset.part=key;leaders.append(line);}$('callouts').prepend(leaders);
   $('r12-assembly-list').replaceChildren(...a.object_ids.map((key,i)=>{const e=byId.get(key);if(!e)throw Error('Anggota rakitan hilang: '+key);const b=element('button',(i+1)+'. '+e.name+' · '+key);b.className='r12-assembly-name';b.dataset.part=key;b.onclick=()=>select(key);return b;}));
  }
  function assemblyClose(){if(!assembly)return;assembly=null;$('callouts').replaceChildren();$('r12-assembly-panel').hidden=true;sim.classList.remove('r12-assembly-open');if(assemblySaved){session.restore(assemblySaved.session);camera.position.copy(assemblySaved.camera);controls.target.copy(assemblySaved.target);controls.update();assemblySaved=null;}if(himsenSelection)syncHiMSENSelection();else selectionClose();}
- $('om-label-more').onclick=()=>assemblyOpen(session.state.selected);$('assembly').onclick=()=>assemblyOpen(session.state.selected);$('r12-assembly-close').onclick=assemblyClose;$('r12-assembly-spread').oninput=e=>session.setSpread(Number(e.target.value)/100);$('r12-assembly-zoom').onclick=()=>session.frame();$('focus').onclick=fitSelected;
+ $('om-label-more').onclick=()=>assemblyOpen(session.state.selected);$('assembly').onclick=()=>assemblyOpen(session.state.selected);$('r12-assembly-close').onclick=assemblyClose;$('r12-assembly-spread').oninput=e=>{session.setSpread(Number(e.target.value)/100);dirty=true;};$('r12-assembly-zoom').onclick=()=>session.frame();$('focus').onclick=fitSelected;
  $('solo').hidden=true;$('r08-inspect-tools').hidden=true;$('cut-panel').hidden=true;$('cut-toggle').hidden=true;
  let section=null,sectionSide=1;
  function clearSection(){if(!section)return;section.clear();session.state.sectionActive=false;$('cut-panel').hidden=true;$('cut-toggle').setAttribute('aria-pressed','false');dirty=true;}
@@ -150,6 +221,20 @@ async function mount(host){
  $('r12-xray').oninput=e=>setXray(e.target.value);$('r12-xray').onchange=()=>{if(tour)fitTour();};
  function mode(next){if(tour)return;assemblyClose();session.setMode(next);syncHiMSENSelection();for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',String(b.dataset.mode===next));$('spread-panel').hidden=next!=='explore';panel(next==='system'?'system':next==='operation'?'operation':'');}
  for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>mode(session.state.mode===b.dataset.mode?'':b.dataset.mode);
+
+ if(blockGroups.length){
+  const blockPicker=element('select',''),label=element('label','Rakitan blok dan subkomponen'),open=element('button','Buka rakitan'),whole=element('button','Urai seluruh mesin');
+  blockPicker.id='himsen-block-picker';blockPicker.setAttribute('aria-label','Pilih rakitan blok HiMSEN');label.htmlFor=blockPicker.id;
+  for(const a of blockGroups){const option=element('option',a.name+' · '+a.object_ids.length+' node');option.value=a.id;blockPicker.append(option);}
+  const blockMenu=element('div','');blockMenu.append(label,blockPicker,open,whole,element('small','Kelompok inspeksi edukatif · bukan BOM OEM. Daftar memuat semua node model; nomor kanvas dibatasi untuk keterbacaan.'));
+  $('parts-pane').insertBefore(blockMenu,$('parts-pane').querySelector('label[for="search"]'));
+  open.type=whole.type='button';open.onclick=()=>{const a=assemblyMap.get(blockPicker.value);if(a?.inspection&&a.object_ids.length)assemblyOpen(a.object_ids[0],a.id);};
+  whole.onclick=()=>mode('explore');
+  const blockButton=document.querySelector('[data-mode="explore"]');
+  if(blockButton){blockButton.textContent='Rakitan blok';blockButton.onclick=()=>{if(tour)return;mode('');panel('parts');};}
+  $('parts').setAttribute('title','Rakitan blok dan daftar komponen');$('parts').setAttribute('aria-label','Rakitan blok dan daftar komponen');
+ }
+
  $('spread').oninput=e=>{session.setOverviewSpread(Number(e.target.value)/100);$('distance').textContent=e.target.value+'%';};
  if(session.manifest.id==='himsen-6h21-32'){$('spread').onchange=()=>session.frame();$('r12-assembly-spread').onchange=()=>session.frame();}
  $('stage-description').textContent=educational?'Start memperagakan persiapan pelumasan, starter udara dan gerakan mesin. Waktu serta injeksi adalah ilustrasi, bukan prosedur atau parameter operasi nyata.':'Start menjalankan prelubrikasi, engagement pinion, air starter, lalu pembakaran. Demo prelubrikasi 3 detik mewakili 120 detik; bukan prosedur operasi nyata.';
@@ -225,5 +310,5 @@ async function mount(host){
  }
  $('status').textContent='';sync();raf=requestAnimationFrame(frame);return session;
 }
-root.OrangMesinPreservedScene={mount,placeDiagramMarkers,createResizeFramingGuard};
+root.OrangMesinPreservedScene={mount,placeDiagramMarkers,createResizeFramingGuard,hiMSENBlockAssemblies};
 })(globalThis);

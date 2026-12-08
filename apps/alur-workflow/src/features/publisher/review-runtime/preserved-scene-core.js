@@ -365,6 +365,7 @@ async function createSession({T,stage,sim,scene,renderer,canvas,camera,controls,
   controls.enableDamping=true;controls.dampingFactor=.12;
   const loader = new T.GLTFLoader(), entries = [], entryById = /* @__PURE__ */ new Map(), hier = new Map((data.hierarchy?.parts || []).map((p) => [(p.source_node || p.id).replace(/^SM_/, ""), p])), groupMeta = new Map((data.hierarchy?.groups || []).map((g) => [g.id, g]));
   const assemblySets = new Map((data.subassemblies || []).map(a => [a.id, new Set(a.object_ids)]));
+  const inspectionLayouts=hiMSEN?new Map((data.subassemblies||[]).filter(a=>a.inspection===true&&a.id.startsWith('block-inspect:')&&a.layout).map(a=>[a.id,new Map(Object.entries(a.layout).filter(([id,v])=>assemblySets.get(a.id).has(id)&&Array.isArray(v)&&v.length===3&&v.every(x=>Number.isFinite(x)&&Math.abs(x)<=6)))])):null;
   const isInAssembly = (entry, id) => assemblySets.has(id) ? assemblySets.get(id).has(entry.id) : entry.group === id;
   const nodes = new Map(data.nodes.map((n) => [n.id, n]));
   let replaced = /* @__PURE__ */ new Set();
@@ -458,7 +459,8 @@ async function createSession({T,stage,sim,scene,renderer,canvas,camera,controls,
         const meta = state.isolated ? e.meta.explosion || e.meta : groupMeta.get(e.group);
         const a = meta?.axis || [0, 1, 0], d = meta?.offset_m || 0;
         // Preserve the source pose; isolated assemblies use the same semantic offset.
-        v = e.reviewOffset ? e.reviewOffset.map(x=>x*state.spread) : a.map(x=>x*d*state.spread);
+        const inspectionOffset=inspectionLayouts?.get(state.isolated)?.get(e.id);
+        v = inspectionOffset ? inspectionOffset.map(x=>x*state.spread) : e.reviewOffset ? e.reviewOffset.map(x=>x*state.spread) : a.map(x=>x*d*state.spread);
       }
       shift.set(...v);
       world.copy(e.poseWorld);

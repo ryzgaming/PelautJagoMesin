@@ -64,7 +64,7 @@ if(!enabled){
    required:['casing','cover','bracket','motor','guard','bed','suction','discharge','impeller','motor_terminal_lid','motor_terminal_gasket'],
    cut:['casing','suction','discharge'],marker:'TEMPA_SHINKO_BAKE_VERIFIED'
   });
-  // Shell-and-tube first. Plate remains a draft and is not added to the site.
+  // Both educational candidates share the same publisher and protected viewer.
   const shell=resolve(root,'produksi/cooler-heater-shell-tube-r01');
   await publish({
    id:'cooler_heater_shell_tube',definition:join(shell,'agensi/produksi/tempa/cooler_heater_shell_tube.py'),
@@ -73,6 +73,18 @@ if(!enabled){
    required:['shell','saddles','sheet_front','sheet_rear','head_front','head_rear','seal_front','seal_rear','baffle_01','baffle_02','baffle_03'],
    cut:['shell','sheet_front','sheet_rear','head_front','head_rear','seal_front','seal_rear','baffle_01','baffle_02','baffle_03'],
    marker:'TEMPA_SHELL_TUBE_BAKE_VERIFIED'
+  });
+  const plate=resolve(root,'produksi/cooler-heater-plate-r01');
+  run(py,[join(plate,'agensi/qa/check_plate_flow.py')],60000);
+  const plateParts=['frame','pressure','ports','feet','support','carrying','guiding',
+    ...Array.from({length:12},(_,i)=>'plate_'+String(i+1).padStart(2,'0')),
+    ...Array.from({length:11},(_,i)=>'gasket_'+String(i+1).padStart(2,'0')),
+    'gasket_end_front','gasket_end_rear'];
+  await publish({
+   id:'cooler_heater_plate',definition:join(plate,'agensi/produksi/tempa/cooler_heater_plate.py'),
+   details:join(plate,'agensi/produksi/tempa/cooler_heater_plate.js'),design:join(plate,'model/assets/design.json'),
+   dest:resolve(root,'dist/alur/tempa/cooler-heater-plate-r01'),
+   required:plateParts,cut:plateParts.filter(id=>!['feet','support','carrying','guiding'].includes(id)),marker:'TEMPA_PLATE_BAKE_VERIFIED'
   });
  }finally{await rm(work,{recursive:true,force:true});}
 }

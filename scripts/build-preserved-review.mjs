@@ -4,9 +4,9 @@ import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
 
-export function validateManifest(m){
+export function validateManifest(m,expectedId="man-l2330h-r02"){
  const sha=v=>typeof v==='string'&&/^[a-f0-9]{64}$/.test(v);
- if(m?.schema!==1||m.id!=='man-l2330h-r02'||m.productId!=='man-l2330h'||m.entry!=='manifest.json'||m.catalogApproval!==null)throw Error('Invalid MAN candidate identity/approval metadata');
+ if(m?.schema!==1||m.id!==expectedId||!['man-l2330h-r02','man-l2330h-r03'].includes(expectedId)||m.productId!=='man-l2330h'||m.entry!=='manifest.json'||m.catalogApproval!==null)throw Error('Invalid MAN candidate identity/approval metadata');
  if(!m.refs||!m.blobs||!m.renderer)throw Error('Missing MAN candidate asset metadata');
  let raw=0,packed=0;
  for(const [key,b] of Object.entries(m.blobs)){
@@ -32,11 +32,14 @@ export async function buildPreservedReview(root){
   if(registry.artifacts.some(a=>a.id==='man-l2330h'))throw Error('Registered MAN review lacks its pinned manifest');
   console.log('MAN preserved candidate metadata not yet frozen.');return;
  }
- const manifest=validateManifest(JSON.parse(bytes));
  const sourceCommit=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
- const destination=resolve(root,'dist/alur/preserved/man-l2330h-r02');
- await mkdir(destination,{recursive:true});
- await writeFile(resolve(destination,'manifest.json'),JSON.stringify({...manifest,sourceCommit})+'\n');
+ for(const id of ['man-l2330h-r02','man-l2330h-r03']){
+  const input=id==='man-l2330h-r02'?bytes:await readFile(resolve(root,'produksi',id,'model/review-manifest.json'));
+  const manifest=validateManifest(JSON.parse(input),id);
+  const destination=resolve(root,'dist/alur/preserved',id);
+  await mkdir(destination,{recursive:true});
+  await writeFile(resolve(destination,'manifest.json'),JSON.stringify({...manifest,sourceCommit})+'\n');
+ }
  console.log('MAN review metadata verified; no private payload copied into build.');
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))await buildPreservedReview(fileURLToPath(new URL('../',import.meta.url)));

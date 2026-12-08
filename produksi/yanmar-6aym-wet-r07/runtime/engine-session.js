@@ -887,10 +887,10 @@ export function createEngineSession({
     }
   }
   function updateFlowParticles() {
-    const warm=state.flow!=='freshwater' || coolantIsWarm();
-    if (routeRibbons && state.flow==='freshwater') for (const mesh of routeRibbons.group.children) {
+    const warm=coolantIsWarm();
+    if (routeRibbons) for (const mesh of routeRibbons.group.children) {
       const item=flowViews.get(mesh.userData.flow.link);
-      if (item.route.system===state.flow) mesh.visible=item.group.visible && routeIsActive(item.route,warm);
+      if (item) mesh.visible=item.group.visible && routeIsActive(item.route,warm);
     }
     const hasInjection=['cranking','firing','running'].includes(state.enginePhase);
     for (const item of flowViews.values()) {
@@ -939,9 +939,13 @@ export function createEngineSession({
       routeRibbons.group.visible=Boolean(showFlows && state.rpm>0);
     }
     const litPipes=new Set();
-    for (const {group,route} of flowViews.values()) {
-      group.visible = Boolean(showFlows && route.system===state.flow &&
+    for (const {group,route,line} of flowViews.values()) {
+      // Media selection changes emphasis, never the common operating clock.
+      // Every active installed route remains visible after a single Start.
+      group.visible = Boolean(showFlows &&
         (!state.route || state.route===route.id) && (route.kind==='physical' || state.xray || state.route===route.id));
+      line.material.opacity=(route.kind==='physical'?.87:.59)*
+        (state.flow==='none'||route.system===state.flow?1:.55);
       if (group.visible && route.kind==='physical') for (const id of route.component_ids || []) litPipes.add(id);
     }
     if (routeRibbons) for (const mesh of routeRibbons.group.children) {

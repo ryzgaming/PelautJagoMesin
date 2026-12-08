@@ -1,0 +1,573 @@
+{
+  "started": "2026-12-03T19:04:43.463Z",
+  "method": "Actual WebGL/SwiftShader. Current shared composer, renderer and source Object3D payload. No geometry/mock replacement. Fixture is not a live admin login or a physical phone.",
+  "sourceHashes": {
+    "viewer": "791184818d5b68b73bbdf1c6953f91928fe7d7eb2a5803e074ddfd19aa3f3da8",
+    "adapter": "5a2f71880294a207603ef40b4e666487fd4e19c385caeefebab155e3b6b5acf9",
+    "jwp-26-c80-review": "45aa4ae2166655210f6bed9feb41c5a9203661c414f1fe7878da28ff6ecb9d1a"
+  },
+  "checks": [
+    {
+      "run": "jwp-26-c80-review-desktop",
+      "name": "load-and-frame",
+      "status": "PASS",
+      "details": {
+        "id": "jwp-26-c80-review",
+        "revision": "source-structure-20261204",
+        "meshes": 130,
+        "parts": 130,
+        "groups": 10,
+        "mode": "rakitan",
+        "xray": 0,
+        "cut": false,
+        "cutPlane": {
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "constant": 0.026000006226822747,
+          "kind": "housing",
+          "scope": "machine",
+          "clippedMeshes": 0
+        },
+        "isolated": false,
+        "selected": null,
+        "running": false,
+        "paused": false,
+        "elapsed": 0,
+        "rotations": [],
+        "framing": {
+          "maxX": 0.33467940030618104,
+          "maxY": 0.8275698917451763,
+          "allInFrame": true
+        },
+        "triangles": 34000,
+        "drawCalls": 130,
+        "reviewStatus": "UNVERIFIED",
+        "pass": true
+      }
+    },
+    {
+      "run": "jwp-26-c80-review-desktop",
+      "name": "view-depan",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "framing": {
+          "maxX": 0.32731235419403687,
+          "maxY": 0.8263928745666943,
+          "allInFrame": true
+        }
+      }
+    },
+    {
+      "run": "jwp-26-c80-review-desktop",
+      "name": "view-belakang",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "framing": {
+          "maxX": 0.3273123541940368,
+          "maxY": 0.8263928745666942,
+          "allInFrame": true
+        }
+      }
+    },
+    {
+      "run": "jwp-26-c80-review-desktop",
+      "name": "view-kiri",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "framing": {
+          "maxX": 0.3203579802956936,
+          "maxY": 0.8262955248142242,
+          "allInFrame": true
+        }
+      }
+    },
+    {
+      "run": "jwp-26-c80-review-desktop",
+      "name": "view-kanan",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "framing": {
+          "maxX": 0.3203579802956936,
+          "maxY": 0.8262955248142242,
+          "allInFrame": true
+        }
+      }
+    },
+    {
+      "run": "jwp-26-c80-review-desktop",
+      "name": "view-atas",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "framing": {
+          "maxX": 0.43391530748169727,
+          "maxY": 0.8214224665431974,
+          "allInFrame": true
+        }
+      }
+    },
+    {
+      "run": "jwp-26-c80-review-desktop",
+      "name": "select-and-isolate",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "selected": "jwp__frame_base_left"
+      }
+    },
+    {
+      "run": "jwp-26-c80-review-desktop",
+      "name": "xray-cut-explode",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "cut": {
+          "id": "jwp-26-c80-review",
+          "revision": "source-structure-20261204",
+          "meshes": 130,
+          "parts": 130,
+          "groups": 10,
+          "mode": "rakitan",
+          "xray": 80,
+          "cut": true,
+          "cutPlane": {
+            "normal": [
+              0,
+              0,
+              -1
+            ],
+            "constant": 0.026000006226822747,
+            "kind": "housing",
+            "scope": "machine",
+            "clippedMeshes": 60
+          },
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": false,
+          "elapsed": 0,
+          "rotations": [],
+          "framing": {
+            "maxX": 0.43391530748169727,
+            "maxY": 0.8214224665431974,
+            "allInFrame": true
+          },
+          "triangles": 34000,
+          "drawCalls": 130,
+          "reviewStatus": "UNVERIFIED"
+        },
+        "exploded": {
+          "id": "jwp-26-c80-review",
+          "revision": "source-structure-20261204",
+          "meshes": 130,
+          "parts": 130,
+          "groups": 10,
+          "mode": "urai",
+          "xray": 80,
+          "cut": false,
+          "cutPlane": {
+            "normal": [
+              0,
+              0,
+              -1
+            ],
+            "constant": 0.026000006226822747,
+            "kind": "housing",
+            "scope": "machine",
+            "clippedMeshes": 0
+          },
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": false,
+          "elapsed": 0,
+          "rotations": [],
+          "framing": {
+            "maxX": 0.2740112431999933,
+            "maxY": 0.8239027109869171,
+            "allInFrame": true
+          },
+          "triangles": 34000,
+          "drawCalls": 130,
+          "reviewStatus": "UNVERIFIED"
+        }
+      }
+    },
+    {
+      "run": "jwp-26-c80-review-desktop",
+      "name": "no-invented-operation",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "motionStatus": "STATIC"
+      }
+    },
+    {
+      "run": "jwp-26-c80-review-desktop",
+      "name": "no-runtime-errors",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "errors": []
+      }
+    },
+    {
+      "run": "jwp-26-c80-review-portrait",
+      "name": "load-and-frame",
+      "status": "PASS",
+      "details": {
+        "id": "jwp-26-c80-review",
+        "revision": "source-structure-20261204",
+        "meshes": 130,
+        "parts": 130,
+        "groups": 10,
+        "mode": "rakitan",
+        "xray": 0,
+        "cut": false,
+        "cutPlane": {
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "constant": 0.026000006226822747,
+          "kind": "housing",
+          "scope": "machine",
+          "clippedMeshes": 0
+        },
+        "isolated": false,
+        "selected": null,
+        "running": false,
+        "paused": false,
+        "elapsed": 0,
+        "rotations": [],
+        "framing": {
+          "maxX": 0.8288543878894312,
+          "maxY": 0.8104299861148965,
+          "allInFrame": true
+        },
+        "triangles": 34000,
+        "drawCalls": 130,
+        "reviewStatus": "UNVERIFIED",
+        "pass": true
+      }
+    },
+    {
+      "run": "jwp-26-c80-review-portrait",
+      "name": "select-and-isolate",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "selected": "jwp__frame_base_left"
+      }
+    },
+    {
+      "run": "jwp-26-c80-review-portrait",
+      "name": "xray-cut-explode",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "cut": {
+          "id": "jwp-26-c80-review",
+          "revision": "source-structure-20261204",
+          "meshes": 130,
+          "parts": 130,
+          "groups": 10,
+          "mode": "rakitan",
+          "xray": 80,
+          "cut": true,
+          "cutPlane": {
+            "normal": [
+              0,
+              0,
+              -1
+            ],
+            "constant": 0.026000006226822747,
+            "kind": "housing",
+            "scope": "machine",
+            "clippedMeshes": 60
+          },
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": false,
+          "elapsed": 0,
+          "rotations": [],
+          "framing": {
+            "maxX": 0.8288543878894312,
+            "maxY": 0.8104299861148965,
+            "allInFrame": true
+          },
+          "triangles": 34000,
+          "drawCalls": 130,
+          "reviewStatus": "UNVERIFIED"
+        },
+        "exploded": {
+          "id": "jwp-26-c80-review",
+          "revision": "source-structure-20261204",
+          "meshes": 130,
+          "parts": 130,
+          "groups": 10,
+          "mode": "urai",
+          "xray": 80,
+          "cut": false,
+          "cutPlane": {
+            "normal": [
+              0,
+              0,
+              -1
+            ],
+            "constant": 0.026000006226822747,
+            "kind": "housing",
+            "scope": "machine",
+            "clippedMeshes": 0
+          },
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": false,
+          "elapsed": 0,
+          "rotations": [],
+          "framing": {
+            "maxX": 0.735461318720896,
+            "maxY": 0.826770610947116,
+            "allInFrame": true
+          },
+          "triangles": 34000,
+          "drawCalls": 130,
+          "reviewStatus": "UNVERIFIED"
+        }
+      }
+    },
+    {
+      "run": "jwp-26-c80-review-portrait",
+      "name": "no-invented-operation",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "motionStatus": "STATIC"
+      }
+    },
+    {
+      "run": "jwp-26-c80-review-portrait",
+      "name": "no-runtime-errors",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "errors": []
+      }
+    },
+    {
+      "run": "jwp-26-c80-review-landscape",
+      "name": "load-and-frame",
+      "status": "PASS",
+      "details": {
+        "id": "jwp-26-c80-review",
+        "revision": "source-structure-20261204",
+        "meshes": 130,
+        "parts": 130,
+        "groups": 10,
+        "mode": "rakitan",
+        "xray": 0,
+        "cut": false,
+        "cutPlane": {
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "constant": 0.026000006226822747,
+          "kind": "housing",
+          "scope": "machine",
+          "clippedMeshes": 0
+        },
+        "isolated": false,
+        "selected": null,
+        "running": false,
+        "paused": false,
+        "elapsed": 0,
+        "rotations": [],
+        "framing": {
+          "maxX": 0.1709711678291491,
+          "maxY": 0.8275698917451763,
+          "allInFrame": true
+        },
+        "triangles": 34000,
+        "drawCalls": 130,
+        "reviewStatus": "UNVERIFIED",
+        "pass": true
+      }
+    },
+    {
+      "run": "jwp-26-c80-review-landscape",
+      "name": "select-and-isolate",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "selected": "jwp__frame_base_left"
+      }
+    },
+    {
+      "run": "jwp-26-c80-review-landscape",
+      "name": "xray-cut-explode",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "cut": {
+          "id": "jwp-26-c80-review",
+          "revision": "source-structure-20261204",
+          "meshes": 130,
+          "parts": 130,
+          "groups": 10,
+          "mode": "rakitan",
+          "xray": 80,
+          "cut": true,
+          "cutPlane": {
+            "normal": [
+              0,
+              0,
+              -1
+            ],
+            "constant": 0.026000006226822747,
+            "kind": "housing",
+            "scope": "machine",
+            "clippedMeshes": 60
+          },
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": false,
+          "elapsed": 0,
+          "rotations": [],
+          "framing": {
+            "maxX": 0.1709711678291491,
+            "maxY": 0.8275698917451763,
+            "allInFrame": true
+          },
+          "triangles": 34000,
+          "drawCalls": 130,
+          "reviewStatus": "UNVERIFIED"
+        },
+        "exploded": {
+          "id": "jwp-26-c80-review",
+          "revision": "source-structure-20261204",
+          "meshes": 130,
+          "parts": 130,
+          "groups": 10,
+          "mode": "urai",
+          "xray": 80,
+          "cut": false,
+          "cutPlane": {
+            "normal": [
+              0,
+              0,
+              -1
+            ],
+            "constant": 0.026000006226822747,
+            "kind": "housing",
+            "scope": "machine",
+            "clippedMeshes": 0
+          },
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": false,
+          "elapsed": 0,
+          "rotations": [],
+          "framing": {
+            "maxX": 0.19079066387371713,
+            "maxY": 0.826770610947116,
+            "allInFrame": true
+          },
+          "triangles": 34000,
+          "drawCalls": 130,
+          "reviewStatus": "UNVERIFIED"
+        }
+      }
+    },
+    {
+      "run": "jwp-26-c80-review-landscape",
+      "name": "no-invented-operation",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "motionStatus": "STATIC"
+      }
+    },
+    {
+      "run": "jwp-26-c80-review-landscape",
+      "name": "no-runtime-errors",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "errors": []
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "run": "jwp-26-c80-review-desktop",
+      "file": "object-jwp-26-c80-review-desktop-assembled.png"
+    },
+    {
+      "run": "jwp-26-c80-review-desktop",
+      "file": "object-jwp-26-c80-review-desktop-depan.png"
+    },
+    {
+      "run": "jwp-26-c80-review-desktop",
+      "file": "object-jwp-26-c80-review-desktop-belakang.png"
+    },
+    {
+      "run": "jwp-26-c80-review-desktop",
+      "file": "object-jwp-26-c80-review-desktop-kiri.png"
+    },
+    {
+      "run": "jwp-26-c80-review-desktop",
+      "file": "object-jwp-26-c80-review-desktop-kanan.png"
+    },
+    {
+      "run": "jwp-26-c80-review-desktop",
+      "file": "object-jwp-26-c80-review-desktop-atas.png"
+    },
+    {
+      "run": "jwp-26-c80-review-desktop",
+      "file": "object-jwp-26-c80-review-desktop-cut.png"
+    },
+    {
+      "run": "jwp-26-c80-review-desktop",
+      "file": "object-jwp-26-c80-review-desktop-exploded.png"
+    },
+    {
+      "run": "jwp-26-c80-review-portrait",
+      "file": "object-jwp-26-c80-review-portrait-assembled.png"
+    },
+    {
+      "run": "jwp-26-c80-review-portrait",
+      "file": "object-jwp-26-c80-review-portrait-cut.png"
+    },
+    {
+      "run": "jwp-26-c80-review-portrait",
+      "file": "object-jwp-26-c80-review-portrait-exploded.png"
+    },
+    {
+      "run": "jwp-26-c80-review-landscape",
+      "file": "object-jwp-26-c80-review-landscape-assembled.png"
+    },
+    {
+      "run": "jwp-26-c80-review-landscape",
+      "file": "object-jwp-26-c80-review-landscape-cut.png"
+    },
+    {
+      "run": "jwp-26-c80-review-landscape",
+      "file": "object-jwp-26-c80-review-landscape-exploded.png"
+    }
+  ],
+  "finished": "2026-12-03T19:04:55.804Z"
+}

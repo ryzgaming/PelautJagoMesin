@@ -1,0 +1,1069 @@
+{
+  "started": "2026-12-03T18:20:53.718Z",
+  "baseCommit": "82281e1e85718c4f8d0d6f8c5731dfce9936b367",
+  "method": "Current source bytes served at an isolated fixture origin; native Chromium WebGL/SwiftShader. Test-only handles expose existing objects without changing engine algorithms. UI actions are clicks unless explicitly marked camera/state observation. No live Alur authentication or physical phone test.",
+  "sourceHashes": {
+    "produksi/yanmar-6aym-wet-r07/ui-workspace/index.html": "7eb3bb76b4dbb5d48746b173c980ebab4c22397b42181a07bf4cf128e3cb5cbd",
+    "produksi/yanmar-6aym-wet-r07/ui-workspace/assets/studio.css": "d1ed93f9be69920f146ff5df9fed108d434274eaee942db612514a764cf03b6c",
+    "produksi/yanmar-6aym-wet-r07/ui-workspace/assets/machine-templates.css": "6910d6e697faafee20f8365320bf2ef9d87a9ce40edcd7848389cd93c7b8682c",
+    "produksi/yanmar-6aym-wet-r07/ui-workspace/studio.js": "039849c6a308eba165478c00862a98d065de9872082af8646821ca8f3678ea84",
+    "produksi/yanmar-6aym-wet-r07/ui-workspace/assets/machine-templates.js": "0e7ebb3257ffddada6bce3f422c4997d8a4d3d476e1f2350cd414cecdfdf9d05",
+    "produksi/yanmar-6aym-wet-r07/runtime/vendor/tempa-material.js": "2f3ed9c588efee9da206c2caed226045d011127cb7aa76b48d286f972d3dbb8e",
+    "produksi/yanmar-6aym-wet-r07/ui-workspace/assets/assembly-diagram.js": "23a369dc335584c198d4397d7896fad64e19f59625bcfcefc0b530b7b970b1f4",
+    "produksi/yanmar-6aym-wet-r07/runtime/vendor/flow-ribbons.js": "34a74b961e2e975be8f10403274f3caa1ec7e0030e98ca36f72439ffad396f6e",
+    "produksi/yanmar-6aym-wet-r07/runtime/vendor/combustion-glow.js": "46df6bfb3200b34d411d825c069f904c37375d6106c53c8ed464b575747fc7fb",
+    "produksi/yanmar-6aym-wet-r07/runtime/vendor/engine-audio.js": "a2a0036e0f27f753db3549fba5e255f2b548d4cad15239ebfa923ae551407a9d",
+    "produksi/yanmar-6aym-wet-r07/runtime/vendor/functional-motion.js": "0933f4bb115d46188055bbcac7444f011bf4a6becb51ad55027ec12053bf040a",
+    "produksi/yanmar-6aym-wet-r07/runtime/vendor/three-bundle.js": "d8a3523aafca3d7bc8ae5a4bdd6060366d63246fd14639bddd1fef235b191ce4",
+    "produksi/yanmar-6aym-wet-r07/runtime/engine-session.js": "b57e4074ad548c27505ef8943b4674d96689822b4730634b0dedadff98a23e5e",
+    "produksi/yanmar-6aym-wet-r07/ui-workspace/presentation.js": "1b7f5e3d2a49ade01087b1ebb0cb04db0ca8308a4a2177423a0dee8f31f014fc",
+    "produksi/yanmar-6aym-wet-r07/runtime/powertrain.js": "178a96fc9d794b0e674ecd7f6efaa62ea677e3b6f9868fff40448d132021edf2",
+    "produksi/yanmar-6aym-wet-r07/model/manifest.json": "ae1f4bdd2d1179ba0e34be4e18fac2f49bde2b743c65454d1c65f85ba7758589",
+    "produksi/yanmar-6aym-wet-r07/model/assets/data.json": "329566981da8e0c2ba9d1096cd69c1d29fcce9acc71c1621d20016785fd6adad",
+    "produksi/yanmar-6aym-wet-r07/model/assets/internal.glb": "f3456b1c56c542aeb299aee38c566bfeb767835bfad7896fdacaa145c8281e74",
+    "produksi/yanmar-6aym-wet-r07/model/assets/exterior.glb": "00b21a011ca8dcbac017989f29f5b877803ce8b1b53d9d0298cf73a21ff1ab0b"
+  },
+  "checks": [
+    {
+      "run": "yanmar-desktop",
+      "id": "load-native-assets",
+      "status": "PASS",
+      "detail": {
+        "state": {
+          "ready": true,
+          "phase": "off",
+          "paused": false,
+          "running": false,
+          "phaseTime": 0,
+          "rpm": 0,
+          "crankAngle": 0,
+          "starterEngagement": 0,
+          "selection": null,
+          "xray": false,
+          "mode": "home",
+          "flow": "fuel",
+          "drive": "timing-01",
+          "audioSupported": true,
+          "muted": false,
+          "capTestSupported": true,
+          "capPressure": null,
+          "tempaSurfaces": 1368,
+          "tour": null,
+          "spread": 0.5,
+          "poseOverview": false,
+          "camera": [
+            1.984853039622038,
+            1.270293087743005,
+            -4.055654334648605
+          ],
+          "target": [
+            0.6903384923934937,
+            0.218500018119812,
+            -0.010296374559402466
+          ]
+        },
+        "canvas": 1,
+        "badge": "· R07 DRAF — QA BELUM LENGKAP"
+      }
+    },
+    {
+      "run": "yanmar-desktop",
+      "id": "parts-selection",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "count": 1184,
+        "state": {
+          "ready": true,
+          "phase": "off",
+          "paused": false,
+          "running": false,
+          "phaseTime": 0,
+          "rpm": 0,
+          "crankAngle": 0,
+          "starterEngagement": 0,
+          "selection": "INT-FUELINJ-61",
+          "xray": false,
+          "mode": "component",
+          "flow": "fuel",
+          "drive": "timing-01",
+          "audioSupported": true,
+          "muted": false,
+          "capTestSupported": true,
+          "capPressure": null,
+          "tempaSurfaces": 1368,
+          "tour": null,
+          "spread": 0.5,
+          "poseOverview": false,
+          "camera": [
+            1.9848530396220376,
+            1.2702930877430048,
+            -4.0556543346486045
+          ],
+          "target": [
+            0.6903384923934937,
+            0.218500018119812,
+            -0.010296374559402466
+          ]
+        }
+      }
+    },
+    {
+      "run": "yanmar-desktop",
+      "id": "start-all-active-flows",
+      "status": "FAIL",
+      "detail": {
+        "pass": false,
+        "a": {
+          "ready": true,
+          "phase": "engaging",
+          "paused": false,
+          "running": true,
+          "phaseTime": 0,
+          "rpm": 0,
+          "crankAngle": 0,
+          "starterEngagement": 0,
+          "selection": null,
+          "xray": false,
+          "mode": "operation",
+          "flow": "fuel",
+          "drive": "timing-01",
+          "audioSupported": true,
+          "muted": false,
+          "capTestSupported": true,
+          "capPressure": null,
+          "tempaSurfaces": 1368,
+          "tour": null,
+          "spread": 0.5,
+          "poseOverview": false,
+          "camera": [
+            1.9848530396220376,
+            1.2702930877430048,
+            -4.0556543346486045
+          ],
+          "target": [
+            0.6903384923934937,
+            0.218500018119812,
+            -0.010296374559402466
+          ]
+        },
+        "b": {
+          "ready": true,
+          "phase": "engaging",
+          "paused": false,
+          "running": true,
+          "phaseTime": 0.2,
+          "rpm": 0,
+          "crankAngle": 0,
+          "starterEngagement": 0.6064139941690964,
+          "selection": null,
+          "xray": false,
+          "mode": "operation",
+          "flow": "fuel",
+          "drive": "timing-01",
+          "audioSupported": true,
+          "muted": false,
+          "capTestSupported": true,
+          "capPressure": null,
+          "tempaSurfaces": 1368,
+          "tour": null,
+          "spread": 0.5,
+          "poseOverview": false,
+          "camera": [
+            1.9848530396220376,
+            1.2702930877430048,
+            -4.0556543346486045
+          ],
+          "target": [
+            0.6903384923934937,
+            0.218500018119812,
+            -0.010296374559402466
+          ]
+        },
+        "flow": {
+          "flow": "fuel",
+          "fluidKeys": [
+            "fuel",
+            "lubrication",
+            "freshwater",
+            "seawater",
+            "intake",
+            "exhaust"
+          ],
+          "mode": "operation"
+        },
+        "scope": "Measured mechanical clock; flow routing must be checked in frame/source separately"
+      }
+    },
+    {
+      "run": "yanmar-desktop",
+      "id": "pause-resume",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "a": {
+          "ready": true,
+          "phase": "cranking",
+          "paused": true,
+          "running": false,
+          "phaseTime": 0.16667200000002055,
+          "rpm": 126.44082758622248,
+          "crankAngle": 0.0791289094400177,
+          "starterEngagement": 1,
+          "selection": null,
+          "xray": false,
+          "mode": "operation",
+          "flow": "fuel",
+          "drive": "timing-01",
+          "audioSupported": true,
+          "muted": false,
+          "capTestSupported": true,
+          "capPressure": null,
+          "tempaSurfaces": 1368,
+          "tour": null,
+          "spread": 0.5,
+          "poseOverview": false,
+          "camera": [
+            1.9848530396220376,
+            1.2702930877430048,
+            -4.0556543346486045
+          ],
+          "target": [
+            0.6903384923934937,
+            0.218500018119812,
+            -0.010296374559402466
+          ]
+        },
+        "b": {
+          "ready": true,
+          "phase": "cranking",
+          "paused": true,
+          "running": false,
+          "phaseTime": 0.16667200000002055,
+          "rpm": 126.44082758622248,
+          "crankAngle": 0.0791289094400177,
+          "starterEngagement": 1,
+          "selection": null,
+          "xray": false,
+          "mode": "operation",
+          "flow": "fuel",
+          "drive": "timing-01",
+          "audioSupported": true,
+          "muted": false,
+          "capTestSupported": true,
+          "capPressure": null,
+          "tempaSurfaces": 1368,
+          "tour": null,
+          "spread": 0.5,
+          "poseOverview": false,
+          "camera": [
+            1.9848530396220376,
+            1.2702930877430048,
+            -4.0556543346486045
+          ],
+          "target": [
+            0.6903384923934937,
+            0.218500018119812,
+            -0.010296374559402466
+          ]
+        },
+        "c": {
+          "ready": true,
+          "phase": "cranking",
+          "paused": false,
+          "running": true,
+          "phaseTime": 0.16667200000002055,
+          "rpm": 126.44082758622248,
+          "crankAngle": 0.0791289094400177,
+          "starterEngagement": 1,
+          "selection": null,
+          "xray": false,
+          "mode": "operation",
+          "flow": "fuel",
+          "drive": "timing-01",
+          "audioSupported": true,
+          "muted": false,
+          "capTestSupported": true,
+          "capPressure": null,
+          "tempaSurfaces": 1368,
+          "tour": null,
+          "spread": 0.5,
+          "poseOverview": false,
+          "camera": [
+            1.9848530396220376,
+            1.2702930877430048,
+            -4.0556543346486045
+          ],
+          "target": [
+            0.6903384923934937,
+            0.218500018119812,
+            -0.010296374559402466
+          ]
+        }
+      }
+    },
+    {
+      "run": "yanmar-desktop",
+      "id": "xray-preserved-across-mode",
+      "status": "FAIL",
+      "error": "locator.click: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-mode=operation]')\u001b[22m\n\u001b[2m    - locator resolved to <button aria-pressed=\"false\" data-mode=\"operation\">Pengoperasian</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\n    at /workspace/scratch/669dced9c34b/orangmesin/docs/workspace/qa/review-semua-2026-12-04/runtime-qa.mjs:64:277\n    at async check (/workspace/scratch/669dced9c34b/orangmesin/docs/workspace/qa/review-semua-2026-12-04/runtime-qa.mjs:15:50)\n    at async yanmar (/workspace/scratch/669dced9c34b/orangmesin/docs/workspace/qa/review-semua-2026-12-04/runtime-qa.mjs:64:2)\n    at async file:///workspace/scratch/669dced9c34b/orangmesin/docs/workspace/qa/review-semua-2026-12-04/runtime-qa.mjs:99:88"
+    },
+    {
+      "run": "yanmar-desktop",
+      "id": "stop-explode-reset",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "a": {
+          "ready": true,
+          "phase": "off",
+          "paused": false,
+          "running": false,
+          "phaseTime": 0,
+          "rpm": 0,
+          "crankAngle": 0,
+          "starterEngagement": 0,
+          "selection": null,
+          "xray": true,
+          "mode": "overview",
+          "flow": "fuel",
+          "drive": "timing-01",
+          "audioSupported": true,
+          "muted": false,
+          "capTestSupported": true,
+          "capPressure": null,
+          "tempaSurfaces": 1368,
+          "tour": null,
+          "spread": 1,
+          "poseOverview": true,
+          "camera": [
+            2.9338943965215734,
+            2.045584128247451,
+            -6.497686412834021
+          ],
+          "target": [
+            0.8568384870141744,
+            0.3579762017726898,
+            -0.006886695623397832
+          ]
+        },
+        "b": {
+          "ready": true,
+          "phase": "off",
+          "paused": false,
+          "running": false,
+          "phaseTime": 0,
+          "rpm": 0,
+          "crankAngle": 0,
+          "starterEngagement": 0,
+          "selection": null,
+          "xray": false,
+          "mode": "home",
+          "flow": "fuel",
+          "drive": "timing-01",
+          "audioSupported": true,
+          "muted": false,
+          "capTestSupported": true,
+          "capPressure": null,
+          "tempaSurfaces": 1368,
+          "tour": null,
+          "spread": 0.5,
+          "poseOverview": false,
+          "camera": [
+            1.9848530396220376,
+            1.2702930877430039,
+            -4.0556543346486045
+          ],
+          "target": [
+            0.6903384923934937,
+            0.218500018119812,
+            -0.010296374559402466
+          ]
+        }
+      }
+    },
+    {
+      "run": "yanmar-desktop",
+      "id": "tour-every-stage-and-autoplay",
+      "status": "FAIL",
+      "error": "locator.click: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#operation-tour')\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" id=\"operation-tour\">Tur animasi</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is not visible\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\n    at /workspace/scratch/669dced9c34b/orangmesin/docs/workspace/qa/review-semua-2026-12-04/runtime-qa.mjs:71:41\n    at async check (/workspace/scratch/669dced9c34b/orangmesin/docs/workspace/qa/review-semua-2026-12-04/runtime-qa.mjs:15:50)\n    at async yanmar (/workspace/scratch/669dced9c34b/orangmesin/docs/workspace/qa/review-semua-2026-12-04/runtime-qa.mjs:66:2)\n    at async file:///workspace/scratch/669dced9c34b/orangmesin/docs/workspace/qa/review-semua-2026-12-04/runtime-qa.mjs:99:88"
+    },
+    {
+      "run": "yanmar-desktop",
+      "id": "viewport-controls",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "controls": [
+          {
+            "id": "sources",
+            "text": "Sumber",
+            "x": 363.03125,
+            "y": 26.546875,
+            "width": 76.09375,
+            "height": 44,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "Studio Gelap\nStudio Terang\nTeknis Ringkas",
+            "x": 1115,
+            "y": 29.546875,
+            "width": 149,
+            "height": 38,
+            "inside": true
+          },
+          {
+            "id": "parts",
+            "text": "Komponen",
+            "x": 1100.078125,
+            "y": 106.90625,
+            "width": 96.890625,
+            "height": 44,
+            "inside": true
+          },
+          {
+            "id": "reset",
+            "text": "Reset",
+            "x": 1203.359375,
+            "y": 106.90625,
+            "width": 60.640625,
+            "height": 44,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "Eksplor keseluruhan",
+            "x": 356,
+            "y": 744,
+            "width": 176.125,
+            "height": 44,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "Sistem",
+            "x": 537.234375,
+            "y": 744,
+            "width": 121.453125,
+            "height": 44,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "Pengoperasian",
+            "x": 663.796875,
+            "y": 744,
+            "width": 163.984375,
+            "height": 44,
+            "inside": true
+          },
+          {
+            "id": "xray",
+            "text": "X-ray",
+            "x": 832.890625,
+            "y": 744,
+            "width": 91.09375,
+            "height": 44,
+            "inside": true
+          }
+        ],
+        "scope": "Visible controls in final/reset state; scrollable panels assessed separately"
+      }
+    },
+    {
+      "run": "yanmar-desktop",
+      "id": "browser-errors",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "errors": [],
+        "missing": [],
+        "external": []
+      }
+    },
+    {
+      "run": "yanmar-portrait",
+      "id": "load-native-assets",
+      "status": "PASS",
+      "detail": {
+        "state": {
+          "ready": true,
+          "phase": "off",
+          "paused": false,
+          "running": false,
+          "phaseTime": 0,
+          "rpm": 0,
+          "crankAngle": 0,
+          "starterEngagement": 0,
+          "selection": null,
+          "xray": false,
+          "mode": "home",
+          "flow": "fuel",
+          "drive": "timing-01",
+          "audioSupported": true,
+          "muted": false,
+          "capTestSupported": true,
+          "capPressure": null,
+          "tempaSurfaces": 1368,
+          "tour": null,
+          "spread": 0.5,
+          "poseOverview": false,
+          "camera": [
+            2.8248343665817774,
+            1.9527779158977938,
+            -6.680595981397792
+          ],
+          "target": [
+            0.6903384923934937,
+            0.218500018119812,
+            -0.010296374559402466
+          ]
+        },
+        "canvas": 1,
+        "badge": "· R07 DRAF — QA BELUM LENGKAP"
+      }
+    },
+    {
+      "run": "yanmar-portrait",
+      "id": "parts-selection",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "count": 1184,
+        "state": {
+          "ready": true,
+          "phase": "off",
+          "paused": false,
+          "running": false,
+          "phaseTime": 0,
+          "rpm": 0,
+          "crankAngle": 0,
+          "starterEngagement": 0,
+          "selection": "INT-FUELINJ-61",
+          "xray": false,
+          "mode": "component",
+          "flow": "fuel",
+          "drive": "timing-01",
+          "audioSupported": true,
+          "muted": false,
+          "capTestSupported": true,
+          "capPressure": null,
+          "tempaSurfaces": 1368,
+          "tour": null,
+          "spread": 0.5,
+          "poseOverview": false,
+          "camera": [
+            1.9848530396220376,
+            1.2702930877430039,
+            -4.0556543346486045
+          ],
+          "target": [
+            0.6903384923934937,
+            0.218500018119812,
+            -0.010296374559402466
+          ]
+        }
+      }
+    },
+    {
+      "run": "yanmar-portrait",
+      "id": "start-all-active-flows",
+      "status": "FAIL",
+      "detail": {
+        "pass": false,
+        "a": {
+          "ready": true,
+          "phase": "engaging",
+          "paused": false,
+          "running": true,
+          "phaseTime": 0,
+          "rpm": 0,
+          "crankAngle": 0,
+          "starterEngagement": 0,
+          "selection": null,
+          "xray": false,
+          "mode": "operation",
+          "flow": "fuel",
+          "drive": "timing-01",
+          "audioSupported": true,
+          "muted": false,
+          "capTestSupported": true,
+          "capPressure": null,
+          "tempaSurfaces": 1368,
+          "tour": null,
+          "spread": 0.5,
+          "poseOverview": false,
+          "camera": [
+            2.283829956840814,
+            1.5132118329832598,
+            -4.989957200957281
+          ],
+          "target": [
+            0.6903384923934937,
+            0.218500018119812,
+            -0.010296374559402466
+          ]
+        },
+        "b": {
+          "ready": true,
+          "phase": "engaging",
+          "paused": false,
+          "running": true,
+          "phaseTime": 0,
+          "rpm": 0,
+          "crankAngle": 0,
+          "starterEngagement": 0,
+          "selection": null,
+          "xray": false,
+          "mode": "operation",
+          "flow": "fuel",
+          "drive": "timing-01",
+          "audioSupported": true,
+          "muted": false,
+          "capTestSupported": true,
+          "capPressure": null,
+          "tempaSurfaces": 1368,
+          "tour": null,
+          "spread": 0.5,
+          "poseOverview": false,
+          "camera": [
+            2.283829956840814,
+            1.5132118329832598,
+            -4.989957200957281
+          ],
+          "target": [
+            0.6903384923934937,
+            0.218500018119812,
+            -0.010296374559402466
+          ]
+        },
+        "flow": {
+          "flow": "fuel",
+          "fluidKeys": [
+            "fuel",
+            "lubrication",
+            "freshwater",
+            "seawater",
+            "intake",
+            "exhaust"
+          ],
+          "mode": "operation"
+        },
+        "scope": "Measured mechanical clock; flow routing must be checked in frame/source separately"
+      }
+    },
+    {
+      "run": "yanmar-portrait",
+      "id": "pause-resume",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "a": {
+          "ready": true,
+          "phase": "cranking",
+          "paused": true,
+          "running": false,
+          "phaseTime": 0.11657800000000867,
+          "rpm": 88.43848275862726,
+          "crankAngle": 0.04418869571586835,
+          "starterEngagement": 1,
+          "selection": null,
+          "xray": false,
+          "mode": "operation",
+          "flow": "fuel",
+          "drive": "timing-01",
+          "audioSupported": true,
+          "muted": false,
+          "capTestSupported": true,
+          "capPressure": null,
+          "tempaSurfaces": 1368,
+          "tour": null,
+          "spread": 0.5,
+          "poseOverview": false,
+          "camera": [
+            2.283829956840814,
+            1.5132118329832598,
+            -4.989957200957281
+          ],
+          "target": [
+            0.6903384923934937,
+            0.218500018119812,
+            -0.010296374559402466
+          ]
+        },
+        "b": {
+          "ready": true,
+          "phase": "cranking",
+          "paused": true,
+          "running": false,
+          "phaseTime": 0.11657800000000867,
+          "rpm": 88.43848275862726,
+          "crankAngle": 0.04418869571586835,
+          "starterEngagement": 1,
+          "selection": null,
+          "xray": false,
+          "mode": "operation",
+          "flow": "fuel",
+          "drive": "timing-01",
+          "audioSupported": true,
+          "muted": false,
+          "capTestSupported": true,
+          "capPressure": null,
+          "tempaSurfaces": 1368,
+          "tour": null,
+          "spread": 0.5,
+          "poseOverview": false,
+          "camera": [
+            2.283829956840814,
+            1.5132118329832598,
+            -4.989957200957281
+          ],
+          "target": [
+            0.6903384923934937,
+            0.218500018119812,
+            -0.010296374559402466
+          ]
+        },
+        "c": {
+          "ready": true,
+          "phase": "cranking",
+          "paused": false,
+          "running": true,
+          "phaseTime": 0.11657800000000867,
+          "rpm": 88.43848275862726,
+          "crankAngle": 0.04418869571586835,
+          "starterEngagement": 1,
+          "selection": null,
+          "xray": false,
+          "mode": "operation",
+          "flow": "fuel",
+          "drive": "timing-01",
+          "audioSupported": true,
+          "muted": false,
+          "capTestSupported": true,
+          "capPressure": null,
+          "tempaSurfaces": 1368,
+          "tour": null,
+          "spread": 0.5,
+          "poseOverview": false,
+          "camera": [
+            2.283829956840814,
+            1.5132118329832598,
+            -4.989957200957281
+          ],
+          "target": [
+            0.6903384923934937,
+            0.218500018119812,
+            -0.010296374559402466
+          ]
+        }
+      }
+    },
+    {
+      "run": "yanmar-portrait",
+      "id": "xray-preserved-across-mode",
+      "status": "FAIL",
+      "error": "locator.click: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-mode=systems]')\u001b[22m\n\u001b[2m    - locator resolved to <button data-mode=\"systems\" aria-pressed=\"false\">Sistem</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\n    at /workspace/scratch/669dced9c34b/orangmesin/docs/workspace/qa/review-semua-2026-12-04/runtime-qa.mjs:64:198\n    at async check (/workspace/scratch/669dced9c34b/orangmesin/docs/workspace/qa/review-semua-2026-12-04/runtime-qa.mjs:15:50)\n    at async yanmar (/workspace/scratch/669dced9c34b/orangmesin/docs/workspace/qa/review-semua-2026-12-04/runtime-qa.mjs:64:2)\n    at async file:///workspace/scratch/669dced9c34b/orangmesin/docs/workspace/qa/review-semua-2026-12-04/runtime-qa.mjs:99:88"
+    },
+    {
+      "run": "yanmar-portrait",
+      "id": "stop-explode-reset",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "a": {
+          "ready": true,
+          "phase": "off",
+          "paused": false,
+          "running": false,
+          "phaseTime": 0,
+          "rpm": 0,
+          "crankAngle": 0,
+          "starterEngagement": 0,
+          "selection": null,
+          "xray": true,
+          "mode": "overview",
+          "flow": "fuel",
+          "drive": "timing-01",
+          "audioSupported": true,
+          "muted": false,
+          "capTestSupported": true,
+          "capPressure": null,
+          "tempaSurfaces": 1368,
+          "tour": null,
+          "spread": 1,
+          "poseOverview": true,
+          "camera": [
+            4.010545519725371,
+            2.920363165850537,
+            -9.86222117284589
+          ],
+          "target": [
+            0.8568384870141744,
+            0.3579762017726898,
+            -0.006886695623397832
+          ]
+        },
+        "b": {
+          "ready": true,
+          "phase": "off",
+          "paused": false,
+          "running": false,
+          "phaseTime": 0,
+          "rpm": 0,
+          "crankAngle": 0,
+          "starterEngagement": 0,
+          "selection": null,
+          "xray": false,
+          "mode": "home",
+          "flow": "fuel",
+          "drive": "timing-01",
+          "audioSupported": true,
+          "muted": false,
+          "capTestSupported": true,
+          "capPressure": null,
+          "tempaSurfaces": 1368,
+          "tour": null,
+          "spread": 0.5,
+          "poseOverview": false,
+          "camera": [
+            2.8248343665817783,
+            1.9527779158977934,
+            -6.680595981397795
+          ],
+          "target": [
+            0.6903384923934937,
+            0.218500018119812,
+            -0.010296374559402466
+          ]
+        }
+      }
+    },
+    {
+      "run": "yanmar-portrait",
+      "id": "tour-every-stage-and-autoplay",
+      "status": "FAIL",
+      "error": "page.screenshot: Timeout 90000ms exceeded.\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n\n    at shot (/workspace/scratch/669dced9c34b/orangmesin/docs/workspace/qa/review-semua-2026-12-04/runtime-qa.mjs:18:17)\n    at async file:///workspace/scratch/669dced9c34b/orangmesin/docs/workspace/qa/review-semua-2026-12-04/runtime-qa.mjs:69:84\n    at async check (/workspace/scratch/669dced9c34b/orangmesin/docs/workspace/qa/review-semua-2026-12-04/runtime-qa.mjs:15:50)\n    at async yanmar (/workspace/scratch/669dced9c34b/orangmesin/docs/workspace/qa/review-semua-2026-12-04/runtime-qa.mjs:66:2)\n    at async file:///workspace/scratch/669dced9c34b/orangmesin/docs/workspace/qa/review-semua-2026-12-04/runtime-qa.mjs:99:88"
+    },
+    {
+      "run": "yanmar-portrait",
+      "id": "viewport-controls",
+      "status": "FAIL",
+      "error": "locator.click: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#reset')\u001b[22m\n\u001b[2m    - locator resolved to <button id=\"reset\">Reset</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\n    at /workspace/scratch/669dced9c34b/orangmesin/docs/workspace/qa/review-semua-2026-12-04/runtime-qa.mjs:74:77\n    at check (/workspace/scratch/669dced9c34b/orangmesin/docs/workspace/qa/review-semua-2026-12-04/runtime-qa.mjs:15:56)\n    at yanmar (/workspace/scratch/669dced9c34b/orangmesin/docs/workspace/qa/review-semua-2026-12-04/runtime-qa.mjs:74:8)\n    at async file:///workspace/scratch/669dced9c34b/orangmesin/docs/workspace/qa/review-semua-2026-12-04/runtime-qa.mjs:99:88"
+    },
+    {
+      "run": "yanmar-portrait",
+      "id": "browser-errors",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "errors": [],
+        "missing": [],
+        "external": []
+      }
+    },
+    {
+      "run": "yanmar-landscape",
+      "id": "load-native-assets",
+      "status": "PASS",
+      "detail": {
+        "state": {
+          "ready": true,
+          "phase": "off",
+          "paused": false,
+          "running": false,
+          "phaseTime": 0,
+          "rpm": 0,
+          "crankAngle": 0,
+          "starterEngagement": 0,
+          "selection": null,
+          "xray": false,
+          "mode": "home",
+          "flow": "fuel",
+          "drive": "timing-01",
+          "audioSupported": true,
+          "muted": false,
+          "capTestSupported": true,
+          "capPressure": null,
+          "tempaSurfaces": 1368,
+          "tour": null,
+          "spread": 0.5,
+          "poseOverview": false,
+          "camera": [
+            1.984853039622038,
+            1.270293087743005,
+            -4.055654334648605
+          ],
+          "target": [
+            0.6903384923934937,
+            0.218500018119812,
+            -0.010296374559402466
+          ]
+        },
+        "canvas": 1,
+        "badge": "· R07 DRAF — QA BELUM LENGKAP"
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "run": "yanmar-desktop",
+      "name": "initial",
+      "file": "yanmar-desktop-initial.png"
+    },
+    {
+      "run": "yanmar-desktop",
+      "name": "front",
+      "file": "yanmar-desktop-front.png"
+    },
+    {
+      "run": "yanmar-desktop",
+      "name": "back",
+      "file": "yanmar-desktop-back.png"
+    },
+    {
+      "run": "yanmar-desktop",
+      "name": "left",
+      "file": "yanmar-desktop-left.png"
+    },
+    {
+      "run": "yanmar-desktop",
+      "name": "right",
+      "file": "yanmar-desktop-right.png"
+    },
+    {
+      "run": "yanmar-desktop",
+      "name": "top",
+      "file": "yanmar-desktop-top.png"
+    },
+    {
+      "run": "yanmar-desktop",
+      "name": "three-quarter",
+      "file": "yanmar-desktop-three-quarter.png"
+    },
+    {
+      "run": "yanmar-desktop",
+      "name": "selected-injector",
+      "file": "yanmar-desktop-selected-injector.png"
+    },
+    {
+      "run": "yanmar-desktop",
+      "name": "running",
+      "file": "yanmar-desktop-running.png"
+    },
+    {
+      "run": "yanmar-desktop",
+      "name": "exploded",
+      "file": "yanmar-desktop-exploded.png"
+    },
+    {
+      "run": "yanmar-desktop",
+      "name": "tour-0",
+      "file": "yanmar-desktop-tour-0.png"
+    },
+    {
+      "run": "yanmar-desktop",
+      "name": "tour-1",
+      "file": "yanmar-desktop-tour-1.png"
+    },
+    {
+      "run": "yanmar-desktop",
+      "name": "tour-2",
+      "file": "yanmar-desktop-tour-2.png"
+    },
+    {
+      "run": "yanmar-desktop",
+      "name": "tour-3",
+      "file": "yanmar-desktop-tour-3.png"
+    },
+    {
+      "run": "yanmar-desktop",
+      "name": "tour-4",
+      "file": "yanmar-desktop-tour-4.png"
+    },
+    {
+      "run": "yanmar-desktop",
+      "name": "tour-5",
+      "file": "yanmar-desktop-tour-5.png"
+    },
+    {
+      "run": "yanmar-desktop",
+      "name": "final-controls",
+      "file": "yanmar-desktop-final-controls.png"
+    },
+    {
+      "run": "yanmar-portrait",
+      "name": "initial",
+      "file": "yanmar-portrait-initial.png"
+    },
+    {
+      "run": "yanmar-portrait",
+      "name": "selected-injector",
+      "file": "yanmar-portrait-selected-injector.png"
+    },
+    {
+      "run": "yanmar-portrait",
+      "name": "running",
+      "file": "yanmar-portrait-running.png"
+    },
+    {
+      "run": "yanmar-portrait",
+      "name": "exploded",
+      "file": "yanmar-portrait-exploded.png"
+    },
+    {
+      "run": "yanmar-portrait",
+      "name": "tour-0",
+      "file": "yanmar-portrait-tour-0.png"
+    },
+    {
+      "run": "yanmar-portrait",
+      "name": "tour-1",
+      "file": "yanmar-portrait-tour-1.png"
+    },
+    {
+      "run": "yanmar-portrait",
+      "name": "tour-2",
+      "file": "yanmar-portrait-tour-2.png"
+    }
+  ],
+  "runs": [
+    {
+      "id": "yanmar-desktop",
+      "viewport": {
+        "id": "desktop",
+        "w": 1280,
+        "h": 800
+      },
+      "renderer": "Chromium SwiftShader",
+      "errors": [],
+      "missing": [],
+      "blockedExternal": []
+    },
+    {
+      "id": "yanmar-portrait",
+      "viewport": {
+        "id": "portrait",
+        "w": 390,
+        "h": 844
+      },
+      "renderer": "Chromium SwiftShader",
+      "errors": [],
+      "missing": [],
+      "blockedExternal": []
+    },
+    {
+      "id": "yanmar-landscape",
+      "viewport": {
+        "id": "landscape",
+        "w": 844,
+        "h": 390
+      },
+      "renderer": "Chromium SwiftShader",
+      "errors": [],
+      "missing": [],
+      "blockedExternal": []
+    }
+  ]
+}

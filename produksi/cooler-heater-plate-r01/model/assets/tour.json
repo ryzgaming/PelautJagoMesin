@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "revision": "plate-flow-r01-20261204",
+  "modelId": "cooler_heater_plate",
+  "status": "UNVERIFIED",
+  "steps": [
+    {
+      "step_id": "phe-overview",
+      "target": "frame",
+      "groups": [
+        "frame",
+        "pressure",
+        "ports"
+      ],
+      "context": [
+        "frame",
+        "pressure",
+        "plate_01",
+        "plate_02",
+        "plate_03"
+      ],
+      "mode": "rakitan",
+      "xray": 85,
+      "duration_sec": 7,
+      "label": "Frame menahan plate pack dan empat sambungan.",
+      "detail": "Model plate-and-frame generik, bukan unit OEM tertentu. FW adalah air tawar dan SW adalah air laut dalam skenario pilihan ini; media servis pada foto belum diketahui.",
+      "evidence_status": "ILLUSTRATIVE",
+      "source_refs": [
+        {
+          "path": "produksi/cooler-heater-plate-r01/agensi/produksi/tempa/cooler_heater_plate.py",
+          "locator": "FRONT, PORTS, plate_at, gasket_at, end_seal_at"
+        },
+        {
+          "path": "produksi/cooler-heater-plate-r01/model/assets/design.json",
+          "locator": "dimensions, ports, sealLayout"
+        }
+      ]
+    },
+    {
+      "step_id": "phe-fw-in",
+      "target": "ports",
+      "groups": [
+        "ports",
+        "frame",
+        "plate_01",
+        "gasket_01"
+      ],
+      "context": [
+        "frame",
+        "pressure",
+        "plate_01",
+        "plate_02",
+        "plate_03"
+      ],
+      "mode": "rakitan",
+      "xray": 85,
+      "duration_sec": 7,
+      "label": "FW panas masuk melalui port A bagian atas.",
+      "detail": "Sirkuit A memasuki manifold kiri atas, lalu satu jalur ilustratif masuk ke channel 01. Aliran seluruh channel dan pembagian debit tidak dihitung.",
+      "evidence_status": "ILLUSTRATIVE",
+      "source_refs": [
+        {
+          "path": "produksi/cooler-heater-plate-r01/agensi/produksi/tempa/cooler_heater_plate.py",
+          "locator": "FRONT, PORTS, plate_at, gasket_at, end_seal_at"
+        },
+        {
+          "path": "produksi/cooler-heater-plate-r01/model/assets/design.json",
+          "locator": "dimensions, ports, sealLayout"
+        }
+      ],
+      "route": "a_demo",
+      "route_range": [
+        0,
+        0.15
+      ]
+    },
+    {
+      "step_id": "phe-fw-channel",
+      "target": "gasket_01",
+      "groups": [
+        "plate_01",
+        "gasket_01",
+        "plate_02"
+      ],
+      "context": [
+        "frame",
+        "pressure",
+        "plate_01",
+        "plate_02",
+        "plate_03"
+      ],
+      "mode": "rakitan",
+      "xray": 85,
+      "duration_sec": 7,
+      "label": "FW mengalir turun di channel A.",
+      "detail": "Pita mengikuti celah antara plate 01 dan 02. Gasket channel 01 mengisolasi port B; ini lintasan representatif dalam geometri estimasi, bukan distribusi aliran hasil CFD.",
+      "evidence_status": "ILLUSTRATIVE",
+      "source_refs": [
+        {
+          "path": "produksi/cooler-heater-plate-r01/agensi/produksi/tempa/cooler_heater_plate.py",
+          "locator": "FRONT, PORTS, plate_at, gasket_at, end_seal_at"
+        },
+        {
+          "path": "produksi/cooler-heater-plate-r01/model/assets/design.json",
+          "locator": "dimensions, ports, sealLayout"
+        }
+      ],
+      "route": "a_demo",
+      "route_range": [
+        0.38,
+        0.62
+      ]
+    },
+    {
+      "step_id": "phe-heat-transfer",
+      "target": "plate_02",
+      "groups": [
+        "plate_01",
+        "plate_02",
+        "plate_03"
+      ],
+      "context": [
+        "frame",
+        "pressure",
+        "plate_01",
+        "plate_02",
+        "plate_03"
+      ],
+      "mode": "rakitan",
+      "xray": 85,
+      "duration_sec": 7,
+      "label": "Panas berpindah melintasi plate pemisah kedua sirkuit.",
+      "detail": "Dalam skenario FW lebih panas daripada SW, panas berpindah melalui plate 02. Gradasi warna hanya kualitatif; tidak ada hasil suhu atau kapasitas termal numerik.",
+      "evidence_status": "ILLUSTRATIVE",
+      "source_refs": [
+        {
+          "path": "produksi/cooler-heater-plate-r01/agensi/produksi/tempa/cooler_heater_plate.py",
+          "locator": "FRONT, PORTS, plate_at, gasket_at, end_seal_at"
+        },
+        {
+          "path": "produksi/cooler-heater-plate-r01/model/assets/design.json",
+          "locator": "dimensions, ports, sealLayout"
+        }
+      ]
+    },
+    {
+      "step_id": "phe-sw-in",
+      "target": "ports",
+      "groups": [
+        "ports",
+        "frame",
+        "plate_02",
+        "gasket_02"
+      ],
+      "context": [
+        "frame",
+        "pressure",
+        "plate_01",
+        "plate_02",
+        "plate_03"
+      ],
+      "mode": "rakitan",
+      "xray": 85,
+      "duration_sec": 7,
+      "label": "SW dingin masuk melalui port B bagian bawah.",
+      "detail": "Sirkuit B masuk dari manifold kanan bawah menuju channel 02. Ring gasket pada channel 01 mempertahankan manifold B terpisah dari FW.",
+      "evidence_status": "ILLUSTRATIVE",
+      "source_refs": [
+        {
+          "path": "produksi/cooler-heater-plate-r01/agensi/produksi/tempa/cooler_heater_plate.py",
+          "locator": "FRONT, PORTS, plate_at, gasket_at, end_seal_at"
+        },
+        {
+          "path": "produksi/cooler-heater-plate-r01/model/assets/design.json",
+          "locator": "dimensions, ports, sealLayout"
+        }
+      ],
+      "route": "b_demo",
+      "route_range": [
+        0,
+        0.15
+      ]
+    },
+    {
+      "step_id": "phe-counterflow",
+      "target": "gasket_02",
+      "groups": [
+        "plate_02",
+        "gasket_02",
+        "plate_03"
+      ],
+      "context": [
+        "frame",
+        "pressure",
+        "plate_01",
+        "plate_02",
+        "plate_03"
+      ],
+      "mode": "rakitan",
+      "xray": 85,
+      "duration_sec": 7,
+      "label": "SW mengalir naik berlawanan arah dengan FW.",
+      "detail": "Channel bersebelahan memakai arah berlawanan pada contoh single-pass ini. Dua pita tidak berarti seluruh plate pack telah dipetakan atau diuji kekedapannya.",
+      "evidence_status": "ILLUSTRATIVE",
+      "source_refs": [
+        {
+          "path": "produksi/cooler-heater-plate-r01/agensi/produksi/tempa/cooler_heater_plate.py",
+          "locator": "FRONT, PORTS, plate_at, gasket_at, end_seal_at"
+        },
+        {
+          "path": "produksi/cooler-heater-plate-r01/model/assets/design.json",
+          "locator": "dimensions, ports, sealLayout"
+        }
+      ],
+      "route": "b_demo",
+      "route_range": [
+        0.38,
+        0.62
+      ]
+    },
+    {
+      "step_id": "phe-fw-out",
+      "target": "ports",
+      "groups": [
+        "ports",
+        "frame",
+        "plate_01",
+        "gasket_01"
+      ],
+      "context": [
+        "frame",
+        "pressure",
+        "plate_01",
+        "plate_02",
+        "plate_03"
+      ],
+      "mode": "rakitan",
+      "xray": 85,
+      "duration_sec": 7,
+      "label": "FW keluar melalui port A setelah melepas panas.",
+      "detail": "Lintasan sirkuit A kembali ke manifold kiri bawah dan keluar dari nozzle. Perubahan warna menunjukkan pendinginan relatif, bukan temperatur terukur.",
+      "evidence_status": "ILLUSTRATIVE",
+      "source_refs": [
+        {
+          "path": "produksi/cooler-heater-plate-r01/agensi/produksi/tempa/cooler_heater_plate.py",
+          "locator": "FRONT, PORTS, plate_at, gasket_at, end_seal_at"
+        },
+        {
+          "path": "produksi/cooler-heater-plate-r01/model/assets/design.json",
+          "locator": "dimensions, ports, sealLayout"
+        }
+      ],
+      "route": "a_demo",
+      "route_range": [
+        0.85,
+        1
+      ]
+    },
+    {
+      "step_id": "phe-sw-out",
+      "target": "ports",
+      "groups": [
+        "ports",
+        "frame",
+        "plate_02",
+        "gasket_02"
+      ],
+      "context": [
+        "frame",
+        "pressure",
+        "plate_01",
+        "plate_02",
+        "plate_03"
+      ],
+      "mode": "rakitan",
+      "xray": 85,
+      "duration_sec": 7,
+      "label": "SW keluar dari port atas membawa panas.",
+      "detail": "Lintasan sirkuit B menuju manifold kanan atas. Aliran FW dan SW tetap pada jalur masing-masing; tidak ada valve, pompa atau kondisi kapal aktual yang dikendalikan.",
+      "evidence_status": "ILLUSTRATIVE",
+      "source_refs": [
+        {
+          "path": "produksi/cooler-heater-plate-r01/agensi/produksi/tempa/cooler_heater_plate.py",
+          "locator": "FRONT, PORTS, plate_at, gasket_at, end_seal_at"
+        },
+        {
+          "path": "produksi/cooler-heater-plate-r01/model/assets/design.json",
+          "locator": "dimensions, ports, sealLayout"
+        }
+      ],
+      "route": "b_demo",
+      "route_range": [
+        0.85,
+        1
+      ]
+    },
+    {
+      "step_id": "phe-gasket",
+      "target": "gasket_02",
+      "groups": [
+        "plate_02",
+        "gasket_02",
+        "plate_03"
+      ],
+      "context": [
+        "frame",
+        "pressure",
+        "plate_01",
+        "plate_02",
+        "plate_03"
+      ],
+      "mode": "rakitan",
+      "xray": 85,
+      "duration_sec": 7,
+      "label": "Gasket memisahkan channel dan manifold kedua media.",
+      "detail": "Gasket tepi dan ring port membatasi ruang model. Compression dimension, bahan aktual, tekanan kerja dan kebocoran belum diverifikasi; tampilan urai bukan prosedur servis.",
+      "evidence_status": "ILLUSTRATIVE",
+      "source_refs": [
+        {
+          "path": "produksi/cooler-heater-plate-r01/agensi/produksi/tempa/cooler_heater_plate.py",
+          "locator": "FRONT, PORTS, plate_at, gasket_at, end_seal_at"
+        },
+        {
+          "path": "produksi/cooler-heater-plate-r01/model/assets/design.json",
+          "locator": "dimensions, ports, sealLayout"
+        }
+      ]
+    }
+  ]
+}

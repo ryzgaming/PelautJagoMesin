@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-04",
+  "scope": "Three camera recipe data changes; no geometry/motion/flow/teaching text changes",
+  "changed_steps": [
+    {
+      "index": 6,
+      "step_id": "fuel-metering",
+      "changed_fields": [
+        "camera_envelope",
+        "focus_context",
+        "focus_margin_m",
+        "prefer_validated_direction",
+        "view_hint",
+        "view_hint_evidence"
+      ]
+    },
+    {
+      "index": 7,
+      "step_id": "fuel-nozzle",
+      "changed_fields": [
+        "camera_envelope",
+        "focus_context",
+        "focus_margin_m",
+        "prefer_validated_direction",
+        "view_hint",
+        "view_hint_evidence"
+      ]
+    },
+    {
+      "index": 14,
+      "step_id": "ht-circulation",
+      "changed_fields": [
+        "camera_envelope",
+        "focus_context",
+        "focus_margin_m",
+        "prefer_validated_direction",
+        "view_hint",
+        "view_hint_evidence"
+      ]
+    }
+  ],
+  "base_private_review_manifest_sha256": "977d68723cb41959c2483ec69d30d914c1a426ef5b8a92623a4bcf704d08556a",
+  "base_public_review_manifest_sha256": "5c5d799da5e3520ced3093dd1c8f882b791f624ec4211d98a26d8f94039b3c90",
+  "review_manifest_sha256": "0e256ca806ef1789b96fe7af27f4096fc08512dfcf303ae0a2ca0a419e373f9e",
+  "public_generator_sha256": "914babe340b640047b8473e0f07dc938a584406751ddb87903918c02553cade7",
+  "unchanged_blobs": 43,
+  "changed_refs": [
+    {
+      "path": "manifest.json",
+      "old_sha256": "428bd1b9d7490aed050fc8bfff83153088524d4195993fe03f91a6888bdd7d5f",
+      "new_sha256": "0aa30d99679335e397a58ec81f37f308b83c19b77c75274bf5348957e964770d",
+      "old": {
+        "gzipSha256": "824fc21244d8299292b0a435229d83aac1fe5a620b9cb5e0ecebc009498e6d6d",
+        "bytes": 10181,
+        "gzipBytes": 3567,
+        "type": "json"
+      },
+      "new": {
+        "gzipSha256": "0d56670a21b9a308af93047f282fb32460aaef0fe1637fa91da17f68baabd4c3",
+        "bytes": 10181,
+        "gzipBytes": 3570,
+        "type": "json"
+      },
+      "upload_file": "/workspace/scratch/669dced9c34b/private-assets/man-r02/camera-revision-20261204/packed/blobs/0d56670a21b9a308af93047f282fb32460aaef0fe1637fa91da17f68baabd4c3.gz"
+    },
+    {
+      "path": "tour.json",
+      "old_sha256": "5afc8a430ba6f56884458e407d270befb6d899961759b1ffb4552b7a7dc763de",
+      "new_sha256": "c353f7f53cdf4da89c193ae1204f235bdfe56756a865ecb05ea7465efc497efc",
+      "old": {
+        "gzipSha256": "508f264c31244dd8b4433f46e9fa0d7564788ad2512e8346ed8a178496e15a94",
+        "bytes": 21840,
+        "gzipBytes": 5101,
+        "type": "json"
+      },
+      "new": {
+        "gzipSha256": "2303f7ec371b62fdeeb65033fb61e37a09be7fd4ff28ee22245836f19d5e05a7",
+        "bytes": 24433,
+        "gzipBytes": 5423,
+        "type": "json"
+      },
+      "upload_file": "/workspace/scratch/669dced9c34b/private-assets/man-r02/camera-revision-20261204/packed/blobs/2303f7ec371b62fdeeb65033fb61e37a09be7fd4ff28ee22245836f19d5e05a7.gz"
+    }
+  ],
+  "package_totals": {
+    "rawBytes": 24602176,
+    "gzipBytes": 4200442
+  },
+  "catalogApproval": null,
+  "qa": "UNVERIFIED"
+}

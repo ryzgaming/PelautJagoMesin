@@ -1,0 +1,4487 @@
+{
+  "schema": 1,
+  "checkpoint": "2026-12-04 Asia/Jakarta",
+  "models": [
+    "cooler-heater-plate-r01",
+    "cooler-heater-shell-tube-r01",
+    "shinko-gj-sim"
+  ],
+  "overallReviewStatus": "UNVERIFIED",
+  "ownerApproval": "PENDING",
+  "publication": "PENDING",
+  "testedRuntimeFeatureStatus": "PASS_WITHIN_RECORDED_SCOPES",
+  "method": "Actual client loadReview(base,id,signal,tempa) through esbuild raw-import plugin, exact pinned Tempa/library bytes and private Shinko gzip fixture, sandboxed srcdoc, Chromium143 WebGL/SwiftShader. No model substitution, rebake, live account login or publication.",
+  "harness": {
+    "path": "tools/gpt-production/qa_loaded_review.mjs",
+    "currentSha256": "6fa65778c831bc18652a68b50e7c1893a6166f93c915eb2d189a29df6182e352",
+    "note": "Harness changed during diagnostics: native slider step, asynchronous phase wait, screenshot prefix, nonzero seed and Xray value comparison. Each raw report retains its actual observations; current harness SHA is not retroactively assigned to earlier runs."
+  },
+  "coverage": [
+    {
+      "model": "cooler-heater-plate-r01",
+      "matrix": "57 PASS / 3 original gasket FAIL, full desktop and lite portrait/landscape. Nine tour steps each.",
+      "targetedRetest": "19/19 PASS, all three surface-anchor steps (indices0/3/8) on all three viewports; gasket label corrected. Nonzero paused clock restoration7/7 PASS desktop.",
+      "status": "PASS_WITHIN_RECORDED_SCOPES"
+    },
+    {
+      "model": "cooler-heater-shell-tube-r01",
+      "matrix": "50/50 PASS, full desktop and lite portrait/landscape. Seven tour steps each.",
+      "targetedRetest": "27/27 PASS on current frozen source, steps indices0–5 on three viewports, fresh route visibility and exit restoration. Seventh step was verified on original matrix source, not repeated after the unrelated room branch and Plate-only anchor patch.",
+      "status": "PASS_WITHIN_RECORDED_SCOPES"
+    },
+    {
+      "model": "shinko-gj-sim",
+      "matrix": "47/47 PASS, full desktop and lite portrait/landscape. Six tour steps each.",
+      "targetedRetest": "27/27 PASS on current frozen source, all six steps each viewport. Nonzero paused clock restoration6/6 PASS desktop after correcting the harness object-equality comparison.",
+      "status": "PASS_WITHIN_RECORDED_SCOPES"
+    }
+  ],
+  "corrections": [
+    {
+      "id": "plate-fresh-tour-hidden-fade",
+      "classification": "PRODUCT_FIX_VERIFIED",
+      "originalReport": "plate-desktop-initial.json",
+      "cause": "Fresh tour advanced route phase but never advanced hiddenFade; route probes remained invisible.",
+      "fix": "Canonical flow.setXray immediate option sets fade without updating phase/fill/clock; tour opts in.",
+      "retest": "Full matrix fresh-tour before Start, paused seeks and exit restoration PASS.",
+      "limit": "Diagnostic report also contains separately classified initial harness issues, and seven original PNG filenames were later reused."
+    },
+    {
+      "id": "plate-gasket-surface-anchor",
+      "classification": "PRODUCT_FIX_VERIFIED",
+      "originalReport": "loaded-tempa-final.json",
+      "cause": "BBox samples missed real gasket_02 surface; no label and0/16 clear candidates in each viewport.",
+      "fix": "Enable existing actualFaces triangle sampling for Plate camera planning and drawTourLabel. No target, mesh or route change.",
+      "retest": "plate-anchor-retest.json 19/19 PASS, gasket16/16 anchorClear every viewport; root independently opened portrait gasket9."
+    },
+    {
+      "id": "nonzero-shinko-xray-comparison",
+      "classification": "HARNESS_FIX_VERIFIED",
+      "originalReport": "nonzero-clock-restore.json",
+      "cause": "Shinko xray probe is an object; strict identity comparison rejected equal serialized values. Saved/restored raw state equal.",
+      "fix": "Compare Xray values; no product change.",
+      "retest": "nonzero-clock-restore-shinko-retest.json 6/6 PASS. Original FAIL retained."
+    }
+  ],
+  "independentVisual": [
+    {
+      "reviewer": "/root/penjaga_konteks_orangmesin",
+      "pictures": [
+        {
+          "file": "cooler-heater-plate-r01-desktop-start-paused-evidence.png",
+          "sha256": "2a4b2287f9e9a9308857e29b6b3c6bfe442569dce4f602132c7fc93db63047fc"
+        },
+        {
+          "file": "cooler-heater-plate-r01-desktop-tour-4.png",
+          "sha256": "effe81e070807d1e1227f8ed2d842da33d2b8c3ec104d4cf37e6f04a447da570"
+        }
+      ],
+      "status": "PASS_WITHIN_SCOPE",
+      "scope": "Plate two media distinguished, illustrative legend readable, lower SW port B label/leader does not obscure port.",
+      "limits": "Only these two frames; overview lines thin, pack dark, flange faceting open. No route physics or OEM validation."
+    },
+    {
+      "reviewer": "/root",
+      "pictures": [
+        {
+          "file": "plate-anchor-retest-cooler-heater-plate-r01-portrait-focused-tour-8.png",
+          "sha256": "ec8a7cf8f46aac8a593a0fe40272a8181eb6e2f33d0587d6293736e8fcc73453"
+        }
+      ],
+      "status": "PASS_WITHIN_SCOPE",
+      "scope": "Portrait gasket9 leader attaches to visible gasket; card, legend and transport readable without covering anchor.",
+      "limits": "Dark/faceted pack remains open; not geometry/OEM PASS."
+    },
+    {
+      "reviewer": "/root",
+      "pictures": [
+        {
+          "file": "shell-shinko-current-cooler-heater-shell-tube-r01-portrait-focused-tour-3.png",
+          "sha256": "cd68686edc269dc5d99c36537b8b3baee6a6f6bbd85dd00b9a55ebb75d60f471"
+        }
+      ],
+      "status": "PASS_WITHIN_SCOPE",
+      "scope": "Shell nozzle, cut tube bundle and both routes clear; label above nozzle does not cover anchor.",
+      "limits": "Local Focus view intentionally omits distant machine end; not OEM QA."
+    },
+    {
+      "reviewer": "/root",
+      "pictures": [
+        {
+          "file": "shell-shinko-current-shinko-gj-sim-portrait-focused-tour-2.png",
+          "sha256": "7f486a8687ac797a02a0f0eb7bb12642389093f3631c39af279a9ce0606a5ed8"
+        }
+      ],
+      "status": "PASS_WITHIN_SCOPE",
+      "scope": "Shinko portrait step3 suction elbow target visible, leader ends at white route, label and transport readable; partial casing context remains visible at left in local Focus mode.",
+      "limits": "One PNG only; does not validate impeller path, interference or OEM geometry."
+    }
+  ],
+  "sourceSnapshotNotes": [
+    "Original157-check matrix predates room integration and Plate actualFaces patch; preserved hashes identify exact source.",
+    "Plate19-check anchor retest predates only unrelated room-payload lazy TextEncoder initialization. Current Shell/Shinko and nonzero tests use final frozen source hashes.",
+    "No test count is an aggregate OEM, publication or physical-phone approval. The four original FAIL records are retained, separately resolved as three product-anchor cases and one harness-comparison case."
+  ],
+  "currentSourceDrift": [],
+  "limits": [
+    "Viewport emulation and SwiftShader do not measure physical phone performance.",
+    "All tour steps tested via scrub and one automatic boundary transition per matrix case, not full uninterrupted tour playback.",
+    "Fixture API verifies exact private gzip/HTML/pack integrity, not deployed authentication, owner access or production upload.",
+    "Plate FW/SW and Shell LO/FW are illustrative service scenarios; Shinko links are partial with UNKNOWN medium.",
+    "No thermal/hydraulic solver or OEM dimensional, material, tolerance, service or interference validation.",
+    "Independent visual QA only covers named images; remaining frames are available for review, not claimed independently inspected."
+  ],
+  "reports": [
+    {
+      "name": "loaded-tempa-final",
+      "privatePath": "/workspace/scratch/669dced9c34b/qa-tempa/loaded-tempa-final.json",
+      "bytes": 2153402,
+      "sha256": "f045a0d57cf1d4321f2b40507ea75e0be2d700b04563f007916e8a192f85ec29",
+      "head": "82281e1e85718c4f8d0d6f8c5731dfce9936b367",
+      "started": "2026-12-03T19:09:56.867Z",
+      "finished": "2026-12-03T19:29:07.387Z",
+      "scope": "Actual loadReview(base,id,signal,tempa), checksum validation, sandboxed srcdoc viewer and existing UI controls",
+      "method": "Pinned source bytes; actual client loader via esbuild raw-import plugin; Chromium WebGL/SwiftShader. No source edits or fake geometry. Viewports are emulated. No live admin login.",
+      "bundleSha256": "2b500c6b2d4ec5697d0e7062049132ebae9dc7f7a315467d7fdfda7ada31c355",
+      "sourceHashes": {
+        "apps/alur-workflow/src/features/publisher/review-runtime/preserved-materials.js": "9804b1d5fd8e4376238cf009586c1ce22619dc26534e02e9ff603920f5b1dc28",
+        "apps/alur-workflow/src/features/publisher/review-runtime/preserved-stage.js": "876a4d0b2a0046d01590dfd8b1e486068a74ef1dd9d426feba54c08da4fb447c",
+        "apps/alur-workflow/src/features/publisher/review-runtime/assemble.ts": "5272fdb3f3e8217527308169f959e7795be851c846d60af4c02a064d862ba4d9",
+        "apps/alur-workflow/src/features/publisher/review-runtime/preserved-payload.ts": "7a3d87386f69726122ee0fe870955375d82fa636a6da644f19df0e49e8cf7bed",
+        "apps/alur-workflow/src/features/publisher/review-runtime/preserved-scene-core.js": "0d7ccb904c3a42b6d6604e35893b58044bb070a8ada1012028ff42c6c7d56fd0",
+        "apps/alur-workflow/src/features/publisher/review-runtime/preserved-scene.js": "656eebff9fe4f516b3aeea56deaba22dd84098614075c8cb02c2df326493aac2",
+        "apps/alur-workflow/src/features/publisher/review-runtime/preserved-audio.js": "de0f7d62b1fc7c41bf2766a84c26dff2d8ab169e2821cf711263834b731485ed",
+        "apps/alur-workflow/src/features/publisher/review-runtime/object-scene.js": "fef847a2857e700154999c67846e5eb14c8070754b0234acec1fd3e6824ac073",
+        "apps/alur-workflow/src/features/publisher/review-runtime/object-payload.ts": "e2bc863a51850ebc671dd959116c5f7da6d9b28a397b44bc2bc329535a33db13",
+        ".agents/skills/animasi-aliran-mesin/scripts/combustion-glow.js": "46df6bfb3200b34d411d825c069f904c37375d6106c53c8ed464b575747fc7fb",
+        "apps/alur-workflow/src/features/publisher/review-runtime/viewer.html": "791184818d5b68b73bbdf1c6953f91928fe7d7eb2a5803e074ddfd19aa3f3da8",
+        "apps/alur-workflow/src/features/publisher/review-runtime/tours.json": "931cf36214f0b9b927ad5ab908788a58063e42db64646f831b073ae2eb3a8112",
+        ".agents/skills/tempa/scripts/tempa-material.js": "2f3ed9c588efee9da206c2caed226045d011127cb7aa76b48d286f972d3dbb8e",
+        ".agents/skills/tempa/scripts/contact-ao.js": "9df51be997cc97f55026bba2ee01ea311f2fa25d95001408f348e7b1f9129d1a",
+        ".agents/skills/tempa/scripts/tempa-stage.js": "bca4d010a8eb0648e2e3826b732556fef7c3fd916b91a508d4337bba86505acb",
+        ".agents/skills/tempa/scripts/tempa-casting.js": "8ec3b0aa8e549bccc5290f563fe23404f40ed7a0b9ea366c4f757d7902ad7cfa",
+        ".agents/skills/tempa/references/preset-material.json": "2aeb52edf59232ae7e1b175ef6179189704fea732d28b8e56b6f1641ddd6a439",
+        ".agents/skills/tempa/scripts/tempa-model.js": "8f6d50eaa084af53bd9b306e8dded845219c301324fc35fdc7537416ba8f9a29",
+        ".agents/skills/tempa/scripts/mesin/shinko_gj_80_25.js": "3a918eca665d5a9ea6dfa0fa161547f05eedd60411af2f64e093be73497d27cc",
+        "produksi/cooler-heater-shell-tube-r01/model/assets/tour.json": "f703193ea7d56619a2db1d2a577532388b96044431074d983a97023872cbac48",
+        "produksi/cooler-heater-shell-tube-r01/model/assets/routes.json": "299059d77002a9050b531456faca98f50e634f2ad04d4b29a980cb0be3fee9cc",
+        "produksi/cooler-heater-shell-tube-r01/agensi/produksi/tempa/cooler_heater_shell_tube.js": "5900f7bb1f223c358e612b24eeb39592bb72cc1644ccc5402eef084cd5188cbd",
+        "produksi/cooler-heater-plate-r01/model/assets/tour.json": "2431fb8ec8d2bbda82a26616f16f20c337c1f07c739f8b3bab789036e663e6b6",
+        "produksi/cooler-heater-plate-r01/model/assets/routes.json": "d440a659b44288802d5cfdd680b5013a9d724aa5b2bcc2b4d2ab5a5deae846cd",
+        "produksi/cooler-heater-plate-r01/agensi/produksi/tempa/cooler_heater_plate.js": "bd584ed116d0e00f84fb053227c7fe4e3fe2b437a4b700bc75d877eab705f82c",
+        "apps/alur-workflow/src/features/publisher/review-runtime/tempa-reconstruction.js": "1fc0ae6f58f70a0b90b5fc6d5d3e1fdf666a36e19e3a71d09fb37098c814c470",
+        "apps/alur-workflow/src/features/publisher/review-runtime/tempa-review-bindings.js": "b7f4ce4c600b8aa63799dfe9c3620b9afd71d85ae9c5e1e489fc703f4d970662",
+        ".agents/skills/animasi-aliran-mesin/scripts/flow-ribbons.js": "a5622405b726b701f7e0e500cf72622128f14142f9437e5073040dea3b906e92",
+        ".agents/skills/animasi-aliran-mesin/references/gaya-efek.json": "fd652cf84eab52ee8df1b33938e5c0d4754157ffe726ce1fd825b156269c0a87",
+        "apps/alur-workflow/src/features/publisher/review-runtime/load.ts": "5041b051131f1424fda43257080eabc3e372a330326abce7813b234fb19d6233"
+      },
+      "checkCounts": {
+        "PASS": 154,
+        "FAIL": 3
+      },
+      "checks": [
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "name": "loader-rejects-corrupted-pack",
+          "status": "PASS",
+          "scope": "One-byte mutation in fixture response only; source file unchanged"
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "name": "actual-loader-native-render",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "name": "fresh-tour-shows-both-media",
+          "status": "PASS",
+          "scope": "Tour launched before any standalone Start"
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "name": "view-depan",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "name": "view-belakang",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "name": "view-kiri",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "name": "view-kanan",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "name": "view-atas",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "name": "start-all-source-routes",
+          "status": "PASS",
+          "scope": "Both illustrative circuits; no layer selection. No thermal/flow solver validation."
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "name": "pause-resume-shared-clock",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "name": "xray-cut-explode-installed-flow",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "name": "selection-caption",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "name": "stop-resets-motion-and-hides-flow",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "name": "tour-step-0",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "name": "tour-step-1",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "name": "tour-step-2",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "name": "tour-step-3",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "name": "tour-step-4",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "name": "tour-step-5",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "name": "tour-step-6",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "name": "tour-step-7",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "name": "tour-step-8",
+          "status": "FAIL",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification",
+          "failureEvidence": {
+            "target": "gasket_02",
+            "step": "phe-gasket",
+            "quality": "needs-visual-review",
+            "label": null,
+            "candidateCount": 16,
+            "anchorClearCount": 0
+          }
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "name": "tour-details-isolate-autoplay-exit",
+          "status": "PASS",
+          "scope": "One real automatic boundary transition; all steps also entered using scrub, not uninterrupted full-tour completion"
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "name": "runtime-errors-and-viewport",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-plate-r01-portrait",
+          "name": "actual-loader-native-render",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-plate-r01-portrait",
+          "name": "fresh-tour-shows-both-media",
+          "status": "PASS",
+          "scope": "Tour launched before any standalone Start"
+        },
+        {
+          "run": "cooler-heater-plate-r01-portrait",
+          "name": "start-all-source-routes",
+          "status": "PASS",
+          "scope": "Both illustrative circuits; no layer selection. No thermal/flow solver validation."
+        },
+        {
+          "run": "cooler-heater-plate-r01-portrait",
+          "name": "pause-resume-shared-clock",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-plate-r01-portrait",
+          "name": "xray-cut-explode-installed-flow",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-plate-r01-portrait",
+          "name": "selection-caption",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-plate-r01-portrait",
+          "name": "stop-resets-motion-and-hides-flow",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-plate-r01-portrait",
+          "name": "tour-step-0",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "cooler-heater-plate-r01-portrait",
+          "name": "tour-step-1",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "cooler-heater-plate-r01-portrait",
+          "name": "tour-step-2",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "cooler-heater-plate-r01-portrait",
+          "name": "tour-step-3",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "cooler-heater-plate-r01-portrait",
+          "name": "tour-step-4",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "cooler-heater-plate-r01-portrait",
+          "name": "tour-step-5",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "cooler-heater-plate-r01-portrait",
+          "name": "tour-step-6",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "cooler-heater-plate-r01-portrait",
+          "name": "tour-step-7",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "cooler-heater-plate-r01-portrait",
+          "name": "tour-step-8",
+          "status": "FAIL",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification",
+          "failureEvidence": {
+            "target": "gasket_02",
+            "step": "phe-gasket",
+            "quality": "needs-visual-review",
+            "label": null,
+            "candidateCount": 16,
+            "anchorClearCount": 0
+          }
+        },
+        {
+          "run": "cooler-heater-plate-r01-portrait",
+          "name": "tour-details-isolate-autoplay-exit",
+          "status": "PASS",
+          "scope": "One real automatic boundary transition; all steps also entered using scrub, not uninterrupted full-tour completion"
+        },
+        {
+          "run": "cooler-heater-plate-r01-portrait",
+          "name": "runtime-errors-and-viewport",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-plate-r01-landscape",
+          "name": "actual-loader-native-render",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-plate-r01-landscape",
+          "name": "fresh-tour-shows-both-media",
+          "status": "PASS",
+          "scope": "Tour launched before any standalone Start"
+        },
+        {
+          "run": "cooler-heater-plate-r01-landscape",
+          "name": "start-all-source-routes",
+          "status": "PASS",
+          "scope": "Both illustrative circuits; no layer selection. No thermal/flow solver validation."
+        },
+        {
+          "run": "cooler-heater-plate-r01-landscape",
+          "name": "pause-resume-shared-clock",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-plate-r01-landscape",
+          "name": "xray-cut-explode-installed-flow",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-plate-r01-landscape",
+          "name": "selection-caption",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-plate-r01-landscape",
+          "name": "stop-resets-motion-and-hides-flow",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-plate-r01-landscape",
+          "name": "tour-step-0",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "cooler-heater-plate-r01-landscape",
+          "name": "tour-step-1",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "cooler-heater-plate-r01-landscape",
+          "name": "tour-step-2",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "cooler-heater-plate-r01-landscape",
+          "name": "tour-step-3",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "cooler-heater-plate-r01-landscape",
+          "name": "tour-step-4",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "cooler-heater-plate-r01-landscape",
+          "name": "tour-step-5",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "cooler-heater-plate-r01-landscape",
+          "name": "tour-step-6",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "cooler-heater-plate-r01-landscape",
+          "name": "tour-step-7",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "cooler-heater-plate-r01-landscape",
+          "name": "tour-step-8",
+          "status": "FAIL",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification",
+          "failureEvidence": {
+            "target": "gasket_02",
+            "step": "phe-gasket",
+            "quality": "needs-visual-review",
+            "label": null,
+            "candidateCount": 16,
+            "anchorClearCount": 0
+          }
+        },
+        {
+          "run": "cooler-heater-plate-r01-landscape",
+          "name": "tour-details-isolate-autoplay-exit",
+          "status": "PASS",
+          "scope": "One real automatic boundary transition; all steps also entered using scrub, not uninterrupted full-tour completion"
+        },
+        {
+          "run": "cooler-heater-plate-r01-landscape",
+          "name": "runtime-errors-and-viewport",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "name": "actual-loader-native-render",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "name": "view-depan",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "name": "view-belakang",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "name": "view-kiri",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "name": "view-kanan",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "name": "view-atas",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "name": "start-all-source-routes",
+          "status": "PASS",
+          "scope": "Both illustrative circuits; no layer selection. No thermal/flow solver validation."
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "name": "pause-resume-shared-clock",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "name": "xray-cut-explode-installed-flow",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "name": "selection-caption",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "name": "stop-resets-motion-and-hides-flow",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "name": "tour-step-0",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "name": "tour-step-1",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "name": "tour-step-2",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "name": "tour-step-3",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "name": "tour-step-4",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "name": "tour-step-5",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "name": "tour-step-6",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "name": "tour-details-isolate-autoplay-exit",
+          "status": "PASS",
+          "scope": "One real automatic boundary transition; all steps also entered using scrub, not uninterrupted full-tour completion"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "name": "runtime-errors-and-viewport",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-portrait",
+          "name": "actual-loader-native-render",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-portrait",
+          "name": "start-all-source-routes",
+          "status": "PASS",
+          "scope": "Both illustrative circuits; no layer selection. No thermal/flow solver validation."
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-portrait",
+          "name": "pause-resume-shared-clock",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-portrait",
+          "name": "xray-cut-explode-installed-flow",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-portrait",
+          "name": "selection-caption",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-portrait",
+          "name": "stop-resets-motion-and-hides-flow",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-portrait",
+          "name": "tour-step-0",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-portrait",
+          "name": "tour-step-1",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-portrait",
+          "name": "tour-step-2",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-portrait",
+          "name": "tour-step-3",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-portrait",
+          "name": "tour-step-4",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-portrait",
+          "name": "tour-step-5",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-portrait",
+          "name": "tour-step-6",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-portrait",
+          "name": "tour-details-isolate-autoplay-exit",
+          "status": "PASS",
+          "scope": "One real automatic boundary transition; all steps also entered using scrub, not uninterrupted full-tour completion"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-portrait",
+          "name": "runtime-errors-and-viewport",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-landscape",
+          "name": "actual-loader-native-render",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-landscape",
+          "name": "start-all-source-routes",
+          "status": "PASS",
+          "scope": "Both illustrative circuits; no layer selection. No thermal/flow solver validation."
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-landscape",
+          "name": "pause-resume-shared-clock",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-landscape",
+          "name": "xray-cut-explode-installed-flow",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-landscape",
+          "name": "selection-caption",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-landscape",
+          "name": "stop-resets-motion-and-hides-flow",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-landscape",
+          "name": "tour-step-0",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-landscape",
+          "name": "tour-step-1",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-landscape",
+          "name": "tour-step-2",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-landscape",
+          "name": "tour-step-3",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-landscape",
+          "name": "tour-step-4",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-landscape",
+          "name": "tour-step-5",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-landscape",
+          "name": "tour-step-6",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-landscape",
+          "name": "tour-details-isolate-autoplay-exit",
+          "status": "PASS",
+          "scope": "One real automatic boundary transition; all steps also entered using scrub, not uninterrupted full-tour completion"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-landscape",
+          "name": "runtime-errors-and-viewport",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "name": "actual-loader-native-render",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "name": "view-depan",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "name": "view-belakang",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "name": "view-kiri",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "name": "view-kanan",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "name": "view-atas",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "name": "start-all-source-routes",
+          "status": "PASS",
+          "scope": "Two partial installation links use UNKNOWN medium; no inferred OEM service identity."
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "name": "pause-resume-shared-clock",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "name": "xray-cut-explode-installed-flow",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "name": "selection-caption",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "name": "stop-resets-motion-and-hides-flow",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "name": "tour-step-0",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "name": "tour-step-1",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "name": "tour-step-2",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "name": "tour-step-3",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "name": "tour-step-4",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "name": "tour-step-5",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "name": "tour-details-isolate-autoplay-exit",
+          "status": "PASS",
+          "scope": "One real automatic boundary transition; all steps also entered using scrub, not uninterrupted full-tour completion"
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "name": "runtime-errors-and-viewport",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-portrait",
+          "name": "actual-loader-native-render",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-portrait",
+          "name": "start-all-source-routes",
+          "status": "PASS",
+          "scope": "Two partial installation links use UNKNOWN medium; no inferred OEM service identity."
+        },
+        {
+          "run": "shinko-gj-sim-portrait",
+          "name": "pause-resume-shared-clock",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-portrait",
+          "name": "xray-cut-explode-installed-flow",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-portrait",
+          "name": "selection-caption",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-portrait",
+          "name": "stop-resets-motion-and-hides-flow",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-portrait",
+          "name": "tour-step-0",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "shinko-gj-sim-portrait",
+          "name": "tour-step-1",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "shinko-gj-sim-portrait",
+          "name": "tour-step-2",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "shinko-gj-sim-portrait",
+          "name": "tour-step-3",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "shinko-gj-sim-portrait",
+          "name": "tour-step-4",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "shinko-gj-sim-portrait",
+          "name": "tour-step-5",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "shinko-gj-sim-portrait",
+          "name": "tour-details-isolate-autoplay-exit",
+          "status": "PASS",
+          "scope": "One real automatic boundary transition; all steps also entered using scrub, not uninterrupted full-tour completion"
+        },
+        {
+          "run": "shinko-gj-sim-portrait",
+          "name": "runtime-errors-and-viewport",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-landscape",
+          "name": "actual-loader-native-render",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-landscape",
+          "name": "start-all-source-routes",
+          "status": "PASS",
+          "scope": "Two partial installation links use UNKNOWN medium; no inferred OEM service identity."
+        },
+        {
+          "run": "shinko-gj-sim-landscape",
+          "name": "pause-resume-shared-clock",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-landscape",
+          "name": "xray-cut-explode-installed-flow",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-landscape",
+          "name": "selection-caption",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-landscape",
+          "name": "stop-resets-motion-and-hides-flow",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-landscape",
+          "name": "tour-step-0",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "shinko-gj-sim-landscape",
+          "name": "tour-step-1",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "shinko-gj-sim-landscape",
+          "name": "tour-step-2",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "shinko-gj-sim-landscape",
+          "name": "tour-step-3",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "shinko-gj-sim-landscape",
+          "name": "tour-step-4",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "shinko-gj-sim-landscape",
+          "name": "tour-step-5",
+          "status": "PASS",
+          "scope": "Seek enters every real tour step; frame/label evidence, no OEM route verification"
+        },
+        {
+          "run": "shinko-gj-sim-landscape",
+          "name": "tour-details-isolate-autoplay-exit",
+          "status": "PASS",
+          "scope": "One real automatic boundary transition; all steps also entered using scrub, not uninterrupted full-tour completion"
+        },
+        {
+          "run": "shinko-gj-sim-landscape",
+          "name": "runtime-errors-and-viewport",
+          "status": "PASS",
+          "scope": null
+        }
+      ],
+      "runs": [
+        {
+          "id": "cooler-heater-plate-r01-desktop",
+          "viewport": {
+            "id": "desktop",
+            "width": 1280,
+            "height": 800,
+            "touch": false
+          },
+          "requests": [
+            {
+              "path": "/alur/tempa/cooler-heater-plate-r01/manifest.json",
+              "bytes": 1304,
+              "sha256": "0a48efaa8dd5edae94d9a4d33b340f13f932595fe07c39f32a846715b55de320",
+              "tampered": false
+            },
+            {
+              "path": "/alur/tempa/cooler-heater-plate-r01/cooler_heater_plate.json",
+              "bytes": 4550236,
+              "sha256": "ca48c082839e60b6ae4b8b2fa84e404c274f43a37c0536e09101e735747a7e71",
+              "tampered": true
+            },
+            {
+              "path": "/alur/tempa/cooler-heater-plate-r01/manifest.json",
+              "bytes": 1304,
+              "sha256": "0a48efaa8dd5edae94d9a4d33b340f13f932595fe07c39f32a846715b55de320",
+              "tampered": false
+            },
+            {
+              "path": "/alur/tempa/cooler-heater-plate-r01/cooler_heater_plate.json",
+              "bytes": 4550236,
+              "sha256": "ca48c082839e60b6ae4b8b2fa84e404c274f43a37c0536e09101e735747a7e71",
+              "tampered": false
+            },
+            {
+              "path": "/assets/OrbitControls.js",
+              "bytes": 26504,
+              "sha256": "996731f581cb499aca3518a700b70cd1dec7946f0c291b2cba939b6e47cad128",
+              "tampered": false
+            },
+            {
+              "path": "/assets/three.min.js",
+              "bytes": 603445,
+              "sha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
+              "tampered": false
+            }
+          ],
+          "errors": [],
+          "consoleErrors": [],
+          "blocked": [],
+          "loader": {
+            "bytes": 5546154,
+            "htmlSha256": "8229e5220bd0894d03d74b69f009af79a2211ae8927701339424bc0c5ca6d653",
+            "coarse": false
+          }
+        },
+        {
+          "id": "cooler-heater-plate-r01-portrait",
+          "viewport": {
+            "id": "portrait",
+            "width": 390,
+            "height": 844,
+            "touch": true
+          },
+          "requests": [
+            {
+              "path": "/alur/tempa/cooler-heater-plate-r01/manifest.json",
+              "bytes": 1304,
+              "sha256": "0a48efaa8dd5edae94d9a4d33b340f13f932595fe07c39f32a846715b55de320",
+              "tampered": false
+            },
+            {
+              "path": "/alur/tempa/cooler-heater-plate-r01/cooler_heater_plate-lite.json",
+              "bytes": 2949512,
+              "sha256": "6cf7544294df81c89c96e9c6ecda74cad01888028a4065155ce680d8b11d2e9b",
+              "tampered": false
+            },
+            {
+              "path": "/assets/three.min.js",
+              "bytes": 603445,
+              "sha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
+              "tampered": false
+            },
+            {
+              "path": "/assets/OrbitControls.js",
+              "bytes": 26504,
+              "sha256": "996731f581cb499aca3518a700b70cd1dec7946f0c291b2cba939b6e47cad128",
+              "tampered": false
+            }
+          ],
+          "errors": [],
+          "consoleErrors": [],
+          "blocked": [],
+          "loader": {
+            "bytes": 3945429,
+            "htmlSha256": "86d194456221c13b709f4af611020cf38cfdaba3ac3808de126cf0c251f4a07d",
+            "coarse": true
+          }
+        },
+        {
+          "id": "cooler-heater-plate-r01-landscape",
+          "viewport": {
+            "id": "landscape",
+            "width": 844,
+            "height": 390,
+            "touch": true
+          },
+          "requests": [
+            {
+              "path": "/alur/tempa/cooler-heater-plate-r01/manifest.json",
+              "bytes": 1304,
+              "sha256": "0a48efaa8dd5edae94d9a4d33b340f13f932595fe07c39f32a846715b55de320",
+              "tampered": false
+            },
+            {
+              "path": "/alur/tempa/cooler-heater-plate-r01/cooler_heater_plate-lite.json",
+              "bytes": 2949512,
+              "sha256": "6cf7544294df81c89c96e9c6ecda74cad01888028a4065155ce680d8b11d2e9b",
+              "tampered": false
+            },
+            {
+              "path": "/assets/OrbitControls.js",
+              "bytes": 26504,
+              "sha256": "996731f581cb499aca3518a700b70cd1dec7946f0c291b2cba939b6e47cad128",
+              "tampered": false
+            },
+            {
+              "path": "/assets/three.min.js",
+              "bytes": 603445,
+              "sha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
+              "tampered": false
+            }
+          ],
+          "errors": [],
+          "consoleErrors": [],
+          "blocked": [],
+          "loader": {
+            "bytes": 3945429,
+            "htmlSha256": "86d194456221c13b709f4af611020cf38cfdaba3ac3808de126cf0c251f4a07d",
+            "coarse": true
+          }
+        },
+        {
+          "id": "cooler-heater-shell-tube-r01-desktop",
+          "viewport": {
+            "id": "desktop",
+            "width": 1280,
+            "height": 800,
+            "touch": false
+          },
+          "requests": [
+            {
+              "path": "/alur/tempa/cooler-heater-shell-tube-r01/manifest.json",
+              "bytes": 1319,
+              "sha256": "b077887f7617c095ace07c65d7c473b35fe9328c1bdbe1f1b74f940f4b71e3c9",
+              "tampered": false
+            },
+            {
+              "path": "/alur/tempa/cooler-heater-shell-tube-r01/cooler_heater_shell_tube.json",
+              "bytes": 3316269,
+              "sha256": "01feb4a9041ce58a53f32367ca3dade424705980ce0263979303e6bbf60368f8",
+              "tampered": false
+            },
+            {
+              "path": "/assets/OrbitControls.js",
+              "bytes": 26504,
+              "sha256": "996731f581cb499aca3518a700b70cd1dec7946f0c291b2cba939b6e47cad128",
+              "tampered": false
+            },
+            {
+              "path": "/assets/three.min.js",
+              "bytes": 603445,
+              "sha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
+              "tampered": false
+            }
+          ],
+          "errors": [],
+          "consoleErrors": [],
+          "blocked": [],
+          "loader": {
+            "bytes": 4301075,
+            "htmlSha256": "19685db56bcbaa4d02283cb18cf99692295d54bd29de112f3bd1b10ab0b52ca1",
+            "coarse": false
+          }
+        },
+        {
+          "id": "cooler-heater-shell-tube-r01-portrait",
+          "viewport": {
+            "id": "portrait",
+            "width": 390,
+            "height": 844,
+            "touch": true
+          },
+          "requests": [
+            {
+              "path": "/alur/tempa/cooler-heater-shell-tube-r01/manifest.json",
+              "bytes": 1319,
+              "sha256": "b077887f7617c095ace07c65d7c473b35fe9328c1bdbe1f1b74f940f4b71e3c9",
+              "tampered": false
+            },
+            {
+              "path": "/alur/tempa/cooler-heater-shell-tube-r01/cooler_heater_shell_tube-lite.json",
+              "bytes": 2163002,
+              "sha256": "afbfd568afb1886fac7f5bd8ff55d6e2d1aabab39ba19899ee7ecd3a58d39517",
+              "tampered": false
+            },
+            {
+              "path": "/assets/OrbitControls.js",
+              "bytes": 26504,
+              "sha256": "996731f581cb499aca3518a700b70cd1dec7946f0c291b2cba939b6e47cad128",
+              "tampered": false
+            },
+            {
+              "path": "/assets/three.min.js",
+              "bytes": 603445,
+              "sha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
+              "tampered": false
+            }
+          ],
+          "errors": [],
+          "consoleErrors": [],
+          "blocked": [],
+          "loader": {
+            "bytes": 3147818,
+            "htmlSha256": "964203911d583d316daf2a91634188f63d8fd1d5d32cda6b2655c3f6ea29489a",
+            "coarse": true
+          }
+        },
+        {
+          "id": "cooler-heater-shell-tube-r01-landscape",
+          "viewport": {
+            "id": "landscape",
+            "width": 844,
+            "height": 390,
+            "touch": true
+          },
+          "requests": [
+            {
+              "path": "/alur/tempa/cooler-heater-shell-tube-r01/manifest.json",
+              "bytes": 1319,
+              "sha256": "b077887f7617c095ace07c65d7c473b35fe9328c1bdbe1f1b74f940f4b71e3c9",
+              "tampered": false
+            },
+            {
+              "path": "/alur/tempa/cooler-heater-shell-tube-r01/cooler_heater_shell_tube-lite.json",
+              "bytes": 2163002,
+              "sha256": "afbfd568afb1886fac7f5bd8ff55d6e2d1aabab39ba19899ee7ecd3a58d39517",
+              "tampered": false
+            },
+            {
+              "path": "/assets/OrbitControls.js",
+              "bytes": 26504,
+              "sha256": "996731f581cb499aca3518a700b70cd1dec7946f0c291b2cba939b6e47cad128",
+              "tampered": false
+            },
+            {
+              "path": "/assets/three.min.js",
+              "bytes": 603445,
+              "sha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
+              "tampered": false
+            }
+          ],
+          "errors": [],
+          "consoleErrors": [],
+          "blocked": [],
+          "loader": {
+            "bytes": 3147818,
+            "htmlSha256": "964203911d583d316daf2a91634188f63d8fd1d5d32cda6b2655c3f6ea29489a",
+            "coarse": true
+          }
+        },
+        {
+          "id": "shinko-gj-sim-desktop",
+          "viewport": {
+            "id": "desktop",
+            "width": 1280,
+            "height": 800,
+            "touch": false
+          },
+          "requests": [
+            {
+              "path": "/alur/api/model-review?product=shinko-gj-sim&revision=r12",
+              "bytes": 1601506,
+              "sha256": "49dfd4e5d33d84961ba94b0cee20c65dac32ca85f519ca7481fe66f9a9afe636",
+              "privateFixture": true
+            },
+            {
+              "path": "/alur/tempa/shinko/manifest.json",
+              "bytes": 917,
+              "sha256": "355a33387d9f6c5c17a53ebc7fc34b384c2454f0414b626ddfb0d747de1d26ca",
+              "tampered": false
+            },
+            {
+              "path": "/alur/tempa/shinko/shinko_gj_80_25.json",
+              "bytes": 4793878,
+              "sha256": "30861fd3830ef0011f3ae1002ca38833395efeed35d8895562b8945c256e75ef",
+              "tampered": false
+            }
+          ],
+          "errors": [],
+          "consoleErrors": [],
+          "blocked": [],
+          "loader": {
+            "bytes": 7938501,
+            "htmlSha256": "99ef38b7c33fb6fcdae2ad83d201d9d9de807f26aec97f3da7d5e62e20f68875",
+            "coarse": false
+          }
+        },
+        {
+          "id": "shinko-gj-sim-portrait",
+          "viewport": {
+            "id": "portrait",
+            "width": 390,
+            "height": 844,
+            "touch": true
+          },
+          "requests": [
+            {
+              "path": "/alur/api/model-review?product=shinko-gj-sim&revision=r12",
+              "bytes": 1601506,
+              "sha256": "49dfd4e5d33d84961ba94b0cee20c65dac32ca85f519ca7481fe66f9a9afe636",
+              "privateFixture": true
+            },
+            {
+              "path": "/alur/tempa/shinko/manifest.json",
+              "bytes": 917,
+              "sha256": "355a33387d9f6c5c17a53ebc7fc34b384c2454f0414b626ddfb0d747de1d26ca",
+              "tampered": false
+            },
+            {
+              "path": "/alur/tempa/shinko/shinko_gj_80_25-lite.json",
+              "bytes": 2488398,
+              "sha256": "8c988dd43247882be738f8b3c43d66ffb84fa4096ce63899086caf0b37fb7a68",
+              "tampered": false
+            }
+          ],
+          "errors": [],
+          "consoleErrors": [],
+          "blocked": [],
+          "loader": {
+            "bytes": 5633014,
+            "htmlSha256": "03654b70926767d1d7e3894bcd7e95e7865df8fc3286d4d7f2c0ff4ca0584256",
+            "coarse": true
+          }
+        },
+        {
+          "id": "shinko-gj-sim-landscape",
+          "viewport": {
+            "id": "landscape",
+            "width": 844,
+            "height": 390,
+            "touch": true
+          },
+          "requests": [
+            {
+              "path": "/alur/api/model-review?product=shinko-gj-sim&revision=r12",
+              "bytes": 1601506,
+              "sha256": "49dfd4e5d33d84961ba94b0cee20c65dac32ca85f519ca7481fe66f9a9afe636",
+              "privateFixture": true
+            },
+            {
+              "path": "/alur/tempa/shinko/manifest.json",
+              "bytes": 917,
+              "sha256": "355a33387d9f6c5c17a53ebc7fc34b384c2454f0414b626ddfb0d747de1d26ca",
+              "tampered": false
+            },
+            {
+              "path": "/alur/tempa/shinko/shinko_gj_80_25-lite.json",
+              "bytes": 2488398,
+              "sha256": "8c988dd43247882be738f8b3c43d66ffb84fa4096ce63899086caf0b37fb7a68",
+              "tampered": false
+            }
+          ],
+          "errors": [],
+          "consoleErrors": [],
+          "blocked": [],
+          "loader": {
+            "bytes": 5633014,
+            "htmlSha256": "03654b70926767d1d7e3894bcd7e95e7865df8fc3286d4d7f2c0ff4ca0584256",
+            "coarse": true
+          }
+        }
+      ],
+      "screenshots": [
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "file": "cooler-heater-plate-r01-desktop-initial.png",
+          "sha256": "fef67784793568b5a30f8e1e78b2de23d1ecce86ea2f239cbbac05cf65cde879"
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "file": "cooler-heater-plate-r01-desktop-fresh-tour.png",
+          "sha256": "8326d74e82345ad6e4a426f207dc8896e93cdeb8b4d19956a3d4edca7927390b"
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "file": "cooler-heater-plate-r01-desktop-depan.png",
+          "sha256": "e09060653b86738192039f4bf1a59c94cd5ea5b1b9d4196eb8557f90a04a61d6"
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "file": "cooler-heater-plate-r01-desktop-belakang.png",
+          "sha256": "c7c06e2300e43ec45a9ef8111b654a921f896c8ce8e2eeb29e23f5ed28745da9"
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "file": "cooler-heater-plate-r01-desktop-kiri.png",
+          "sha256": "94b3ebca180afb852813a16cf13d92380680a112447059b91a264b6a54902de8"
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "file": "cooler-heater-plate-r01-desktop-kanan.png",
+          "sha256": "c36ed19a4856e649da991d205d774e9114d898d1bf1f3342106cec6dc02b5733"
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "file": "cooler-heater-plate-r01-desktop-atas.png",
+          "sha256": "1a06ba2f6c391eb55000fc65f477a532ac9d3e8aff15ccb5c02aa0677aa2ee0d"
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "file": "cooler-heater-plate-r01-desktop-start-paused-evidence.png",
+          "sha256": "2a4b2287f9e9a9308857e29b6b3c6bfe442569dce4f602132c7fc93db63047fc"
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "file": "cooler-heater-plate-r01-desktop-exploded.png",
+          "sha256": "c72cd52ec5092810dfe0e18fba1a495d3012b9e1454c515cc085b2b14ce16f44"
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "file": "cooler-heater-plate-r01-desktop-cut.png",
+          "sha256": "56df57c53b784d9366b33cd4efe8eef5a8038f78f97f312fd07f8f4796138da6"
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "file": "cooler-heater-plate-r01-desktop-selected.png",
+          "sha256": "2c7fabdfd8a4d9794e6a4ac09348619ce994efeaf04c1efa6d592a4422230456"
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "file": "cooler-heater-plate-r01-desktop-tour-0.png",
+          "sha256": "88f01be716b8593dd2658cb2e16eb41636387b0ed893c2717bd0f16414256618"
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "file": "cooler-heater-plate-r01-desktop-tour-1.png",
+          "sha256": "5e93ec4acde4f719ea0dc5f4320d50c6d52722edcbde110bb63177aed814690a"
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "file": "cooler-heater-plate-r01-desktop-tour-2.png",
+          "sha256": "bd8b2aa7c3778e978f0c79f7a6a5545947f4a87458d4d45dac32e5e5a7544ed6"
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "file": "cooler-heater-plate-r01-desktop-tour-3.png",
+          "sha256": "83058cb4395dc7257fcdaf0cac035b7876efe72c8b1d165c0286e73dd2360b35"
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "file": "cooler-heater-plate-r01-desktop-tour-4.png",
+          "sha256": "effe81e070807d1e1227f8ed2d842da33d2b8c3ec104d4cf37e6f04a447da570"
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "file": "cooler-heater-plate-r01-desktop-tour-5.png",
+          "sha256": "f24efee431707c82cc1178d2c1770c7e1214b546def352363ffe95bd1dc5b505"
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "file": "cooler-heater-plate-r01-desktop-tour-6.png",
+          "sha256": "0e160a00c1f6dc96eb57d996aca00dda77abc1041a69174c5d9475b538e2e59a"
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "file": "cooler-heater-plate-r01-desktop-tour-7.png",
+          "sha256": "6a23916a8d26cdad45b0a41bd415dc8a3ec1db4d42ba4375a353e905133fbab1"
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "file": "cooler-heater-plate-r01-desktop-tour-8.png",
+          "sha256": "7327c3be68d109118329df381c41962eeb150ebffbdb3c854a80d7fe0901c84b"
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "file": "cooler-heater-plate-r01-desktop-tour-isolate.png",
+          "sha256": "68c31b93b34db6247b5557ca722a7498f525c93582c9de0caa64b9be9633f823"
+        },
+        {
+          "run": "cooler-heater-plate-r01-portrait",
+          "file": "cooler-heater-plate-r01-portrait-initial.png",
+          "sha256": "1e34c24d9f9a939b5c34f31e5a4bd90b5660d1754edcc8e5f43d8271b35fa0f7"
+        },
+        {
+          "run": "cooler-heater-plate-r01-portrait",
+          "file": "cooler-heater-plate-r01-portrait-fresh-tour.png",
+          "sha256": "20e00879ea6352d8c478f8ebf717648916e59c123310d0a6f52b77d47e8e694f"
+        },
+        {
+          "run": "cooler-heater-plate-r01-portrait",
+          "file": "cooler-heater-plate-r01-portrait-start-paused-evidence.png",
+          "sha256": "2ced84782c989039ec27da51fcf6d2b09b8a0090e2a369b7b257f6db8bd4ad94"
+        },
+        {
+          "run": "cooler-heater-plate-r01-portrait",
+          "file": "cooler-heater-plate-r01-portrait-exploded.png",
+          "sha256": "650f3db5d7697c9894936a265dc154b86d3d5dd4ced56435c59c5245effd4400"
+        },
+        {
+          "run": "cooler-heater-plate-r01-portrait",
+          "file": "cooler-heater-plate-r01-portrait-cut.png",
+          "sha256": "e0bed0f15529c9e45574a50ce843eda85ef6d1a4a105572ac73e68b81f87a2c2"
+        },
+        {
+          "run": "cooler-heater-plate-r01-portrait",
+          "file": "cooler-heater-plate-r01-portrait-selected.png",
+          "sha256": "95829187758aaa3a84992ab47a566f21f97d3f38ec001e6d7a80af7cc736459e"
+        },
+        {
+          "run": "cooler-heater-plate-r01-portrait",
+          "file": "cooler-heater-plate-r01-portrait-tour-0.png",
+          "sha256": "515d5f1a0d46d9ef3a1b3d368cac34af0f475da8020edb47b0e51ecc18bcd657"
+        },
+        {
+          "run": "cooler-heater-plate-r01-portrait",
+          "file": "cooler-heater-plate-r01-portrait-tour-1.png",
+          "sha256": "cb4320e57a66a4171cf0aac9afa74df5a5c35009af5f2da13bd667f1a47ba326"
+        },
+        {
+          "run": "cooler-heater-plate-r01-portrait",
+          "file": "cooler-heater-plate-r01-portrait-tour-2.png",
+          "sha256": "7235802ae75c6ff45782ed14349eb9cb3a196fdfc61be37a931621eaaa12b386"
+        },
+        {
+          "run": "cooler-heater-plate-r01-portrait",
+          "file": "cooler-heater-plate-r01-portrait-tour-3.png",
+          "sha256": "d542af480680aadb7fe085610c2e5db52b2def358eaf399a24affc14794089c3"
+        },
+        {
+          "run": "cooler-heater-plate-r01-portrait",
+          "file": "cooler-heater-plate-r01-portrait-tour-4.png",
+          "sha256": "f9326ea4bec0600faad1c209032b4b24dd24f4e614ec139559a8a7fded5bb252"
+        },
+        {
+          "run": "cooler-heater-plate-r01-portrait",
+          "file": "cooler-heater-plate-r01-portrait-tour-5.png",
+          "sha256": "e65fc580c56e6d1f73d1661a21fea592519ca345c3d07ec54fe5911492dc88a8"
+        },
+        {
+          "run": "cooler-heater-plate-r01-portrait",
+          "file": "cooler-heater-plate-r01-portrait-tour-6.png",
+          "sha256": "c1e0755cae9e90e66a42244b327271d74ca0bbb32c7311a448432f1bd2495c1d"
+        },
+        {
+          "run": "cooler-heater-plate-r01-portrait",
+          "file": "cooler-heater-plate-r01-portrait-tour-7.png",
+          "sha256": "3d3f70fb8d829475d9488f08d673d71be8fdaa1051969583227d339c6fb89d47"
+        },
+        {
+          "run": "cooler-heater-plate-r01-portrait",
+          "file": "cooler-heater-plate-r01-portrait-tour-8.png",
+          "sha256": "e8942db0fb8b16e20498e6f88453aa7d191bd469bf09b626565be17b951a0b37"
+        },
+        {
+          "run": "cooler-heater-plate-r01-portrait",
+          "file": "cooler-heater-plate-r01-portrait-tour-isolate.png",
+          "sha256": "a3fa8e33a957f5ec906a0c043a4db301865a661ee19a76b182bc8e808f082634"
+        },
+        {
+          "run": "cooler-heater-plate-r01-landscape",
+          "file": "cooler-heater-plate-r01-landscape-initial.png",
+          "sha256": "194692af7a38e677de9db9a69340c6ec58770cd8522bd01a88bffd399e0f8da8"
+        },
+        {
+          "run": "cooler-heater-plate-r01-landscape",
+          "file": "cooler-heater-plate-r01-landscape-fresh-tour.png",
+          "sha256": "bf77c168fdea6a0467ede30392a96f23e452c06ebcc748e5586ef9668f73911b"
+        },
+        {
+          "run": "cooler-heater-plate-r01-landscape",
+          "file": "cooler-heater-plate-r01-landscape-start-paused-evidence.png",
+          "sha256": "a43792c66c8b56869fd4185451a79e30410601bb38192e885e9db43c87e028cd"
+        },
+        {
+          "run": "cooler-heater-plate-r01-landscape",
+          "file": "cooler-heater-plate-r01-landscape-exploded.png",
+          "sha256": "15e3e7a205414197e08d200f4878ef313164bde1b24658cf310fdb59af4e29bf"
+        },
+        {
+          "run": "cooler-heater-plate-r01-landscape",
+          "file": "cooler-heater-plate-r01-landscape-cut.png",
+          "sha256": "477d6f8ebf2ba43a8cd6ac7f5341ed0b1806b595f6e0745942cd28e1dad6d27b"
+        },
+        {
+          "run": "cooler-heater-plate-r01-landscape",
+          "file": "cooler-heater-plate-r01-landscape-selected.png",
+          "sha256": "cbcb7a1e8872ec0535629170b0c5378d0e115376c741d213ac99968349864938"
+        },
+        {
+          "run": "cooler-heater-plate-r01-landscape",
+          "file": "cooler-heater-plate-r01-landscape-tour-0.png",
+          "sha256": "222050495f484c350b520b51558dfad669e64554d855870357231fe5269c02a7"
+        },
+        {
+          "run": "cooler-heater-plate-r01-landscape",
+          "file": "cooler-heater-plate-r01-landscape-tour-1.png",
+          "sha256": "aa8ac4c03461ec72ce2233647d63994d1ad5f02a25448c3134b6afb406c8cf1f"
+        },
+        {
+          "run": "cooler-heater-plate-r01-landscape",
+          "file": "cooler-heater-plate-r01-landscape-tour-2.png",
+          "sha256": "833f2905b10ac0d3a6fba59193358268f47e119c243d811875add55780588a0a"
+        },
+        {
+          "run": "cooler-heater-plate-r01-landscape",
+          "file": "cooler-heater-plate-r01-landscape-tour-3.png",
+          "sha256": "6ab0793c642e96bb3c8a5e57fb35df4b5b71a6c3ad12eff9cbaa012d2892b7df"
+        },
+        {
+          "run": "cooler-heater-plate-r01-landscape",
+          "file": "cooler-heater-plate-r01-landscape-tour-4.png",
+          "sha256": "9e16fbcac0289540cbe736edf748ba7c897651328c91ed9146f121bc6b6e326e"
+        },
+        {
+          "run": "cooler-heater-plate-r01-landscape",
+          "file": "cooler-heater-plate-r01-landscape-tour-5.png",
+          "sha256": "33a14c97009dba8cc67af501b8770e6b72db0c0466844310d994f608b1f3387d"
+        },
+        {
+          "run": "cooler-heater-plate-r01-landscape",
+          "file": "cooler-heater-plate-r01-landscape-tour-6.png",
+          "sha256": "14b7183b3e72859f7931d3fd9f53cec3d87eacea01c36637396c287e008cdc6d"
+        },
+        {
+          "run": "cooler-heater-plate-r01-landscape",
+          "file": "cooler-heater-plate-r01-landscape-tour-7.png",
+          "sha256": "38ef77bd53b768673f7250f63760667bb8bb56b1ad57e4bc4a72188f0b86941f"
+        },
+        {
+          "run": "cooler-heater-plate-r01-landscape",
+          "file": "cooler-heater-plate-r01-landscape-tour-8.png",
+          "sha256": "171fe7677b3d746af7b3340ea8cafaafa08cb119d2c0691dffd372a5705e57cf"
+        },
+        {
+          "run": "cooler-heater-plate-r01-landscape",
+          "file": "cooler-heater-plate-r01-landscape-tour-isolate.png",
+          "sha256": "4f1285719d15bddcbbed922c76e4a4fc6a86bcdf1c07b3ba8d9fc55ae8470503"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "file": "cooler-heater-shell-tube-r01-desktop-initial.png",
+          "sha256": "6ea119edf3cafe42dadf30897554c3587944145f83496236d623b33c2eb85cb3"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "file": "cooler-heater-shell-tube-r01-desktop-depan.png",
+          "sha256": "2555a502fc1fd7190c98c71dcfdf3ec26dbe6d0b9f887630a21fa101d105e267"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "file": "cooler-heater-shell-tube-r01-desktop-belakang.png",
+          "sha256": "06740ce68c27facbecf4c57726eb69478c8c85f3f5739146195bb57873fe0777"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "file": "cooler-heater-shell-tube-r01-desktop-kiri.png",
+          "sha256": "e25ebbc821c4d60f17c1d3d228ef02a3006548c4c836bb219123d5171d1a097f"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "file": "cooler-heater-shell-tube-r01-desktop-kanan.png",
+          "sha256": "f83d2c6da44cb463b94557dd285bcceb660d431c4920344cdc6c3aa4943ff6a7"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "file": "cooler-heater-shell-tube-r01-desktop-atas.png",
+          "sha256": "77bd5e5246724ef006bde860d3b5206ba463e6f7fd238d31f83911f3fed110ec"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "file": "cooler-heater-shell-tube-r01-desktop-start-paused-evidence.png",
+          "sha256": "331da008f739661be79d8f450caf6a51df69abac183952de972fe0bc35bb6d68"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "file": "cooler-heater-shell-tube-r01-desktop-exploded.png",
+          "sha256": "6556914a04a39a7c928d3efd3901d0fe7f728ca6f3c0071e51a48bdd2131cc26"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "file": "cooler-heater-shell-tube-r01-desktop-cut.png",
+          "sha256": "69dd5d6a11a6cf2275b8fac4ce1eb7ddfbeba464a7b9557fdba670c5e81f40a1"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "file": "cooler-heater-shell-tube-r01-desktop-selected.png",
+          "sha256": "b96db41efd6a5f478f4e87a6ac8b838aea61602dab15d19d672f2cf06ddeb595"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "file": "cooler-heater-shell-tube-r01-desktop-tour-0.png",
+          "sha256": "83a6aa3d9c1894de6c3786a6aae42309ce2aa7fb3eb2209d3ef1edef7ff5dc34"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "file": "cooler-heater-shell-tube-r01-desktop-tour-1.png",
+          "sha256": "b632118e05addcfd9da3ba46400712f559cd19f137b3ee79f34d9ee6c033974a"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "file": "cooler-heater-shell-tube-r01-desktop-tour-2.png",
+          "sha256": "9fadc2d41d7cc5c7b97f2d025718a684648c4d79da747c94722beeab9c281982"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "file": "cooler-heater-shell-tube-r01-desktop-tour-3.png",
+          "sha256": "1ebaf680c248813f5940a3cd5408d797b580e93cdf3a8e8f7ef7376c5a91f2d1"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "file": "cooler-heater-shell-tube-r01-desktop-tour-4.png",
+          "sha256": "d6a750a7a1116f2e101d95fa57e55db5f9f8dee8be37658e269d0fdb82f7807a"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "file": "cooler-heater-shell-tube-r01-desktop-tour-5.png",
+          "sha256": "f8274328f1b12902ecfe387a163a2680cb34556271699b383c5767d6d1117513"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "file": "cooler-heater-shell-tube-r01-desktop-tour-6.png",
+          "sha256": "8104f1e80e806c7e9581a0681b912fb63976f53efae0305f06d27b7b329e3d50"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "file": "cooler-heater-shell-tube-r01-desktop-tour-isolate.png",
+          "sha256": "fea2ccfc0dc300db70db0798da23a2f6a7583817ba1d15c273cccadbdc321a93"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-portrait",
+          "file": "cooler-heater-shell-tube-r01-portrait-initial.png",
+          "sha256": "1708c2e57846ff4b69750d73bd5c693149815f02b56ec2700c79c83895670f49"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-portrait",
+          "file": "cooler-heater-shell-tube-r01-portrait-start-paused-evidence.png",
+          "sha256": "533f5b76576187891c0f92cb1c4cbc7672192da5188244bf411a30f1706aec74"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-portrait",
+          "file": "cooler-heater-shell-tube-r01-portrait-exploded.png",
+          "sha256": "90a60af37ce5110fbcce34653f1c277c71721309c9a68b7a31e2d7c396d6d6bf"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-portrait",
+          "file": "cooler-heater-shell-tube-r01-portrait-cut.png",
+          "sha256": "60b66c3fa44fc18b2c2870ceedc1af3e555cf33aab7615148b931b6945fc36c5"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-portrait",
+          "file": "cooler-heater-shell-tube-r01-portrait-selected.png",
+          "sha256": "63b73b0174ffea647cebcc46afd0efe662e1ae3ca719549f50d99ad2590ab727"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-portrait",
+          "file": "cooler-heater-shell-tube-r01-portrait-tour-0.png",
+          "sha256": "c2c898adf2f614e1c7b53f3cb29f6e04d40c718a13d0d4a56b57bb66fc332d26"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-portrait",
+          "file": "cooler-heater-shell-tube-r01-portrait-tour-1.png",
+          "sha256": "cdfa3ca15d84ab2ab883143ed9ed991a5b611b7fc54e7854162ece95a23aac09"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-portrait",
+          "file": "cooler-heater-shell-tube-r01-portrait-tour-2.png",
+          "sha256": "aa7071e5f78e6afddb70fb32583eb840f527d529479ed8eb4e52bcec430f5507"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-portrait",
+          "file": "cooler-heater-shell-tube-r01-portrait-tour-3.png",
+          "sha256": "9575769f4dd55af04b8d9b2e1f1833a6ff8ca9044524a70535a6171ea5fe9f12"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-portrait",
+          "file": "cooler-heater-shell-tube-r01-portrait-tour-4.png",
+          "sha256": "dbfdac1659ed25931683f335429ec048a86c6d065152de29a1734033d39a08fc"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-portrait",
+          "file": "cooler-heater-shell-tube-r01-portrait-tour-5.png",
+          "sha256": "d7d89158823ca95a7e0945067c20fda5d422b682f08984a473386cb9d558e229"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-portrait",
+          "file": "cooler-heater-shell-tube-r01-portrait-tour-6.png",
+          "sha256": "0ee8c4d0a20e13df97737264c00189ca37de275d6ea3b2febf50afd13711fa48"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-portrait",
+          "file": "cooler-heater-shell-tube-r01-portrait-tour-isolate.png",
+          "sha256": "9e08da6de827376074058d77392381a82f78931caacfa0a93133efc9906f6c7c"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-landscape",
+          "file": "cooler-heater-shell-tube-r01-landscape-initial.png",
+          "sha256": "95a162359e75c7e35aec322ebe667a21f97825ef70b491dfe1fbb0aee58e9706"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-landscape",
+          "file": "cooler-heater-shell-tube-r01-landscape-start-paused-evidence.png",
+          "sha256": "684101a90cfc4002fd908f78b354a0f28c1debc17aafd9113968d25a5dbaca62"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-landscape",
+          "file": "cooler-heater-shell-tube-r01-landscape-exploded.png",
+          "sha256": "3d1b4cdff0c45846f604773fcf5202cf6fb59814a06765764d7925be46e43019"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-landscape",
+          "file": "cooler-heater-shell-tube-r01-landscape-cut.png",
+          "sha256": "fb98a7bc7b03c6819f7a8769ae796768283aa17718daff5e34bf1d4065282f23"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-landscape",
+          "file": "cooler-heater-shell-tube-r01-landscape-selected.png",
+          "sha256": "38e8ccd73a92ccbb5361aef6d4bae95b1a60177f8ae1fb76a177c234e481f545"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-landscape",
+          "file": "cooler-heater-shell-tube-r01-landscape-tour-0.png",
+          "sha256": "9a59cb902517dfc5dfc2ee2501a56f47e0d88291e72d8d971e64832d0b00b196"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-landscape",
+          "file": "cooler-heater-shell-tube-r01-landscape-tour-1.png",
+          "sha256": "3ce1facd7fddc777ca090d77b8599facae71c64aec5abe0c2270fbfc13e6f42a"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-landscape",
+          "file": "cooler-heater-shell-tube-r01-landscape-tour-2.png",
+          "sha256": "e9440bd9ecea99b3d7294192f72bd22e4f5d596794c9a2298b2332f29c891563"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-landscape",
+          "file": "cooler-heater-shell-tube-r01-landscape-tour-3.png",
+          "sha256": "cc28fa81234cf4363048ecbe8b9f21c2ec56607a5a9224d2118e2ad3b29295b2"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-landscape",
+          "file": "cooler-heater-shell-tube-r01-landscape-tour-4.png",
+          "sha256": "61ba50c4a0eaeeb2c0d55584ae09bab907c5e34bdd67ac0679fdc87fea51379d"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-landscape",
+          "file": "cooler-heater-shell-tube-r01-landscape-tour-5.png",
+          "sha256": "164bfaa315d50d614a0c5f2464856c0e1e44804740aa05cc6e88d1455f0146e6"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-landscape",
+          "file": "cooler-heater-shell-tube-r01-landscape-tour-6.png",
+          "sha256": "afecb8a90fdd681b3d2cecd5f69268ec2ed255ffb68f8eaeec56f12a401e1c33"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-landscape",
+          "file": "cooler-heater-shell-tube-r01-landscape-tour-isolate.png",
+          "sha256": "8b747f1cd6105e9022513b0bb9b7dbafa7ef7238c3a8f6db5bb4622fa7eedeee"
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "file": "shinko-gj-sim-desktop-initial.png",
+          "sha256": "5771b354d6a9701f46f9d28c0e5f5c7ef7160540351d466fc0e75545cb306557"
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "file": "shinko-gj-sim-desktop-depan.png",
+          "sha256": "4942b1d6efb7fed97e1e6d1014aeca18ce45ce5448cbf29d64e9f63d34231e15"
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "file": "shinko-gj-sim-desktop-belakang.png",
+          "sha256": "51cd38c5589db08e7e1bcf1d75d38c4b0c6d14da35c859ffab66d41a22b8a148"
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "file": "shinko-gj-sim-desktop-kiri.png",
+          "sha256": "f21eb85484a4cd22459e13154bbc5f2410bb9f8a28cd836523b8edf573330e1c"
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "file": "shinko-gj-sim-desktop-kanan.png",
+          "sha256": "48729a899c1d61a829ed373dc40be0a97571caaaec57f638695b20df7be6cb99"
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "file": "shinko-gj-sim-desktop-atas.png",
+          "sha256": "ab3892c4954fbf807fc152122a3cf825d67bfb29580b0799816795d2975c9c1f"
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "file": "shinko-gj-sim-desktop-start-paused-evidence.png",
+          "sha256": "715896b1318bcb7e9895b961aecfa17ec87f40ad63831bdd9b6f2959c83ce56d"
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "file": "shinko-gj-sim-desktop-exploded.png",
+          "sha256": "5e3cbde3f95a25e59c5e73ad32c9bfd7ec2d1ccc87fd7df67e40260dee7ef931"
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "file": "shinko-gj-sim-desktop-cut.png",
+          "sha256": "5bf994330476fe728151dca402492e7dc08760baf4e38978ffee6b1357d67920"
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "file": "shinko-gj-sim-desktop-selected.png",
+          "sha256": "4cee5fa18f24d8546c532aefb11d6e1c3cac879a6805aa6fca9c9a664df24bb7"
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "file": "shinko-gj-sim-desktop-tour-0.png",
+          "sha256": "59ef1e94af5441135d2ba35e875a7f983eab30ad588bb4ca83e956fb50f08b0a"
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "file": "shinko-gj-sim-desktop-tour-1.png",
+          "sha256": "a850d0ce89cba75e186864394b9c79b03306250f8aac62519a7d9627fabc8c2c"
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "file": "shinko-gj-sim-desktop-tour-2.png",
+          "sha256": "49967867b0054d031604cf5bedb73ab5d4d209a4bd5017c4fecfac51fa6b7970"
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "file": "shinko-gj-sim-desktop-tour-3.png",
+          "sha256": "c233f1db7955e5237490b6e53a51c801521a7c4b95c9cc88c0f9160678ff3591"
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "file": "shinko-gj-sim-desktop-tour-4.png",
+          "sha256": "ed870bfd68087bb31eb5fe491ee9165b91387b2d4b4f67714fb81cf518ce51b6"
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "file": "shinko-gj-sim-desktop-tour-5.png",
+          "sha256": "737036ddbb77b72c14696ff7826e41566eb5374a0d2376bf4786a1bb60e0f43b"
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "file": "shinko-gj-sim-desktop-tour-isolate.png",
+          "sha256": "1a2a1a7029741e361046633fdec798889466c72bdc4bf2024e080f0bc79075e5"
+        },
+        {
+          "run": "shinko-gj-sim-portrait",
+          "file": "shinko-gj-sim-portrait-initial.png",
+          "sha256": "7bf21e34d521c4674481105eb29454ea476075ff24553266c00315d5521fc4eb"
+        },
+        {
+          "run": "shinko-gj-sim-portrait",
+          "file": "shinko-gj-sim-portrait-start-paused-evidence.png",
+          "sha256": "444679680f04916f5dd9c7d4b0a164e0eff7243d96ec8381ed95ed783a9c67df"
+        },
+        {
+          "run": "shinko-gj-sim-portrait",
+          "file": "shinko-gj-sim-portrait-exploded.png",
+          "sha256": "b4f29ec9221d180d8aefa5ec9805e36bac6e0663395d155259a9ef00849c623d"
+        },
+        {
+          "run": "shinko-gj-sim-portrait",
+          "file": "shinko-gj-sim-portrait-cut.png",
+          "sha256": "b2ea8275c675d74474e36bd838597c82fa73e72987ff4278b5c2133c07fb07dd"
+        },
+        {
+          "run": "shinko-gj-sim-portrait",
+          "file": "shinko-gj-sim-portrait-selected.png",
+          "sha256": "197d9ebe0252ef7af6b6a9ee280e1d7283d2d2da8260b853e6d075a038c33b56"
+        },
+        {
+          "run": "shinko-gj-sim-portrait",
+          "file": "shinko-gj-sim-portrait-tour-0.png",
+          "sha256": "7965b8c3327921c6f33226322b9661542a52abc65ad96811921aecca81fc9f0a"
+        },
+        {
+          "run": "shinko-gj-sim-portrait",
+          "file": "shinko-gj-sim-portrait-tour-1.png",
+          "sha256": "924a2f91f34d9fc19c79cc3f8e2f252f5d9cb2c7bb47bd75dd0c884f27697d89"
+        },
+        {
+          "run": "shinko-gj-sim-portrait",
+          "file": "shinko-gj-sim-portrait-tour-2.png",
+          "sha256": "c1069d0716e791687597d9ce308dda1ab3e12c326bceb3444185920a8af781bf"
+        },
+        {
+          "run": "shinko-gj-sim-portrait",
+          "file": "shinko-gj-sim-portrait-tour-3.png",
+          "sha256": "302ce1ff02395baa7f0c7ae40e28ad66d4ff7b14b46f76091afb44e245e372ea"
+        },
+        {
+          "run": "shinko-gj-sim-portrait",
+          "file": "shinko-gj-sim-portrait-tour-4.png",
+          "sha256": "fc0530a68ce9bc8142a02064fd9920ebcd91cd9ce49d9f00cfae3826a2e72a86"
+        },
+        {
+          "run": "shinko-gj-sim-portrait",
+          "file": "shinko-gj-sim-portrait-tour-5.png",
+          "sha256": "c07bbb233e8bf0702f9e6b8fa03c690e63010a6742943726f767b2ebac900e1a"
+        },
+        {
+          "run": "shinko-gj-sim-portrait",
+          "file": "shinko-gj-sim-portrait-tour-isolate.png",
+          "sha256": "ff854edc85177e37414723cfa8b5a570e5eb6fcaefb6489591044026ee2f40b5"
+        },
+        {
+          "run": "shinko-gj-sim-landscape",
+          "file": "shinko-gj-sim-landscape-initial.png",
+          "sha256": "0c5685d05dfb5502e85b0cb1e636d704c13f0dc27ef274381b7b96b941a412a9"
+        },
+        {
+          "run": "shinko-gj-sim-landscape",
+          "file": "shinko-gj-sim-landscape-start-paused-evidence.png",
+          "sha256": "10d12bb12897d4d064e25eb5cf5a6ffa41fff450cac6a079bc5a32619591065a"
+        },
+        {
+          "run": "shinko-gj-sim-landscape",
+          "file": "shinko-gj-sim-landscape-exploded.png",
+          "sha256": "44e2d0ab33c499f4634b5f45c1c81e4deaccbd5ee5244fdd45273222ffc7609a"
+        },
+        {
+          "run": "shinko-gj-sim-landscape",
+          "file": "shinko-gj-sim-landscape-cut.png",
+          "sha256": "a0abd359e3cbdc5181d8a726a8187d93d8add5442d38c728b0200e98c95e533f"
+        },
+        {
+          "run": "shinko-gj-sim-landscape",
+          "file": "shinko-gj-sim-landscape-selected.png",
+          "sha256": "c2045d36e29b94df2bbcb07d8030748bd55de198a1271bdb3e00dbfafad7bcb4"
+        },
+        {
+          "run": "shinko-gj-sim-landscape",
+          "file": "shinko-gj-sim-landscape-tour-0.png",
+          "sha256": "9b8ad71fb1bfbc50f9950a3a43760971934ebde5bb05f26ea0341097c3f3993d"
+        },
+        {
+          "run": "shinko-gj-sim-landscape",
+          "file": "shinko-gj-sim-landscape-tour-1.png",
+          "sha256": "f2104f4b3d0c07f843f28e3c41e089a3b0f850a6c96ffe81f7acf7a1cc613861"
+        },
+        {
+          "run": "shinko-gj-sim-landscape",
+          "file": "shinko-gj-sim-landscape-tour-2.png",
+          "sha256": "b2d1fd568fc9c791e43886d4644f7425e3e23f4fd6e4959081ca8de2c85fbc3d"
+        },
+        {
+          "run": "shinko-gj-sim-landscape",
+          "file": "shinko-gj-sim-landscape-tour-3.png",
+          "sha256": "e1178579fdb4a9d90222fecae39f482aa2eb25097acf548f7c0537b45c16cdf6"
+        },
+        {
+          "run": "shinko-gj-sim-landscape",
+          "file": "shinko-gj-sim-landscape-tour-4.png",
+          "sha256": "8582bf06c25e48caef714305226faf996c3e890d6aed55685ccd9f5921625484"
+        },
+        {
+          "run": "shinko-gj-sim-landscape",
+          "file": "shinko-gj-sim-landscape-tour-5.png",
+          "sha256": "e194574f7326225cae742bdd456df42fe8968f7fa8c2337922086be3b5a074cc"
+        },
+        {
+          "run": "shinko-gj-sim-landscape",
+          "file": "shinko-gj-sim-landscape-tour-isolate.png",
+          "sha256": "cbb93324aff0ce2f80c5e06ea6198a69090dc9f0e557efe14b033fd8f872ad1c"
+        }
+      ],
+      "diagnosticNotes": []
+    },
+    {
+      "name": "plate-anchor-retest",
+      "privatePath": "/workspace/scratch/669dced9c34b/qa-tempa/plate-anchor-retest.json",
+      "bytes": 212895,
+      "sha256": "5fa4405a3f02582c8e8802204b11e37f14f6053b17417cff18e332a51101894c",
+      "head": "82281e1e85718c4f8d0d6f8c5731dfce9936b367",
+      "started": "2026-12-03T19:20:42.627Z",
+      "finished": "2026-12-03T19:22:51.915Z",
+      "scope": "Actual loadReview(base,id,signal,tempa), checksum validation, sandboxed srcdoc viewer and existing UI controls",
+      "method": "Pinned source bytes; actual client loader via esbuild raw-import plugin; Chromium WebGL/SwiftShader. No source edits or fake geometry. Viewports are emulated. No live admin login.",
+      "bundleSha256": "7773e92c68d24c8a8e97a574dcb3ce6e38f5b6723ce30dc7a732edd0a9f87714",
+      "sourceHashes": {
+        "apps/alur-workflow/src/features/publisher/review-runtime/preserved-materials.js": "9804b1d5fd8e4376238cf009586c1ce22619dc26534e02e9ff603920f5b1dc28",
+        "apps/alur-workflow/src/features/publisher/review-runtime/preserved-stage.js": "876a4d0b2a0046d01590dfd8b1e486068a74ef1dd9d426feba54c08da4fb447c",
+        "apps/alur-workflow/src/features/publisher/review-runtime/assemble.ts": "719580befd5329a7ee4b8edcc6969e09c7d421c494edb8c4ec84dd828850ce13",
+        "apps/alur-workflow/src/features/publisher/review-runtime/preserved-payload.ts": "7a3d87386f69726122ee0fe870955375d82fa636a6da644f19df0e49e8cf7bed",
+        "apps/alur-workflow/src/features/publisher/review-runtime/preserved-scene-core.js": "0d7ccb904c3a42b6d6604e35893b58044bb070a8ada1012028ff42c6c7d56fd0",
+        "apps/alur-workflow/src/features/publisher/review-runtime/preserved-scene.js": "656eebff9fe4f516b3aeea56deaba22dd84098614075c8cb02c2df326493aac2",
+        "apps/alur-workflow/src/features/publisher/review-runtime/preserved-audio.js": "de0f7d62b1fc7c41bf2766a84c26dff2d8ab169e2821cf711263834b731485ed",
+        "apps/alur-workflow/src/features/publisher/review-runtime/object-scene.js": "fef847a2857e700154999c67846e5eb14c8070754b0234acec1fd3e6824ac073",
+        "apps/alur-workflow/src/features/publisher/review-runtime/object-payload.ts": "e2bc863a51850ebc671dd959116c5f7da6d9b28a397b44bc2bc329535a33db13",
+        "apps/alur-workflow/src/features/publisher/review-runtime/room-payload.ts": "bf326b58182419e306fbe141581502a13373e121144147cbaa712afdbe421753",
+        "apps/alur-workflow/src/features/publisher/review-runtime/room-scene.js": "da61328531d2ec7b758db5cc06746e8cbdddf52ae3fcc1c21b06adda1fa28b0a",
+        ".agents/skills/animasi-aliran-mesin/scripts/combustion-glow.js": "46df6bfb3200b34d411d825c069f904c37375d6106c53c8ed464b575747fc7fb",
+        "apps/alur-workflow/src/features/publisher/review-runtime/viewer.html": "c1a45882fed112db90e4d6640a1f3b2d2c782c90bac4570365224f60fe64aecf",
+        "apps/alur-workflow/src/features/publisher/review-runtime/tours.json": "931cf36214f0b9b927ad5ab908788a58063e42db64646f831b073ae2eb3a8112",
+        ".agents/skills/tempa/scripts/tempa-material.js": "2f3ed9c588efee9da206c2caed226045d011127cb7aa76b48d286f972d3dbb8e",
+        ".agents/skills/tempa/scripts/contact-ao.js": "9df51be997cc97f55026bba2ee01ea311f2fa25d95001408f348e7b1f9129d1a",
+        ".agents/skills/tempa/scripts/tempa-stage.js": "bca4d010a8eb0648e2e3826b732556fef7c3fd916b91a508d4337bba86505acb",
+        ".agents/skills/tempa/scripts/tempa-casting.js": "8ec3b0aa8e549bccc5290f563fe23404f40ed7a0b9ea366c4f757d7902ad7cfa",
+        ".agents/skills/tempa/references/preset-material.json": "2aeb52edf59232ae7e1b175ef6179189704fea732d28b8e56b6f1641ddd6a439",
+        ".agents/skills/tempa/scripts/tempa-model.js": "8f6d50eaa084af53bd9b306e8dded845219c301324fc35fdc7537416ba8f9a29",
+        ".agents/skills/tempa/scripts/mesin/shinko_gj_80_25.js": "3a918eca665d5a9ea6dfa0fa161547f05eedd60411af2f64e093be73497d27cc",
+        "produksi/cooler-heater-shell-tube-r01/model/assets/tour.json": "f703193ea7d56619a2db1d2a577532388b96044431074d983a97023872cbac48",
+        "produksi/cooler-heater-shell-tube-r01/model/assets/routes.json": "299059d77002a9050b531456faca98f50e634f2ad04d4b29a980cb0be3fee9cc",
+        "produksi/cooler-heater-shell-tube-r01/agensi/produksi/tempa/cooler_heater_shell_tube.js": "5900f7bb1f223c358e612b24eeb39592bb72cc1644ccc5402eef084cd5188cbd",
+        "produksi/cooler-heater-plate-r01/model/assets/tour.json": "2431fb8ec8d2bbda82a26616f16f20c337c1f07c739f8b3bab789036e663e6b6",
+        "produksi/cooler-heater-plate-r01/model/assets/routes.json": "d440a659b44288802d5cfdd680b5013a9d724aa5b2bcc2b4d2ab5a5deae846cd",
+        "produksi/cooler-heater-plate-r01/agensi/produksi/tempa/cooler_heater_plate.js": "bd584ed116d0e00f84fb053227c7fe4e3fe2b437a4b700bc75d877eab705f82c",
+        "apps/alur-workflow/src/features/publisher/review-runtime/tempa-reconstruction.js": "73bb1946c23bf18f5fc669b8c8db18369f69d3dcb198757fd7ce642a80bb0cb7",
+        "apps/alur-workflow/src/features/publisher/review-runtime/tempa-review-bindings.js": "b7f4ce4c600b8aa63799dfe9c3620b9afd71d85ae9c5e1e489fc703f4d970662",
+        ".agents/skills/animasi-aliran-mesin/scripts/flow-ribbons.js": "a5622405b726b701f7e0e500cf72622128f14142f9437e5073040dea3b906e92",
+        ".agents/skills/animasi-aliran-mesin/references/gaya-efek.json": "fd652cf84eab52ee8df1b33938e5c0d4754157ffe726ce1fd825b156269c0a87",
+        "apps/alur-workflow/src/features/publisher/review-runtime/load.ts": "34f5675536c088e713ab62d7ccd62b9823878a8c84b0ae723100b8f757ea28d3"
+      },
+      "checkCounts": {
+        "PASS": 19
+      },
+      "checks": [
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "name": "loader-rejects-corrupted-pack",
+          "status": "PASS",
+          "scope": "One-byte mutation in fixture response only; source file unchanged"
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "name": "actual-loader-native-render",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "name": "focused-tour-step-0",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "name": "focused-tour-step-3",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "name": "focused-tour-step-8",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "name": "focused-tour-exit-clock-restore",
+          "status": "PASS",
+          "scope": null,
+          "clockEvidence": {
+            "state": {
+              "mode": "rakitan",
+              "running": false,
+              "paused": false,
+              "spin": 0,
+              "xray": 0,
+              "flowVisible": false,
+              "flowProbes": [
+                {
+                  "link": "a_demo",
+                  "medium": "fresh_water",
+                  "state": "paused",
+                  "fraction": 0.2783039752566768,
+                  "phase_m": 0,
+                  "world": [
+                    -0.026,
+                    0.8349306038358583,
+                    -0.06345506630239786
+                  ],
+                  "visible": false
+                },
+                {
+                  "link": "b_demo",
+                  "medium": "sea_water",
+                  "state": "paused",
+                  "fraction": 0.27046003812809477,
+                  "phase_m": 0,
+                  "world": [
+                    -0.008,
+                    0.3809466881570818,
+                    0.08097657533240218
+                  ],
+                  "visible": false
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "name": "focused-browser-errors",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-plate-r01-portrait",
+          "name": "actual-loader-native-render",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-plate-r01-portrait",
+          "name": "focused-tour-step-0",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-plate-r01-portrait",
+          "name": "focused-tour-step-3",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-plate-r01-portrait",
+          "name": "focused-tour-step-8",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-plate-r01-portrait",
+          "name": "focused-tour-exit-clock-restore",
+          "status": "PASS",
+          "scope": null,
+          "clockEvidence": {
+            "state": {
+              "mode": "rakitan",
+              "running": false,
+              "paused": false,
+              "spin": 0,
+              "xray": 0,
+              "flowVisible": false,
+              "flowProbes": [
+                {
+                  "link": "a_demo",
+                  "medium": "fresh_water",
+                  "state": "paused",
+                  "fraction": 0.2783039752566768,
+                  "phase_m": 0,
+                  "world": [
+                    -0.026,
+                    0.8349306038358583,
+                    -0.06345506630239786
+                  ],
+                  "visible": false
+                },
+                {
+                  "link": "b_demo",
+                  "medium": "sea_water",
+                  "state": "paused",
+                  "fraction": 0.27046003812809477,
+                  "phase_m": 0,
+                  "world": [
+                    -0.008,
+                    0.3809466881570818,
+                    0.08097657533240218
+                  ],
+                  "visible": false
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": "cooler-heater-plate-r01-portrait",
+          "name": "focused-browser-errors",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-plate-r01-landscape",
+          "name": "actual-loader-native-render",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-plate-r01-landscape",
+          "name": "focused-tour-step-0",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-plate-r01-landscape",
+          "name": "focused-tour-step-3",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-plate-r01-landscape",
+          "name": "focused-tour-step-8",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-plate-r01-landscape",
+          "name": "focused-tour-exit-clock-restore",
+          "status": "PASS",
+          "scope": null,
+          "clockEvidence": {
+            "state": {
+              "mode": "rakitan",
+              "running": false,
+              "paused": false,
+              "spin": 0,
+              "xray": 0,
+              "flowVisible": false,
+              "flowProbes": [
+                {
+                  "link": "a_demo",
+                  "medium": "fresh_water",
+                  "state": "paused",
+                  "fraction": 0.2783039752566768,
+                  "phase_m": 0,
+                  "world": [
+                    -0.026,
+                    0.8349306038358583,
+                    -0.06345506630239786
+                  ],
+                  "visible": false
+                },
+                {
+                  "link": "b_demo",
+                  "medium": "sea_water",
+                  "state": "paused",
+                  "fraction": 0.27046003812809477,
+                  "phase_m": 0,
+                  "world": [
+                    -0.008,
+                    0.3809466881570818,
+                    0.08097657533240218
+                  ],
+                  "visible": false
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": "cooler-heater-plate-r01-landscape",
+          "name": "focused-browser-errors",
+          "status": "PASS",
+          "scope": null
+        }
+      ],
+      "runs": [
+        {
+          "id": "cooler-heater-plate-r01-desktop",
+          "viewport": {
+            "id": "desktop",
+            "width": 1280,
+            "height": 800,
+            "touch": false
+          },
+          "requests": [
+            {
+              "path": "/alur/tempa/cooler-heater-plate-r01/manifest.json",
+              "bytes": 1304,
+              "sha256": "0a48efaa8dd5edae94d9a4d33b340f13f932595fe07c39f32a846715b55de320",
+              "tampered": false
+            },
+            {
+              "path": "/alur/tempa/cooler-heater-plate-r01/cooler_heater_plate.json",
+              "bytes": 4550236,
+              "sha256": "ca48c082839e60b6ae4b8b2fa84e404c274f43a37c0536e09101e735747a7e71",
+              "tampered": true
+            },
+            {
+              "path": "/alur/tempa/cooler-heater-plate-r01/manifest.json",
+              "bytes": 1304,
+              "sha256": "0a48efaa8dd5edae94d9a4d33b340f13f932595fe07c39f32a846715b55de320",
+              "tampered": false
+            },
+            {
+              "path": "/alur/tempa/cooler-heater-plate-r01/cooler_heater_plate.json",
+              "bytes": 4550236,
+              "sha256": "ca48c082839e60b6ae4b8b2fa84e404c274f43a37c0536e09101e735747a7e71",
+              "tampered": false
+            },
+            {
+              "path": "/assets/OrbitControls.js",
+              "bytes": 26504,
+              "sha256": "996731f581cb499aca3518a700b70cd1dec7946f0c291b2cba939b6e47cad128",
+              "tampered": false
+            },
+            {
+              "path": "/assets/three.min.js",
+              "bytes": 603445,
+              "sha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
+              "tampered": false
+            }
+          ],
+          "errors": [],
+          "consoleErrors": [],
+          "blocked": [],
+          "loader": {
+            "bytes": 5546519,
+            "htmlSha256": "60defe174a33b06d27d87cf07c7c3548bdb17a7b04fe34823adf84407803a166",
+            "coarse": false
+          }
+        },
+        {
+          "id": "cooler-heater-plate-r01-portrait",
+          "viewport": {
+            "id": "portrait",
+            "width": 390,
+            "height": 844,
+            "touch": true
+          },
+          "requests": [
+            {
+              "path": "/alur/tempa/cooler-heater-plate-r01/manifest.json",
+              "bytes": 1304,
+              "sha256": "0a48efaa8dd5edae94d9a4d33b340f13f932595fe07c39f32a846715b55de320",
+              "tampered": false
+            },
+            {
+              "path": "/alur/tempa/cooler-heater-plate-r01/cooler_heater_plate-lite.json",
+              "bytes": 2949512,
+              "sha256": "6cf7544294df81c89c96e9c6ecda74cad01888028a4065155ce680d8b11d2e9b",
+              "tampered": false
+            },
+            {
+              "path": "/assets/OrbitControls.js",
+              "bytes": 26504,
+              "sha256": "996731f581cb499aca3518a700b70cd1dec7946f0c291b2cba939b6e47cad128",
+              "tampered": false
+            },
+            {
+              "path": "/assets/three.min.js",
+              "bytes": 603445,
+              "sha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
+              "tampered": false
+            }
+          ],
+          "errors": [],
+          "consoleErrors": [],
+          "blocked": [],
+          "loader": {
+            "bytes": 3945794,
+            "htmlSha256": "b548f48213cbaa1a5bf73d639f470c416596788ba28b736736e264da5d1f9d9d",
+            "coarse": true
+          }
+        },
+        {
+          "id": "cooler-heater-plate-r01-landscape",
+          "viewport": {
+            "id": "landscape",
+            "width": 844,
+            "height": 390,
+            "touch": true
+          },
+          "requests": [
+            {
+              "path": "/alur/tempa/cooler-heater-plate-r01/manifest.json",
+              "bytes": 1304,
+              "sha256": "0a48efaa8dd5edae94d9a4d33b340f13f932595fe07c39f32a846715b55de320",
+              "tampered": false
+            },
+            {
+              "path": "/alur/tempa/cooler-heater-plate-r01/cooler_heater_plate-lite.json",
+              "bytes": 2949512,
+              "sha256": "6cf7544294df81c89c96e9c6ecda74cad01888028a4065155ce680d8b11d2e9b",
+              "tampered": false
+            },
+            {
+              "path": "/assets/OrbitControls.js",
+              "bytes": 26504,
+              "sha256": "996731f581cb499aca3518a700b70cd1dec7946f0c291b2cba939b6e47cad128",
+              "tampered": false
+            },
+            {
+              "path": "/assets/three.min.js",
+              "bytes": 603445,
+              "sha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
+              "tampered": false
+            }
+          ],
+          "errors": [],
+          "consoleErrors": [],
+          "blocked": [],
+          "loader": {
+            "bytes": 3945794,
+            "htmlSha256": "b548f48213cbaa1a5bf73d639f470c416596788ba28b736736e264da5d1f9d9d",
+            "coarse": true
+          }
+        }
+      ],
+      "screenshots": [
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "file": "plate-anchor-retest-cooler-heater-plate-r01-desktop-initial.png",
+          "sha256": "fef67784793568b5a30f8e1e78b2de23d1ecce86ea2f239cbbac05cf65cde879"
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "file": "plate-anchor-retest-cooler-heater-plate-r01-desktop-focused-tour-0.png",
+          "sha256": "f43d6615691577b676aab03303e45c0c7526552563707077543f88cc65899121"
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "file": "plate-anchor-retest-cooler-heater-plate-r01-desktop-focused-tour-3.png",
+          "sha256": "439923ea53bc8382674bff447ce121db61bb782b1e4bc91d76696491f49ee4e8"
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "file": "plate-anchor-retest-cooler-heater-plate-r01-desktop-focused-tour-8.png",
+          "sha256": "2a7308deaede83da9528b81e637de8ece266336e9f1eb28d1eb44a57e78e2b30"
+        },
+        {
+          "run": "cooler-heater-plate-r01-portrait",
+          "file": "plate-anchor-retest-cooler-heater-plate-r01-portrait-initial.png",
+          "sha256": "1e34c24d9f9a939b5c34f31e5a4bd90b5660d1754edcc8e5f43d8271b35fa0f7"
+        },
+        {
+          "run": "cooler-heater-plate-r01-portrait",
+          "file": "plate-anchor-retest-cooler-heater-plate-r01-portrait-focused-tour-0.png",
+          "sha256": "ff4f6d59a9f2b363c738177a09e9ab7e2257c599a0faee36b17438d4b0a41f54"
+        },
+        {
+          "run": "cooler-heater-plate-r01-portrait",
+          "file": "plate-anchor-retest-cooler-heater-plate-r01-portrait-focused-tour-3.png",
+          "sha256": "3a1b4a3c239177630fd8ccabbe3bf16bb24277a6cca9955dc9c6491a5f138201"
+        },
+        {
+          "run": "cooler-heater-plate-r01-portrait",
+          "file": "plate-anchor-retest-cooler-heater-plate-r01-portrait-focused-tour-8.png",
+          "sha256": "ec8a7cf8f46aac8a593a0fe40272a8181eb6e2f33d0587d6293736e8fcc73453"
+        },
+        {
+          "run": "cooler-heater-plate-r01-landscape",
+          "file": "plate-anchor-retest-cooler-heater-plate-r01-landscape-initial.png",
+          "sha256": "194692af7a38e677de9db9a69340c6ec58770cd8522bd01a88bffd399e0f8da8"
+        },
+        {
+          "run": "cooler-heater-plate-r01-landscape",
+          "file": "plate-anchor-retest-cooler-heater-plate-r01-landscape-focused-tour-0.png",
+          "sha256": "f1fe85f679060655403b1a4d669f5d4d5ed01577c2f53ef7172cf342a94239e5"
+        },
+        {
+          "run": "cooler-heater-plate-r01-landscape",
+          "file": "plate-anchor-retest-cooler-heater-plate-r01-landscape-focused-tour-3.png",
+          "sha256": "b4bb87ae3b73947c527e1f34a026628750a7e7871312eab7c235f122f3d3cb0c"
+        },
+        {
+          "run": "cooler-heater-plate-r01-landscape",
+          "file": "plate-anchor-retest-cooler-heater-plate-r01-landscape-focused-tour-8.png",
+          "sha256": "0567e7110b0e69ec18ddabda448bdb849282873cfea844cb937f6af64bd88555"
+        }
+      ],
+      "diagnosticNotes": []
+    },
+    {
+      "name": "shell-shinko-current",
+      "privatePath": "/workspace/scratch/669dced9c34b/qa-tempa/shell-shinko-current.json",
+      "bytes": 640976,
+      "sha256": "0d70ad658bc8a08e0f0cb0053be44e8e7ce233e47d83254269511e297b0010f1",
+      "head": "82281e1e85718c4f8d0d6f8c5731dfce9936b367",
+      "started": "2026-12-03T19:28:14.095Z",
+      "finished": "2026-12-03T19:31:19.176Z",
+      "scope": "Actual loadReview(base,id,signal,tempa), checksum validation, sandboxed srcdoc viewer and existing UI controls",
+      "method": "Pinned source bytes; actual client loader via esbuild raw-import plugin; Chromium WebGL/SwiftShader. No source edits or fake geometry. Viewports are emulated. No live admin login.",
+      "bundleSha256": "9be517a35d5b8ee0e4502072c990f4ef6995534a61f5412f1f9930276c76baca",
+      "sourceHashes": {
+        "apps/alur-workflow/src/features/publisher/review-runtime/preserved-materials.js": "9804b1d5fd8e4376238cf009586c1ce22619dc26534e02e9ff603920f5b1dc28",
+        "apps/alur-workflow/src/features/publisher/review-runtime/preserved-stage.js": "876a4d0b2a0046d01590dfd8b1e486068a74ef1dd9d426feba54c08da4fb447c",
+        "apps/alur-workflow/src/features/publisher/review-runtime/assemble.ts": "719580befd5329a7ee4b8edcc6969e09c7d421c494edb8c4ec84dd828850ce13",
+        "apps/alur-workflow/src/features/publisher/review-runtime/preserved-payload.ts": "7a3d87386f69726122ee0fe870955375d82fa636a6da644f19df0e49e8cf7bed",
+        "apps/alur-workflow/src/features/publisher/review-runtime/preserved-scene-core.js": "0d7ccb904c3a42b6d6604e35893b58044bb070a8ada1012028ff42c6c7d56fd0",
+        "apps/alur-workflow/src/features/publisher/review-runtime/preserved-scene.js": "656eebff9fe4f516b3aeea56deaba22dd84098614075c8cb02c2df326493aac2",
+        "apps/alur-workflow/src/features/publisher/review-runtime/preserved-audio.js": "de0f7d62b1fc7c41bf2766a84c26dff2d8ab169e2821cf711263834b731485ed",
+        "apps/alur-workflow/src/features/publisher/review-runtime/object-scene.js": "fef847a2857e700154999c67846e5eb14c8070754b0234acec1fd3e6824ac073",
+        "apps/alur-workflow/src/features/publisher/review-runtime/object-payload.ts": "e2bc863a51850ebc671dd959116c5f7da6d9b28a397b44bc2bc329535a33db13",
+        "apps/alur-workflow/src/features/publisher/review-runtime/room-payload.ts": "16fdb2d8247c0d8cf9ec8128ab64e14c35ffa34c74994400ae05e5329bcaeb27",
+        "apps/alur-workflow/src/features/publisher/review-runtime/room-scene.js": "da61328531d2ec7b758db5cc06746e8cbdddf52ae3fcc1c21b06adda1fa28b0a",
+        ".agents/skills/animasi-aliran-mesin/scripts/combustion-glow.js": "46df6bfb3200b34d411d825c069f904c37375d6106c53c8ed464b575747fc7fb",
+        "apps/alur-workflow/src/features/publisher/review-runtime/viewer.html": "c1a45882fed112db90e4d6640a1f3b2d2c782c90bac4570365224f60fe64aecf",
+        "apps/alur-workflow/src/features/publisher/review-runtime/tours.json": "931cf36214f0b9b927ad5ab908788a58063e42db64646f831b073ae2eb3a8112",
+        ".agents/skills/tempa/scripts/tempa-material.js": "2f3ed9c588efee9da206c2caed226045d011127cb7aa76b48d286f972d3dbb8e",
+        ".agents/skills/tempa/scripts/contact-ao.js": "9df51be997cc97f55026bba2ee01ea311f2fa25d95001408f348e7b1f9129d1a",
+        ".agents/skills/tempa/scripts/tempa-stage.js": "bca4d010a8eb0648e2e3826b732556fef7c3fd916b91a508d4337bba86505acb",
+        ".agents/skills/tempa/scripts/tempa-casting.js": "8ec3b0aa8e549bccc5290f563fe23404f40ed7a0b9ea366c4f757d7902ad7cfa",
+        ".agents/skills/tempa/references/preset-material.json": "2aeb52edf59232ae7e1b175ef6179189704fea732d28b8e56b6f1641ddd6a439",
+        ".agents/skills/tempa/scripts/tempa-model.js": "8f6d50eaa084af53bd9b306e8dded845219c301324fc35fdc7537416ba8f9a29",
+        ".agents/skills/tempa/scripts/mesin/shinko_gj_80_25.js": "3a918eca665d5a9ea6dfa0fa161547f05eedd60411af2f64e093be73497d27cc",
+        "produksi/cooler-heater-shell-tube-r01/model/assets/tour.json": "f703193ea7d56619a2db1d2a577532388b96044431074d983a97023872cbac48",
+        "produksi/cooler-heater-shell-tube-r01/model/assets/routes.json": "299059d77002a9050b531456faca98f50e634f2ad04d4b29a980cb0be3fee9cc",
+        "produksi/cooler-heater-shell-tube-r01/agensi/produksi/tempa/cooler_heater_shell_tube.js": "5900f7bb1f223c358e612b24eeb39592bb72cc1644ccc5402eef084cd5188cbd",
+        "produksi/cooler-heater-plate-r01/model/assets/tour.json": "2431fb8ec8d2bbda82a26616f16f20c337c1f07c739f8b3bab789036e663e6b6",
+        "produksi/cooler-heater-plate-r01/model/assets/routes.json": "d440a659b44288802d5cfdd680b5013a9d724aa5b2bcc2b4d2ab5a5deae846cd",
+        "produksi/cooler-heater-plate-r01/agensi/produksi/tempa/cooler_heater_plate.js": "bd584ed116d0e00f84fb053227c7fe4e3fe2b437a4b700bc75d877eab705f82c",
+        "apps/alur-workflow/src/features/publisher/review-runtime/tempa-reconstruction.js": "73bb1946c23bf18f5fc669b8c8db18369f69d3dcb198757fd7ce642a80bb0cb7",
+        "apps/alur-workflow/src/features/publisher/review-runtime/tempa-review-bindings.js": "b7f4ce4c600b8aa63799dfe9c3620b9afd71d85ae9c5e1e489fc703f4d970662",
+        ".agents/skills/animasi-aliran-mesin/scripts/flow-ribbons.js": "a5622405b726b701f7e0e500cf72622128f14142f9437e5073040dea3b906e92",
+        ".agents/skills/animasi-aliran-mesin/references/gaya-efek.json": "fd652cf84eab52ee8df1b33938e5c0d4754157ffe726ce1fd825b156269c0a87",
+        "apps/alur-workflow/src/features/publisher/review-runtime/load.ts": "34f5675536c088e713ab62d7ccd62b9823878a8c84b0ae723100b8f757ea28d3"
+      },
+      "checkCounts": {
+        "PASS": 54
+      },
+      "checks": [
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "name": "actual-loader-native-render",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "name": "focused-tour-step-0",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "name": "focused-tour-step-1",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "name": "focused-tour-step-2",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "name": "focused-tour-step-3",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "name": "focused-tour-step-4",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "name": "focused-tour-step-5",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "name": "focused-tour-exit-clock-restore",
+          "status": "PASS",
+          "scope": null,
+          "clockEvidence": {
+            "state": {
+              "mode": "rakitan",
+              "running": false,
+              "paused": false,
+              "spin": 0,
+              "xray": 0,
+              "flowVisible": false,
+              "flowProbes": [
+                {
+                  "link": "tube_demo",
+                  "medium": "fresh_water",
+                  "state": "paused",
+                  "fraction": 0.13929618768328442,
+                  "phase_m": 0,
+                  "world": [
+                    -0.8945454545454545,
+                    0.34,
+                    0
+                  ],
+                  "visible": true
+                },
+                {
+                  "link": "shell_demo",
+                  "medium": "lube_oil",
+                  "state": "paused",
+                  "fraction": 0.12457025999774017,
+                  "phase_m": 0,
+                  "world": [
+                    0.69,
+                    0.2688674938851613,
+                    0.15750026038261383
+                  ],
+                  "visible": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "name": "focused-browser-errors",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-portrait",
+          "name": "actual-loader-native-render",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-portrait",
+          "name": "focused-tour-step-0",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-portrait",
+          "name": "focused-tour-step-1",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-portrait",
+          "name": "focused-tour-step-2",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-portrait",
+          "name": "focused-tour-step-3",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-portrait",
+          "name": "focused-tour-step-4",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-portrait",
+          "name": "focused-tour-step-5",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-portrait",
+          "name": "focused-tour-exit-clock-restore",
+          "status": "PASS",
+          "scope": null,
+          "clockEvidence": {
+            "state": {
+              "mode": "rakitan",
+              "running": false,
+              "paused": false,
+              "spin": 0,
+              "xray": 0,
+              "flowVisible": false,
+              "flowProbes": [
+                {
+                  "link": "tube_demo",
+                  "medium": "fresh_water",
+                  "state": "paused",
+                  "fraction": 0.13929618768328442,
+                  "phase_m": 0,
+                  "world": [
+                    -0.8945454545454545,
+                    0.34,
+                    0
+                  ],
+                  "visible": true
+                },
+                {
+                  "link": "shell_demo",
+                  "medium": "lube_oil",
+                  "state": "paused",
+                  "fraction": 0.12457025999774017,
+                  "phase_m": 0,
+                  "world": [
+                    0.69,
+                    0.2688674938851613,
+                    0.15750026038261383
+                  ],
+                  "visible": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-portrait",
+          "name": "focused-browser-errors",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-landscape",
+          "name": "actual-loader-native-render",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-landscape",
+          "name": "focused-tour-step-0",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-landscape",
+          "name": "focused-tour-step-1",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-landscape",
+          "name": "focused-tour-step-2",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-landscape",
+          "name": "focused-tour-step-3",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-landscape",
+          "name": "focused-tour-step-4",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-landscape",
+          "name": "focused-tour-step-5",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-landscape",
+          "name": "focused-tour-exit-clock-restore",
+          "status": "PASS",
+          "scope": null,
+          "clockEvidence": {
+            "state": {
+              "mode": "rakitan",
+              "running": false,
+              "paused": false,
+              "spin": 0,
+              "xray": 0,
+              "flowVisible": false,
+              "flowProbes": [
+                {
+                  "link": "tube_demo",
+                  "medium": "fresh_water",
+                  "state": "paused",
+                  "fraction": 0.13929618768328442,
+                  "phase_m": 0,
+                  "world": [
+                    -0.8945454545454545,
+                    0.34,
+                    0
+                  ],
+                  "visible": true
+                },
+                {
+                  "link": "shell_demo",
+                  "medium": "lube_oil",
+                  "state": "paused",
+                  "fraction": 0.12457025999774017,
+                  "phase_m": 0,
+                  "world": [
+                    0.69,
+                    0.2688674938851613,
+                    0.15750026038261383
+                  ],
+                  "visible": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-landscape",
+          "name": "focused-browser-errors",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "name": "actual-loader-native-render",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "name": "focused-tour-step-0",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "name": "focused-tour-step-1",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "name": "focused-tour-step-2",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "name": "focused-tour-step-3",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "name": "focused-tour-step-4",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "name": "focused-tour-step-5",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "name": "focused-tour-exit-clock-restore",
+          "status": "PASS",
+          "scope": null,
+          "clockEvidence": {
+            "state": {
+              "mode": "rakitan",
+              "running": false,
+              "paused": false,
+              "spin": 0,
+              "xray": {
+                "amount": 0,
+                "shells": {
+                  "casing": 1,
+                  "cover": 1,
+                  "bracket": 1,
+                  "guard": 1,
+                  "suction": 1,
+                  "discharge": 1
+                },
+                "impeller": 1,
+                "impellerVisible": false
+              },
+              "flowVisible": false,
+              "flowProbes": [
+                {
+                  "link": "suction_demo",
+                  "medium": "unknown",
+                  "state": "paused",
+                  "fraction": 0.513113149131886,
+                  "phase_m": 0,
+                  "world": [
+                    -0.43874222111042566,
+                    0.31882042786192866,
+                    0
+                  ],
+                  "visible": true
+                },
+                {
+                  "link": "discharge_demo",
+                  "medium": "unknown",
+                  "state": "paused",
+                  "fraction": 0.4398148148148148,
+                  "phase_m": 0,
+                  "world": [
+                    0.021,
+                    1.006,
+                    0
+                  ],
+                  "visible": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "name": "focused-browser-errors",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-portrait",
+          "name": "actual-loader-native-render",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-portrait",
+          "name": "focused-tour-step-0",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-portrait",
+          "name": "focused-tour-step-1",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-portrait",
+          "name": "focused-tour-step-2",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-portrait",
+          "name": "focused-tour-step-3",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-portrait",
+          "name": "focused-tour-step-4",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-portrait",
+          "name": "focused-tour-step-5",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-portrait",
+          "name": "focused-tour-exit-clock-restore",
+          "status": "PASS",
+          "scope": null,
+          "clockEvidence": {
+            "state": {
+              "mode": "rakitan",
+              "running": false,
+              "paused": false,
+              "spin": 0,
+              "xray": {
+                "amount": 0,
+                "shells": {
+                  "casing": 1,
+                  "cover": 1,
+                  "bracket": 1,
+                  "guard": 1,
+                  "suction": 1,
+                  "discharge": 1
+                },
+                "impeller": 1,
+                "impellerVisible": false
+              },
+              "flowVisible": false,
+              "flowProbes": [
+                {
+                  "link": "suction_demo",
+                  "medium": "unknown",
+                  "state": "paused",
+                  "fraction": 0.513113149131886,
+                  "phase_m": 0,
+                  "world": [
+                    -0.43874222111042566,
+                    0.31882042786192866,
+                    0
+                  ],
+                  "visible": true
+                },
+                {
+                  "link": "discharge_demo",
+                  "medium": "unknown",
+                  "state": "paused",
+                  "fraction": 0.4398148148148148,
+                  "phase_m": 0,
+                  "world": [
+                    0.021,
+                    1.006,
+                    0
+                  ],
+                  "visible": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": "shinko-gj-sim-portrait",
+          "name": "focused-browser-errors",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-landscape",
+          "name": "actual-loader-native-render",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-landscape",
+          "name": "focused-tour-step-0",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-landscape",
+          "name": "focused-tour-step-1",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-landscape",
+          "name": "focused-tour-step-2",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-landscape",
+          "name": "focused-tour-step-3",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-landscape",
+          "name": "focused-tour-step-4",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-landscape",
+          "name": "focused-tour-step-5",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-landscape",
+          "name": "focused-tour-exit-clock-restore",
+          "status": "PASS",
+          "scope": null,
+          "clockEvidence": {
+            "state": {
+              "mode": "rakitan",
+              "running": false,
+              "paused": false,
+              "spin": 0,
+              "xray": {
+                "amount": 0,
+                "shells": {
+                  "casing": 1,
+                  "cover": 1,
+                  "bracket": 1,
+                  "guard": 1,
+                  "suction": 1,
+                  "discharge": 1
+                },
+                "impeller": 1,
+                "impellerVisible": false
+              },
+              "flowVisible": false,
+              "flowProbes": [
+                {
+                  "link": "suction_demo",
+                  "medium": "unknown",
+                  "state": "paused",
+                  "fraction": 0.513113149131886,
+                  "phase_m": 0,
+                  "world": [
+                    -0.43874222111042566,
+                    0.31882042786192866,
+                    0
+                  ],
+                  "visible": true
+                },
+                {
+                  "link": "discharge_demo",
+                  "medium": "unknown",
+                  "state": "paused",
+                  "fraction": 0.4398148148148148,
+                  "phase_m": 0,
+                  "world": [
+                    0.021,
+                    1.006,
+                    0
+                  ],
+                  "visible": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": "shinko-gj-sim-landscape",
+          "name": "focused-browser-errors",
+          "status": "PASS",
+          "scope": null
+        }
+      ],
+      "runs": [
+        {
+          "id": "cooler-heater-shell-tube-r01-desktop",
+          "viewport": {
+            "id": "desktop",
+            "width": 1280,
+            "height": 800,
+            "touch": false
+          },
+          "requests": [
+            {
+              "path": "/alur/tempa/cooler-heater-shell-tube-r01/manifest.json",
+              "bytes": 1319,
+              "sha256": "b077887f7617c095ace07c65d7c473b35fe9328c1bdbe1f1b74f940f4b71e3c9",
+              "tampered": false
+            },
+            {
+              "path": "/alur/tempa/cooler-heater-shell-tube-r01/cooler_heater_shell_tube.json",
+              "bytes": 3316269,
+              "sha256": "01feb4a9041ce58a53f32367ca3dade424705980ce0263979303e6bbf60368f8",
+              "tampered": false
+            },
+            {
+              "path": "/assets/OrbitControls.js",
+              "bytes": 26504,
+              "sha256": "996731f581cb499aca3518a700b70cd1dec7946f0c291b2cba939b6e47cad128",
+              "tampered": false
+            },
+            {
+              "path": "/assets/three.min.js",
+              "bytes": 603445,
+              "sha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
+              "tampered": false
+            }
+          ],
+          "errors": [],
+          "consoleErrors": [],
+          "blocked": [],
+          "loader": {
+            "bytes": 4301440,
+            "htmlSha256": "30f25346c28d6d83ad0e3f8ea1a13d2f715ceb072de53b1cc88eef20fac876e8",
+            "coarse": false
+          }
+        },
+        {
+          "id": "cooler-heater-shell-tube-r01-portrait",
+          "viewport": {
+            "id": "portrait",
+            "width": 390,
+            "height": 844,
+            "touch": true
+          },
+          "requests": [
+            {
+              "path": "/alur/tempa/cooler-heater-shell-tube-r01/manifest.json",
+              "bytes": 1319,
+              "sha256": "b077887f7617c095ace07c65d7c473b35fe9328c1bdbe1f1b74f940f4b71e3c9",
+              "tampered": false
+            },
+            {
+              "path": "/alur/tempa/cooler-heater-shell-tube-r01/cooler_heater_shell_tube-lite.json",
+              "bytes": 2163002,
+              "sha256": "afbfd568afb1886fac7f5bd8ff55d6e2d1aabab39ba19899ee7ecd3a58d39517",
+              "tampered": false
+            },
+            {
+              "path": "/assets/OrbitControls.js",
+              "bytes": 26504,
+              "sha256": "996731f581cb499aca3518a700b70cd1dec7946f0c291b2cba939b6e47cad128",
+              "tampered": false
+            },
+            {
+              "path": "/assets/three.min.js",
+              "bytes": 603445,
+              "sha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
+              "tampered": false
+            }
+          ],
+          "errors": [],
+          "consoleErrors": [],
+          "blocked": [],
+          "loader": {
+            "bytes": 3148183,
+            "htmlSha256": "a2b83c34cd0084a80af4e0a8624025bc8cdf844ff71d666d9fb363af9d30918a",
+            "coarse": true
+          }
+        },
+        {
+          "id": "cooler-heater-shell-tube-r01-landscape",
+          "viewport": {
+            "id": "landscape",
+            "width": 844,
+            "height": 390,
+            "touch": true
+          },
+          "requests": [
+            {
+              "path": "/alur/tempa/cooler-heater-shell-tube-r01/manifest.json",
+              "bytes": 1319,
+              "sha256": "b077887f7617c095ace07c65d7c473b35fe9328c1bdbe1f1b74f940f4b71e3c9",
+              "tampered": false
+            },
+            {
+              "path": "/alur/tempa/cooler-heater-shell-tube-r01/cooler_heater_shell_tube-lite.json",
+              "bytes": 2163002,
+              "sha256": "afbfd568afb1886fac7f5bd8ff55d6e2d1aabab39ba19899ee7ecd3a58d39517",
+              "tampered": false
+            },
+            {
+              "path": "/assets/OrbitControls.js",
+              "bytes": 26504,
+              "sha256": "996731f581cb499aca3518a700b70cd1dec7946f0c291b2cba939b6e47cad128",
+              "tampered": false
+            },
+            {
+              "path": "/assets/three.min.js",
+              "bytes": 603445,
+              "sha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
+              "tampered": false
+            }
+          ],
+          "errors": [],
+          "consoleErrors": [],
+          "blocked": [],
+          "loader": {
+            "bytes": 3148183,
+            "htmlSha256": "a2b83c34cd0084a80af4e0a8624025bc8cdf844ff71d666d9fb363af9d30918a",
+            "coarse": true
+          }
+        },
+        {
+          "id": "shinko-gj-sim-desktop",
+          "viewport": {
+            "id": "desktop",
+            "width": 1280,
+            "height": 800,
+            "touch": false
+          },
+          "requests": [
+            {
+              "path": "/alur/api/model-review?product=shinko-gj-sim&revision=r12",
+              "bytes": 1601506,
+              "sha256": "49dfd4e5d33d84961ba94b0cee20c65dac32ca85f519ca7481fe66f9a9afe636",
+              "privateFixture": true
+            },
+            {
+              "path": "/alur/tempa/shinko/manifest.json",
+              "bytes": 917,
+              "sha256": "355a33387d9f6c5c17a53ebc7fc34b384c2454f0414b626ddfb0d747de1d26ca",
+              "tampered": false
+            },
+            {
+              "path": "/alur/tempa/shinko/shinko_gj_80_25.json",
+              "bytes": 4793878,
+              "sha256": "30861fd3830ef0011f3ae1002ca38833395efeed35d8895562b8945c256e75ef",
+              "tampered": false
+            }
+          ],
+          "errors": [],
+          "consoleErrors": [],
+          "blocked": [],
+          "loader": {
+            "bytes": 7938866,
+            "htmlSha256": "88e95dfa61e222423972e0ee661c2784fec7cbd93a0accd0752c7a231804053a",
+            "coarse": false
+          }
+        },
+        {
+          "id": "shinko-gj-sim-portrait",
+          "viewport": {
+            "id": "portrait",
+            "width": 390,
+            "height": 844,
+            "touch": true
+          },
+          "requests": [
+            {
+              "path": "/alur/api/model-review?product=shinko-gj-sim&revision=r12",
+              "bytes": 1601506,
+              "sha256": "49dfd4e5d33d84961ba94b0cee20c65dac32ca85f519ca7481fe66f9a9afe636",
+              "privateFixture": true
+            },
+            {
+              "path": "/alur/tempa/shinko/manifest.json",
+              "bytes": 917,
+              "sha256": "355a33387d9f6c5c17a53ebc7fc34b384c2454f0414b626ddfb0d747de1d26ca",
+              "tampered": false
+            },
+            {
+              "path": "/alur/tempa/shinko/shinko_gj_80_25-lite.json",
+              "bytes": 2488398,
+              "sha256": "8c988dd43247882be738f8b3c43d66ffb84fa4096ce63899086caf0b37fb7a68",
+              "tampered": false
+            }
+          ],
+          "errors": [],
+          "consoleErrors": [],
+          "blocked": [],
+          "loader": {
+            "bytes": 5633379,
+            "htmlSha256": "e48d0674f8ee88f8ffc6baa7622223c9c1139a54729dd67c54d18360d7c78b53",
+            "coarse": true
+          }
+        },
+        {
+          "id": "shinko-gj-sim-landscape",
+          "viewport": {
+            "id": "landscape",
+            "width": 844,
+            "height": 390,
+            "touch": true
+          },
+          "requests": [
+            {
+              "path": "/alur/api/model-review?product=shinko-gj-sim&revision=r12",
+              "bytes": 1601506,
+              "sha256": "49dfd4e5d33d84961ba94b0cee20c65dac32ca85f519ca7481fe66f9a9afe636",
+              "privateFixture": true
+            },
+            {
+              "path": "/alur/tempa/shinko/manifest.json",
+              "bytes": 917,
+              "sha256": "355a33387d9f6c5c17a53ebc7fc34b384c2454f0414b626ddfb0d747de1d26ca",
+              "tampered": false
+            },
+            {
+              "path": "/alur/tempa/shinko/shinko_gj_80_25-lite.json",
+              "bytes": 2488398,
+              "sha256": "8c988dd43247882be738f8b3c43d66ffb84fa4096ce63899086caf0b37fb7a68",
+              "tampered": false
+            }
+          ],
+          "errors": [],
+          "consoleErrors": [],
+          "blocked": [],
+          "loader": {
+            "bytes": 5633379,
+            "htmlSha256": "e48d0674f8ee88f8ffc6baa7622223c9c1139a54729dd67c54d18360d7c78b53",
+            "coarse": true
+          }
+        }
+      ],
+      "screenshots": [
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "file": "shell-shinko-current-cooler-heater-shell-tube-r01-desktop-initial.png",
+          "sha256": "6ea119edf3cafe42dadf30897554c3587944145f83496236d623b33c2eb85cb3"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "file": "shell-shinko-current-cooler-heater-shell-tube-r01-desktop-focused-tour-0.png",
+          "sha256": "c67bfbb0bd24b0ee95362940676feac42757a0b5df0f65fae6f1667d9ed9078b"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "file": "shell-shinko-current-cooler-heater-shell-tube-r01-desktop-focused-tour-1.png",
+          "sha256": "72f75139d3436935499b4fd2c58a2df3a034bf066c351f0d025b1ef0e2d4c4cf"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "file": "shell-shinko-current-cooler-heater-shell-tube-r01-desktop-focused-tour-2.png",
+          "sha256": "f30d8cfbdcd08011b6a0d2c845cfcf0d814441c0f977580cc015b7331f427f3a"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "file": "shell-shinko-current-cooler-heater-shell-tube-r01-desktop-focused-tour-3.png",
+          "sha256": "37b285b43abebbea938bc181a1b10063547c158ccb5ab8282098f127c794588c"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "file": "shell-shinko-current-cooler-heater-shell-tube-r01-desktop-focused-tour-4.png",
+          "sha256": "40729b255bf5382147d8611fabb1523ecb5668111bdfa266e3f10d3337ce5913"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-desktop",
+          "file": "shell-shinko-current-cooler-heater-shell-tube-r01-desktop-focused-tour-5.png",
+          "sha256": "99b934232c70d771eb198139c1afc73d193e60f4b565002e51c52d1346d902fa"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-portrait",
+          "file": "shell-shinko-current-cooler-heater-shell-tube-r01-portrait-initial.png",
+          "sha256": "1708c2e57846ff4b69750d73bd5c693149815f02b56ec2700c79c83895670f49"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-portrait",
+          "file": "shell-shinko-current-cooler-heater-shell-tube-r01-portrait-focused-tour-0.png",
+          "sha256": "aa880864440a622deabffd4519057d3fd19e576878c9b210d8d38ca06bb41079"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-portrait",
+          "file": "shell-shinko-current-cooler-heater-shell-tube-r01-portrait-focused-tour-1.png",
+          "sha256": "c2170e2ed3be9286b87cfaa5307bf33336d74c6031d53b0f7e34b6bdc8b6d311"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-portrait",
+          "file": "shell-shinko-current-cooler-heater-shell-tube-r01-portrait-focused-tour-2.png",
+          "sha256": "905c89ebe9f54985817b895c1a843aeb9764a0666b7433e0933988d59e2e2889"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-portrait",
+          "file": "shell-shinko-current-cooler-heater-shell-tube-r01-portrait-focused-tour-3.png",
+          "sha256": "cd68686edc269dc5d99c36537b8b3baee6a6f6bbd85dd00b9a55ebb75d60f471"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-portrait",
+          "file": "shell-shinko-current-cooler-heater-shell-tube-r01-portrait-focused-tour-4.png",
+          "sha256": "2af126c492ed1d64b1ec4cbeb3ed17777a7b9ece25a33d687f12703d8f272727"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-portrait",
+          "file": "shell-shinko-current-cooler-heater-shell-tube-r01-portrait-focused-tour-5.png",
+          "sha256": "b28cdfe7f24f60fcc071d1a7905fae967cbe72d2a635b6daf77743c18e6a5d13"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-landscape",
+          "file": "shell-shinko-current-cooler-heater-shell-tube-r01-landscape-initial.png",
+          "sha256": "95a162359e75c7e35aec322ebe667a21f97825ef70b491dfe1fbb0aee58e9706"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-landscape",
+          "file": "shell-shinko-current-cooler-heater-shell-tube-r01-landscape-focused-tour-0.png",
+          "sha256": "753f2a4551f44a2f24af39223087a91402a1e11b5f69c6c58cba415cf750d482"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-landscape",
+          "file": "shell-shinko-current-cooler-heater-shell-tube-r01-landscape-focused-tour-1.png",
+          "sha256": "16a852e4cdd105bb94ea29135a5c39c335ee2a10ef40729b0a876667c3b264c7"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-landscape",
+          "file": "shell-shinko-current-cooler-heater-shell-tube-r01-landscape-focused-tour-2.png",
+          "sha256": "b898d0f7ce708fdff933ea9a298c93787394a8978340760e5ff57d897e12f5c6"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-landscape",
+          "file": "shell-shinko-current-cooler-heater-shell-tube-r01-landscape-focused-tour-3.png",
+          "sha256": "e4fca172e7b3070034079f5802528e402e9f973fbf16f249ef59efbb0a5ee166"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-landscape",
+          "file": "shell-shinko-current-cooler-heater-shell-tube-r01-landscape-focused-tour-4.png",
+          "sha256": "20abd720387160417296147c9dd0a67b0ebca5f639d943fbdcc58e924a51d96a"
+        },
+        {
+          "run": "cooler-heater-shell-tube-r01-landscape",
+          "file": "shell-shinko-current-cooler-heater-shell-tube-r01-landscape-focused-tour-5.png",
+          "sha256": "f5dff84eac4c03dc79aa0316f21039baf0fd6b8a538327bc6a259f4cc2ac1e5c"
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "file": "shell-shinko-current-shinko-gj-sim-desktop-initial.png",
+          "sha256": "5771b354d6a9701f46f9d28c0e5f5c7ef7160540351d466fc0e75545cb306557"
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "file": "shell-shinko-current-shinko-gj-sim-desktop-focused-tour-0.png",
+          "sha256": "7e896346522cd777981d08a375e637c715638688ba45d19ba64c53d67799a0c8"
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "file": "shell-shinko-current-shinko-gj-sim-desktop-focused-tour-1.png",
+          "sha256": "894c6120b7735747841bb04bca65e1bbf5f3a788cdab2d919bfcd26f8a28d554"
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "file": "shell-shinko-current-shinko-gj-sim-desktop-focused-tour-2.png",
+          "sha256": "088d6a077f09309757cda3215c1950427bd3c0028b9e191f6a2261c4bca79757"
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "file": "shell-shinko-current-shinko-gj-sim-desktop-focused-tour-3.png",
+          "sha256": "7baad3f83e8f122195f8007db21f93f622c3fe966da46873897b5c0894950f26"
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "file": "shell-shinko-current-shinko-gj-sim-desktop-focused-tour-4.png",
+          "sha256": "8ce58024bdd3924581ef69bb47d7b7eb7a43ef8fefdf34171e0971cc24e90762"
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "file": "shell-shinko-current-shinko-gj-sim-desktop-focused-tour-5.png",
+          "sha256": "9f436165335c6ed9aab903df6ef0784a426a2691faee7ecf4449c53f7c04138d"
+        },
+        {
+          "run": "shinko-gj-sim-portrait",
+          "file": "shell-shinko-current-shinko-gj-sim-portrait-initial.png",
+          "sha256": "7bf21e34d521c4674481105eb29454ea476075ff24553266c00315d5521fc4eb"
+        },
+        {
+          "run": "shinko-gj-sim-portrait",
+          "file": "shell-shinko-current-shinko-gj-sim-portrait-focused-tour-0.png",
+          "sha256": "bb72e7ba0d5890ebe02c0fab6a97e3ba989a4824e14d476e5ba64fdd027cfec0"
+        },
+        {
+          "run": "shinko-gj-sim-portrait",
+          "file": "shell-shinko-current-shinko-gj-sim-portrait-focused-tour-1.png",
+          "sha256": "5f2cbfb1ee2c7169ce31b909b28808e6f8b80c521914967e27e3522b8afdf872"
+        },
+        {
+          "run": "shinko-gj-sim-portrait",
+          "file": "shell-shinko-current-shinko-gj-sim-portrait-focused-tour-2.png",
+          "sha256": "7f486a8687ac797a02a0f0eb7bb12642389093f3631c39af279a9ce0606a5ed8"
+        },
+        {
+          "run": "shinko-gj-sim-portrait",
+          "file": "shell-shinko-current-shinko-gj-sim-portrait-focused-tour-3.png",
+          "sha256": "9da544f2c51b1d6b6794416ffb18dd75f6e8b78afa40b05fee6f23a558d41354"
+        },
+        {
+          "run": "shinko-gj-sim-portrait",
+          "file": "shell-shinko-current-shinko-gj-sim-portrait-focused-tour-4.png",
+          "sha256": "139cbc166c858eddcc9b18f5bb24a8378ebbb2cec261e163136cc83f408e58bb"
+        },
+        {
+          "run": "shinko-gj-sim-portrait",
+          "file": "shell-shinko-current-shinko-gj-sim-portrait-focused-tour-5.png",
+          "sha256": "10f1a38994106575a6abec5ccc62fef6d80d5d0598e3e4aa58e12063b3b684a8"
+        },
+        {
+          "run": "shinko-gj-sim-landscape",
+          "file": "shell-shinko-current-shinko-gj-sim-landscape-initial.png",
+          "sha256": "0c5685d05dfb5502e85b0cb1e636d704c13f0dc27ef274381b7b96b941a412a9"
+        },
+        {
+          "run": "shinko-gj-sim-landscape",
+          "file": "shell-shinko-current-shinko-gj-sim-landscape-focused-tour-0.png",
+          "sha256": "30707da0c6e2d51aec3192535a488b2f5cb5a3707bd345a39ea6068c229e9e19"
+        },
+        {
+          "run": "shinko-gj-sim-landscape",
+          "file": "shell-shinko-current-shinko-gj-sim-landscape-focused-tour-1.png",
+          "sha256": "e89e37036e154640c71633ce8e3daa096b6da0851d4619993449596f0e5c3f03"
+        },
+        {
+          "run": "shinko-gj-sim-landscape",
+          "file": "shell-shinko-current-shinko-gj-sim-landscape-focused-tour-2.png",
+          "sha256": "57aa16d99edbfd72d89e32a99ea184e167fc3d103a9867fa92eebdde5cbbea78"
+        },
+        {
+          "run": "shinko-gj-sim-landscape",
+          "file": "shell-shinko-current-shinko-gj-sim-landscape-focused-tour-3.png",
+          "sha256": "5d5a9d25413e20631c39f41e1543f1748f6819bb804a4a2ef761999cb8013eca"
+        },
+        {
+          "run": "shinko-gj-sim-landscape",
+          "file": "shell-shinko-current-shinko-gj-sim-landscape-focused-tour-4.png",
+          "sha256": "bd8cf56ba6ee4bfaaf4b9c0ec0ce4ee69dc83024b03d920489e7198d95c95e99"
+        },
+        {
+          "run": "shinko-gj-sim-landscape",
+          "file": "shell-shinko-current-shinko-gj-sim-landscape-focused-tour-5.png",
+          "sha256": "f719002f1a4e5133f10fc6bb4f006157dddb113136793fb33f59eceb88dc2dd2"
+        }
+      ],
+      "diagnosticNotes": []
+    },
+    {
+      "name": "nonzero-clock-restore",
+      "privatePath": "/workspace/scratch/669dced9c34b/qa-tempa/nonzero-clock-restore.json",
+      "bytes": 125505,
+      "sha256": "32cbb4e08e82f246a499e7f2acd9ac34b0b31fc4964089ef88fd99aea3209cf8",
+      "head": "82281e1e85718c4f8d0d6f8c5731dfce9936b367",
+      "started": "2026-12-03T19:32:22.966Z",
+      "finished": "2026-12-03T19:33:34.779Z",
+      "scope": "Actual loadReview(base,id,signal,tempa), checksum validation, sandboxed srcdoc viewer and existing UI controls",
+      "method": "Pinned source bytes; actual client loader via esbuild raw-import plugin; Chromium WebGL/SwiftShader. No source edits or fake geometry. Viewports are emulated. No live admin login.",
+      "bundleSha256": "9be517a35d5b8ee0e4502072c990f4ef6995534a61f5412f1f9930276c76baca",
+      "sourceHashes": {
+        "apps/alur-workflow/src/features/publisher/review-runtime/preserved-materials.js": "9804b1d5fd8e4376238cf009586c1ce22619dc26534e02e9ff603920f5b1dc28",
+        "apps/alur-workflow/src/features/publisher/review-runtime/preserved-stage.js": "876a4d0b2a0046d01590dfd8b1e486068a74ef1dd9d426feba54c08da4fb447c",
+        "apps/alur-workflow/src/features/publisher/review-runtime/assemble.ts": "719580befd5329a7ee4b8edcc6969e09c7d421c494edb8c4ec84dd828850ce13",
+        "apps/alur-workflow/src/features/publisher/review-runtime/preserved-payload.ts": "7a3d87386f69726122ee0fe870955375d82fa636a6da644f19df0e49e8cf7bed",
+        "apps/alur-workflow/src/features/publisher/review-runtime/preserved-scene-core.js": "0d7ccb904c3a42b6d6604e35893b58044bb070a8ada1012028ff42c6c7d56fd0",
+        "apps/alur-workflow/src/features/publisher/review-runtime/preserved-scene.js": "656eebff9fe4f516b3aeea56deaba22dd84098614075c8cb02c2df326493aac2",
+        "apps/alur-workflow/src/features/publisher/review-runtime/preserved-audio.js": "de0f7d62b1fc7c41bf2766a84c26dff2d8ab169e2821cf711263834b731485ed",
+        "apps/alur-workflow/src/features/publisher/review-runtime/object-scene.js": "fef847a2857e700154999c67846e5eb14c8070754b0234acec1fd3e6824ac073",
+        "apps/alur-workflow/src/features/publisher/review-runtime/object-payload.ts": "e2bc863a51850ebc671dd959116c5f7da6d9b28a397b44bc2bc329535a33db13",
+        "apps/alur-workflow/src/features/publisher/review-runtime/room-payload.ts": "16fdb2d8247c0d8cf9ec8128ab64e14c35ffa34c74994400ae05e5329bcaeb27",
+        "apps/alur-workflow/src/features/publisher/review-runtime/room-scene.js": "da61328531d2ec7b758db5cc06746e8cbdddf52ae3fcc1c21b06adda1fa28b0a",
+        ".agents/skills/animasi-aliran-mesin/scripts/combustion-glow.js": "46df6bfb3200b34d411d825c069f904c37375d6106c53c8ed464b575747fc7fb",
+        "apps/alur-workflow/src/features/publisher/review-runtime/viewer.html": "c1a45882fed112db90e4d6640a1f3b2d2c782c90bac4570365224f60fe64aecf",
+        "apps/alur-workflow/src/features/publisher/review-runtime/tours.json": "931cf36214f0b9b927ad5ab908788a58063e42db64646f831b073ae2eb3a8112",
+        ".agents/skills/tempa/scripts/tempa-material.js": "2f3ed9c588efee9da206c2caed226045d011127cb7aa76b48d286f972d3dbb8e",
+        ".agents/skills/tempa/scripts/contact-ao.js": "9df51be997cc97f55026bba2ee01ea311f2fa25d95001408f348e7b1f9129d1a",
+        ".agents/skills/tempa/scripts/tempa-stage.js": "bca4d010a8eb0648e2e3826b732556fef7c3fd916b91a508d4337bba86505acb",
+        ".agents/skills/tempa/scripts/tempa-casting.js": "8ec3b0aa8e549bccc5290f563fe23404f40ed7a0b9ea366c4f757d7902ad7cfa",
+        ".agents/skills/tempa/references/preset-material.json": "2aeb52edf59232ae7e1b175ef6179189704fea732d28b8e56b6f1641ddd6a439",
+        ".agents/skills/tempa/scripts/tempa-model.js": "8f6d50eaa084af53bd9b306e8dded845219c301324fc35fdc7537416ba8f9a29",
+        ".agents/skills/tempa/scripts/mesin/shinko_gj_80_25.js": "3a918eca665d5a9ea6dfa0fa161547f05eedd60411af2f64e093be73497d27cc",
+        "produksi/cooler-heater-shell-tube-r01/model/assets/tour.json": "f703193ea7d56619a2db1d2a577532388b96044431074d983a97023872cbac48",
+        "produksi/cooler-heater-shell-tube-r01/model/assets/routes.json": "299059d77002a9050b531456faca98f50e634f2ad04d4b29a980cb0be3fee9cc",
+        "produksi/cooler-heater-shell-tube-r01/agensi/produksi/tempa/cooler_heater_shell_tube.js": "5900f7bb1f223c358e612b24eeb39592bb72cc1644ccc5402eef084cd5188cbd",
+        "produksi/cooler-heater-plate-r01/model/assets/tour.json": "2431fb8ec8d2bbda82a26616f16f20c337c1f07c739f8b3bab789036e663e6b6",
+        "produksi/cooler-heater-plate-r01/model/assets/routes.json": "d440a659b44288802d5cfdd680b5013a9d724aa5b2bcc2b4d2ab5a5deae846cd",
+        "produksi/cooler-heater-plate-r01/agensi/produksi/tempa/cooler_heater_plate.js": "bd584ed116d0e00f84fb053227c7fe4e3fe2b437a4b700bc75d877eab705f82c",
+        "apps/alur-workflow/src/features/publisher/review-runtime/tempa-reconstruction.js": "73bb1946c23bf18f5fc669b8c8db18369f69d3dcb198757fd7ce642a80bb0cb7",
+        "apps/alur-workflow/src/features/publisher/review-runtime/tempa-review-bindings.js": "b7f4ce4c600b8aa63799dfe9c3620b9afd71d85ae9c5e1e489fc703f4d970662",
+        ".agents/skills/animasi-aliran-mesin/scripts/flow-ribbons.js": "a5622405b726b701f7e0e500cf72622128f14142f9437e5073040dea3b906e92",
+        ".agents/skills/animasi-aliran-mesin/references/gaya-efek.json": "fd652cf84eab52ee8df1b33938e5c0d4754157ffe726ce1fd825b156269c0a87",
+        "apps/alur-workflow/src/features/publisher/review-runtime/load.ts": "34f5675536c088e713ab62d7ccd62b9823878a8c84b0ae723100b8f757ea28d3"
+      },
+      "checkCounts": {
+        "PASS": 12,
+        "FAIL": 1
+      },
+      "checks": [
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "name": "loader-rejects-corrupted-pack",
+          "status": "PASS",
+          "scope": "One-byte mutation in fixture response only; source file unchanged"
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "name": "actual-loader-native-render",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "name": "seed-nonzero-paused-clock",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "name": "focused-tour-step-0",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "name": "focused-tour-step-3",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "name": "focused-tour-exit-clock-restore",
+          "status": "PASS",
+          "scope": null,
+          "clockEvidence": {
+            "saved": {
+              "mode": "rakitan",
+              "running": false,
+              "paused": true,
+              "spin": 0,
+              "xray": 85,
+              "flowVisible": true,
+              "flowProbes": [
+                {
+                  "link": "a_demo",
+                  "medium": "fresh_water",
+                  "state": "paused",
+                  "fraction": 0.3314746821083473,
+                  "phase_m": 0.0660000000000001,
+                  "world": [
+                    -0.026,
+                    0.8191879465111844,
+                    0
+                  ],
+                  "visible": true
+                },
+                {
+                  "link": "b_demo",
+                  "medium": "sea_water",
+                  "state": "paused",
+                  "fraction": 0.32213214014940983,
+                  "phase_m": 0.0660000000000001,
+                  "world": [
+                    -0.008,
+                    0.396063284182968,
+                    0.016731042222386056
+                  ],
+                  "visible": true
+                }
+              ]
+            },
+            "state": {
+              "mode": "rakitan",
+              "running": false,
+              "paused": true,
+              "spin": 0,
+              "xray": 85,
+              "flowVisible": true,
+              "flowProbes": [
+                {
+                  "link": "a_demo",
+                  "medium": "fresh_water",
+                  "state": "paused",
+                  "fraction": 0.3314746821083473,
+                  "phase_m": 0.0660000000000001,
+                  "world": [
+                    -0.026,
+                    0.8191879465111844,
+                    0
+                  ],
+                  "visible": true
+                },
+                {
+                  "link": "b_demo",
+                  "medium": "sea_water",
+                  "state": "paused",
+                  "fraction": 0.32213214014940983,
+                  "phase_m": 0.0660000000000001,
+                  "world": [
+                    -0.008,
+                    0.396063284182968,
+                    0.016731042222386056
+                  ],
+                  "visible": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "name": "focused-browser-errors",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "name": "actual-loader-native-render",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "name": "seed-nonzero-paused-clock",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "name": "focused-tour-step-0",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "name": "focused-tour-step-3",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "name": "focused-tour-exit-clock-restore",
+          "status": "FAIL",
+          "scope": null,
+          "clockEvidence": {
+            "saved": {
+              "mode": "potongan",
+              "running": false,
+              "paused": true,
+              "spin": 4.618329696336216,
+              "xray": {
+                "amount": 0,
+                "shells": {
+                  "casing": 1,
+                  "cover": 1,
+                  "bracket": 1,
+                  "guard": 1,
+                  "suction": 1,
+                  "discharge": 1
+                },
+                "impeller": 1,
+                "impellerVisible": true
+              },
+              "flowVisible": true,
+              "flowProbes": [
+                {
+                  "link": "suction_demo",
+                  "medium": "unknown",
+                  "state": "paused",
+                  "fraction": 0.6189808145371942,
+                  "phase_m": 0.07840320000000006,
+                  "world": [
+                    -0.36417303222485126,
+                    0.3399288622906402,
+                    0
+                  ],
+                  "visible": true
+                },
+                {
+                  "link": "discharge_demo",
+                  "medium": "unknown",
+                  "state": "paused",
+                  "fraction": 0.5305592592592594,
+                  "phase_m": 0.07840320000000006,
+                  "world": [
+                    0.021,
+                    1.0844032000000001,
+                    0
+                  ],
+                  "visible": true
+                }
+              ]
+            },
+            "state": {
+              "mode": "potongan",
+              "running": false,
+              "paused": true,
+              "spin": 4.618329696336216,
+              "xray": {
+                "amount": 0,
+                "shells": {
+                  "casing": 1,
+                  "cover": 1,
+                  "bracket": 1,
+                  "guard": 1,
+                  "suction": 1,
+                  "discharge": 1
+                },
+                "impeller": 1,
+                "impellerVisible": true
+              },
+              "flowVisible": true,
+              "flowProbes": [
+                {
+                  "link": "suction_demo",
+                  "medium": "unknown",
+                  "state": "paused",
+                  "fraction": 0.6189808145371942,
+                  "phase_m": 0.07840320000000006,
+                  "world": [
+                    -0.36417303222485126,
+                    0.3399288622906402,
+                    0
+                  ],
+                  "visible": true
+                },
+                {
+                  "link": "discharge_demo",
+                  "medium": "unknown",
+                  "state": "paused",
+                  "fraction": 0.5305592592592594,
+                  "phase_m": 0.07840320000000006,
+                  "world": [
+                    0.021,
+                    1.0844032000000001,
+                    0
+                  ],
+                  "visible": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "name": "focused-browser-errors",
+          "status": "PASS",
+          "scope": null
+        }
+      ],
+      "runs": [
+        {
+          "id": "cooler-heater-plate-r01-desktop",
+          "viewport": {
+            "id": "desktop",
+            "width": 1280,
+            "height": 800,
+            "touch": false
+          },
+          "requests": [
+            {
+              "path": "/alur/tempa/cooler-heater-plate-r01/manifest.json",
+              "bytes": 1304,
+              "sha256": "0a48efaa8dd5edae94d9a4d33b340f13f932595fe07c39f32a846715b55de320",
+              "tampered": false
+            },
+            {
+              "path": "/alur/tempa/cooler-heater-plate-r01/cooler_heater_plate.json",
+              "bytes": 4550236,
+              "sha256": "ca48c082839e60b6ae4b8b2fa84e404c274f43a37c0536e09101e735747a7e71",
+              "tampered": true
+            },
+            {
+              "path": "/alur/tempa/cooler-heater-plate-r01/manifest.json",
+              "bytes": 1304,
+              "sha256": "0a48efaa8dd5edae94d9a4d33b340f13f932595fe07c39f32a846715b55de320",
+              "tampered": false
+            },
+            {
+              "path": "/alur/tempa/cooler-heater-plate-r01/cooler_heater_plate.json",
+              "bytes": 4550236,
+              "sha256": "ca48c082839e60b6ae4b8b2fa84e404c274f43a37c0536e09101e735747a7e71",
+              "tampered": false
+            },
+            {
+              "path": "/assets/three.min.js",
+              "bytes": 603445,
+              "sha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
+              "tampered": false
+            },
+            {
+              "path": "/assets/OrbitControls.js",
+              "bytes": 26504,
+              "sha256": "996731f581cb499aca3518a700b70cd1dec7946f0c291b2cba939b6e47cad128",
+              "tampered": false
+            }
+          ],
+          "errors": [],
+          "consoleErrors": [],
+          "blocked": [],
+          "loader": {
+            "bytes": 5546519,
+            "htmlSha256": "60defe174a33b06d27d87cf07c7c3548bdb17a7b04fe34823adf84407803a166",
+            "coarse": false
+          }
+        },
+        {
+          "id": "shinko-gj-sim-desktop",
+          "viewport": {
+            "id": "desktop",
+            "width": 1280,
+            "height": 800,
+            "touch": false
+          },
+          "requests": [
+            {
+              "path": "/alur/api/model-review?product=shinko-gj-sim&revision=r12",
+              "bytes": 1601506,
+              "sha256": "49dfd4e5d33d84961ba94b0cee20c65dac32ca85f519ca7481fe66f9a9afe636",
+              "privateFixture": true
+            },
+            {
+              "path": "/alur/tempa/shinko/manifest.json",
+              "bytes": 917,
+              "sha256": "355a33387d9f6c5c17a53ebc7fc34b384c2454f0414b626ddfb0d747de1d26ca",
+              "tampered": false
+            },
+            {
+              "path": "/alur/tempa/shinko/shinko_gj_80_25.json",
+              "bytes": 4793878,
+              "sha256": "30861fd3830ef0011f3ae1002ca38833395efeed35d8895562b8945c256e75ef",
+              "tampered": false
+            }
+          ],
+          "errors": [],
+          "consoleErrors": [],
+          "blocked": [],
+          "loader": {
+            "bytes": 7938866,
+            "htmlSha256": "88e95dfa61e222423972e0ee661c2784fec7cbd93a0accd0752c7a231804053a",
+            "coarse": false
+          }
+        }
+      ],
+      "screenshots": [
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "file": "nonzero-clock-restore-cooler-heater-plate-r01-desktop-initial.png",
+          "sha256": "fef67784793568b5a30f8e1e78b2de23d1ecce86ea2f239cbbac05cf65cde879"
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "file": "nonzero-clock-restore-cooler-heater-plate-r01-desktop-focused-tour-0.png",
+          "sha256": "f43d6615691577b676aab03303e45c0c7526552563707077543f88cc65899121"
+        },
+        {
+          "run": "cooler-heater-plate-r01-desktop",
+          "file": "nonzero-clock-restore-cooler-heater-plate-r01-desktop-focused-tour-3.png",
+          "sha256": "439923ea53bc8382674bff447ce121db61bb782b1e4bc91d76696491f49ee4e8"
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "file": "nonzero-clock-restore-shinko-gj-sim-desktop-initial.png",
+          "sha256": "5771b354d6a9701f46f9d28c0e5f5c7ef7160540351d466fc0e75545cb306557"
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "file": "nonzero-clock-restore-shinko-gj-sim-desktop-focused-tour-0.png",
+          "sha256": "7e896346522cd777981d08a375e637c715638688ba45d19ba64c53d67799a0c8"
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "file": "nonzero-clock-restore-shinko-gj-sim-desktop-focused-tour-3.png",
+          "sha256": "7baad3f83e8f122195f8007db21f93f622c3fe966da46873897b5c0894950f26"
+        }
+      ],
+      "diagnosticNotes": [
+        {
+          "run": "shinko-gj-sim-desktop",
+          "check": "focused-tour-exit-clock-restore",
+          "classification": "HARNESS_COMPARISON_ERROR",
+          "cause": "Shinko probe xray is an object. The assertion compared two separately deserialized objects with === instead of comparing their values. Saved and restored model, phases, visible flags and xray values in the original evidence are equal.",
+          "correction": "Compare serialized xray values; no product code change. Fresh Shinko run saved separately as nonzero-clock-restore-shinko-retest.json.",
+          "originalFailRetained": true
+        }
+      ]
+    },
+    {
+      "name": "nonzero-clock-restore-shinko-retest",
+      "privatePath": "/workspace/scratch/669dced9c34b/qa-tempa/nonzero-clock-restore-shinko-retest.json",
+      "bytes": 58891,
+      "sha256": "c32d65bc4ff625af41fbbc0ed1f18b4a507e06b6969604e719fc42315b5609fe",
+      "head": "82281e1e85718c4f8d0d6f8c5731dfce9936b367",
+      "started": "2026-12-03T19:34:10.713Z",
+      "finished": "2026-12-03T19:34:46.334Z",
+      "scope": "Actual loadReview(base,id,signal,tempa), checksum validation, sandboxed srcdoc viewer and existing UI controls",
+      "method": "Pinned source bytes; actual client loader via esbuild raw-import plugin; Chromium WebGL/SwiftShader. No source edits or fake geometry. Viewports are emulated. No live admin login.",
+      "bundleSha256": "9be517a35d5b8ee0e4502072c990f4ef6995534a61f5412f1f9930276c76baca",
+      "sourceHashes": {
+        "apps/alur-workflow/src/features/publisher/review-runtime/preserved-materials.js": "9804b1d5fd8e4376238cf009586c1ce22619dc26534e02e9ff603920f5b1dc28",
+        "apps/alur-workflow/src/features/publisher/review-runtime/preserved-stage.js": "876a4d0b2a0046d01590dfd8b1e486068a74ef1dd9d426feba54c08da4fb447c",
+        "apps/alur-workflow/src/features/publisher/review-runtime/assemble.ts": "719580befd5329a7ee4b8edcc6969e09c7d421c494edb8c4ec84dd828850ce13",
+        "apps/alur-workflow/src/features/publisher/review-runtime/preserved-payload.ts": "7a3d87386f69726122ee0fe870955375d82fa636a6da644f19df0e49e8cf7bed",
+        "apps/alur-workflow/src/features/publisher/review-runtime/preserved-scene-core.js": "0d7ccb904c3a42b6d6604e35893b58044bb070a8ada1012028ff42c6c7d56fd0",
+        "apps/alur-workflow/src/features/publisher/review-runtime/preserved-scene.js": "656eebff9fe4f516b3aeea56deaba22dd84098614075c8cb02c2df326493aac2",
+        "apps/alur-workflow/src/features/publisher/review-runtime/preserved-audio.js": "de0f7d62b1fc7c41bf2766a84c26dff2d8ab169e2821cf711263834b731485ed",
+        "apps/alur-workflow/src/features/publisher/review-runtime/object-scene.js": "fef847a2857e700154999c67846e5eb14c8070754b0234acec1fd3e6824ac073",
+        "apps/alur-workflow/src/features/publisher/review-runtime/object-payload.ts": "e2bc863a51850ebc671dd959116c5f7da6d9b28a397b44bc2bc329535a33db13",
+        "apps/alur-workflow/src/features/publisher/review-runtime/room-payload.ts": "16fdb2d8247c0d8cf9ec8128ab64e14c35ffa34c74994400ae05e5329bcaeb27",
+        "apps/alur-workflow/src/features/publisher/review-runtime/room-scene.js": "da61328531d2ec7b758db5cc06746e8cbdddf52ae3fcc1c21b06adda1fa28b0a",
+        ".agents/skills/animasi-aliran-mesin/scripts/combustion-glow.js": "46df6bfb3200b34d411d825c069f904c37375d6106c53c8ed464b575747fc7fb",
+        "apps/alur-workflow/src/features/publisher/review-runtime/viewer.html": "c1a45882fed112db90e4d6640a1f3b2d2c782c90bac4570365224f60fe64aecf",
+        "apps/alur-workflow/src/features/publisher/review-runtime/tours.json": "931cf36214f0b9b927ad5ab908788a58063e42db64646f831b073ae2eb3a8112",
+        ".agents/skills/tempa/scripts/tempa-material.js": "2f3ed9c588efee9da206c2caed226045d011127cb7aa76b48d286f972d3dbb8e",
+        ".agents/skills/tempa/scripts/contact-ao.js": "9df51be997cc97f55026bba2ee01ea311f2fa25d95001408f348e7b1f9129d1a",
+        ".agents/skills/tempa/scripts/tempa-stage.js": "bca4d010a8eb0648e2e3826b732556fef7c3fd916b91a508d4337bba86505acb",
+        ".agents/skills/tempa/scripts/tempa-casting.js": "8ec3b0aa8e549bccc5290f563fe23404f40ed7a0b9ea366c4f757d7902ad7cfa",
+        ".agents/skills/tempa/references/preset-material.json": "2aeb52edf59232ae7e1b175ef6179189704fea732d28b8e56b6f1641ddd6a439",
+        ".agents/skills/tempa/scripts/tempa-model.js": "8f6d50eaa084af53bd9b306e8dded845219c301324fc35fdc7537416ba8f9a29",
+        ".agents/skills/tempa/scripts/mesin/shinko_gj_80_25.js": "3a918eca665d5a9ea6dfa0fa161547f05eedd60411af2f64e093be73497d27cc",
+        "produksi/cooler-heater-shell-tube-r01/model/assets/tour.json": "f703193ea7d56619a2db1d2a577532388b96044431074d983a97023872cbac48",
+        "produksi/cooler-heater-shell-tube-r01/model/assets/routes.json": "299059d77002a9050b531456faca98f50e634f2ad04d4b29a980cb0be3fee9cc",
+        "produksi/cooler-heater-shell-tube-r01/agensi/produksi/tempa/cooler_heater_shell_tube.js": "5900f7bb1f223c358e612b24eeb39592bb72cc1644ccc5402eef084cd5188cbd",
+        "produksi/cooler-heater-plate-r01/model/assets/tour.json": "2431fb8ec8d2bbda82a26616f16f20c337c1f07c739f8b3bab789036e663e6b6",
+        "produksi/cooler-heater-plate-r01/model/assets/routes.json": "d440a659b44288802d5cfdd680b5013a9d724aa5b2bcc2b4d2ab5a5deae846cd",
+        "produksi/cooler-heater-plate-r01/agensi/produksi/tempa/cooler_heater_plate.js": "bd584ed116d0e00f84fb053227c7fe4e3fe2b437a4b700bc75d877eab705f82c",
+        "apps/alur-workflow/src/features/publisher/review-runtime/tempa-reconstruction.js": "73bb1946c23bf18f5fc669b8c8db18369f69d3dcb198757fd7ce642a80bb0cb7",
+        "apps/alur-workflow/src/features/publisher/review-runtime/tempa-review-bindings.js": "b7f4ce4c600b8aa63799dfe9c3620b9afd71d85ae9c5e1e489fc703f4d970662",
+        ".agents/skills/animasi-aliran-mesin/scripts/flow-ribbons.js": "a5622405b726b701f7e0e500cf72622128f14142f9437e5073040dea3b906e92",
+        ".agents/skills/animasi-aliran-mesin/references/gaya-efek.json": "fd652cf84eab52ee8df1b33938e5c0d4754157ffe726ce1fd825b156269c0a87",
+        "apps/alur-workflow/src/features/publisher/review-runtime/load.ts": "34f5675536c088e713ab62d7ccd62b9823878a8c84b0ae723100b8f757ea28d3"
+      },
+      "checkCounts": {
+        "PASS": 6
+      },
+      "checks": [
+        {
+          "run": "shinko-gj-sim-desktop",
+          "name": "actual-loader-native-render",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "name": "seed-nonzero-paused-clock",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "name": "focused-tour-step-0",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "name": "focused-tour-step-3",
+          "status": "PASS",
+          "scope": null
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "name": "focused-tour-exit-clock-restore",
+          "status": "PASS",
+          "scope": null,
+          "clockEvidence": {
+            "saved": {
+              "mode": "potongan",
+              "running": false,
+              "paused": true,
+              "spin": 4.430022632680038,
+              "xray": {
+                "amount": 0,
+                "shells": {
+                  "casing": 1,
+                  "cover": 1,
+                  "bracket": 1,
+                  "guard": 1,
+                  "suction": 1,
+                  "discharge": 1
+                },
+                "impeller": 1,
+                "impellerVisible": true
+              },
+              "flowVisible": true,
+              "flowProbes": [
+                {
+                  "link": "suction_demo",
+                  "medium": "unknown",
+                  "state": "paused",
+                  "fraction": 0.614664182655234,
+                  "phase_m": 0.07520639999999995,
+                  "world": [
+                    -0.3673681206180958,
+                    0.33982426592667553,
+                    0
+                  ],
+                  "visible": true
+                },
+                {
+                  "link": "discharge_demo",
+                  "medium": "unknown",
+                  "state": "paused",
+                  "fraction": 0.5268592592592592,
+                  "phase_m": 0.07520639999999995,
+                  "world": [
+                    0.021,
+                    1.0812064,
+                    0
+                  ],
+                  "visible": true
+                }
+              ]
+            },
+            "state": {
+              "mode": "potongan",
+              "running": false,
+              "paused": true,
+              "spin": 4.430022632680038,
+              "xray": {
+                "amount": 0,
+                "shells": {
+                  "casing": 1,
+                  "cover": 1,
+                  "bracket": 1,
+                  "guard": 1,
+                  "suction": 1,
+                  "discharge": 1
+                },
+                "impeller": 1,
+                "impellerVisible": true
+              },
+              "flowVisible": true,
+              "flowProbes": [
+                {
+                  "link": "suction_demo",
+                  "medium": "unknown",
+                  "state": "paused",
+                  "fraction": 0.614664182655234,
+                  "phase_m": 0.07520639999999995,
+                  "world": [
+                    -0.3673681206180958,
+                    0.33982426592667553,
+                    0
+                  ],
+                  "visible": true
+                },
+                {
+                  "link": "discharge_demo",
+                  "medium": "unknown",
+                  "state": "paused",
+                  "fraction": 0.5268592592592592,
+                  "phase_m": 0.07520639999999995,
+                  "world": [
+                    0.021,
+                    1.0812064,
+                    0
+                  ],
+                  "visible": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "name": "focused-browser-errors",
+          "status": "PASS",
+          "scope": null
+        }
+      ],
+      "runs": [
+        {
+          "id": "shinko-gj-sim-desktop",
+          "viewport": {
+            "id": "desktop",
+            "width": 1280,
+            "height": 800,
+            "touch": false
+          },
+          "requests": [
+            {
+              "path": "/alur/api/model-review?product=shinko-gj-sim&revision=r12",
+              "bytes": 1601506,
+              "sha256": "49dfd4e5d33d84961ba94b0cee20c65dac32ca85f519ca7481fe66f9a9afe636",
+              "privateFixture": true
+            },
+            {
+              "path": "/alur/tempa/shinko/manifest.json",
+              "bytes": 917,
+              "sha256": "355a33387d9f6c5c17a53ebc7fc34b384c2454f0414b626ddfb0d747de1d26ca",
+              "tampered": false
+            },
+            {
+              "path": "/alur/tempa/shinko/shinko_gj_80_25.json",
+              "bytes": 4793878,
+              "sha256": "30861fd3830ef0011f3ae1002ca38833395efeed35d8895562b8945c256e75ef",
+              "tampered": false
+            }
+          ],
+          "errors": [],
+          "consoleErrors": [],
+          "blocked": [],
+          "loader": {
+            "bytes": 7938866,
+            "htmlSha256": "88e95dfa61e222423972e0ee661c2784fec7cbd93a0accd0752c7a231804053a",
+            "coarse": false
+          }
+        }
+      ],
+      "screenshots": [
+        {
+          "run": "shinko-gj-sim-desktop",
+          "file": "nonzero-clock-restore-shinko-retest-shinko-gj-sim-desktop-initial.png",
+          "sha256": "5771b354d6a9701f46f9d28c0e5f5c7ef7160540351d466fc0e75545cb306557"
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "file": "nonzero-clock-restore-shinko-retest-shinko-gj-sim-desktop-focused-tour-0.png",
+          "sha256": "7e896346522cd777981d08a375e637c715638688ba45d19ba64c53d67799a0c8"
+        },
+        {
+          "run": "shinko-gj-sim-desktop",
+          "file": "nonzero-clock-restore-shinko-retest-shinko-gj-sim-desktop-focused-tour-3.png",
+          "sha256": "7baad3f83e8f122195f8007db21f93f622c3fe966da46873897b5c0894950f26"
+        }
+      ],
+      "diagnosticNotes": []
+    }
+  ]
+}

@@ -17,6 +17,15 @@ N=D['plateCount']; PITCH=D['pitch']; HALF=D['plateThickness']/2
 FRONT=-.048; REAR=FRONT+.013+(N-1)*PITCH+HALF+.003
 PRESET_TAMBAHAN={'hx_blue':{'warna':'#244e80','rough':.43,'metal':0.,'cc':.16,'ccr':.35,'grime':.25,'bump':.13,'mottle':.025,'rvar':.14}}
 
+# Existing bake hook: split shading normals at source planar surfaces. This
+# preserves every source SDF/dimension and avoids interpolating curved bore/rim
+# normals over broad flat triangles. The hook name is not an OEM finish claim.
+MACHINED_PLANES={
+ 'frame':[(0,FRONT-.055,-1),(0,FRONT,1),(1,.10,-1),(1,1.14,1),(2,-.32,-1),(2,.32,1)],
+ 'pressure':[(0,REAR,-1),(0,REAR+.05,1),(1,.10,-1),(1,1.14,1),(2,-.32,-1),(2,.32,1)],
+ 'ports':[(0,FRONT-.154,-1),(0,FRONT-.13,1),(0,FRONT-.055,1)],
+}
+
 def holes(x,y,z,r,a,b):
     d=np.full_like(x,BIG)
     for cy,cz in PORTS: d=np.minimum(d,cyl(x,y-cy,z-cz,r,a,b))

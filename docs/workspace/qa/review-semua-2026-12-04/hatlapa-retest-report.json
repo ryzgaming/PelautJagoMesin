@@ -1,0 +1,2595 @@
+{
+  "started": "2026-12-03T18:37:07.770Z",
+  "baseCommit": "82281e1e85718c4f8d0d6f8c5731dfce9936b367",
+  "method": "Current source bytes served at an isolated fixture origin; native Chromium WebGL/SwiftShader. Test-only handles expose existing objects without changing engine algorithms. UI actions are clicks unless explicitly marked camera/state observation. No live Alur authentication or physical phone test.",
+  "sourceHashes": {
+    "produksi/hatlapa-v150-r01/ui-workspace/index.html": "150d1f9980e95672bcf41132e926832e00fa528970ddf434761018aeec3b2700",
+    "produksi/hatlapa-v150-r01/ui-workspace/assets/viewer.css": "beb4769c087f7979b6ac62309069725f91a29eef5201eef15ae333fd8d3316cd",
+    "produksi/hatlapa-v150-r01/ui-workspace/assets/simulator-theme.css": "881fa4bf15fc0381ea44989062b8d779a0a894e9f07b0668d9683a6f833f9cbd",
+    "produksi/hatlapa-v150-r01/ui-workspace/assets/hatlapa.css": "6551f96295d84f1855874c52ae1cf901a7623f16e475948b33985f69aac15d2a",
+    "produksi/hatlapa-v150-r01/ui-workspace/boot.js": "fda47d410b1a59687bf4e9d10939cc7c67750d5110ae61ab77a9ab4685f7517a",
+    "produksi/hatlapa-v150-r01/ui-workspace/assets/viewer-shell.js": "9902d25afad50280a97f41bc4ce6141e2ece4ed9471484b7d24e7c955d1bba2d",
+    "produksi/hatlapa-v150-r01/runtime/vendor/OrbitControls.js": "02bb4ade710f3e607329e37a21f098bc3ac70eb6e33daf8a65e79f4db785e7b2",
+    "produksi/hatlapa-v150-r01/runtime/vendor/three.min.js": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
+    "produksi/hatlapa-v150-r01/ui-workspace/workspace.js": "8b4f5d3e0aa3a7eda362aa2c9a931253c48504fdd6a89c49eb1a822a93a2316a",
+    "produksi/hatlapa-v150-r01/runtime/simulation.js": "3dd5be053b2def0eb6933a4c2766c3a5c44143ce039926097a3683b0ed7ed9d3",
+    "produksi/hatlapa-v150-r01/runtime/geometry.js": "ff251172a277db000f2519be8aac11304e435655841abb560acae0b706f152f1",
+    "produksi/hatlapa-v150-r01/model/assets/casting.json": "fa692ab41a622f5fdb12888be3f7ce71001fe056720354471a73a0d88aba65e5"
+  },
+  "checks": [
+    {
+      "run": "hatlapa-landscape",
+      "id": "load-procedural-model",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "canvas": 1,
+        "state": {
+          "mode": "learn",
+          "running": false,
+          "angle": 0,
+          "xray": false,
+          "cut": false,
+          "explode": 0,
+          "air": true,
+          "water": true,
+          "oil": true,
+          "heat": false,
+          "pressure": 0,
+          "flowOffsets": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "camera": [
+            10,
+            6.299999999999999,
+            9.999999999999998
+          ],
+          "target": [
+            0.2,
+            2.1,
+            -2.25
+          ],
+          "componentNames": [
+            "Bingkai & dudukan",
+            "Crankcase & tutup inspeksi",
+            "Poros engkol & bantalan",
+            "Silinder LP \u00b7 tingkat pertama",
+            "Kepala & katup LP",
+            "Piston, ring & pin LP",
+            "Batang penghubung LP",
+            "Silinder HP \u00b7 tingkat kedua",
+            "Kepala & katup HP",
+            "Piston, ring & pin HP",
+            "Batang penghubung HP",
+            "Motor & kopling",
+            "Flywheel, kopling & guard",
+            "Intercooler & aftercooler",
+            "Tube bundle & tube plate",
+            "Tutup pendingin & panel manometer",
+            "Separator & drain otomatis",
+            "Filter hisap",
+            "Pipa udara & air pendingin",
+            "Pompa sirkulasi air (opsional)",
+            "Non-return valve",
+            "Manometer & katup pengaman",
+            "Katup pengaman LP & HP",
+            "Bak oli & pelumasan percik"
+          ]
+        }
+      }
+    },
+    {
+      "run": "hatlapa-landscape",
+      "id": "select-components",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "names": [
+          "1Bingkai & dudukan2 bagian model \u00b7 Estimasi visual",
+          "2Crankcase & tutup inspeksi7 bagian model \u00b7 Estimasi visual",
+          "3Poros engkol & bantalan3 bagian model \u00b7 Estimasi visual",
+          "12Motor & kopling6 bagian model \u00b7 Estimasi visual",
+          "13Flywheel, kopling & guard2 bagian model \u00b7 Estimasi visual",
+          "4Silinder LP \u00b7 tingkat pertama1 bagian model \u00b7 Estimasi visual",
+          "5Kepala & katup LP5 bagian model \u00b7 Estimasi visual",
+          "6Piston, ring & pin LP4 bagian model \u00b7 Estimasi visual",
+          "7Batang penghubung LP4 bagian model \u00b7 Estimasi visual",
+          "8Silinder HP \u00b7 tingkat kedua1 bagian model \u00b7 Estimasi visual",
+          "9Kepala & katup HP5 bagian model \u00b7 Estimasi visual",
+          "10Piston, ring & pin HP4 bagian model \u00b7 Estimasi visual",
+          "11Batang penghubung HP4 bagian model \u00b7 Estimasi visual",
+          "14Intercooler & aftercooler1 bagian model \u00b7 Estimasi visual",
+          "15Tube bundle & tube plate2 bagian model \u00b7 Estimasi visual",
+          "16Tutup pendingin & panel manometer2 bagian model \u00b7 Estimasi visual",
+          "17Separator & drain otomatis3 bagian model \u00b7 Estimasi visual",
+          "20Pompa sirkulasi air (opsional)2 bagian model \u00b7 Estimasi visual",
+          "18Filter hisap1 bagian model \u00b7 Estimasi visual",
+          "19Pipa udara & air pendingin2 bagian model \u00b7 Estimasi visual",
+          "21Non-return valve2 bagian model \u00b7 Estimasi visual",
+          "22Manometer & katup pengaman1 bagian model \u00b7 Estimasi visual",
+          "23Katup pengaman LP & HP2 bagian model \u00b7 Estimasi visual",
+          "24Bak oli & pelumasan percik1 bagian model \u00b7 Estimasi visual"
+        ],
+        "title": "Bingkai & dudukan",
+        "pins": [
+          {
+            "label": "Bingkai & dudukan",
+            "text": "1"
+          },
+          {
+            "label": "Crankcase & tutup inspeksi",
+            "text": "2"
+          },
+          {
+            "label": "Poros engkol & bantalan",
+            "text": "3"
+          },
+          {
+            "label": "Silinder LP \u00b7 tingkat pertama",
+            "text": "4"
+          },
+          {
+            "label": "Kepala & katup LP",
+            "text": "5"
+          },
+          {
+            "label": "Piston, ring & pin LP",
+            "text": "6"
+          },
+          {
+            "label": "Batang penghubung LP",
+            "text": "7"
+          },
+          {
+            "label": "Silinder HP \u00b7 tingkat kedua",
+            "text": "8"
+          },
+          {
+            "label": "Kepala & katup HP",
+            "text": "9"
+          },
+          {
+            "label": "Piston, ring & pin HP",
+            "text": "10"
+          },
+          {
+            "label": "Batang penghubung HP",
+            "text": "11"
+          },
+          {
+            "label": "Motor & kopling",
+            "text": "12"
+          },
+          {
+            "label": "Flywheel, kopling & guard",
+            "text": "13"
+          },
+          {
+            "label": "Intercooler & aftercooler",
+            "text": "14"
+          },
+          {
+            "label": "Tube bundle & tube plate",
+            "text": "15"
+          },
+          {
+            "label": "Tutup pendingin & panel manometer",
+            "text": "16"
+          },
+          {
+            "label": "Separator & drain otomatis",
+            "text": "17"
+          },
+          {
+            "label": "Filter hisap",
+            "text": "18"
+          },
+          {
+            "label": "Pipa udara & air pendingin",
+            "text": "19"
+          },
+          {
+            "label": "Pompa sirkulasi air (opsional)",
+            "text": "20"
+          },
+          {
+            "label": "Non-return valve",
+            "text": "21"
+          },
+          {
+            "label": "Manometer & katup pengaman",
+            "text": "22"
+          },
+          {
+            "label": "Katup pengaman LP & HP",
+            "text": "23"
+          },
+          {
+            "label": "Bak oli & pelumasan percik",
+            "text": "24"
+          }
+        ],
+        "unlabelledPins": 0
+      }
+    },
+    {
+      "run": "hatlapa-landscape",
+      "id": "start-pause-resume",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "a": {
+          "mode": "learn",
+          "running": true,
+          "angle": 0.1413716694115407,
+          "xray": false,
+          "cut": false,
+          "explode": 0,
+          "air": true,
+          "water": true,
+          "oil": true,
+          "heat": false,
+          "pressure": 0.025,
+          "flowOffsets": [
+            0.034999999999999996,
+            0,
+            0,
+            0.034999999999999996,
+            0.034999999999999996,
+            0.034999999999999996,
+            0.034999999999999996,
+            0.034999999999999996,
+            0.034999999999999996
+          ],
+          "camera": [
+            9.999999999999998,
+            6.299999999999999,
+            9.999999999999996
+          ],
+          "target": [
+            0.2,
+            2.1,
+            -2.25
+          ],
+          "componentNames": [
+            "Bingkai & dudukan",
+            "Crankcase & tutup inspeksi",
+            "Poros engkol & bantalan",
+            "Silinder LP \u00b7 tingkat pertama",
+            "Kepala & katup LP",
+            "Piston, ring & pin LP",
+            "Batang penghubung LP",
+            "Silinder HP \u00b7 tingkat kedua",
+            "Kepala & katup HP",
+            "Piston, ring & pin HP",
+            "Batang penghubung HP",
+            "Motor & kopling",
+            "Flywheel, kopling & guard",
+            "Intercooler & aftercooler",
+            "Tube bundle & tube plate",
+            "Tutup pendingin & panel manometer",
+            "Separator & drain otomatis",
+            "Filter hisap",
+            "Pipa udara & air pendingin",
+            "Pompa sirkulasi air (opsional)",
+            "Non-return valve",
+            "Manometer & katup pengaman",
+            "Katup pengaman LP & HP",
+            "Bak oli & pelumasan percik"
+          ]
+        },
+        "b": {
+          "mode": "learn",
+          "running": true,
+          "angle": 0.21205750411731106,
+          "xray": false,
+          "cut": false,
+          "explode": 0,
+          "air": true,
+          "water": true,
+          "oil": true,
+          "heat": false,
+          "pressure": 0.037500000000000006,
+          "flowOffsets": [
+            0.05249999999999999,
+            0,
+            0,
+            0.05249999999999999,
+            0.05249999999999999,
+            0.05249999999999999,
+            0.05249999999999999,
+            0.05249999999999999,
+            0.05249999999999999
+          ],
+          "camera": [
+            9.999999999999998,
+            6.299999999999999,
+            9.999999999999996
+          ],
+          "target": [
+            0.2,
+            2.1,
+            -2.25
+          ],
+          "componentNames": [
+            "Bingkai & dudukan",
+            "Crankcase & tutup inspeksi",
+            "Poros engkol & bantalan",
+            "Silinder LP \u00b7 tingkat pertama",
+            "Kepala & katup LP",
+            "Piston, ring & pin LP",
+            "Batang penghubung LP",
+            "Silinder HP \u00b7 tingkat kedua",
+            "Kepala & katup HP",
+            "Piston, ring & pin HP",
+            "Batang penghubung HP",
+            "Motor & kopling",
+            "Flywheel, kopling & guard",
+            "Intercooler & aftercooler",
+            "Tube bundle & tube plate",
+            "Tutup pendingin & panel manometer",
+            "Separator & drain otomatis",
+            "Filter hisap",
+            "Pipa udara & air pendingin",
+            "Pompa sirkulasi air (opsional)",
+            "Non-return valve",
+            "Manometer & katup pengaman",
+            "Katup pengaman LP & HP",
+            "Bak oli & pelumasan percik"
+          ]
+        },
+        "c": {
+          "mode": "learn",
+          "running": false,
+          "angle": 0.3534291735288517,
+          "xray": false,
+          "cut": false,
+          "explode": 0,
+          "air": true,
+          "water": true,
+          "oil": true,
+          "heat": false,
+          "pressure": 0.0625,
+          "flowOffsets": [
+            0.0875,
+            0,
+            0,
+            0.0875,
+            0.0875,
+            0.0875,
+            0.0875,
+            0.0875,
+            0.0875
+          ],
+          "camera": [
+            9.999999999999998,
+            6.299999999999999,
+            9.999999999999996
+          ],
+          "target": [
+            0.2,
+            2.1,
+            -2.25
+          ],
+          "componentNames": [
+            "Bingkai & dudukan",
+            "Crankcase & tutup inspeksi",
+            "Poros engkol & bantalan",
+            "Silinder LP \u00b7 tingkat pertama",
+            "Kepala & katup LP",
+            "Piston, ring & pin LP",
+            "Batang penghubung LP",
+            "Silinder HP \u00b7 tingkat kedua",
+            "Kepala & katup HP",
+            "Piston, ring & pin HP",
+            "Batang penghubung HP",
+            "Motor & kopling",
+            "Flywheel, kopling & guard",
+            "Intercooler & aftercooler",
+            "Tube bundle & tube plate",
+            "Tutup pendingin & panel manometer",
+            "Separator & drain otomatis",
+            "Filter hisap",
+            "Pipa udara & air pendingin",
+            "Pompa sirkulasi air (opsional)",
+            "Non-return valve",
+            "Manometer & katup pengaman",
+            "Katup pengaman LP & HP",
+            "Bak oli & pelumasan percik"
+          ]
+        },
+        "d": {
+          "mode": "learn",
+          "running": false,
+          "angle": 0.3534291735288517,
+          "xray": false,
+          "cut": false,
+          "explode": 0,
+          "air": true,
+          "water": true,
+          "oil": true,
+          "heat": false,
+          "pressure": 0.0625,
+          "flowOffsets": [
+            0.0875,
+            0,
+            0,
+            0.0875,
+            0.0875,
+            0.0875,
+            0.0875,
+            0.0875,
+            0.0875
+          ],
+          "camera": [
+            9.999999999999998,
+            6.299999999999999,
+            9.999999999999996
+          ],
+          "target": [
+            0.2,
+            2.1,
+            -2.25
+          ],
+          "componentNames": [
+            "Bingkai & dudukan",
+            "Crankcase & tutup inspeksi",
+            "Poros engkol & bantalan",
+            "Silinder LP \u00b7 tingkat pertama",
+            "Kepala & katup LP",
+            "Piston, ring & pin LP",
+            "Batang penghubung LP",
+            "Silinder HP \u00b7 tingkat kedua",
+            "Kepala & katup HP",
+            "Piston, ring & pin HP",
+            "Batang penghubung HP",
+            "Motor & kopling",
+            "Flywheel, kopling & guard",
+            "Intercooler & aftercooler",
+            "Tube bundle & tube plate",
+            "Tutup pendingin & panel manometer",
+            "Separator & drain otomatis",
+            "Filter hisap",
+            "Pipa udara & air pendingin",
+            "Pompa sirkulasi air (opsional)",
+            "Non-return valve",
+            "Manometer & katup pengaman",
+            "Katup pengaman LP & HP",
+            "Bak oli & pelumasan percik"
+          ]
+        },
+        "e": {
+          "mode": "learn",
+          "running": true,
+          "angle": 0.4948008429403924,
+          "xray": false,
+          "cut": false,
+          "explode": 0,
+          "air": true,
+          "water": true,
+          "oil": true,
+          "heat": false,
+          "pressure": 0.0875,
+          "flowOffsets": [
+            0.1225,
+            0,
+            0,
+            0.1225,
+            0.1225,
+            0.1225,
+            0.1225,
+            0.1225,
+            0.1225
+          ],
+          "camera": [
+            9.999999999999998,
+            6.299999999999999,
+            9.999999999999996
+          ],
+          "target": [
+            0.2,
+            2.1,
+            -2.25
+          ],
+          "componentNames": [
+            "Bingkai & dudukan",
+            "Crankcase & tutup inspeksi",
+            "Poros engkol & bantalan",
+            "Silinder LP \u00b7 tingkat pertama",
+            "Kepala & katup LP",
+            "Piston, ring & pin LP",
+            "Batang penghubung LP",
+            "Silinder HP \u00b7 tingkat kedua",
+            "Kepala & katup HP",
+            "Piston, ring & pin HP",
+            "Batang penghubung HP",
+            "Motor & kopling",
+            "Flywheel, kopling & guard",
+            "Intercooler & aftercooler",
+            "Tube bundle & tube plate",
+            "Tutup pendingin & panel manometer",
+            "Separator & drain otomatis",
+            "Filter hisap",
+            "Pipa udara & air pendingin",
+            "Pompa sirkulasi air (opsional)",
+            "Non-return valve",
+            "Manometer & katup pengaman",
+            "Katup pengaman LP & HP",
+            "Bak oli & pelumasan percik"
+          ]
+        }
+      }
+    },
+    {
+      "run": "hatlapa-landscape",
+      "id": "xray-and-cut",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "a": {
+          "mode": "learn",
+          "running": true,
+          "angle": 1.6493832670244417,
+          "xray": true,
+          "cut": true,
+          "explode": 0,
+          "air": true,
+          "water": true,
+          "oil": true,
+          "heat": false,
+          "pressure": 0.2916749999999994,
+          "flowOffsets": [
+            0.40834499999999907,
+            0,
+            0.22749999999999992,
+            0.18084499999999895,
+            0.18084499999999895,
+            0.40834499999999907,
+            0.40834499999999907,
+            0.40834499999999907,
+            0.40834499999999907
+          ],
+          "camera": [
+            9.999999999999998,
+            6.299999999999999,
+            9.999999999999996
+          ],
+          "target": [
+            0.2,
+            2.1,
+            -2.25
+          ],
+          "componentNames": [
+            "Bingkai & dudukan",
+            "Crankcase & tutup inspeksi",
+            "Poros engkol & bantalan",
+            "Silinder LP \u00b7 tingkat pertama",
+            "Kepala & katup LP",
+            "Piston, ring & pin LP",
+            "Batang penghubung LP",
+            "Silinder HP \u00b7 tingkat kedua",
+            "Kepala & katup HP",
+            "Piston, ring & pin HP",
+            "Batang penghubung HP",
+            "Motor & kopling",
+            "Flywheel, kopling & guard",
+            "Intercooler & aftercooler",
+            "Tube bundle & tube plate",
+            "Tutup pendingin & panel manometer",
+            "Separator & drain otomatis",
+            "Filter hisap",
+            "Pipa udara & air pendingin",
+            "Pompa sirkulasi air (opsional)",
+            "Non-return valve",
+            "Manometer & katup pengaman",
+            "Katup pengaman LP & HP",
+            "Bak oli & pelumasan percik"
+          ]
+        }
+      }
+    },
+    {
+      "run": "hatlapa-landscape",
+      "id": "explode-interlock-reset",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "a": {
+          "mode": "learn",
+          "running": false,
+          "angle": 2.474145586371373,
+          "xray": true,
+          "cut": false,
+          "explode": 1,
+          "air": true,
+          "water": true,
+          "oil": true,
+          "heat": false,
+          "pressure": 0.4375249999999999,
+          "flowOffsets": [
+            0.5775349999999995,
+            0,
+            0.4316900000000005,
+            0.18084499999999895,
+            0.18084499999999895,
+            0.6125349999999994,
+            0.6125349999999994,
+            0.6125349999999994,
+            0.6125349999999994
+          ],
+          "camera": [
+            9.999999999999998,
+            6.299999999999999,
+            9.999999999999996
+          ],
+          "target": [
+            0.2,
+            2.1,
+            -2.25
+          ],
+          "componentNames": [
+            "Bingkai & dudukan",
+            "Crankcase & tutup inspeksi",
+            "Poros engkol & bantalan",
+            "Silinder LP \u00b7 tingkat pertama",
+            "Kepala & katup LP",
+            "Piston, ring & pin LP",
+            "Batang penghubung LP",
+            "Silinder HP \u00b7 tingkat kedua",
+            "Kepala & katup HP",
+            "Piston, ring & pin HP",
+            "Batang penghubung HP",
+            "Motor & kopling",
+            "Flywheel, kopling & guard",
+            "Intercooler & aftercooler",
+            "Tube bundle & tube plate",
+            "Tutup pendingin & panel manometer",
+            "Separator & drain otomatis",
+            "Filter hisap",
+            "Pipa udara & air pendingin",
+            "Pompa sirkulasi air (opsional)",
+            "Non-return valve",
+            "Manometer & katup pengaman",
+            "Katup pengaman LP & HP",
+            "Bak oli & pelumasan percik"
+          ]
+        },
+        "b": {
+          "mode": "learn",
+          "running": false,
+          "angle": 0,
+          "xray": true,
+          "cut": false,
+          "explode": 0,
+          "air": true,
+          "water": true,
+          "oil": true,
+          "heat": false,
+          "pressure": 0,
+          "flowOffsets": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "camera": [
+            10,
+            6.299999999999999,
+            9.999999999999998
+          ],
+          "target": [
+            0.2,
+            2.1,
+            -2.25
+          ],
+          "componentNames": [
+            "Bingkai & dudukan",
+            "Crankcase & tutup inspeksi",
+            "Poros engkol & bantalan",
+            "Silinder LP \u00b7 tingkat pertama",
+            "Kepala & katup LP",
+            "Piston, ring & pin LP",
+            "Batang penghubung LP",
+            "Silinder HP \u00b7 tingkat kedua",
+            "Kepala & katup HP",
+            "Piston, ring & pin HP",
+            "Batang penghubung HP",
+            "Motor & kopling",
+            "Flywheel, kopling & guard",
+            "Intercooler & aftercooler",
+            "Tube bundle & tube plate",
+            "Tutup pendingin & panel manometer",
+            "Separator & drain otomatis",
+            "Filter hisap",
+            "Pipa udara & air pendingin",
+            "Pompa sirkulasi air (opsional)",
+            "Non-return valve",
+            "Manometer & katup pengaman",
+            "Katup pengaman LP & HP",
+            "Bak oli & pelumasan percik"
+          ]
+        },
+        "disabled": true
+      }
+    },
+    {
+      "run": "hatlapa-landscape",
+      "id": "system-steps",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "steps": [
+          {
+            "text": "Udara masuk melalui filter",
+            "selection": "Filter hisap",
+            "state": {
+              "mode": "sys",
+              "running": false,
+              "angle": 0,
+              "xray": true,
+              "cut": false,
+              "explode": 0,
+              "air": true,
+              "water": true,
+              "oil": true,
+              "heat": false,
+              "pressure": 0,
+              "flowOffsets": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "camera": [
+                9.999999999999998,
+                6.299999999999999,
+                9.999999999999996
+              ],
+              "target": [
+                0.2,
+                2.1,
+                -2.25
+              ],
+              "componentNames": [
+                "Bingkai & dudukan",
+                "Crankcase & tutup inspeksi",
+                "Poros engkol & bantalan",
+                "Silinder LP \u00b7 tingkat pertama",
+                "Kepala & katup LP",
+                "Piston, ring & pin LP",
+                "Batang penghubung LP",
+                "Silinder HP \u00b7 tingkat kedua",
+                "Kepala & katup HP",
+                "Piston, ring & pin HP",
+                "Batang penghubung HP",
+                "Motor & kopling",
+                "Flywheel, kopling & guard",
+                "Intercooler & aftercooler",
+                "Tube bundle & tube plate",
+                "Tutup pendingin & panel manometer",
+                "Separator & drain otomatis",
+                "Filter hisap",
+                "Pipa udara & air pendingin",
+                "Pompa sirkulasi air (opsional)",
+                "Non-return valve",
+                "Manometer & katup pengaman",
+                "Katup pengaman LP & HP",
+                "Bak oli & pelumasan percik"
+              ]
+            }
+          },
+          {
+            "text": "Kompresi tingkat pertama",
+            "selection": "Silinder LP \u00b7 tingkat pertama",
+            "state": {
+              "mode": "sys",
+              "running": false,
+              "angle": 0,
+              "xray": true,
+              "cut": false,
+              "explode": 0,
+              "air": true,
+              "water": true,
+              "oil": true,
+              "heat": false,
+              "pressure": 0,
+              "flowOffsets": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "camera": [
+                9.999999999999998,
+                6.299999999999999,
+                9.999999999999996
+              ],
+              "target": [
+                0.2,
+                2.1,
+                -2.25
+              ],
+              "componentNames": [
+                "Bingkai & dudukan",
+                "Crankcase & tutup inspeksi",
+                "Poros engkol & bantalan",
+                "Silinder LP \u00b7 tingkat pertama",
+                "Kepala & katup LP",
+                "Piston, ring & pin LP",
+                "Batang penghubung LP",
+                "Silinder HP \u00b7 tingkat kedua",
+                "Kepala & katup HP",
+                "Piston, ring & pin HP",
+                "Batang penghubung HP",
+                "Motor & kopling",
+                "Flywheel, kopling & guard",
+                "Intercooler & aftercooler",
+                "Tube bundle & tube plate",
+                "Tutup pendingin & panel manometer",
+                "Separator & drain otomatis",
+                "Filter hisap",
+                "Pipa udara & air pendingin",
+                "Pompa sirkulasi air (opsional)",
+                "Non-return valve",
+                "Manometer & katup pengaman",
+                "Katup pengaman LP & HP",
+                "Bak oli & pelumasan percik"
+              ]
+            }
+          },
+          {
+            "text": "Pendinginan antartingkat",
+            "selection": "Intercooler & aftercooler",
+            "state": {
+              "mode": "sys",
+              "running": false,
+              "angle": 0,
+              "xray": true,
+              "cut": false,
+              "explode": 0,
+              "air": true,
+              "water": true,
+              "oil": true,
+              "heat": false,
+              "pressure": 0,
+              "flowOffsets": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "camera": [
+                9.999999999999998,
+                6.299999999999999,
+                9.999999999999996
+              ],
+              "target": [
+                0.2,
+                2.1,
+                -2.25
+              ],
+              "componentNames": [
+                "Bingkai & dudukan",
+                "Crankcase & tutup inspeksi",
+                "Poros engkol & bantalan",
+                "Silinder LP \u00b7 tingkat pertama",
+                "Kepala & katup LP",
+                "Piston, ring & pin LP",
+                "Batang penghubung LP",
+                "Silinder HP \u00b7 tingkat kedua",
+                "Kepala & katup HP",
+                "Piston, ring & pin HP",
+                "Batang penghubung HP",
+                "Motor & kopling",
+                "Flywheel, kopling & guard",
+                "Intercooler & aftercooler",
+                "Tube bundle & tube plate",
+                "Tutup pendingin & panel manometer",
+                "Separator & drain otomatis",
+                "Filter hisap",
+                "Pipa udara & air pendingin",
+                "Pompa sirkulasi air (opsional)",
+                "Non-return valve",
+                "Manometer & katup pengaman",
+                "Katup pengaman LP & HP",
+                "Bak oli & pelumasan percik"
+              ]
+            }
+          },
+          {
+            "text": "Kompresi tingkat kedua",
+            "selection": "Silinder HP \u00b7 tingkat kedua",
+            "state": {
+              "mode": "sys",
+              "running": false,
+              "angle": 0,
+              "xray": true,
+              "cut": false,
+              "explode": 0,
+              "air": true,
+              "water": true,
+              "oil": true,
+              "heat": false,
+              "pressure": 0,
+              "flowOffsets": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "camera": [
+                9.999999999999998,
+                6.299999999999999,
+                9.999999999999996
+              ],
+              "target": [
+                0.2,
+                2.1,
+                -2.25
+              ],
+              "componentNames": [
+                "Bingkai & dudukan",
+                "Crankcase & tutup inspeksi",
+                "Poros engkol & bantalan",
+                "Silinder LP \u00b7 tingkat pertama",
+                "Kepala & katup LP",
+                "Piston, ring & pin LP",
+                "Batang penghubung LP",
+                "Silinder HP \u00b7 tingkat kedua",
+                "Kepala & katup HP",
+                "Piston, ring & pin HP",
+                "Batang penghubung HP",
+                "Motor & kopling",
+                "Flywheel, kopling & guard",
+                "Intercooler & aftercooler",
+                "Tube bundle & tube plate",
+                "Tutup pendingin & panel manometer",
+                "Separator & drain otomatis",
+                "Filter hisap",
+                "Pipa udara & air pendingin",
+                "Pompa sirkulasi air (opsional)",
+                "Non-return valve",
+                "Manometer & katup pengaman",
+                "Katup pengaman LP & HP",
+                "Bak oli & pelumasan percik"
+              ]
+            }
+          },
+          {
+            "text": "Pendinginan akhir dan pemisahan kondensat",
+            "selection": "Separator & drain otomatis",
+            "state": {
+              "mode": "sys",
+              "running": false,
+              "angle": 0,
+              "xray": true,
+              "cut": false,
+              "explode": 0,
+              "air": true,
+              "water": true,
+              "oil": true,
+              "heat": false,
+              "pressure": 0,
+              "flowOffsets": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "camera": [
+                9.999999999999998,
+                6.299999999999999,
+                9.999999999999996
+              ],
+              "target": [
+                0.2,
+                2.1,
+                -2.25
+              ],
+              "componentNames": [
+                "Bingkai & dudukan",
+                "Crankcase & tutup inspeksi",
+                "Poros engkol & bantalan",
+                "Silinder LP \u00b7 tingkat pertama",
+                "Kepala & katup LP",
+                "Piston, ring & pin LP",
+                "Batang penghubung LP",
+                "Silinder HP \u00b7 tingkat kedua",
+                "Kepala & katup HP",
+                "Piston, ring & pin HP",
+                "Batang penghubung HP",
+                "Motor & kopling",
+                "Flywheel, kopling & guard",
+                "Intercooler & aftercooler",
+                "Tube bundle & tube plate",
+                "Tutup pendingin & panel manometer",
+                "Separator & drain otomatis",
+                "Filter hisap",
+                "Pipa udara & air pendingin",
+                "Pompa sirkulasi air (opsional)",
+                "Non-return valve",
+                "Manometer & katup pengaman",
+                "Katup pengaman LP & HP",
+                "Bak oli & pelumasan percik"
+              ]
+            }
+          },
+          {
+            "text": "Udara keluar melalui non-return valve",
+            "selection": "Non-return valve",
+            "state": {
+              "mode": "sys",
+              "running": false,
+              "angle": 0,
+              "xray": true,
+              "cut": false,
+              "explode": 0,
+              "air": true,
+              "water": true,
+              "oil": true,
+              "heat": false,
+              "pressure": 0,
+              "flowOffsets": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "camera": [
+                9.999999999999998,
+                6.299999999999999,
+                9.999999999999996
+              ],
+              "target": [
+                0.2,
+                2.1,
+                -2.25
+              ],
+              "componentNames": [
+                "Bingkai & dudukan",
+                "Crankcase & tutup inspeksi",
+                "Poros engkol & bantalan",
+                "Silinder LP \u00b7 tingkat pertama",
+                "Kepala & katup LP",
+                "Piston, ring & pin LP",
+                "Batang penghubung LP",
+                "Silinder HP \u00b7 tingkat kedua",
+                "Kepala & katup HP",
+                "Piston, ring & pin HP",
+                "Batang penghubung HP",
+                "Motor & kopling",
+                "Flywheel, kopling & guard",
+                "Intercooler & aftercooler",
+                "Tube bundle & tube plate",
+                "Tutup pendingin & panel manometer",
+                "Separator & drain otomatis",
+                "Filter hisap",
+                "Pipa udara & air pendingin",
+                "Pompa sirkulasi air (opsional)",
+                "Non-return valve",
+                "Manometer & katup pengaman",
+                "Katup pengaman LP & HP",
+                "Bak oli & pelumasan percik"
+              ]
+            }
+          },
+          {
+            "text": "Oli percik melumasi mekanisme",
+            "selection": "Bak oli & pelumasan percik",
+            "state": {
+              "mode": "sys",
+              "running": false,
+              "angle": 0,
+              "xray": true,
+              "cut": true,
+              "explode": 0,
+              "air": true,
+              "water": true,
+              "oil": true,
+              "heat": false,
+              "pressure": 0,
+              "flowOffsets": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "camera": [
+                9.999999999999998,
+                6.299999999999999,
+                9.999999999999996
+              ],
+              "target": [
+                0.2,
+                2.1,
+                -2.25
+              ],
+              "componentNames": [
+                "Bingkai & dudukan",
+                "Crankcase & tutup inspeksi",
+                "Poros engkol & bantalan",
+                "Silinder LP \u00b7 tingkat pertama",
+                "Kepala & katup LP",
+                "Piston, ring & pin LP",
+                "Batang penghubung LP",
+                "Silinder HP \u00b7 tingkat kedua",
+                "Kepala & katup HP",
+                "Piston, ring & pin HP",
+                "Batang penghubung HP",
+                "Motor & kopling",
+                "Flywheel, kopling & guard",
+                "Intercooler & aftercooler",
+                "Tube bundle & tube plate",
+                "Tutup pendingin & panel manometer",
+                "Separator & drain otomatis",
+                "Filter hisap",
+                "Pipa udara & air pendingin",
+                "Pompa sirkulasi air (opsional)",
+                "Non-return valve",
+                "Manometer & katup pengaman",
+                "Katup pengaman LP & HP",
+                "Bak oli & pelumasan percik"
+              ]
+            }
+          },
+          {
+            "text": "Air tawar membawa panas keluar",
+            "selection": "Pompa sirkulasi air (opsional)",
+            "state": {
+              "mode": "sys",
+              "running": false,
+              "angle": 0,
+              "xray": true,
+              "cut": true,
+              "explode": 0,
+              "air": true,
+              "water": true,
+              "oil": true,
+              "heat": false,
+              "pressure": 0,
+              "flowOffsets": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "camera": [
+                9.999999999999998,
+                6.299999999999999,
+                9.999999999999996
+              ],
+              "target": [
+                0.2,
+                2.1,
+                -2.25
+              ],
+              "componentNames": [
+                "Bingkai & dudukan",
+                "Crankcase & tutup inspeksi",
+                "Poros engkol & bantalan",
+                "Silinder LP \u00b7 tingkat pertama",
+                "Kepala & katup LP",
+                "Piston, ring & pin LP",
+                "Batang penghubung LP",
+                "Silinder HP \u00b7 tingkat kedua",
+                "Kepala & katup HP",
+                "Piston, ring & pin HP",
+                "Batang penghubung HP",
+                "Motor & kopling",
+                "Flywheel, kopling & guard",
+                "Intercooler & aftercooler",
+                "Tube bundle & tube plate",
+                "Tutup pendingin & panel manometer",
+                "Separator & drain otomatis",
+                "Filter hisap",
+                "Pipa udara & air pendingin",
+                "Pompa sirkulasi air (opsional)",
+                "Non-return valve",
+                "Manometer & katup pengaman",
+                "Katup pengaman LP & HP",
+                "Bak oli & pelumasan percik"
+              ]
+            }
+          }
+        ],
+        "scope": "Eight manually selected system steps. No continuous tour/autoplay exists in this legacy workspace; shared-tour contract remains UNVERIFIED."
+      }
+    },
+    {
+      "run": "hatlapa-landscape",
+      "id": "operation-mode-controls",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "a": {
+          "mode": "op",
+          "running": true,
+          "angle": 0,
+          "xray": true,
+          "cut": true,
+          "explode": 0,
+          "air": true,
+          "water": true,
+          "oil": true,
+          "heat": false,
+          "pressure": 0,
+          "flowOffsets": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "camera": [
+            9.999999999999998,
+            6.299999999999999,
+            9.999999999999996
+          ],
+          "target": [
+            0.2,
+            2.1,
+            -2.25
+          ],
+          "componentNames": [
+            "Bingkai & dudukan",
+            "Crankcase & tutup inspeksi",
+            "Poros engkol & bantalan",
+            "Silinder LP \u00b7 tingkat pertama",
+            "Kepala & katup LP",
+            "Piston, ring & pin LP",
+            "Batang penghubung LP",
+            "Silinder HP \u00b7 tingkat kedua",
+            "Kepala & katup HP",
+            "Piston, ring & pin HP",
+            "Batang penghubung HP",
+            "Motor & kopling",
+            "Flywheel, kopling & guard",
+            "Intercooler & aftercooler",
+            "Tube bundle & tube plate",
+            "Tutup pendingin & panel manometer",
+            "Separator & drain otomatis",
+            "Filter hisap",
+            "Pipa udara & air pendingin",
+            "Pompa sirkulasi air (opsional)",
+            "Non-return valve",
+            "Manometer & katup pengaman",
+            "Katup pengaman LP & HP",
+            "Bak oli & pelumasan percik"
+          ]
+        },
+        "b": {
+          "mode": "op",
+          "running": false,
+          "angle": 0.1413716694115407,
+          "xray": true,
+          "cut": true,
+          "explode": 0,
+          "air": true,
+          "water": true,
+          "oil": true,
+          "heat": false,
+          "pressure": 0.025,
+          "flowOffsets": [
+            0.034999999999999996,
+            0,
+            0,
+            0.034999999999999996,
+            0.034999999999999996,
+            0.034999999999999996,
+            0.034999999999999996,
+            0.034999999999999996,
+            0.034999999999999996
+          ],
+          "camera": [
+            9.999999999999998,
+            6.299999999999999,
+            9.999999999999996
+          ],
+          "target": [
+            0.2,
+            2.1,
+            -2.25
+          ],
+          "componentNames": [
+            "Bingkai & dudukan",
+            "Crankcase & tutup inspeksi",
+            "Poros engkol & bantalan",
+            "Silinder LP \u00b7 tingkat pertama",
+            "Kepala & katup LP",
+            "Piston, ring & pin LP",
+            "Batang penghubung LP",
+            "Silinder HP \u00b7 tingkat kedua",
+            "Kepala & katup HP",
+            "Piston, ring & pin HP",
+            "Batang penghubung HP",
+            "Motor & kopling",
+            "Flywheel, kopling & guard",
+            "Intercooler & aftercooler",
+            "Tube bundle & tube plate",
+            "Tutup pendingin & panel manometer",
+            "Separator & drain otomatis",
+            "Filter hisap",
+            "Pipa udara & air pendingin",
+            "Pompa sirkulasi air (opsional)",
+            "Non-return valve",
+            "Manometer & katup pengaman",
+            "Katup pengaman LP & HP",
+            "Bak oli & pelumasan percik"
+          ]
+        },
+        "controls": [
+          {
+            "id": "bMenu",
+            "text": "Tampilkan atau sembunyikan menu mode",
+            "x": 14,
+            "y": 2.5,
+            "width": 40,
+            "height": 40,
+            "inside": true
+          },
+          {
+            "id": "bPanel",
+            "text": "Panel",
+            "x": 786,
+            "y": 0.5,
+            "width": 44,
+            "height": 44,
+            "inside": true
+          },
+          {
+            "id": "m-learn",
+            "text": "Learn",
+            "x": 4,
+            "y": 50,
+            "width": 67,
+            "height": 44,
+            "inside": true
+          },
+          {
+            "id": "m-sys",
+            "text": "System",
+            "x": 4,
+            "y": 97,
+            "width": 67,
+            "height": 44,
+            "inside": true
+          },
+          {
+            "id": "m-op",
+            "text": "Operation",
+            "x": 4,
+            "y": 144,
+            "width": 67,
+            "height": 44,
+            "inside": true
+          },
+          {
+            "id": "m-ex",
+            "text": "Disassembly",
+            "x": 4,
+            "y": 191,
+            "width": 67,
+            "height": 44,
+            "inside": true
+          },
+          {
+            "id": "m-ws",
+            "text": "Workshop",
+            "x": 4,
+            "y": 238,
+            "width": 67,
+            "height": 44,
+            "inside": true
+          },
+          {
+            "id": "m-mt",
+            "text": "Maintenance",
+            "x": 4,
+            "y": 285,
+            "width": 67,
+            "height": 44,
+            "inside": true
+          },
+          {
+            "id": "m-tr",
+            "text": "Troubleshoot",
+            "x": 4,
+            "y": 332,
+            "width": 67,
+            "height": 44,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "1",
+            "x": 453.1438293457031,
+            "y": 218.1832275390625,
+            "width": 24,
+            "height": 24,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "2",
+            "x": 416.7395324707031,
+            "y": 198.99742126464844,
+            "width": 24,
+            "height": 24,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "3",
+            "x": 420.6935119628906,
+            "y": 228.99742126464844,
+            "width": 24,
+            "height": 24,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "4",
+            "x": 391.5216979980469,
+            "y": 164.02218627929688,
+            "width": 24,
+            "height": 24,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "5",
+            "x": 379.41131591796875,
+            "y": 194.02218627929688,
+            "width": 24,
+            "height": 24,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "6",
+            "x": 390.48590087890625,
+            "y": 224.02218627929688,
+            "width": 24,
+            "height": 24,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "7",
+            "x": 403.9225158691406,
+            "y": 258.9974365234375,
+            "width": 24,
+            "height": 24,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "8",
+            "x": 444.0803527832031,
+            "y": 170.8487548828125,
+            "width": 24,
+            "height": 24,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "9",
+            "x": 458.3707580566406,
+            "y": 200.8487548828125,
+            "width": 24,
+            "height": 24,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "10",
+            "x": 445.2479248046875,
+            "y": 230.8487548828125,
+            "width": 24,
+            "height": 24,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "11",
+            "x": 430.62115478515625,
+            "y": 288.9974365234375,
+            "width": 24,
+            "height": 24,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "12",
+            "x": 480.8003845214844,
+            "y": 175.3133544921875,
+            "width": 24,
+            "height": 24,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "13",
+            "x": 453.52911376953125,
+            "y": 260.8487548828125,
+            "width": 24,
+            "height": 24,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "14",
+            "x": 414.72174072265625,
+            "y": 194.02218627929688,
+            "width": 24,
+            "height": 24,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "15",
+            "x": 414.1007385253906,
+            "y": 224.02218627929688,
+            "width": 24,
+            "height": 24,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "16",
+            "x": 377.22540283203125,
+            "y": 288.9974365234375,
+            "width": 24,
+            "height": 24,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "17",
+            "x": 453.04779052734375,
+            "y": 290.8487548828125,
+            "width": 24,
+            "height": 24,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "18",
+            "x": 367.0888977050781,
+            "y": 254.02218627929688,
+            "width": 24,
+            "height": 24,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "19",
+            "x": 422.0341491699219,
+            "y": 301,
+            "width": 24,
+            "height": 24,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "20",
+            "x": 486.8476867675781,
+            "y": 230.8487548828125,
+            "width": 24,
+            "height": 24,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "21",
+            "x": 501.99810791015625,
+            "y": 260.8487548828125,
+            "width": 24,
+            "height": 24,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "22",
+            "x": 390.44647216796875,
+            "y": 301,
+            "width": 24,
+            "height": 24,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "23",
+            "x": 416.3347473144531,
+            "y": 136.06915283203125,
+            "width": 24,
+            "height": 24,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "24",
+            "x": 418.0849914550781,
+            "y": 301,
+            "width": 24,
+            "height": 24,
+            "inside": true
+          },
+          {
+            "id": "bRot",
+            "text": "Rotate",
+            "x": 84,
+            "y": 338,
+            "width": 48,
+            "height": 44,
+            "inside": true
+          },
+          {
+            "id": "bZo",
+            "text": "Zoom \u2212",
+            "x": 136,
+            "y": 338,
+            "width": 48.609375,
+            "height": 44,
+            "inside": true
+          },
+          {
+            "id": "bZi",
+            "text": "Zoom +",
+            "x": 188.609375,
+            "y": 338,
+            "width": 48.5,
+            "height": 44,
+            "inside": true
+          },
+          {
+            "id": "ex",
+            "text": "range",
+            "x": 280.109375,
+            "y": 352,
+            "width": 75.15625,
+            "height": 16,
+            "inside": true
+          },
+          {
+            "id": "bReset",
+            "text": "Reset",
+            "x": 395.109375,
+            "y": 338,
+            "width": 48,
+            "height": 44,
+            "inside": true
+          },
+          {
+            "id": "bXray",
+            "text": "X-ray",
+            "x": 456.109375,
+            "y": 338,
+            "width": 48,
+            "height": 44,
+            "inside": true
+          },
+          {
+            "id": "bSection",
+            "text": "Potong",
+            "x": 508.109375,
+            "y": 338,
+            "width": 48.109375,
+            "height": 44,
+            "inside": true
+          },
+          {
+            "id": "bMat",
+            "text": "Material",
+            "x": 560.21875,
+            "y": 338,
+            "width": 54.28125,
+            "height": 44,
+            "inside": true
+          },
+          {
+            "id": "bIso",
+            "text": "Isolasi",
+            "x": 618.5,
+            "y": 338,
+            "width": 48,
+            "height": 44,
+            "inside": true
+          },
+          {
+            "id": "bPins",
+            "text": "Nomor",
+            "x": 670.5,
+            "y": 338,
+            "width": 48,
+            "height": 44,
+            "inside": true
+          },
+          {
+            "id": "bSpin",
+            "text": "Play",
+            "x": 731.5,
+            "y": 338,
+            "width": 48,
+            "height": 44,
+            "inside": true
+          },
+          {
+            "id": "bClose",
+            "text": "Tutup panel",
+            "x": 798,
+            "y": 56,
+            "width": 34,
+            "height": 44,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "Start",
+            "x": 457,
+            "y": 118.5,
+            "width": 58.203125,
+            "height": 35,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "Stop",
+            "x": 523.203125,
+            "y": 118.5,
+            "width": 53.703125,
+            "height": 35,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "Emergency stop",
+            "x": 584.90625,
+            "y": 118.5,
+            "width": 124.359375,
+            "height": 35,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "Reset trip",
+            "x": 717.265625,
+            "y": 118.5,
+            "width": 84.46875,
+            "height": 35,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "checkbox",
+            "x": 472,
+            "y": 178.5,
+            "width": 13,
+            "height": 13,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "checkbox",
+            "x": 472,
+            "y": 231.890625,
+            "width": 13,
+            "height": 13,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "Gunakan udara receiver",
+            "x": 457,
+            "y": 269.28125,
+            "width": 375,
+            "height": 41.5,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "Udara",
+            "x": 474,
+            "y": 382.515625,
+            "width": 63.203125,
+            "height": 35,
+            "inside": false
+          },
+          {
+            "id": "",
+            "text": "Oli percik",
+            "x": 543.203125,
+            "y": 382.515625,
+            "width": 83.21875,
+            "height": 35,
+            "inside": false
+          },
+          {
+            "id": "",
+            "text": "Air pendingin",
+            "x": 632.421875,
+            "y": 382.515625,
+            "width": 108.546875,
+            "height": 35,
+            "inside": false
+          },
+          {
+            "id": "",
+            "text": "Panas",
+            "x": 746.96875,
+            "y": 382.515625,
+            "width": 62.71875,
+            "height": 35,
+            "inside": false
+          },
+          {
+            "id": "speed",
+            "text": "range",
+            "x": 608.234375,
+            "y": 592.703125,
+            "width": 120,
+            "height": 16,
+            "inside": false
+          },
+          {
+            "id": "home",
+            "text": "Perspektif",
+            "x": 474,
+            "y": 623.546875,
+            "width": 87.59375,
+            "height": 35,
+            "inside": false
+          },
+          {
+            "id": "front",
+            "text": "Depan",
+            "x": 569.59375,
+            "y": 623.546875,
+            "width": 66.15625,
+            "height": 35,
+            "inside": false
+          },
+          {
+            "id": "side",
+            "text": "Samping",
+            "x": 643.75,
+            "y": 623.546875,
+            "width": 79.96875,
+            "height": 35,
+            "inside": false
+          }
+        ]
+      }
+    },
+    {
+      "run": "hatlapa-landscape",
+      "id": "viewport-controls",
+      "status": "UNVERIFIED",
+      "detail": {
+        "status": "UNVERIFIED",
+        "controls": [
+          {
+            "id": "bMenu",
+            "text": "Tampilkan atau sembunyikan menu mode",
+            "x": 14,
+            "y": 2.5,
+            "width": 40,
+            "height": 40,
+            "inside": true
+          },
+          {
+            "id": "bPanel",
+            "text": "Panel",
+            "x": 786,
+            "y": 0.5,
+            "width": 44,
+            "height": 44,
+            "inside": true
+          },
+          {
+            "id": "m-learn",
+            "text": "Learn",
+            "x": 4,
+            "y": 50,
+            "width": 67,
+            "height": 44,
+            "inside": true
+          },
+          {
+            "id": "m-sys",
+            "text": "System",
+            "x": 4,
+            "y": 97,
+            "width": 67,
+            "height": 44,
+            "inside": true
+          },
+          {
+            "id": "m-op",
+            "text": "Operation",
+            "x": 4,
+            "y": 144,
+            "width": 67,
+            "height": 44,
+            "inside": true
+          },
+          {
+            "id": "m-ex",
+            "text": "Disassembly",
+            "x": 4,
+            "y": 191,
+            "width": 67,
+            "height": 44,
+            "inside": true
+          },
+          {
+            "id": "m-ws",
+            "text": "Workshop",
+            "x": 4,
+            "y": 238,
+            "width": 67,
+            "height": 44,
+            "inside": true
+          },
+          {
+            "id": "m-mt",
+            "text": "Maintenance",
+            "x": 4,
+            "y": 285,
+            "width": 67,
+            "height": 44,
+            "inside": true
+          },
+          {
+            "id": "m-tr",
+            "text": "Troubleshoot",
+            "x": 4,
+            "y": 332,
+            "width": 67,
+            "height": 44,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "1",
+            "x": 453.1438293457031,
+            "y": 218.1832275390625,
+            "width": 24,
+            "height": 24,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "2",
+            "x": 416.7395324707031,
+            "y": 198.99742126464844,
+            "width": 24,
+            "height": 24,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "3",
+            "x": 420.6935119628906,
+            "y": 228.99742126464844,
+            "width": 24,
+            "height": 24,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "4",
+            "x": 391.5216979980469,
+            "y": 164.02218627929688,
+            "width": 24,
+            "height": 24,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "5",
+            "x": 379.41131591796875,
+            "y": 194.02218627929688,
+            "width": 24,
+            "height": 24,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "6",
+            "x": 390.48590087890625,
+            "y": 224.02218627929688,
+            "width": 24,
+            "height": 24,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "7",
+            "x": 403.9225158691406,
+            "y": 258.9974365234375,
+            "width": 24,
+            "height": 24,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "8",
+            "x": 444.0803527832031,
+            "y": 170.8487548828125,
+            "width": 24,
+            "height": 24,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "9",
+            "x": 458.3707580566406,
+            "y": 200.8487548828125,
+            "width": 24,
+            "height": 24,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "10",
+            "x": 445.2479248046875,
+            "y": 230.8487548828125,
+            "width": 24,
+            "height": 24,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "11",
+            "x": 430.62115478515625,
+            "y": 288.9974365234375,
+            "width": 24,
+            "height": 24,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "12",
+            "x": 480.8003845214844,
+            "y": 175.3133544921875,
+            "width": 24,
+            "height": 24,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "13",
+            "x": 453.52911376953125,
+            "y": 260.8487548828125,
+            "width": 24,
+            "height": 24,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "14",
+            "x": 414.72174072265625,
+            "y": 194.02218627929688,
+            "width": 24,
+            "height": 24,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "15",
+            "x": 414.1007385253906,
+            "y": 224.02218627929688,
+            "width": 24,
+            "height": 24,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "16",
+            "x": 377.22540283203125,
+            "y": 288.9974365234375,
+            "width": 24,
+            "height": 24,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "17",
+            "x": 453.04779052734375,
+            "y": 290.8487548828125,
+            "width": 24,
+            "height": 24,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "18",
+            "x": 367.0888977050781,
+            "y": 254.02218627929688,
+            "width": 24,
+            "height": 24,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "19",
+            "x": 422.0341491699219,
+            "y": 301,
+            "width": 24,
+            "height": 24,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "20",
+            "x": 486.8476867675781,
+            "y": 230.8487548828125,
+            "width": 24,
+            "height": 24,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "21",
+            "x": 501.99810791015625,
+            "y": 260.8487548828125,
+            "width": 24,
+            "height": 24,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "22",
+            "x": 390.44647216796875,
+            "y": 301,
+            "width": 24,
+            "height": 24,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "23",
+            "x": 416.3347473144531,
+            "y": 136.06915283203125,
+            "width": 24,
+            "height": 24,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "24",
+            "x": 418.0849914550781,
+            "y": 301,
+            "width": 24,
+            "height": 24,
+            "inside": true
+          },
+          {
+            "id": "bRot",
+            "text": "Rotate",
+            "x": 84,
+            "y": 338,
+            "width": 48,
+            "height": 44,
+            "inside": true
+          },
+          {
+            "id": "bZo",
+            "text": "Zoom \u2212",
+            "x": 136,
+            "y": 338,
+            "width": 48.609375,
+            "height": 44,
+            "inside": true
+          },
+          {
+            "id": "bZi",
+            "text": "Zoom +",
+            "x": 188.609375,
+            "y": 338,
+            "width": 48.5,
+            "height": 44,
+            "inside": true
+          },
+          {
+            "id": "ex",
+            "text": "range",
+            "x": 280.109375,
+            "y": 352,
+            "width": 75.15625,
+            "height": 16,
+            "inside": true
+          },
+          {
+            "id": "bReset",
+            "text": "Reset",
+            "x": 395.109375,
+            "y": 338,
+            "width": 48,
+            "height": 44,
+            "inside": true
+          },
+          {
+            "id": "bXray",
+            "text": "X-ray",
+            "x": 456.109375,
+            "y": 338,
+            "width": 48,
+            "height": 44,
+            "inside": true
+          },
+          {
+            "id": "bSection",
+            "text": "Potong",
+            "x": 508.109375,
+            "y": 338,
+            "width": 48.109375,
+            "height": 44,
+            "inside": true
+          },
+          {
+            "id": "bMat",
+            "text": "Material",
+            "x": 560.21875,
+            "y": 338,
+            "width": 54.28125,
+            "height": 44,
+            "inside": true
+          },
+          {
+            "id": "bIso",
+            "text": "Isolasi",
+            "x": 618.5,
+            "y": 338,
+            "width": 48,
+            "height": 44,
+            "inside": true
+          },
+          {
+            "id": "bPins",
+            "text": "Nomor",
+            "x": 670.5,
+            "y": 338,
+            "width": 48,
+            "height": 44,
+            "inside": true
+          },
+          {
+            "id": "bSpin",
+            "text": "Play",
+            "x": 731.5,
+            "y": 338,
+            "width": 48,
+            "height": 44,
+            "inside": true
+          },
+          {
+            "id": "bClose",
+            "text": "Tutup panel",
+            "x": 798,
+            "y": 56,
+            "width": 34,
+            "height": 44,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "Start",
+            "x": 457,
+            "y": 118.5,
+            "width": 58.203125,
+            "height": 35,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "Stop",
+            "x": 523.203125,
+            "y": 118.5,
+            "width": 53.703125,
+            "height": 35,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "Emergency stop",
+            "x": 584.90625,
+            "y": 118.5,
+            "width": 124.359375,
+            "height": 35,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "Reset trip",
+            "x": 717.265625,
+            "y": 118.5,
+            "width": 84.46875,
+            "height": 35,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "checkbox",
+            "x": 472,
+            "y": 178.5,
+            "width": 13,
+            "height": 13,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "checkbox",
+            "x": 472,
+            "y": 231.890625,
+            "width": 13,
+            "height": 13,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "Gunakan udara receiver",
+            "x": 457,
+            "y": 269.28125,
+            "width": 375,
+            "height": 41.5,
+            "inside": true
+          },
+          {
+            "id": "",
+            "text": "Udara",
+            "x": 474,
+            "y": 382.515625,
+            "width": 63.203125,
+            "height": 35,
+            "inside": false
+          },
+          {
+            "id": "",
+            "text": "Oli percik",
+            "x": 543.203125,
+            "y": 382.515625,
+            "width": 83.21875,
+            "height": 35,
+            "inside": false
+          },
+          {
+            "id": "",
+            "text": "Air pendingin",
+            "x": 632.421875,
+            "y": 382.515625,
+            "width": 108.546875,
+            "height": 35,
+            "inside": false
+          },
+          {
+            "id": "",
+            "text": "Panas",
+            "x": 746.96875,
+            "y": 382.515625,
+            "width": 62.71875,
+            "height": 35,
+            "inside": false
+          },
+          {
+            "id": "speed",
+            "text": "range",
+            "x": 608.234375,
+            "y": 592.703125,
+            "width": 120,
+            "height": 16,
+            "inside": false
+          },
+          {
+            "id": "home",
+            "text": "Perspektif",
+            "x": 474,
+            "y": 623.546875,
+            "width": 87.59375,
+            "height": 35,
+            "inside": false
+          },
+          {
+            "id": "front",
+            "text": "Depan",
+            "x": 569.59375,
+            "y": 623.546875,
+            "width": 66.15625,
+            "height": 35,
+            "inside": false
+          },
+          {
+            "id": "side",
+            "text": "Samping",
+            "x": 643.75,
+            "y": 623.546875,
+            "width": 79.96875,
+            "height": 35,
+            "inside": false
+          }
+        ],
+        "overflow": {
+          "scrollWidth": 844,
+          "innerWidth": 844,
+          "scrollHeight": 390,
+          "innerHeight": 390
+        },
+        "scope": "Offscreen items may be in scrollable panel; screenshot inspection determines blocker"
+      }
+    },
+    {
+      "run": "hatlapa-landscape",
+      "id": "browser-errors",
+      "status": "PASS",
+      "detail": {
+        "pass": true,
+        "errors": [],
+        "missing": [],
+        "external": [
+          "https://fonts.googleapis.com"
+        ]
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "run": "hatlapa-landscape",
+      "name": "initial",
+      "file": "hatlapa-retest-landscape-initial.png",
+      "sha256": "5637422a90661d2ae90f704c8cad42a143f573f9faae65f1d3b8fe2e8deb9db5"
+    },
+    {
+      "run": "hatlapa-landscape",
+      "name": "selected-component",
+      "file": "hatlapa-retest-landscape-selected-component.png",
+      "sha256": "58a7aecbbb46813990faff964f27e94adff30b6bfe6a351d57e6659bfc1d77d0"
+    },
+    {
+      "run": "hatlapa-landscape",
+      "name": "running",
+      "file": "hatlapa-retest-landscape-running.png",
+      "sha256": "2d5290994276c85f324b61c2b39de1c505ac1965bb2f42119c047dcc61558b97"
+    },
+    {
+      "run": "hatlapa-landscape",
+      "name": "xray-cut",
+      "file": "hatlapa-retest-landscape-xray-cut.png",
+      "sha256": "cd0591856dcb077d83aa95953558da16cbeb9afd564c9df16c23db4caed78688"
+    },
+    {
+      "run": "hatlapa-landscape",
+      "name": "exploded",
+      "file": "hatlapa-retest-landscape-exploded.png",
+      "sha256": "0be6d459f7d60868c3e78175d6372af6ad86a3c34e3b91b8f450fb8174c5b34f"
+    },
+    {
+      "run": "hatlapa-landscape",
+      "name": "system-0",
+      "file": "hatlapa-retest-landscape-system-0.png",
+      "sha256": "58755a4f6bd42c5722d01f81d0ab4931442b76b181b04cb2676e6a3023a1b60a"
+    },
+    {
+      "run": "hatlapa-landscape",
+      "name": "system-1",
+      "file": "hatlapa-retest-landscape-system-1.png",
+      "sha256": "8af191279eb46738e57b899c877fde045802609a28422a320cb59af2e99d9ec4"
+    },
+    {
+      "run": "hatlapa-landscape",
+      "name": "system-2",
+      "file": "hatlapa-retest-landscape-system-2.png",
+      "sha256": "ac2ec9921ffb5ef46541956d98bdc9ec154941831e47e393018872ba0222d60d"
+    },
+    {
+      "run": "hatlapa-landscape",
+      "name": "system-3",
+      "file": "hatlapa-retest-landscape-system-3.png",
+      "sha256": "85d40ad8731634aa76ef83612b8a2780e16e6e65ebd669b8384b8ed8a9cceb51"
+    },
+    {
+      "run": "hatlapa-landscape",
+      "name": "system-4",
+      "file": "hatlapa-retest-landscape-system-4.png",
+      "sha256": "020087570334139410a4388fd286311f5893cec45d350936df0c95877a62b774"
+    },
+    {
+      "run": "hatlapa-landscape",
+      "name": "system-5",
+      "file": "hatlapa-retest-landscape-system-5.png",
+      "sha256": "47e066a4a647821259e137e1d2147f4b77fcaadec3119abca6f0e6bfc40af1df"
+    },
+    {
+      "run": "hatlapa-landscape",
+      "name": "system-6",
+      "file": "hatlapa-retest-landscape-system-6.png",
+      "sha256": "e188a591e34bb9516804c9993ab198ed0b5d91fac2df6705b9f81f7fe817f312"
+    },
+    {
+      "run": "hatlapa-landscape",
+      "name": "system-7",
+      "file": "hatlapa-retest-landscape-system-7.png",
+      "sha256": "3b5d998862a2023202f84b73b707a1497a8fdc8877f975a1075d6cbd533dc8d7"
+    },
+    {
+      "run": "hatlapa-landscape",
+      "name": "operation",
+      "file": "hatlapa-retest-landscape-operation.png",
+      "sha256": "54cf7d398eb3e8a49b8f78f514ec7342a2c54eb52f97f4359b987b556173a239"
+    }
+  ],
+  "runs": [
+    {
+      "id": "hatlapa-landscape",
+      "viewport": {
+        "id": "landscape",
+        "w": 844,
+        "h": 390
+      },
+      "renderer": "Chromium SwiftShader",
+      "errors": [],
+      "missing": [],
+      "blockedExternal": [
+        "https://fonts.googleapis.com"
+      ]
+    }
+  ],
+  "finished": "2026-12-03T18:39:27.492Z"
+}

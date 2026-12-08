@@ -1,0 +1,1989 @@
+{
+  "schema": 1,
+  "source": {
+    "id": "JWP-OEM-001",
+    "publisher": "Alfa Laval Separation ApS / Alfa Laval Desalt A/S",
+    "host": "Fornaes public mirror of OEM manual",
+    "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+    "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+    "bytes": 3448327,
+    "pdfPages": 93,
+    "title": "Instruction Manual for Freshwater Generator Type JWP-26-C80/100",
+    "document": "026WE07PT4",
+    "order": "ON7947/R:00/97.05.01",
+    "hull": "C721275 Hull B170/1/9 (manual cover)",
+    "variant": "JWP-26-C80(B); parts drawing JWP-26-C80 DIN",
+    "ownerUnit": null,
+    "applicability": "UNVERIFIED: reference order only",
+    "inspectedPages": [
+      2,
+      52,
+      53,
+      54,
+      60,
+      67,
+      68,
+      69,
+      70
+    ],
+    "method": "Local PDF raster pages opened and visually inspected; OCR not used alone for critical dimensions/part values",
+    "drawings": [
+      {
+        "pdfPage": 54,
+        "document": "9.2.2.5.1 Edition96.04",
+        "drawing": "98517313 R00",
+        "type": "Dimensional drawing",
+        "scope": "JWP-26-C80(B)"
+      },
+      {
+        "pdfPage": 60,
+        "drawing": "98470139 R00",
+        "type": "Assembly scheme P-26-C",
+        "scope": "Plate patterns only; not order-specific counts"
+      },
+      {
+        "pdfPage": 67,
+        "drawing": "98516349 R02",
+        "type": "Spare part drawing",
+        "scope": "JWP-26-C80 DIN"
+      },
+      {
+        "pdfPages": [
+          68,
+          69,
+          70
+        ],
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "printed": "96.01.24",
+        "type": "Parts list",
+        "scope": "51 positions"
+      }
+    ]
+  },
+  "parts": [
+    {
+      "id": "JWP-BOM-1",
+      "parentId": "JWP-26-C80-DIN-98516349-83",
+      "position": "1",
+      "hierarchy": [
+        "JWP-26-C80 DIN",
+        "98516349 R02",
+        "1"
+      ],
+      "name": "SET SCREW M12 x 40 DIN 912",
+      "drawingNumber": null,
+      "partNumber": "98500002-15",
+      "quantity": 18,
+      "quantityBasis": "EA per 98516349-83 drawing assembly; applicability to owner unit UNKNOWN",
+      "function": null,
+      "material": "QUALITY 8.8; DELTA-MAGNI",
+      "materialSource": "JWP-OEM-001 PDF p68",
+      "dimensions": null,
+      "source": {
+        "id": "JWP-OEM-001",
+        "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+        "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+        "pdfPage": 68,
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "visualInspected": true
+      },
+      "evidence": "DOCUMENTED",
+      "applicability": "UNVERIFIED",
+      "geometryNodes": [
+        "jwp__cover_bolt_1",
+        "jwp__cover_bolt_2",
+        "jwp__cover_bolt_3",
+        "jwp__cover_bolt_4",
+        "jwp__cover_bolt_5",
+        "jwp__cover_bolt_6",
+        "jwp__cover_bolt_7",
+        "jwp__cover_bolt_8",
+        "jwp__cover_bolt_9",
+        "jwp__cover_bolt_10",
+        "jwp__cover_bolt_11",
+        "jwp__cover_bolt_12",
+        "jwp__cover_bolt_13",
+        "jwp__cover_bolt_14",
+        "jwp__cover_bolt_15",
+        "jwp__cover_bolt_16",
+        "jwp__cover_bolt_17",
+        "jwp__cover_bolt_18"
+      ],
+      "renderedGeometryNodes": 18,
+      "renderedPhysicalInstances": 18,
+      "coverage": "PARTIAL_GEOMETRY"
+    },
+    {
+      "id": "JWP-BOM-2",
+      "parentId": "JWP-26-C80-DIN-98516349-83",
+      "position": "2",
+      "hierarchy": [
+        "JWP-26-C80 DIN",
+        "98516349 R02",
+        "2"
+      ],
+      "name": "WASHER M12",
+      "drawingNumber": null,
+      "partNumber": "98532512-16",
+      "quantity": 18,
+      "quantityBasis": "EA per 98516349-83 drawing assembly; applicability to owner unit UNKNOWN",
+      "function": null,
+      "material": "ISO 683/13/86; TYPE 20A",
+      "materialSource": "JWP-OEM-001 PDF p68",
+      "dimensions": null,
+      "source": {
+        "id": "JWP-OEM-001",
+        "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+        "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+        "pdfPage": 68,
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "visualInspected": true
+      },
+      "evidence": "DOCUMENTED",
+      "applicability": "UNVERIFIED",
+      "geometryNodes": [
+        "jwp__cover_washer_1",
+        "jwp__cover_washer_2",
+        "jwp__cover_washer_3",
+        "jwp__cover_washer_4",
+        "jwp__cover_washer_5",
+        "jwp__cover_washer_6",
+        "jwp__cover_washer_7",
+        "jwp__cover_washer_8",
+        "jwp__cover_washer_9",
+        "jwp__cover_washer_10",
+        "jwp__cover_washer_11",
+        "jwp__cover_washer_12",
+        "jwp__cover_washer_13",
+        "jwp__cover_washer_14",
+        "jwp__cover_washer_15",
+        "jwp__cover_washer_16",
+        "jwp__cover_washer_17",
+        "jwp__cover_washer_18"
+      ],
+      "renderedGeometryNodes": 18,
+      "renderedPhysicalInstances": 18,
+      "coverage": "PARTIAL_GEOMETRY"
+    },
+    {
+      "id": "JWP-BOM-3",
+      "parentId": "JWP-26-C80-DIN-98516349-83",
+      "position": "3",
+      "hierarchy": [
+        "JWP-26-C80 DIN",
+        "98516349 R02",
+        "3"
+      ],
+      "name": "NUT M12 DIN 934",
+      "drawingNumber": null,
+      "partNumber": "98500001-71",
+      "quantity": 18,
+      "quantityBasis": "EA per 98516349-83 drawing assembly; applicability to owner unit UNKNOWN",
+      "function": null,
+      "material": "QUALITY 8.8; DELTA-MAGNI",
+      "materialSource": "JWP-OEM-001 PDF p68",
+      "dimensions": null,
+      "source": {
+        "id": "JWP-OEM-001",
+        "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+        "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+        "pdfPage": 68,
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "visualInspected": true
+      },
+      "evidence": "DOCUMENTED",
+      "applicability": "UNVERIFIED",
+      "geometryNodes": [
+        "jwp__cover_nut_1",
+        "jwp__cover_nut_2",
+        "jwp__cover_nut_3",
+        "jwp__cover_nut_4",
+        "jwp__cover_nut_5",
+        "jwp__cover_nut_6",
+        "jwp__cover_nut_7",
+        "jwp__cover_nut_8",
+        "jwp__cover_nut_9",
+        "jwp__cover_nut_10",
+        "jwp__cover_nut_11",
+        "jwp__cover_nut_12",
+        "jwp__cover_nut_13",
+        "jwp__cover_nut_14",
+        "jwp__cover_nut_15",
+        "jwp__cover_nut_16",
+        "jwp__cover_nut_17",
+        "jwp__cover_nut_18"
+      ],
+      "renderedGeometryNodes": 18,
+      "renderedPhysicalInstances": 18,
+      "coverage": "PARTIAL_GEOMETRY"
+    },
+    {
+      "id": "JWP-BOM-4",
+      "parentId": "JWP-26-C80-DIN-98516349-83",
+      "position": "4",
+      "hierarchy": [
+        "JWP-26-C80 DIN",
+        "98516349 R02",
+        "4"
+      ],
+      "name": "FRONT COVER",
+      "drawingNumber": "98458226",
+      "partNumber": "98458226-80",
+      "quantity": 1,
+      "quantityBasis": "EA per 98516349-83 drawing assembly; applicability to owner unit UNKNOWN",
+      "function": "Menutup ruang vakum; bentuk cover mengikuti siluet drawing, bukan solid CAD OEM.",
+      "material": "Stainless steel",
+      "materialSource": "JWP-OEM-001 PDF p52–53 (family technical data)",
+      "dimensions": null,
+      "source": {
+        "id": "JWP-OEM-001",
+        "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+        "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+        "pdfPage": 68,
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "visualInspected": true
+      },
+      "evidence": "DOCUMENTED",
+      "applicability": "UNVERIFIED",
+      "geometryNodes": [
+        "jwp__cover_shell",
+        "jwp__cover_flange"
+      ],
+      "renderedGeometryNodes": 2,
+      "renderedPhysicalInstances": 1,
+      "coverage": "PARTIAL_GEOMETRY"
+    },
+    {
+      "id": "JWP-BOM-5",
+      "parentId": "JWP-26-C80-DIN-98516349-83",
+      "position": "5",
+      "hierarchy": [
+        "JWP-26-C80 DIN",
+        "98516349 R02",
+        "5"
+      ],
+      "name": "ZINC ANODE",
+      "drawingNumber": "98458033",
+      "partNumber": "98458033-80",
+      "quantity": 2,
+      "quantityBasis": "EA per 98516349-83 drawing assembly; applicability to owner unit UNKNOWN",
+      "function": "Anoda pengorbanan untuk perlindungan korosi; detail lokasi perlu pemeriksaan unit.",
+      "material": null,
+      "materialSource": null,
+      "dimensions": null,
+      "source": {
+        "id": "JWP-OEM-001",
+        "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+        "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+        "pdfPage": 68,
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "visualInspected": true
+      },
+      "evidence": "DOCUMENTED",
+      "applicability": "UNVERIFIED",
+      "geometryNodes": [],
+      "renderedGeometryNodes": 0,
+      "renderedPhysicalInstances": 0,
+      "coverage": "SOURCE_ONLY"
+    },
+    {
+      "id": "JWP-BOM-6",
+      "parentId": "JWP-26-C80-DIN-98516349-83",
+      "position": "6",
+      "hierarchy": [
+        "JWP-26-C80 DIN",
+        "98516349 R02",
+        "6"
+      ],
+      "name": "BRINE PIPE P-26-C80",
+      "drawingNumber": "98458239",
+      "partNumber": "98458239-01",
+      "quantity": 1,
+      "quantityBasis": "EA per 98516349-83 drawing assembly; applicability to owner unit UNKNOWN",
+      "function": "Menghubungkan brine separator ke ejector.",
+      "material": "Red brass",
+      "materialSource": "JWP-OEM-001 PDF p52–53 (family technical data)",
+      "dimensions": null,
+      "source": {
+        "id": "JWP-OEM-001",
+        "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+        "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+        "pdfPage": 68,
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "visualInspected": true
+      },
+      "evidence": "DOCUMENTED",
+      "applicability": "UNVERIFIED",
+      "geometryNodes": [
+        "jwp__brine_pipe"
+      ],
+      "renderedGeometryNodes": 1,
+      "renderedPhysicalInstances": 1,
+      "coverage": "PARTIAL_GEOMETRY"
+    },
+    {
+      "id": "JWP-BOM-7",
+      "parentId": "JWP-26-C80-DIN-98516349-83",
+      "position": "7",
+      "hierarchy": [
+        "JWP-26-C80 DIN",
+        "98516349 R02",
+        "7"
+      ],
+      "name": "NON RETURN FLAP Ø50",
+      "drawingNumber": "98457281",
+      "partNumber": "98435501-01",
+      "quantity": 1,
+      "quantityBasis": "EA per 98516349-83 drawing assembly; applicability to owner unit UNKNOWN",
+      "function": null,
+      "material": null,
+      "materialSource": null,
+      "dimensions": null,
+      "source": {
+        "id": "JWP-OEM-001",
+        "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+        "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+        "pdfPage": 68,
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "visualInspected": true
+      },
+      "evidence": "DOCUMENTED",
+      "applicability": "UNVERIFIED",
+      "geometryNodes": [],
+      "renderedGeometryNodes": 0,
+      "renderedPhysicalInstances": 0,
+      "coverage": "SOURCE_ONLY"
+    },
+    {
+      "id": "JWP-BOM-8",
+      "parentId": "JWP-26-C80-DIN-98516349-83",
+      "position": "8",
+      "hierarchy": [
+        "JWP-26-C80 DIN",
+        "98516349 R02",
+        "8"
+      ],
+      "name": "MOTOR MT 71 B",
+      "drawingNumber": null,
+      "partNumber": "98420313-00",
+      "quantity": 1,
+      "quantityBasis": "EA per 98516349-83 drawing assembly; applicability to owner unit UNKNOWN",
+      "function": "Penggerak freshwater pump; motor bersifat statis pada kandidat ini.",
+      "material": null,
+      "materialSource": null,
+      "dimensions": null,
+      "source": {
+        "id": "JWP-OEM-001",
+        "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+        "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+        "pdfPage": 68,
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "visualInspected": true
+      },
+      "evidence": "DOCUMENTED",
+      "applicability": "UNVERIFIED",
+      "geometryNodes": [
+        "jwp__motor_body",
+        "jwp__motor_end",
+        "jwp__motor_terminal"
+      ],
+      "renderedGeometryNodes": 3,
+      "renderedPhysicalInstances": 1,
+      "coverage": "PARTIAL_GEOMETRY"
+    },
+    {
+      "id": "JWP-BOM-9",
+      "parentId": "JWP-26-C80-DIN-98516349-83",
+      "position": "9",
+      "hierarchy": [
+        "JWP-26-C80 DIN",
+        "98516349 R02",
+        "9"
+      ],
+      "name": "COMBINED BRINE/AIR EJECTOR",
+      "drawingNumber": "984.12200.00",
+      "partNumber": "98412288-00",
+      "quantity": 1,
+      "quantityBasis": "EA per 98516349-83 drawing assembly; applicability to owner unit UNKNOWN",
+      "function": "Mengeluarkan brine dan gas non-condensable dengan air penggerak.",
+      "material": "Housing: Red brass; Nozzle: Stainless steel",
+      "materialSource": "JWP-OEM-001 PDF p52–53 (family technical data)",
+      "dimensions": null,
+      "source": {
+        "id": "JWP-OEM-001",
+        "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+        "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+        "pdfPage": 68,
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "visualInspected": true
+      },
+      "evidence": "DOCUMENTED",
+      "applicability": "UNVERIFIED",
+      "geometryNodes": [
+        "jwp__ejector_housing",
+        "jwp__ejector_throat",
+        "jwp__flange_B7"
+      ],
+      "renderedGeometryNodes": 3,
+      "renderedPhysicalInstances": 1,
+      "coverage": "PARTIAL_GEOMETRY"
+    },
+    {
+      "id": "JWP-BOM-10",
+      "parentId": "JWP-26-C80-DIN-98516349-83",
+      "position": "10",
+      "hierarchy": [
+        "JWP-26-C80 DIN",
+        "98516349 R02",
+        "10"
+      ],
+      "name": "AIR VALVE 1/4 inch BSP",
+      "drawingNumber": "VVS 40 5501 002",
+      "partNumber": "98440939-03",
+      "quantity": 2,
+      "quantityBasis": "EA per 98516349-83 drawing assembly; applicability to owner unit UNKNOWN",
+      "function": null,
+      "material": "BRASS",
+      "materialSource": "JWP-OEM-001 PDF p68",
+      "dimensions": null,
+      "source": {
+        "id": "JWP-OEM-001",
+        "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+        "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+        "pdfPage": 68,
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "visualInspected": true
+      },
+      "evidence": "DOCUMENTED",
+      "applicability": "UNVERIFIED",
+      "geometryNodes": [
+        "jwp__vent_top",
+        "jwp__vent_secondary"
+      ],
+      "renderedGeometryNodes": 2,
+      "renderedPhysicalInstances": 2,
+      "coverage": "PARTIAL_GEOMETRY"
+    },
+    {
+      "id": "JWP-BOM-11",
+      "parentId": "JWP-26-C80-DIN-98516349-83",
+      "position": "11",
+      "hierarchy": [
+        "JWP-26-C80 DIN",
+        "98516349 R02",
+        "11"
+      ],
+      "name": "GASKET FOR FRONT COVER",
+      "drawingNumber": "98458058",
+      "partNumber": "98458058-01",
+      "quantity": 1,
+      "quantityBasis": "EA per 98516349-83 drawing assembly; applicability to owner unit UNKNOWN",
+      "function": "Menyekat sambungan front cover.",
+      "material": null,
+      "materialSource": null,
+      "dimensions": null,
+      "source": {
+        "id": "JWP-OEM-001",
+        "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+        "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+        "pdfPage": 68,
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "visualInspected": true
+      },
+      "evidence": "DOCUMENTED",
+      "applicability": "UNVERIFIED",
+      "geometryNodes": [
+        "jwp__cover_gasket"
+      ],
+      "renderedGeometryNodes": 1,
+      "renderedPhysicalInstances": 1,
+      "coverage": "PARTIAL_GEOMETRY"
+    },
+    {
+      "id": "JWP-BOM-12",
+      "parentId": "JWP-26-C80-DIN-98516349-83",
+      "position": "12",
+      "hierarchy": [
+        "JWP-26-C80 DIN",
+        "98516349 R02",
+        "12"
+      ],
+      "name": "SEPARATOR P-26",
+      "drawingNumber": "98458215",
+      "partNumber": "98458215-01",
+      "quantity": 1,
+      "quantityBasis": "EA per 98516349-83 drawing assembly; applicability to owner unit UNKNOWN",
+      "function": "Ruang pemisahan brine dari uap.",
+      "material": "Red brass",
+      "materialSource": "JWP-OEM-001 PDF p52–53 (family technical data)",
+      "dimensions": null,
+      "source": {
+        "id": "JWP-OEM-001",
+        "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+        "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+        "pdfPage": 68,
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "visualInspected": true
+      },
+      "evidence": "DOCUMENTED",
+      "applicability": "UNVERIFIED",
+      "geometryNodes": [
+        "jwp__separator_back",
+        "jwp__separator_wall",
+        "jwp__separator_flange"
+      ],
+      "renderedGeometryNodes": 3,
+      "renderedPhysicalInstances": 1,
+      "coverage": "PARTIAL_GEOMETRY"
+    },
+    {
+      "id": "JWP-BOM-13",
+      "parentId": "JWP-26-C80-DIN-98516349-83",
+      "position": "13",
+      "hierarchy": [
+        "JWP-26-C80 DIN",
+        "98516349 R02",
+        "13"
+      ],
+      "name": "FLANGE Ø80 DIN",
+      "drawingNumber": "98458068",
+      "partNumber": "98458068-03",
+      "quantity": 3,
+      "quantityBasis": "EA per 98516349-83 drawing assembly; applicability to owner unit UNKNOWN",
+      "function": "Antarmuka sambungan DIN 80 pada unit referensi.",
+      "material": "SG-iron (hot dip galvanized)",
+      "materialSource": "JWP-OEM-001 PDF p52–53 (family technical data)",
+      "dimensions": null,
+      "source": {
+        "id": "JWP-OEM-001",
+        "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+        "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+        "pdfPage": 68,
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "visualInspected": true
+      },
+      "evidence": "DOCUMENTED",
+      "applicability": "UNVERIFIED",
+      "geometryNodes": [
+        "jwp__flange_C1",
+        "jwp__neck_C1",
+        "jwp__flange_C3",
+        "jwp__neck_C3",
+        "jwp__flange_C4",
+        "jwp__neck_C4"
+      ],
+      "renderedGeometryNodes": 6,
+      "renderedPhysicalInstances": 3,
+      "coverage": "PARTIAL_GEOMETRY"
+    },
+    {
+      "id": "JWP-BOM-14",
+      "parentId": "JWP-26-C80-DIN-98516349-83",
+      "position": "14",
+      "hierarchy": [
+        "JWP-26-C80 DIN",
+        "98516349 R02",
+        "14"
+      ],
+      "name": "SEAWATER PIPE FROM CONDENSER",
+      "drawingNumber": "98458112",
+      "partNumber": "98458112-80",
+      "quantity": 1,
+      "quantityBasis": "EA per 98516349-83 drawing assembly; applicability to owner unit UNKNOWN",
+      "function": "Pipa seawater dari condenser; rute visual mengikuti drawing.",
+      "material": "CuNi 90/10",
+      "materialSource": "JWP-OEM-001 PDF p52–53 (family technical data)",
+      "dimensions": null,
+      "source": {
+        "id": "JWP-OEM-001",
+        "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+        "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+        "pdfPage": 68,
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "visualInspected": true
+      },
+      "evidence": "DOCUMENTED",
+      "applicability": "UNVERIFIED",
+      "geometryNodes": [
+        "jwp__seawater_pipe"
+      ],
+      "renderedGeometryNodes": 1,
+      "renderedPhysicalInstances": 1,
+      "coverage": "PARTIAL_GEOMETRY"
+    },
+    {
+      "id": "JWP-BOM-15",
+      "parentId": "JWP-26-C80-DIN-98516349-83",
+      "position": "15",
+      "hierarchy": [
+        "JWP-26-C80 DIN",
+        "98516349 R02",
+        "15"
+      ],
+      "name": "THERMOMETER W/POCKET",
+      "drawingNumber": null,
+      "partNumber": "98430366-00",
+      "quantity": 2,
+      "quantityBasis": "EA per 98516349-83 drawing assembly; applicability to owner unit UNKNOWN",
+      "function": "Pembacaan temperatur melalui pocket.",
+      "material": null,
+      "materialSource": null,
+      "dimensions": null,
+      "source": {
+        "id": "JWP-OEM-001",
+        "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+        "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+        "pdfPage": 68,
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "visualInspected": true
+      },
+      "evidence": "DOCUMENTED",
+      "applicability": "UNVERIFIED",
+      "geometryNodes": [
+        "jwp__thermometer_hot_in",
+        "jwp__thermometer_hot_out"
+      ],
+      "renderedGeometryNodes": 2,
+      "renderedPhysicalInstances": 2,
+      "coverage": "PARTIAL_GEOMETRY"
+    },
+    {
+      "id": "JWP-BOM-16",
+      "parentId": "JWP-26-C80-DIN-98516349-83",
+      "position": "16",
+      "hierarchy": [
+        "JWP-26-C80 DIN",
+        "98516349 R02",
+        "16"
+      ],
+      "name": "WATER METER",
+      "drawingNumber": null,
+      "partNumber": "98542600-03",
+      "quantity": 1,
+      "quantityBasis": "EA per 98516349-83 drawing assembly; applicability to owner unit UNKNOWN",
+      "function": "Pengukuran jumlah freshwater.",
+      "material": null,
+      "materialSource": null,
+      "dimensions": null,
+      "source": {
+        "id": "JWP-OEM-001",
+        "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+        "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+        "pdfPage": 68,
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "visualInspected": true
+      },
+      "evidence": "DOCUMENTED",
+      "applicability": "UNVERIFIED",
+      "geometryNodes": [
+        "jwp__water_meter",
+        "jwp__meter_face"
+      ],
+      "renderedGeometryNodes": 2,
+      "renderedPhysicalInstances": 1,
+      "coverage": "PARTIAL_GEOMETRY"
+    },
+    {
+      "id": "JWP-BOM-17",
+      "parentId": "JWP-26-C80-DIN-98516349-83",
+      "position": "17",
+      "hierarchy": [
+        "JWP-26-C80 DIN",
+        "98516349 R02",
+        "17"
+      ],
+      "name": "NON RETURN VALVE 1/2 inch BSP",
+      "drawingNumber": "98513952",
+      "partNumber": "98435671-00",
+      "quantity": 1,
+      "quantityBasis": "EA per 98516349-83 drawing assembly; applicability to owner unit UNKNOWN",
+      "function": null,
+      "material": "ISO 426/2/83; CU ZN39 PB3",
+      "materialSource": "JWP-OEM-001 PDF p68",
+      "dimensions": null,
+      "source": {
+        "id": "JWP-OEM-001",
+        "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+        "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+        "pdfPage": 68,
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "visualInspected": true
+      },
+      "evidence": "DOCUMENTED",
+      "applicability": "UNVERIFIED",
+      "geometryNodes": [],
+      "renderedGeometryNodes": 0,
+      "renderedPhysicalInstances": 0,
+      "coverage": "SOURCE_ONLY"
+    },
+    {
+      "id": "JWP-BOM-18",
+      "parentId": "JWP-26-C80-DIN-98516349-83",
+      "position": "18",
+      "hierarchy": [
+        "JWP-26-C80 DIN",
+        "98516349 R02",
+        "18"
+      ],
+      "name": "PRESSURE GAUGE 0–600 KPA",
+      "drawingNumber": null,
+      "partNumber": "98430297-00",
+      "quantity": 1,
+      "quantityBasis": "EA per 98516349-83 drawing assembly; applicability to owner unit UNKNOWN",
+      "function": null,
+      "material": null,
+      "materialSource": null,
+      "dimensions": null,
+      "source": {
+        "id": "JWP-OEM-001",
+        "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+        "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+        "pdfPage": 68,
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "visualInspected": true
+      },
+      "evidence": "DOCUMENTED",
+      "applicability": "UNVERIFIED",
+      "geometryNodes": [],
+      "renderedGeometryNodes": 0,
+      "renderedPhysicalInstances": 0,
+      "coverage": "SOURCE_ONLY"
+    },
+    {
+      "id": "JWP-BOM-19",
+      "parentId": "JWP-26-C80-DIN-98516349-83",
+      "position": "19",
+      "hierarchy": [
+        "JWP-26-C80 DIN",
+        "98516349 R02",
+        "19"
+      ],
+      "name": "ELECTRODE FOR NS 10",
+      "drawingNumber": null,
+      "partNumber": "98422500-00",
+      "quantity": 1,
+      "quantityBasis": "EA per 98516349-83 drawing assembly; applicability to owner unit UNKNOWN",
+      "function": "Pengindraan salinitas ke salinometer; rangkaian tidak disimulasikan.",
+      "material": null,
+      "materialSource": null,
+      "dimensions": null,
+      "source": {
+        "id": "JWP-OEM-001",
+        "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+        "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+        "pdfPage": 68,
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "visualInspected": true
+      },
+      "evidence": "DOCUMENTED",
+      "applicability": "UNVERIFIED",
+      "geometryNodes": [
+        "jwp__electrode"
+      ],
+      "renderedGeometryNodes": 1,
+      "renderedPhysicalInstances": 1,
+      "coverage": "PARTIAL_GEOMETRY"
+    },
+    {
+      "id": "JWP-BOM-20",
+      "parentId": "JWP-26-C80-DIN-98516349-83",
+      "position": "20",
+      "hierarchy": [
+        "JWP-26-C80 DIN",
+        "98516349 R02",
+        "20"
+      ],
+      "name": "SAFETY VALVE 1 inch BSP",
+      "drawingNumber": "VVS 43 2240 108",
+      "partNumber": "98435360-00",
+      "quantity": 1,
+      "quantityBasis": "EA per 98516349-83 drawing assembly; applicability to owner unit UNKNOWN",
+      "function": null,
+      "material": "BRASS",
+      "materialSource": "JWP-OEM-001 PDF p68",
+      "dimensions": null,
+      "source": {
+        "id": "JWP-OEM-001",
+        "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+        "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+        "pdfPage": 68,
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "visualInspected": true
+      },
+      "evidence": "DOCUMENTED",
+      "applicability": "UNVERIFIED",
+      "geometryNodes": [
+        "jwp__safety_valve"
+      ],
+      "renderedGeometryNodes": 1,
+      "renderedPhysicalInstances": 1,
+      "coverage": "PARTIAL_GEOMETRY"
+    },
+    {
+      "id": "JWP-BOM-21",
+      "parentId": "JWP-26-C80-DIN-98516349-83",
+      "position": "21",
+      "hierarchy": [
+        "JWP-26-C80 DIN",
+        "98516349 R02",
+        "21"
+      ],
+      "name": "NON RETURN VALVE 1/2 inch BSP",
+      "drawingNumber": "98513951",
+      "partNumber": "98435666-00",
+      "quantity": 1,
+      "quantityBasis": "EA per 98516349-83 drawing assembly; applicability to owner unit UNKNOWN",
+      "function": null,
+      "material": "ISO 426/2/83; CU ZN39 PB3",
+      "materialSource": "JWP-OEM-001 PDF p68",
+      "dimensions": null,
+      "source": {
+        "id": "JWP-OEM-001",
+        "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+        "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+        "pdfPage": 68,
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "visualInspected": true
+      },
+      "evidence": "DOCUMENTED",
+      "applicability": "UNVERIFIED",
+      "geometryNodes": [],
+      "renderedGeometryNodes": 0,
+      "renderedPhysicalInstances": 0,
+      "coverage": "SOURCE_ONLY"
+    },
+    {
+      "id": "JWP-BOM-22",
+      "parentId": "JWP-26-C80-DIN-98516349-83",
+      "position": "22",
+      "hierarchy": [
+        "JWP-26-C80 DIN",
+        "98516349 R02",
+        "22"
+      ],
+      "name": "VACUUM PIPE",
+      "drawingNumber": "98458295",
+      "partNumber": "98458295-80",
+      "quantity": 1,
+      "quantityBasis": "EA per 98516349-83 drawing assembly; applicability to owner unit UNKNOWN",
+      "function": "Sambungan gas/vakum; rute diestimasi dari tampak drawing.",
+      "material": null,
+      "materialSource": null,
+      "dimensions": null,
+      "source": {
+        "id": "JWP-OEM-001",
+        "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+        "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+        "pdfPage": 68,
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "visualInspected": true
+      },
+      "evidence": "DOCUMENTED",
+      "applicability": "UNVERIFIED",
+      "geometryNodes": [
+        "jwp__vacuum_pipe"
+      ],
+      "renderedGeometryNodes": 1,
+      "renderedPhysicalInstances": 1,
+      "coverage": "PARTIAL_GEOMETRY"
+    },
+    {
+      "id": "JWP-BOM-23",
+      "parentId": "JWP-26-C80-DIN-98516349-83",
+      "position": "23",
+      "hierarchy": [
+        "JWP-26-C80 DIN",
+        "98516349 R02",
+        "23"
+      ],
+      "name": "FRESHWATER PIPE TO PUMP",
+      "drawingNumber": "98458069",
+      "partNumber": "98458069-80",
+      "quantity": 1,
+      "quantityBasis": "EA per 98516349-83 drawing assembly; applicability to owner unit UNKNOWN",
+      "function": "Menyalurkan kondensat menuju freshwater pump.",
+      "material": "CuNi 90/10",
+      "materialSource": "JWP-OEM-001 PDF p52–53 (family technical data)",
+      "dimensions": null,
+      "source": {
+        "id": "JWP-OEM-001",
+        "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+        "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+        "pdfPage": 68,
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "visualInspected": true
+      },
+      "evidence": "DOCUMENTED",
+      "applicability": "UNVERIFIED",
+      "geometryNodes": [
+        "jwp__pump_suction"
+      ],
+      "renderedGeometryNodes": 1,
+      "renderedPhysicalInstances": 1,
+      "coverage": "PARTIAL_GEOMETRY"
+    },
+    {
+      "id": "JWP-BOM-24",
+      "parentId": "JWP-26-C80-DIN-98516349-83",
+      "position": "24",
+      "hierarchy": [
+        "JWP-26-C80 DIN",
+        "98516349 R02",
+        "24"
+      ],
+      "name": "SPRING LOADED VALVE MVF-25-2.5",
+      "drawingNumber": "984.35177.00",
+      "partNumber": "98435177-00",
+      "quantity": 1,
+      "quantityBasis": "EA per 98516349-83 drawing assembly; applicability to owner unit UNKNOWN",
+      "function": null,
+      "material": null,
+      "materialSource": null,
+      "dimensions": null,
+      "source": {
+        "id": "JWP-OEM-001",
+        "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+        "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+        "pdfPage": 69,
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "visualInspected": true
+      },
+      "evidence": "DOCUMENTED",
+      "applicability": "UNVERIFIED",
+      "geometryNodes": [],
+      "renderedGeometryNodes": 0,
+      "renderedPhysicalInstances": 0,
+      "coverage": "SOURCE_ONLY"
+    },
+    {
+      "id": "JWP-BOM-25",
+      "parentId": "JWP-26-C80-DIN-98516349-83",
+      "position": "25",
+      "hierarchy": [
+        "JWP-26-C80 DIN",
+        "98516349 R02",
+        "25"
+      ],
+      "name": "PRESSURE GAUGE 0–300 KPA",
+      "drawingNumber": null,
+      "partNumber": "98430298-00",
+      "quantity": 1,
+      "quantityBasis": "EA per 98516349-83 drawing assembly; applicability to owner unit UNKNOWN",
+      "function": null,
+      "material": null,
+      "materialSource": null,
+      "dimensions": null,
+      "source": {
+        "id": "JWP-OEM-001",
+        "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+        "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+        "pdfPage": 69,
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "visualInspected": true
+      },
+      "evidence": "DOCUMENTED",
+      "applicability": "UNVERIFIED",
+      "geometryNodes": [
+        "jwp__fw_gauge_body",
+        "jwp__fw_gauge_face"
+      ],
+      "renderedGeometryNodes": 2,
+      "renderedPhysicalInstances": 1,
+      "coverage": "PARTIAL_GEOMETRY"
+    },
+    {
+      "id": "JWP-BOM-26",
+      "parentId": "JWP-26-C80-DIN-98516349-83",
+      "position": "26",
+      "hierarchy": [
+        "JWP-26-C80 DIN",
+        "98516349 R02",
+        "26"
+      ],
+      "name": "FRESHWATER PIPE FROM PUMP",
+      "drawingNumber": "98512699",
+      "partNumber": "98512699-80",
+      "quantity": 1,
+      "quantityBasis": "EA per 98516349-83 drawing assembly; applicability to owner unit UNKNOWN",
+      "function": "Jalur discharge freshwater pump.",
+      "material": "CuNi 90/10",
+      "materialSource": "JWP-OEM-001 PDF p52–53 (family technical data)",
+      "dimensions": null,
+      "source": {
+        "id": "JWP-OEM-001",
+        "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+        "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+        "pdfPage": 69,
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "visualInspected": true
+      },
+      "evidence": "DOCUMENTED",
+      "applicability": "UNVERIFIED",
+      "geometryNodes": [
+        "jwp__pump_discharge"
+      ],
+      "renderedGeometryNodes": 1,
+      "renderedPhysicalInstances": 1,
+      "coverage": "PARTIAL_GEOMETRY"
+    },
+    {
+      "id": "JWP-BOM-27",
+      "parentId": "JWP-26-C80-DIN-98516349-83",
+      "position": "27",
+      "hierarchy": [
+        "JWP-26-C80 DIN",
+        "98516349 R02",
+        "27"
+      ],
+      "name": "SPRING LOADED VALVE MV-15-1.0",
+      "drawingNumber": "984.35166.00",
+      "partNumber": "98435166-00",
+      "quantity": 1,
+      "quantityBasis": "EA per 98516349-83 drawing assembly; applicability to owner unit UNKNOWN",
+      "function": null,
+      "material": "BRONZE",
+      "materialSource": "JWP-OEM-001 PDF p69",
+      "dimensions": null,
+      "source": {
+        "id": "JWP-OEM-001",
+        "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+        "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+        "pdfPage": 69,
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "visualInspected": true
+      },
+      "evidence": "DOCUMENTED",
+      "applicability": "UNVERIFIED",
+      "geometryNodes": [],
+      "renderedGeometryNodes": 0,
+      "renderedPhysicalInstances": 0,
+      "coverage": "SOURCE_ONLY"
+    },
+    {
+      "id": "JWP-BOM-28",
+      "parentId": "JWP-26-C80-DIN-98516349-83",
+      "position": "28",
+      "hierarchy": [
+        "JWP-26-C80 DIN",
+        "98516349 R02",
+        "28"
+      ],
+      "name": "BALL VALVE 1/2 inch BSP",
+      "drawingNumber": null,
+      "partNumber": "98435683-00",
+      "quantity": 1,
+      "quantityBasis": "EA per 98516349-83 drawing assembly; applicability to owner unit UNKNOWN",
+      "function": null,
+      "material": null,
+      "materialSource": null,
+      "dimensions": null,
+      "source": {
+        "id": "JWP-OEM-001",
+        "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+        "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+        "pdfPage": 69,
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "visualInspected": true
+      },
+      "evidence": "DOCUMENTED",
+      "applicability": "UNVERIFIED",
+      "geometryNodes": [],
+      "renderedGeometryNodes": 0,
+      "renderedPhysicalInstances": 0,
+      "coverage": "SOURCE_ONLY"
+    },
+    {
+      "id": "JWP-BOM-29",
+      "parentId": "JWP-26-C80-DIN-98516349-83",
+      "position": "29",
+      "hierarchy": [
+        "JWP-26-C80 DIN",
+        "98516349 R02",
+        "29"
+      ],
+      "name": "FRESHWATER PUMP",
+      "drawingNumber": "984.10230.00",
+      "partNumber": "98410231-00",
+      "quantity": 1,
+      "quantityBasis": "EA per 98516349-83 drawing assembly; applicability to owner unit UNKNOWN",
+      "function": "Mengambil freshwater dari condenser.",
+      "material": null,
+      "materialSource": null,
+      "dimensions": null,
+      "source": {
+        "id": "JWP-OEM-001",
+        "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+        "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+        "pdfPage": 69,
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "visualInspected": true
+      },
+      "evidence": "DOCUMENTED",
+      "applicability": "UNVERIFIED",
+      "geometryNodes": [
+        "jwp__fw_pump"
+      ],
+      "renderedGeometryNodes": 1,
+      "renderedPhysicalInstances": 1,
+      "coverage": "PARTIAL_GEOMETRY"
+    },
+    {
+      "id": "JWP-BOM-30",
+      "parentId": "JWP-26-C80-DIN-98516349-83",
+      "position": "30",
+      "hierarchy": [
+        "JWP-26-C80 DIN",
+        "98516349 R02",
+        "30"
+      ],
+      "name": "COMPOUND GAUGE -100–+200 KPA",
+      "drawingNumber": null,
+      "partNumber": "98430308-00",
+      "quantity": 1,
+      "quantityBasis": "EA per 98516349-83 drawing assembly; applicability to owner unit UNKNOWN",
+      "function": null,
+      "material": null,
+      "materialSource": null,
+      "dimensions": null,
+      "source": {
+        "id": "JWP-OEM-001",
+        "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+        "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+        "pdfPage": 69,
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "visualInspected": true
+      },
+      "evidence": "DOCUMENTED",
+      "applicability": "UNVERIFIED",
+      "geometryNodes": [
+        "jwp__vacuum_gauge_body",
+        "jwp__vacuum_gauge_face"
+      ],
+      "renderedGeometryNodes": 2,
+      "renderedPhysicalInstances": 1,
+      "coverage": "PARTIAL_GEOMETRY"
+    },
+    {
+      "id": "JWP-BOM-31",
+      "parentId": "JWP-26-C80-DIN-98516349-83",
+      "position": "31",
+      "hierarchy": [
+        "JWP-26-C80 DIN",
+        "98516349 R02",
+        "31"
+      ],
+      "name": "PIPE FOR FEED WATER",
+      "drawingNumber": "98458070",
+      "partNumber": "98458070-80",
+      "quantity": 1,
+      "quantityBasis": "EA per 98516349-83 drawing assembly; applicability to owner unit UNKNOWN",
+      "function": "Jalur feed water menuju evaporator.",
+      "material": null,
+      "materialSource": null,
+      "dimensions": null,
+      "source": {
+        "id": "JWP-OEM-001",
+        "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+        "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+        "pdfPage": 69,
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "visualInspected": true
+      },
+      "evidence": "DOCUMENTED",
+      "applicability": "UNVERIFIED",
+      "geometryNodes": [
+        "jwp__feed_water_pipe"
+      ],
+      "renderedGeometryNodes": 1,
+      "renderedPhysicalInstances": 1,
+      "coverage": "PARTIAL_GEOMETRY"
+    },
+    {
+      "id": "JWP-BOM-32",
+      "parentId": "JWP-26-C80-DIN-98516349-83",
+      "position": "32",
+      "hierarchy": [
+        "JWP-26-C80 DIN",
+        "98516349 R02",
+        "32"
+      ],
+      "name": "SIGHT GLASS INCL. GASKET",
+      "drawingNumber": "98457862",
+      "partNumber": "98457862-81",
+      "quantity": 1,
+      "quantityBasis": "EA per 98516349-83 drawing assembly; applicability to owner unit UNKNOWN",
+      "function": "Pengamatan ejector flow; kandidat tanpa pembacaan operasi.",
+      "material": null,
+      "materialSource": null,
+      "dimensions": null,
+      "source": {
+        "id": "JWP-OEM-001",
+        "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+        "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+        "pdfPage": 69,
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "visualInspected": true
+      },
+      "evidence": "DOCUMENTED",
+      "applicability": "UNVERIFIED",
+      "geometryNodes": [],
+      "renderedGeometryNodes": 0,
+      "renderedPhysicalInstances": 0,
+      "coverage": "SOURCE_ONLY"
+    },
+    {
+      "id": "JWP-BOM-33",
+      "parentId": "JWP-26-C80-DIN-98516349-83",
+      "position": "33",
+      "hierarchy": [
+        "JWP-26-C80 DIN",
+        "98516349 R02",
+        "33"
+      ],
+      "name": "GASKET",
+      "drawingNumber": "98457861",
+      "partNumber": "98457861-01",
+      "quantity": 2,
+      "quantityBasis": "EA per 98516349-83 drawing assembly; applicability to owner unit UNKNOWN",
+      "function": null,
+      "material": null,
+      "materialSource": null,
+      "dimensions": null,
+      "source": {
+        "id": "JWP-OEM-001",
+        "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+        "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+        "pdfPage": 69,
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "visualInspected": true
+      },
+      "evidence": "DOCUMENTED",
+      "applicability": "UNVERIFIED",
+      "geometryNodes": [],
+      "renderedGeometryNodes": 0,
+      "renderedPhysicalInstances": 0,
+      "coverage": "SOURCE_ONLY"
+    },
+    {
+      "id": "JWP-BOM-34",
+      "parentId": "JWP-26-C80-DIN-98516349-83",
+      "position": "34",
+      "hierarchy": [
+        "JWP-26-C80 DIN",
+        "98516349 R02",
+        "34"
+      ],
+      "name": "SCREW M6 x16 (SET)",
+      "drawingNumber": "HFC1790",
+      "partNumber": "98440906-19",
+      "quantity": 4,
+      "quantityBasis": "EA per 98516349-83 drawing assembly; applicability to owner unit UNKNOWN",
+      "function": null,
+      "material": "ISO 683/13/86; TYPE 20A",
+      "materialSource": "JWP-OEM-001 PDF p69",
+      "dimensions": null,
+      "source": {
+        "id": "JWP-OEM-001",
+        "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+        "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+        "pdfPage": 69,
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "visualInspected": true
+      },
+      "evidence": "DOCUMENTED",
+      "applicability": "UNVERIFIED",
+      "geometryNodes": [],
+      "renderedGeometryNodes": 0,
+      "renderedPhysicalInstances": 0,
+      "coverage": "SOURCE_ONLY"
+    },
+    {
+      "id": "JWP-BOM-35",
+      "parentId": "JWP-26-C80-DIN-98516349-83",
+      "position": "35",
+      "hierarchy": [
+        "JWP-26-C80 DIN",
+        "98516349 R02",
+        "35"
+      ],
+      "name": "PRESSURE GAUGE COCK 1/4 inch BSP",
+      "drawingNumber": "EV5100-8",
+      "partNumber": "98435533-00",
+      "quantity": 1,
+      "quantityBasis": "EA per 98516349-83 drawing assembly; applicability to owner unit UNKNOWN",
+      "function": null,
+      "material": null,
+      "materialSource": null,
+      "dimensions": null,
+      "source": {
+        "id": "JWP-OEM-001",
+        "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+        "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+        "pdfPage": 69,
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "visualInspected": true
+      },
+      "evidence": "DOCUMENTED",
+      "applicability": "UNVERIFIED",
+      "geometryNodes": [],
+      "renderedGeometryNodes": 0,
+      "renderedPhysicalInstances": 0,
+      "coverage": "SOURCE_ONLY"
+    },
+    {
+      "id": "JWP-BOM-36",
+      "parentId": "JWP-26-C80-DIN-98516349-83",
+      "position": "36",
+      "hierarchy": [
+        "JWP-26-C80 DIN",
+        "98516349 R02",
+        "36"
+      ],
+      "name": "SOLENOID VALVE 1/2 inch",
+      "drawingNumber": "984.23482.0",
+      "partNumber": "98423486-00",
+      "quantity": 1,
+      "quantityBasis": "EA per 98516349-83 drawing assembly; applicability to owner unit UNKNOWN",
+      "function": "Katup dump freshwater; keadaan operasi tidak dimodelkan.",
+      "material": null,
+      "materialSource": null,
+      "dimensions": null,
+      "source": {
+        "id": "JWP-OEM-001",
+        "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+        "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+        "pdfPage": 69,
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "visualInspected": true
+      },
+      "evidence": "DOCUMENTED",
+      "applicability": "UNVERIFIED",
+      "geometryNodes": [
+        "jwp__solenoid"
+      ],
+      "renderedGeometryNodes": 1,
+      "renderedPhysicalInstances": 1,
+      "coverage": "PARTIAL_GEOMETRY"
+    },
+    {
+      "id": "JWP-BOM-37",
+      "parentId": "JWP-26-C80-DIN-98516349-83",
+      "position": "37",
+      "hierarchy": [
+        "JWP-26-C80 DIN",
+        "98516349 R02",
+        "37"
+      ],
+      "name": "BED FRAME",
+      "drawingNumber": "98512705",
+      "partNumber": "98512705-80",
+      "quantity": 1,
+      "quantityBasis": "EA per 98516349-83 drawing assembly; applicability to owner unit UNKNOWN",
+      "function": "Menopang distiller dan peralatan terpasang.",
+      "material": "Steel (painted)",
+      "materialSource": "JWP-OEM-001 PDF p52–53 (family technical data)",
+      "dimensions": null,
+      "source": {
+        "id": "JWP-OEM-001",
+        "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+        "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+        "pdfPage": 69,
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "visualInspected": true
+      },
+      "evidence": "DOCUMENTED",
+      "applicability": "UNVERIFIED",
+      "geometryNodes": [
+        "jwp__frame_base_left",
+        "jwp__frame_base_right",
+        "jwp__frame_crossbeam",
+        "jwp__frame_side_left",
+        "jwp__frame_side_right"
+      ],
+      "renderedGeometryNodes": 5,
+      "renderedPhysicalInstances": 1,
+      "coverage": "PARTIAL_GEOMETRY"
+    },
+    {
+      "id": "JWP-BOM-38",
+      "parentId": "JWP-26-C80-DIN-98516349-83",
+      "position": "38",
+      "hierarchy": [
+        "JWP-26-C80 DIN",
+        "98516349 R02",
+        "38"
+      ],
+      "name": "SET SCREW M16 x40 DIN912",
+      "drawingNumber": null,
+      "partNumber": "98500002-16",
+      "quantity": 12,
+      "quantityBasis": "EA per 98516349-83 drawing assembly; applicability to owner unit UNKNOWN",
+      "function": null,
+      "material": "QUALITY 8.8; DELTA-MAGNI",
+      "materialSource": "JWP-OEM-001 PDF p69",
+      "dimensions": null,
+      "source": {
+        "id": "JWP-OEM-001",
+        "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+        "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+        "pdfPage": 69,
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "visualInspected": true
+      },
+      "evidence": "DOCUMENTED",
+      "applicability": "UNVERIFIED",
+      "geometryNodes": [],
+      "renderedGeometryNodes": 0,
+      "renderedPhysicalInstances": 0,
+      "coverage": "SOURCE_ONLY"
+    },
+    {
+      "id": "JWP-BOM-39",
+      "parentId": "JWP-26-C80-DIN-98516349-83",
+      "position": "39",
+      "hierarchy": [
+        "JWP-26-C80 DIN",
+        "98516349 R02",
+        "39"
+      ],
+      "name": "RUBBER SLEEVE",
+      "drawingNumber": "98458085",
+      "partNumber": "98458085-01",
+      "quantity": 2,
+      "quantityBasis": "EA per 98516349-83 drawing assembly; applicability to owner unit UNKNOWN",
+      "function": null,
+      "material": null,
+      "materialSource": null,
+      "dimensions": null,
+      "source": {
+        "id": "JWP-OEM-001",
+        "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+        "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+        "pdfPage": 69,
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "visualInspected": true
+      },
+      "evidence": "DOCUMENTED",
+      "applicability": "UNVERIFIED",
+      "geometryNodes": [],
+      "renderedGeometryNodes": 0,
+      "renderedPhysicalInstances": 0,
+      "coverage": "SOURCE_ONLY"
+    },
+    {
+      "id": "JWP-BOM-40",
+      "parentId": "JWP-26-C80-DIN-98516349-83",
+      "position": "40",
+      "hierarchy": [
+        "JWP-26-C80 DIN",
+        "98516349 R02",
+        "40"
+      ],
+      "name": "RUBBER SLEEVE",
+      "drawingNumber": "98458120",
+      "partNumber": "98458120-01",
+      "quantity": 1,
+      "quantityBasis": "EA per 98516349-83 drawing assembly; applicability to owner unit UNKNOWN",
+      "function": null,
+      "material": null,
+      "materialSource": null,
+      "dimensions": null,
+      "source": {
+        "id": "JWP-OEM-001",
+        "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+        "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+        "pdfPage": 69,
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "visualInspected": true
+      },
+      "evidence": "DOCUMENTED",
+      "applicability": "UNVERIFIED",
+      "geometryNodes": [],
+      "renderedGeometryNodes": 0,
+      "renderedPhysicalInstances": 0,
+      "coverage": "SOURCE_ONLY"
+    },
+    {
+      "id": "JWP-BOM-41",
+      "parentId": "JWP-26-C80-DIN-98516349-83",
+      "position": "41",
+      "hierarchy": [
+        "JWP-26-C80 DIN",
+        "98516349 R02",
+        "41"
+      ],
+      "name": "STUD BOLT M16 x43",
+      "drawingNumber": "98458183",
+      "partNumber": "98458183-01",
+      "quantity": 4,
+      "quantityBasis": "EA per 98516349-83 drawing assembly; applicability to owner unit UNKNOWN",
+      "function": null,
+      "material": null,
+      "materialSource": null,
+      "dimensions": null,
+      "source": {
+        "id": "JWP-OEM-001",
+        "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+        "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+        "pdfPage": 69,
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "visualInspected": true
+      },
+      "evidence": "DOCUMENTED",
+      "applicability": "UNVERIFIED",
+      "geometryNodes": [],
+      "renderedGeometryNodes": 0,
+      "renderedPhysicalInstances": 0,
+      "coverage": "SOURCE_ONLY"
+    },
+    {
+      "id": "JWP-BOM-42",
+      "parentId": "JWP-26-C80-DIN-98516349-83",
+      "position": "42",
+      "hierarchy": [
+        "JWP-26-C80 DIN",
+        "98516349 R02",
+        "42"
+      ],
+      "name": "HEAT EXCHANGER-CONDENSER",
+      "drawingNumber": null,
+      "partNumber": null,
+      "quantity": null,
+      "quantityBasis": "UNKNOWN: printed .00000 is a specification reference, not zero installed parts",
+      "function": "Rakitan condenser: uap melepas panas ke seawater dan mengembun.",
+      "material": "Plates: Titanium",
+      "materialSource": "JWP-OEM-001 PDF p52–53 (family technical data)",
+      "dimensions": null,
+      "source": {
+        "id": "JWP-OEM-001",
+        "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+        "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+        "pdfPage": 69,
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "visualInspected": true
+      },
+      "evidence": "DOCUMENTED",
+      "applicability": "UNVERIFIED",
+      "geometryNodes": [
+        "jwp__condenser_pack"
+      ],
+      "sourcePrintedQuantity": ".00000; SEE SPECIFIC.K",
+      "renderedGeometryNodes": 1,
+      "renderedPhysicalInstances": 1,
+      "coverage": "PARTIAL_GEOMETRY"
+    },
+    {
+      "id": "JWP-BOM-43",
+      "parentId": "JWP-26-C80-DIN-98516349-83",
+      "position": "43",
+      "hierarchy": [
+        "JWP-26-C80 DIN",
+        "98516349 R02",
+        "43"
+      ],
+      "name": "ORIFICE D=10,9 (FEEDWATER)",
+      "drawingNumber": "98457863",
+      "partNumber": "98457863-20",
+      "quantity": 1,
+      "quantityBasis": "EA per 98516349-83 drawing assembly; applicability to owner unit UNKNOWN",
+      "function": "Orifice feed water; ukuran 10,9 mm berlaku pada parts list referensi.",
+      "material": null,
+      "materialSource": null,
+      "dimensions": {
+        "orificeDiameter": 10.9,
+        "unit": "mm"
+      },
+      "source": {
+        "id": "JWP-OEM-001",
+        "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+        "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+        "pdfPage": 69,
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "visualInspected": true
+      },
+      "evidence": "DOCUMENTED",
+      "applicability": "UNVERIFIED",
+      "geometryNodes": [],
+      "renderedGeometryNodes": 0,
+      "renderedPhysicalInstances": 0,
+      "coverage": "SOURCE_ONLY"
+    },
+    {
+      "id": "JWP-BOM-44",
+      "parentId": "JWP-26-C80-DIN-98516349-83",
+      "position": "44",
+      "hierarchy": [
+        "JWP-26-C80 DIN",
+        "98516349 R02",
+        "44"
+      ],
+      "name": "RUBBER SLEEVE",
+      "drawingNumber": "98458084",
+      "partNumber": "98458084-01",
+      "quantity": 1,
+      "quantityBasis": "EA per 98516349-83 drawing assembly; applicability to owner unit UNKNOWN",
+      "function": null,
+      "material": null,
+      "materialSource": null,
+      "dimensions": null,
+      "source": {
+        "id": "JWP-OEM-001",
+        "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+        "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+        "pdfPage": 69,
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "visualInspected": true
+      },
+      "evidence": "DOCUMENTED",
+      "applicability": "UNVERIFIED",
+      "geometryNodes": [],
+      "renderedGeometryNodes": 0,
+      "renderedPhysicalInstances": 0,
+      "coverage": "SOURCE_ONLY"
+    },
+    {
+      "id": "JWP-BOM-45",
+      "parentId": "JWP-26-C80-DIN-98516349-83",
+      "position": "45",
+      "hierarchy": [
+        "JWP-26-C80 DIN",
+        "98516349 R02",
+        "45"
+      ],
+      "name": "HEAT EXCHANGER-EVAPORATOR",
+      "drawingNumber": null,
+      "partNumber": null,
+      "quantity": null,
+      "quantityBasis": "UNKNOWN: printed .00000 is a specification reference, not zero installed parts",
+      "function": "Rakitan evaporator: feed water menerima panas dari jacket water.",
+      "material": "Plates: Titanium",
+      "materialSource": "JWP-OEM-001 PDF p52–53 (family technical data)",
+      "dimensions": null,
+      "source": {
+        "id": "JWP-OEM-001",
+        "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+        "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+        "pdfPage": 69,
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "visualInspected": true
+      },
+      "evidence": "DOCUMENTED",
+      "applicability": "UNVERIFIED",
+      "geometryNodes": [
+        "jwp__evaporator_pack"
+      ],
+      "sourcePrintedQuantity": ".00000; SEE SPECIFIC.E",
+      "renderedGeometryNodes": 1,
+      "renderedPhysicalInstances": 1,
+      "coverage": "PARTIAL_GEOMETRY"
+    },
+    {
+      "id": "JWP-BOM-46",
+      "parentId": "JWP-26-C80-DIN-98516349-83",
+      "position": "46",
+      "hierarchy": [
+        "JWP-26-C80 DIN",
+        "98516349 R02",
+        "46"
+      ],
+      "name": "CLAMPING BOLT L=435",
+      "drawingNumber": "98458083",
+      "partNumber": "98458083-04",
+      "quantity": 8,
+      "quantityBasis": "EA per 98516349-83 drawing assembly; applicability to owner unit UNKNOWN",
+      "function": "Menjepit plate pack; panjang katalog 435 mm.",
+      "material": "ISO 683/13/86; TYPE 20A",
+      "materialSource": "JWP-OEM-001 PDF p69",
+      "dimensions": {
+        "length": 435,
+        "unit": "mm"
+      },
+      "source": {
+        "id": "JWP-OEM-001",
+        "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+        "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+        "pdfPage": 69,
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "visualInspected": true
+      },
+      "evidence": "DOCUMENTED",
+      "applicability": "UNVERIFIED",
+      "geometryNodes": [
+        "jwp__condenser_clamp_0",
+        "jwp__condenser_clamp_1",
+        "jwp__condenser_clamp_2",
+        "jwp__condenser_clamp_3",
+        "jwp__evaporator_clamp_0",
+        "jwp__evaporator_clamp_1",
+        "jwp__evaporator_clamp_2",
+        "jwp__evaporator_clamp_3"
+      ],
+      "renderedGeometryNodes": 8,
+      "renderedPhysicalInstances": 8,
+      "coverage": "PARTIAL_GEOMETRY"
+    },
+    {
+      "id": "JWP-BOM-47",
+      "parentId": "JWP-26-C80-DIN-98516349-83",
+      "position": "47",
+      "hierarchy": [
+        "JWP-26-C80 DIN",
+        "98516349 R02",
+        "47"
+      ],
+      "name": "WASHER M24",
+      "drawingNumber": null,
+      "partNumber": "98532510-28",
+      "quantity": 8,
+      "quantityBasis": "EA per 98516349-83 drawing assembly; applicability to owner unit UNKNOWN",
+      "function": null,
+      "material": "ISO 683/13/86; TYPE 20A",
+      "materialSource": "JWP-OEM-001 PDF p70",
+      "dimensions": null,
+      "source": {
+        "id": "JWP-OEM-001",
+        "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+        "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+        "pdfPage": 70,
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "visualInspected": true
+      },
+      "evidence": "DOCUMENTED",
+      "applicability": "UNVERIFIED",
+      "geometryNodes": [
+        "jwp__condenser_washer_0",
+        "jwp__condenser_washer_1",
+        "jwp__condenser_washer_2",
+        "jwp__condenser_washer_3",
+        "jwp__evaporator_washer_0",
+        "jwp__evaporator_washer_1",
+        "jwp__evaporator_washer_2",
+        "jwp__evaporator_washer_3"
+      ],
+      "renderedGeometryNodes": 8,
+      "renderedPhysicalInstances": 8,
+      "coverage": "PARTIAL_GEOMETRY"
+    },
+    {
+      "id": "JWP-BOM-48",
+      "parentId": "JWP-26-C80-DIN-98516349-83",
+      "position": "48",
+      "hierarchy": [
+        "JWP-26-C80 DIN",
+        "98516349 R02",
+        "48"
+      ],
+      "name": "NUT M24",
+      "drawingNumber": "98457822",
+      "partNumber": "98457822-01",
+      "quantity": 8,
+      "quantityBasis": "EA per 98516349-83 drawing assembly; applicability to owner unit UNKNOWN",
+      "function": null,
+      "material": null,
+      "materialSource": null,
+      "dimensions": null,
+      "source": {
+        "id": "JWP-OEM-001",
+        "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+        "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+        "pdfPage": 70,
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "visualInspected": true
+      },
+      "evidence": "DOCUMENTED",
+      "applicability": "UNVERIFIED",
+      "geometryNodes": [
+        "jwp__condenser_nut_0",
+        "jwp__condenser_nut_1",
+        "jwp__condenser_nut_2",
+        "jwp__condenser_nut_3",
+        "jwp__evaporator_nut_0",
+        "jwp__evaporator_nut_1",
+        "jwp__evaporator_nut_2",
+        "jwp__evaporator_nut_3"
+      ],
+      "renderedGeometryNodes": 8,
+      "renderedPhysicalInstances": 8,
+      "coverage": "PARTIAL_GEOMETRY"
+    },
+    {
+      "id": "JWP-BOM-49",
+      "parentId": "JWP-26-C80-DIN-98516349-83",
+      "position": "49",
+      "hierarchy": [
+        "JWP-26-C80 DIN",
+        "98516349 R02",
+        "49"
+      ],
+      "name": "SUPPORTING SHAFT L=435",
+      "drawingNumber": "98458182",
+      "partNumber": "98458182-04",
+      "quantity": 4,
+      "quantityBasis": "EA per 98516349-83 drawing assembly; applicability to owner unit UNKNOWN",
+      "function": "Mendukung plate pack; panjang katalog 435 mm.",
+      "material": "ISO 683/13/74; TYPE 11",
+      "materialSource": "JWP-OEM-001 PDF p70",
+      "dimensions": {
+        "length": 435,
+        "unit": "mm"
+      },
+      "source": {
+        "id": "JWP-OEM-001",
+        "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+        "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+        "pdfPage": 70,
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "visualInspected": true
+      },
+      "evidence": "DOCUMENTED",
+      "applicability": "UNVERIFIED",
+      "geometryNodes": [
+        "jwp__condenser_support_0",
+        "jwp__condenser_support_1",
+        "jwp__evaporator_support_0",
+        "jwp__evaporator_support_1"
+      ],
+      "renderedGeometryNodes": 4,
+      "renderedPhysicalInstances": 4,
+      "coverage": "PARTIAL_GEOMETRY"
+    },
+    {
+      "id": "JWP-BOM-50",
+      "parentId": "JWP-26-C80-DIN-98516349-83",
+      "position": "50",
+      "hierarchy": [
+        "JWP-26-C80 DIN",
+        "98516349 R02",
+        "50"
+      ],
+      "name": "PRESSURE PLATE",
+      "drawingNumber": "98458024",
+      "partNumber": "98458024-01",
+      "quantity": 2,
+      "quantityBasis": "EA per 98516349-83 drawing assembly; applicability to owner unit UNKNOWN",
+      "function": "Meneruskan gaya penjepit pada plate pack.",
+      "material": "Stainless steel",
+      "materialSource": "JWP-OEM-001 PDF p52–53 (family technical data)",
+      "dimensions": null,
+      "source": {
+        "id": "JWP-OEM-001",
+        "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+        "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+        "pdfPage": 70,
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "visualInspected": true
+      },
+      "evidence": "DOCUMENTED",
+      "applicability": "UNVERIFIED",
+      "geometryNodes": [
+        "jwp__condenser_pressure_plate",
+        "jwp__evaporator_pressure_plate"
+      ],
+      "renderedGeometryNodes": 2,
+      "renderedPhysicalInstances": 2,
+      "coverage": "PARTIAL_GEOMETRY"
+    },
+    {
+      "id": "JWP-BOM-51",
+      "parentId": "JWP-26-C80-DIN-98516349-83",
+      "position": "51",
+      "hierarchy": [
+        "JWP-26-C80 DIN",
+        "98516349 R02",
+        "51"
+      ],
+      "name": "DEMISTER",
+      "drawingNumber": "98458238",
+      "partNumber": "98458238-80",
+      "quantity": 1,
+      "quantityBasis": "EA per 98516349-83 drawing assembly; applicability to owner unit UNKNOWN",
+      "function": "Menahan droplet brine sebelum uap menuju condenser.",
+      "material": "Stainless steel",
+      "materialSource": "JWP-OEM-001 PDF p52–53 (family technical data)",
+      "dimensions": null,
+      "source": {
+        "id": "JWP-OEM-001",
+        "sha256": "6dc997c5e0d1fa497961fc08cad4870e43462382c9fac70fb1caf05f10c57d07",
+        "url": "https://www.fornaes.com/media/zuhn2bsz/1d-fresh-water-generator-alfa-laval-93.pdf",
+        "pdfPage": 70,
+        "drawing": "98516349 R02",
+        "article": "98516349-83",
+        "visualInspected": true
+      },
+      "evidence": "DOCUMENTED",
+      "applicability": "UNVERIFIED",
+      "geometryNodes": [
+        "jwp__demister_frame"
+      ],
+      "renderedGeometryNodes": 1,
+      "renderedPhysicalInstances": 1,
+      "coverage": "PARTIAL_GEOMETRY"
+    }
+  ],
+  "plateCounts": {
+    "condenser": null,
+    "evaporator": null,
+    "basis": "Owner/order-specific plate-stack specifications not established. The two model pack meshes are envelopes, not plate counts."
+  },
+  "counts": {
+    "assemblies": 10,
+    "meshes": 130,
+    "triangles": 34000,
+    "vertices": 70918,
+    "bomPositions": 51,
+    "bomPositionsWithGeometry": 33,
+    "individualPlateCount": null
+  },
+  "geometryStatus": "Bounded structural candidate; see private payload and QA; no completeness claim"
+}

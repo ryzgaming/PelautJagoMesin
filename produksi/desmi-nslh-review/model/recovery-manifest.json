@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "id": "desmi-nslh-review",
+  "productId": "desmi-nslh",
+  "title": "DESMI NSLH",
+  "representation": "three-object-json",
+  "revision": "recovered-3ed2d52ef241",
+  "workflowStatus": "IN_PROGRESS",
+  "reviewStatus": "UNVERIFIED",
+  "ownerDecision": "PENDING",
+  "integrationStatus": "NOT_INTEGRATED",
+  "catalogApproval": null,
+  "source": {
+    "sourceRepository": "ryzgaming/PelautJagoMesin",
+    "commit": "9c760f8138bbafb530322453d7b6818c62370272",
+    "path": "desmi-nslh.html",
+    "sha256": "3ed2d52ef241a0a0f0770455ea1756d36cb448213850930d1bf8653b7372c653",
+    "modelScriptSha256": "7f04271e993b1920b996ee237168e2f4b66956bcb512d68ee67dfc14c7bb0fc9",
+    "geometryHelpersSha256": "4ceac345d0c221c77c5a8ba45fa00f2ce56b5b92bf005ad8ab0d08dc533d1491",
+    "threeSha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
+    "threeRevision": "128",
+    "unit": "historical-display-coordinates; engineering scale UNVERIFIED",
+    "applicability": "NSLH, Ø215/265, combination 02, as reported by the historical source. Exact installed unit UNKNOWN.",
+    "limits": [
+      "Dimensions and counts in the 3D model are visual estimates; not an OEM BOM.",
+      "Motor and bed are illustrative.",
+      "Historical manual references have not been revalidated by this recovery."
+    ]
+  },
+  "camera": {
+    "target": [
+      1.6,
+      2.4,
+      0
+    ],
+    "offset": [
+      -5.5,
+      4.8,
+      12.5
+    ]
+  },
+  "counts": {
+    "assemblies": 9,
+    "meshes": 138,
+    "triangles": 18760,
+    "vertices": 20740
+  },
+  "limits": [
+    "Dimensions and counts in the 3D model are visual estimates; not an OEM BOM.",
+    "Motor and bed are illustrative.",
+    "Historical manual references have not been revalidated by this recovery."
+  ],
+  "privatePayload": {
+    "sceneSha256": "e268607414a0f022178b2bcd55320944231ef64c3c0ee2215c383eff55e74b90",
+    "bytes": 5829191,
+    "gzipSha256": "8a9c60e5e5b15500d1ac85ee025722e076d03654d70c1a384584559e0b27bd7f",
+    "gzipBytes": 352518
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "id": "kamar-mesin-r01",
+  "apiId": "kamar-mesin-review",
+  "frozen": true,
+  "files": {
+    "room.json": {
+      "sha256": "6975b423ab1c0318dbfc41959b68e8211b6238ebbac727b655505e886f7d7297",
+      "bytes": 6408542
+    },
+    "room.json.gz": {
+      "sha256": "46767f22b2e6beea51616b044b794b3c2dcd5661092e4c6b3b00255ae52407bf",
+      "bytes": 2751805
+    },
+    "manifest.json": {
+      "sha256": "a3060da057c587b789d47c278415d0f7ae6db123098abeb70241b14d2cb5a622",
+      "bytes": 8785
+    },
+    "upload-manifest.json": {
+      "sha256": "3ddaa68026bc2a04e1a67fe58eb2f2812b55d7914561f2f643eb4022ad9dc679",
+      "bytes": 292
+    }
+  },
+  "sourceCommit": "aa8f3d8e8b45b52d17e084ab3313093fb3c7c3cd",
+  "canonicalQa": {
+    "file": "canonical-loader-qa.json",
+    "sha256": "5daf8d0456c297f972e2a4fcaaa6186aded767162e21f3fb4c9906124d18d029",
+    "checks": 16,
+    "passed": 16,
+    "failed": 0,
+    "authenticatedBoundary": "MOCKED_WITH_EXACT_PRIVATE_BYTES",
+    "physicalPhone": "UNVERIFIED"
+  },
+  "publication": {
+    "ownerDecision": "PENDING",
+    "catalogApproval": null,
+    "liveOwnerSession": "UNVERIFIED"
+  },
+  "limitations": [
+    "Representative world; not OEM or ship-specific installation validation.",
+    "Native sources retain 22 slots, 15 cards, four systems and two Shinko LOD assets.",
+    "FWG zone source absent; no replacement geometry added.",
+    "Flow is illustrative; no thermofluid solver validation."
+  ]
+}

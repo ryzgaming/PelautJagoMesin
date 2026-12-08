@@ -1,0 +1,479 @@
+{
+  "started": "2026-12-03T18:45:46.048Z",
+  "method": "Actual WebGL/SwiftShader. Current shared composer, renderer and source Object3D payload. No geometry/mock replacement. Fixture is not a live admin login or a physical phone.",
+  "sourceHashes": {
+    "viewer": "8a3f7c26e7f207a2627c3cc3c0e4c7e03b0ee516adf1cdc2cba29f9794d9b282",
+    "adapter": "41bcd064f1d8d978a3861321b6b9f138b3fac6754e61c0a2010c0d72536fc8ac",
+    "cat-3512c-review": "a9b74c90a609b480292790e2072eee7e7078bac0ca3ccff191bdb29acc32da11"
+  },
+  "checks": [
+    {
+      "run": "cat-3512c-review-desktop",
+      "name": "load-and-frame",
+      "status": "PASS",
+      "details": {
+        "id": "cat-3512c-review",
+        "revision": "toolkit-6728153b76d3-a9b74c90a609",
+        "meshes": 600,
+        "parts": 600,
+        "groups": 25,
+        "mode": "rakitan",
+        "xray": 0,
+        "cut": false,
+        "isolated": false,
+        "selected": null,
+        "running": false,
+        "paused": false,
+        "elapsed": 0,
+        "rotations": [],
+        "framing": {
+          "maxX": 0.3041674243990493,
+          "maxY": 0.8256848804121636,
+          "allInFrame": true
+        },
+        "triangles": 386740,
+        "drawCalls": 2618,
+        "reviewStatus": "UNVERIFIED",
+        "pass": true
+      }
+    },
+    {
+      "run": "cat-3512c-review-desktop",
+      "name": "view-depan",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "framing": {
+          "maxX": 0.4184297197309758,
+          "maxY": 0.8254176714946023,
+          "allInFrame": true
+        }
+      }
+    },
+    {
+      "run": "cat-3512c-review-desktop",
+      "name": "view-belakang",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "framing": {
+          "maxX": 0.41842971973097587,
+          "maxY": 0.8254176714946022,
+          "allInFrame": true
+        }
+      }
+    },
+    {
+      "run": "cat-3512c-review-desktop",
+      "name": "view-kiri",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "framing": {
+          "maxX": 0.2568781049501195,
+          "maxY": 0.8224570646186796,
+          "allInFrame": true
+        }
+      }
+    },
+    {
+      "run": "cat-3512c-review-desktop",
+      "name": "view-kanan",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "framing": {
+          "maxX": 0.2568781049501194,
+          "maxY": 0.8224570646186794,
+          "allInFrame": true
+        }
+      }
+    },
+    {
+      "run": "cat-3512c-review-desktop",
+      "name": "view-atas",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "framing": {
+          "maxX": 0.46969188749073937,
+          "maxY": 0.8230125748504525,
+          "allInFrame": true
+        }
+      }
+    },
+    {
+      "run": "cat-3512c-review-desktop",
+      "name": "select-and-isolate",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "selected": "EXT-REL-R"
+      }
+    },
+    {
+      "run": "cat-3512c-review-desktop",
+      "name": "xray-cut-explode",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "cut": {
+          "id": "cat-3512c-review",
+          "revision": "toolkit-6728153b76d3-a9b74c90a609",
+          "meshes": 600,
+          "parts": 600,
+          "groups": 25,
+          "mode": "rakitan",
+          "xray": 80,
+          "cut": true,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": false,
+          "elapsed": 0,
+          "rotations": [],
+          "framing": {
+            "maxX": 0.46969188749073937,
+            "maxY": 0.8230125748504525,
+            "allInFrame": true
+          },
+          "triangles": 386740,
+          "drawCalls": 2618,
+          "reviewStatus": "UNVERIFIED"
+        },
+        "exploded": {
+          "id": "cat-3512c-review",
+          "revision": "toolkit-6728153b76d3-a9b74c90a609",
+          "meshes": 600,
+          "parts": 600,
+          "groups": 25,
+          "mode": "urai",
+          "xray": 80,
+          "cut": false,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": false,
+          "elapsed": 0,
+          "rotations": [],
+          "framing": {
+            "maxX": 0.4827764613676118,
+            "maxY": 0.8211762378499815,
+            "allInFrame": true
+          },
+          "triangles": 386740,
+          "drawCalls": 2618,
+          "reviewStatus": "UNVERIFIED"
+        }
+      }
+    },
+    {
+      "run": "cat-3512c-review-desktop",
+      "name": "no-invented-operation",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "motionStatus": "UNSUPPORTED_IN_SHARED_ADAPTER"
+      }
+    },
+    {
+      "run": "cat-3512c-review-desktop",
+      "name": "no-runtime-errors",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "errors": []
+      }
+    },
+    {
+      "run": "cat-3512c-review-portrait",
+      "name": "load-and-frame",
+      "status": "PASS",
+      "details": {
+        "id": "cat-3512c-review",
+        "revision": "toolkit-6728153b76d3-a9b74c90a609",
+        "meshes": 600,
+        "parts": 600,
+        "groups": 25,
+        "mode": "rakitan",
+        "xray": 0,
+        "cut": false,
+        "isolated": false,
+        "selected": null,
+        "running": false,
+        "paused": false,
+        "elapsed": 0,
+        "rotations": [],
+        "framing": {
+          "maxX": 0.7787952398338969,
+          "maxY": 0.8256848804121636,
+          "allInFrame": true
+        },
+        "triangles": 386740,
+        "drawCalls": 2618,
+        "reviewStatus": "UNVERIFIED",
+        "pass": true
+      }
+    },
+    {
+      "run": "cat-3512c-review-portrait",
+      "name": "select-and-isolate",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "selected": "EXT-REL-R"
+      }
+    },
+    {
+      "run": "cat-3512c-review-portrait",
+      "name": "xray-cut-explode",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "cut": {
+          "id": "cat-3512c-review",
+          "revision": "toolkit-6728153b76d3-a9b74c90a609",
+          "meshes": 600,
+          "parts": 600,
+          "groups": 25,
+          "mode": "rakitan",
+          "xray": 80,
+          "cut": true,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": false,
+          "elapsed": 0,
+          "rotations": [],
+          "framing": {
+            "maxX": 0.7787952398338969,
+            "maxY": 0.8256848804121636,
+            "allInFrame": true
+          },
+          "triangles": 386740,
+          "drawCalls": 2618,
+          "reviewStatus": "UNVERIFIED"
+        },
+        "exploded": {
+          "id": "cat-3512c-review",
+          "revision": "toolkit-6728153b76d3-a9b74c90a609",
+          "meshes": 600,
+          "parts": 600,
+          "groups": 25,
+          "mode": "urai",
+          "xray": 80,
+          "cut": false,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": false,
+          "elapsed": 0,
+          "rotations": [],
+          "framing": {
+            "maxX": 0.5308319309618842,
+            "maxY": 0.8266167153710655,
+            "allInFrame": true
+          },
+          "triangles": 386740,
+          "drawCalls": 2618,
+          "reviewStatus": "UNVERIFIED"
+        }
+      }
+    },
+    {
+      "run": "cat-3512c-review-portrait",
+      "name": "no-invented-operation",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "motionStatus": "UNSUPPORTED_IN_SHARED_ADAPTER"
+      }
+    },
+    {
+      "run": "cat-3512c-review-portrait",
+      "name": "no-runtime-errors",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "errors": []
+      }
+    },
+    {
+      "run": "cat-3512c-review-landscape",
+      "name": "load-and-frame",
+      "status": "PASS",
+      "details": {
+        "id": "cat-3512c-review",
+        "revision": "toolkit-6728153b76d3-a9b74c90a609",
+        "meshes": 600,
+        "parts": 600,
+        "groups": 25,
+        "mode": "rakitan",
+        "xray": 0,
+        "cut": false,
+        "isolated": false,
+        "selected": null,
+        "running": false,
+        "paused": false,
+        "elapsed": 0,
+        "rotations": [],
+        "framing": {
+          "maxX": 0.09069890233876442,
+          "maxY": 0.8256848804121636,
+          "allInFrame": true
+        },
+        "triangles": 386740,
+        "drawCalls": 2618,
+        "reviewStatus": "UNVERIFIED",
+        "pass": true
+      }
+    },
+    {
+      "run": "cat-3512c-review-landscape",
+      "name": "select-and-isolate",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "selected": "EXT-REL-R"
+      }
+    },
+    {
+      "run": "cat-3512c-review-landscape",
+      "name": "xray-cut-explode",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "cut": {
+          "id": "cat-3512c-review",
+          "revision": "toolkit-6728153b76d3-a9b74c90a609",
+          "meshes": 600,
+          "parts": 600,
+          "groups": 25,
+          "mode": "rakitan",
+          "xray": 80,
+          "cut": true,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": false,
+          "elapsed": 0,
+          "rotations": [],
+          "framing": {
+            "maxX": 0.09069890233876442,
+            "maxY": 0.8256848804121636,
+            "allInFrame": true
+          },
+          "triangles": 386740,
+          "drawCalls": 2618,
+          "reviewStatus": "UNVERIFIED"
+        },
+        "exploded": {
+          "id": "cat-3512c-review",
+          "revision": "toolkit-6728153b76d3-a9b74c90a609",
+          "meshes": 600,
+          "parts": 600,
+          "groups": 25,
+          "mode": "urai",
+          "xray": 80,
+          "cut": false,
+          "isolated": false,
+          "selected": null,
+          "running": false,
+          "paused": false,
+          "elapsed": 0,
+          "rotations": [],
+          "framing": {
+            "maxX": 0.0835602057878389,
+            "maxY": 0.8266167153710655,
+            "allInFrame": true
+          },
+          "triangles": 386740,
+          "drawCalls": 2618,
+          "reviewStatus": "UNVERIFIED"
+        }
+      }
+    },
+    {
+      "run": "cat-3512c-review-landscape",
+      "name": "no-invented-operation",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "motionStatus": "UNSUPPORTED_IN_SHARED_ADAPTER"
+      }
+    },
+    {
+      "run": "cat-3512c-review-landscape",
+      "name": "no-runtime-errors",
+      "status": "PASS",
+      "details": {
+        "pass": true,
+        "errors": []
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "run": "cat-3512c-review-desktop",
+      "file": "object-cat-3512c-review-desktop-assembled.png"
+    },
+    {
+      "run": "cat-3512c-review-desktop",
+      "file": "object-cat-3512c-review-desktop-depan.png"
+    },
+    {
+      "run": "cat-3512c-review-desktop",
+      "file": "object-cat-3512c-review-desktop-belakang.png"
+    },
+    {
+      "run": "cat-3512c-review-desktop",
+      "file": "object-cat-3512c-review-desktop-kiri.png"
+    },
+    {
+      "run": "cat-3512c-review-desktop",
+      "file": "object-cat-3512c-review-desktop-kanan.png"
+    },
+    {
+      "run": "cat-3512c-review-desktop",
+      "file": "object-cat-3512c-review-desktop-atas.png"
+    },
+    {
+      "run": "cat-3512c-review-desktop",
+      "file": "object-cat-3512c-review-desktop-cut.png"
+    },
+    {
+      "run": "cat-3512c-review-desktop",
+      "file": "object-cat-3512c-review-desktop-exploded.png"
+    },
+    {
+      "run": "cat-3512c-review-portrait",
+      "file": "object-cat-3512c-review-portrait-assembled.png"
+    },
+    {
+      "run": "cat-3512c-review-portrait",
+      "file": "object-cat-3512c-review-portrait-cut.png"
+    },
+    {
+      "run": "cat-3512c-review-portrait",
+      "file": "object-cat-3512c-review-portrait-exploded.png"
+    },
+    {
+      "run": "cat-3512c-review-landscape",
+      "file": "object-cat-3512c-review-landscape-assembled.png"
+    },
+    {
+      "run": "cat-3512c-review-landscape",
+      "file": "object-cat-3512c-review-landscape-cut.png"
+    },
+    {
+      "run": "cat-3512c-review-landscape",
+      "file": "object-cat-3512c-review-landscape-exploded.png"
+    }
+  ],
+  "finished": "2026-12-03T18:47:06.777Z",
+  "scopeLimits": [
+    "20 assertions in this harness, not all available controls",
+    "Subsequent visual review found cut control binding gaps; integration owner is correcting them",
+    "No live owner login or physical mobile performance test"
+  ]
+}

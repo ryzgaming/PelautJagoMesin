@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "archiveSha256": "6728153b76d3def0d20e00a4486f5873b6d2e554280cc3dfedc57ed0c7b775d8",
+  "archiveMembers": 41,
+  "stages": [
+    {
+      "stage": "exterior",
+      "source": "skrip-exterior/build.py",
+      "sourceSha256": "29ad1d7d8ae1dff04f11758119028b628ba38ce6b9c997c89b0d970c7feba484",
+      "adaptedSha256": "ea4d0775a6ffbf489be45710c948837ad7827d97009239dfe644c75f71b30b22",
+      "outputRootReplacements": 1,
+      "exitCode": 0,
+      "logSha256": "6529bd0b98628e9c441e7208661d0498876f8d0f707a0da00640d5889d71a001"
+    },
+    {
+      "stage": "internal",
+      "source": "skrip-internal/build_internal.py",
+      "sourceSha256": "ecf3164d184b3be6ea5fa35344ae099e328f37c0c24faa886fa4a0b8bf560f54",
+      "adaptedSha256": "57c84ab327799a280f489d320109633c6dc5fbc23b47b3936c1bb58786b7eac3",
+      "outputRootReplacements": 3,
+      "exitCode": 0,
+      "logSha256": "ef8b3883cb558ddaa5b345be3596d6ca25b3f2c488e26ea0084d3b8143c98f6e"
+    }
+  ],
+  "historicQaInherited": false,
+  "geometryReview": "UNVERIFIED",
+  "ownerDecision": "PENDING",
+  "publication": "PENDING"
+}

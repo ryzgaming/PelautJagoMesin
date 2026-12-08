@@ -1,0 +1,245 @@
+{
+  "schema": 1,
+  "id": "kamar-mesin-r01",
+  "operation": "mount-native-room",
+  "representation": "orangmesin-room-native@1",
+  "title": "Kamar mesin R01 · representatif",
+  "source": {
+    "repository": "ryzgaming/PelautJagoMesin",
+    "pr": 76,
+    "commit": "aa8f3d8e8b45b52d17e084ab3313093fb3c7c3cd"
+  },
+  "workflowStatus": "IN_PROGRESS",
+  "reviewStatus": "UNVERIFIED",
+  "ownerDecision": "PENDING",
+  "catalogApproval": null,
+  "integrationStatus": "NOT_INTEGRATED",
+  "payload": {
+    "file": "room.json",
+    "sha256": "6975b423ab1c0318dbfc41959b68e8211b6238ebbac727b655505e886f7d7297",
+    "bytes": 6408542,
+    "gzipFile": "room.json.gz",
+    "gzipSha256": "46767f22b2e6beea51616b044b794b3c2dcd5661092e4c6b3b00255ae52407bf",
+    "gzipBytes": 2751805
+  },
+  "dependencies": [
+    {
+      "path": "dist/assets/three.min.js",
+      "global": "THREE",
+      "sha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
+      "bytes": 603445
+    },
+    {
+      "path": "dist/assets/OrbitControls.js",
+      "global": "THREE.OrbitControls",
+      "sha256": "996731f581cb499aca3518a700b70cd1dec7946f0c291b2cba939b6e47cad128",
+      "bytes": 26504
+    },
+    {
+      "path": ".agents/skills/tempa/scripts/tempa-material.js",
+      "global": "TempaMaterial",
+      "sha256": "2f3ed9c588efee9da206c2caed226045d011127cb7aa76b48d286f972d3dbb8e",
+      "bytes": 11530
+    },
+    {
+      "path": ".agents/skills/tempa/scripts/tempa-model.js",
+      "global": "TempaModel",
+      "sha256": "8f6d50eaa084af53bd9b306e8dded845219c301324fc35fdc7537416ba8f9a29",
+      "bytes": 16049
+    },
+    {
+      "path": ".agents/skills/tempa/scripts/tempa-stage.js",
+      "global": "TempaStage",
+      "sha256": "bca4d010a8eb0648e2e3826b732556fef7c3fd916b91a508d4337bba86505acb",
+      "bytes": 10391
+    },
+    {
+      "path": ".agents/skills/animasi-aliran-mesin/scripts/flow-ribbons.js",
+      "global": "OrangMesinFlow",
+      "sha256": "a5622405b726b701f7e0e500cf72622128f14142f9437e5073040dea3b906e92",
+      "bytes": 20881
+    },
+    {
+      "path": ".agents/skills/kamar-mesin/scripts/rute.js",
+      "global": "KamarMesinRute",
+      "sha256": "bc23fe37f749ded80e8578c232d3aeb0222576daa8f0314106cd8cf76709af70",
+      "bytes": 24828
+    },
+    {
+      "path": ".agents/skills/kamar-mesin/scripts/zona.js",
+      "global": "KamarMesinZona",
+      "sha256": "ee86966ea7810adc0b912856cdf45441ef57dfcbda65db64cd97f1136453b169",
+      "bytes": 11701
+    },
+    {
+      "path": ".agents/skills/kamar-mesin/scripts/dunia.js",
+      "global": "KamarMesinDunia",
+      "sha256": "204a383e83d3f39bec3309bcb2a6e92ef523c34398c6bb379906f633a978acbb",
+      "bytes": 121223
+    }
+  ],
+  "uiScript": {
+    "path": "produksi/kamar-mesin-r01/ui-workspace/kamar-mesin-ui.js",
+    "sha256": "796905bd4c703ff1afae7f957d47dbe5e4dc50dc4e029fa8bd2526e83e7aa991"
+  },
+  "dataFiles": [
+    {
+      "path": "runtime/manifest.json",
+      "sha256": "593a1d291f254a60a0cb019a40152feb79ff3ef80b32e8907927c9ed6334d211"
+    },
+    {
+      "path": "model/ga.json",
+      "sha256": "350568a3e59d7a73888a7fc92adb583089b5d91e41533275cc3d84f93287fc93"
+    },
+    {
+      "path": "model/konfigurasi/standar.json",
+      "sha256": "a31a11f0f18bc55c9c2deba796ec15919512dc702c710ca609a8676e351b7225"
+    },
+    {
+      "path": "model/kartu/alfa-laval-mab-206s-24.json",
+      "sha256": "62016f816908e4c8b8284e6505d7dbebb3a06025b0f6f0d628b5e78bc4fcc101"
+    },
+    {
+      "path": "model/kartu/botol-angin.json",
+      "sha256": "68d86c5f05a2c2600179b4ed3f1975799ca66fb3c2b61b89c9fd49a230ef7785"
+    },
+    {
+      "path": "model/kartu/cooler-shell-tube.json",
+      "sha256": "cb577852a904a7fd5db0486122c0674be1619f6ab86c376b9bbaf3e163a53d9d"
+    },
+    {
+      "path": "model/kartu/filter-oli-duplex.json",
+      "sha256": "902ca504efbe92c7562477fc20839474d6e74f91bc2236fa0ecbbde282344adc"
+    },
+    {
+      "path": "model/kartu/katup-termostatik-3-arah.json",
+      "sha256": "1633cfda2ccdefdbc9656737aec165f55badf848adccf8d1f5f9ac4d4c3debc2"
+    },
+    {
+      "path": "model/kartu/man-l23-30h.json",
+      "sha256": "86c05e4fb84853522b220f6d8770da022a5619082121c7c65e32c4e2b25b3b91"
+    },
+    {
+      "path": "model/kartu/mesin-induk-2tak-estimasi.json",
+      "sha256": "85e9781989081a837350eb42bf1da0b3e1f2e99c56b1877795c9e3e3d6afaf2a"
+    },
+    {
+      "path": "model/kartu/mesin-induk-4tak-estimasi.json",
+      "sha256": "2641e767feae081cee9d30f974346896a7e5a19261fd75cf3399435da12bc9a9"
+    },
+    {
+      "path": "model/kartu/pompa-sentrifugal-generik.json",
+      "sha256": "383cbf908fda2cd7e046bc45e1744112798686e044f41414314a8e278b9b72d4"
+    },
+    {
+      "path": "model/kartu/pompa-ulir-generik.json",
+      "sha256": "4f007d2e8d5518b9979c7a5903e239be51502f4b322c33cf127a1aae3b885988"
+    },
+    {
+      "path": "model/kartu/saringan-air-laut.json",
+      "sha256": "28423067d753d86917032c6cd7cad07509d46fdf351d29652a0519e938464797"
+    },
+    {
+      "path": "model/kartu/shinko-gj-80-25.json",
+      "sha256": "cdc39f552f83b3bc1e07e2bc57a481d77fe91b327cc6cee61426a5e96f234abf"
+    },
+    {
+      "path": "model/kartu/tanabe-h-74.json",
+      "sha256": "9009d8fa9302e03c461c918228704317ddddebd5525744c92c82b51ccb1697b4"
+    },
+    {
+      "path": "model/kartu/tangki-ekspansi.json",
+      "sha256": "e52ec2471d8d42d068b28e9c706915f4ef6d103651c8ef6fe0b0b8f8134c9793"
+    },
+    {
+      "path": "model/kartu/yanmar-6aym-wet.json",
+      "sha256": "7efca10492506bcf2e1f86bd03621f5862c1e63bdfebab5b764220ca99a2228e"
+    },
+    {
+      "path": "model/aset/shinko_gj_80_25-dunia.json",
+      "sha256": "5da3c5568556b8cf77ea98c34cfd58f147042e27fc0101643ee906b6394dfdc2"
+    },
+    {
+      "path": "model/aset/shinko_gj_80_25-lite.json",
+      "sha256": "edcb233af6a3ee1be15ebed3845f090d24d373eda9ca2ee54cb768933ce23c84"
+    },
+    {
+      "path": "model/sistem/air-laut.json",
+      "sha256": "66043769903ddcfff4e798ec144ddf48ef4c11251720f43cad8d9528efa42963"
+    },
+    {
+      "path": "model/sistem/air-tawar-jacket.json",
+      "sha256": "8f24af2ca2dbf08d10fe9536557cdcb1173cb63355c68ec39cbdf5bfde570c8f"
+    },
+    {
+      "path": "model/sistem/minyak-lumas.json",
+      "sha256": "52c82fe6b7fb8989cd897f2bb0e02d4545bc034478deefe50407346d0843bd23"
+    },
+    {
+      "path": "model/sistem/udara-start.json",
+      "sha256": "d7c6a74512be5858c7f5fbd4af4977456f664f9354db48e529d32346b4a8eca8"
+    },
+    {
+      "path": "model/zona/me-lantai.json",
+      "sha256": "d6e9895a8362538372d6d7f811a1e6c5f55dc93791283d230be02120c6110c78"
+    },
+    {
+      "path": "model/zona/pompa-kanan.json",
+      "sha256": "72978b7b208dd1ce0ffc6c6b5422d4ce870ba72d4b98aa2be650c030c0e12c7c"
+    },
+    {
+      "path": "model/zona/pompa-kiri.json",
+      "sha256": "65ea643e1dbe8347be8737a33582e8b8f282cbcb1a84ffa6aae7113d617d0fff"
+    },
+    {
+      "path": "model/zona/udara-tekan.json",
+      "sha256": "eaefcb78b6258293f090085c1698b8ff11840601b93f29f9176fa0bf75561401"
+    },
+    {
+      "path": "model/zona/ows.json",
+      "sha256": "dcdc8ed2b588315a2eee3f5dd92c0827227f0b8e0bb94138d643dfca7f00df68"
+    },
+    {
+      "path": "model/zona/genset.json",
+      "sha256": "f5bdf020516254d5a8f8efdbbc7739cc368eb0a226f538859d84a33f9ef71c67"
+    },
+    {
+      "path": "model/zona/purifier.json",
+      "sha256": "1d54b4857492ebe78dadeafd955d244b8ff6b5e3610258b38246948595a39474"
+    },
+    {
+      "path": "model/zona/boiler.json",
+      "sha256": "c5fbd9f3b830b1f72b545dcbcc3a3c6e28b529d438abb0a7c3c0b675e4daaa11"
+    },
+    {
+      "path": "model/zona/ecr.json",
+      "sha256": "4ee1a3953389290411bf1f212ff524179ab46324faf9783d409f631e05c51b90"
+    },
+    {
+      "path": ".agents/skills/animasi-aliran-mesin/references/gaya-efek.json",
+      "sha256": "7d24bec91cbdcbacaa3e60a03be7b843b30e2f1ab2731ce06772fa0836757a68"
+    },
+    {
+      "path": ".agents/skills/tempa/references/preset-material.json",
+      "sha256": "d23c358629816bd6445bb49588ac67a5463467626053d74bea71d54fc73a03f8"
+    }
+  ],
+  "missingOptionalData": [
+    "model/zona/fwg.json"
+  ],
+  "routing": {
+    "ok": 49,
+    "bentrok": 0,
+    "putus": 0,
+    "panjang_m": 284.559969,
+    "link": 49
+  },
+  "limits": [
+    "Tata letak, dimensi, DN dan topologi adalah representatif/estimasi, bukan instalasi kapal tertentu.",
+    "Model selain LOD Shinko tetap bentuk perwakilan; preview ini tidak mengganti label menjadi OEM terverifikasi.",
+    "Sumber PR76 tidak digabung otomatis; hanya path paket/skill diadopsi pada commit sumber yang dicatat.",
+    "QA sumber historis tetap historis. Pemeriksaan integrasi dan visual revision ini harus dicatat terpisah.",
+    "Gerak aliran adalah ilustrasi ESTIMATED putus-putus dari pustaka bersama; bukan solver thermofluid.",
+    "Zona FWG belum ada pada source snapshot; tidak dibuat placeholder."
+  ]
+}

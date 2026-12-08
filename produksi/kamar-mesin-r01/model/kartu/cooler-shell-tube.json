@@ -1,0 +1,90 @@
+{
+  "schema": "kamar-mesin/kartu@1",
+  "id": "cooler-shell-tube",
+  "nama": "Cooler shell-and-tube (bentuk perwakilan)",
+  "peran": [
+    "cooler"
+  ],
+  "status": "BENTUK_PERWAKILAN",
+  "basis": "Cooler shell-and-tube satu lintasan; sisi tabung untuk air laut, sisi shell untuk media yang didinginkan. Ukuran estimasi. Slot ini disiapkan untuk model cooler dari Codex.",
+  "kotak": {
+    "min": [
+      -1.28,
+      0.0,
+      -0.3
+    ],
+    "max": [
+      1.28,
+      1.0,
+      0.3
+    ]
+  },
+  "bentuk": {
+    "jenis": "cooler-shell-tube",
+    "diameter": 0.5,
+    "tinggi_sumbu": 0.75,
+    "warna": "#a3adb2"
+  },
+  "port": [
+    {
+      "id": "tabung_masuk",
+      "pos": [
+        -1.28,
+        0.75,
+        0.0
+      ],
+      "normal": [
+        -1,
+        0,
+        0
+      ],
+      "dn": 150,
+      "basis": "ESTIMASI"
+    },
+    {
+      "id": "tabung_keluar",
+      "pos": [
+        1.28,
+        0.75,
+        0.0
+      ],
+      "normal": [
+        1,
+        0,
+        0
+      ],
+      "dn": 150,
+      "basis": "ESTIMASI"
+    },
+    {
+      "id": "shell_masuk",
+      "pos": [
+        0.65,
+        1.0,
+        0.0
+      ],
+      "normal": [
+        0,
+        1,
+        0
+      ],
+      "dn": 100,
+      "basis": "ESTIMASI"
+    },
+    {
+      "id": "shell_keluar",
+      "pos": [
+        -0.65,
+        0.5,
+        0.0
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "dn": 100,
+      "basis": "ESTIMASI"
+    }
+  ]
+}

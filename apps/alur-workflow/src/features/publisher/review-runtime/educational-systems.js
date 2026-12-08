@@ -5,6 +5,56 @@ const phaseKey={stopped:'STOPPED',prelube:'PRELUBE',engaging:'PRELUBE',cranking:
 const cycleTypes={cylinder_intake:'intake',cylinder_exhaust:'exhaust',cylinder_injection:'injection'};
 // Render-only progress derived from the existing operation state; no timer, animation clock or accumulated state.
 function cycleAngle(crank){return Number.isFinite(crank)?((crank%720)+720)%720:null;}
+
+// B19 handoff: all 30 LINEAR translation tracks and 48 existing cycle edges
+// matched the frozen CP105 assets byte-for-byte. Visual 0.1 mm threshold, not OEM timing.
+// Only the existing loader's verified CP105 hashes activate this correction.
+const cp105PhaseHashes={"assets/exterior.glb":"f25ff1abdb5b8afd3bc325e3c4c699349729836a8281eb518dcb80eb5f16dc23","assets/internal.glb":"a5b094447975a8609a9fd3f72b5280775c90bad76b4d2b5dc4f7d7ba028e24a0","inventory.json":"6cb28f2da5f9bcbc22efa9a800c26cc678bbebd544b5980605d1aad007c570bb","system-register.json":"66aa4ba0b6aa32781dd8b9f370f6c56967318bdbd5fd0b482f8bdd8fe2d623d4","manifest.json":"bed9fc57c10e2f76e722128e5f896fe9df6e9a2e416529a0b19aee7e8f6252bb"};
+const cp105Intervals={"C01":{"intake":[[352.80862131733534,549.5004456984016,false,false]],"exhaust":[[166.27180502515606,365.749250724459,false,false]],"injection":[[711.6180243075527,718.3819709240757,false,false]]},"C02":{"intake":[[0,65.07422431914244,true,false],[595.39221431515,720,false,true]],"exhaust":[[408.2511320061202,608.1491965159457,false,false]],"injection":[[231.61803652557967,238.38196481506222,false,false]]},"C03":{"intake":[[110.93442030610537,307.78787447840693,false,false]],"exhaust":[[0,123.739571679214,true,false],[650.5941623293542,720,false,true]],"injection":[[471.6180222204649,478.38195870604875,false,false]]},"C04":{"intake":[[474.16033696928383,670.5172282977834,false,false]],"exhaust":[[287.15240463573144,487.115494917553,false,false]],"injection":[[111.61803704735162,118.38196533683417,false,false]]},"C05":{"intake":[[231.7880821841767,428.7039417560424,false,false]],"exhaust":[[45.50147284687876,244.567281631793,false,false]],"injection":[[591.6180365255797,598.3819730111635,false,false]]},"C06":{"intake":[[0,186.65242256332706,true,false],[706.3490988597426,720,false,true]],"exhaust":[[0,2.789987836278761,true,false],[529.6679748765688,720,false,true]],"injection":[[351.6180375691236,358.3819658586061,false,false]]}};
+const fractionalBindings=new WeakSet();
+function intervalActive(ranges,angle){
+ return ranges.some(([a,b,ai,bi])=>(ai?angle>=a:angle>a)&&(bi?angle<=b:angle<b));
+}
+function cycleEdgeSpecs(){
+ const specs=[];
+ for(const c of Object.keys(cp105Intervals)){
+  for(const [from,to,activity,medium] of [
+   ['fo.'+c+'.pump','fo.'+c+'.block','cylinder_injection','FO'],
+   ['fo.'+c+'.block','fo.'+c+'.injector','cylinder_injection','FO'],
+   ['air.receiver','air.'+c+'.valves','cylinder_intake','AIR'],
+   ['air.'+c+'.valves','cyl.'+c,'cylinder_intake','AIR'],
+   ['cyl.'+c,'exh.'+c+'.valves','cylinder_exhaust','EXH'],
+   ['exh.'+c+'.valves','exh.'+c+'.branch','cylinder_exhaust','EXH'],
+   ['exh.'+c+'.branch','exh.collector','cylinder_exhaust','EXH'],
+   ['fo.'+c+'.injector','cyl.'+c,'cylinder_injection','FO']
+  ])specs.push({id:from+'--'+to,from,to,activity,medium});
+ }
+ return specs;
+}
+function bindCP105Phase(register,sourceHashes){
+ fractionalBindings.delete(register);
+ if(register.engine!=='HiMSEN 6H21/32'||!sourceHashes||!Object.entries(cp105PhaseHashes).every(([p,h])=>sourceHashes[p]===h)
+ ||register.display_assets?.internal?.sha256!==cp105PhaseHashes['assets/internal.glb']||register.display_assets?.exterior?.sha256!==cp105PhaseHashes['assets/exterior.glb'])return false;
+ const expected=cycleEdgeSpecs(),edges=register.fluid_edges.filter(e=>Object.hasOwn(cycleTypes,e.activity));
+ if(edges.length!==expected.length||!expected.every(spec=>edges.filter(e=>Object.entries(spec).every(([k,v])=>e[k]===v)).length===1))return false;
+ // Confirm integer compatibility once; any unknown/changed register retains the legacy gate.
+ for(const [c,kinds] of Object.entries(cp105Intervals))for(const [kind,ranges] of Object.entries(kinds)){
+  const gates=register.phaseBinding.gates[c][kind];
+  for(let a=0;a<720;a++)if((gates[a]==='1')!==intervalActive(ranges,a))return false;
+ }
+ fractionalBindings.add(register);return true;
+}
+function fractionalMask(register,op){
+ if(!fractionalBindings.has(register)||!['running','cranking'].includes(op.phase))return 0;
+ const angle=cycleAngle(op.crank);if(angle===null)return 0;
+ let mask=0,bit=1;
+ for(const kinds of Object.values(cp105Intervals))for(const [kind,ranges] of Object.entries(kinds)){
+  if((kind!=='injection'||op.phase==='running')&&intervalActive(ranges,angle))mask|=bit;
+  bit*=2;
+ }
+ return mask;
+}
+
 function schematicFrame(op){
  const angle=cycleAngle(op.crank),moving=['cranking','running'].includes(op.phase);
  const elapsed=Number.isFinite(op.elapsed)?Math.max(0,op.elapsed):0;
@@ -39,7 +89,7 @@ function baseEdgeState(register,e,op,options={filter:'A',prelubeStopped:false}){
   const cylinders=new Set((e.from+' '+e.to).match(/C0[1-6](?![0-9])/g)||[]);
   if(cylinders.size!==1)return false; // ambiguous or missing cylinder reference
   const cyl=[...cylinders][0],angle=cycleAngle(op.crank);
-  return angle!==null&&register.phaseBinding?.gates?.[cyl]?.[kind]?.[Math.floor(angle)]==='1';
+  return angle!==null&&(fractionalBindings.has(register)?intervalActive(cp105Intervals[cyl][kind],angle):register.phaseBinding?.gates?.[cyl]?.[kind]?.[Math.floor(angle)]==='1');
  }
  return true;
 }
@@ -190,8 +240,8 @@ function mountIndicators({register,session,modelView}){
  return {draw,probe:()=>[...displayed],dispose:()=>overlay.remove()};
 }
 
-function mount({register,session,container,onAnchor,modelView}){
- validate(register);const doc=container.ownerDocument;let chosen='LO',filter='A',thermal='MIXED',stoppedServices='OFF',ht='EXCHANGE_REFERENCE',lt='EXTERNAL_REFERENCE',lastKey='',lastOp={phase:'stopped',crank:0,paused:false};
+function mount({register,session,container,onAnchor,modelView,sourceHashes}){
+ validate(register);const fractionalPhase=bindCP105Phase(register,sourceHashes);const doc=container.ownerDocument;let chosen='LO',filter='A',thermal='MIXED',stoppedServices='OFF',ht='EXCHANGE_REFERENCE',lt='EXTERNAL_REFERENCE',lastKey='',lastOp={phase:'stopped',crank:0,paused:false};
  const servicesSupported=supportsServiceOptions(register),coolingSupported=supportsCoolingOptions(register),options=()=>({filter,thermal,stoppedServices,ht,lt});
  const colors=systemColors,indicators=modelView?mountIndicators({register,session,modelView}):null;
  const entries=new Map(session.entries.map(e=>[e.id,e]));
@@ -199,6 +249,7 @@ function mount({register,session,container,onAnchor,modelView}){
  const panel=el('div','',container);panel.className='om-education-systems';
  const style=el('style','',panel);style.textContent='.om-education-systems{font-size:12px;min-width:0}.om-edu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.om-edu-grid button{min-height:44px;text-align:left;white-space:normal;overflow-wrap:anywhere;border-left:3px solid var(--edu-color)}.om-edu-grid button[data-active="1"]{box-shadow:inset 0 0 0 1px var(--edu-color)}.om-edu-edges{display:grid;gap:4px;max-height:245px;overflow:auto}.om-edu-edge{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);align-items:center;gap:3px;opacity:.55}.om-edu-edge[data-active="1"]{opacity:1}.om-edu-edge button{min-height:42px;white-space:normal;overflow-wrap:anywhere;font-size:11px;text-align:left}.om-edu-arrow{text-align:center;font-weight:bold;color:var(--edu-color)}.om-edu-edge[data-active="1"] .om-edu-arrow{opacity:var(--edu-arrow-opacity,1);transform:translateX(var(--edu-arrow-offset,0px))}@media(prefers-reduced-motion:reduce){.om-edu-arrow{transform:none!important;opacity:1!important}}';
  el('p','SKEMA EDUKATIF · bukan jalur pipa atau lumen OEM. Pilih komponen untuk melihat model.',panel);
+ if(register.engine==='HiMSEN 6H21/32')el('p',fractionalPhase?'Fase model CP105: ambang gerak visual 0,1 mm; bukan timing OEM.':'Fase model: resolusi skema 1°; timing pecahan belum terverifikasi untuk revisi ini.',panel);
  const grid=el('div','',panel);grid.className='om-edu-grid';const cards=new Map();
  for(const [id,s] of Object.entries(register.systems)){const b=el('button',s.label,grid);b.type='button';b.style.setProperty('--edu-color',colors[id]||'#ddd');b.setAttribute('aria-pressed','false');b.onclick=()=>{chosen=id;render();update(lastOp,true);};cards.set(id,b);}
  const head=el('h3','',panel),desc=el('p','',panel),stateLabel=el('p','',panel);const selector=el('button','Filter LO: A',panel);selector.type='button';selector.onclick=()=>{filter=filter==='A'?'B':'A';selector.textContent='Filter LO: '+filter;update(lastOp,true);};
@@ -233,7 +284,7 @@ function mount({register,session,container,onAnchor,modelView}){
   for(const e of register.fluid_edges.filter(e=>sys(e)===chosen&&(coolingSupported||!newCoolingIds.includes(e.id)))){const row=el('div','',edges);row.className='om-edu-edge';row.style.setProperty('--edu-color',colors[chosen]);btn(e.from,row);const arrow=el('span','→',row);arrow.className='om-edu-arrow';btn(e.to,row);row.title=e.condition||'Arah logis';rows.push([e,row]);}
   if(himsenPower&&chosen==='START'){const starter=(register.dependencies||[]).filter(d=>d.kind==='mechanical_power'&&d.source==='START'&&register.nodes[d.from]&&register.nodes[d.to]);if(starter.length){el('p','⇢ Transfer daya skematik: starter ke poros engkol. Gear engagement belum terverifikasi.',edges);for(const d of starter)powerRow(d);}}
  }
- function update(op,force=false){lastOp={...op};const frame=schematicFrame(op),key=op.phase+':'+frame.degree+':'+frame.pulseStep+':'+!!op.paused+':'+chosen+':'+filter+':'+thermal+':'+stoppedServices+':'+ht+':'+lt;if(key===lastKey&&!force)return;lastKey=key;
+ function update(op,force=false){lastOp={...op};const frame=schematicFrame(op),key=op.phase+':'+frame.degree+':'+frame.pulseStep+':'+!!op.paused+':'+chosen+':'+filter+':'+thermal+':'+stoppedServices+':'+ht+':'+lt+':'+fractionalMask(register,op);if(key===lastKey&&!force)return;lastKey=key;
   const progress=frame.pulseStep/19;panel.style.setProperty('--edu-arrow-offset',(-3+6*progress).toFixed(3)+'px');panel.style.setProperty('--edu-arrow-opacity',(.45+.55*progress).toFixed(3));
   const active=register.fluid_edges.filter(e=>edgeState(register,e,op,options()));const ids=new Set(active.map(e=>e.id));for(const [id,b] of cards){const n=active.filter(e=>sys(e)===id).length;const moving=id==='MECH'&&['cranking','running'].includes(op.phase);b.dataset.active=n||moving?'1':'0';const label=register.systems[id].label+' · '+(id==='MECH'?frame.mechanicalStatus:(n?n+' jalur aktif':'tidak aktif'));if(b.textContent!==label)b.textContent=label;}
   for(const [e,row] of rows){row.dataset.active=ids.has(e.id)?'1':'0';row.dataset.playing=op.paused?'0':'1';}

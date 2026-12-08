@@ -148,3 +148,44 @@ test('HiMSEN stationary service UI disables scrub and Start, exposes explicit se
   action.click({target:{value:'50'}});assert.equal(scrub,blocked?0:1);assert.equal(pause,blocked?0:1);
  }
 });
+
+// D34: whole-machine inspection exercises actual UI handlers with the real operation core.
+test('HiMSEN whole explode holds clock, scrub and resume; exit, stop, start and reset retain their contracts',()=>{
+ const coreSource=readFileSync(new URL('../../apps/alur-workflow/src/features/publisher/review-runtime/preserved-scene-core.js',import.meta.url),'utf8');
+ const sceneSource=source;
+
+ const w={};new Function('globalThis',coreSource)(w);
+ const make=w.OrangMesinPreservedCore.createOperation;
+ const line=name=>sceneSource.split('\n').find(s=>s.startsWith(' function '+name+'('));
+ const pause=sceneSource.match(/\$\('r12-pause'\)\.onclick=(.*?);\$\('reset'\)/)[1];
+ const scrub=sceneSource.match(/\$\('phase'\)\.oninput=(.*?);\$\('speed'\)/)[1];
+ const factory=new Function('$','session','himsenSelection','assembly','tour','educational','syncHiMSENSelection','check','educationPanel','assemblyClose','document','panel','setXray','clearSection','exitTour','selectionClose',
+ [line('mode'),line('sync'),line('start'),line('stop'),line('reset'),'return {mode,sync,start,stop,reset,pause:'+pause+',scrub:'+scrub+'};'].join('\n'));
+ let cases=0;
+ for(const himsen of [true,false])for(const phase of ['stopped','prelube','engaging','cranking','running','cooldown'])for(const initiallyPaused of [false,true]){
+  const nodes=new Map(),$=id=>{if(!nodes.has(id))nodes.set(id,{classList:{toggle(){}},value:'',textContent:'',disabled:false});return nodes.get(id);};
+  const op=make(himsen);Object.assign(op.state,{phase,paused:initiallyPaused,crank:359.5,elapsed:.8});
+  const state={mode:'system',layer:'exterior',xray:0};
+  const session={state,operation:op,setMode(m){state.mode=m;},pause:()=>op.pause(),resume:()=>op.resume(),start:()=>op.start(),stop:()=>op.stop(),reset(){op.reset();state.mode='';},setCrank(n){if(op.state.phase!=='cooldown')op.state.crank=n;}};
+  const action=factory($,session,himsen,null,null,himsen,()=>{},{},null,()=>{},{querySelectorAll:()=>[]},()=>{},()=>{},()=>{},()=>{},()=>{});
+  action.mode('explore');action.sync();
+  const locked=himsen&&phase!=='stopped',p=locked||initiallyPaused;
+  assert.equal(op.state.paused,p);
+  assert.equal($('r12-pause').disabled,himsen||phase==='stopped');
+  if(himsen)assert.equal($('phase').disabled,true);
+  const angle=op.state.crank,time=op.state.elapsed;
+  op.tick(.1);if(himsen){assert.equal(op.state.crank,angle);assert.equal(op.state.elapsed,time);}
+  action.pause();assert.equal(op.state.paused,himsen?p:!p);
+  const scrubBefore=op.state.crank;action.scrub({target:{value:'50'}});
+  assert.equal(op.state.crank,himsen||phase==='cooldown'?scrubBefore:50);
+  if(himsen){
+   const frozen=op.state.crank;action.mode('system');action.sync();assert.equal(op.state.crank,frozen);assert.equal(op.state.paused,p);
+   if(phase!=='stopped'){action.pause();assert.equal(op.state.paused,!p);}
+   action.mode('explore');action.stop();if(phase==='running'){assert.equal(op.state.phase,'cooldown');assert.equal(op.state.paused,true);op.tick(.1);assert.equal(op.state.crank,frozen);action.stop();}
+   assert.equal(op.state.phase,'stopped');action.start();assert.equal(state.mode,'system');assert.equal(op.state.phase,'prelube');assert.equal(op.state.paused,false);
+   action.mode('explore');action.reset();assert.equal(state.mode,'');assert.equal(op.state.crank,0);assert.equal(op.state.phase,'stopped');assert.equal(op.state.paused,false);
+  }
+  cases++;
+ }
+ assert.equal(cases,24);
+});

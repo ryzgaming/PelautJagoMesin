@@ -50,10 +50,11 @@ function createMotion(THREE, data, entries) {
 
 
 // D01 p279–281: pneumatic turbine starter; display durations are educational.
-function createOperation() {
+function createOperation(stationaryCooldown = false) {
   const state = { phase: "stopped", paused: false, turningGear: false, elapsed: 0, crank: 0, rpm: 0, displayRpm: 12, engagement: 0, starter: false };
   return { state, start() {
     if (state.turningGear) return { ok: false, reason: "Lepaskan turning gear sebelum Start." };
+    if (state.phase === "cooldown") return { ok: false, reason: "Akhiri simulasi servis diam sebelum Start." };
     if (state.phase === "stopped") {
       state.phase = "prelube";
       state.elapsed = 0;
@@ -61,10 +62,10 @@ function createOperation() {
     state.paused = false;
     return { ok: true };
   }, stop() {
-    Object.assign(state, { phase: "stopped", paused: false, elapsed: 0, rpm: 0, engagement: 0, starter: false });
+    const phase = stationaryCooldown && state.phase === "running" ? "cooldown" : "stopped";
+    Object.assign(state, { phase, paused: false, elapsed: 0, rpm: 0, engagement: 0, starter: false });
   }, reset() {
-    this.stop();
-    state.crank = 0;
+    Object.assign(state, { phase: "stopped", paused: false, elapsed: 0, rpm: 0, engagement: 0, starter: false, crank: 0 });
   }, pause() {
     state.paused = true;
   }, resume() {
@@ -77,6 +78,7 @@ function createOperation() {
     if (state.paused || state.phase === "stopped") return;
     dt = Math.min(Math.max(dt, 0), 0.1);
     state.elapsed += dt;
+    if (state.phase === "cooldown") return; // Explicit educational service end; no shaft rotation or OEM duration.
     if (state.phase === "prelube") {
       if (state.elapsed >= 3) {
         state.phase = "engaging";
@@ -427,7 +429,7 @@ async function createSession({T,stage,sim,scene,renderer,canvas,camera,controls,
   if (missing.length) throw Error("Node model tidak ditemukan: " + missing.join(", "));
   root.updateMatrixWorld(true);
   if(embedded.length&&manifest.motion)throw Error('Pilih satu sumber gerak.');
-  const audio = manifest.educationalSystems?null:window.OrangMesinAudio?.create(), operation = createOperation(), motion = embedded.length?createEmbeddedMotion(T,embedded,entries,hiMSEN):manifest.motion ? createMotion(T, await read(manifest.motion), entries) : null;
+  const audio = manifest.educationalSystems?null:window.OrangMesinAudio?.create(), operation = createOperation(hiMSEN && manifest.educationalSystems === "system-register.json" && window.OrangMesinEducationalSystems?.supportsStationaryCooldown(payload.files[manifest.educationalSystems],payload.sourceHashes) === true), motion = embedded.length?createEmbeddedMotion(T,embedded,entries,hiMSEN):manifest.motion ? createMotion(T, await read(manifest.motion), entries) : null;
   const channels = manifest.motionChannels ? createChannels(T, await read(manifest.motionChannels), entries) : null;
   const invParent = new T.Matrix4(), world = new T.Matrix4(), shift = new T.Vector3();
   let disposed = false, last = performance.now(), flow = null, fire = null, flowScope = null, flowRoutes = null, flowStarted = false;
@@ -596,6 +598,7 @@ async function createSession({T,stage,sim,scene,renderer,canvas,camera,controls,
     api.audioMuted = !!on;
     audio?.setMuted(on);
   }, entries, scene, root, camera, controls, renderer, state, operation, channels, select, snapshot, frame, resize, setCrank(degree) {
+    if (operation.state.phase === "cooldown") return false;
     operation.state.crank = degree;
     channels?.tick(0, { ...operation.state, paused: false });
     apply();

@@ -104,3 +104,47 @@ test('HiMSEN assembly inspection holds the shared clock and rejects resume/pause
   action.click();assert.equal(session.operation.state.paused,guard?paused:!paused);
  }
 });
+
+
+test('HiMSEN B27 guarded stationary cooldown keeps one crank clock and supports explicit end and hard reset',()=>{
+ const c=readFileSync(new URL('../../apps/alur-workflow/src/features/publisher/review-runtime/preserved-scene-core.js',import.meta.url),'utf8');
+ const e=readFileSync(new URL('../../apps/alur-workflow/src/features/publisher/review-runtime/educational-systems.js',import.meta.url),'utf8');
+ const w={};new Function('globalThis',c)(w);new Function('globalThis',e)(w);
+ const hashes=JSON.parse(e.match(/const cp105PhaseHashes=(\{[^\n]+\});/)[1]);
+ const reg={engine:'HiMSEN 6H21/32',display_assets:{exterior:{sha256:hashes['assets/exterior.glb']},internal:{sha256:hashes['assets/internal.glb']}}};
+ const supported=w.OrangMesinEducationalSystems.supportsStationaryCooldown;
+ assert.equal(supported(reg,hashes),true);
+ for(const k of Object.keys(hashes)){assert.equal(supported(reg,{...hashes,[k]:'wrong'}),false);}
+ assert.equal(supported({...reg,engine:'other'},hashes),false);
+ assert.equal(supported({...reg,display_assets:{}},hashes),false);
+ assert.equal(supported(null,hashes),false);
+ const make=w.OrangMesinPreservedCore.createOperation;
+ function running(enabled){const o=make(enabled);o.start();for(let i=0;i<100;i++)o.tick(.1);assert.equal(o.state.phase,'running');return o;}
+ const old=running(false);old.stop();assert.equal(old.state.phase,'stopped');
+ const o=running(true);const crank=o.state.crank;o.stop();assert.equal(o.state.phase,'cooldown');
+ for(let i=0;i<1000;i++)o.tick(.1);
+ assert.equal(o.state.crank,crank);assert.equal(o.state.rpm,0);assert.equal(o.state.starter,false);assert.equal(o.state.engagement,0);
+ assert.equal(o.start().ok,false);assert.equal(o.setTurningGear(true),false);
+ const time=o.state.elapsed;o.pause();o.tick(.1);assert.equal(o.state.elapsed,time);o.resume();o.tick(.1);assert.ok(o.state.elapsed>time);assert.equal(o.state.crank,crank);
+ o.stop();assert.equal(o.state.phase,'stopped');assert.equal(o.state.crank,crank);assert.equal(o.start().ok,true);
+ const reset=running(true);reset.stop();reset.reset();assert.equal(reset.state.phase,'stopped');assert.equal(reset.state.crank,0);
+ const interrupted=make(true);interrupted.start();interrupted.stop();assert.equal(interrupted.state.phase,'stopped');
+ const scrub=c.match(/setCrank\(degree\) \{([\s\S]*?)\n  \}, isInAssembly/)[1];
+ const op={state:{phase:'cooldown',crank:crank}};let applies=0;
+ const setCrank=new Function('operation','channels','apply','fire','degree',scrub);
+ assert.equal(setCrank(op,null,()=>applies++,null,50),false);assert.equal(op.state.crank,crank);assert.equal(applies,0);
+ op.state.phase='stopped';setCrank(op,null,()=>applies++,null,50);assert.equal(op.state.crank,50);assert.equal(applies,1);
+});
+test('HiMSEN stationary service UI disables scrub and Start, exposes explicit service end, preserves other labels',()=>{
+ const sync=source.split('\n').find(s=>s.startsWith(" function sync(){"));
+ const handler=source.match(/\$\('phase'\)\.oninput=(.*?);\$\('speed'\)/)[1];
+ for(const phase of ['running','cooldown','stopped'])for(const open of [false,true]){
+  const nodes=new Map(),$=id=>{if(!nodes.has(id))nodes.set(id,{classList:{toggle(){}},value:'',textContent:'',disabled:false});return nodes.get(id);};
+  let scrub=0,pause=0;const session={state:{xray:0,layer:'exterior'},operation:{state:{phase,paused:false,crank:123.5}},pause(){pause++;},setCrank(){scrub++;}};
+  const action=new Function('$','session','himsenSelection','assembly','tour','educational','syncHiMSENSelection','check','educationPanel',sync+'\nreturn {sync,click:'+handler+'};')($,session,true,open?{}:null,null,true,()=>{},{},null);
+  action.sync();const blocked=phase==='cooldown'||open;
+  assert.equal($('phase').disabled,blocked);assert.equal($('r12-stop').textContent,phase==='cooldown'?'AKHIRI SERVIS':'STOP');assert.equal($('stop').textContent,phase==='cooldown'?'AKHIRI SERVIS':'Stop');
+  assert.equal($('main-play').disabled,phase!=='stopped');assert.equal($('r12-stop').disabled,phase==='stopped');
+  action.click({target:{value:'50'}});assert.equal(scrub,blocked?0:1);assert.equal(pause,blocked?0:1);
+ }
+});

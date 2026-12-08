@@ -31,10 +31,14 @@ function cycleEdgeSpecs(){
  }
  return specs;
 }
+// D31: only the existing loader's verified CP105 source hashes may opt into B27.
+function supportsStationaryCooldown(register,sourceHashes){
+ return register?.engine==='HiMSEN 6H21/32'&&!!sourceHashes&&Object.entries(cp105PhaseHashes).every(([p,h])=>sourceHashes[p]===h)
+ &&register.display_assets?.internal?.sha256===cp105PhaseHashes['assets/internal.glb']&&register.display_assets?.exterior?.sha256===cp105PhaseHashes['assets/exterior.glb'];
+}
 function bindCP105Phase(register,sourceHashes){
  fractionalBindings.delete(register);
- if(register.engine!=='HiMSEN 6H21/32'||!sourceHashes||!Object.entries(cp105PhaseHashes).every(([p,h])=>sourceHashes[p]===h)
- ||register.display_assets?.internal?.sha256!==cp105PhaseHashes['assets/internal.glb']||register.display_assets?.exterior?.sha256!==cp105PhaseHashes['assets/exterior.glb'])return false;
+ if(!supportsStationaryCooldown(register,sourceHashes))return false;
  const expected=cycleEdgeSpecs(),edges=register.fluid_edges.filter(e=>Object.hasOwn(cycleTypes,e.activity));
  if(edges.length!==expected.length||!expected.every(spec=>edges.filter(e=>Object.entries(spec).every(([k,v])=>e[k]===v)).length===1))return false;
  // Confirm integer compatibility once; any unknown/changed register retains the legacy gate.
@@ -242,7 +246,7 @@ function mountIndicators({register,session,modelView}){
 
 function mount({register,session,container,onAnchor,modelView,sourceHashes}){
  validate(register);const fractionalPhase=bindCP105Phase(register,sourceHashes);const doc=container.ownerDocument;let chosen='LO',filter='A',thermal='MIXED',stoppedServices='OFF',ht='EXCHANGE_REFERENCE',lt='EXTERNAL_REFERENCE',lastKey='',lastOp={phase:'stopped',crank:0,paused:false};
- const servicesSupported=supportsServiceOptions(register),coolingSupported=supportsCoolingOptions(register),options=()=>({filter,thermal,stoppedServices,ht,lt});
+ const servicesSupported=supportsServiceOptions(register),coolingSupported=supportsCoolingOptions(register),options=()=>({filter,thermal,stoppedServices,ht:lastOp.phase==='cooldown'?'EXCHANGE_REFERENCE':ht,lt:lastOp.phase==='cooldown'?'EXTERNAL_REFERENCE':lt});
  const colors=systemColors,indicators=modelView?mountIndicators({register,session,modelView}):null;
  const entries=new Map(session.entries.map(e=>[e.id,e]));
  function el(tag,text,parent){const n=doc.createElement(tag);if(text)n.textContent=text;if(parent)parent.append(n);return n;}
@@ -258,16 +262,16 @@ function mount({register,session,container,onAnchor,modelView,sourceHashes}){
  const thermalLabels={BYPASS_ONLY:'Bypass',MIXED:'Campuran',COOLER_ONLY:'Cooler'},serviceLabels={OFF:'Mati',PRELUBE:'Prelubrikasi',FUEL_AND_PRELUBE:'Sirkulasi FO + prelubrikasi'};
  function serviceLabelsUpdate(){thermalButton.textContent='Skema LO: '+thermalLabels[thermal];serviceButton.textContent='Servis saat diam: '+serviceLabels[stoppedServices];}
  thermalButton.onclick=()=>{if(!servicesSupported)return;const values=Object.keys(thermalBranches);thermal=values[(values.indexOf(thermal)+1)%values.length];serviceLabelsUpdate();update(lastOp,true);};
- serviceButton.onclick=()=>{if(!servicesSupported)return;stoppedServices=serviceModes[(serviceModes.indexOf(stoppedServices)+1)%serviceModes.length];serviceLabelsUpdate();update(lastOp,true);};
+ serviceButton.onclick=()=>{if(!servicesSupported||lastOp.phase==='cooldown')return;stoppedServices=serviceModes[(serviceModes.indexOf(stoppedServices)+1)%serviceModes.length];serviceLabelsUpdate();update(lastOp,true);};
  serviceLabelsUpdate();
  const serviceNote=el('p','Pilihan skematik edukatif; bukan perintah operasi, suhu atau posisi katup aktual. Servis diam tidak menyalakan injeksi atau menggerakkan mesin.',panel);
  const htButton=el('button','',panel),ltButton=el('button','',panel);
  htButton.type=ltButton.type='button';
  const htLabels={EXCHANGE_REFERENCE:'Pertukaran panas (referensi)',RECIRCULATION:'Resirkulasi',MIXED:'Campuran'};
  const ltLabels={EXTERNAL_REFERENCE:'Pasokan eksternal (referensi)',INTERNAL_EXCHANGE:'Pompa internal + pertukaran',INTERNAL_RECIRCULATION:'Pompa internal + resirkulasi',INTERNAL_MIXED:'Pompa internal + campuran'};
- function coolingLabels(){htButton.textContent='Skema HT: '+htLabels[ht];ltButton.textContent='Skema LT: '+ltLabels[lt];}
- htButton.onclick=()=>{if(!coolingSupported)return;ht=htModes[(htModes.indexOf(ht)+1)%htModes.length];coolingLabels();update(lastOp,true);};
- ltButton.onclick=()=>{if(!coolingSupported)return;lt=ltModes[(ltModes.indexOf(lt)+1)%ltModes.length];coolingLabels();update(lastOp,true);};
+ function coolingLabels(){const servicing=lastOp.phase==='cooldown';htButton.textContent='Skema HT: '+htLabels[servicing?'EXCHANGE_REFERENCE':ht];ltButton.textContent='Skema LT: '+ltLabels[servicing?'EXTERNAL_REFERENCE':lt];htButton.disabled=ltButton.disabled=serviceButton.disabled=servicing;}
+ htButton.onclick=()=>{if(!coolingSupported||lastOp.phase==='cooldown')return;ht=htModes[(htModes.indexOf(ht)+1)%htModes.length];coolingLabels();update(lastOp,true);};
+ ltButton.onclick=()=>{if(!coolingSupported||lastOp.phase==='cooldown')return;lt=ltModes[(ltModes.indexOf(lt)+1)%ltModes.length];coolingLabels();update(lastOp,true);};
  coolingLabels();
  const coolingNote=el('p','Varian edukatif, bukan setelan thermostat atau suhu aktual. Pompa LT internal opsional hanya saat poros bergerak; susunan CAC/LOC aktual belum diketahui.',panel);
  const edges=el('div','',panel);edges.className='om-edu-edges';const notice=el('p','',panel);let rows=[],powerRows=[];
@@ -284,13 +288,13 @@ function mount({register,session,container,onAnchor,modelView,sourceHashes}){
   for(const e of register.fluid_edges.filter(e=>sys(e)===chosen&&(coolingSupported||!newCoolingIds.includes(e.id)))){const row=el('div','',edges);row.className='om-edu-edge';row.style.setProperty('--edu-color',colors[chosen]);btn(e.from,row);const arrow=el('span','→',row);arrow.className='om-edu-arrow';btn(e.to,row);row.title=e.condition||'Arah logis';rows.push([e,row]);}
   if(himsenPower&&chosen==='START'){const starter=(register.dependencies||[]).filter(d=>d.kind==='mechanical_power'&&d.source==='START'&&register.nodes[d.from]&&register.nodes[d.to]);if(starter.length){el('p','⇢ Transfer daya skematik: starter ke poros engkol. Gear engagement belum terverifikasi.',edges);for(const d of starter)powerRow(d);}}
  }
- function update(op,force=false){lastOp={...op};const frame=schematicFrame(op),key=op.phase+':'+frame.degree+':'+frame.pulseStep+':'+!!op.paused+':'+chosen+':'+filter+':'+thermal+':'+stoppedServices+':'+ht+':'+lt+':'+fractionalMask(register,op);if(key===lastKey&&!force)return;lastKey=key;
+ function update(op,force=false){const changed=op.phase!==lastOp.phase;lastOp={...op};if(changed){if(op.phase==='cooldown'){stoppedServices='OFF';serviceLabelsUpdate();}coolingLabels();}const frame=schematicFrame(op),key=op.phase+':'+frame.degree+':'+frame.pulseStep+':'+!!op.paused+':'+chosen+':'+filter+':'+thermal+':'+stoppedServices+':'+ht+':'+lt+':'+fractionalMask(register,op);if(key===lastKey&&!force)return;lastKey=key;
   const progress=frame.pulseStep/19;panel.style.setProperty('--edu-arrow-offset',(-3+6*progress).toFixed(3)+'px');panel.style.setProperty('--edu-arrow-opacity',(.45+.55*progress).toFixed(3));
   const active=register.fluid_edges.filter(e=>edgeState(register,e,op,options()));const ids=new Set(active.map(e=>e.id));for(const [id,b] of cards){const n=active.filter(e=>sys(e)===id).length;const moving=id==='MECH'&&['cranking','running'].includes(op.phase);b.dataset.active=n||moving?'1':'0';const label=register.systems[id].label+' · '+(id==='MECH'?frame.mechanicalStatus:(n?n+' jalur aktif':'tidak aktif'));if(b.textContent!==label)b.textContent=label;}
   for(const [e,row] of rows){row.dataset.active=ids.has(e.id)?'1':'0';row.dataset.playing=op.paused?'0':'1';}
   for(const [d,row,arrow] of powerRows){const on=mechanicalPowerActive(register,d,op);row.dataset.active=on?'1':'0';row.dataset.playing=on&&!op.paused?'1':'0';arrow.setAttribute('aria-label',on?(op.paused?'Transfer daya skematik dijeda':'Transfer daya skematik aktif'):'Transfer daya skematik tidak aktif');}
-  stateLabel.textContent=(phaseKey[op.phase]||'STOPPED')+(op.paused?' · JEDA':'')+' · '+(frame.degree===null?'fase tidak tersedia':frame.degree+'° model');}
+  stateLabel.textContent=(op.phase==='cooldown'?'SERVIS DIAM · prelubrikasi dan sirkulasi eksternal HT/LT skematik; susunan aktual belum diketahui':phaseKey[op.phase]||'STOPPED')+(op.paused?' · JEDA':'')+' · '+(frame.degree===null?'fase tidak tersedia':frame.degree+'° model');}
  render();update(session.operation.state,true);return {update,reset(op=session.operation.state){chosen='LO';filter='A';thermal='MIXED';stoppedServices='OFF';ht='EXCHANGE_REFERENCE';lt='EXTERNAL_REFERENCE';selector.textContent='Filter LO: A';serviceLabelsUpdate();coolingLabels();render();update(op,true);indicators?.draw(op,options());},drawIndicators:()=>indicators?.draw(lastOp,options()),dispose:()=>{indicators?.dispose();panel.remove();},probe:()=>({system:chosen,filter,thermal,stoppedServices,ht,lt,coolingSupported,active:register.fluid_edges.filter(e=>edgeState(register,e,lastOp,options())).map(e=>e.id),modelIndicators:indicators?.probe()||[],phase:lastOp.phase,paused:!!lastOp.paused})};
 }
-root.OrangMesinEducationalSystems={validate,edgeState,mechanicalPowerActive,activeModelAnchors,schematicFrame,selectModelReference,supportsServiceOptions,supportsCoolingOptions,mount};
+root.OrangMesinEducationalSystems={supportsStationaryCooldown,validate,edgeState,mechanicalPowerActive,activeModelAnchors,schematicFrame,selectModelReference,supportsServiceOptions,supportsCoolingOptions,mount};
 })(globalThis);

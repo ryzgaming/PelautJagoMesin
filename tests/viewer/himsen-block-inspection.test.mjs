@@ -89,3 +89,5 @@ test('HiMSEN functional index exposes the six-cylinder mechanism, injection and 
  const g=make(fixture);assert.ok(g.some(a=>a.role==='c06:headvalves'&&a.object_ids.includes('A07-C06-exhaust-pushrod')));assert.ok(g.some(a=>a.role==='c01:injector'));assert.ok(g.some(a=>a.role==='cac'));assert.equal(g.find(a=>a.id==='block-inspect:inner-mechanism').initialSpread,0);
 });
 test('HiMSEN inspection rejects duplicate/invalid input rather than hiding components',()=>{assert.throws(()=>make([...fixture,fixture[0]]));assert.throws(()=>make([{id:'x',layer:'unknown'}]));assert.deepEqual(make([]),[]);});
+
+test('HiMSEN exhaust branches and crank output extension remain in functional groups',()=>{const g=make([{id:'C01-exhaust-branch-flange',group:'exterior-C01',layer:'exterior'},{id:'R18-crank-output-extension-CANDIDATE',group:'internal-cranktrain',layer:'internal'}]);assert.ok(g.some(a=>a.role==='exhaust'));assert.ok(g.some(a=>a.role==='crankshaft'));});

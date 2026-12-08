@@ -92,6 +92,7 @@ function hiMSENBlockAssemblies(nodes){
    if(c&&/a21100|cover-raised-center|cover-center-boss/.test(k))return 'topcover';
    if(k.includes('a19300-'))return k.includes('-cam-')?'camcover':'exhaustcover';
    if(g==='exterior-gear-end')return 'gearcase';
+   if(/^c0[1-6]-exhaust-branch(?:-flange)?$/.test(k))return 'exhaust';
    const key=g.replace(/^exterior-/,'');
    return Object.hasOwn(outerNames,key)?key:'other:'+ (key||'unknown');
   }
@@ -100,7 +101,7 @@ function hiMSENBlockAssemblies(nodes){
   if(k==='int-0002-head-deck-rear')return 'reardeck';
   if(/^int-000[4-9]-web-|^int-0010-web-|upper-saddle/.test(k))return 'webs';
   if(/^a13000-|^a13250-|thrust/.test(k))return 'bearings';
-  if(/^a33100-|crankshaft|crankpin/.test(k))return 'crankshaft';
+  if(/^a33100-|crankshaft|crankpin|^r18-crank-output-extension-candidate$/.test(k))return 'crankshaft';
   if(g==='internal-alternator'||/^s6-|^genset-|stator|exciter|rotor|alternator/.test(k))return 'alternator';
   if(g==='internal-driveline'||/flywheel|coupling|drive-line|driveline|starter/.test(k))return 'drive';
   if(g==='internal-camshaft'||g==='internal-timing'||/^a25000|^a25300|^a35000|^timing|^a33300|camshaft/.test(k))return 'timing';

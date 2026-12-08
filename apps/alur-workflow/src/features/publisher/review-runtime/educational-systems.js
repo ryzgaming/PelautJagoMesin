@@ -23,9 +23,9 @@ function cycleEdgeSpecs(){
    ['fo.'+c+'.block','fo.'+c+'.injector','cylinder_injection','FO'],
    ['air.receiver','air.'+c+'.valves','cylinder_intake','AIR'],
    ['air.'+c+'.valves','cyl.'+c,'cylinder_intake','AIR'],
-   ['cyl.'+c,'exh.'+c+'.valves','cylinder_exhaust','EXH'],
-   ['exh.'+c+'.valves','exh.'+c+'.branch','cylinder_exhaust','EXH'],
-   ['exh.'+c+'.branch','exh.collector','cylinder_exhaust','EXH'],
+   ['cyl.'+c,'exh.'+c+'.valves','cylinder_exhaust','EXHAUST'],
+   ['exh.'+c+'.valves','exh.'+c+'.branch','cylinder_exhaust','EXHAUST'],
+   ['exh.'+c+'.branch','exh.collector','cylinder_exhaust','EXHAUST'],
    ['fo.'+c+'.injector','cyl.'+c,'cylinder_injection','FO']
   ])specs.push({id:from+'--'+to,from,to,activity,medium});
  }

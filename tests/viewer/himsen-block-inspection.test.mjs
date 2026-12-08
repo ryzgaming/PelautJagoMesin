@@ -230,3 +230,47 @@ test('HiMSEN Reset clears active mode controls while preserving legacy behavior'
   assert.deepEqual([cleared,closed,education,caption,synced,spread.hidden],[1,1,hiMSEN?1:0,1,1,true]);
  }
 });
+
+ 
+// D43: entering/exiting the educational tour must not leave the previous inspection controls orphaned.
+function d43TourCases(src,coreSource){
+ const w={};new Function('globalThis',coreSource)(w);
+ const make=w.OrangMesinPreservedCore.createOperation;
+ const functions=src.slice(src.indexOf(' function beginTour(){'),src.indexOf(' function seekTour('));
+ const panel=src.split('\n').find(l=>l.startsWith(' function panel('));
+ const run=new Function('$','document','session','camera','controls','root','sim','resizeFraming','tourData','himsenSelection','clearSection','assemblyClose','selectionClose','tourDetails','changedStep','sync','setXray','hideLabel','performance',
+ 'let tour=null,tourSaved=null,tourPlan=null,last=0;const step=()=>tourData.steps[tour.stepIndex];\n'+panel+'\n'+functions+'\nreturn {beginTour,exitTour};');
+ const outcomes=[];
+ for(const himsen of [true,false])for(const mode of ['','explore','system','operation'])for(const open of [false,true])for(const phase of ['stopped','running','cooldown']){
+  const nodes=new Map(),classes=new Set(),classList={add:k=>classes.add(k),remove:k=>classes.delete(k),toggle:(k,on)=>on?classes.add(k):classes.delete(k)};
+  const $=id=>{if(!nodes.has(id))nodes.set(id,{hidden:true,append(){},setAttribute(){}});return nodes.get(id);};
+  const panelName=open?(mode==='system'||mode==='operation'?mode:'parts'):'';
+  $('shop').hidden=!panelName;for(const key of ['parts','system','operation'])$(key+'-pane').hidden=key!==panelName;
+  $('spread-panel').hidden=mode!=='explore';
+  const buttons=['explore','system','operation'].map(m=>({dataset:{mode:m},pressed:String(m===mode),setAttribute(k,v){if(k==='aria-pressed')this.pressed=v;}}));
+  const document={querySelectorAll:()=>buttons,querySelector:()=>$('dock')};
+  const vec=n=>({n,clone(){return vec(this.n)},copy(v){this.n=v.n}});
+  const camera={position:vec(8),fov:51,updateProjectionMatrix(){}},controls={target:vec(3),update(){}};
+  const operation=make(himsen);Object.assign(operation.state,{phase,paused:true,crank:413.25,elapsed:2.75});
+  const state={mode,layer:'internal',xray:100,spread:mode==='explore'?.35:0,overviewSpread:.35,selected:'fixture'};
+  const session={state,operation,save:()=>({state:{...state},operation:{...operation.state}}),restore(s){Object.assign(state,s.state);Object.assign(operation.state,s.operation);},start:()=>operation.start(),setMode(m){state.mode=m;state.spread=m==='explore'?state.overviewSpread:0;state.selected=null;}};
+  const saved=session.save(),savedButtons=buttons.map(b=>b.pressed),hidden=$('spread-panel').hidden;
+  const root={innerWidth:390,innerHeight:844,OrangMesinTourEngine:class{constructor(){this.stepIndex=0;}load(){}play(){}pause(){}}};
+  const api=run($,document,session,camera,controls,root,{classList},{clear(){},preserve(){}},{steps:[{label:'fixture'}]},himsen,()=>{},()=>{},()=>{},()=>{},()=>{},()=>{},()=>{},()=>{},{now:()=>0});
+  const getUI=()=>[ $('shop').hidden,...['parts','system','operation'].map(k=>$(k+'-pane').hidden),$('spread-panel').hidden,...buttons.map(b=>b.pressed)];
+  const initialUI=getUI();api.beginTour();
+  const blocked=phase==='cooldown',during=getUI(),duringOk=blocked?JSON.stringify(during)===JSON.stringify(initialUI):himsen?during.every((v,i)=>i<5?v===true:v==='false'):JSON.stringify(during)===JSON.stringify([true,true,true,true,hidden,...savedButtons]);
+  if(!blocked){Object.assign(operation.state,{phase:'running',crank:87,elapsed:10,paused:false});camera.position.n=99;controls.target.n=98;camera.fov=36;}
+  api.exitTour();
+  const restored=JSON.stringify(session.save())===JSON.stringify(saved)&&camera.position.n===8&&controls.target.n===3&&camera.fov===51;
+  const expected=blocked||himsen?initialUI:[true,true,true,true,hidden,...savedButtons];
+  outcomes.push({himsen,mode,open,phase,duringOk,restored,uiRestored:JSON.stringify(getUI())===JSON.stringify(expected)});
+ }
+ return outcomes;
+}
+test('HiMSEN tour hides stale inspection controls and restores panel, mode, camera and one clock on exit; legacy unchanged',()=>{
+ const coreSource=readFileSync(new URL('../../apps/alur-workflow/src/features/publisher/review-runtime/preserved-scene-core.js',import.meta.url),'utf8');
+ const rows=d43TourCases(source,coreSource);
+ assert.equal(rows.length,48);
+ for(const row of rows)assert.ok(row.duringOk&&row.restored&&row.uiRestored,JSON.stringify(row));
+});

@@ -189,3 +189,25 @@ test('HiMSEN whole explode holds clock, scrub and resume; exit, stop, start and 
  }
  assert.equal(cases,24);
 });
+
+
+// D39: switching the separate Luar/Dalam layers must not contradict the whole-explode slider.
+test('HiMSEN whole-explode layer switches retain the same fraction and frozen clock; isolate and legacy behavior unchanged',()=>{
+ const src=readFileSync(new URL('../../apps/alur-workflow/src/features/publisher/review-runtime/preserved-scene-core.js',import.meta.url),'utf8');
+ const body=src.split('\n').find(s=>s.startsWith('  function setLayer(layer)'));
+ assert.ok(body);
+ const make=new Function('layerViews','hiMSEN','state','apply','frame','onChange','snapshot',body+'\nreturn setLayer;');
+ for(const hiMSEN of [true,false])for(const mode of ['explore','system'])for(const isolated of [null,'block-inspect:fixture'])for(const initial of [0,.35,1]){
+  const state={layer:'exterior',xray:0,mode,isolated,selected:'old-node',spread:initial,overviewSpread:initial};
+  const clock={crank:413.25,paused:true,elapsed:2.5};let applied=0,framed=0,changed=0;
+  const switchLayer=make({initial:'exterior',values:['exterior','internal']},hiMSEN,state,()=>applied++,()=>framed++,()=>changed++,()=>({...state}));
+  const expected=hiMSEN&&mode==='explore'&&!isolated?initial:0;
+  assert.equal(switchLayer('unknown'),false);
+  assert.equal(switchLayer('exterior'),true);assert.equal(applied,0);
+  assert.equal(switchLayer('internal'),true);assert.equal(state.spread,expected);
+  assert.equal(state.xray,100);assert.equal(state.selected,null);assert.equal(state.isolated,null);
+  assert.equal(switchLayer('exterior'),true);assert.equal(state.spread,expected);assert.equal(state.xray,0);
+  assert.equal(state.overviewSpread,initial);assert.deepEqual(clock,{crank:413.25,paused:true,elapsed:2.5});
+  assert.equal(applied,2);assert.equal(framed,2);assert.equal(changed,2);
+ }
+});

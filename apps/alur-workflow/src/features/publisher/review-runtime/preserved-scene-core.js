@@ -589,7 +589,7 @@ async function createSession({T,stage,sim,scene,renderer,canvas,camera,controls,
   frame();
   state.loaded = true;
 
-  function setLayer(layer){if(!layerViews||!layerViews.values.includes(layer))return false;if(state.layer!==layer){state.layer=layer;state.xray=layer===layerViews.initial?0:100;state.isolated=null;state.selected=null;state.spread=0;apply();frame();onChange(snapshot());}return true;}
+  function setLayer(layer){if(!layerViews||!layerViews.values.includes(layer))return false;if(state.layer!==layer){const keepOverview=hiMSEN&&state.mode==='explore'&&!state.isolated;const spread=keepOverview?state.spread:0;state.layer=layer;state.xray=layer===layerViews.initial?0:100;state.isolated=null;state.selected=null;state.spread=spread;apply();frame();onChange(snapshot());}return true;}
   const api = { manifest, data, tick, flow, fire, setLayer,
     save:()=>({state:{...state},operation:{...operation.state},channels:channels?.save(),flow:flow?.saveClock(),flowStarted}),
     restore(saved){Object.assign(state,saved.state);Object.assign(operation.state,saved.operation);if(saved.channels)channels.restore(saved.channels);if(saved.flow)flow.restoreClock(saved.flow);flowStarted=saved.flowStarted;apply();last=performance.now();},

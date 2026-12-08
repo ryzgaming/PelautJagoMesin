@@ -47,7 +47,7 @@ export function validateHiMSENSceneEntry(value:unknown,revision:string){
 }
 // Hashes authenticate bytes, not relationships between separately pinned assets.
 // Refuse ambiguous educational references before downloading either heavy GLB.
-export function validateHiMSENBindings(inventory:unknown,register:unknown){
+export function validateHiMSENBindings(inventory:unknown,register:unknown,sourceHashes:Record<string,string>){
  const inv=inventory as {nodes?:unknown};
  if(!Array.isArray(inv?.nodes)||!inv.nodes.length)throw Error('Inventaris HiMSEN tidak valid.');
  const layers=new Map<string,string>();
@@ -55,8 +55,13 @@ export function validateHiMSENBindings(inventory:unknown,register:unknown){
   if(!n||typeof n.id!=='string'||!n.id.trim()||!['exterior','internal'].includes(n.layer)||layers.has(n.id))throw Error('Identitas atau lapisan komponen HiMSEN tidak unik.');
   layers.set(n.id,n.layer);
  }
- const reg=register as {schema?:unknown,nodes?:Record<string,{anchors?:unknown}>};
+ const reg=register as {schema?:unknown,nodes?:Record<string,{anchors?:unknown}>,display_assets?:{exterior?:{sha256?:unknown},internal?:{sha256?:unknown}}};
  if(reg?.schema!=='om.educational-system-register.v1'||!reg.nodes||typeof reg.nodes!=='object'||Array.isArray(reg.nodes)||!Object.keys(reg.nodes).length)throw Error('Register sistem HiMSEN tidak valid.');
+ // The register must describe the exact pinned GLB pair, even when stable IDs survive a revision.
+ for(const layer of ['exterior','internal'] as const){
+  const expected=sourceHashes['assets/'+layer+'.glb'];
+  if(!HASH.test(expected)||reg.display_assets?.[layer]?.sha256!==expected)throw Error('Register sistem HiMSEN tidak cocok dengan aset '+layer+'.');
+ }
  for(const node of Object.values(reg.nodes)){
   if(!node||!Array.isArray(node.anchors))throw Error('Referensi komponen HiMSEN tidak valid.');
   for(const a of node.anchors){
@@ -101,7 +106,7 @@ export async function loadPreservedPayload(base:string,id:PreservedDraftProduct,
   const value=spec.type==='glb'?base64(raw):spec.type==='json'?JSON.parse(utf8(raw)):utf8(raw);
   if(id==='himsen-6h21-32-r21'&&hash===entryHash)validateHiMSENSceneEntry(value,m.revision);
   if(id==='himsen-6h21-32-r21')signal.throwIfAborted();decoded.set(hash,value);
-  if(id==='himsen-6h21-32-r21'&&hash===m.refs['system-register.json'])validateHiMSENBindings(decoded.get(m.refs['inventory.json']),value);
+  if(id==='himsen-6h21-32-r21'&&hash===m.refs['system-register.json'])validateHiMSENBindings(decoded.get(m.refs['inventory.json']),value,m.refs);
  }
  const files:Record<string,unknown>=Object.create(null);for(const [path,hash] of Object.entries(m.refs))files[path]=decoded.get(hash);
  const manifest=files[m.entry] as {id?:unknown,sceneAssets?:unknown,inventory?:unknown};

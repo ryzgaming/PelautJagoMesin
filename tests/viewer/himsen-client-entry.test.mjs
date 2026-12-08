@@ -16,8 +16,10 @@ async function fixture(inner,mutateBindings=()=>{}){
  async function add(content,type){const bytes=encode(content),packed=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer()),hash=await sha(bytes),gzipSha256=await sha(packed);blobs[hash]={gzipSha256,bytes:bytes.length,gzipBytes:packed.length,type};envelopes[hash]={modelSha256:hash,gzipSha256,data:base64(packed)};return hash;}
  const inventory={nodes:[{id:'outer-part',layer:'exterior'},{id:'inner-part',layer:'internal'}]};
  const register={schema:'om.educational-system-register.v1',nodes:{lo:{anchors:[{node_id:'outer-part',asset:'exterior'}]},mech:{anchors:[{node_id:'inner-part',asset:'internal'}]},unknown:{anchors:[]}}};
+ refs['assets/exterior.glb']=await add('synthetic exterior GLB bytes','glb');refs['assets/internal.glb']=await add('synthetic internal GLB bytes','glb');
+ register.display_assets={exterior:{sha256:refs['assets/exterior.glb']},internal:{sha256:refs['assets/internal.glb']}};
  mutateBindings(inventory,register);
- refs['assets/exterior.glb']=await add('synthetic exterior GLB bytes','glb');refs['assets/internal.glb']=await add('synthetic internal GLB bytes','glb');refs['inventory.json']=await add(JSON.stringify(inventory),'json');refs['system-register.json']=await add(JSON.stringify(register),'json');refs['manifest.json']=await add(JSON.stringify(inner),'json');
+ refs['inventory.json']=await add(JSON.stringify(inventory),'json');refs['system-register.json']=await add(JSON.stringify(register),'json');refs['manifest.json']=await add(JSON.stringify(inner),'json');
  for(const lib of ['three','orbit','gltf'])renderer[lib]=await add('/* fixture '+lib+' */','javascript');
  return {manifest:{schema:1,id,productId:'himsen-6h21-32',revision,entry:'manifest.json',status:'review-not-catalog',qa:'UNVERIFIED',catalogApproval:null,refs,blobs,renderer,totals:{rawBytes:Object.values(blobs).reduce((n,b)=>n+b.bytes,0),gzipBytes:Object.values(blobs).reduce((n,b)=>n+b.gzipBytes,0)}},envelopes};
 }
@@ -47,7 +49,12 @@ for(const [name,mutate,expected,mode] of variants)test('HiMSEN inner entry: '+na
  ['empty inventory',i=>i.nodes=[]],
  ['blank component ID',i=>i.nodes[0].id=' '],
  ['wrong register schema',(i,r)=>r.schema='invalid'],
- ['missing anchor array',(i,r)=>delete r.nodes.lo.anchors]
+ ['missing anchor array',(i,r)=>delete r.nodes.lo.anchors],
+ ['stale exterior asset hash',(i,r)=>r.display_assets.exterior.sha256='c'.repeat(64)],
+ ['stale internal asset hash',(i,r)=>r.display_assets.internal.sha256='c'.repeat(64)],
+ ['swapped asset hashes',(i,r)=>{const a=r.display_assets;[a.exterior.sha256,a.internal.sha256]=[a.internal.sha256,a.exterior.sha256]}],
+ ['missing display asset register',(i,r)=>delete r.display_assets],
+ ['missing internal asset binding',(i,r)=>delete r.display_assets.internal]
  ];
  for(const [name,mutate] of bindingVariants)test('HiMSEN preflight bindings: '+name,async t=>{
   const f=await fixture(entry(),mutate),requests=[],abort=new AbortController();

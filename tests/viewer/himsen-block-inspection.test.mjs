@@ -211,3 +211,22 @@ test('HiMSEN whole-explode layer switches retain the same fraction and frozen cl
   assert.equal(applied,2);assert.equal(framed,2);assert.equal(changed,2);
  }
 });
+
+// D41: hard reset clears HiMSEN mode-button state as well as the operation and inspection state.
+test('HiMSEN Reset clears active mode controls while preserving legacy behavior',()=>{
+ const line=source.split('\n').find(s=>s.startsWith(' function reset(){'));
+ const coreSource=readFileSync(new URL('../../apps/alur-workflow/src/features/publisher/review-runtime/preserved-scene-core.js',import.meta.url),'utf8');
+ const w={};new Function('globalThis',coreSource)(w);
+ const make=w.OrangMesinPreservedCore.createOperation;
+ const factory=new Function('clearSection','tour','exitTour','assemblyClose','session','himsenSelection','educationPanel','setXray','selectionClose','panel','$','sync','document',line+'\nreturn reset;');
+ for(const hiMSEN of [true,false])for(const mode of ['explore','system','operation',''])for(const phase of ['stopped','running','cooldown']){
+  const op=make(hiMSEN);Object.assign(op.state,{phase,crank:413.25,paused:true});
+  const buttons=['explore','system','operation'].map(m=>({pressed:String(m===mode),setAttribute(k,v){if(k==='aria-pressed')this.pressed=v;}}));
+  const before=buttons.map(b=>b.pressed),spread={hidden:false},state={mode,layer:'internal',spread:.35};let cleared=0,closed=0,education=0,caption=0,synced=0;
+  const session={state,operation:op,reset(){op.reset();Object.assign(state,{mode:'',layer:'exterior',spread:0});}};
+  factory(()=>cleared++,null,()=>{},()=>closed++,session,hiMSEN,{reset(){education++;}},()=>{},()=>caption++,()=>{},()=>spread,()=>synced++,{querySelectorAll:()=>buttons})();
+  assert.deepEqual(buttons.map(b=>b.pressed),hiMSEN?['false','false','false']:before);
+  assert.deepEqual([state.mode,state.layer,state.spread,op.state.crank,op.state.phase,op.state.paused],['','exterior',0,0,'stopped',false]);
+  assert.deepEqual([cleared,closed,education,caption,synced,spread.hidden],[1,1,hiMSEN?1:0,1,1,true]);
+ }
+});

@@ -404,6 +404,10 @@ async function createSession({T,stage,sim,scene,renderer,canvas,camera,controls,
     }
     const n = nodes.get(id);
     if (!n) continue;
+    if(hiMSEN&&layerViews){
+      if(n.layer!==undefined&&n.layer!==o.userData.omLayer)throw Error('Lapisan node HiMSEN tidak cocok: '+id);
+      if(entryById.has(id))throw Error('Identitas node HiMSEN tidak unik: '+id);
+    }
     const meta = hier.get(id.replace(/^SM_/, "")) || n;
     const entry = { id, group: n.group || n.assembly || meta.parent, component: n.component || id, name: n.name || data.names[n.component] || meta.name || id, status: n.status || meta.status || "ILLUSTRATIVE", source_refs: n.source_refs || meta.source_refs || [], meta, motion_source: n.motion_source, obj: o, bindWorld: o.matrixWorld.clone(), poseWorld: o.matrixWorld.clone(), shell: n.shell ?? ["frame", "head", "liner", "alt"].includes(n.group), meshes: [] };
     if(layerViews)entry.layer=o.userData.omLayer;

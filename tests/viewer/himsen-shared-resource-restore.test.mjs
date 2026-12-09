@@ -62,3 +62,36 @@ async function exercise(T,core,assert){
 }
 
 test('HiMSEN shared rotational resources retain world pose, identity and restore through production session',async()=>{const r=await exercise(vendor.exports,core,assert);assert.equal(r.restores,50);assert.equal(r.transforms,5723);});
+
+/* Synthetic loader graph, real Three r128 and production session: authenticated bytes
+   alone do not establish unique semantic owners in the registered layer. */
+async function ownerBindingFixture(T,src,kind,engine="himsen-6h21-32"){
+ const w={};class RO{observe(){} disconnect(){}}
+ new Function("globalThis","ResizeObserver","performance","atob",src)(w,RO,{now:()=>0},s=>String.fromCharCode(s==="AA=="?0:1));
+ const outer=new T.Group(),inner=new T.Group();
+ const mesh=name=>{const m=new T.Mesh(new T.BoxGeometry(.1,.1,.1),new T.MeshStandardMaterial());m.name=name;return m};
+ const a=mesh("fixture-exterior");outer.add(a);
+ const group=new T.Group();group.name="fixture-internal";inner.add(group);group.add(mesh("primitive-0"),mesh("primitive-1"));
+ const nodes=[{id:a.name,name:a.name,group:"exterior-skid",layer:"exterior"},{id:group.name,name:group.name,group:"internal-cranktrain",layer:"internal"}];
+ if(kind==="wrong-layer")nodes[1].layer="exterior";
+ if(kind==="same-layer-duplicate")inner.add(mesh(group.name));
+ if(kind==="cross-layer-duplicate")outer.add(mesh(group.name));
+ const files={inventory:{nodes,names:{}},outer:"AA==",inner:"AQ=="};
+ const oldLoader=T.GLTFLoader;
+ T.GLTFLoader=class{parse(buffer,path,ok){ok({scene:new Uint8Array(buffer)[0]?inner:outer,animations:[]})}};
+ const manifest={id:engine,revision:"synthetic-owner-binding",inventory:"inventory",educationalSystems:"unused",layerViews:{values:["exterior","internal"],initial:"exterior"},sceneAssets:[{url:"outer",layer:"exterior"},{url:"inner",layer:"internal"}]};
+ const rect={width:800,height:600,left:0,top:0,right:800,bottom:600};let session;
+ try{
+  session=await w.OrangMesinPreservedCore.createSession({T,stage:{},sim:{},scene:new T.Scene(),renderer:{setSize(){}},canvas:{parentElement:{getBoundingClientRect:()=>rect},getBoundingClientRect:()=>rect,addEventListener(){}},camera:new T.PerspectiveCamera(45,4/3,.01,100),controls:{target:new T.Vector3(),update(){}},payload:{manifest,files}});
+  session.select(group.name);
+  return {owners:session.entries.filter(e=>e.id===group.name).length,primitives:session.entries.find(e=>e.obj===group).meshes.length,layer:session.state.layer};
+ }finally{session?.dispose();T.GLTFLoader=oldLoader}
+}
+test('HiMSEN loaded owners match registered layer and remain unique; multiple primitives share one owner',async()=>{
+ const T=vendor.exports;
+ assert.deepEqual(await ownerBindingFixture(T,core,'valid'),{owners:1,primitives:2,layer:'internal'});
+ await assert.rejects(()=>ownerBindingFixture(T,core,'wrong-layer'),/Lapisan node HiMSEN tidak cocok/);
+ await assert.rejects(()=>ownerBindingFixture(T,core,'same-layer-duplicate'),/Identitas node HiMSEN tidak unik/);
+ await assert.rejects(()=>ownerBindingFixture(T,core,'cross-layer-duplicate'),/Lapisan node HiMSEN tidak cocok/);
+ assert.deepEqual(await ownerBindingFixture(T,core,'wrong-layer','other-machine-fixture'),{owners:1,primitives:2,layer:'internal'});
+});

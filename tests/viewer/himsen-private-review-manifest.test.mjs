@@ -20,6 +20,10 @@ test('retain existing MAN private review manifest compatibility',()=>{
  assert.equal(validateManifest(man),man);
 });
 const cases = [
+ ['third detached GLB',m=>{const h='a'.repeat(64);m.refs['assets/detached.glb']=h;m.blobs[h]={gzipSha256:'b'.repeat(64),bytes:922760,gzipBytes:342433,type:'glb'};recount(m)}],
+ ['extra eager JSON',m=>{const h='a'.repeat(64);m.refs['detached.json']=h;m.blobs[h]={gzipSha256:'b'.repeat(64),bytes:100,gzipBytes:50,type:'json'};recount(m)}],
+ ['extra alias',m=>{m.refs['assets/alias.glb']=m.refs['assets/internal.glb']}],
+
  ['missing system register',x=>{const h=x.refs['system-register.json'];delete x.refs['system-register.json'];delete x.blobs[h];recount(x)}],
  ['wrong inventory asset type',x=>{x.refs['inventory.json']=x.refs['assets/internal.glb']}],
  ['duplicate exterior and internal',x=>{x.refs['assets/exterior.glb']=x.refs['assets/internal.glb']}],

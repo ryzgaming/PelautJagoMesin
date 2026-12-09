@@ -13,6 +13,10 @@ const man=read('../../produksi/man-l2330h-r02/model/review-manifest.json');
 const clone=()=>JSON.parse(JSON.stringify(himsen));
 const recount=m=>{m.totals.rawBytes=Object.values(m.blobs).reduce((a,b)=>a+b.bytes,0);m.totals.gzipBytes=Object.values(m.blobs).reduce((a,b)=>a+b.gzipBytes,0);};
 const cases=[
+ ['third detached GLB',m=>{const h='a'.repeat(64);m.refs['assets/detached.glb']=h;m.blobs[h]={gzipSha256:'b'.repeat(64),bytes:922760,gzipBytes:342433,type:'glb'};recount(m)}],
+ ['extra eager JSON',m=>{const h='a'.repeat(64);m.refs['detached.json']=h;m.blobs[h]={gzipSha256:'b'.repeat(64),bytes:100,gzipBytes:50,type:'json'};recount(m)}],
+ ['extra alias',m=>{m.refs['assets/alias.glb']=m.refs['assets/internal.glb']}],
+
  ['wrong source product',m=>{m.productId='man-l2330h'}],
  ['wrong entry',m=>{m.entry='inventory.json'}],
  ['catalog approval',m=>{m.catalogApproval=true}],

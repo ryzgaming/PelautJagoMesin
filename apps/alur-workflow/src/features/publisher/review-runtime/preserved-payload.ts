@@ -25,6 +25,8 @@ export function validatePreservedManifest(value:unknown,id:string):PreservedMani
   if(draft.totals?.rawBytes!==raw||draft.totals?.gzipBytes!==packed)throw Error('Anggaran aset HiMSEN tidak cocok.');
   const required={'assets/exterior.glb':'glb','assets/internal.glb':'glb','inventory.json':'json','system-register.json':'json','manifest.json':'json'};
   for(const [key,type] of Object.entries(required))if(!Object.hasOwn(m.refs,key)||m.blobs[m.refs[key]]?.type!==type)throw Error('Aset wajib HiMSEN tidak cocok: '+key);
+  // The current two-layer runtime eagerly fetches every reference. No undeclared inspection assets.
+  if(Object.keys(m.refs).length!==Object.keys(required).length)throw Error('Referensi tambahan HiMSEN belum didukung.');
   if(m.refs['assets/exterior.glb']===m.refs['assets/internal.glb'])throw Error('Aset luar dan dalam HiMSEN harus berbeda.');
   for(const hash of Object.values(m.refs))if(typeof hash!=='string'||!['json','glb'].includes(m.blobs[hash]?.type))throw Error('Tipe referensi HiMSEN tidak valid.');
   const renderer=[m.renderer.three,m.renderer.orbit,m.renderer.gltf];

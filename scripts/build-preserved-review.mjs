@@ -27,6 +27,8 @@ export function validateManifest(m,expected={id:'man-l2330h-r02',productId:'man-
   if(Object.keys(m.refs).length>128||Object.keys(m.blobs).length>128)throw Error('HiMSEN asset count exceeds browser limit');
   const required={'assets/exterior.glb':'glb','assets/internal.glb':'glb','inventory.json':'json','system-register.json':'json','manifest.json':'json'};
   for(const [key,type] of Object.entries(required))if(!Object.hasOwn(m.refs,key)||m.blobs[m.refs[key]]?.type!==type)throw Error('Missing or mismatched HiMSEN review asset: '+key);
+  // The current two-layer runtime eagerly fetches every reference. No undeclared inspection assets.
+  if(Object.keys(m.refs).length!==Object.keys(required).length)throw Error('Undeclared HiMSEN review reference');
   if(m.refs['assets/exterior.glb']===m.refs['assets/internal.glb'])throw Error('HiMSEN exterior/internal must be distinct');
   for(const key of Object.keys(m.refs))if(key.length>=240||/[?#\u0000-\u001f]/.test(key))throw Error('Invalid HiMSEN model reference path');
   const used=new Set([...Object.values(m.refs),m.renderer.three,m.renderer.orbit,m.renderer.gltf]);

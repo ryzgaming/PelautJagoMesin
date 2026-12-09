@@ -239,7 +239,7 @@ function d43TourCases(src,coreSource){
  const functions=src.slice(src.indexOf(' function beginTour(){'),src.indexOf(' function seekTour('));
  const panel=src.split('\n').find(l=>l.startsWith(' function panel('));
  const run=new Function('$','document','session','camera','controls','root','sim','resizeFraming','tourData','himsenSelection','clearSection','assemblyClose','selectionClose','tourDetails','changedStep','sync','setXray','hideLabel','performance',
- 'let tour=null,tourSaved=null,tourPlan=null,last=0;const step=()=>tourData.steps[tour.stepIndex];\n'+panel+'\n'+functions+'\nreturn {beginTour,exitTour};');
+ 'let assemblySaved=null,tour=null,tourSaved=null,tourPlan=null,last=0;const step=()=>tourData.steps[tour.stepIndex];\n'+panel+'\n'+functions+'\nreturn {beginTour,exitTour};');
  const outcomes=[];
  for(const himsen of [true,false])for(const mode of ['','explore','system','operation'])for(const open of [false,true])for(const phase of ['stopped','running','cooldown']){
   const nodes=new Map(),classes=new Set(),classList={add:k=>classes.add(k),remove:k=>classes.delete(k),toggle:(k,on)=>on?classes.add(k):classes.delete(k)};
@@ -273,4 +273,38 @@ test('HiMSEN tour hides stale inspection controls and restores panel, mode, came
  const rows=d43TourCases(source,coreSource);
  assert.equal(rows.length,48);
  for(const row of rows)assert.ok(row.duringOk&&row.restored&&row.uiRestored,JSON.stringify(row));
+});
+
+function d45BlockedTourCases(src,coreSource){
+ const w={};new Function('globalThis',coreSource)(w);
+ const make=w.OrangMesinPreservedCore.createOperation;
+ const functions=src.slice(src.indexOf(' function beginTour(){'),src.indexOf(' function seekTour('));
+ const panel=src.split('\n').find(l=>l.startsWith(' function panel('));
+ const run=new Function('$','document','session','camera','controls','root','sim','resizeFraming','tourData','himsenSelection','clearSection','assemblyClose','selectionClose','tourDetails','changedStep','sync','setXray','hideLabel','performance','assemblySaved',
+ 'let tour=null,tourSaved=null,tourPlan=null,last=0;const step=()=>tourData.steps[tour.stepIndex];\n'+panel+'\n'+functions+'\nreturn {beginTour,exitTour};');
+ const rows=[];
+ for(const himsen of [true,false])for(const reason of ['turning','cooldown','both'])for(const inspection of ['section','assembly']){
+  const op=make(himsen),nodes=new Map(); const $=id=>{if(!nodes.has(id))nodes.set(id,{hidden:true,append(){},setAttribute(){}});return nodes.get(id);};
+  const blocked={phase:reason==='turning'?'stopped':'cooldown',turningGear:reason!=='cooldown',paused:true,crank:413.25};
+  const saved=inspection==='assembly'?{session:{operation:{...op.state,...blocked}}}:null;
+  Object.assign(op.state,inspection==='assembly'?{phase:'stopped',paused:true,crank:300}:blocked);
+  const before=JSON.stringify(op.state);let section=inspection==='section',assembly=inspection==='assembly',clear=0,close=0,resize=0,start=0;
+  const state={mode:'system',layer:'internal',sectionActive:section,isolated:assembly?'fixture':null,spread:assembly?.35:0};
+  const beforeState=JSON.stringify(state);
+  const vec={clone(){return this;}},camera={position:vec,fov:51},controls={target:vec};
+  const session={state,operation:op,save:()=>({state:{...state},operation:{...op.state}}),start:()=>{start++;return op.start();}};
+  const root={OrangMesinTourEngine:class{constructor(){throw Error('blocked tour must not start');}}};
+  const api=run($,{},session,camera,controls,root,{}, {clear(){resize++;}}, {steps:[{label:'fixture'}]},himsen,
+   ()=>{clear++;section=false;state.sectionActive=false;},()=>{close++;if(assembly){assembly=false;state.isolated=null;state.spread=0;Object.assign(op.state,saved.session.operation);}},()=>{},()=>{},()=>{},()=>{},()=>{},()=>{},{now:()=>0},saved);
+  api.beginTour();
+  const expected=reason==='cooldown'?'Akhiri simulasi servis diam sebelum Start.':'Lepaskan turning gear sebelum Start.';
+  const ok=$('status').textContent===expected&&(himsen?clear===0&&close===0&&resize===0&&start===0&&JSON.stringify(op.state)===before&&JSON.stringify(state)===beforeState:clear===1&&close===1&&resize===1&&start===1);
+  rows.push({himsen,reason,inspection,ok});
+ }
+ return rows;
+}
+test('HiMSEN refused tour leaves active cutaway or isolated assembly and clock unchanged; legacy unchanged',()=>{
+ const coreSource=readFileSync(new URL('../../apps/alur-workflow/src/features/publisher/review-runtime/preserved-scene-core.js',import.meta.url),'utf8');
+ const rows=d45BlockedTourCases(source,coreSource);
+ assert.equal(rows.length,12);for(const row of rows)assert.ok(row.ok,JSON.stringify(row));
 });

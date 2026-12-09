@@ -308,3 +308,38 @@ test('HiMSEN refused tour leaves active cutaway or isolated assembly and clock u
  const rows=d45BlockedTourCases(source,coreSource);
  assert.equal(rows.length,12);for(const row of rows)assert.ok(row.ok,JSON.stringify(row));
 });
+
+ 
+// D58: exercise the actual pointerup handler and header/list selection handlers.
+// DOM and ray-hit are controlled doubles; no claim of a GPU/browser or model fit.
+function d58TourPickCases(src,core){
+ const ptr=core.slice(core.indexOf('  canvas.addEventListener("pointerup"'),core.indexOf('  function select(id)'));
+ const guard=src.match(/allowPick:(\(\)=>!\(educational.*?classList\.contains\('tour-active'\)\))/)?.[1];
+ const select=src.split('\n').find(l=>l.startsWith(' function select(id)'));
+ const header=src.split('\n').find(l=>l.startsWith(" $('parts').onclick=()=>panel(")||l.startsWith(" $('parts').onclick=()=>{if(himsenSelection&&tour)"));
+ const sync=src.split('\n').find(l=>l.startsWith(' function sync(){'));
+ const rows=[];
+ for(const hi of [true,false])for(const active of [true,false])for(const pointerType of ['mouse','touch']){
+  const tour=active?{}:null,educational=true,payload={manifest:{id:hi?'himsen-6h21-32':'other-engine'}},sim={classList:{contains:k=>k==='tour-active'&&active}};
+  const allowPick=guard?new Function('educational','payload','sim','return '+guard)(educational,payload,sim):()=>true;
+  const entry={id:'piston',layer:'internal',obj:{visible:true},meshes:[]};let hit=0,callback=0,raycasts=0,handler;
+  const canvas={addEventListener:(name,fn)=>handler=fn,getBoundingClientRect:()=>({width:300,height:400,left:0,top:0,right:300,bottom:400})};
+  const rayhit={object:{userData:{entry}}},T={Vector2:class{},Raycaster:class{constructor(){raycasts++;}setFromCamera(){}intersectObjects(){return [rayhit];}}};
+  const pointers=new Map([[1,{x:100,y:100}]]);
+  new Function('canvas','pointers','T','hiMSEN','layerViews','entries','state','camera','hiMSENPick','isInAssembly','select','onSelect','allowPick','let multiTouch=false;\n'+ptr)(canvas,pointers,T,hi,true,[entry],{xray:0},{},()=>rayhit,()=>true,()=>hit++,()=>callback++,allowPick);
+  handler({pointerId:1,pointerType,clientX:100,clientY:100});
+  const nodes=new Map(),$=id=>{if(!nodes.has(id))nodes.set(id,{hidden:true,classList:{toggle(){}},disabled:false,value:'',textContent:''});return nodes.get(id);};
+  let panels=0,writes=0,captions=0;
+  const session={state:{layer:'internal',mode:'',xray:100},operation:{state:{phase:'running',paused:false,crank:413.25}},select(){writes++;}};
+  const ui=new Function('$','himsenSelection','tour','panel','selectionClose','byId','assembly','session','assemblyClose','renderSelection','educational','check','educationPanel','syncHiMSENSelection',header+'\n'+select+'\n'+sync+'\nreturn {select,sync};')($,hi,tour,()=>panels++,()=>{},new Map([[entry.id,entry]]),null,session,()=>{},()=>captions++,educational,{},null,()=>{});
+  ui.sync();$('parts').onclick();ui.select(entry.id);
+  const allowed=!(hi&&active),want=allowed?1:0;
+  rows.push({hi,active,pointerType,ok:hit===want&&callback===want&&raycasts===want&&panels===want&&writes===want&&captions===want&&$('parts').disabled===!allowed&&pointers.size===0&&session.operation.state.crank===413.25});
+ }
+ return rows;
+}
+test('HiMSEN guided tour protects its focus from manual mesh picking and part panel; controls recover after exit, other machine behavior retained',()=>{
+ const coreSource=readFileSync(new URL('../../apps/alur-workflow/src/features/publisher/review-runtime/preserved-scene-core.js',import.meta.url),'utf8');
+ const rows=d58TourPickCases(source,coreSource);
+ assert.equal(rows.length,8);for(const row of rows)assert.ok(row.ok,JSON.stringify(row));
+});

@@ -356,7 +356,7 @@ function hiMSENPick(entries,state,isInAssembly,ray) {
   return state.xray ? hits.find(h => !h.object.userData.entry.shell) || hits[0] : hits[0];
 }
 
-async function createSession({T,stage,sim,scene,renderer,canvas,camera,controls,payload,onChange=()=>{},onSelect=()=>{}}) {
+async function createSession({T,stage,sim,scene,renderer,canvas,camera,controls,payload,onChange=()=>{},onSelect=()=>{},allowPick=()=>true}) {
   const manifest=payload.manifest, data=payload.files[manifest.inventory], hiMSEN=manifest.id==='himsen-6h21-32';
   if(!data?.nodes)throw Error('Inventaris model tidak tersedia.');
   const read=async path=>{const v=payload.files[path];if(!v)throw Error('Data model tidak tersedia: '+path);return v;};
@@ -543,7 +543,7 @@ async function createSession({T,stage,sim,scene,renderer,canvas,camera,controls,
     const pointer = pointers.get(e.pointerId), blocked = multiTouch;
     pointers.delete(e.pointerId);
     if (!pointers.size) multiTouch = false;
-    if (!pointer || blocked || Math.hypot(e.clientX - pointer.x, e.clientY - pointer.y) > 6) return;
+    if (!pointer || blocked || Math.hypot(e.clientX - pointer.x, e.clientY - pointer.y) > 6 || !allowPick()) return;
     const r = canvas.getBoundingClientRect(), ray = new T.Raycaster();
     if (hiMSEN && layerViews && (![r.width,r.height,r.left,r.top,e.clientX,e.clientY].every(Number.isFinite) || r.width < 1 || r.height < 1 || e.clientX < r.left || e.clientX >= r.right || e.clientY < r.top || e.clientY >= r.bottom)) return;
     ray.setFromCamera(new T.Vector2((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2), camera);

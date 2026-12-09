@@ -48,12 +48,27 @@ export function validateHiMSENSceneEntry(value:unknown,revision:string){
 // Hashes authenticate bytes, not relationships between separately pinned assets.
 // Refuse ambiguous educational references before downloading either heavy GLB.
 export function validateHiMSENBindings(inventory:unknown,register:unknown,sourceHashes:Record<string,string>){
- const inv=inventory as {nodes?:unknown};
+ const inv=inventory as {nodes?:unknown,subassemblies?:unknown};
  if(!Array.isArray(inv?.nodes)||!inv.nodes.length)throw Error('Inventaris HiMSEN tidak valid.');
  const layers=new Map<string,string>();
  for(const n of inv.nodes){
   if(!n||typeof n.id!=='string'||!n.id.trim()||!['exterior','internal'].includes(n.layer)||layers.has(n.id))throw Error('Identitas atau lapisan komponen HiMSEN tidak unik.');
   layers.set(n.id,n.layer);
+ }
+ // An authenticated inventory may still contain broken inspection memberships.
+ // Preserve legacy absent subassemblies, but reject ambiguous declared groups before loading GLBs.
+ if(inv.subassemblies!==undefined){
+  if(!Array.isArray(inv.subassemblies))throw Error('Daftar rakitan HiMSEN tidak valid.');
+  const assemblies=new Set<string>();
+  for(const a of inv.subassemblies){
+   if(!a||typeof a.id!=='string'||!a.id.trim()||assemblies.has(a.id)||!Array.isArray(a.object_ids)||!a.object_ids.length)throw Error('Identitas atau anggota rakitan HiMSEN tidak valid.');
+   assemblies.add(a.id);
+   const members=new Set<string>();
+   for(const key of a.object_ids){
+    if(typeof key!=='string'||!layers.has(key)||members.has(key))throw Error('Anggota rakitan HiMSEN tidak cocok dengan inventaris.');
+    members.add(key);
+   }
+  }
  }
  const reg=register as {schema?:unknown,nodes?:Record<string,{anchors?:unknown}>,display_assets?:{exterior?:{sha256?:unknown},internal?:{sha256?:unknown}}};
  if(reg?.schema!=='om.educational-system-register.v1'||!reg.nodes||typeof reg.nodes!=='object'||Array.isArray(reg.nodes)||!Object.keys(reg.nodes).length)throw Error('Register sistem HiMSEN tidak valid.');

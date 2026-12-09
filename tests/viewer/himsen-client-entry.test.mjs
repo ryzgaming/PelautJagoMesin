@@ -67,3 +67,33 @@ for(const [name,mutate,expected,mode] of variants)test('HiMSEN inner entry: '+na
   await assert.rejects(loadPreservedPayload('/alur/',id,abort.signal),/HiMSEN/);
   assert.deepEqual(requests,['manifest.json','inventory.json','system-register.json'].map(p=>f.manifest.refs[p]));
  });
+
+// Declared assembly memberships are optional for legacy data, but if present
+// they must be internally consistent before any heavy download. Distinct groups
+// may deliberately overlap. These fixtures contain no private asset bytes.
+const assemblyGroup=(id='group-a',object_ids=['outer-part','inner-part'])=>({id,object_ids});
+const assemblyVariants=[
+ ['declared valid',i=>i.subassemblies=[assemblyGroup()],true],
+ ['legacy omitted',()=>{},true],
+ ['distinct overlapping groups',i=>i.subassemblies=[assemblyGroup(),assemblyGroup('group-b',['inner-part'])],true],
+ ['nonarray collection',i=>i.subassemblies={},false],
+ ['missing group ID',i=>i.subassemblies=[{object_ids:['outer-part']}],false],
+ ['blank group ID',i=>i.subassemblies=[assemblyGroup(' ')],false],
+ ['duplicate group ID',i=>i.subassemblies=[assemblyGroup(),assemblyGroup()],false],
+ ['missing members array',i=>i.subassemblies=[{id:'group-a'}],false],
+ ['empty group',i=>i.subassemblies=[assemblyGroup('group-a',[])],false],
+ ['unknown member',i=>i.subassemblies=[assemblyGroup('group-a',['absent'])],false],
+ ['duplicate member',i=>i.subassemblies=[assemblyGroup('group-a',['outer-part','outer-part'])],false],
+];
+for(const [name,mutate,valid] of assemblyVariants)test('HiMSEN inspection membership: '+name,async t=>{
+ const f=await fixture(entry(),mutate),requests=[],abort=new AbortController();
+ t.mock.method(globalThis,'fetch',async(url,opts)=>{
+  assert.equal(opts.credentials,'same-origin');assert.equal(opts.cache,'no-store');assert.equal(opts.signal,abort.signal);
+  if(url.endsWith('/manifest.json'))return Response.json(f.manifest);
+  const hash=new URL(url,'https://fixture.invalid').searchParams.get('revision').slice(5);requests.push(hash);
+  return Response.json(f.envelopes[hash]);
+ });
+ const preflight=['manifest.json','inventory.json','system-register.json'].map(p=>f.manifest.refs[p]);
+ if(valid){const result=await loadPreservedPayload('/alur/',id,abort.signal);assert.equal(result.payload.manifest.id,'himsen-6h21-32');assert.equal(requests.length,8);assert.equal(new Set(requests).size,8);assert.deepEqual(requests.slice(0,3),preflight);}
+ else{await assert.rejects(loadPreservedPayload('/alur/',id,abort.signal),/rakitan HiMSEN/);assert.deepEqual(requests,preflight);}
+});

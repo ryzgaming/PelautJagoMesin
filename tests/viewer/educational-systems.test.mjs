@@ -301,7 +301,7 @@ test('CP105 fractional gates change panel rows inside one degree and reject stal
   const view=mount({register,session,container,sourceHashes:hashes,onAnchor:()=>false});
   walk(container).find(e=>e.tag==='button'&&e.textContent.startsWith('AIR ·')).onclick();
   const row=()=>walk(container).find(e=>e.children.some(c=>c.textContent==='air.receiver')&&e.children.some(c=>c.textContent==='air.C01.valves'));
-  return {view,row};
+  return {view,row,container};
  }
  const valid=setup(fixture,sourceHashes);
  for(const [crank,want] of [[352.8,false],[352.9,true],[352.8,false],[549.49,true],[549.51,false],[352.9,true]]){
@@ -315,4 +315,25 @@ test('CP105 fractional gates change panel rows inside one degree and reject stal
   const invalid=setup(register,hashes);invalid.view.update({phase:'running',crank:352.9});
   assert.equal(invalid.row().dataset.active,'0');assert.equal(invalid.view.probe().active.includes('air.receiver--air.C01.valves'),false);
  }
+ // D72: run the full panel against the exact E161 phase receipt, without granting cooldown.
+ const trialHashes={"assets/exterior.glb":"3811431c5905b0a06797dab84f0b75c3c8d0de268bd2396c46c4ade2adf1cdbd","assets/internal.glb":"5ed2132841bb42c0a610552b9e98357a8c8cdc952a86fac6a24f70a01896852c","inventory.json":"fd11085fbf1b36ce3629f0feb492e6ba96b0037268db156af25aca700f226d93","system-register.json":"38e28173d2181086c46c57709cbbbbf4298f947c33c21f136754492d3e6512a5","manifest.json":"dd6c91b45cdcaa1c22f25e17ce566e6324447a6f058959eed870417829314c17"};
+ const trial={...fixture,display_assets:{internal:{sha256:trialHashes['assets/internal.glb']},exterior:{sha256:trialHashes['assets/exterior.glb']}}};
+ const e161=setup(trial,trialHashes);
+ assert.equal(globalThis.OrangMesinEducationalSystems.supportsStationaryCooldown(trial,trialHashes),false);
+ assert.ok(walk(e161.container).some(e=>String(e.textContent).includes('E161 (trial)')));
+ for(const [crank,want] of [[352.8,false],[352.9,true],[549.49,true],[549.51,false],[1072.9,true]]){
+  e161.view.update({phase:'running',crank});assert.equal(e161.row().dataset.active,want?'1':'0');
+ }
+ e161.view.update({phase:'running',crank:352.9,paused:true});
+ assert.equal(e161.row().dataset.active,'1');assert.equal(e161.row().dataset.playing,'0');
+ e161.view.update({phase:'stopped',crank:352.9});assert.equal(e161.row().dataset.active,'0');
+ for(const key of Object.keys(trialHashes)){
+  const bad=setup(trial,{...trialHashes,[key]:'0'.repeat(64)});
+  bad.view.update({phase:'running',crank:352.9});assert.equal(bad.row().dataset.active,'0');
+  assert.ok(walk(bad.container).some(e=>String(e.textContent).includes('resolusi skema 1°')));
+ }
+ for(const badRegister of [{...trial,display_assets:fixture.display_assets},{...trial,fluid_edges:trial.fluid_edges.slice(0,-1)},{...trial,phaseBinding:{gates:{...phaseGates,C01:{...phaseGates.C01,intake:'0'.repeat(720)}}}}]){
+  const bad=setup(badRegister,trialHashes);bad.view.update({phase:'running',crank:352.9});assert.equal(bad.row().dataset.active,'0');
+ }
+
 });

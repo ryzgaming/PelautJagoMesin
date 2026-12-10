@@ -36,9 +36,15 @@ function supportsStationaryCooldown(register,sourceHashes){
  return register?.engine==='HiMSEN 6H21/32'&&!!sourceHashes&&Object.entries(cp105PhaseHashes).every(([p,h])=>sourceHashes[p]===h)
  &&register.display_assets?.internal?.sha256===cp105PhaseHashes['assets/internal.glb']&&register.display_assets?.exterior?.sha256===cp105PhaseHashes['assets/exterior.glb'];
 }
+// D71/D72: E161 exact TEST-ONLY receipt; no stationary cooldown, asset repin or access change.
+const e161PhaseHashes={"assets/exterior.glb":"3811431c5905b0a06797dab84f0b75c3c8d0de268bd2396c46c4ade2adf1cdbd","assets/internal.glb":"5ed2132841bb42c0a610552b9e98357a8c8cdc952a86fac6a24f70a01896852c","inventory.json":"fd11085fbf1b36ce3629f0feb492e6ba96b0037268db156af25aca700f226d93","system-register.json":"38e28173d2181086c46c57709cbbbbf4298f947c33c21f136754492d3e6512a5","manifest.json":"dd6c91b45cdcaa1c22f25e17ce566e6324447a6f058959eed870417829314c17"};
+function supportsE161FractionalPhase(register,sourceHashes){
+ return register?.engine==='HiMSEN 6H21/32'&&!!sourceHashes&&Object.entries(e161PhaseHashes).every(([p,h])=>sourceHashes[p]===h)
+ &&register.display_assets?.internal?.sha256===e161PhaseHashes['assets/internal.glb']&&register.display_assets?.exterior?.sha256===e161PhaseHashes['assets/exterior.glb'];
+}
 function bindCP105Phase(register,sourceHashes){
  fractionalBindings.delete(register);
- if(!supportsStationaryCooldown(register,sourceHashes))return false;
+ if(!supportsStationaryCooldown(register,sourceHashes)&&!supportsE161FractionalPhase(register,sourceHashes))return false;
  const expected=cycleEdgeSpecs(),edges=register.fluid_edges.filter(e=>Object.hasOwn(cycleTypes,e.activity));
  if(edges.length!==expected.length||!expected.every(spec=>edges.filter(e=>Object.entries(spec).every(([k,v])=>e[k]===v)).length===1))return false;
  // Confirm integer compatibility once; any unknown/changed register retains the legacy gate.
@@ -253,7 +259,7 @@ function mount({register,session,container,onAnchor,modelView,sourceHashes}){
  const panel=el('div','',container);panel.className='om-education-systems';
  const style=el('style','',panel);style.textContent='.om-education-systems{font-size:12px;min-width:0}.om-edu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.om-edu-grid button{min-height:44px;text-align:left;white-space:normal;overflow-wrap:anywhere;border-left:3px solid var(--edu-color)}.om-edu-grid button[data-active="1"]{box-shadow:inset 0 0 0 1px var(--edu-color)}.om-edu-edges{display:grid;gap:4px;max-height:245px;overflow:auto}.om-edu-edge{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);align-items:center;gap:3px;opacity:.55}.om-edu-edge[data-active="1"]{opacity:1}.om-edu-edge button{min-height:42px;white-space:normal;overflow-wrap:anywhere;font-size:11px;text-align:left}.om-edu-arrow{text-align:center;font-weight:bold;color:var(--edu-color)}.om-edu-edge[data-active="1"] .om-edu-arrow{opacity:var(--edu-arrow-opacity,1);transform:translateX(var(--edu-arrow-offset,0px))}@media(prefers-reduced-motion:reduce){.om-edu-arrow{transform:none!important;opacity:1!important}}';
  el('p','SKEMA EDUKATIF · bukan jalur pipa atau lumen OEM. Pilih komponen untuk melihat model.',panel);
- if(register.engine==='HiMSEN 6H21/32')el('p',fractionalPhase?'Fase model CP105: ambang gerak visual 0,1 mm; bukan timing OEM.':'Fase model: resolusi skema 1°; timing pecahan belum terverifikasi untuk revisi ini.',panel);
+ if(register.engine==='HiMSEN 6H21/32')el('p',fractionalPhase?(supportsStationaryCooldown(register,sourceHashes)?'Fase model CP105: ambang gerak visual 0,1 mm; bukan timing OEM.':'Fase model E161 (trial): ambang gerak visual 0,1 mm; bukan timing OEM.'):'Fase model: resolusi skema 1°; timing pecahan belum terverifikasi untuk revisi ini.',panel);
  const grid=el('div','',panel);grid.className='om-edu-grid';const cards=new Map();
  for(const [id,s] of Object.entries(register.systems)){const b=el('button',s.label,grid);b.type='button';b.style.setProperty('--edu-color',colors[id]||'#ddd');b.setAttribute('aria-pressed','false');b.onclick=()=>{chosen=id;render();update(lastOp,true);};cards.set(id,b);}
  const head=el('h3','',panel),desc=el('p','',panel),stateLabel=el('p','',panel);const selector=el('button','Filter LO: A',panel);selector.type='button';selector.onclick=()=>{filter=filter==='A'?'B':'A';selector.textContent='Filter LO: '+filter;update(lastOp,true);};

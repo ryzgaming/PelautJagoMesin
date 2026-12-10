@@ -1,4 +1,4 @@
-import {isPreservedDraftProduct} from './review-runtime/preserved-payload';
+import {isPreservedDraftProduct,preservedDraftManifest} from './review-runtime/preserved-payload';
 import { useEffect, useRef, useState } from "react";
 import { Box, Maximize2, Minimize2, Play, RefreshCw } from "lucide-react";
 import { alurBase } from "../../paths";
@@ -202,7 +202,7 @@ export default function OwnerMachinePreview({
       }
     >
       <div>
-        <strong>{title} · {productId==="shinko-gj-sim"&&variant==="tempa"?"Draf model Tempa":isPreservedDraftProduct(productId) ? "Kandidat MAN R02 · review privat" : isTempaDraftProduct(productId) ? "Draf Tempa R01 · geometri" : isReviewProduct(productId) ? "R12 review privat" : "workspace aktif"}</strong>
+        <strong>{title} · {productId==="shinko-gj-sim"&&variant==="tempa"?"Draf model Tempa":isPreservedDraftProduct(productId) ? preservedDraftManifest[productId].reviewLabel : isTempaDraftProduct(productId) ? "Draf Tempa R01 · geometri" : isReviewProduct(productId) ? "R12 review privat" : "workspace aktif"}</strong>
         {productId==="shinko-gj-sim"&&<select aria-label="Model Shinko" value={variant} onChange={e=>{closePreview();setVariant(e.target.value==="simulation"?"simulation":"tempa");}}><option value="tempa">Model Tempa (draf)</option><option value="simulation">Simulasi lama (R12)</option></select>}
         {html && (
           <button

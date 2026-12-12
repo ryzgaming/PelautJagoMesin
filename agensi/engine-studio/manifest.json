@@ -163,6 +163,11 @@
       "kind": "file"
     },
     {
+      "id": "preserved-effects-tests",
+      "path": "tests/viewer/preserved-effects.test.mjs",
+      "kind": "file"
+    },
+    {
       "id": "preserved-antialias-tests",
       "path": "tests/viewer/preserved-antialias.test.mjs",
       "kind": "file"
@@ -229,7 +234,7 @@
     "previousVersion": "1.1.3",
     "previousReleaseCommit": "9fb16ad2f852284a01b593dd661c7a3ab31cd725",
     "policyBaseCommit": "8b782d823e584bdc9cfdd5e90e8f73b4767e04fe",
-    "migration": "Rilis 1.1.4 menambahkan pilihan resolusi pratinjau MAN R02 di Alur. Pratinjau biasa tetap memakai Detail dan tidak ada perubahan aset atau katalog.",
+    "migration": "Rilis 1.1.4 menambahkan pilihan resolusi pratinjau MAN R02 di Alur. Aliran dan pembakaran MAN memakai efek sederhana di semua resolusi. Pratinjau biasa tetap memakai Detail dan tidak ada perubahan aset atau katalog.",
     "integrationBaseCommit": "9fb16ad2f852284a01b593dd661c7a3ab31cd725"
   },
   "releaseHistory": [

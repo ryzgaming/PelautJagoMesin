@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "studioVersion": "1.1.4",
-  "manifestSha256": "4ef43902e173035cced97d5f8ff65a3133de357fe60fb15b5a204d84224a8dbb",
+  "manifestSha256": "d0ac3d6e1e7c0697569893b69760efa2de891dd5f2166459daf80a7e354add91",
   "groups": {
     "canonical-agency": [
       ".agents/skills/animasi-aliran-mesin/SKILL.md",
@@ -264,6 +264,9 @@
     ],
     "preserved-look-tests": [
       "tests/viewer/preserved-look.test.mjs"
+    ],
+    "preserved-effects-tests": [
+      "tests/viewer/preserved-effects.test.mjs"
     ],
     "preserved-antialias-tests": [
       "tests/viewer/preserved-antialias.test.mjs"
@@ -555,8 +558,8 @@
       "size": 7002
     },
     "agensi/engine-studio/CHANGELOG.md": {
-      "sha256": "7af5bf67825004c11ed5806812db9ada54aebac50ccb979276809751cb320be1",
-      "size": 5133
+      "sha256": "cbd381be29671a43211350606701649d5dd3a95720ec802ef6621950f63b8432",
+      "size": 5308
     },
     "agensi/engine-studio/README.md": {
       "sha256": "c73d6d6e907b06ca1db0989a07613199da22cfff6ff27105b16132a4530f9571",
@@ -627,8 +630,8 @@
       "size": 6182
     },
     "apps/alur-workflow/src/features/publisher/review-runtime/preserved-scene-core.js": {
-      "sha256": "02bb97c6fa4e7c4c9aaeacb89ac75ab17bd3b6868a4b2e3e3bec7d077a00dbfa",
-      "size": 25287
+      "sha256": "84105abab1092e205b1d05ef80c3f542e75ad70a2c7538196fe5cdb02ff2d4d8",
+      "size": 29654
     },
     "apps/alur-workflow/src/features/publisher/review-runtime/preserved-scene.js": {
       "sha256": "fdb16e51e1aed9321bc43d13b305d98edb44d0e16b517a796dc817405f99f04c",
@@ -889,6 +892,10 @@
     "tests/viewer/preserved-camera-restore.test.mjs": {
       "sha256": "4741549996fe48814fa856abd4fe64561def85e0c1ce969eb71a15d8683305a7",
       "size": 838
+    },
+    "tests/viewer/preserved-effects.test.mjs": {
+      "sha256": "b1d09259a29eb8d55513ea135446b44bdd50c9a4778ddb3e795fda75a4edf95b",
+      "size": 2566
     },
     "tests/viewer/preserved-look.test.mjs": {
       "sha256": "dae97623f8b971b9d3d25cfb4bec65df409d15e0e5467aba9a53421d5d42b1a3",

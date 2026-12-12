@@ -121,6 +121,23 @@
   max-height: none;
   min-height: 0;
 }
+.publisher-studio .owner-machine-preview .man-preview-tools select {
+  width: auto;
+  max-width: 100%;
+}
+.publisher-studio .owner-machine-preview:is(.is-expanded, :fullscreen) > .man-preview-tools:first-child {
+  gap: 6px;
+  padding: 6px 10px;
+}
+/* The scene already names the machine. Reserve the short edge for the model. */
+.publisher-studio .owner-machine-preview:is(.is-expanded, :fullscreen) .man-preview-tools strong {
+  display: none;
+}
+@media (max-width: 540px) {
+  .publisher-studio .owner-machine-preview .man-preview-tools button span {
+    display: none;
+  }
+}
 .publisher-studio .owner-preview-error {
   position: absolute;
   width: 1px;

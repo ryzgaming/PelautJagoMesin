@@ -35,6 +35,12 @@ export default function OwnerMachinePreview({
     [expanded, setExpanded] = useState(false),
     [nativeFullscreen, setNativeFullscreen] = useState(false);
   const [variant,setVariant]=useState<"tempa"|"simulation">("tempa");
+  const candidate = isPreservedDraftProduct(productId);
+  const [quality, setQuality] = useState(() => {
+    const preset = new URLSearchParams(globalThis.location?.search).get("quality");
+    return preset === "ringan" || preset === "seimbang" ? preset : "detail";
+  });
+  const renderQuality = candidate ? quality : undefined;
   const frame = useRef<HTMLIFrameElement>(null),
     container = useRef<HTMLDivElement>(null),
     controller = useRef<AbortController | null>(null),
@@ -44,10 +50,10 @@ export default function OwnerMachinePreview({
   useEffect(() => {
     if(isReviewProduct(productId)||isTempaDraftProduct(productId))return;
     frame.current?.contentWindow?.postMessage(
-      { channel, version: 1, type: "preference", templateId: template },
+      { channel, version: 1, type: "preference", templateId: template, renderQuality },
       "*",
     );
-  }, [template,productId]);
+  }, [template,productId,renderQuality]);
   useEffect(() => {
     const message = (event: MessageEvent) => {
       const data = event.data;
@@ -68,6 +74,7 @@ export default function OwnerMachinePreview({
             version: 1,
             type: "preference",
             templateId: templateRef.current,
+            renderQuality,
           },
           "*",
         );
@@ -79,7 +86,7 @@ export default function OwnerMachinePreview({
     };
     window.addEventListener("message", message);
     return () => window.removeEventListener("message", message);
-  }, [onTemplateChange]);
+  }, [onTemplateChange,renderQuality]);
   useEffect(() => {
     const changed = () =>
       setNativeFullscreen(document.fullscreenElement === container.current);
@@ -103,7 +110,7 @@ export default function OwnerMachinePreview({
     try {
       if(isReviewProduct(productId)||isTempaDraftProduct(productId)||isPreservedDraftProduct(productId)) {
         const {loadReview}=await import("./review-runtime/load");
-        const prepared=await loadReview(alurBase,productId,current.signal,productId==='shinko-gj-sim'?variant:'simulation');
+        const prepared=await loadReview(alurBase,productId,current.signal,productId==='shinko-gj-sim'?variant:'simulation',renderQuality);
         if(!current.signal.aborted)setHtml(prepared);
         return;
       }
@@ -201,8 +208,16 @@ export default function OwnerMachinePreview({
         (expanded ? " is-expanded" : "")
       }
     >
-      <div>
+      <div className={candidate ? "man-preview-tools" : undefined}>
         <strong>{title} · {productId==="shinko-gj-sim"&&variant==="tempa"?"Draf model Tempa":isPreservedDraftProduct(productId) ? "Kandidat MAN R02 · review privat" : isTempaDraftProduct(productId) ? "Draf Tempa R01 · geometri" : isReviewProduct(productId) ? "R12 review privat" : "workspace aktif"}</strong>
+        {candidate && (
+          <select aria-label="Kualitas grafis MAN" value={quality}
+            onChange={event => setQuality(event.target.value)}>
+            <option value="ringan">Ringan · 1×</option>
+            <option value="seimbang">Seimbang · 1,25×</option>
+            <option value="detail">Detail · 2×</option>
+          </select>
+        )}
         {productId==="shinko-gj-sim"&&<select aria-label="Model Shinko" value={variant} onChange={e=>{closePreview();setVariant(e.target.value==="simulation"?"simulation":"tempa");}}><option value="tempa">Model Tempa (draf)</option><option value="simulation">Simulasi lama (R12)</option></select>}
         {html && (
           <button
@@ -218,7 +233,7 @@ export default function OwnerMachinePreview({
             ) : (
               <Maximize2 size={16} />
             )}{" "}
-            {expanded || nativeFullscreen ? "Tutup layar penuh" : "Layar penuh"}
+            <span>{expanded || nativeFullscreen ? "Tutup layar penuh" : "Layar penuh"}</span>
           </button>
         )}
         {html && <button onClick={closePreview}>Tutup preview</button>}

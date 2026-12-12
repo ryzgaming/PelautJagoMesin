@@ -231,8 +231,10 @@ export default function UnifiedMachineLibrary({
     setQuery("");
     const session = entry.sessions?.find((s) => s.id === requestedMachine.id);
     setFocusedSession(session?.id);
+    const previewMAN = requestedMachine.id === "man-l2330h" &&
+      ["ringan", "seimbang", "detail"].includes(new URLSearchParams(globalThis.location?.search).get("quality") || "");
     setDetailTab(
-      session ? "sessions" : entry.product ? "publication" : "source",
+      session ? "sessions" : entry.product && !previewMAN ? "publication" : "source",
     );
   }, [requestedMachine, entries]);
   const [showTrash,setShowTrash] = useState(false);

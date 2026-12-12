@@ -4,11 +4,12 @@
 // Opt-in for the MAN review asset only. Its nested opaque shells show hidden-edge
 // sample leakage with SwiftShader MSAA. Supersampling keeps edge smoothing without
 // altering meshes, depth order, opacity, or another machine's renderer defaults.
-function renderPolicy(manifest, devicePixelRatio = 1) {
+function renderPolicy(manifest, quality = "detail") {
   if (manifest?.id !== "man-l2330h" || manifest.renderer?.antialias !== "supersample") return null;
-  const preferred = 2;
+  if (quality !== "ringan" && quality !== "seimbang") quality = "detail";
+  const preferred = quality === "ringan" ? 1 : quality === "seimbang" ? 1.25 : 2;
   return {
-    mode: "supersample", antialias: false, maxPixels: 3600000,
+    quality, mode: "supersample", antialias: false, maxPixels: 3600000,
     pixelRatio(width, height) {
       return Math.min(preferred, Math.sqrt(3600000 / (Math.max(1, width) * Math.max(1, height))));
     }
@@ -222,6 +223,92 @@ function preserveNodeIds(gltf) {
 }
 
 
+// MAN review: keep the shared flow clock, cumulative distances, media palette,
+// estimated dashes and valve gates. Draw the centerlines in one call per material.
+// Each span has its own index range so unrelated pipes never get joined.
+function batchFlowLines(T, flow) {
+  const spans = flow.group.children.slice(), batches = new Map();
+  for (const mesh of spans) {
+    const mat = mesh.material;
+    if (!batches.has(mat)) batches.set(mat, {positions:[], distances:[], ranges:[]});
+    const {positions, distances, ranges} = batches.get(mat);
+    const {path, tubularSegments, radialSegments} = mesh.geometry.parameters;
+    ranges.push({mesh, first:distances.length, count:tubularSegments});
+    for (let i=0; i<=tubularSegments; i++) {
+      const p = path.getPointAt(i/tubularSegments);
+      positions.push(p.x,p.y,p.z);
+      distances.push(mesh.geometry.attributes.aS.getX(i*(radialSegments+1)));
+    }
+  }
+  flow.group.clear();
+  for (const [mat,b] of batches) {
+    const geo = new T.BufferGeometry();
+    geo.setAttribute('position',new T.Float32BufferAttribute(b.positions,3));
+    geo.setAttribute('aS',new T.Float32BufferAttribute(b.distances,1));
+    geo.setIndex(new T.BufferAttribute(new Uint32Array(2*b.distances.length),1).setUsage(T.DynamicDrawUsage));
+    // Minimal subset of flow-ribbons: the same moving peak at .76, no
+    // refraction, rim, bubbles or gas turbulence. Uniforms stay library-owned.
+    mat.vertexShader = `
+      attribute float aS; varying float vS;
+      void main(){vS=aS; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`;
+    mat.fragmentShader = `
+      uniform vec3 uColor;
+      uniform float uPhase,uDensity,uBody,uOpacity,uFill,uVisible,uEstimated;
+      varying float vS;
+      void main(){
+        if(vS>uFill || uVisible<=0.001) discard;
+        float f=fract((vS-uPhase)*uDensity);
+        float head=smoothstep(0.29,0.76,f)*(1.0-smoothstep(0.76,0.90,f));
+        float a=mix(uBody,1.0,head);
+        if(uEstimated>0.5) a*=step(0.5,fract(vS*6.0))*0.6+0.15;
+        gl_FragColor=vec4(uColor,a*uOpacity*uVisible);
+      }`;
+    mat.blending=T.NormalBlending;
+    b.lines=new T.LineSegments(geo,mat);
+    b.lines.renderOrder=b.ranges[0].mesh.renderOrder;
+    b.lines.name='flow-lines:'+mat.userData.key;
+    flow.group.add(b.lines);
+    delete b.positions;
+    delete b.distances;
+  }
+  return {
+    spans,
+    sync(){
+      for (const {ranges,lines} of batches.values()) {
+        if (!ranges.some(r=>r.active!==r.mesh.visible)) continue;
+        const geo=lines.geometry, index=geo.index;
+        let n=0;
+        for(const r of ranges){
+          r.active=r.mesh.visible;
+          if(!r.active) continue;
+          for(let i=r.first; i<r.first+r.count; i++){
+            index.array[n++]=i;
+            index.array[n++]=i+1;
+          }
+        }
+        geo.setDrawRange(0,n);
+        index.needsUpdate=true;
+        lines.visible=n>0;
+      }
+    },
+    dispose(){for(const b of batches.values()) b.lines.geometry.dispose();}
+  };
+}
+
+// Keep the library's crank-driven intensity, spray timing and piston transform.
+// Only the material is simplified. No volume sampling, flash or point lights.
+function basicCombustion(T, fire) {
+  for (const mesh of fire.group.children) {
+    if (!mesh.isMesh) continue;
+    const m = mesh.material;
+    m.uniforms.uTint=m.uniforms.uFlame || m.uniforms.uColor;
+    m.vertexShader='void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}';
+    m.fragmentShader='uniform vec3 uTint; uniform float uI; void main(){gl_FragColor=vec4(uTint,uI);}';
+    m.blending=T.NormalBlending;
+    m.side=T.FrontSide;
+  }
+}
+
 async function createSession({T,stage,sim,scene,renderer,canvas,camera,controls,payload,onChange=()=>{},onSelect=()=>{}}) {
   const manifest=payload.manifest, data=payload.files[manifest.inventory];
   if(!data?.nodes)throw Error('Inventaris model tidak tersedia.');
@@ -288,18 +375,30 @@ async function createSession({T,stage,sim,scene,renderer,canvas,camera,controls,
   const channels = manifest.motionChannels ? createChannels(T, await read(manifest.motionChannels), entries) : null;
   const invParent = new T.Matrix4(), world = new T.Matrix4(), shift = new T.Vector3();
   let disposed = false, last = performance.now(), flow = null, fire = null, flowScope = null, flowRoutes = null, flowStarted = false;
+  const basicEffects = manifest.id === 'man-l2330h';
+  let lineBatches = null;
+  const flowLinks = new Map();
   if (manifest.effects) {
     const effects = manifest.effects, style = window.__omPreservedStyle;
     if (effects.routes && effects.scope) {
       flowScope = await read(effects.scope);
       flowRoutes = await read(effects.routes);
-      flow = window.OrangMesinFlow.create(T, { routes: flowRoutes, scope: flowScope, style, mobile: innerWidth < 760, ratedRpm: manifest.rated_rpm });
+      flow = window.OrangMesinFlow.create(T, { routes: flowRoutes, scope: flowScope, style, mobile: basicEffects || innerWidth < 760, ratedRpm: manifest.rated_rpm });
+      if (basicEffects) lineBatches = batchFlowLines(T,flow);
+      for (const mesh of lineBatches?.spans || flow.group.children) {
+        const {link,carrier} = mesh.userData.flow;
+        if (!flowLinks.has(link)) flowLinks.set(link, {
+          route: {...flowScope.links?.[link], ...flowRoutes.links[link]}, spans: []
+        });
+        flowLinks.get(link).spans.push({mesh, carrier:entryById.get(carrier)});
+      }
       root.add(flow.group);
       window.__flow = flow;
     }
     if (effects.combustion) {
       const cfg = await read(effects.combustion);
-      fire = window.OrangMesinFire.create(T, { ...cfg, style });
+      fire = window.OrangMesinFire.create(T, { ...cfg, style, mobile: basicEffects || cfg.mobile });
+      if (basicEffects) basicCombustion(T,fire);
       root.add(fire.group);
       window.__fire = fire;
     }
@@ -336,11 +435,14 @@ async function createSession({T,stage,sim,scene,renderer,canvas,camera,controls,
       flow.setXray(state.xray);
       flow.group.visible = state.flow && !state.spread;
       flow.setRpm(["prelube", "engaging"].includes(operation.state.phase) ? 750 : operation.state.rpm);
-      for (const mesh of flow.group.children) {
-        const id = mesh.userData.flow?.link, link = { ...flowScope?.links?.[id], ...flowRoutes?.links?.[id] };
-        const carrier = entryById.get(mesh.userData.flow?.carrier);
-        mesh.visible = routeEnabled(link, operation.state) && (!state.isolated || (carrier && isInAssembly(carrier, state.isolated)));
+      for (const {route,spans} of flowLinks.values()) {
+        const enabled = routeEnabled(route,operation.state);
+        for (const {mesh,carrier} of spans) {
+          mesh.visible = enabled && (!lineBatches || mesh.userData.flow.kind !== "hidden" || !!state.xray) &&
+            (!state.isolated || !!carrier && isInAssembly(carrier,state.isolated));
+        }
       }
+      lineBatches?.sync();
     }
     if (fire) fire.group.visible = state.xray && !state.spread && !state.isolated && operation.state.phase === "running";
   }
@@ -515,6 +617,7 @@ async function createSession({T,stage,sim,scene,renderer,canvas,camera,controls,
     disposed = true;
     ro.disconnect();
     audio?.dispose();
+    lineBatches?.dispose();
     flow?.dispose();
     fire?.dispose();
   } };
@@ -522,5 +625,5 @@ async function createSession({T,stage,sim,scene,renderer,canvas,camera,controls,
 }
 
 
-window.OrangMesinPreservedCore={createSession,createMotion,cycleSample,createOperation,advanceTime,createChannels,pulseAmount,routeEnabled,preserveNodeIds,renderPolicy,resizeDrawingBuffer};
+window.OrangMesinPreservedCore={batchFlowLines,basicCombustion,createSession,createMotion,cycleSample,createOperation,advanceTime,createChannels,pulseAmount,routeEnabled,preserveNodeIds,renderPolicy,resizeDrawingBuffer};
 })(globalThis);

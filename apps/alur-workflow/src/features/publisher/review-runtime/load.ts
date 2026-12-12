@@ -43,11 +43,11 @@ async function loadTempaPack(base:string,signal:AbortSignal,folder='shinko',id='
  if(!pack||pack.id!==manifest.id||!Array.isArray(pack.meshes))throw Error('Identitas model Tempa tidak cocok.');
  return {pack,manifest};
 }
-export async function loadReview(base:string,product:string,signal:AbortSignal,variant:ReviewVariant='simulation'){
+export async function loadReview(base:string,product:string,signal:AbortSignal,variant:ReviewVariant='simulation',renderQuality='detail'){
  if(isPreservedDraftProduct(product)){
    const {payload,libs}=await loadPreservedPayload(base,product,signal);signal.throwIfAborted();
    const source=[tempaSource,tempaStageSource,preservedStage,preservedMaterials,preservedCore,preservedUI,preservedAudio,reconstructionBindings,flowSource,fireSource,'window.__omPreservedStyle='+JSON.stringify(flowStyle).replace(/</g,'\\u003c')+';'].join('\n');
-   return assemblePreservedDraft('MAN L23/30H Mk3 · kandidat R02',template,payload,libs,source);
+   return assemblePreservedDraft('MAN L23/30H Mk3 · kandidat R02',template,{...payload,renderQuality},libs,source);
  }
  if(isTempaDraftProduct(product)){
    const {pack,manifest}=await loadTempaPack(base,signal,product,tempaDraftManifest[product].modelId,shellTubeDefinition);

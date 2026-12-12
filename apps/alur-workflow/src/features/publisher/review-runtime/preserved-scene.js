@@ -106,7 +106,16 @@ async function mount(host){
  // Templates change surface variables only; the same scene, camera, clock and renderer survive.
  const channel='orangmesin:machine-template';
  function applyTemplate(id){dirty=true;if(!['studio-dark','light','technical'].includes(id))return;sim.dataset.preservedTemplate=id;sim.style.setProperty('--bg',id==='light'?'#e9eeec':id==='technical'?'#111d2d':'#0c1315');scene.background=new T.Color(id==='light'?'#dbe5e2':id==='technical'?'#132238':presentationStage?materialSpec.lighting.latar:'#16242a');if(presentationStage&&scene.fog)scene.fog.color.copy(scene.background);}
- const templateMessage=e=>{if(e.source!==parent||e.data?.channel!==channel||e.data?.version!==1||e.data?.type!=='preference')return;applyTemplate(e.data.templateId);};
+ const templateMessage=e=>{if(e.source!==parent||e.data?.channel!==channel||e.data?.version!==1||e.data?.type!=='preference')return;
+   applyTemplate(e.data.templateId);
+   if(!['ringan','seimbang','detail'].includes(e.data.renderQuality))return;
+   const policy=root.OrangMesinPreservedCore.renderPolicy(payload.manifest,e.data.renderQuality);
+   if(policy && policy.quality!==renderer.omAntialiasPolicy?.quality){
+     renderer.omAntialiasPolicy=policy;
+     session.resize();
+     dirty=true;
+   }
+ };
  root.addEventListener('message',templateMessage);parent.postMessage({channel,version:1,type:'request'},'*');applyTemplate('studio-dark');
  function hideLabel(){$('tour-live').hidden=true;$('tour-step-leader').setAttribute('hidden','');labelProbe=null;}
  const step=()=>tourData.steps[tour.stepIndex];

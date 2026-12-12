@@ -1,5 +1,11 @@
 # Riwayat OrangMesin Engine Studio
 
+## 1.1.3 — 12 Desember 2026
+
+- Menambahkan pilihan supersampling melalui manifest MAN untuk mengatasi garis bocor MSAA yang direproduksi pada SwiftShader. Pilihan ini memakai canvas dan renderer yang sama, dengan batas 3,6 juta piksel yang diperbarui saat resize. Default mesin lain tidak berubah.
+- Menambahkan regresi cakupan mesin, batas piksel dan perubahan ukuran ke resource lock. Pengujian viewport HP tetap dibedakan dari perangkat fisik.
+- Geometri turbo, panel dan pendinginan MAN memiliki sumber serta QA terpisah; rilis perangkat tidak meluluskan model atau menerbitkannya ke katalog.
+
 ## 1.1.2 — 3 Desember 2026
 
 - Mempertahankan kamera yang disimpan ketika keluar tur MAN meskipun perubahan footer memicu ResizeObserver berulang; resize/orientasi viewport nyata tetap menyesuaikan framing.

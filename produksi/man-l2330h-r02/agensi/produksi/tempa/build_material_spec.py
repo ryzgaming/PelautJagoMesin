@@ -1,12 +1,31 @@
 """MAN material data only. P20 family photo, not OEM colour specification."""
 import argparse
-import json,struct,hashlib
+import json,struct,hashlib,re
 from pathlib import Path
 import numpy as np
 from PIL import Image
 
 
-def build_spec(JOB, REPO, baseline, exterior_glb=None, look_config=None, internal_glb=None):
+def detail_finish_rules():
+    """Retain the authored control roles; colours are illustrative, not OEM codes."""
+    def finish(linear, rough, metal=0, bump=.02, cc=0):
+        rgb=[12.92*x if x<=.0031308 else 1.055*x**(1/2.4)-.055 for x in linear]
+        return {'warna':'#'+''.join(f'{round(x*255):02x}' for x in rgb),
+                'rough':rough,'metal':metal,'cc':cc,'ccr':.25,'bump':bump,
+                'grime':0,'mottle':0,'rvar':.04 if bump else 0,'env':.8}
+    satin=finish((.45,.48,.50),.48,.7,.025)
+    rows=[
+        ('exterior',r'^EXT_MAN_CONTROL_DISPLAY$',finish((.008,.018,.022),.2,.1,0,.25)),
+        ('exterior',r'^EXT_MAN_CONTROL_ESTOP$',finish((.48,.015,.01),.38)),
+        ('exterior',r'^EXT_MAN_CONTROL_ESTOP_COLLAR$',finish((.63,.48,.008),.45)),
+        ('exterior',r'^EXT_MAN_CONTROL_(GASKET|DISPLAY_BEZEL|SELECTOR_BEZEL_\d+|SELECTOR_HANDLE_\d+|ESTOP_SHAFT)$',finish((.03,.035,.04),.65)),
+        ('exterior',r'^EXT_MAN_CONTROL_(HOUSING|DOOR|HINGE_\d+|SUPPORT|SELECTOR_SHAFT_\d+)$',satin),
+        ('internal',r'^EXT_MAN_TURBO_(SILENCER_CAP|CAP_BOLT_\d+)$',satin),
+    ]
+    return [{'asset':asset,'pattern':pattern,'preset':preset} for asset,pattern,preset in rows]
+
+
+def build_spec(JOB, REPO, baseline, exterior_glb=None, look_config=None, internal_glb=None, flow_glb=None):
     source=json.load(open(JOB/'doc/photos/evidence-foto.json'))
     p20=next(x for x in source['images'] if x['id']=='P20')
     im=np.array(Image.open(JOB/'doc/photos/P20.jpg'))
@@ -22,11 +41,18 @@ def build_spec(JOB, REPO, baseline, exterior_glb=None, look_config=None, interna
     P['man_cat_p20']={**P['cat_mesin'],'warna':paint,'rough':.42,'cc':.22,'ccr':.3,'grime':.12,'bump':.12,'mottle':.025,'rvar':.14}
     P['man_besi_cor']={'warna':'#565b5c','rough':.78,'metal':.35,'cc':0,'grime':.12,'bump':.48,'mottle':.035,'rvar':.16}
     P['man_insulasi']={'warna':'#b9bcb9','rough':.48,'metal':.8,'cc':0,'grime':.08,'bump':.10,'mottle':.02,'rvar':.12}
-    assets={'baseline':baseline,'exterior':exterior_glb or JOB/'model/patches/exterior/exterior-patch.glb','internal':internal_glb or JOB/'model/patches/internal/internal.glb','flow':JOB/'model/patches/flow/flow-patch.glb'}
+    assets={'baseline':baseline,'exterior':exterior_glb or JOB/'model/patches/exterior/exterior-patch.glb','internal':internal_glb or JOB/'model/patches/internal/internal.glb','flow':flow_glb or JOB/'model/patches/flow/flow-patch.glb'}
     paint_names=set(json.load(open(JOB/'package/model/manifest.json'))['materialOverrides'])
-    rules=[];hashes={}
+    rules=[];hashes={};asset_nodes={};ht_material_nodes={}
     for aid,path in assets.items():
      b=path.read_bytes();j=json.loads(b[20:20+struct.unpack_from('<I',b,12)[0]]);hashes[aid]=hashlib.sha256(b).hexdigest()
+     asset_nodes[aid]=[n.get('name','') for n in j.get('nodes',[])]
+     if aid=='flow':
+      for node in j.get('nodes',[]):
+       if not node.get('name','').startswith('FLOW-HT-'):continue
+       names={j['materials'][p['material']]['name'] for p in j['meshes'][node['mesh']]['primitives']}
+       if len(names)!=1:raise ValueError('HT node needs explicit multi-material review: '+node['name'])
+       ht_material_nodes.setdefault(next(iter(names)),[]).append(node['name'])
      for m in j.get('materials',[]):
       name=m.get('name','');v=m.get('pbrMetallicRoughness',{});c=v.get('baseColorFactor',[1,1,1,1])[:3];metal=v.get('metallicFactor',1)
       if name in paint_names or 'green enamel' in name: key='man_cat_p20'
@@ -68,6 +94,30 @@ def build_spec(JOB, REPO, baseline, exterior_glb=None, look_config=None, interna
       'scope':'MAN only; presets and node rules do not modify shared material defaults.',
       'evidence':'qa/realism-material/config-provenance.json'}
      spec['limitations'].extend(look['limitations'])
+    details=[r for r in detail_finish_rules() if any(re.search(r['pattern'],n) for n in asset_nodes.get(r['asset'],[]))]
+    if details:
+     spec.setdefault('nodeRules',[]).extend(details)
+     spec['provenance']['detailFinishes']={
+      'status':'ESTIMATED',
+      'basis':'D01 p383-385 supports display, hardwired switches and emergency stop; official TCR photograph supports a metallic front cap. Authored linear colours retained; exact finish, layout and serial variant unverified.',
+      'scope':'Original control and silencer-cap node IDs only. Opaque dark stopped display, no invented readings or emissive status.',
+      'matchedNodes':{r['pattern']:[n for n in asset_nodes[r['asset']] if re.search(r['pattern'],n)] for r in details}}
+    if ht_material_nodes:
+     # The HT authoring reuses the legacy insulation material on metallic unions,
+     # bolts/nuts and thermostat element. Correct only these exact HT node IDs;
+     # actual exhaust insulation elsewhere keeps its existing material rule.
+     roles={
+      'Estimated pale green flow castings':('painted_pipe',{**spec['presets']['man_cat_p20'],'bump':.07}),
+      'Estimated compressed HT seal':('elastomer_seal',{**P['karet'],'env':.8}),
+      'Estimated exhaust insulation':('satin_metal',{'warna':'#bec4c5','rough':.48,'metal':.8,'cc':0,'grime':0,'bump':.025,'mottle':0,'rvar':.04,'env':.8})}
+     unknown=set(ht_material_nodes)-set(roles)
+     if unknown:raise ValueError('Unreviewed HT source material: '+', '.join(sorted(unknown)))
+     for name,names in ht_material_nodes.items():
+      spec.setdefault('nodeRules',[]).append({'asset':'flow','pattern':'^(?:'+'|'.join(re.escape(n) for n in names)+')$','preset':roles[name][1]})
+     spec['provenance']['htFinishes']={
+      'status':'ESTIMATED','basis':'Source GLB material bindings inspected for all FLOW-HT nodes; D01 HT pipe/seal roles. P20 family paint appearance, not OEM finish specification.',
+      'legacyMaterialCorrection':'Estimated exhaust insulation is reused by authored HT metal hardware; only the listed exact HT IDs become satin metal.',
+      'bindings':[{'sourceMaterial':name,'role':roles[name][0],'nodes':names} for name,names in ht_material_nodes.items()]}
     return json.dumps(spec,indent=2)+'\n'
 
 
@@ -83,6 +133,8 @@ def main():
                         help='Optional private candidate exterior; preserves the current model directory')
     parser.add_argument('--internal-glb', type=Path,
                         help='Optional private candidate internals; preserves the current model directory')
+    parser.add_argument('--flow-glb', type=Path,
+                        help='Optional private candidate pipe/flow geometry; preserves the current model directory')
     parser.add_argument('--look-config', type=Path,
                         help='Reviewed MAN-only look data; omitted preserves the original material recipe')
     parser.add_argument('--output', type=Path,
@@ -97,7 +149,8 @@ def main():
         payload = build_spec(job, repo, baseline,
             args.exterior_glb.expanduser().resolve() if args.exterior_glb else None,
             args.look_config.expanduser().resolve() if args.look_config else None,
-            args.internal_glb.expanduser().resolve() if args.internal_glb else None).encode('utf-8')
+            args.internal_glb.expanduser().resolve() if args.internal_glb else None,
+            args.flow_glb.expanduser().resolve() if args.flow_glb else None).encode('utf-8')
         if args.check:
             if target.read_bytes() != payload:
                 parser.exit(1, 'Material JSON differs from current inputs; no file written.\n')

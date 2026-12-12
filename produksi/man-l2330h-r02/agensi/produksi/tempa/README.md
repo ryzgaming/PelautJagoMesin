@@ -29,8 +29,8 @@ Tanpa `--check`, hasil ditulis ke `<workdir>/agensi/produksi/tempa/man-materials
 
 Untuk membandingkan perbaikan tampilan tanpa menimpa kandidat yang sedang direview,
 tambahkan `--look-config` yang menunjuk `realism-look.json` di folder ini,
-`--exterior-glb` dan/atau `--internal-glb` yang menunjuk GLB kandidat privat,
-dan `--output` ke berkas JSON privat baru. Kedua override hanya membaca
+`--exterior-glb`, `--internal-glb` dan/atau `--flow-glb` yang menunjuk GLB kandidat privat,
+dan `--output` ke berkas JSON privat baru. Ketiga override hanya membaca
 masukan alternatif; direktori model kanonis tidak diubah. `--check` juga dapat memeriksa output alternatif tersebut.
 Tanpa opsi kandidat ini, recipe material lama tetap berlaku.
 
@@ -42,6 +42,32 @@ yang diubah; material lainnya mempertahankan intensitas lingkungan awal 0,95.
 Stage memakai pustaka Tempa yang sama, dengan sumber cahaya dan bayangan geometri;
 tidak menambahkan bake AO atau menyembunyikan cacat bentuk. Perbandingan dua sudut
 dinilai sebagai peningkatan terbatas, bukan bukti realisme seluruh mesin.
+
+Jika GLB kandidat memuat panel kontrol dan tutup silencer baru, pembentuk menambah
+aturan khusus ID untuk kaca display gelap, tombol stop merah, cincin kuning,
+karet, serta logam satin. Warna linear dari sumber authoring dipertahankan;
+fungsi display/sakelar mengikuti D01 halaman 383–385 dan bentuk tutup mengikuti
+foto TCR. Warna, finish dan susunan tetap estimasi, bukan spesifikasi OEM.
+Display tidak diberi angka atau indikator menyala yang dibuat-buat. Aturan hanya
+ditambahkan untuk ID yang benar-benar ada pada aset masukan. Gunakan **kedua**
+GLB gabungan final melalui `--exterior-glb` dan `--internal-glb`, termasuk kepala
+silinder/HT terbaru, agar checksum dan daftar material tidak mengacu patch lama.
+Sertakan `--flow-glb` untuk patch perpipaan HT gabungan. Sebanyak 85 ID HT pada
+kandidat yang diperiksa terdiri dari 40 bagian cat pipa, 10 seal elastomer dan
+35 perangkat logam. Material sumber bernama `Estimated exhaust insulation`
+ternyata dipakai ulang pada union, baut/mur dan elemen thermostat HT; pembentuk
+mengoreksi hanya ID HT tersebut menjadi logam satin. Insulasi exhaust di luar
+daftar itu tetap utuh. Nama material HT baru yang belum dipetakan menyebabkan
+error agar tidak mendapat finish generik secara diam-diam.
+
+Pilihan antialias berada pada manifest/runtime, bukan material: kandidat MAN
+dapat memakai `renderer: {"antialias": "supersample"}`. Runtime bersama memakai
+canvas yang sama tanpa MSAA, merender pada kepadatan 2× lalu menurunkannya ke
+ukuran tampilan, dengan batas 3,6 juta piksel yang mengalahkan target 2× pada
+viewport besar. Resize memperbarui ukuran dan kepadatan sekaligus. Ini perbaikan
+artefak sampel render yang dibuktikan pada SwiftShader; bukan perubahan geometri
+atau janji FPS pada HP fisik. Mesin lain dan MAN tanpa opsi ini tetap memakai
+pengaturan renderer sebelumnya.
 
 ## Batas penilaian
 

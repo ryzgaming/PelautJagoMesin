@@ -1,6 +1,27 @@
 /* Original GLB scene adapter. No geometry reconstruction, no renderer/HTML fork. */
 (function(window){
 "use strict";
+// Opt-in for the MAN review asset only. Its nested opaque shells show hidden-edge
+// sample leakage with SwiftShader MSAA. Supersampling keeps edge smoothing without
+// altering meshes, depth order, opacity, or another machine's renderer defaults.
+function renderPolicy(manifest, devicePixelRatio = 1) {
+  if (manifest?.id !== "man-l2330h" || manifest.renderer?.antialias !== "supersample") return null;
+  const preferred = 2;
+  return {
+    mode: "supersample", antialias: false, maxPixels: 3600000,
+    pixelRatio(width, height) {
+      return Math.min(preferred, Math.sqrt(3600000 / (Math.max(1, width) * Math.max(1, height))));
+    }
+  };
+}
+function resizeDrawingBuffer(renderer, width, height) {
+  width = Math.max(1, width); height = Math.max(1, height);
+  const policy = renderer.omAntialiasPolicy;
+  // Atomic size+density avoids a transient oversized allocation on 4K -> phone
+  // resize; setPixelRatio() alone first reallocates using the previous CSS size.
+  if (policy) renderer.setDrawingBufferSize(width, height, policy.pixelRatio(width, height));
+  else renderer.setSize(width, height, false);
+}
 // Source-sampled motion. Samples remain illustrative; no inferred OEM timing.
 function cycleSample(degree, step = 5) {
   const d = (degree % 720 + 720) % 720;
@@ -347,7 +368,7 @@ async function createSession({T,stage,sim,scene,renderer,canvas,camera,controls,
   }
   function resize() {
     const rect = canvas.parentElement.getBoundingClientRect();
-    renderer.setSize(Math.max(1, rect.width), Math.max(1, rect.height), false);
+    resizeDrawingBuffer(renderer, rect.width, rect.height);
     camera.aspect = rect.width / Math.max(1, rect.height);
     camera.updateProjectionMatrix();
   }
@@ -501,5 +522,5 @@ async function createSession({T,stage,sim,scene,renderer,canvas,camera,controls,
 }
 
 
-window.OrangMesinPreservedCore={createSession,createMotion,cycleSample,createOperation,advanceTime,createChannels,pulseAmount,routeEnabled,preserveNodeIds};
+window.OrangMesinPreservedCore={createSession,createMotion,cycleSample,createOperation,advanceTime,createChannels,pulseAmount,routeEnabled,preserveNodeIds,renderPolicy,resizeDrawingBuffer};
 })(globalThis);

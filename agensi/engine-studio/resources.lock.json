@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "studioVersion": "1.1.2",
-  "manifestSha256": "222e8272eb68d7ebdadf8ef1369e35860c9bf9892d177e91c9d2709dedaa7b9e",
+  "studioVersion": "1.1.3",
+  "manifestSha256": "521db43d43adfa054567a1e76756cca7967726e34d96726538f1d71416b5c56c",
   "groups": {
     "canonical-agency": [
       ".agents/skills/animasi-aliran-mesin/SKILL.md",
@@ -136,6 +136,8 @@
       "tools/gpt-production/docs/ROLE-PROMPTS.md",
       "tools/gpt-production/docs/SPECIALISTS.md",
       "tools/gpt-production/flow_scope.py",
+      "tools/gpt-production/himsen-lookdev-patch.mjs",
+      "tools/gpt-production/himsen-pushrod-closure.mjs",
       "tools/gpt-production/motion_scope.py",
       "tools/gpt-production/prepare_shinko_tempa.py",
       "tools/gpt-production/probe_flow.py",
@@ -262,6 +264,9 @@
     ],
     "preserved-look-tests": [
       "tests/viewer/preserved-look.test.mjs"
+    ],
+    "preserved-antialias-tests": [
+      "tests/viewer/preserved-antialias.test.mjs"
     ]
   },
   "files": {
@@ -550,12 +555,12 @@
       "size": 7002
     },
     "agensi/engine-studio/CHANGELOG.md": {
-      "sha256": "4048376aca42ae87e59855880886b21e1d380ed8954c4800fe03b6a917d5e46e",
-      "size": 4261
+      "sha256": "a5d784ae485f836e3b58b61c224280af475426f959b864f0d8362ca851cc1de6",
+      "size": 4861
     },
     "agensi/engine-studio/README.md": {
-      "sha256": "1b0a06fa370fc6f277b7163462af46d55e91bca2b8f12bd4537ca2cd842e6a18",
-      "size": 9159
+      "sha256": "b28ebda1796c11896ac1c53b228d0b2087ce2466727590afbec7ea659995e73b",
+      "size": 9342
     },
     "agensi/engine-studio/lifecycle.json": {
       "sha256": "a7a001a0f6b781045cd127cc6d7ca08f1e3e171634ad8bc482d0d12029c38c9d",
@@ -622,8 +627,8 @@
       "size": 6182
     },
     "apps/alur-workflow/src/features/publisher/review-runtime/preserved-scene-core.js": {
-      "sha256": "0d7ccb904c3a42b6d6604e35893b58044bb070a8ada1012028ff42c6c7d56fd0",
-      "size": 24022
+      "sha256": "543624309df7c98063ce3d7b8d57f5ce0366ab27abc7af8b43c117dc7d213ff2",
+      "size": 25147
     },
     "apps/alur-workflow/src/features/publisher/review-runtime/preserved-scene.js": {
       "sha256": "656eebff9fe4f516b3aeea56deaba22dd84098614075c8cb02c2df326493aac2",
@@ -646,8 +651,8 @@
       "size": 34812
     },
     "apps/alur-workflow/src/features/publisher/review-runtime/viewer.html": {
-      "sha256": "bcd3dec1bc694bc3289950de8ecaec78648da67b54652ee0e294ce66e72b6576",
-      "size": 223082
+      "sha256": "337497b342e67e7abbd22110b736af16fa7c798118511a435fc082387fd35fb7",
+      "size": 223434
     },
     "apps/alur-workflow/worker/README.md": {
       "sha256": "68d0be2a0b3311ac48b9ac069dafe2dda47130c467a8361f79fcb05912607366",
@@ -686,8 +691,8 @@
       "size": 6613
     },
     "docs/PROJECT_MEMORY.md": {
-      "sha256": "8a1f79d74e75eff04a02076d2c68a5136cad3a55e9558ecde2c0c7f63a8b85a8",
-      "size": 38528
+      "sha256": "3917f1f4fd49eaeed23f2d2f5e88b70a77d3ee8ae4a683523202ba6267a51c29",
+      "size": 38863
     },
     "docs/REPOSITORY.md": {
       "sha256": "b60405480d5f4f2d2aa4dcb0e92cb87cec17ce76397261892480ad328a3da447",
@@ -877,6 +882,10 @@
       "sha256": "e861e76a9411c80e9ad8975afe2124c2d164cedc02dd22c97adb51ed8393c337",
       "size": 8340
     },
+    "tests/viewer/preserved-antialias.test.mjs": {
+      "sha256": "c0c4a1b1159c46b653f75bfa823b60031c7a9b4953cecdfcf37f173006bf3e69",
+      "size": 1949
+    },
     "tests/viewer/preserved-camera-restore.test.mjs": {
       "sha256": "4741549996fe48814fa856abd4fe64561def85e0c1ce969eb71a15d8683305a7",
       "size": 838
@@ -948,6 +957,14 @@
     "tools/gpt-production/flow_scope.py": {
       "sha256": "9f56699b6c96c9bfea2de97dde2076231c889be5e79c31fddb99fd0a342c5f35",
       "size": 14427
+    },
+    "tools/gpt-production/himsen-lookdev-patch.mjs": {
+      "sha256": "a0fa6813f8759b9bd718322e1404a12dfc83f1db3437086cd7a130a627c318bf",
+      "size": 5574
+    },
+    "tools/gpt-production/himsen-pushrod-closure.mjs": {
+      "sha256": "a6b6b4ea4587008cc4ff5d93a6af0ff853b8f3be84618237368bf652bb32323d",
+      "size": 5744
     },
     "tools/gpt-production/motion_scope.py": {
       "sha256": "aa990d995559228b1c5d586f0dff4d685110f948ac798bfde26a7bbb77d35d45",

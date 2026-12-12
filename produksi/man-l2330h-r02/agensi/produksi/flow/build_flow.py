@@ -69,9 +69,14 @@ p=[[-1.99,1.96,-.45],[-1.998,1.96,-.45]]
 record(tube('FLOW-EXHAUST-OUTLET-PLATE',p,.052,.19,metal,48),'M82','Pelat ujung manifold dengan bore outlet · estimasi',['D01:p97'],p,.052);paths['exhaust_outlet_plate']=p
 # End cap on far end of receiver, explicit physical closure.
 bpy.ops.mesh.primitive_cylinder_add(vertices=48,radius=.19,depth=.008,location=B((.374,1.96,-.45)));o=bpy.context.object;o.name='FLOW-EXHAUST-END-CAP';o.rotation_euler[1]=math.pi/2;o.data.materials.append(metal);record(o,'M82','Penutup ujung manifold · estimasi',['D01:p97'])
+# HT collector assembled from the engine System 1 functional reference.
+sys.path.insert(0,str(S))
+from ht_outlet import build as build_ht_outlet
+build_ht_outlet(parts, inv, ports, paths, paint, metal, material)
 # Original aggregate IDs replacing solid flow carriers.
 import struct
 raw=pathlib.Path(a.baseline).read_bytes();lng=struct.unpack_from('<I',raw,12)[0];doc=json.loads(raw[20:20+lng]);old=[n['name'] for n in doc['nodes'] if n.get('name','').startswith(('SM_head_M48_','SM_tc_M83_','SM_tc_M82_'))]
+old.extend(['SM_head_M50_14','SM_head_M50_31','SM_head_P50501-184_15','SM_head_P50501-184_32'])
 for d,o in zip(inv,parts):
  bpy.context.view_layer.update();v=[o.matrix_world@x.co for x in o.data.vertices];g=[(q.x,q.z,-q.y) for q in v];d['bounds_m']={'min':[min(p[k] for p in g) for k in range(3)],'max':[max(p[k] for p in g) for k in range(3)]};d['triangle_count']=sum(len(f.vertices)-2 for f in o.data.polygons)
 (O/'inventory.json').write_text(json.dumps({'parts':inv},indent=2));(O/'replacements.json').write_text(json.dumps({'replaceNodeIds':old},indent=2));(O/'ports.json').write_text(json.dumps({'ports':ports,'paths':paths,'status':'ESTIMATED_GEOMETRY'},indent=2))

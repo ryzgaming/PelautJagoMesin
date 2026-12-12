@@ -1,10 +1,34 @@
 # Status QA — MAN L23/30H Mk3 R02
 
-Diperbarui 3 Desember 2026 oleh pemeriksa independen `/root/man_final_qa`.
+Diperbarui 12 Desember 2026. Pemeriksaan visual independen oleh `/root/man_final_qa`.
 
 **DRAF review, belum READY dan belum lulus penuh. Katalog aktif tidak diganti.** Pemilik boleh meninjau draf dengan batas yang dinyatakan di bawah; persetujuan publikasi/jual tetap terpisah. Agen pembuat bukan pemeriksa independen, dan jumlah agen/bagian bukan bukti kelengkapan OEM.
 
-## Tindak lanjut realisme dari pemilik
+## Kandidat 12 Desember 2026
+
+Paket privat `cbae8323787b71928eb4deb8ab9b7f018ed1c26bceaa083583973b52701a28fe`,
+manifest model `7deb3d8635e84638f13e481250ae7a62f2ebe7df7f052d00e0b5527ff9942beb`.
+Terdapat 1.020 mesh yang dapat dipilih, 501.209 segitiga aktif dan 70 rute.
+Seluruh 45 blob privat telah dicocokkan dengan checksum server. Ukuran terkompresi
+5.178.651 byte. Anggaran awal 450 ribu segitiga terlampaui, kinerja HP fisik belum diukur.
+
+- Rumah turbo memakai inlet radial dan tutup muka terpisah. Rotor dan datum poros tetap.
+  Panel lokal memiliki 17 bagian termasuk layar, dua selektor dan emergency stop.
+  Panel adalah peraga statis. Sumber D01 halaman 301–302 dan 383–385, serta
+  brosur pabrikan TCR halaman 1–2. Susunan tombol dan ukuran fitting masih estimasi.
+- Enam cabang kepala terhubung ke kolektor HT. Rumah termostat memiliki rute resirkulasi
+  ke pompa dan rute keluar ke G2 sesuai skema D01 halaman 253–254. Kedua cabang
+  memperagakan arah aliran saat RUN tanpa menghitung suhu atau pembagian debit.
+  Pengujian lokal meliputi lintasan dan sambungan, belum seluruh jaket air.
+- Empat render netral dan enam sudut viewer diperiksa pada paket geometri
+  `0dca53bf…`. Paket final menambahkan dua marker dan dua rute. Seluruh 102 mesh
+  dan buffer biner GLB aliran tetap identik. P20 merupakan foto keluarga mesin.
+  Detail generator, fitting dan tata letak panel masih terbatas terhadap varian Mk3.
+- Garis pada cooler muncul ketika MSAA SwiftShader aktif, termasuk pada material
+  tanpa cahaya. Supersampling 2× dengan batas 3,6 juta piksel memperbaiki garis
+  dan tepi yang diperiksa pada viewport desktop dan HP. Hanya MAN yang mengaktifkannya.
+
+## Riwayat 3 Desember 2026
 
 Pemilik mengonfirmasi model kandidat tampil langsung di Alur, tetapi tampilannya
 belum cukup realistis. Ini bukan persetujuan katalog atau kelulusan mutu visual.

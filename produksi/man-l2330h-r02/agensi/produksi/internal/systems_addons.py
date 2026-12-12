@@ -392,3 +392,7 @@ for marker in port_markers:
 sys.path.insert(0,str(SOURCE))
 from repair_interfaces import apply_repairs
 apply_repairs(raw_heads=[value for name,value in base_mesh.items() if name.startswith("SM_head_M40_")])
+
+from ht_head_outlet import apply_ht_head_outlets, describe_outlets
+apply_ht_head_outlets({obj.name: obj for obj in parts})
+describe_outlets(inventory)

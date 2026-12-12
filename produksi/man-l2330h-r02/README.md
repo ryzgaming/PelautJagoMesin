@@ -45,6 +45,9 @@ Alat bersama: [Engine Studio](../../agensi/engine-studio/README.md),
 [pusat keahlian kanonis](../../agensi/KEAHLIAN.md),
 [aturan repo](../../AGENTS.md).
 
-## Status 3 Desember 2026
+## Status 12 Desember 2026
 
-Integrasi kandidat menggunakan runtime bersama; [PR #78](https://github.com/ryzgaming/PelautJagoMesin/pull/78) sudah digabung. Pemilik mengonfirmasi model 3D tampil di Alur, tetapi realisme visual belum memenuhi harapannya. Ini bukan persetujuan katalog. Perbaikan lanjutan bentuk/material serta pertemuan komponen sedang diperiksa independen melalui [PR #79](https://github.com/ryzgaming/PelautJagoMesin/pull/79). QA belum lulus penuh. Lihat [status QA dan batas bukti](agensi/qa/STATUS.md) sebelum melanjutkan dengan AI lain. Keberadaan kode, tes otomatis atau manifest bukan bukti kandidat telah tampil dan diperiksa pada website asli. Produk katalog aktif belum diganti.
+Kandidat MAN R02 untuk Alur memuat 1.020 mesh yang dapat dipilih dan 70 rute.
+Penutup turbo, unit kontrol lokal dan pipa pendingin HT menggantikan bentuk
+lama yang kurang lengkap. Hash paket privat `cbae8323…` terpisah dari katalog.
+Lihat [batas pemeriksaan](agensi/qa/STATUS.md) dan [sumber produksi](agensi/REPRODUKSI.md).

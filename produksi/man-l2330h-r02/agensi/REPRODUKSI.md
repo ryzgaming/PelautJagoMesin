@@ -2,10 +2,32 @@
 
 Skrip ini adalah sumber buatan tim untuk membangun ulang kandidat dan menjalankan pemeriksaan terbatas. Model binari, master Blender, PDF/foto pihak ketiga dan kredensial **tidak disertakan**. Ambil input melalui penyimpanan privat yang memang dapat Anda akses. Hash mengidentifikasi input tertentu; tidak memberikan izin mengambil aset yang aksesnya belum tersedia.
 
+## Komposisi draf 12 Desember
+
+Gunakan Blender 4.3.2. Mulai dari baseline privat `98f39b18…` dan paket sebelumnya
+`5c5d799d…` (PR #79). Gunakan direktori baru untuk keluaran. Perintah dasar di bawah
+membangun patch sumber. Untuk menyusun geometri yang ditampilkan, ikuti juga langkah ini.
+
+1. Gunakan `build_flow.py` bersama modul HT dalam direktori yang sama. Jalankan
+   `register_ht_outlet.py --ports <ports-baru> --inventory <inventory-flow-baru> --scope <scope-62> --routes <routes-62> --output <viewer>`.
+   Input 62 rute berasal dari paket sebelumnya. Hasil memuat 70 rute dan sembilan kelompok HT.
+2. Gunakan master internal dengan sembilan perubahan HT, SHA GLB `8234255c…`.
+   Tiga bagian pompa dan enam casting kepala cocok dengan ekspor master beku.
+   Regenerasi Boolean kepala bisa menghasilkan triangulasi berbeda. Pada kepala keenam
+   dijumpai dua posisi tambahan dalam regenerasi. Verifikasi ulang bila membangun dari awal.
+3. Terapkan [delta turbo dan panel](produksi/exterior-detail/README.md) ke internal tersebut
+   dan eksterior `756e43b3…`. Pertahankan pengecualian baseline, tambahkan kelompok
+   M19 serta HT ke inventory, dan perluas kelompok turbo sesuai `subassemblies.json`.
+4. Bangun [material](produksi/tempa/README.md) dengan ketiga GLB final dan
+   `realism-look.json`. Pada manifest model aktifkan `renderer.antialias = "supersample"`,
+   hitung ulang jumlah mesh serta checksum setiap aset sebelum mengemas.
+   [Skrip penyusunan](produksi/prepare_candidate.py) memeriksa paket privat sebelumnya,
+   menyusun inventory dan menulis hasil terpisah di direktori QA tanpa mengunggahnya.
+
 ## Susunan sumber
 
 - `produksi/exterior/build_exterior.py`: generator patch eksterior.
-- `produksi/internal/`: generator utama dan empat modul pendamping `systems_addons.py`, `repair_interfaces.py`, `readable_notes.py`, `cac_header_fit.py`. Jalankan hanya `build_internal.py`; modul lain memakai konteks generator, bukan program CLI mandiri.
+- `produksi/internal/`: generator utama dan lima modul pendamping `systems_addons.py`, `repair_interfaces.py`, `readable_notes.py`, `cac_header_fit.py`, `ht_head_outlet.py`. Jalankan hanya `build_internal.py`; modul lain memakai konteks generator, bukan program CLI mandiri.
 - `produksi/flow/build_flow.py`: generator carrier/rongga aliran ilustratif.
 - `produksi/tour/build_tour.py`: penulis data tur; bukan runtime atau bukti visibilitas.
 - `produksi/tempa/`: pemetaan material, dengan petunjuknya sendiri.
@@ -94,7 +116,7 @@ blender --background --python "$MAN_SOURCE/produksi/flow/build_flow.py" -- --bas
 python3 "$MAN_SOURCE/produksi/tour/build_tour.py" --output "$MAN_JOB/model/tour.json"
 ```
 
-Build internal memakai empat modul pendamping dari direktori sumber yang sama. Itu dependensi kode, bukan pencarian aset model tersembunyi. `--base` tetap alias `--baseline` pada generator eksterior/internal untuk kompatibilitas perintah lama.
+Build internal memakai lima modul pendamping dari direktori sumber yang sama. Itu dependensi kode, bukan pencarian aset model tersembunyi. `--base` tetap alias `--baseline` pada generator eksterior/internal untuk kompatibilitas perintah lama.
 
 ## Pemeriksaan dan render
 

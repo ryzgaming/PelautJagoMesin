@@ -1183,9 +1183,10 @@ function tempaMaterialSnapshot(mats){
   const $=id=>document.getElementById(id);
   const data=JSON.parse($('payload').textContent), db=data.catalog, parts=db.parts;
   const T=THREE,stage=$('stage'), sim=$('simroot'), scene=new T.Scene();
+  const antialiasPolicy=window.OrangMesinPreservedCore?.renderPolicy(window.__omPreservedScene?.manifest,window.devicePixelRatio);
   let canvas=stage.querySelector('canvas'), renderer;
   try{
-    const opts={alpha:true,antialias:true};
+    const opts={alpha:true,antialias:antialiasPolicy?antialiasPolicy.antialias:true};
     const context=canvas.getContext('webgl2',opts)||canvas.getContext('webgl',opts);
     if(!context)throw Error('WebGL');
     renderer=new T.WebGLRenderer({canvas,context,...opts});
@@ -1202,7 +1203,8 @@ function tempaMaterialSnapshot(mats){
     catch(err){console.warn('Pantulan dasar tidak tersedia; gunakan lampu standar.',err);}
     finally{env?.dispose();}
   }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.65));renderer.setClearColor(0,0);
+  if(antialiasPolicy&&!renderer.isSoftware)renderer.omAntialiasPolicy=antialiasPolicy;
+  renderer.setPixelRatio(renderer.omAntialiasPolicy?antialiasPolicy.pixelRatio(stage.clientWidth,stage.clientHeight):Math.min(window.devicePixelRatio||1,1.65));renderer.setClearColor(0,0);
   scene.add(new T.HemisphereLight(0xfff9ee,0x74848c,.60));
   for(const [color,n,position] of [[0xfff2df,1.35,[3,5,4]],[0xcbe6ff,.65,[-4,2,-4]]]){
     const light=new T.DirectionalLight(color,n);light.position.set(...position);scene.add(light);

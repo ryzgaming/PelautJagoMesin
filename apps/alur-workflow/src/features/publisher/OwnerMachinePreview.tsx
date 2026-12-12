@@ -208,7 +208,7 @@ export default function OwnerMachinePreview({
         (expanded ? " is-expanded" : "")
       }
     >
-      <div>
+      <div className={candidate ? "man-preview-tools" : undefined}>
         <strong>{title} · {productId==="shinko-gj-sim"&&variant==="tempa"?"Draf model Tempa":isPreservedDraftProduct(productId) ? "Kandidat MAN R02 · review privat" : isTempaDraftProduct(productId) ? "Draf Tempa R01 · geometri" : isReviewProduct(productId) ? "R12 review privat" : "workspace aktif"}</strong>
         {candidate && (
           <select aria-label="Kualitas grafis MAN" value={quality}
@@ -233,7 +233,7 @@ export default function OwnerMachinePreview({
             ) : (
               <Maximize2 size={16} />
             )}{" "}
-            {expanded || nativeFullscreen ? "Tutup layar penuh" : "Layar penuh"}
+            <span>{expanded || nativeFullscreen ? "Tutup layar penuh" : "Layar penuh"}</span>
           </button>
         )}
         {html && <button onClick={closePreview}>Tutup preview</button>}

@@ -33,3 +33,14 @@ test('the pixel budget wins over the preferred density after viewport changes',(
  assert.equal(policy.pixelRatio(390,600),2);
  assert.equal(renderPolicy({id:'man-l2330h',renderer:{antialias:'supersample'}},1).pixelRatio(1280,666),2);
 });
+
+test('MAN review can switch resolution on a single renderer within the existing budget',()=>{
+ const manifest={id:'man-l2330h',renderer:{antialias:'supersample'}};
+ const calls=[],renderer={setDrawingBufferSize(w,h,r){calls.push([w,h,r]);}};
+ for(const quality of ['ringan','seimbang','detail','invalid']){
+  renderer.omAntialiasPolicy=renderPolicy(manifest,quality);
+  resizeDrawingBuffer(renderer,390,542);
+  assert.ok(renderer.omAntialiasPolicy.pixelRatio(3840,2160)**2*3840*2160<=3600001);
+ }
+ assert.deepEqual(calls,[[390,542,1],[390,542,1.25],[390,542,2],[390,542,2]]);
+});

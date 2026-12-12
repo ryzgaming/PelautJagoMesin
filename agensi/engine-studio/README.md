@@ -1,4 +1,4 @@
-# OrangMesin Engine Studio 1.1.3
+# OrangMesin Engine Studio 1.1.4
 
 **Wrapper rilis dan perintah untuk [Pusat Keahlian](../KEAHLIAN.md), bukan registri agensi kedua.** Agen dan skill aktif diambil hanya dari [registri kanonis](../registri.json); kandidat/arsip tidak otomatis menjadi profil aktif.
 

@@ -1183,7 +1183,7 @@ function tempaMaterialSnapshot(mats){
   const $=id=>document.getElementById(id);
   const data=JSON.parse($('payload').textContent), db=data.catalog, parts=db.parts;
   const T=THREE,stage=$('stage'), sim=$('simroot'), scene=new T.Scene();
-  const antialiasPolicy=window.OrangMesinPreservedCore?.renderPolicy(window.__omPreservedScene?.manifest,window.devicePixelRatio);
+  const antialiasPolicy=window.OrangMesinPreservedCore?.renderPolicy(window.__omPreservedScene?.manifest,window.__omPreservedScene?.renderQuality);
   let canvas=stage.querySelector('canvas'), renderer;
   try{
     const opts={alpha:true,antialias:antialiasPolicy?antialiasPolicy.antialias:true};

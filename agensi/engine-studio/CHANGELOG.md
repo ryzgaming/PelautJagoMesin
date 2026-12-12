@@ -1,5 +1,9 @@
 # Riwayat OrangMesin Engine Studio
 
+## 1.1.4 — 12 Desember 2026
+
+- Pratinjau MAN R02 di Alur menerima parameter `quality=ringan`, `seimbang` atau `detail`. Pemilik dapat beralih antara 1×, 1,25× dan 2× pada canvas yang sama. Batas 3,6 juta piksel tetap berlaku. Mode awal tanpa parameter tetap Detail.
+
 ## 1.1.3 — 12 Desember 2026
 
 - Menambahkan pilihan supersampling melalui manifest MAN untuk mengatasi garis bocor MSAA yang direproduksi pada SwiftShader. Pilihan ini memakai canvas dan renderer yang sama, dengan batas 3,6 juta piksel yang diperbarui saat resize. Default mesin lain tidak berubah.

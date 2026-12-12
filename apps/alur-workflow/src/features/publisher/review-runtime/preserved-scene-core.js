@@ -4,11 +4,12 @@
 // Opt-in for the MAN review asset only. Its nested opaque shells show hidden-edge
 // sample leakage with SwiftShader MSAA. Supersampling keeps edge smoothing without
 // altering meshes, depth order, opacity, or another machine's renderer defaults.
-function renderPolicy(manifest, devicePixelRatio = 1) {
+function renderPolicy(manifest, quality = "detail") {
   if (manifest?.id !== "man-l2330h" || manifest.renderer?.antialias !== "supersample") return null;
-  const preferred = 2;
+  if (quality !== "ringan" && quality !== "seimbang") quality = "detail";
+  const preferred = quality === "ringan" ? 1 : quality === "seimbang" ? 1.25 : 2;
   return {
-    mode: "supersample", antialias: false, maxPixels: 3600000,
+    quality, mode: "supersample", antialias: false, maxPixels: 3600000,
     pixelRatio(width, height) {
       return Math.min(preferred, Math.sqrt(3600000 / (Math.max(1, width) * Math.max(1, height))));
     }
